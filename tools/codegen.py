@@ -37,10 +37,12 @@ def _family_enabled(entry: dict) -> bool:
         os.environ.get(family, "").upper() not in ("OFF", "0", "FALSE")
 
 
-def _installed_headers() -> set[str] | None:
-    """The names of the headers the libmeos prefix installs at the top of its include
-    directory, as #get_installed_headers of PyMEOS-CFFI ``builder/build_header.py``
-    lists them: names only, no header is read. The directory is the one
+def _installed_headers() -> dict[str, str] | None:
+    """The headers the libmeos prefix installs anywhere under its include directory,
+    each name mapped to its path under that directory, as #get_installed_headers of
+    PyMEOS-CFFI ``builder/build_header.py`` walks them: names only, no header is
+    read. A catalog ``file`` is a bare name, and ``pgsql_compat.h`` is installed as
+    ``pointcloud/pgsql_compat.h``. The directory is the one
     ``pkg-config --variable=includedir meos`` names, which ``MEOS_INCLUDEDIR``
     overrides; None when no prefix is at hand."""
     include_dir = os.environ.get("MEOS_INCLUDEDIR")
@@ -53,7 +55,9 @@ def _installed_headers() -> set[str] | None:
     path = Path(include_dir)
     if not path.is_dir():
         return None
-    return {f.name for f in path.iterdir() if f.suffix == ".h"}
+    # BINDING-HEADER-PARSE-OK: lists installed file names only, no header is opened
+    return {f.name: f.relative_to(path).as_posix()
+            for f in sorted(path.rglob("*.h"))}
 
 
 def _meos_first(header: str) -> tuple[bool, str]:
@@ -65,8 +69,9 @@ def _meos_first(header: str) -> tuple[bool, str]:
 def header_plan(idl: dict) -> tuple[list[str], list[str], list[str]]:
     """``(groups, includes, uninstalled)``: the headers declaring a non-vendored
     catalog function of a bound family that the prefix installs, one Go file each;
-    the headers the preamble includes, those of the non-vendored functions,
-    structures and enumerations that the prefix installs; and the headers declaring
+    the paths the preamble includes, under the include directory, of the headers of
+    the non-vendored functions, structures and enumerations that the prefix
+    installs; and the headers declaring
     such a function that the prefix does not install, whose functions the flat
     layer does not bind and the report names. No sibling routine builds the lists;
     #generate reads them."""
@@ -75,9 +80,11 @@ def header_plan(idl: dict) -> tuple[list[str], list[str], list[str]]:
     wanted = declaring | {e["file"] for kind in ("structs", "enums")
                           for e in idl.get(kind, []) if not e.get("vendored")}
     installed = _installed_headers()
-    includes = wanted if installed is None else wanted & installed
-    groups = declaring & set(includes)
-    return (sorted(groups, key=_meos_first), sorted(includes, key=_meos_first),
+    includes = wanted if installed is None else wanted & installed.keys()
+    groups = declaring & includes
+    return (sorted(groups, key=_meos_first),
+            [installed[h] if installed else h
+             for h in sorted(includes, key=_meos_first)],
             sorted(declaring - groups, key=_meos_first))
 
 
