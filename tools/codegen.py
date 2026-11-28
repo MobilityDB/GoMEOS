@@ -1452,6 +1452,11 @@ def generate(idl_path: Path, out_dir: Path) -> dict:
     (out_dir / "casts.go").write_text(
         (Path(__file__).parent / "templates" / "casts.go.tmpl").read_text())
 
+    # The version of GoMEOS under its own name, beside the generated MeosVersion,
+    # copied verbatim as the casts are
+    (out_dir / "version.go").write_text(
+        (Path(__file__).parent / "templates" / "version.go.tmpl").read_text())
+
     # The type layer (opaque handle structs + enums) the wrappers depend on,
     # restricted to the types the emitted wrappers actually reference.
     (out_dir / "types.go").write_text(
