@@ -27,6 +27,7 @@ package functions
 #include "pg_text.h"
 #include "pg_time.h"
 #include "pg_timestamp.h"
+#include "pointcloud/pgsql_compat.h"
 */
 import "C"
 import (

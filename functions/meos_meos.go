@@ -27,6 +27,7 @@ package functions
 #include "pg_text.h"
 #include "pg_time.h"
 #include "pg_timestamp.h"
+#include "pointcloud/pgsql_compat.h"
 
 // cgo reads C.union_* as a union TYPE; alias the union operators so C.g<name> resolves them as functions.
 #define gunion_bigint_set union_bigint_set
