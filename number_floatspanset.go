@@ -203,7 +203,15 @@ MEOS Functions:
 	floatspanset_shift_scale
 */
 func (g_fss FloatSpanSet) ShiftScale(d float64, w float64) FloatSpanSet {
-	modified := C.floatspanset_shift_scale(g_fss._inner, C.double(d), C.double(w), C._Bool(d != 0), C._Bool(w != 0))
+	var modified *C.SpanSet
+	switch {
+	case d != 0 && w != 0:
+		modified = C.floatspanset_shift_scale(g_fss._inner, C.double(d), C.double(w))
+	case w != 0:
+		modified = C.floatspanset_scale(g_fss._inner, C.double(w))
+	default:
+		modified = C.floatspanset_shift(g_fss._inner, C.double(d))
+	}
 	return FloatSpanSet{_inner: modified}
 }
 

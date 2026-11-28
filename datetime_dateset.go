@@ -123,7 +123,15 @@ func (g_ds *DateSet) ShiftScale(shift interface{}, duration interface{}) (*DateS
 		return FalseDateSet(), fmt.Errorf("operation not supported with type %T", duration)
 	}
 
-	tss := C.dateset_shift_scale(g_ds._inner, C.int(shift_in), C.int(duration_in), shift_in != 0, duration_in != 0)
+	var tss *C.Set
+	switch {
+	case shift_in != 0 && duration_in != 0:
+		tss = C.dateset_shift_scale(g_ds._inner, C.int(shift_in), C.int(duration_in))
+	case duration_in != 0:
+		tss = C.dateset_scale(g_ds._inner, C.int(duration_in))
+	default:
+		tss = C.dateset_shift(g_ds._inner, C.int(shift_in))
+	}
 	return &DateSet{_inner: tss}, nil
 }
 

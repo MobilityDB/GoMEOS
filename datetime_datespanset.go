@@ -148,7 +148,15 @@ func (g_ds *DateSpanSet) ShiftScale(shift interface{}, duration interface{}) (*D
 		return &DateSpanSet{_inner: nil}, fmt.Errorf("operation not supported with type %T", duration)
 	}
 
-	tss := C.datespanset_shift_scale(g_ds._inner, C.int(shift_in), C.int(duration_in), shift_in != 0, duration_in != 0)
+	var tss *C.SpanSet
+	switch {
+	case shift_in != 0 && duration_in != 0:
+		tss = C.datespanset_shift_scale(g_ds._inner, C.int(shift_in), C.int(duration_in))
+	case duration_in != 0:
+		tss = C.datespanset_scale(g_ds._inner, C.int(duration_in))
+	default:
+		tss = C.datespanset_shift(g_ds._inner, C.int(shift_in))
+	}
 	return &DateSpanSet{_inner: tss}, nil
 }
 

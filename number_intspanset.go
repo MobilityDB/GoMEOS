@@ -191,7 +191,15 @@ MEOS Functions:
 	intspanset_shift_scale
 */
 func (g_iss IntSpanSet) ShiftScale(d int, w int) IntSpanSet {
-	modified := C.intspanset_shift_scale(g_iss._inner, C.int(d), C.int(w), C._Bool(d != 0), C._Bool(w != 0))
+	var modified *C.SpanSet
+	switch {
+	case d != 0 && w != 0:
+		modified = C.intspanset_shift_scale(g_iss._inner, C.int(d), C.int(w))
+	case w != 0:
+		modified = C.intspanset_scale(g_iss._inner, C.int(w))
+	default:
+		modified = C.intspanset_shift(g_iss._inner, C.int(d))
+	}
 	return IntSpanSet{_inner: modified}
 }
 
