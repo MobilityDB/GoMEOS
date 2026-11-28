@@ -22,7 +22,6 @@ from __future__ import annotations
 import json
 import os
 import re
-import subprocess
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -37,27 +36,19 @@ def _family_enabled(entry: dict) -> bool:
         os.environ.get(family, "").upper() not in ("OFF", "0", "FALSE")
 
 
-def _installed_headers() -> dict[str, str] | None:
-    """The headers the libmeos prefix installs anywhere under its include directory,
-    each name mapped to its path under that directory, as #get_installed_headers of
-    PyMEOS-CFFI ``builder/build_header.py`` walks them: names only, no header is
-    read. A catalog ``file`` is a bare name, and ``pgsql_compat.h`` is installed as
-    ``pointcloud/pgsql_compat.h``. The directory is the one
-    ``pkg-config --variable=includedir meos`` names, which ``MEOS_INCLUDEDIR``
-    overrides; None when no prefix is at hand."""
-    include_dir = os.environ.get("MEOS_INCLUDEDIR")
-    if not include_dir:
-        try:
-            include_dir = subprocess.check_output(
-                ["pkg-config", "--variable=includedir", "meos"], text=True).strip()
-        except (OSError, subprocess.CalledProcessError):
-            return None
-    path = Path(include_dir)
-    if not path.is_dir():
-        return None
-    # BINDING-HEADER-PARSE-OK: lists installed file names only, no header is opened
-    return {f.name: f.relative_to(path).as_posix()
-            for f in sorted(path.rglob("*.h"))}
+def _include_of(entry: dict) -> str:
+    """The path the catalog states an entry's header is included by, its ``include``,
+    which #_include_of of MEOS-API ``parser/extractors.py`` writes: the header's path
+    under the include directory of the installed headers the catalog is parsed from,
+    ``pointcloud/pgsql_compat.h`` for one installed in a subdirectory, the name itself
+    for one at the root. It reads one field of an entry as #_family_enabled reads its
+    ``family``. A catalog without the field predates it and is refreshed
+    (tools/refresh-from-master.sh)."""
+    try:
+        return entry["include"]
+    except KeyError:
+        sys.exit("tools/codegen.py: the catalog states no `include` for %s; refresh it "
+                 "with tools/refresh-from-master.sh" % entry.get("name", entry.get("file")))
 
 
 def _meos_first(header: str) -> tuple[bool, str]:
@@ -66,26 +57,20 @@ def _meos_first(header: str) -> tuple[bool, str]:
     return header != "meos.h", header
 
 
-def header_plan(idl: dict) -> tuple[list[str], list[str], list[str]]:
-    """``(groups, includes, uninstalled)``: the headers declaring a non-vendored
-    catalog function of a bound family that the prefix installs, one Go file each;
-    the paths the preamble includes, under the include directory, of the headers of
-    the non-vendored functions, structures and enumerations that the prefix
-    installs; and the headers declaring
-    such a function that the prefix does not install, whose functions the flat
-    layer does not bind and the report names. No sibling routine builds the lists;
-    #generate reads them."""
-    declaring = {f["file"] for f in idl["functions"]
-                 if not f.get("vendored") and _family_enabled(f)}
-    wanted = declaring | {e["file"] for kind in ("structs", "enums")
-                          for e in idl.get(kind, []) if not e.get("vendored")}
-    installed = _installed_headers()
-    includes = wanted if installed is None else wanted & installed.keys()
-    groups = declaring & includes
+def header_plan(idl: dict) -> tuple[list[str], list[str]]:
+    """``(groups, includes)``: the headers declaring a non-vendored catalog function of
+    a bound family, one Go file each, by the catalog's ``file``; and the paths the
+    preamble includes, the catalog's ``include`` (#_include_of) of the headers of the
+    non-vendored functions, structures and enumerations. The catalog states both, so no
+    prefix is listed. No sibling routine builds the lists; #generate reads them."""
+    functions = [f for f in idl["functions"]
+                 if not f.get("vendored") and _family_enabled(f)]
+    entries = functions + [e for kind in ("structs", "enums")
+                           for e in idl.get(kind, []) if not e.get("vendored")]
+    paths = {e["file"]: _include_of(e) for e in entries}
+    groups = {f["file"] for f in functions}
     return (sorted(groups, key=_meos_first),
-            [installed[h] if installed else h
-             for h in sorted(includes, key=_meos_first)],
-            sorted(declaring - groups, key=_meos_first))
+            [paths[h] for h in sorted(paths, key=_meos_first)])
 
 
 # Forward-declared opaque types we never wrap (mirrors the cdef skip list
@@ -1385,7 +1370,7 @@ def generate(idl_path: Path, out_dir: Path) -> dict:
     configure(idl)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    groups, includes, uninstalled = header_plan(idl)
+    groups, includes = header_plan(idl)
     include_block = "\n".join(f'#include "{h}"' for h in includes)
     bound = [e for e in idl["functions"]
              if not e.get("vendored") and _family_enabled(e)]
@@ -1394,8 +1379,7 @@ def generate(idl_path: Path, out_dir: Path) -> dict:
         if entry["file"] in entries_by_file:
             entries_by_file[entry["file"]].append(entry)
 
-    stats = {"emitted": 0, "skipped": 0, "explicit_skip": 0, "datum": 0, "by_header": {},
-             "uninstalled": {h: sum(e["file"] == h for e in bound) for h in uninstalled}}
+    stats = {"emitted": 0, "skipped": 0, "explicit_skip": 0, "datum": 0, "by_header": {}}
     corpus_parts: list[str] = []
     pending: dict[Path, str] = {}
     # The shared per-file cgo preamble, with the union-operator aliases spliced
@@ -1482,7 +1466,5 @@ if __name__ == "__main__":
     print(f"Skipped {stats['skipped']} as TODO (unresolved signature shape)")
     print(f"Excluded {stats['explicit_skip']} via meta/meos-meta.json shape.skip declarations")
     print(f"Excluded {stats['datum']} as Datum-bearing internal helpers")
-    for h, n in stats["uninstalled"].items():
-        print(f"Not bound: {n} functions of {h}, a header the prefix does not install")
     for h, (e, s, sk, d) in stats["by_header"].items():
         print(f"  {h}: {e} emitted, {s} TODO, {sk} explicit-skip, {d} Datum")

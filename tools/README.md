@@ -28,9 +28,10 @@ A slot of any other type stops the generation, naming the function and the
 type.  Against MobilityDB master it emits 4850 wrappers; 3 shapes stay
 unresolved, 193 are excluded as `Datum`-bearing internal helpers (the
 hand-written surface exposes those through typed overloads which the
-codegen cannot synthesise from the IDL), and the 6 internal functions of
-`pgsql_compat.h`, a header the prefix does not install, are named in its
-report and not bound.  The skiplist primitives that take
+codegen cannot synthesise from the IDL).  Each header is included by the
+path the catalog's `include` field states, `pointcloud/pgsql_compat.h` for a
+header installed in a subdirectory, so the generator lists no install prefix.
+The skiplist primitives that take
 function-pointer arguments (`comp_fn`, `merge_fn`, `datum_func2`) or
 operate on `void **` element arrays surface as `unsafe.Pointer`,
 matching how PyMEOS-CFFI exposes them as `_ffi.CData` and MEOS.NET as
