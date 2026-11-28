@@ -115,9 +115,27 @@ func (x *FloatSpanSet) Round(maxdd int) (*SpanSet, error) {
 	return SpanSetFromPointer(_r0.Pointer()), nil
 }
 
+// Scale is MEOS floatspanset_scale.
+func (x *FloatSpanSet) Scale(width float64) (*SpanSet, error) {
+	_r0, _err := functions.FloatspansetScale(functions.SpanSetFromPointer(x.Pointer()), width)
+	if _err != nil {
+		return nil, _err
+	}
+	return SpanSetFromPointer(_r0.Pointer()), nil
+}
+
 // ShiftScale is MEOS floatspanset_shift_scale.
-func (x *FloatSpanSet) ShiftScale(shift float64, width float64, hasshift bool, haswidth bool) (*SpanSet, error) {
-	_r0, _err := functions.FloatspansetShiftScale(functions.SpanSetFromPointer(x.Pointer()), shift, width, hasshift, haswidth)
+func (x *FloatSpanSet) ShiftScale(shift float64, width float64) (*SpanSet, error) {
+	_r0, _err := functions.FloatspansetShiftScale(functions.SpanSetFromPointer(x.Pointer()), shift, width)
+	if _err != nil {
+		return nil, _err
+	}
+	return SpanSetFromPointer(_r0.Pointer()), nil
+}
+
+// Shift is MEOS floatspanset_shift.
+func (x *FloatSpanSet) Shift(shift float64) (*SpanSet, error) {
+	_r0, _err := functions.FloatspansetShift(functions.SpanSetFromPointer(x.Pointer()), shift)
 	if _err != nil {
 		return nil, _err
 	}

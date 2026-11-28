@@ -384,6 +384,33 @@ func (x *Temporal) Valueset() (*Set, error) {
 	return SetFromPointer(_r0.Pointer()), nil
 }
 
+// Occurrence is MEOS temporal_occurrence.
+func (x *Temporal) Occurrence(ref int64, origin int64) (*Temporal, error) {
+	_r0, _err := functions.TemporalOccurrence(functions.TemporalFromPointer(x.Pointer()), ref, origin)
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// OccurrenceOrigins is MEOS temporal_occurrence_origins.
+func (x *Temporal) OccurrenceOrigins(ref int64, origins *Set, s *Span) (*Set, error) {
+	_r0, _err := functions.TemporalOccurrenceOrigins(functions.TemporalFromPointer(x.Pointer()), ref, functions.SetFromPointer(origins.Pointer()), functions.SpanFromPointer(s.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return SetFromPointer(_r0.Pointer()), nil
+}
+
+// Occurrences is MEOS temporal_occurrences.
+func (x *Temporal) Occurrences(ref int64, origins *Set, s *Span, occ_origins unsafe.Pointer, count unsafe.Pointer) (unsafe.Pointer, error) {
+	_r0, _err := functions.TemporalOccurrences(functions.TemporalFromPointer(x.Pointer()), ref, functions.SetFromPointer(origins.Pointer()), functions.SpanFromPointer(s.Pointer()), occ_origins, count)
+	if _err != nil {
+		return nil, _err
+	}
+	return _r0, nil
+}
+
 // Round is MEOS temporal_round.
 func (x *Temporal) Round(maxdd int) (*Temporal, error) {
 	_r0, _err := functions.TemporalRound(functions.TemporalFromPointer(x.Pointer()), maxdd)

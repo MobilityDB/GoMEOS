@@ -487,6 +487,24 @@ func (x *Raster) ToStbox() (*STBox, error) {
 	return STBoxFromPointer(_r0.Pointer()), nil
 }
 
+// Hash is MEOS raster_hash.
+func (x *Raster) Hash() (uint32, error) {
+	_r0, _err := functions.RasterHash(x.Pointer())
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// HashExtended is MEOS raster_hash_extended.
+func (x *Raster) HashExtended(seed uint64) (uint64, error) {
+	_r0, _err := functions.RasterHashExtended(x.Pointer(), seed)
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
 // RasterValue is MEOS raster_value.
 func RasterValue(traj *Temporal, rast *Raster, band int, exclude_nodata bool, resample string) (*Temporal, error) {
 	_r0, _err := functions.RasterValue(functions.TemporalFromPointer(traj.Pointer()), rast.Pointer(), band, exclude_nodata, resample)

@@ -1253,17 +1253,6 @@ func TemporalIn(str string, temptype MeosType) (_r0 *Temporal, _err error) {
 }
 
 
-// TemparrOut wraps MEOS C function temparr_out.
-func TemparrOut(temparr unsafe.Pointer, count int, maxdd int) (_r0 unsafe.Pointer, _err error) {
-	C.meos_errno_reset()
-	_cret := C.temparr_out((**C.Temporal)(unsafe.Pointer(temparr)), C.int(count), C.int(maxdd))
-	if _err = meosError(); _err != nil {
-		return
-	}
-	return unsafe.Pointer(_cret), nil
-}
-
-
 // TfloatinstIn wraps MEOS C function tfloatinst_in.
 func TfloatinstIn(str string) (_r0 *TInstant, _err error) {
 	_c_str := C.CString(str)
@@ -1856,6 +1845,138 @@ func TnumberseqSplitEachNTboxes(seq *TSequence, elem_count int, count unsafe.Poi
 func TnumberseqsetSplitEachNTboxes(ss *TSequenceSet, elem_count int, count unsafe.Pointer) (_r0 *TBox, _err error) {
 	C.meos_errno_reset()
 	_cret := C.tnumberseqset_split_each_n_tboxes(ss._inner, C.int(elem_count), (*C.int)(unsafe.Pointer(count)))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &TBox{_inner: _cret}, nil
+}
+
+
+// TemporalSpansIntl wraps MEOS C function temporal_spans_intl.
+func TemporalSpansIntl(temp *Temporal, count unsafe.Pointer) (_r0 *Span, _err error) {
+	C.meos_errno_reset()
+	_cret := C.temporal_spans_intl(temp._inner, (*C.int)(unsafe.Pointer(count)))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Span{_inner: _cret}, nil
+}
+
+
+// TemporalSplitNSpansIntl wraps MEOS C function temporal_split_n_spans_intl.
+func TemporalSplitNSpansIntl(temp *Temporal, span_count int, count unsafe.Pointer) (_r0 *Span, _err error) {
+	C.meos_errno_reset()
+	_cret := C.temporal_split_n_spans_intl(temp._inner, C.int(span_count), (*C.int)(unsafe.Pointer(count)))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Span{_inner: _cret}, nil
+}
+
+
+// TemporalSplitEachNSpansIntl wraps MEOS C function temporal_split_each_n_spans_intl.
+func TemporalSplitEachNSpansIntl(temp *Temporal, elem_count int, count unsafe.Pointer) (_r0 *Span, _err error) {
+	C.meos_errno_reset()
+	_cret := C.temporal_split_each_n_spans_intl(temp._inner, C.int(elem_count), (*C.int)(unsafe.Pointer(count)))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Span{_inner: _cret}, nil
+}
+
+
+// TemporalMergeNSpansIntl wraps MEOS C function temporal_merge_n_spans_intl.
+func TemporalMergeNSpansIntl(temp *Temporal, span_count int, count unsafe.Pointer) (_r0 *Span, _err error) {
+	C.meos_errno_reset()
+	_cret := C.temporal_merge_n_spans_intl(temp._inner, C.int(span_count), (*C.int)(unsafe.Pointer(count)))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Span{_inner: _cret}, nil
+}
+
+
+// TemporalMergeEachNSpansIntl wraps MEOS C function temporal_merge_each_n_spans_intl.
+func TemporalMergeEachNSpansIntl(temp *Temporal, elem_count int, count unsafe.Pointer) (_r0 *Span, _err error) {
+	C.meos_errno_reset()
+	_cret := C.temporal_merge_each_n_spans_intl(temp._inner, C.int(elem_count), (*C.int)(unsafe.Pointer(count)))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Span{_inner: _cret}, nil
+}
+
+
+// TemporalMergeQuerySpansIntl wraps MEOS C function temporal_merge_query_spans_intl.
+func TemporalMergeQuerySpansIntl(temp *Temporal, query *Span, count unsafe.Pointer) (_r0 *Span, _err error) {
+	C.meos_errno_reset()
+	_cret := C.temporal_merge_query_spans_intl(temp._inner, query._inner, (*C.int)(unsafe.Pointer(count)))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Span{_inner: _cret}, nil
+}
+
+
+// TnumberTboxesIntl wraps MEOS C function tnumber_tboxes_intl.
+func TnumberTboxesIntl(temp *Temporal, count unsafe.Pointer) (_r0 *TBox, _err error) {
+	C.meos_errno_reset()
+	_cret := C.tnumber_tboxes_intl(temp._inner, (*C.int)(unsafe.Pointer(count)))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &TBox{_inner: _cret}, nil
+}
+
+
+// TnumberSplitNTboxesIntl wraps MEOS C function tnumber_split_n_tboxes_intl.
+func TnumberSplitNTboxesIntl(temp *Temporal, box_count int, count unsafe.Pointer) (_r0 *TBox, _err error) {
+	C.meos_errno_reset()
+	_cret := C.tnumber_split_n_tboxes_intl(temp._inner, C.int(box_count), (*C.int)(unsafe.Pointer(count)))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &TBox{_inner: _cret}, nil
+}
+
+
+// TnumberSplitEachNTboxesIntl wraps MEOS C function tnumber_split_each_n_tboxes_intl.
+func TnumberSplitEachNTboxesIntl(temp *Temporal, elem_count int, count unsafe.Pointer) (_r0 *TBox, _err error) {
+	C.meos_errno_reset()
+	_cret := C.tnumber_split_each_n_tboxes_intl(temp._inner, C.int(elem_count), (*C.int)(unsafe.Pointer(count)))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &TBox{_inner: _cret}, nil
+}
+
+
+// TnumberMergeNTboxesIntl wraps MEOS C function tnumber_merge_n_tboxes_intl.
+func TnumberMergeNTboxesIntl(temp *Temporal, box_count int, count unsafe.Pointer) (_r0 *TBox, _err error) {
+	C.meos_errno_reset()
+	_cret := C.tnumber_merge_n_tboxes_intl(temp._inner, C.int(box_count), (*C.int)(unsafe.Pointer(count)))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &TBox{_inner: _cret}, nil
+}
+
+
+// TnumberMergeEachNTboxesIntl wraps MEOS C function tnumber_merge_each_n_tboxes_intl.
+func TnumberMergeEachNTboxesIntl(temp *Temporal, elem_count int, count unsafe.Pointer) (_r0 *TBox, _err error) {
+	C.meos_errno_reset()
+	_cret := C.tnumber_merge_each_n_tboxes_intl(temp._inner, C.int(elem_count), (*C.int)(unsafe.Pointer(count)))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &TBox{_inner: _cret}, nil
+}
+
+
+// TnumberMergeQueryTboxesIntl wraps MEOS C function tnumber_merge_query_tboxes_intl.
+func TnumberMergeQueryTboxesIntl(temp *Temporal, query *TBox, count unsafe.Pointer) (_r0 *TBox, _err error) {
+	C.meos_errno_reset()
+	_cret := C.tnumber_merge_query_tboxes_intl(temp._inner, query._inner, (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -3654,5 +3775,16 @@ func SkiplistKeysValues(list *SkipList, values unsafe.Pointer) (_r0 unsafe.Point
 		return
 	}
 	return unsafe.Pointer(_cret), nil
+}
+
+
+// TemporalTimeBinsIntl wraps MEOS C function temporal_time_bins_intl.
+func TemporalTimeBinsIntl(temp *Temporal, duration *Interval, torigin int64, border_inc bool, count unsafe.Pointer) (_r0 *Span, _err error) {
+	C.meos_errno_reset()
+	_cret := C.temporal_time_bins_intl(temp._inner, duration._inner, C.TimestampTz(torigin), C.bool(border_inc), (*C.int)(unsafe.Pointer(count)))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Span{_inner: _cret}, nil
 }
 

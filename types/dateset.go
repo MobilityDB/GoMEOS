@@ -43,6 +43,15 @@ func DateSetMake(values unsafe.Pointer, count int) (*Set, error) {
 	return SetFromPointer(_r0.Pointer()), nil
 }
 
+// Origins is MEOS dateset_origins.
+func (x *DateSet) Origins(zone string) (*Set, error) {
+	_r0, _err := functions.DatesetOrigins(functions.SetFromPointer(x.Pointer()), zone)
+	if _err != nil {
+		return nil, _err
+	}
+	return SetFromPointer(_r0.Pointer()), nil
+}
+
 // ToTstzset is MEOS dateset_to_tstzset.
 func (x *DateSet) ToTstzset() (*Set, error) {
 	_r0, _err := functions.DatesetToTstzset(functions.SetFromPointer(x.Pointer()))
@@ -91,9 +100,27 @@ func (x *DateSet) Values(count unsafe.Pointer) (unsafe.Pointer, error) {
 	return _r0, nil
 }
 
+// Scale is MEOS dateset_scale.
+func (x *DateSet) Scale(width int) (*Set, error) {
+	_r0, _err := functions.DatesetScale(functions.SetFromPointer(x.Pointer()), width)
+	if _err != nil {
+		return nil, _err
+	}
+	return SetFromPointer(_r0.Pointer()), nil
+}
+
 // ShiftScale is MEOS dateset_shift_scale.
-func (x *DateSet) ShiftScale(shift int, width int, hasshift bool, haswidth bool) (*Set, error) {
-	_r0, _err := functions.DatesetShiftScale(functions.SetFromPointer(x.Pointer()), shift, width, hasshift, haswidth)
+func (x *DateSet) ShiftScale(shift int, width int) (*Set, error) {
+	_r0, _err := functions.DatesetShiftScale(functions.SetFromPointer(x.Pointer()), shift, width)
+	if _err != nil {
+		return nil, _err
+	}
+	return SetFromPointer(_r0.Pointer()), nil
+}
+
+// Shift is MEOS dateset_shift.
+func (x *DateSet) Shift(shift int) (*Set, error) {
+	_r0, _err := functions.DatesetShift(functions.SetFromPointer(x.Pointer()), shift)
 	if _err != nil {
 		return nil, _err
 	}

@@ -72,7 +72,15 @@ func (g_fs FloatSet) Elements() []float64 {
 }
 
 func (g_fs FloatSet) ShiftScale(d float64, w float64) FloatSet {
-	modified := C.floatset_shift_scale(g_fs._inner, C.double(d), C.double(w), C._Bool(d != 0), C._Bool(w != 0))
+	var modified *C.Set
+	switch {
+	case d != 0 && w != 0:
+		modified = C.floatset_shift_scale(g_fs._inner, C.double(d), C.double(w))
+	case w != 0:
+		modified = C.floatset_scale(g_fs._inner, C.double(w))
+	default:
+		modified = C.floatset_shift(g_fs._inner, C.double(d))
+	}
 	return FloatSet{_inner: modified}
 }
 

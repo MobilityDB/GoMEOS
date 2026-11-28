@@ -79,9 +79,27 @@ func (x *DateSpan) Upper() (int32, error) {
 	return _r0, nil
 }
 
+// Scale is MEOS datespan_scale.
+func (x *DateSpan) Scale(width int) (*Span, error) {
+	_r0, _err := functions.DatespanScale(functions.SpanFromPointer(x.Pointer()), width)
+	if _err != nil {
+		return nil, _err
+	}
+	return SpanFromPointer(_r0.Pointer()), nil
+}
+
 // ShiftScale is MEOS datespan_shift_scale.
-func (x *DateSpan) ShiftScale(shift int, width int, hasshift bool, haswidth bool) (*Span, error) {
-	_r0, _err := functions.DatespanShiftScale(functions.SpanFromPointer(x.Pointer()), shift, width, hasshift, haswidth)
+func (x *DateSpan) ShiftScale(shift int, width int) (*Span, error) {
+	_r0, _err := functions.DatespanShiftScale(functions.SpanFromPointer(x.Pointer()), shift, width)
+	if _err != nil {
+		return nil, _err
+	}
+	return SpanFromPointer(_r0.Pointer()), nil
+}
+
+// Shift is MEOS datespan_shift.
+func (x *DateSpan) Shift(shift int) (*Span, error) {
+	_r0, _err := functions.DatespanShift(functions.SpanFromPointer(x.Pointer()), shift)
 	if _err != nil {
 		return nil, _err
 	}

@@ -168,6 +168,28 @@ func CbufferAsText(cb *Cbuffer, maxdd int) (_r0 string, _err error) {
 }
 
 
+// CbufferarrAsEWKT wraps MEOS C function cbufferarr_as_ewkt.
+func CbufferarrAsEWKT(cbarr unsafe.Pointer, count int, maxdd int) (_r0 unsafe.Pointer, _err error) {
+	C.meos_errno_reset()
+	_cret := C.cbufferarr_as_ewkt((**C.Cbuffer)(unsafe.Pointer(cbarr)), C.int(count), C.int(maxdd))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return unsafe.Pointer(_cret), nil
+}
+
+
+// CbufferarrAsText wraps MEOS C function cbufferarr_as_text.
+func CbufferarrAsText(cbarr unsafe.Pointer, count int, maxdd int) (_r0 unsafe.Pointer, _err error) {
+	C.meos_errno_reset()
+	_cret := C.cbufferarr_as_text((**C.Cbuffer)(unsafe.Pointer(cbarr)), C.int(count), C.int(maxdd))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return unsafe.Pointer(_cret), nil
+}
+
+
 // CbufferAsWKB wraps MEOS C function cbuffer_as_wkb.
 func CbufferAsWKB(cb *Cbuffer, variant uint8, size_out unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -950,6 +972,17 @@ func TcbufferRadius(temp *Temporal) (_r0 *Set, _err error) {
 		return
 	}
 	return &Set{_inner: _cret}, nil
+}
+
+
+// TcbufferSpaceTimeVolume wraps MEOS C function tcbuffer_space_time_volume.
+func TcbufferSpaceTimeVolume(temp *Temporal) (_r0 float64, _err error) {
+	C.meos_errno_reset()
+	_cret := C.tcbuffer_space_time_volume(temp._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return float64(_cret), nil
 }
 
 

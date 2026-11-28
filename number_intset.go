@@ -73,7 +73,15 @@ func (g_is IntSet) Elements() []int {
 }
 
 func (g_is IntSet) ShiftScale(d int, w int) IntSet {
-	modified := C.intset_shift_scale(g_is._inner, C.int(d), C.int(w), C._Bool(d != 0), C._Bool(w != 0))
+	var modified *C.Set
+	switch {
+	case d != 0 && w != 0:
+		modified = C.intset_shift_scale(g_is._inner, C.int(d), C.int(w))
+	case w != 0:
+		modified = C.intset_scale(g_is._inner, C.int(w))
+	default:
+		modified = C.intset_shift(g_is._inner, C.int(d))
+	}
 	return IntSet{_inner: modified}
 }
 

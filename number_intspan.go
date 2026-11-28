@@ -62,7 +62,15 @@ func (g_is *IntSpan) Width() float32 {
 }
 
 func (g_is *IntSpan) ShiftScale(d int, w int) IntSpan {
-	modified := C.intspan_shift_scale(g_is._inner, C.int(d), C.int(w), C._Bool(d != 0), C._Bool(w != 0))
+	var modified *C.Span
+	switch {
+	case d != 0 && w != 0:
+		modified = C.intspan_shift_scale(g_is._inner, C.int(d), C.int(w))
+	case w != 0:
+		modified = C.intspan_scale(g_is._inner, C.int(w))
+	default:
+		modified = C.intspan_shift(g_is._inner, C.int(d))
+	}
 	return IntSpan{_inner: modified}
 }
 
