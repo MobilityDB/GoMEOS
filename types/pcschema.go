@@ -38,7 +38,7 @@ func PcschemaRegister(pcid uint32, schema *Pcschema) error {
 }
 
 // PcschemaFromDims is MEOS meos_pc_schema_from_dims.
-func PcschemaFromDims(pcid uint32, srid int32, compression string, dims unsafe.Pointer, ndims int) (*Pcschema, error) {
+func PcschemaFromDims(pcid uint32, srid int32, compression *string, dims unsafe.Pointer, ndims int) (*Pcschema, error) {
 	_r0, _err := functions.MeosPcSchemaFromDims(pcid, srid, compression, dims, ndims)
 	if _err != nil {
 		return nil, _err

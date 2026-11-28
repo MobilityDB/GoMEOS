@@ -304,3 +304,13 @@ func (x *RaQuet) Gt(rq2 *RaQuet) (bool, error) {
 	}
 	return _r0, nil
 }
+
+// Sortkey is MEOS raquet_sortkey.
+func (x *RaQuet) Sortkey() ([]byte, error) {
+	var _size uint64
+	_r0, _err := functions.RaquetSortkey(x.Pointer(), unsafe.Pointer(&_size))
+	if _err != nil {
+		return nil, _err
+	}
+	return functions.TakeBytes(_r0, _size), nil
+}

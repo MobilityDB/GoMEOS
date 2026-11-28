@@ -63,6 +63,15 @@ func (x *TGeo) EndValue() (*Geo, error) {
 	return GeoFromPointer(_r0.Pointer()), nil
 }
 
+// SpaceTimeVolume is MEOS tgeo_space_time_volume.
+func (x *TGeo) SpaceTimeVolume(spheroid bool) (float64, error) {
+	_r0, _err := functions.TgeoSpaceTimeVolume(functions.TemporalFromPointer(x.Pointer()), spheroid)
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
 // StartValue is MEOS tgeo_start_value.
 func (x *TGeo) StartValue() (*Geo, error) {
 	_r0, _err := functions.TgeoStartValue(functions.TemporalFromPointer(x.Pointer()))

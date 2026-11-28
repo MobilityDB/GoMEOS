@@ -142,9 +142,27 @@ func (x *FloatSpan) Round(maxdd int) (*Span, error) {
 	return SpanFromPointer(_r0.Pointer()), nil
 }
 
+// Scale is MEOS floatspan_scale.
+func (x *FloatSpan) Scale(width float64) (*Span, error) {
+	_r0, _err := functions.FloatspanScale(functions.SpanFromPointer(x.Pointer()), width)
+	if _err != nil {
+		return nil, _err
+	}
+	return SpanFromPointer(_r0.Pointer()), nil
+}
+
 // ShiftScale is MEOS floatspan_shift_scale.
-func (x *FloatSpan) ShiftScale(shift float64, width float64, hasshift bool, haswidth bool) (*Span, error) {
-	_r0, _err := functions.FloatspanShiftScale(functions.SpanFromPointer(x.Pointer()), shift, width, hasshift, haswidth)
+func (x *FloatSpan) ShiftScale(shift float64, width float64) (*Span, error) {
+	_r0, _err := functions.FloatspanShiftScale(functions.SpanFromPointer(x.Pointer()), shift, width)
+	if _err != nil {
+		return nil, _err
+	}
+	return SpanFromPointer(_r0.Pointer()), nil
+}
+
+// Shift is MEOS floatspan_shift.
+func (x *FloatSpan) Shift(shift float64) (*Span, error) {
+	_r0, _err := functions.FloatspanShift(functions.SpanFromPointer(x.Pointer()), shift)
 	if _err != nil {
 		return nil, _err
 	}

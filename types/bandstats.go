@@ -91,3 +91,39 @@ func (x *BandStats) Max() (float64, bool, error) {
 	}
 	return _value, true, nil
 }
+
+// BandStatsFromText is the portable fromText of MEOS bandstats_in.
+func BandStatsFromText(str string) (*BandStats, error) {
+	_r0, _err := functions.BandstatsIn(str)
+	if _err != nil {
+		return nil, _err
+	}
+	return BandStatsFromPointer(_r0), nil
+}
+
+// AsText is the portable asText of MEOS bandstats_out.
+func (x *BandStats) AsText() (string, error) {
+	_r0, _err := functions.BandstatsOut(x.Pointer())
+	if _err != nil {
+		return "", _err
+	}
+	return _r0, nil
+}
+
+// Copy is MEOS bandstats_copy.
+func (x *BandStats) Copy() (*BandStats, error) {
+	_r0, _err := functions.BandstatsCopy(x.Pointer())
+	if _err != nil {
+		return nil, _err
+	}
+	return BandStatsFromPointer(_r0), nil
+}
+
+// String is the text MEOS writes this value as, MEOS bandstats_out.
+func (x *BandStats) String() string {
+	s, err := x.AsText()
+	if err != nil {
+		return "%!s(MEOS error: " + err.Error() + ")"
+	}
+	return s
+}

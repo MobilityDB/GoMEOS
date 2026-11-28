@@ -160,6 +160,15 @@ func (x *TRGeometry) Roll() (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
+// SpaceTimeVolume is MEOS trgeometry_space_time_volume.
+func (x *TRGeometry) SpaceTimeVolume() (float64, error) {
+	_r0, _err := functions.TrgeometrySpaceTimeVolume(functions.TemporalFromPointer(x.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
 // StartValue is MEOS trgeometry_start_value.
 func (x *TRGeometry) StartValue() (*Geo, error) {
 	_r0, _err := functions.TrgeometryStartValue(functions.TemporalFromPointer(x.Pointer()))

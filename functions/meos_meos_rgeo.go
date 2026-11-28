@@ -346,6 +346,17 @@ func TrgeometryRoll(temp *Temporal) (_r0 *Temporal, _err error) {
 }
 
 
+// TrgeometrySpaceTimeVolume wraps MEOS C function trgeometry_space_time_volume.
+func TrgeometrySpaceTimeVolume(temp *Temporal) (_r0 float64, _err error) {
+	C.meos_errno_reset()
+	_cret := C.trgeometry_space_time_volume(temp._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return float64(_cret), nil
+}
+
+
 // TrgeometryStartValue wraps MEOS C function trgeometry_start_value.
 func TrgeometryStartValue(temp *Temporal) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()

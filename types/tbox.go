@@ -306,18 +306,54 @@ func (x *TBox) Round(maxdd int) (*TBox, error) {
 	return TBoxFromPointer(_r0.Pointer()), nil
 }
 
-// ShiftScaleFloat is MEOS tfloatbox_shift_scale.
-func (x *TBox) ShiftScaleFloat(shift float64, width float64, hasshift bool, haswidth bool) (*TBox, error) {
-	_r0, _err := functions.TfloatboxShiftScale(functions.TBoxFromPointer(x.Pointer()), shift, width, hasshift, haswidth)
+// ScaleValueFloat is MEOS tfloatbox_scale_value.
+func (x *TBox) ScaleValueFloat(width float64) (*TBox, error) {
+	_r0, _err := functions.TfloatboxScaleValue(functions.TBoxFromPointer(x.Pointer()), width)
 	if _err != nil {
 		return nil, _err
 	}
 	return TBoxFromPointer(_r0.Pointer()), nil
 }
 
-// ShiftScaleInt is MEOS tintbox_shift_scale.
-func (x *TBox) ShiftScaleInt(shift int, width int, hasshift bool, haswidth bool) (*TBox, error) {
-	_r0, _err := functions.TintboxShiftScale(functions.TBoxFromPointer(x.Pointer()), shift, width, hasshift, haswidth)
+// ShiftScaleValueFloat is MEOS tfloatbox_shift_scale_value.
+func (x *TBox) ShiftScaleValueFloat(shift float64, width float64) (*TBox, error) {
+	_r0, _err := functions.TfloatboxShiftScaleValue(functions.TBoxFromPointer(x.Pointer()), shift, width)
+	if _err != nil {
+		return nil, _err
+	}
+	return TBoxFromPointer(_r0.Pointer()), nil
+}
+
+// ShiftValueFloat is MEOS tfloatbox_shift_value.
+func (x *TBox) ShiftValueFloat(shift float64) (*TBox, error) {
+	_r0, _err := functions.TfloatboxShiftValue(functions.TBoxFromPointer(x.Pointer()), shift)
+	if _err != nil {
+		return nil, _err
+	}
+	return TBoxFromPointer(_r0.Pointer()), nil
+}
+
+// ScaleValueInt is MEOS tintbox_scale_value.
+func (x *TBox) ScaleValueInt(width int) (*TBox, error) {
+	_r0, _err := functions.TintboxScaleValue(functions.TBoxFromPointer(x.Pointer()), width)
+	if _err != nil {
+		return nil, _err
+	}
+	return TBoxFromPointer(_r0.Pointer()), nil
+}
+
+// ShiftScaleValueInt is MEOS tintbox_shift_scale_value.
+func (x *TBox) ShiftScaleValueInt(shift int, width int) (*TBox, error) {
+	_r0, _err := functions.TintboxShiftScaleValue(functions.TBoxFromPointer(x.Pointer()), shift, width)
+	if _err != nil {
+		return nil, _err
+	}
+	return TBoxFromPointer(_r0.Pointer()), nil
+}
+
+// ShiftValueInt is MEOS tintbox_shift_value.
+func (x *TBox) ShiftValueInt(shift int) (*TBox, error) {
+	_r0, _err := functions.TintboxShiftValue(functions.TBoxFromPointer(x.Pointer()), shift)
 	if _err != nil {
 		return nil, _err
 	}
@@ -360,9 +396,27 @@ func (x *TBox) ExpandBigint(i int64) (*TBox, error) {
 	return TBoxFromPointer(_r0.Pointer()), nil
 }
 
-// ShiftScaleBigint is MEOS tbigintbox_shift_scale.
-func (x *TBox) ShiftScaleBigint(shift int64, width int64, hasshift bool, haswidth bool) (*TBox, error) {
-	_r0, _err := functions.TbigintboxShiftScale(functions.TBoxFromPointer(x.Pointer()), shift, width, hasshift, haswidth)
+// ScaleValueBigint is MEOS tbigintbox_scale_value.
+func (x *TBox) ScaleValueBigint(width int64) (*TBox, error) {
+	_r0, _err := functions.TbigintboxScaleValue(functions.TBoxFromPointer(x.Pointer()), width)
+	if _err != nil {
+		return nil, _err
+	}
+	return TBoxFromPointer(_r0.Pointer()), nil
+}
+
+// ShiftScaleValueBigint is MEOS tbigintbox_shift_scale_value.
+func (x *TBox) ShiftScaleValueBigint(shift int64, width int64) (*TBox, error) {
+	_r0, _err := functions.TbigintboxShiftScaleValue(functions.TBoxFromPointer(x.Pointer()), shift, width)
+	if _err != nil {
+		return nil, _err
+	}
+	return TBoxFromPointer(_r0.Pointer()), nil
+}
+
+// ShiftValueBigint is MEOS tbigintbox_shift_value.
+func (x *TBox) ShiftValueBigint(shift int64) (*TBox, error) {
+	_r0, _err := functions.TbigintboxShiftValue(functions.TBoxFromPointer(x.Pointer()), shift)
 	if _err != nil {
 		return nil, _err
 	}

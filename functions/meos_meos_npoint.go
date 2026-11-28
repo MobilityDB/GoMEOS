@@ -168,6 +168,28 @@ func NpointAsText(np *Npoint, maxdd int) (_r0 string, _err error) {
 }
 
 
+// NpointarrAsEWKT wraps MEOS C function npointarr_as_ewkt.
+func NpointarrAsEWKT(nparr unsafe.Pointer, count int, maxdd int) (_r0 unsafe.Pointer, _err error) {
+	C.meos_errno_reset()
+	_cret := C.npointarr_as_ewkt((**C.Npoint)(unsafe.Pointer(nparr)), C.int(count), C.int(maxdd))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return unsafe.Pointer(_cret), nil
+}
+
+
+// NpointarrAsText wraps MEOS C function npointarr_as_text.
+func NpointarrAsText(nparr unsafe.Pointer, count int, maxdd int) (_r0 unsafe.Pointer, _err error) {
+	C.meos_errno_reset()
+	_cret := C.npointarr_as_text((**C.Npoint)(unsafe.Pointer(nparr)), C.int(count), C.int(maxdd))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return unsafe.Pointer(_cret), nil
+}
+
+
 // NpointAsWKB wraps MEOS C function npoint_as_wkb.
 func NpointAsWKB(np *Npoint, variant uint8, size_out unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -834,6 +856,17 @@ func NsegmentNe(ns1 *Nsegment, ns2 *Nsegment) (_r0 bool, _err error) {
 		return
 	}
 	return bool(_cret), nil
+}
+
+
+// NsegmentSortkey wraps MEOS C function nsegment_sortkey.
+func NsegmentSortkey(ns *Nsegment, size unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
+	C.meos_errno_reset()
+	_cret := C.nsegment_sortkey(ns._inner, (*C.size_t)(unsafe.Pointer(size)))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return unsafe.Pointer(_cret), nil
 }
 
 

@@ -97,6 +97,42 @@ func (x *TPCPoint) Value() (*PCPoint, error) {
 	return PCPointFromPointer(_r0.Pointer()), nil
 }
 
+// GetX is MEOS tpcpoint_get_x.
+func (x *TPCPoint) GetX() (*Temporal, error) {
+	_r0, _err := functions.TpcpointGetX(functions.TemporalFromPointer(x.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// GetY is MEOS tpcpoint_get_y.
+func (x *TPCPoint) GetY() (*Temporal, error) {
+	_r0, _err := functions.TpcpointGetY(functions.TemporalFromPointer(x.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// GetZ is MEOS tpcpoint_get_z.
+func (x *TPCPoint) GetZ() (*Temporal, error) {
+	_r0, _err := functions.TpcpointGetZ(functions.TemporalFromPointer(x.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// GetDim is MEOS tpcpoint_get_dim.
+func (x *TPCPoint) GetDim(name string) (*Temporal, error) {
+	_r0, _err := functions.TpcpointGetDim(functions.TemporalFromPointer(x.Pointer()), name)
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
 // ValueN is MEOS tpcpoint_value_n.
 func (x *TPCPoint) ValueN(n int) (*PCPoint, bool, error) {
 	_found, _value, _err := functions.TpcpointValueN(functions.TemporalFromPointer(x.Pointer()), n)

@@ -263,6 +263,16 @@ func (x *NSegment) Ne(ns2 *NSegment) (bool, error) {
 	return _r0, nil
 }
 
+// Sortkey is MEOS nsegment_sortkey.
+func (x *NSegment) Sortkey() ([]byte, error) {
+	var _size uint64
+	_r0, _err := functions.NsegmentSortkey(functions.NsegmentFromPointer(x.Pointer()), unsafe.Pointer(&_size))
+	if _err != nil {
+		return nil, _err
+	}
+	return functions.TakeBytes(_r0, _size), nil
+}
+
 // NSegmentFromEWKB is the portable fromEWKB of MEOS nsegment_from_wkb.
 func NSegmentFromEWKB(wkb []byte) (*NSegment, error) {
 	return NSegmentFromWKB(wkb)

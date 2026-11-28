@@ -70,9 +70,27 @@ func (x *IntSpanSet) Width(boundspan bool) (int, error) {
 	return _r0, nil
 }
 
+// Scale is MEOS intspanset_scale.
+func (x *IntSpanSet) Scale(width int) (*SpanSet, error) {
+	_r0, _err := functions.IntspansetScale(functions.SpanSetFromPointer(x.Pointer()), width)
+	if _err != nil {
+		return nil, _err
+	}
+	return SpanSetFromPointer(_r0.Pointer()), nil
+}
+
 // ShiftScale is MEOS intspanset_shift_scale.
-func (x *IntSpanSet) ShiftScale(shift int, width int, hasshift bool, haswidth bool) (*SpanSet, error) {
-	_r0, _err := functions.IntspansetShiftScale(functions.SpanSetFromPointer(x.Pointer()), shift, width, hasshift, haswidth)
+func (x *IntSpanSet) ShiftScale(shift int, width int) (*SpanSet, error) {
+	_r0, _err := functions.IntspansetShiftScale(functions.SpanSetFromPointer(x.Pointer()), shift, width)
+	if _err != nil {
+		return nil, _err
+	}
+	return SpanSetFromPointer(_r0.Pointer()), nil
+}
+
+// Shift is MEOS intspanset_shift.
+func (x *IntSpanSet) Shift(shift int) (*SpanSet, error) {
+	_r0, _err := functions.IntspansetShift(functions.SpanSetFromPointer(x.Pointer()), shift)
 	if _err != nil {
 		return nil, _err
 	}

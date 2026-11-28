@@ -88,6 +88,15 @@ func (x *TCBuffer) Radius() (*Set, error) {
 	return SetFromPointer(_r0.Pointer()), nil
 }
 
+// SpaceTimeVolume is MEOS tcbuffer_space_time_volume.
+func (x *TCBuffer) SpaceTimeVolume() (float64, error) {
+	_r0, _err := functions.TcbufferSpaceTimeVolume(functions.TemporalFromPointer(x.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
 // TraversedArea is MEOS tcbuffer_traversed_area.
 func (x *TCBuffer) TraversedArea(unary_union bool) (*Geo, error) {
 	_r0, _err := functions.TcbufferTraversedArea(functions.TemporalFromPointer(x.Pointer()), unary_union)

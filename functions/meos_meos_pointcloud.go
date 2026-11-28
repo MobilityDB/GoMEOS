@@ -336,9 +336,12 @@ func MeosPcSchemaRegister(pcid uint32, schema *PCSchema) (_err error) {
 
 
 // MeosPcSchemaFromDims wraps MEOS C function meos_pc_schema_from_dims.
-func MeosPcSchemaFromDims(pcid uint32, srid int32, compression string, dims unsafe.Pointer, ndims int) (_r0 *PCSchema, _err error) {
-	_c_compression := C.CString(compression)
-	defer C.free(unsafe.Pointer(_c_compression))
+func MeosPcSchemaFromDims(pcid uint32, srid int32, compression *string, dims unsafe.Pointer, ndims int) (_r0 *PCSchema, _err error) {
+	var _c_compression *C.char
+	if compression != nil {
+		_c_compression = C.CString(*compression)
+		defer C.free(unsafe.Pointer(_c_compression))
+	}
 	C.meos_errno_reset()
 	_cret := C.meos_pc_schema_from_dims(C.uint32_t(pcid), C.int32_t(srid), _c_compression, (*C.PCDimensionSpec)(unsafe.Pointer(dims)), C.int(ndims))
 	if _err = meosError(); _err != nil {
@@ -2281,6 +2284,52 @@ func TpcpointValue(temp *Temporal) (_r0 *Pcpoint, _err error) {
 		return
 	}
 	return &Pcpoint{_inner: _cret}, nil
+}
+
+
+// TpcpointGetX wraps MEOS C function tpcpoint_get_x.
+func TpcpointGetX(temp *Temporal) (_r0 *Temporal, _err error) {
+	C.meos_errno_reset()
+	_cret := C.tpcpoint_get_x(temp._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Temporal{_inner: _cret}, nil
+}
+
+
+// TpcpointGetY wraps MEOS C function tpcpoint_get_y.
+func TpcpointGetY(temp *Temporal) (_r0 *Temporal, _err error) {
+	C.meos_errno_reset()
+	_cret := C.tpcpoint_get_y(temp._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Temporal{_inner: _cret}, nil
+}
+
+
+// TpcpointGetZ wraps MEOS C function tpcpoint_get_z.
+func TpcpointGetZ(temp *Temporal) (_r0 *Temporal, _err error) {
+	C.meos_errno_reset()
+	_cret := C.tpcpoint_get_z(temp._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Temporal{_inner: _cret}, nil
+}
+
+
+// TpcpointGetDim wraps MEOS C function tpcpoint_get_dim.
+func TpcpointGetDim(temp *Temporal, name string) (_r0 *Temporal, _err error) {
+	_c_name := C.CString(name)
+	defer C.free(unsafe.Pointer(_c_name))
+	C.meos_errno_reset()
+	_cret := C.tpcpoint_get_dim(temp._inner, _c_name)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Temporal{_inner: _cret}, nil
 }
 
 

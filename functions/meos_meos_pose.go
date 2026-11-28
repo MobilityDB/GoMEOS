@@ -168,6 +168,28 @@ func PoseAsText(pose *Pose, maxdd int) (_r0 string, _err error) {
 }
 
 
+// PosearrAsEWKT wraps MEOS C function posearr_as_ewkt.
+func PosearrAsEWKT(posearr unsafe.Pointer, count int, maxdd int) (_r0 unsafe.Pointer, _err error) {
+	C.meos_errno_reset()
+	_cret := C.posearr_as_ewkt((**C.Pose)(unsafe.Pointer(posearr)), C.int(count), C.int(maxdd))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return unsafe.Pointer(_cret), nil
+}
+
+
+// PosearrAsText wraps MEOS C function posearr_as_text.
+func PosearrAsText(posearr unsafe.Pointer, count int, maxdd int) (_r0 unsafe.Pointer, _err error) {
+	C.meos_errno_reset()
+	_cret := C.posearr_as_text((**C.Pose)(unsafe.Pointer(posearr)), C.int(count), C.int(maxdd))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return unsafe.Pointer(_cret), nil
+}
+
+
 // PoseAsWKB wraps MEOS C function pose_as_wkb.
 func PoseAsWKB(pose *Pose, variant uint8, size_out unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -1933,6 +1955,28 @@ func PosechainAsText(pc unsafe.Pointer, maxdd int) (_r0 string, _err error) {
 	}
 	defer C.free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
+}
+
+
+// PosechainarrAsEWKT wraps MEOS C function posechainarr_as_ewkt.
+func PosechainarrAsEWKT(posechainarr unsafe.Pointer, count int, maxdd int) (_r0 unsafe.Pointer, _err error) {
+	C.meos_errno_reset()
+	_cret := C.posechainarr_as_ewkt((**C.struct_PoseChain)(unsafe.Pointer(posechainarr)), C.int(count), C.int(maxdd))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return unsafe.Pointer(_cret), nil
+}
+
+
+// PosechainarrAsText wraps MEOS C function posechainarr_as_text.
+func PosechainarrAsText(posechainarr unsafe.Pointer, count int, maxdd int) (_r0 unsafe.Pointer, _err error) {
+	C.meos_errno_reset()
+	_cret := C.posechainarr_as_text((**C.struct_PoseChain)(unsafe.Pointer(posechainarr)), C.int(count), C.int(maxdd))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return unsafe.Pointer(_cret), nil
 }
 
 

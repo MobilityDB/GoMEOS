@@ -195,6 +195,28 @@ func GeoAsEWKB(gs *Geom, endian *string, size unsafe.Pointer) (_r0 unsafe.Pointe
 }
 
 
+// GeoarrAsEWKT wraps MEOS C function geoarr_as_ewkt.
+func GeoarrAsEWKT(geoarr unsafe.Pointer, count int, precision int) (_r0 unsafe.Pointer, _err error) {
+	C.meos_errno_reset()
+	_cret := C.geoarr_as_ewkt((**C.GSERIALIZED)(unsafe.Pointer(geoarr)), C.int(count), C.int(precision))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return unsafe.Pointer(_cret), nil
+}
+
+
+// GeoarrAsText wraps MEOS C function geoarr_as_text.
+func GeoarrAsText(geoarr unsafe.Pointer, count int, precision int) (_r0 unsafe.Pointer, _err error) {
+	C.meos_errno_reset()
+	_cret := C.geoarr_as_text((**C.GSERIALIZED)(unsafe.Pointer(geoarr)), C.int(count), C.int(precision))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return unsafe.Pointer(_cret), nil
+}
+
+
 // GeoAsEWKT wraps MEOS C function geo_as_ewkt.
 func GeoAsEWKT(gs *Geom, precision int) (_r0 string, _err error) {
 	var _size C.size_t
@@ -2920,6 +2942,28 @@ func TspatialAsText(temp *Temporal, maxdd int) (_r0 string, _err error) {
 }
 
 
+// TspatialarrAsEWKT wraps MEOS C function tspatialarr_as_ewkt.
+func TspatialarrAsEWKT(temparr unsafe.Pointer, count int, maxdd int) (_r0 unsafe.Pointer, _err error) {
+	C.meos_errno_reset()
+	_cret := C.tspatialarr_as_ewkt((**C.Temporal)(unsafe.Pointer(temparr)), C.int(count), C.int(maxdd))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return unsafe.Pointer(_cret), nil
+}
+
+
+// TspatialarrAsText wraps MEOS C function tspatialarr_as_text.
+func TspatialarrAsText(temparr unsafe.Pointer, count int, maxdd int) (_r0 unsafe.Pointer, _err error) {
+	C.meos_errno_reset()
+	_cret := C.tspatialarr_as_text((**C.Temporal)(unsafe.Pointer(temparr)), C.int(count), C.int(maxdd))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return unsafe.Pointer(_cret), nil
+}
+
+
 // TgeoFromBaseTemp wraps MEOS C function tgeo_from_base_temp.
 func TgeoFromBaseTemp(gs *Geom, temp *Temporal) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -3285,6 +3329,17 @@ func TgeoEndValue(temp *Temporal) (_r0 *Geom, _err error) {
 }
 
 
+// TgeoSpaceTimeVolume wraps MEOS C function tgeo_space_time_volume.
+func TgeoSpaceTimeVolume(temp *Temporal, spheroid bool) (_r0 float64, _err error) {
+	C.meos_errno_reset()
+	_cret := C.tgeo_space_time_volume(temp._inner, C.bool(spheroid))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return float64(_cret), nil
+}
+
+
 // TgeoStartValue wraps MEOS C function tgeo_start_value.
 func TgeoStartValue(temp *Temporal) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
@@ -3439,6 +3494,17 @@ func TpointGetZ(temp *Temporal) (_r0 *Temporal, _err error) {
 		return
 	}
 	return &Temporal{_inner: _cret}, nil
+}
+
+
+// TpointCoords wraps MEOS C function tpoint_coords.
+func TpointCoords(temp *Temporal, ycoords unsafe.Pointer, zcoords unsafe.Pointer, times unsafe.Pointer, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
+	C.meos_errno_reset()
+	_cret := C.tpoint_coords(temp._inner, (**C.double)(unsafe.Pointer(ycoords)), (**C.double)(unsafe.Pointer(zcoords)), (**C.TimestampTz)(unsafe.Pointer(times)), (*C.int)(unsafe.Pointer(count)))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return unsafe.Pointer(_cret), nil
 }
 
 

@@ -130,6 +130,15 @@ func (x *TPoint) GetZ() (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
+// Coords is MEOS tpoint_coords.
+func (x *TPoint) Coords(ycoords unsafe.Pointer, zcoords unsafe.Pointer, times unsafe.Pointer, count unsafe.Pointer) (unsafe.Pointer, error) {
+	_r0, _err := functions.TpointCoords(functions.TemporalFromPointer(x.Pointer()), ycoords, zcoords, times, count)
+	if _err != nil {
+		return nil, _err
+	}
+	return _r0, nil
+}
+
 // IsSimple is MEOS tpoint_is_simple.
 func (x *TPoint) IsSimple() (bool, error) {
 	_r0, _err := functions.TpointIsSimple(functions.TemporalFromPointer(x.Pointer()))

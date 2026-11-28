@@ -127,9 +127,27 @@ func (x *FloatSet) Radians() (*Set, error) {
 	return SetFromPointer(_r0.Pointer()), nil
 }
 
+// Scale is MEOS floatset_scale.
+func (x *FloatSet) Scale(width float64) (*Set, error) {
+	_r0, _err := functions.FloatsetScale(functions.SetFromPointer(x.Pointer()), width)
+	if _err != nil {
+		return nil, _err
+	}
+	return SetFromPointer(_r0.Pointer()), nil
+}
+
 // ShiftScale is MEOS floatset_shift_scale.
-func (x *FloatSet) ShiftScale(shift float64, width float64, hasshift bool, haswidth bool) (*Set, error) {
-	_r0, _err := functions.FloatsetShiftScale(functions.SetFromPointer(x.Pointer()), shift, width, hasshift, haswidth)
+func (x *FloatSet) ShiftScale(shift float64, width float64) (*Set, error) {
+	_r0, _err := functions.FloatsetShiftScale(functions.SetFromPointer(x.Pointer()), shift, width)
+	if _err != nil {
+		return nil, _err
+	}
+	return SetFromPointer(_r0.Pointer()), nil
+}
+
+// Shift is MEOS floatset_shift.
+func (x *FloatSet) Shift(shift float64) (*Set, error) {
+	_r0, _err := functions.FloatsetShift(functions.SetFromPointer(x.Pointer()), shift)
 	if _err != nil {
 		return nil, _err
 	}

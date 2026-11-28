@@ -82,9 +82,27 @@ func (x *BigIntSet) Values(count unsafe.Pointer) (unsafe.Pointer, error) {
 	return _r0, nil
 }
 
+// Scale is MEOS bigintset_scale.
+func (x *BigIntSet) Scale(width int64) (*Set, error) {
+	_r0, _err := functions.BigintsetScale(functions.SetFromPointer(x.Pointer()), width)
+	if _err != nil {
+		return nil, _err
+	}
+	return SetFromPointer(_r0.Pointer()), nil
+}
+
 // ShiftScale is MEOS bigintset_shift_scale.
-func (x *BigIntSet) ShiftScale(shift int64, width int64, hasshift bool, haswidth bool) (*Set, error) {
-	_r0, _err := functions.BigintsetShiftScale(functions.SetFromPointer(x.Pointer()), shift, width, hasshift, haswidth)
+func (x *BigIntSet) ShiftScale(shift int64, width int64) (*Set, error) {
+	_r0, _err := functions.BigintsetShiftScale(functions.SetFromPointer(x.Pointer()), shift, width)
+	if _err != nil {
+		return nil, _err
+	}
+	return SetFromPointer(_r0.Pointer()), nil
+}
+
+// Shift is MEOS bigintset_shift.
+func (x *BigIntSet) Shift(shift int64) (*Set, error) {
+	_r0, _err := functions.BigintsetShift(functions.SetFromPointer(x.Pointer()), shift)
 	if _err != nil {
 		return nil, _err
 	}

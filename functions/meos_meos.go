@@ -1311,32 +1311,6 @@ func MeosFullVersion() (_r0 string, _err error) {
 }
 
 
-// MobilitydbVersion wraps MEOS C function mobilitydb_version.
-func MobilitydbVersion() (_r0 string, _err error) {
-	var _size C.size_t
-	C.meos_errno_reset()
-	_cret := C.mobilitydb_version(&_size)
-	if _err = meosError(); _err != nil {
-		return
-	}
-	defer C.free(unsafe.Pointer(_cret))
-	return takeString(_cret, _size), nil
-}
-
-
-// MobilitydbFullVersion wraps MEOS C function mobilitydb_full_version.
-func MobilitydbFullVersion() (_r0 string, _err error) {
-	var _size C.size_t
-	C.meos_errno_reset()
-	_cret := C.mobilitydb_full_version(&_size)
-	if _err = meosError(); _err != nil {
-		return
-	}
-	defer C.free(unsafe.Pointer(_cret))
-	return takeString(_cret, _size), nil
-}
-
-
 // BigintsetIn wraps MEOS C function bigintset_in.
 func BigintsetIn(str string) (_r0 *Set, _err error) {
 	_c_str := C.CString(str)
@@ -2003,6 +1977,19 @@ func DateToUnixDays(d int32) (_r0 int32, _err error) {
 }
 
 
+// DatesetOrigins wraps MEOS C function dateset_origins.
+func DatesetOrigins(s *Set, zone string) (_r0 *Set, _err error) {
+	_c_zone := C.cstring_to_text(C.CString(zone))
+	defer C.free(unsafe.Pointer(_c_zone))
+	C.meos_errno_reset()
+	_cret := C.dateset_origins(s._inner, _c_zone)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Set{_inner: _cret}, nil
+}
+
+
 // DatesetToTstzset wraps MEOS C function dateset_to_tstzset.
 func DatesetToTstzset(s *Set) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
@@ -2324,6 +2311,17 @@ func TimestamptzToSpanset(t int64) (_r0 *SpanSet, _err error) {
 }
 
 
+// TimestamptzToUnixMs wraps MEOS C function timestamptz_to_unix_ms.
+func TimestamptzToUnixMs(t int64) (_r0 int64, _err error) {
+	C.meos_errno_reset()
+	_cret := C.timestamptz_to_unix_ms(C.TimestampTz(t))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return int64(_cret), nil
+}
+
+
 // TimestamptzToUnixUs wraps MEOS C function timestamptz_to_unix_us.
 func TimestamptzToUnixUs(t int64) (_r0 int64, _err error) {
 	C.meos_errno_reset()
@@ -2376,6 +2374,17 @@ func UnixDaysToDate(days int32) (_r0 int32, _err error) {
 		return
 	}
 	return int32(_cret), nil
+}
+
+
+// UnixMsToTimestamptz wraps MEOS C function unix_ms_to_timestamptz.
+func UnixMsToTimestamptz(ms int64) (_r0 int64, _err error) {
+	C.meos_errno_reset()
+	_cret := C.unix_ms_to_timestamptz(C.int64_t(ms))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return int64(_cret), nil
 }
 
 
@@ -3322,10 +3331,10 @@ func TstzspansetUpper(ss *SpanSet) (_r0 int64, _err error) {
 }
 
 
-// BigintsetShiftScale wraps MEOS C function bigintset_shift_scale.
-func BigintsetShiftScale(s *Set, shift int64, width int64, hasshift bool, haswidth bool) (_r0 *Set, _err error) {
+// BigintsetScale wraps MEOS C function bigintset_scale.
+func BigintsetScale(s *Set, width int64) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
-	_cret := C.bigintset_shift_scale(s._inner, C.int64_t(shift), C.int64_t(width), C.bool(hasshift), C.bool(haswidth))
+	_cret := C.bigintset_scale(s._inner, C.int64_t(width))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -3333,10 +3342,32 @@ func BigintsetShiftScale(s *Set, shift int64, width int64, hasshift bool, haswid
 }
 
 
-// BigintspanShiftScale wraps MEOS C function bigintspan_shift_scale.
-func BigintspanShiftScale(s *Span, shift int64, width int64, hasshift bool, haswidth bool) (_r0 *Span, _err error) {
+// BigintsetShiftScale wraps MEOS C function bigintset_shift_scale.
+func BigintsetShiftScale(s *Set, shift int64, width int64) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
-	_cret := C.bigintspan_shift_scale(s._inner, C.int64_t(shift), C.int64_t(width), C.bool(hasshift), C.bool(haswidth))
+	_cret := C.bigintset_shift_scale(s._inner, C.int64_t(shift), C.int64_t(width))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Set{_inner: _cret}, nil
+}
+
+
+// BigintsetShift wraps MEOS C function bigintset_shift.
+func BigintsetShift(s *Set, shift int64) (_r0 *Set, _err error) {
+	C.meos_errno_reset()
+	_cret := C.bigintset_shift(s._inner, C.int64_t(shift))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Set{_inner: _cret}, nil
+}
+
+
+// BigintspanScale wraps MEOS C function bigintspan_scale.
+func BigintspanScale(s *Span, width int64) (_r0 *Span, _err error) {
+	C.meos_errno_reset()
+	_cret := C.bigintspan_scale(s._inner, C.int64_t(width))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -3344,10 +3375,32 @@ func BigintspanShiftScale(s *Span, shift int64, width int64, hasshift bool, hasw
 }
 
 
-// BigintspansetShiftScale wraps MEOS C function bigintspanset_shift_scale.
-func BigintspansetShiftScale(ss *SpanSet, shift int64, width int64, hasshift bool, haswidth bool) (_r0 *SpanSet, _err error) {
+// BigintspanShiftScale wraps MEOS C function bigintspan_shift_scale.
+func BigintspanShiftScale(s *Span, shift int64, width int64) (_r0 *Span, _err error) {
 	C.meos_errno_reset()
-	_cret := C.bigintspanset_shift_scale(ss._inner, C.int64_t(shift), C.int64_t(width), C.bool(hasshift), C.bool(haswidth))
+	_cret := C.bigintspan_shift_scale(s._inner, C.int64_t(shift), C.int64_t(width))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Span{_inner: _cret}, nil
+}
+
+
+// BigintspanShift wraps MEOS C function bigintspan_shift.
+func BigintspanShift(s *Span, shift int64) (_r0 *Span, _err error) {
+	C.meos_errno_reset()
+	_cret := C.bigintspan_shift(s._inner, C.int64_t(shift))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Span{_inner: _cret}, nil
+}
+
+
+// BigintspansetScale wraps MEOS C function bigintspanset_scale.
+func BigintspansetScale(ss *SpanSet, width int64) (_r0 *SpanSet, _err error) {
+	C.meos_errno_reset()
+	_cret := C.bigintspanset_scale(ss._inner, C.int64_t(width))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -3355,10 +3408,32 @@ func BigintspansetShiftScale(ss *SpanSet, shift int64, width int64, hasshift boo
 }
 
 
-// DatesetShiftScale wraps MEOS C function dateset_shift_scale.
-func DatesetShiftScale(s *Set, shift int, width int, hasshift bool, haswidth bool) (_r0 *Set, _err error) {
+// BigintspansetShiftScale wraps MEOS C function bigintspanset_shift_scale.
+func BigintspansetShiftScale(ss *SpanSet, shift int64, width int64) (_r0 *SpanSet, _err error) {
 	C.meos_errno_reset()
-	_cret := C.dateset_shift_scale(s._inner, C.int(shift), C.int(width), C.bool(hasshift), C.bool(haswidth))
+	_cret := C.bigintspanset_shift_scale(ss._inner, C.int64_t(shift), C.int64_t(width))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &SpanSet{_inner: _cret}, nil
+}
+
+
+// BigintspansetShift wraps MEOS C function bigintspanset_shift.
+func BigintspansetShift(ss *SpanSet, shift int64) (_r0 *SpanSet, _err error) {
+	C.meos_errno_reset()
+	_cret := C.bigintspanset_shift(ss._inner, C.int64_t(shift))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &SpanSet{_inner: _cret}, nil
+}
+
+
+// DatesetScale wraps MEOS C function dateset_scale.
+func DatesetScale(s *Set, width int) (_r0 *Set, _err error) {
+	C.meos_errno_reset()
+	_cret := C.dateset_scale(s._inner, C.int(width))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -3366,10 +3441,32 @@ func DatesetShiftScale(s *Set, shift int, width int, hasshift bool, haswidth boo
 }
 
 
-// DatespanShiftScale wraps MEOS C function datespan_shift_scale.
-func DatespanShiftScale(s *Span, shift int, width int, hasshift bool, haswidth bool) (_r0 *Span, _err error) {
+// DatesetShiftScale wraps MEOS C function dateset_shift_scale.
+func DatesetShiftScale(s *Set, shift int, width int) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
-	_cret := C.datespan_shift_scale(s._inner, C.int(shift), C.int(width), C.bool(hasshift), C.bool(haswidth))
+	_cret := C.dateset_shift_scale(s._inner, C.int(shift), C.int(width))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Set{_inner: _cret}, nil
+}
+
+
+// DatesetShift wraps MEOS C function dateset_shift.
+func DatesetShift(s *Set, shift int) (_r0 *Set, _err error) {
+	C.meos_errno_reset()
+	_cret := C.dateset_shift(s._inner, C.int(shift))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Set{_inner: _cret}, nil
+}
+
+
+// DatespanScale wraps MEOS C function datespan_scale.
+func DatespanScale(s *Span, width int) (_r0 *Span, _err error) {
+	C.meos_errno_reset()
+	_cret := C.datespan_scale(s._inner, C.int(width))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -3377,10 +3474,54 @@ func DatespanShiftScale(s *Span, shift int, width int, hasshift bool, haswidth b
 }
 
 
-// DatespansetShiftScale wraps MEOS C function datespanset_shift_scale.
-func DatespansetShiftScale(ss *SpanSet, shift int, width int, hasshift bool, haswidth bool) (_r0 *SpanSet, _err error) {
+// DatespanShiftScale wraps MEOS C function datespan_shift_scale.
+func DatespanShiftScale(s *Span, shift int, width int) (_r0 *Span, _err error) {
 	C.meos_errno_reset()
-	_cret := C.datespanset_shift_scale(ss._inner, C.int(shift), C.int(width), C.bool(hasshift), C.bool(haswidth))
+	_cret := C.datespan_shift_scale(s._inner, C.int(shift), C.int(width))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Span{_inner: _cret}, nil
+}
+
+
+// DatespanShift wraps MEOS C function datespan_shift.
+func DatespanShift(s *Span, shift int) (_r0 *Span, _err error) {
+	C.meos_errno_reset()
+	_cret := C.datespan_shift(s._inner, C.int(shift))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Span{_inner: _cret}, nil
+}
+
+
+// DatespansetScale wraps MEOS C function datespanset_scale.
+func DatespansetScale(ss *SpanSet, width int) (_r0 *SpanSet, _err error) {
+	C.meos_errno_reset()
+	_cret := C.datespanset_scale(ss._inner, C.int(width))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &SpanSet{_inner: _cret}, nil
+}
+
+
+// DatespansetShiftScale wraps MEOS C function datespanset_shift_scale.
+func DatespansetShiftScale(ss *SpanSet, shift int, width int) (_r0 *SpanSet, _err error) {
+	C.meos_errno_reset()
+	_cret := C.datespanset_shift_scale(ss._inner, C.int(shift), C.int(width))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &SpanSet{_inner: _cret}, nil
+}
+
+
+// DatespansetShift wraps MEOS C function datespanset_shift.
+func DatespansetShift(ss *SpanSet, shift int) (_r0 *SpanSet, _err error) {
+	C.meos_errno_reset()
+	_cret := C.datespanset_shift(ss._inner, C.int(shift))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -3432,10 +3573,32 @@ func FloatsetRadians(s *Set) (_r0 *Set, _err error) {
 }
 
 
-// FloatsetShiftScale wraps MEOS C function floatset_shift_scale.
-func FloatsetShiftScale(s *Set, shift float64, width float64, hasshift bool, haswidth bool) (_r0 *Set, _err error) {
+// FloatsetScale wraps MEOS C function floatset_scale.
+func FloatsetScale(s *Set, width float64) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
-	_cret := C.floatset_shift_scale(s._inner, C.double(shift), C.double(width), C.bool(hasshift), C.bool(haswidth))
+	_cret := C.floatset_scale(s._inner, C.double(width))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Set{_inner: _cret}, nil
+}
+
+
+// FloatsetShiftScale wraps MEOS C function floatset_shift_scale.
+func FloatsetShiftScale(s *Set, shift float64, width float64) (_r0 *Set, _err error) {
+	C.meos_errno_reset()
+	_cret := C.floatset_shift_scale(s._inner, C.double(shift), C.double(width))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Set{_inner: _cret}, nil
+}
+
+
+// FloatsetShift wraps MEOS C function floatset_shift.
+func FloatsetShift(s *Set, shift float64) (_r0 *Set, _err error) {
+	C.meos_errno_reset()
+	_cret := C.floatset_shift(s._inner, C.double(shift))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -3498,10 +3661,32 @@ func FloatspanRound(s *Span, maxdd int) (_r0 *Span, _err error) {
 }
 
 
-// FloatspanShiftScale wraps MEOS C function floatspan_shift_scale.
-func FloatspanShiftScale(s *Span, shift float64, width float64, hasshift bool, haswidth bool) (_r0 *Span, _err error) {
+// FloatspanScale wraps MEOS C function floatspan_scale.
+func FloatspanScale(s *Span, width float64) (_r0 *Span, _err error) {
 	C.meos_errno_reset()
-	_cret := C.floatspan_shift_scale(s._inner, C.double(shift), C.double(width), C.bool(hasshift), C.bool(haswidth))
+	_cret := C.floatspan_scale(s._inner, C.double(width))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Span{_inner: _cret}, nil
+}
+
+
+// FloatspanShiftScale wraps MEOS C function floatspan_shift_scale.
+func FloatspanShiftScale(s *Span, shift float64, width float64) (_r0 *Span, _err error) {
+	C.meos_errno_reset()
+	_cret := C.floatspan_shift_scale(s._inner, C.double(shift), C.double(width))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Span{_inner: _cret}, nil
+}
+
+
+// FloatspanShift wraps MEOS C function floatspan_shift.
+func FloatspanShift(s *Span, shift float64) (_r0 *Span, _err error) {
+	C.meos_errno_reset()
+	_cret := C.floatspan_shift(s._inner, C.double(shift))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -3564,10 +3749,10 @@ func FloatspansetRound(ss *SpanSet, maxdd int) (_r0 *SpanSet, _err error) {
 }
 
 
-// FloatspansetShiftScale wraps MEOS C function floatspanset_shift_scale.
-func FloatspansetShiftScale(ss *SpanSet, shift float64, width float64, hasshift bool, haswidth bool) (_r0 *SpanSet, _err error) {
+// FloatspansetScale wraps MEOS C function floatspanset_scale.
+func FloatspansetScale(ss *SpanSet, width float64) (_r0 *SpanSet, _err error) {
 	C.meos_errno_reset()
-	_cret := C.floatspanset_shift_scale(ss._inner, C.double(shift), C.double(width), C.bool(hasshift), C.bool(haswidth))
+	_cret := C.floatspanset_scale(ss._inner, C.double(width))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -3575,10 +3760,32 @@ func FloatspansetShiftScale(ss *SpanSet, shift float64, width float64, hasshift 
 }
 
 
-// IntsetShiftScale wraps MEOS C function intset_shift_scale.
-func IntsetShiftScale(s *Set, shift int, width int, hasshift bool, haswidth bool) (_r0 *Set, _err error) {
+// FloatspansetShiftScale wraps MEOS C function floatspanset_shift_scale.
+func FloatspansetShiftScale(ss *SpanSet, shift float64, width float64) (_r0 *SpanSet, _err error) {
 	C.meos_errno_reset()
-	_cret := C.intset_shift_scale(s._inner, C.int(shift), C.int(width), C.bool(hasshift), C.bool(haswidth))
+	_cret := C.floatspanset_shift_scale(ss._inner, C.double(shift), C.double(width))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &SpanSet{_inner: _cret}, nil
+}
+
+
+// FloatspansetShift wraps MEOS C function floatspanset_shift.
+func FloatspansetShift(ss *SpanSet, shift float64) (_r0 *SpanSet, _err error) {
+	C.meos_errno_reset()
+	_cret := C.floatspanset_shift(ss._inner, C.double(shift))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &SpanSet{_inner: _cret}, nil
+}
+
+
+// IntsetScale wraps MEOS C function intset_scale.
+func IntsetScale(s *Set, width int) (_r0 *Set, _err error) {
+	C.meos_errno_reset()
+	_cret := C.intset_scale(s._inner, C.int(width))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -3586,10 +3793,32 @@ func IntsetShiftScale(s *Set, shift int, width int, hasshift bool, haswidth bool
 }
 
 
-// IntspanShiftScale wraps MEOS C function intspan_shift_scale.
-func IntspanShiftScale(s *Span, shift int, width int, hasshift bool, haswidth bool) (_r0 *Span, _err error) {
+// IntsetShiftScale wraps MEOS C function intset_shift_scale.
+func IntsetShiftScale(s *Set, shift int, width int) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
-	_cret := C.intspan_shift_scale(s._inner, C.int(shift), C.int(width), C.bool(hasshift), C.bool(haswidth))
+	_cret := C.intset_shift_scale(s._inner, C.int(shift), C.int(width))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Set{_inner: _cret}, nil
+}
+
+
+// IntsetShift wraps MEOS C function intset_shift.
+func IntsetShift(s *Set, shift int) (_r0 *Set, _err error) {
+	C.meos_errno_reset()
+	_cret := C.intset_shift(s._inner, C.int(shift))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Set{_inner: _cret}, nil
+}
+
+
+// IntspanScale wraps MEOS C function intspan_scale.
+func IntspanScale(s *Span, width int) (_r0 *Span, _err error) {
+	C.meos_errno_reset()
+	_cret := C.intspan_scale(s._inner, C.int(width))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -3597,10 +3826,54 @@ func IntspanShiftScale(s *Span, shift int, width int, hasshift bool, haswidth bo
 }
 
 
-// IntspansetShiftScale wraps MEOS C function intspanset_shift_scale.
-func IntspansetShiftScale(ss *SpanSet, shift int, width int, hasshift bool, haswidth bool) (_r0 *SpanSet, _err error) {
+// IntspanShiftScale wraps MEOS C function intspan_shift_scale.
+func IntspanShiftScale(s *Span, shift int, width int) (_r0 *Span, _err error) {
 	C.meos_errno_reset()
-	_cret := C.intspanset_shift_scale(ss._inner, C.int(shift), C.int(width), C.bool(hasshift), C.bool(haswidth))
+	_cret := C.intspan_shift_scale(s._inner, C.int(shift), C.int(width))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Span{_inner: _cret}, nil
+}
+
+
+// IntspanShift wraps MEOS C function intspan_shift.
+func IntspanShift(s *Span, shift int) (_r0 *Span, _err error) {
+	C.meos_errno_reset()
+	_cret := C.intspan_shift(s._inner, C.int(shift))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Span{_inner: _cret}, nil
+}
+
+
+// IntspansetScale wraps MEOS C function intspanset_scale.
+func IntspansetScale(ss *SpanSet, width int) (_r0 *SpanSet, _err error) {
+	C.meos_errno_reset()
+	_cret := C.intspanset_scale(ss._inner, C.int(width))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &SpanSet{_inner: _cret}, nil
+}
+
+
+// IntspansetShiftScale wraps MEOS C function intspanset_shift_scale.
+func IntspansetShiftScale(ss *SpanSet, shift int, width int) (_r0 *SpanSet, _err error) {
+	C.meos_errno_reset()
+	_cret := C.intspanset_shift_scale(ss._inner, C.int(shift), C.int(width))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &SpanSet{_inner: _cret}, nil
+}
+
+
+// IntspansetShift wraps MEOS C function intspanset_shift.
+func IntspansetShift(ss *SpanSet, shift int) (_r0 *SpanSet, _err error) {
+	C.meos_errno_reset()
+	_cret := C.intspanset_shift(ss._inner, C.int(shift))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -9344,10 +9617,10 @@ func TBOXRound(box *TBox, maxdd int) (_r0 *TBox, _err error) {
 }
 
 
-// TfloatboxShiftScale wraps MEOS C function tfloatbox_shift_scale.
-func TfloatboxShiftScale(box *TBox, shift float64, width float64, hasshift bool, haswidth bool) (_r0 *TBox, _err error) {
+// TfloatboxScaleValue wraps MEOS C function tfloatbox_scale_value.
+func TfloatboxScaleValue(box *TBox, width float64) (_r0 *TBox, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tfloatbox_shift_scale(box._inner, C.double(shift), C.double(width), C.bool(hasshift), C.bool(haswidth))
+	_cret := C.tfloatbox_scale_value(box._inner, C.double(width))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -9355,10 +9628,54 @@ func TfloatboxShiftScale(box *TBox, shift float64, width float64, hasshift bool,
 }
 
 
-// TintboxShiftScale wraps MEOS C function tintbox_shift_scale.
-func TintboxShiftScale(box *TBox, shift int, width int, hasshift bool, haswidth bool) (_r0 *TBox, _err error) {
+// TfloatboxShiftScaleValue wraps MEOS C function tfloatbox_shift_scale_value.
+func TfloatboxShiftScaleValue(box *TBox, shift float64, width float64) (_r0 *TBox, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tintbox_shift_scale(box._inner, C.int(shift), C.int(width), C.bool(hasshift), C.bool(haswidth))
+	_cret := C.tfloatbox_shift_scale_value(box._inner, C.double(shift), C.double(width))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &TBox{_inner: _cret}, nil
+}
+
+
+// TfloatboxShiftValue wraps MEOS C function tfloatbox_shift_value.
+func TfloatboxShiftValue(box *TBox, shift float64) (_r0 *TBox, _err error) {
+	C.meos_errno_reset()
+	_cret := C.tfloatbox_shift_value(box._inner, C.double(shift))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &TBox{_inner: _cret}, nil
+}
+
+
+// TintboxScaleValue wraps MEOS C function tintbox_scale_value.
+func TintboxScaleValue(box *TBox, width int) (_r0 *TBox, _err error) {
+	C.meos_errno_reset()
+	_cret := C.tintbox_scale_value(box._inner, C.int(width))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &TBox{_inner: _cret}, nil
+}
+
+
+// TintboxShiftScaleValue wraps MEOS C function tintbox_shift_scale_value.
+func TintboxShiftScaleValue(box *TBox, shift int, width int) (_r0 *TBox, _err error) {
+	C.meos_errno_reset()
+	_cret := C.tintbox_shift_scale_value(box._inner, C.int(shift), C.int(width))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &TBox{_inner: _cret}, nil
+}
+
+
+// TintboxShiftValue wraps MEOS C function tintbox_shift_value.
+func TintboxShiftValue(box *TBox, shift int) (_r0 *TBox, _err error) {
+	C.meos_errno_reset()
+	_cret := C.tintbox_shift_value(box._inner, C.int(shift))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -9410,10 +9727,32 @@ func TbigintboxExpand(box *TBox, i int64) (_r0 *TBox, _err error) {
 }
 
 
-// TbigintboxShiftScale wraps MEOS C function tbigintbox_shift_scale.
-func TbigintboxShiftScale(box *TBox, shift int64, width int64, hasshift bool, haswidth bool) (_r0 *TBox, _err error) {
+// TbigintboxScaleValue wraps MEOS C function tbigintbox_scale_value.
+func TbigintboxScaleValue(box *TBox, width int64) (_r0 *TBox, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tbigintbox_shift_scale(box._inner, C.int64_t(shift), C.int64_t(width), C.bool(hasshift), C.bool(haswidth))
+	_cret := C.tbigintbox_scale_value(box._inner, C.int64_t(width))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &TBox{_inner: _cret}, nil
+}
+
+
+// TbigintboxShiftScaleValue wraps MEOS C function tbigintbox_shift_scale_value.
+func TbigintboxShiftScaleValue(box *TBox, shift int64, width int64) (_r0 *TBox, _err error) {
+	C.meos_errno_reset()
+	_cret := C.tbigintbox_shift_scale_value(box._inner, C.int64_t(shift), C.int64_t(width))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &TBox{_inner: _cret}, nil
+}
+
+
+// TbigintboxShiftValue wraps MEOS C function tbigintbox_shift_value.
+func TbigintboxShiftValue(box *TBox, shift int64) (_r0 *TBox, _err error) {
+	C.meos_errno_reset()
+	_cret := C.tbigintbox_shift_value(box._inner, C.int64_t(shift))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -10212,6 +10551,17 @@ func TemporalOut(temp *Temporal, maxdd int) (_r0 string, _err error) {
 	}
 	defer C.free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
+}
+
+
+// TemparrOut wraps MEOS C function temparr_out.
+func TemparrOut(temparr unsafe.Pointer, count int, maxdd int) (_r0 unsafe.Pointer, _err error) {
+	C.meos_errno_reset()
+	_cret := C.temparr_out((**C.Temporal)(unsafe.Pointer(temparr)), C.int(count), C.int(maxdd))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return unsafe.Pointer(_cret), nil
 }
 
 
@@ -11664,6 +12014,39 @@ func FloatRound(d float64, maxdd int) (_r0 float64, _err error) {
 func TemparrRound(temparr unsafe.Pointer, count int, maxdd int) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
 	_cret := C.temparr_round((**C.Temporal)(unsafe.Pointer(temparr)), C.int(count), C.int(maxdd))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return unsafe.Pointer(_cret), nil
+}
+
+
+// TemporalOccurrence wraps MEOS C function temporal_occurrence.
+func TemporalOccurrence(temp *Temporal, ref int64, origin int64) (_r0 *Temporal, _err error) {
+	C.meos_errno_reset()
+	_cret := C.temporal_occurrence(temp._inner, C.TimestampTz(ref), C.TimestampTz(origin))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Temporal{_inner: _cret}, nil
+}
+
+
+// TemporalOccurrenceOrigins wraps MEOS C function temporal_occurrence_origins.
+func TemporalOccurrenceOrigins(temp *Temporal, ref int64, origins *Set, s *Span) (_r0 *Set, _err error) {
+	C.meos_errno_reset()
+	_cret := C.temporal_occurrence_origins(temp._inner, C.TimestampTz(ref), origins._inner, s._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Set{_inner: _cret}, nil
+}
+
+
+// TemporalOccurrences wraps MEOS C function temporal_occurrences.
+func TemporalOccurrences(temp *Temporal, ref int64, origins *Set, s *Span, occ_origins unsafe.Pointer, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
+	C.meos_errno_reset()
+	_cret := C.temporal_occurrences(temp._inner, C.TimestampTz(ref), origins._inner, s._inner, (**C.TimestampTz)(unsafe.Pointer(occ_origins)), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
