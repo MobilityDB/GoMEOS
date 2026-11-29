@@ -34,7 +34,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import shutil
 import sys
 import re
 from collections import defaultdict
@@ -1074,10 +1073,15 @@ def main() -> int:
         sys.exit("objectgen: classes over types out of the object layer: "
                  + "; ".join(scoped))
 
+    # The files of the classes, so the file of a class the model no longer has leaves
+    # with the run that drops it, as #generate of tools/codegen.py clears the files of
+    # its headers; the package's tests and examples (*_test.go) are not generated, and
+    # stay
     out_dir = repo / PACKAGE
-    if out_dir.exists():
-        shutil.rmtree(out_dir)
-    out_dir.mkdir(parents=True)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for stale in out_dir.glob("*.go"):
+        if not stale.name.endswith("_test.go"):
+            stale.unlink()
     (out_dir / "meos.go").write_text(gen.base_file())
     # A parent before its children, so a class reaches the methods its ancestors
     # emit (#emit_class reads them for String and the portable forms).

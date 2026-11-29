@@ -1,4 +1,4 @@
-package gomeos
+package types_test
 
 // An aggregate of the catalog's `aggregates` is a function of the class of its
 // values, named after the class as every function of a class is: the

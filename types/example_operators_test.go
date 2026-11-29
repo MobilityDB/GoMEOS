@@ -1,4 +1,4 @@
-package gomeos
+package types_test
 
 // An operator the object model assigns a class is a method of it, named by its
 // ooName. Where MEOS answers the operator over several types of second operand,

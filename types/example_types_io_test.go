@@ -1,4 +1,4 @@
-package gomeos
+package types_test
 
 // Every generated type reads and writes each format the catalog gives it under
 // the portable name of the SQL function, <Class>From<Format> and As<Format>,
