@@ -118,7 +118,6 @@ func PcpointHexIn(str string) (_r0 *Pcpoint, _err error) {
 	return &Pcpoint{_inner: _cret}, nil
 }
 
-
 // PcpointHexOut wraps MEOS C function pcpoint_hex_out.
 func PcpointHexOut(pt *Pcpoint, maxdd int) (_r0 string, _err error) {
 	var _size C.size_t
@@ -130,7 +129,6 @@ func PcpointHexOut(pt *Pcpoint, maxdd int) (_r0 string, _err error) {
 	defer C.free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
-
 
 // PcpointAsHexwkb wraps MEOS C function pcpoint_as_hexwkb.
 func PcpointAsHexwkb(pt *Pcpoint, variant uint8) (_r0 string, _err error) {
@@ -144,7 +142,6 @@ func PcpointAsHexwkb(pt *Pcpoint, variant uint8) (_r0 string, _err error) {
 	return takeString(_cret, _size), nil
 }
 
-
 // PcpointAsWKB wraps MEOS C function pcpoint_as_wkb.
 func PcpointAsWKB(pt *Pcpoint, variant uint8, size_out unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -154,7 +151,6 @@ func PcpointAsWKB(pt *Pcpoint, variant uint8, size_out unsafe.Pointer) (_r0 unsa
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // PcpointFromHexwkb wraps MEOS C function pcpoint_from_hexwkb.
 func PcpointFromHexwkb(hexwkb string) (_r0 *Pcpoint, _err error) {
@@ -168,7 +164,6 @@ func PcpointFromHexwkb(hexwkb string) (_r0 *Pcpoint, _err error) {
 	return &Pcpoint{_inner: _cret}, nil
 }
 
-
 // PcpointFromWKB wraps MEOS C function pcpoint_from_wkb.
 func PcpointFromWKB(wkb unsafe.Pointer, size uint) (_r0 *Pcpoint, _err error) {
 	C.meos_errno_reset()
@@ -178,7 +173,6 @@ func PcpointFromWKB(wkb unsafe.Pointer, size uint) (_r0 *Pcpoint, _err error) {
 	}
 	return &Pcpoint{_inner: _cret}, nil
 }
-
 
 // PcpointMake wraps MEOS C function pcpoint_make.
 func PcpointMake(pcid uint32, values unsafe.Pointer, count int) (_r0 *Pcpoint, _err error) {
@@ -190,7 +184,6 @@ func PcpointMake(pcid uint32, values unsafe.Pointer, count int) (_r0 *Pcpoint, _
 	return &Pcpoint{_inner: _cret}, nil
 }
 
-
 // PcpointCopy wraps MEOS C function pcpoint_copy.
 func PcpointCopy(pt *Pcpoint) (_r0 *Pcpoint, _err error) {
 	C.meos_errno_reset()
@@ -200,7 +193,6 @@ func PcpointCopy(pt *Pcpoint) (_r0 *Pcpoint, _err error) {
 	}
 	return &Pcpoint{_inner: _cret}, nil
 }
-
 
 // PcpointGetPcid wraps MEOS C function pcpoint_get_pcid.
 func PcpointGetPcid(pt *Pcpoint) (_r0 uint32, _err error) {
@@ -212,7 +204,6 @@ func PcpointGetPcid(pt *Pcpoint) (_r0 uint32, _err error) {
 	return uint32(_cret), nil
 }
 
-
 // PcpointHash wraps MEOS C function pcpoint_hash.
 func PcpointHash(pt *Pcpoint) (_r0 uint32, _err error) {
 	C.meos_errno_reset()
@@ -222,7 +213,6 @@ func PcpointHash(pt *Pcpoint) (_r0 uint32, _err error) {
 	}
 	return uint32(_cret), nil
 }
-
 
 // PcpointHashExtended wraps MEOS C function pcpoint_hash_extended.
 func PcpointHashExtended(pt *Pcpoint, seed uint64) (_r0 uint64, _err error) {
@@ -234,7 +224,6 @@ func PcpointHashExtended(pt *Pcpoint, seed uint64) (_r0 uint64, _err error) {
 	return uint64(_cret), nil
 }
 
-
 // PcpointMemSize wraps MEOS C function pcpoint_mem_size.
 func PcpointMemSize(pt *Pcpoint) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -244,7 +233,6 @@ func PcpointMemSize(pt *Pcpoint) (_r0 int, _err error) {
 	}
 	return int(_cret), nil
 }
-
 
 // PcpointGetX wraps MEOS C function pcpoint_get_x.
 func PcpointGetX(pt *Pcpoint, out unsafe.Pointer) (_r0 bool, _err error) {
@@ -256,7 +244,6 @@ func PcpointGetX(pt *Pcpoint, out unsafe.Pointer) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // PcpointGetY wraps MEOS C function pcpoint_get_y.
 func PcpointGetY(pt *Pcpoint, out unsafe.Pointer) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -267,7 +254,6 @@ func PcpointGetY(pt *Pcpoint, out unsafe.Pointer) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // PcpointGetZ wraps MEOS C function pcpoint_get_z.
 func PcpointGetZ(pt *Pcpoint, out unsafe.Pointer) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -277,7 +263,6 @@ func PcpointGetZ(pt *Pcpoint, out unsafe.Pointer) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // PcpointGetDim wraps MEOS C function pcpoint_get_dim.
 func PcpointGetDim(pt *Pcpoint, name string, out unsafe.Pointer) (_r0 bool, _err error) {
@@ -291,7 +276,6 @@ func PcpointGetDim(pt *Pcpoint, name string, out unsafe.Pointer) (_r0 bool, _err
 	return bool(_cret), nil
 }
 
-
 // PcpointToTpcbox wraps MEOS C function pcpoint_to_tpcbox.
 func PcpointToTpcbox(pt *Pcpoint) (_r0 *TPCBox, _err error) {
 	C.meos_errno_reset()
@@ -301,7 +285,6 @@ func PcpointToTpcbox(pt *Pcpoint) (_r0 *TPCBox, _err error) {
 	}
 	return &TPCBox{_inner: _cret}, nil
 }
-
 
 // PcpointTransform wraps MEOS C function pcpoint_transform.
 func PcpointTransform(pt *Pcpoint, pcid uint32) (_r0 *Pcpoint, _err error) {
@@ -313,7 +296,6 @@ func PcpointTransform(pt *Pcpoint, pcid uint32) (_r0 *Pcpoint, _err error) {
 	return &Pcpoint{_inner: _cret}, nil
 }
 
-
 // MeosPcSchema wraps MEOS C function meos_pc_schema.
 func MeosPcSchema(pcid uint32) (_r0 *PCSchema, _err error) {
 	C.meos_errno_reset()
@@ -324,7 +306,6 @@ func MeosPcSchema(pcid uint32) (_r0 *PCSchema, _err error) {
 	return &PCSchema{_inner: _cret}, nil
 }
 
-
 // MeosPcSchemaRegister wraps MEOS C function meos_pc_schema_register.
 func MeosPcSchemaRegister(pcid uint32, schema *PCSchema) (_err error) {
 	C.meos_errno_reset()
@@ -334,7 +315,6 @@ func MeosPcSchemaRegister(pcid uint32, schema *PCSchema) (_err error) {
 	}
 	return nil
 }
-
 
 // MeosPcSchemaFromDims wraps MEOS C function meos_pc_schema_from_dims.
 func MeosPcSchemaFromDims(pcid uint32, srid int32, compression *string, dims unsafe.Pointer, ndims int) (_r0 *PCSchema, _err error) {
@@ -351,7 +331,6 @@ func MeosPcSchemaFromDims(pcid uint32, srid int32, compression *string, dims uns
 	return &PCSchema{_inner: _cret}, nil
 }
 
-
 // MeosPcSchemaRegisterDims wraps MEOS C function meos_pc_schema_register_dims.
 func MeosPcSchemaRegisterDims(pcid uint32, srid int32, compression string, dims unsafe.Pointer, ndims int) (_r0 bool, _err error) {
 	_c_compression := C.CString(compression)
@@ -363,7 +342,6 @@ func MeosPcSchemaRegisterDims(pcid uint32, srid int32, compression string, dims 
 	}
 	return bool(_cret), nil
 }
-
 
 // MeosPcSchemaRegisterXml wraps MEOS C function meos_pc_schema_register_xml.
 func MeosPcSchemaRegisterXml(pcid uint32, schema *PCSchema, xml_text string) (_err error) {
@@ -377,7 +355,6 @@ func MeosPcSchemaRegisterXml(pcid uint32, schema *PCSchema, xml_text string) (_e
 	return nil
 }
 
-
 // MeosPcSchemaXml wraps MEOS C function meos_pc_schema_xml.
 func MeosPcSchemaXml(pcid uint32) (_r0 string, _err error) {
 	C.meos_errno_reset()
@@ -387,7 +364,6 @@ func MeosPcSchemaXml(pcid uint32) (_r0 string, _err error) {
 	}
 	return C.GoString(_cret), nil
 }
-
 
 // MeosPcSchemaClear wraps MEOS C function meos_pc_schema_clear.
 func MeosPcSchemaClear() (_err error) {
@@ -399,7 +375,6 @@ func MeosPcSchemaClear() (_err error) {
 	return nil
 }
 
-
 // MeosPcSchemaSRID wraps MEOS C function meos_pc_schema_srid.
 func MeosPcSchemaSRID(pcid uint32) (_r0 int32, _err error) {
 	C.meos_errno_reset()
@@ -409,7 +384,6 @@ func MeosPcSchemaSRID(pcid uint32) (_r0 int32, _err error) {
 	}
 	return int32(_cret), nil
 }
-
 
 // MeosPcSchemaCompression wraps MEOS C function meos_pc_schema_compression.
 func MeosPcSchemaCompression(pcid uint32) (_r0 string, _err error) {
@@ -421,7 +395,6 @@ func MeosPcSchemaCompression(pcid uint32) (_r0 string, _err error) {
 	return C.GoString(_cret), nil
 }
 
-
 // MeosPcSchemaNdims wraps MEOS C function meos_pc_schema_ndims.
 func MeosPcSchemaNdims(pcid uint32) (_r0 int32, _err error) {
 	C.meos_errno_reset()
@@ -431,7 +404,6 @@ func MeosPcSchemaNdims(pcid uint32) (_r0 int32, _err error) {
 	}
 	return int32(_cret), nil
 }
-
 
 // MeosSetPointcloudSchemasXml wraps MEOS C function meos_set_pointcloud_schemas_xml.
 func MeosSetPointcloudSchemasXml(path *string) (_err error) {
@@ -448,7 +420,6 @@ func MeosSetPointcloudSchemasXml(path *string) (_err error) {
 	return nil
 }
 
-
 // MeosInitializePointcloud wraps MEOS C function meos_initialize_pointcloud.
 func MeosInitializePointcloud() (_err error) {
 	C.meos_errno_reset()
@@ -458,7 +429,6 @@ func MeosInitializePointcloud() (_err error) {
 	}
 	return nil
 }
-
 
 // RtreeCreateTpcbox wraps MEOS C function rtree_create_tpcbox.
 func RtreeCreateTpcbox() (_r0 *RTree, _err error) {
@@ -470,7 +440,6 @@ func RtreeCreateTpcbox() (_r0 *RTree, _err error) {
 	return &RTree{_inner: _cret}, nil
 }
 
-
 // SptreeCreateTpcbox wraps MEOS C function sptree_create_tpcbox.
 func SptreeCreateTpcbox(kind SPTreeKind) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -480,7 +449,6 @@ func SptreeCreateTpcbox(kind SPTreeKind) (_r0 unsafe.Pointer, _err error) {
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // PcpointCmp wraps MEOS C function pcpoint_cmp.
 func PcpointCmp(pt1 *Pcpoint, pt2 *Pcpoint) (_r0 int, _err error) {
@@ -492,7 +460,6 @@ func PcpointCmp(pt1 *Pcpoint, pt2 *Pcpoint) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
-
 // PcpointEq wraps MEOS C function pcpoint_eq.
 func PcpointEq(pt1 *Pcpoint, pt2 *Pcpoint) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -502,7 +469,6 @@ func PcpointEq(pt1 *Pcpoint, pt2 *Pcpoint) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // PcpointNe wraps MEOS C function pcpoint_ne.
 func PcpointNe(pt1 *Pcpoint, pt2 *Pcpoint) (_r0 bool, _err error) {
@@ -514,7 +480,6 @@ func PcpointNe(pt1 *Pcpoint, pt2 *Pcpoint) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // PcpointLt wraps MEOS C function pcpoint_lt.
 func PcpointLt(pt1 *Pcpoint, pt2 *Pcpoint) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -524,7 +489,6 @@ func PcpointLt(pt1 *Pcpoint, pt2 *Pcpoint) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // PcpointLe wraps MEOS C function pcpoint_le.
 func PcpointLe(pt1 *Pcpoint, pt2 *Pcpoint) (_r0 bool, _err error) {
@@ -536,7 +500,6 @@ func PcpointLe(pt1 *Pcpoint, pt2 *Pcpoint) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // PcpointGt wraps MEOS C function pcpoint_gt.
 func PcpointGt(pt1 *Pcpoint, pt2 *Pcpoint) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -547,7 +510,6 @@ func PcpointGt(pt1 *Pcpoint, pt2 *Pcpoint) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // PcpointGe wraps MEOS C function pcpoint_ge.
 func PcpointGe(pt1 *Pcpoint, pt2 *Pcpoint) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -557,7 +519,6 @@ func PcpointGe(pt1 *Pcpoint, pt2 *Pcpoint) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // PcpatchHexIn wraps MEOS C function pcpatch_hex_in.
 func PcpatchHexIn(str string) (_r0 *Pcpatch, _err error) {
@@ -571,7 +532,6 @@ func PcpatchHexIn(str string) (_r0 *Pcpatch, _err error) {
 	return &Pcpatch{_inner: _cret}, nil
 }
 
-
 // PcpatchHexOut wraps MEOS C function pcpatch_hex_out.
 func PcpatchHexOut(pa *Pcpatch, maxdd int) (_r0 string, _err error) {
 	var _size C.size_t
@@ -583,7 +543,6 @@ func PcpatchHexOut(pa *Pcpatch, maxdd int) (_r0 string, _err error) {
 	defer C.free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
-
 
 // PcpatchAsHexwkb wraps MEOS C function pcpatch_as_hexwkb.
 func PcpatchAsHexwkb(pa *Pcpatch, variant uint8) (_r0 string, _err error) {
@@ -597,7 +556,6 @@ func PcpatchAsHexwkb(pa *Pcpatch, variant uint8) (_r0 string, _err error) {
 	return takeString(_cret, _size), nil
 }
 
-
 // PcpatchAsWKB wraps MEOS C function pcpatch_as_wkb.
 func PcpatchAsWKB(pa *Pcpatch, variant uint8, size_out unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -607,7 +565,6 @@ func PcpatchAsWKB(pa *Pcpatch, variant uint8, size_out unsafe.Pointer) (_r0 unsa
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // PcpatchFromHexwkb wraps MEOS C function pcpatch_from_hexwkb.
 func PcpatchFromHexwkb(hexwkb string) (_r0 *Pcpatch, _err error) {
@@ -621,7 +578,6 @@ func PcpatchFromHexwkb(hexwkb string) (_r0 *Pcpatch, _err error) {
 	return &Pcpatch{_inner: _cret}, nil
 }
 
-
 // PcpatchFromWKB wraps MEOS C function pcpatch_from_wkb.
 func PcpatchFromWKB(wkb unsafe.Pointer, size uint) (_r0 *Pcpatch, _err error) {
 	C.meos_errno_reset()
@@ -631,7 +587,6 @@ func PcpatchFromWKB(wkb unsafe.Pointer, size uint) (_r0 *Pcpatch, _err error) {
 	}
 	return &Pcpatch{_inner: _cret}, nil
 }
-
 
 // PcpatchMake wraps MEOS C function pcpatch_make.
 func PcpatchMake(points unsafe.Pointer, count int) (_r0 *Pcpatch, _err error) {
@@ -643,7 +598,6 @@ func PcpatchMake(points unsafe.Pointer, count int) (_r0 *Pcpatch, _err error) {
 	return &Pcpatch{_inner: _cret}, nil
 }
 
-
 // PcpatchMakeCoords wraps MEOS C function pcpatch_make_coords.
 func PcpatchMakeCoords(pcid uint32, values unsafe.Pointer, count int) (_r0 *Pcpatch, _err error) {
 	C.meos_errno_reset()
@@ -653,7 +607,6 @@ func PcpatchMakeCoords(pcid uint32, values unsafe.Pointer, count int) (_r0 *Pcpa
 	}
 	return &Pcpatch{_inner: _cret}, nil
 }
-
 
 // PcpatchCopy wraps MEOS C function pcpatch_copy.
 func PcpatchCopy(pa *Pcpatch) (_r0 *Pcpatch, _err error) {
@@ -665,7 +618,6 @@ func PcpatchCopy(pa *Pcpatch) (_r0 *Pcpatch, _err error) {
 	return &Pcpatch{_inner: _cret}, nil
 }
 
-
 // PcpatchGetPcid wraps MEOS C function pcpatch_get_pcid.
 func PcpatchGetPcid(pa *Pcpatch) (_r0 uint32, _err error) {
 	C.meos_errno_reset()
@@ -675,7 +627,6 @@ func PcpatchGetPcid(pa *Pcpatch) (_r0 uint32, _err error) {
 	}
 	return uint32(_cret), nil
 }
-
 
 // PcpatchNpoints wraps MEOS C function pcpatch_npoints.
 func PcpatchNpoints(pa *Pcpatch) (_r0 uint32, _err error) {
@@ -687,7 +638,6 @@ func PcpatchNpoints(pa *Pcpatch) (_r0 uint32, _err error) {
 	return uint32(_cret), nil
 }
 
-
 // PcpatchPointN wraps MEOS C function pcpatch_point_n.
 func PcpatchPointN(pa *Pcpatch, n int) (_r0 *Pcpoint, _err error) {
 	C.meos_errno_reset()
@@ -697,7 +647,6 @@ func PcpatchPointN(pa *Pcpatch, n int) (_r0 *Pcpoint, _err error) {
 	}
 	return &Pcpoint{_inner: _cret}, nil
 }
-
 
 // PcpatchPoints wraps MEOS C function pcpatch_points.
 func PcpatchPoints(pa *Pcpatch, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
@@ -709,7 +658,6 @@ func PcpatchPoints(pa *Pcpatch, count unsafe.Pointer) (_r0 unsafe.Pointer, _err 
 	return unsafe.Pointer(_cret), nil
 }
 
-
 // PcpatchHash wraps MEOS C function pcpatch_hash.
 func PcpatchHash(pa *Pcpatch) (_r0 uint32, _err error) {
 	C.meos_errno_reset()
@@ -719,7 +667,6 @@ func PcpatchHash(pa *Pcpatch) (_r0 uint32, _err error) {
 	}
 	return uint32(_cret), nil
 }
-
 
 // PcpatchHashExtended wraps MEOS C function pcpatch_hash_extended.
 func PcpatchHashExtended(pa *Pcpatch, seed uint64) (_r0 uint64, _err error) {
@@ -731,7 +678,6 @@ func PcpatchHashExtended(pa *Pcpatch, seed uint64) (_r0 uint64, _err error) {
 	return uint64(_cret), nil
 }
 
-
 // PcpatchMemSize wraps MEOS C function pcpatch_mem_size.
 func PcpatchMemSize(pa *Pcpatch) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -741,7 +687,6 @@ func PcpatchMemSize(pa *Pcpatch) (_r0 int, _err error) {
 	}
 	return int(_cret), nil
 }
-
 
 // PcpatchToGeom wraps MEOS C function pcpatch_to_geom.
 func PcpatchToGeom(pa *Pcpatch) (_r0 *Geom, _err error) {
@@ -753,7 +698,6 @@ func PcpatchToGeom(pa *Pcpatch) (_r0 *Geom, _err error) {
 	return &Geom{_inner: _cret}, nil
 }
 
-
 // PcpatchToGeog wraps MEOS C function pcpatch_to_geog.
 func PcpatchToGeog(pa *Pcpatch) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
@@ -763,7 +707,6 @@ func PcpatchToGeog(pa *Pcpatch) (_r0 *Geom, _err error) {
 	}
 	return &Geom{_inner: _cret}, nil
 }
-
 
 // PcpatchTransform wraps MEOS C function pcpatch_transform.
 func PcpatchTransform(pa *Pcpatch, pcid uint32) (_r0 *Pcpatch, _err error) {
@@ -775,7 +718,6 @@ func PcpatchTransform(pa *Pcpatch, pcid uint32) (_r0 *Pcpatch, _err error) {
 	return &Pcpatch{_inner: _cret}, nil
 }
 
-
 // PcpatchCmp wraps MEOS C function pcpatch_cmp.
 func PcpatchCmp(pa1 *Pcpatch, pa2 *Pcpatch) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -785,7 +727,6 @@ func PcpatchCmp(pa1 *Pcpatch, pa2 *Pcpatch) (_r0 int, _err error) {
 	}
 	return int(_cret), nil
 }
-
 
 // PcpatchEq wraps MEOS C function pcpatch_eq.
 func PcpatchEq(pa1 *Pcpatch, pa2 *Pcpatch) (_r0 bool, _err error) {
@@ -797,7 +738,6 @@ func PcpatchEq(pa1 *Pcpatch, pa2 *Pcpatch) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // PcpatchNe wraps MEOS C function pcpatch_ne.
 func PcpatchNe(pa1 *Pcpatch, pa2 *Pcpatch) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -807,7 +747,6 @@ func PcpatchNe(pa1 *Pcpatch, pa2 *Pcpatch) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // PcpatchLt wraps MEOS C function pcpatch_lt.
 func PcpatchLt(pa1 *Pcpatch, pa2 *Pcpatch) (_r0 bool, _err error) {
@@ -819,7 +758,6 @@ func PcpatchLt(pa1 *Pcpatch, pa2 *Pcpatch) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // PcpatchLe wraps MEOS C function pcpatch_le.
 func PcpatchLe(pa1 *Pcpatch, pa2 *Pcpatch) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -829,7 +767,6 @@ func PcpatchLe(pa1 *Pcpatch, pa2 *Pcpatch) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // PcpatchGt wraps MEOS C function pcpatch_gt.
 func PcpatchGt(pa1 *Pcpatch, pa2 *Pcpatch) (_r0 bool, _err error) {
@@ -841,7 +778,6 @@ func PcpatchGt(pa1 *Pcpatch, pa2 *Pcpatch) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // PcpatchGe wraps MEOS C function pcpatch_ge.
 func PcpatchGe(pa1 *Pcpatch, pa2 *Pcpatch) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -851,7 +787,6 @@ func PcpatchGe(pa1 *Pcpatch, pa2 *Pcpatch) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // PcpointsetIn wraps MEOS C function pcpointset_in.
 func PcpointsetIn(str string) (_r0 *Set, _err error) {
@@ -865,7 +800,6 @@ func PcpointsetIn(str string) (_r0 *Set, _err error) {
 	return &Set{_inner: _cret}, nil
 }
 
-
 // PcpointsetMake wraps MEOS C function pcpointset_make.
 func PcpointsetMake(values unsafe.Pointer, count int) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
@@ -875,7 +809,6 @@ func PcpointsetMake(values unsafe.Pointer, count int) (_r0 *Set, _err error) {
 	}
 	return &Set{_inner: _cret}, nil
 }
-
 
 // PcpointToSet wraps MEOS C function pcpoint_to_set.
 func PcpointToSet(pt *Pcpoint) (_r0 *Set, _err error) {
@@ -887,7 +820,6 @@ func PcpointToSet(pt *Pcpoint) (_r0 *Set, _err error) {
 	return &Set{_inner: _cret}, nil
 }
 
-
 // PcpointsetStartValue wraps MEOS C function pcpointset_start_value.
 func PcpointsetStartValue(s *Set) (_r0 *Pcpoint, _err error) {
 	C.meos_errno_reset()
@@ -898,7 +830,6 @@ func PcpointsetStartValue(s *Set) (_r0 *Pcpoint, _err error) {
 	return &Pcpoint{_inner: _cret}, nil
 }
 
-
 // PcpointsetEndValue wraps MEOS C function pcpointset_end_value.
 func PcpointsetEndValue(s *Set) (_r0 *Pcpoint, _err error) {
 	C.meos_errno_reset()
@@ -908,7 +839,6 @@ func PcpointsetEndValue(s *Set) (_r0 *Pcpoint, _err error) {
 	}
 	return &Pcpoint{_inner: _cret}, nil
 }
-
 
 // PcpointsetValueN wraps MEOS C function pcpointset_value_n.
 func PcpointsetValueN(s *Set, n int) (_r0 bool, _r1 *Pcpoint, _err error) {
@@ -921,7 +851,6 @@ func PcpointsetValueN(s *Set, n int) (_r0 bool, _r1 *Pcpoint, _err error) {
 	return bool(_cret), &Pcpoint{_inner: _out_result}, nil
 }
 
-
 // PcpointsetValues wraps MEOS C function pcpointset_values.
 func PcpointsetValues(s *Set, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -931,7 +860,6 @@ func PcpointsetValues(s *Set, count unsafe.Pointer) (_r0 unsafe.Pointer, _err er
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // ContainsSetPcpoint wraps MEOS C function contains_set_pcpoint.
 func ContainsSetPcpoint(s *Set, pt *Pcpoint) (_r0 bool, _err error) {
@@ -943,7 +871,6 @@ func ContainsSetPcpoint(s *Set, pt *Pcpoint) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // ContainedPcpointSet wraps MEOS C function contained_pcpoint_set.
 func ContainedPcpointSet(pt *Pcpoint, s *Set) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -953,7 +880,6 @@ func ContainedPcpointSet(pt *Pcpoint, s *Set) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // IntersectionPcpointSet wraps MEOS C function intersection_pcpoint_set.
 func IntersectionPcpointSet(pt *Pcpoint, s *Set) (_r0 *Set, _err error) {
@@ -965,7 +891,6 @@ func IntersectionPcpointSet(pt *Pcpoint, s *Set) (_r0 *Set, _err error) {
 	return &Set{_inner: _cret}, nil
 }
 
-
 // IntersectionSetPcpoint wraps MEOS C function intersection_set_pcpoint.
 func IntersectionSetPcpoint(s *Set, pt *Pcpoint) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
@@ -975,7 +900,6 @@ func IntersectionSetPcpoint(s *Set, pt *Pcpoint) (_r0 *Set, _err error) {
 	}
 	return &Set{_inner: _cret}, nil
 }
-
 
 // MinusPcpointSet wraps MEOS C function minus_pcpoint_set.
 func MinusPcpointSet(pt *Pcpoint, s *Set) (_r0 *Set, _err error) {
@@ -987,7 +911,6 @@ func MinusPcpointSet(pt *Pcpoint, s *Set) (_r0 *Set, _err error) {
 	return &Set{_inner: _cret}, nil
 }
 
-
 // MinusSetPcpoint wraps MEOS C function minus_set_pcpoint.
 func MinusSetPcpoint(s *Set, pt *Pcpoint) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
@@ -997,7 +920,6 @@ func MinusSetPcpoint(s *Set, pt *Pcpoint) (_r0 *Set, _err error) {
 	}
 	return &Set{_inner: _cret}, nil
 }
-
 
 // UnionPcpointSet wraps MEOS C function union_pcpoint_set.
 func UnionPcpointSet(pt *Pcpoint, s *Set) (_r0 *Set, _err error) {
@@ -1009,7 +931,6 @@ func UnionPcpointSet(pt *Pcpoint, s *Set) (_r0 *Set, _err error) {
 	return &Set{_inner: _cret}, nil
 }
 
-
 // UnionSetPcpoint wraps MEOS C function union_set_pcpoint.
 func UnionSetPcpoint(s *Set, pt *Pcpoint) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
@@ -1020,7 +941,6 @@ func UnionSetPcpoint(s *Set, pt *Pcpoint) (_r0 *Set, _err error) {
 	return &Set{_inner: _cret}, nil
 }
 
-
 // PcpointUnionTransfn wraps MEOS C function pcpoint_union_transfn.
 func PcpointUnionTransfn(state *Set, pt *Pcpoint) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
@@ -1030,7 +950,6 @@ func PcpointUnionTransfn(state *Set, pt *Pcpoint) (_r0 *Set, _err error) {
 	}
 	return &Set{_inner: _cret}, nil
 }
-
 
 // PcpatchsetIn wraps MEOS C function pcpatchset_in.
 func PcpatchsetIn(str string) (_r0 *Set, _err error) {
@@ -1044,7 +963,6 @@ func PcpatchsetIn(str string) (_r0 *Set, _err error) {
 	return &Set{_inner: _cret}, nil
 }
 
-
 // PcpatchsetMake wraps MEOS C function pcpatchset_make.
 func PcpatchsetMake(values unsafe.Pointer, count int) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
@@ -1054,7 +972,6 @@ func PcpatchsetMake(values unsafe.Pointer, count int) (_r0 *Set, _err error) {
 	}
 	return &Set{_inner: _cret}, nil
 }
-
 
 // PcpatchToSet wraps MEOS C function pcpatch_to_set.
 func PcpatchToSet(pa *Pcpatch) (_r0 *Set, _err error) {
@@ -1066,7 +983,6 @@ func PcpatchToSet(pa *Pcpatch) (_r0 *Set, _err error) {
 	return &Set{_inner: _cret}, nil
 }
 
-
 // PcpatchsetStartValue wraps MEOS C function pcpatchset_start_value.
 func PcpatchsetStartValue(s *Set) (_r0 *Pcpatch, _err error) {
 	C.meos_errno_reset()
@@ -1077,7 +993,6 @@ func PcpatchsetStartValue(s *Set) (_r0 *Pcpatch, _err error) {
 	return &Pcpatch{_inner: _cret}, nil
 }
 
-
 // PcpatchsetEndValue wraps MEOS C function pcpatchset_end_value.
 func PcpatchsetEndValue(s *Set) (_r0 *Pcpatch, _err error) {
 	C.meos_errno_reset()
@@ -1087,7 +1002,6 @@ func PcpatchsetEndValue(s *Set) (_r0 *Pcpatch, _err error) {
 	}
 	return &Pcpatch{_inner: _cret}, nil
 }
-
 
 // PcpatchsetValueN wraps MEOS C function pcpatchset_value_n.
 func PcpatchsetValueN(s *Set, n int) (_r0 bool, _r1 *Pcpatch, _err error) {
@@ -1100,7 +1014,6 @@ func PcpatchsetValueN(s *Set, n int) (_r0 bool, _r1 *Pcpatch, _err error) {
 	return bool(_cret), &Pcpatch{_inner: _out_result}, nil
 }
 
-
 // PcpatchsetValues wraps MEOS C function pcpatchset_values.
 func PcpatchsetValues(s *Set, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -1110,7 +1023,6 @@ func PcpatchsetValues(s *Set, count unsafe.Pointer) (_r0 unsafe.Pointer, _err er
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // ContainsSetPcpatch wraps MEOS C function contains_set_pcpatch.
 func ContainsSetPcpatch(s *Set, pa *Pcpatch) (_r0 bool, _err error) {
@@ -1122,7 +1034,6 @@ func ContainsSetPcpatch(s *Set, pa *Pcpatch) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // ContainedPcpatchSet wraps MEOS C function contained_pcpatch_set.
 func ContainedPcpatchSet(pa *Pcpatch, s *Set) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -1132,7 +1043,6 @@ func ContainedPcpatchSet(pa *Pcpatch, s *Set) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // IntersectionPcpatchSet wraps MEOS C function intersection_pcpatch_set.
 func IntersectionPcpatchSet(pa *Pcpatch, s *Set) (_r0 *Set, _err error) {
@@ -1144,7 +1054,6 @@ func IntersectionPcpatchSet(pa *Pcpatch, s *Set) (_r0 *Set, _err error) {
 	return &Set{_inner: _cret}, nil
 }
 
-
 // IntersectionSetPcpatch wraps MEOS C function intersection_set_pcpatch.
 func IntersectionSetPcpatch(s *Set, pa *Pcpatch) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
@@ -1154,7 +1063,6 @@ func IntersectionSetPcpatch(s *Set, pa *Pcpatch) (_r0 *Set, _err error) {
 	}
 	return &Set{_inner: _cret}, nil
 }
-
 
 // MinusPcpatchSet wraps MEOS C function minus_pcpatch_set.
 func MinusPcpatchSet(pa *Pcpatch, s *Set) (_r0 *Set, _err error) {
@@ -1166,7 +1074,6 @@ func MinusPcpatchSet(pa *Pcpatch, s *Set) (_r0 *Set, _err error) {
 	return &Set{_inner: _cret}, nil
 }
 
-
 // MinusSetPcpatch wraps MEOS C function minus_set_pcpatch.
 func MinusSetPcpatch(s *Set, pa *Pcpatch) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
@@ -1176,7 +1083,6 @@ func MinusSetPcpatch(s *Set, pa *Pcpatch) (_r0 *Set, _err error) {
 	}
 	return &Set{_inner: _cret}, nil
 }
-
 
 // UnionPcpatchSet wraps MEOS C function union_pcpatch_set.
 func UnionPcpatchSet(pa *Pcpatch, s *Set) (_r0 *Set, _err error) {
@@ -1188,7 +1094,6 @@ func UnionPcpatchSet(pa *Pcpatch, s *Set) (_r0 *Set, _err error) {
 	return &Set{_inner: _cret}, nil
 }
 
-
 // UnionSetPcpatch wraps MEOS C function union_set_pcpatch.
 func UnionSetPcpatch(s *Set, pa *Pcpatch) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
@@ -1198,7 +1103,6 @@ func UnionSetPcpatch(s *Set, pa *Pcpatch) (_r0 *Set, _err error) {
 	}
 	return &Set{_inner: _cret}, nil
 }
-
 
 // PcpatchUnionTransfn wraps MEOS C function pcpatch_union_transfn.
 func PcpatchUnionTransfn(state *Set, pa *Pcpatch) (_r0 *Set, _err error) {
@@ -1210,7 +1114,6 @@ func PcpatchUnionTransfn(state *Set, pa *Pcpatch) (_r0 *Set, _err error) {
 	return &Set{_inner: _cret}, nil
 }
 
-
 // PointcloudsetTransform wraps MEOS C function pointcloudset_transform.
 func PointcloudsetTransform(s *Set, pcid uint32) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
@@ -1221,7 +1124,6 @@ func PointcloudsetTransform(s *Set, pcid uint32) (_r0 *Set, _err error) {
 	return &Set{_inner: _cret}, nil
 }
 
-
 // TpcboxAsEWKB wraps MEOS C function tpcbox_as_ewkb.
 func TpcboxAsEWKB(box *TPCBox, variant uint8, size_out unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -1231,7 +1133,6 @@ func TpcboxAsEWKB(box *TPCBox, variant uint8, size_out unsafe.Pointer) (_r0 unsa
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // TpcboxAsHexewkb wraps MEOS C function tpcbox_as_hexewkb.
 func TpcboxAsHexewkb(box *TPCBox, variant uint8) (_r0 string, _err error) {
@@ -1245,7 +1146,6 @@ func TpcboxAsHexewkb(box *TPCBox, variant uint8) (_r0 string, _err error) {
 	return takeString(_cret, _size), nil
 }
 
-
 // TpcboxAsHexwkb wraps MEOS C function tpcbox_as_hexwkb.
 func TpcboxAsHexwkb(box *TPCBox, variant uint8) (_r0 string, _err error) {
 	var _size C.size_t
@@ -1258,7 +1158,6 @@ func TpcboxAsHexwkb(box *TPCBox, variant uint8) (_r0 string, _err error) {
 	return takeString(_cret, _size), nil
 }
 
-
 // TpcboxAsWKB wraps MEOS C function tpcbox_as_wkb.
 func TpcboxAsWKB(box *TPCBox, variant uint8, size_out unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -1268,7 +1167,6 @@ func TpcboxAsWKB(box *TPCBox, variant uint8, size_out unsafe.Pointer) (_r0 unsaf
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // TpcboxFromHexwkb wraps MEOS C function tpcbox_from_hexwkb.
 func TpcboxFromHexwkb(hexwkb string) (_r0 *TPCBox, _err error) {
@@ -1282,7 +1180,6 @@ func TpcboxFromHexwkb(hexwkb string) (_r0 *TPCBox, _err error) {
 	return &TPCBox{_inner: _cret}, nil
 }
 
-
 // TpcboxFromWKB wraps MEOS C function tpcbox_from_wkb.
 func TpcboxFromWKB(wkb unsafe.Pointer, size uint) (_r0 *TPCBox, _err error) {
 	C.meos_errno_reset()
@@ -1292,7 +1189,6 @@ func TpcboxFromWKB(wkb unsafe.Pointer, size uint) (_r0 *TPCBox, _err error) {
 	}
 	return &TPCBox{_inner: _cret}, nil
 }
-
 
 // TpcboxAsText wraps MEOS C function tpcbox_as_text.
 func TpcboxAsText(box *TPCBox, maxdd int) (_r0 string, _err error) {
@@ -1306,7 +1202,6 @@ func TpcboxAsText(box *TPCBox, maxdd int) (_r0 string, _err error) {
 	return takeString(_cret, _size), nil
 }
 
-
 // TpcboxIn wraps MEOS C function tpcbox_in.
 func TpcboxIn(str string) (_r0 *TPCBox, _err error) {
 	_c_str := C.CString(str)
@@ -1318,7 +1213,6 @@ func TpcboxIn(str string) (_r0 *TPCBox, _err error) {
 	}
 	return &TPCBox{_inner: _cret}, nil
 }
-
 
 // TpcboxOut wraps MEOS C function tpcbox_out.
 func TpcboxOut(box *TPCBox, maxdd int) (_r0 string, _err error) {
@@ -1332,7 +1226,6 @@ func TpcboxOut(box *TPCBox, maxdd int) (_r0 string, _err error) {
 	return takeString(_cret, _size), nil
 }
 
-
 // TpcboxMake wraps MEOS C function tpcbox_make.
 func TpcboxMake(hasx bool, hasz bool, geodetic bool, pcid uint32, xmin float64, xmax float64, ymin float64, ymax float64, zmin float64, zmax float64, period *Span) (_r0 *TPCBox, _err error) {
 	C.meos_errno_reset()
@@ -1342,7 +1235,6 @@ func TpcboxMake(hasx bool, hasz bool, geodetic bool, pcid uint32, xmin float64, 
 	}
 	return &TPCBox{_inner: _cret}, nil
 }
-
 
 // TpcboxCopy wraps MEOS C function tpcbox_copy.
 func TpcboxCopy(box *TPCBox) (_r0 *TPCBox, _err error) {
@@ -1354,7 +1246,6 @@ func TpcboxCopy(box *TPCBox) (_r0 *TPCBox, _err error) {
 	return &TPCBox{_inner: _cret}, nil
 }
 
-
 // PcpatchToTpcbox wraps MEOS C function pcpatch_to_tpcbox.
 func PcpatchToTpcbox(pa *Pcpatch) (_r0 *TPCBox, _err error) {
 	C.meos_errno_reset()
@@ -1364,7 +1255,6 @@ func PcpatchToTpcbox(pa *Pcpatch) (_r0 *TPCBox, _err error) {
 	}
 	return &TPCBox{_inner: _cret}, nil
 }
-
 
 // TpointcloudToTpcbox wraps MEOS C function tpointcloud_to_tpcbox.
 func TpointcloudToTpcbox(temp *Temporal) (_r0 *TPCBox, _err error) {
@@ -1376,7 +1266,6 @@ func TpointcloudToTpcbox(temp *Temporal) (_r0 *TPCBox, _err error) {
 	return &TPCBox{_inner: _cret}, nil
 }
 
-
 // TpointcloudTransform wraps MEOS C function tpointcloud_transform.
 func TpointcloudTransform(temp *Temporal, pcid uint32) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -1386,7 +1275,6 @@ func TpointcloudTransform(temp *Temporal, pcid uint32) (_r0 *Temporal, _err erro
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TpointcloudTpcboxes wraps MEOS C function tpointcloud_tpcboxes.
 func TpointcloudTpcboxes(temp *Temporal, count unsafe.Pointer) (_r0 *TPCBox, _err error) {
@@ -1398,7 +1286,6 @@ func TpointcloudTpcboxes(temp *Temporal, count unsafe.Pointer) (_r0 *TPCBox, _er
 	return &TPCBox{_inner: _cret}, nil
 }
 
-
 // TpointcloudSplitNTpcboxes wraps MEOS C function tpointcloud_split_n_tpcboxes.
 func TpointcloudSplitNTpcboxes(temp *Temporal, box_count int, count unsafe.Pointer) (_r0 *TPCBox, _err error) {
 	C.meos_errno_reset()
@@ -1408,7 +1295,6 @@ func TpointcloudSplitNTpcboxes(temp *Temporal, box_count int, count unsafe.Point
 	}
 	return &TPCBox{_inner: _cret}, nil
 }
-
 
 // TpointcloudSplitEachNTpcboxes wraps MEOS C function tpointcloud_split_each_n_tpcboxes.
 func TpointcloudSplitEachNTpcboxes(temp *Temporal, elem_count int, count unsafe.Pointer) (_r0 *TPCBox, _err error) {
@@ -1420,7 +1306,6 @@ func TpointcloudSplitEachNTpcboxes(temp *Temporal, elem_count int, count unsafe.
 	return &TPCBox{_inner: _cret}, nil
 }
 
-
 // TpointcloudMergeNTpcboxes wraps MEOS C function tpointcloud_merge_n_tpcboxes.
 func TpointcloudMergeNTpcboxes(temp *Temporal, box_count int, count unsafe.Pointer) (_r0 *TPCBox, _err error) {
 	C.meos_errno_reset()
@@ -1430,7 +1315,6 @@ func TpointcloudMergeNTpcboxes(temp *Temporal, box_count int, count unsafe.Point
 	}
 	return &TPCBox{_inner: _cret}, nil
 }
-
 
 // TpointcloudMergeQueryTpcboxes wraps MEOS C function tpointcloud_merge_query_tpcboxes.
 func TpointcloudMergeQueryTpcboxes(temp *Temporal, query *TPCBox, count unsafe.Pointer) (_r0 *TPCBox, _err error) {
@@ -1442,7 +1326,6 @@ func TpointcloudMergeQueryTpcboxes(temp *Temporal, query *TPCBox, count unsafe.P
 	return &TPCBox{_inner: _cret}, nil
 }
 
-
 // TpointcloudMergeEachNTpcboxes wraps MEOS C function tpointcloud_merge_each_n_tpcboxes.
 func TpointcloudMergeEachNTpcboxes(temp *Temporal, elem_count int, count unsafe.Pointer) (_r0 *TPCBox, _err error) {
 	C.meos_errno_reset()
@@ -1452,7 +1335,6 @@ func TpointcloudMergeEachNTpcboxes(temp *Temporal, elem_count int, count unsafe.
 	}
 	return &TPCBox{_inner: _cret}, nil
 }
-
 
 // TpcboxHasx wraps MEOS C function tpcbox_hasx.
 func TpcboxHasx(box *TPCBox) (_r0 bool, _err error) {
@@ -1464,7 +1346,6 @@ func TpcboxHasx(box *TPCBox) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // TpcboxHasz wraps MEOS C function tpcbox_hasz.
 func TpcboxHasz(box *TPCBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -1474,7 +1355,6 @@ func TpcboxHasz(box *TPCBox) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // TpcboxHast wraps MEOS C function tpcbox_hast.
 func TpcboxHast(box *TPCBox) (_r0 bool, _err error) {
@@ -1486,7 +1366,6 @@ func TpcboxHast(box *TPCBox) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // TpcboxGeodetic wraps MEOS C function tpcbox_geodetic.
 func TpcboxGeodetic(box *TPCBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -1496,7 +1375,6 @@ func TpcboxGeodetic(box *TPCBox) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // TpcboxXmin wraps MEOS C function tpcbox_xmin.
 func TpcboxXmin(box *TPCBox) (_r0 bool, _r1 float64, _err error) {
@@ -1509,7 +1387,6 @@ func TpcboxXmin(box *TPCBox) (_r0 bool, _r1 float64, _err error) {
 	return bool(_cret), float64(_out_result), nil
 }
 
-
 // TpcboxXmax wraps MEOS C function tpcbox_xmax.
 func TpcboxXmax(box *TPCBox) (_r0 bool, _r1 float64, _err error) {
 	var _out_result C.double
@@ -1520,7 +1397,6 @@ func TpcboxXmax(box *TPCBox) (_r0 bool, _r1 float64, _err error) {
 	}
 	return bool(_cret), float64(_out_result), nil
 }
-
 
 // TpcboxYmin wraps MEOS C function tpcbox_ymin.
 func TpcboxYmin(box *TPCBox) (_r0 bool, _r1 float64, _err error) {
@@ -1533,7 +1409,6 @@ func TpcboxYmin(box *TPCBox) (_r0 bool, _r1 float64, _err error) {
 	return bool(_cret), float64(_out_result), nil
 }
 
-
 // TpcboxYmax wraps MEOS C function tpcbox_ymax.
 func TpcboxYmax(box *TPCBox) (_r0 bool, _r1 float64, _err error) {
 	var _out_result C.double
@@ -1544,7 +1419,6 @@ func TpcboxYmax(box *TPCBox) (_r0 bool, _r1 float64, _err error) {
 	}
 	return bool(_cret), float64(_out_result), nil
 }
-
 
 // TpcboxZmin wraps MEOS C function tpcbox_zmin.
 func TpcboxZmin(box *TPCBox) (_r0 bool, _r1 float64, _err error) {
@@ -1557,7 +1431,6 @@ func TpcboxZmin(box *TPCBox) (_r0 bool, _r1 float64, _err error) {
 	return bool(_cret), float64(_out_result), nil
 }
 
-
 // TpcboxZmax wraps MEOS C function tpcbox_zmax.
 func TpcboxZmax(box *TPCBox) (_r0 bool, _r1 float64, _err error) {
 	var _out_result C.double
@@ -1568,7 +1441,6 @@ func TpcboxZmax(box *TPCBox) (_r0 bool, _r1 float64, _err error) {
 	}
 	return bool(_cret), float64(_out_result), nil
 }
-
 
 // TpcboxTmin wraps MEOS C function tpcbox_tmin.
 func TpcboxTmin(box *TPCBox) (_r0 bool, _r1 int64, _err error) {
@@ -1581,7 +1453,6 @@ func TpcboxTmin(box *TPCBox) (_r0 bool, _r1 int64, _err error) {
 	return bool(_cret), int64(_out_result), nil
 }
 
-
 // TpcboxTminInc wraps MEOS C function tpcbox_tmin_inc.
 func TpcboxTminInc(box *TPCBox) (_r0 bool, _r1 bool, _err error) {
 	var _out_result C.bool
@@ -1592,7 +1463,6 @@ func TpcboxTminInc(box *TPCBox) (_r0 bool, _r1 bool, _err error) {
 	}
 	return bool(_cret), bool(_out_result), nil
 }
-
 
 // TpcboxTmax wraps MEOS C function tpcbox_tmax.
 func TpcboxTmax(box *TPCBox) (_r0 bool, _r1 int64, _err error) {
@@ -1605,7 +1475,6 @@ func TpcboxTmax(box *TPCBox) (_r0 bool, _r1 int64, _err error) {
 	return bool(_cret), int64(_out_result), nil
 }
 
-
 // TpcboxTmaxInc wraps MEOS C function tpcbox_tmax_inc.
 func TpcboxTmaxInc(box *TPCBox) (_r0 bool, _r1 bool, _err error) {
 	var _out_result C.bool
@@ -1617,7 +1486,6 @@ func TpcboxTmaxInc(box *TPCBox) (_r0 bool, _r1 bool, _err error) {
 	return bool(_cret), bool(_out_result), nil
 }
 
-
 // TpcboxSRID wraps MEOS C function tpcbox_srid.
 func TpcboxSRID(box *TPCBox) (_r0 int32, _err error) {
 	C.meos_errno_reset()
@@ -1627,7 +1495,6 @@ func TpcboxSRID(box *TPCBox) (_r0 int32, _err error) {
 	}
 	return int32(_cret), nil
 }
-
 
 // TpcboxPcid wraps MEOS C function tpcbox_pcid.
 func TpcboxPcid(box *TPCBox) (_r0 uint32, _err error) {
@@ -1639,7 +1506,6 @@ func TpcboxPcid(box *TPCBox) (_r0 uint32, _err error) {
 	return uint32(_cret), nil
 }
 
-
 // TpcboxToSTBOX wraps MEOS C function tpcbox_to_stbox.
 func TpcboxToSTBOX(box *TPCBox) (_r0 *STBox, _err error) {
 	C.meos_errno_reset()
@@ -1649,7 +1515,6 @@ func TpcboxToSTBOX(box *TPCBox) (_r0 *STBox, _err error) {
 	}
 	return &STBox{_inner: _cret}, nil
 }
-
 
 // TpcboxRound wraps MEOS C function tpcbox_round.
 func TpcboxRound(box *TPCBox, maxdd int) (_r0 *TPCBox, _err error) {
@@ -1661,7 +1526,6 @@ func TpcboxRound(box *TPCBox, maxdd int) (_r0 *TPCBox, _err error) {
 	return &TPCBox{_inner: _cret}, nil
 }
 
-
 // TpcboxTransform wraps MEOS C function tpcbox_transform.
 func TpcboxTransform(box *TPCBox, pcid uint32) (_r0 *TPCBox, _err error) {
 	C.meos_errno_reset()
@@ -1672,7 +1536,6 @@ func TpcboxTransform(box *TPCBox, pcid uint32) (_r0 *TPCBox, _err error) {
 	return &TPCBox{_inner: _cret}, nil
 }
 
-
 // UnionTpcboxTpcbox wraps MEOS C function union_tpcbox_tpcbox.
 func UnionTpcboxTpcbox(box1 *TPCBox, box2 *TPCBox, strict bool) (_r0 *TPCBox, _err error) {
 	C.meos_errno_reset()
@@ -1682,7 +1545,6 @@ func UnionTpcboxTpcbox(box1 *TPCBox, box2 *TPCBox, strict bool) (_r0 *TPCBox, _e
 	}
 	return &TPCBox{_inner: _cret}, nil
 }
-
 
 // InterTpcboxTpcbox wraps MEOS C function inter_tpcbox_tpcbox.
 func InterTpcboxTpcbox(box1 *TPCBox, box2 *TPCBox) (_r0 bool, _r1 *TPCBox, _err error) {
@@ -1695,7 +1557,6 @@ func InterTpcboxTpcbox(box1 *TPCBox, box2 *TPCBox) (_r0 bool, _r1 *TPCBox, _err 
 	return bool(_cret), &TPCBox{_inner: &_out_result}, nil
 }
 
-
 // IntersectionTpcboxTpcbox wraps MEOS C function intersection_tpcbox_tpcbox.
 func IntersectionTpcboxTpcbox(box1 *TPCBox, box2 *TPCBox) (_r0 *TPCBox, _err error) {
 	C.meos_errno_reset()
@@ -1705,7 +1566,6 @@ func IntersectionTpcboxTpcbox(box1 *TPCBox, box2 *TPCBox) (_r0 *TPCBox, _err err
 	}
 	return &TPCBox{_inner: _cret}, nil
 }
-
 
 // ContainsTpcboxTpcbox wraps MEOS C function contains_tpcbox_tpcbox.
 func ContainsTpcboxTpcbox(box1 *TPCBox, box2 *TPCBox) (_r0 bool, _err error) {
@@ -1717,7 +1577,6 @@ func ContainsTpcboxTpcbox(box1 *TPCBox, box2 *TPCBox) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // ContainedTpcboxTpcbox wraps MEOS C function contained_tpcbox_tpcbox.
 func ContainedTpcboxTpcbox(box1 *TPCBox, box2 *TPCBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -1727,7 +1586,6 @@ func ContainedTpcboxTpcbox(box1 *TPCBox, box2 *TPCBox) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // OverlapsTpcboxTpcbox wraps MEOS C function overlaps_tpcbox_tpcbox.
 func OverlapsTpcboxTpcbox(box1 *TPCBox, box2 *TPCBox) (_r0 bool, _err error) {
@@ -1739,7 +1597,6 @@ func OverlapsTpcboxTpcbox(box1 *TPCBox, box2 *TPCBox) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // SameTpcboxTpcbox wraps MEOS C function same_tpcbox_tpcbox.
 func SameTpcboxTpcbox(box1 *TPCBox, box2 *TPCBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -1749,7 +1606,6 @@ func SameTpcboxTpcbox(box1 *TPCBox, box2 *TPCBox) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // AdjacentTpcboxTpcbox wraps MEOS C function adjacent_tpcbox_tpcbox.
 func AdjacentTpcboxTpcbox(box1 *TPCBox, box2 *TPCBox) (_r0 bool, _err error) {
@@ -1761,7 +1617,6 @@ func AdjacentTpcboxTpcbox(box1 *TPCBox, box2 *TPCBox) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // TpcboxCmp wraps MEOS C function tpcbox_cmp.
 func TpcboxCmp(box1 *TPCBox, box2 *TPCBox) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -1771,7 +1626,6 @@ func TpcboxCmp(box1 *TPCBox, box2 *TPCBox) (_r0 int, _err error) {
 	}
 	return int(_cret), nil
 }
-
 
 // TpcboxEq wraps MEOS C function tpcbox_eq.
 func TpcboxEq(box1 *TPCBox, box2 *TPCBox) (_r0 bool, _err error) {
@@ -1783,7 +1637,6 @@ func TpcboxEq(box1 *TPCBox, box2 *TPCBox) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // TpcboxNe wraps MEOS C function tpcbox_ne.
 func TpcboxNe(box1 *TPCBox, box2 *TPCBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -1793,7 +1646,6 @@ func TpcboxNe(box1 *TPCBox, box2 *TPCBox) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // TpcboxSortkey wraps MEOS C function tpcbox_sortkey.
 func TpcboxSortkey(box *TPCBox, size unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
@@ -1805,7 +1657,6 @@ func TpcboxSortkey(box *TPCBox, size unsafe.Pointer) (_r0 unsafe.Pointer, _err e
 	return unsafe.Pointer(_cret), nil
 }
 
-
 // TpcboxLt wraps MEOS C function tpcbox_lt.
 func TpcboxLt(box1 *TPCBox, box2 *TPCBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -1815,7 +1666,6 @@ func TpcboxLt(box1 *TPCBox, box2 *TPCBox) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // TpcboxLe wraps MEOS C function tpcbox_le.
 func TpcboxLe(box1 *TPCBox, box2 *TPCBox) (_r0 bool, _err error) {
@@ -1827,7 +1677,6 @@ func TpcboxLe(box1 *TPCBox, box2 *TPCBox) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // TpcboxGt wraps MEOS C function tpcbox_gt.
 func TpcboxGt(box1 *TPCBox, box2 *TPCBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -1837,7 +1686,6 @@ func TpcboxGt(box1 *TPCBox, box2 *TPCBox) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // TpcboxGe wraps MEOS C function tpcbox_ge.
 func TpcboxGe(box1 *TPCBox, box2 *TPCBox) (_r0 bool, _err error) {
@@ -1849,7 +1697,6 @@ func TpcboxGe(box1 *TPCBox, box2 *TPCBox) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // LeftTpcboxTpcbox wraps MEOS C function left_tpcbox_tpcbox.
 func LeftTpcboxTpcbox(box1 *TPCBox, box2 *TPCBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -1859,7 +1706,6 @@ func LeftTpcboxTpcbox(box1 *TPCBox, box2 *TPCBox) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // OverleftTpcboxTpcbox wraps MEOS C function overleft_tpcbox_tpcbox.
 func OverleftTpcboxTpcbox(box1 *TPCBox, box2 *TPCBox) (_r0 bool, _err error) {
@@ -1871,7 +1717,6 @@ func OverleftTpcboxTpcbox(box1 *TPCBox, box2 *TPCBox) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // RightTpcboxTpcbox wraps MEOS C function right_tpcbox_tpcbox.
 func RightTpcboxTpcbox(box1 *TPCBox, box2 *TPCBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -1881,7 +1726,6 @@ func RightTpcboxTpcbox(box1 *TPCBox, box2 *TPCBox) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // OverrightTpcboxTpcbox wraps MEOS C function overright_tpcbox_tpcbox.
 func OverrightTpcboxTpcbox(box1 *TPCBox, box2 *TPCBox) (_r0 bool, _err error) {
@@ -1893,7 +1737,6 @@ func OverrightTpcboxTpcbox(box1 *TPCBox, box2 *TPCBox) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // BelowTpcboxTpcbox wraps MEOS C function below_tpcbox_tpcbox.
 func BelowTpcboxTpcbox(box1 *TPCBox, box2 *TPCBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -1903,7 +1746,6 @@ func BelowTpcboxTpcbox(box1 *TPCBox, box2 *TPCBox) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // OverbelowTpcboxTpcbox wraps MEOS C function overbelow_tpcbox_tpcbox.
 func OverbelowTpcboxTpcbox(box1 *TPCBox, box2 *TPCBox) (_r0 bool, _err error) {
@@ -1915,7 +1757,6 @@ func OverbelowTpcboxTpcbox(box1 *TPCBox, box2 *TPCBox) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // AboveTpcboxTpcbox wraps MEOS C function above_tpcbox_tpcbox.
 func AboveTpcboxTpcbox(box1 *TPCBox, box2 *TPCBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -1925,7 +1766,6 @@ func AboveTpcboxTpcbox(box1 *TPCBox, box2 *TPCBox) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // OveraboveTpcboxTpcbox wraps MEOS C function overabove_tpcbox_tpcbox.
 func OveraboveTpcboxTpcbox(box1 *TPCBox, box2 *TPCBox) (_r0 bool, _err error) {
@@ -1937,7 +1777,6 @@ func OveraboveTpcboxTpcbox(box1 *TPCBox, box2 *TPCBox) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // FrontTpcboxTpcbox wraps MEOS C function front_tpcbox_tpcbox.
 func FrontTpcboxTpcbox(box1 *TPCBox, box2 *TPCBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -1947,7 +1786,6 @@ func FrontTpcboxTpcbox(box1 *TPCBox, box2 *TPCBox) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // OverfrontTpcboxTpcbox wraps MEOS C function overfront_tpcbox_tpcbox.
 func OverfrontTpcboxTpcbox(box1 *TPCBox, box2 *TPCBox) (_r0 bool, _err error) {
@@ -1959,7 +1797,6 @@ func OverfrontTpcboxTpcbox(box1 *TPCBox, box2 *TPCBox) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // BackTpcboxTpcbox wraps MEOS C function back_tpcbox_tpcbox.
 func BackTpcboxTpcbox(box1 *TPCBox, box2 *TPCBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -1969,7 +1806,6 @@ func BackTpcboxTpcbox(box1 *TPCBox, box2 *TPCBox) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // OverbackTpcboxTpcbox wraps MEOS C function overback_tpcbox_tpcbox.
 func OverbackTpcboxTpcbox(box1 *TPCBox, box2 *TPCBox) (_r0 bool, _err error) {
@@ -1981,7 +1817,6 @@ func OverbackTpcboxTpcbox(box1 *TPCBox, box2 *TPCBox) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // BeforeTpcboxTpcbox wraps MEOS C function before_tpcbox_tpcbox.
 func BeforeTpcboxTpcbox(box1 *TPCBox, box2 *TPCBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -1991,7 +1826,6 @@ func BeforeTpcboxTpcbox(box1 *TPCBox, box2 *TPCBox) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // OverbeforeTpcboxTpcbox wraps MEOS C function overbefore_tpcbox_tpcbox.
 func OverbeforeTpcboxTpcbox(box1 *TPCBox, box2 *TPCBox) (_r0 bool, _err error) {
@@ -2003,7 +1837,6 @@ func OverbeforeTpcboxTpcbox(box1 *TPCBox, box2 *TPCBox) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // AfterTpcboxTpcbox wraps MEOS C function after_tpcbox_tpcbox.
 func AfterTpcboxTpcbox(box1 *TPCBox, box2 *TPCBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -2014,7 +1847,6 @@ func AfterTpcboxTpcbox(box1 *TPCBox, box2 *TPCBox) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // OverafterTpcboxTpcbox wraps MEOS C function overafter_tpcbox_tpcbox.
 func OverafterTpcboxTpcbox(box1 *TPCBox, box2 *TPCBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -2024,7 +1856,6 @@ func OverafterTpcboxTpcbox(box1 *TPCBox, box2 *TPCBox) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // TpcpointIn wraps MEOS C function tpcpoint_in.
 func TpcpointIn(str string) (_r0 *Temporal, _err error) {
@@ -2038,7 +1869,6 @@ func TpcpointIn(str string) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TpcpointFromMFJSON wraps MEOS C function tpcpoint_from_mfjson.
 func TpcpointFromMFJSON(mfjson string) (_r0 *Temporal, _err error) {
 	_c_mfjson := C.CString(mfjson)
@@ -2050,7 +1880,6 @@ func TpcpointFromMFJSON(mfjson string) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TpcpatchIn wraps MEOS C function tpcpatch_in.
 func TpcpatchIn(str string) (_r0 *Temporal, _err error) {
@@ -2064,7 +1893,6 @@ func TpcpatchIn(str string) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TpcpatchFromMFJSON wraps MEOS C function tpcpatch_from_mfjson.
 func TpcpatchFromMFJSON(mfjson string) (_r0 *Temporal, _err error) {
 	_c_mfjson := C.CString(mfjson)
@@ -2076,7 +1904,6 @@ func TpcpatchFromMFJSON(mfjson string) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TpcpointinstIn wraps MEOS C function tpcpointinst_in.
 func TpcpointinstIn(str string) (_r0 *TInstant, _err error) {
@@ -2090,7 +1917,6 @@ func TpcpointinstIn(str string) (_r0 *TInstant, _err error) {
 	return &TInstant{_inner: _cret}, nil
 }
 
-
 // TpcpointseqIn wraps MEOS C function tpcpointseq_in.
 func TpcpointseqIn(str string, interp Interpolation) (_r0 *TSequence, _err error) {
 	_c_str := C.CString(str)
@@ -2102,7 +1928,6 @@ func TpcpointseqIn(str string, interp Interpolation) (_r0 *TSequence, _err error
 	}
 	return &TSequence{_inner: _cret}, nil
 }
-
 
 // TpcpointseqsetIn wraps MEOS C function tpcpointseqset_in.
 func TpcpointseqsetIn(str string) (_r0 *TSequenceSet, _err error) {
@@ -2116,7 +1941,6 @@ func TpcpointseqsetIn(str string) (_r0 *TSequenceSet, _err error) {
 	return &TSequenceSet{_inner: _cret}, nil
 }
 
-
 // TpcpatchinstIn wraps MEOS C function tpcpatchinst_in.
 func TpcpatchinstIn(str string) (_r0 *TInstant, _err error) {
 	_c_str := C.CString(str)
@@ -2128,7 +1952,6 @@ func TpcpatchinstIn(str string) (_r0 *TInstant, _err error) {
 	}
 	return &TInstant{_inner: _cret}, nil
 }
-
 
 // TpcpatchseqIn wraps MEOS C function tpcpatchseq_in.
 func TpcpatchseqIn(str string, interp Interpolation) (_r0 *TSequence, _err error) {
@@ -2142,7 +1965,6 @@ func TpcpatchseqIn(str string, interp Interpolation) (_r0 *TSequence, _err error
 	return &TSequence{_inner: _cret}, nil
 }
 
-
 // TpcpatchseqsetIn wraps MEOS C function tpcpatchseqset_in.
 func TpcpatchseqsetIn(str string) (_r0 *TSequenceSet, _err error) {
 	_c_str := C.CString(str)
@@ -2155,7 +1977,6 @@ func TpcpatchseqsetIn(str string) (_r0 *TSequenceSet, _err error) {
 	return &TSequenceSet{_inner: _cret}, nil
 }
 
-
 // TpcpointToTgeompoint wraps MEOS C function tpcpoint_to_tgeompoint.
 func TpcpointToTgeompoint(temp *Temporal) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -2165,7 +1986,6 @@ func TpcpointToTgeompoint(temp *Temporal) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TpcpointToTgeogpoint wraps MEOS C function tpcpoint_to_tgeogpoint.
 func TpcpointToTgeogpoint(temp *Temporal) (_r0 *Temporal, _err error) {
@@ -2177,7 +1997,6 @@ func TpcpointToTgeogpoint(temp *Temporal) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TpcpatchToTgeometry wraps MEOS C function tpcpatch_to_tgeometry.
 func TpcpatchToTgeometry(temp *Temporal) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -2187,7 +2006,6 @@ func TpcpatchToTgeometry(temp *Temporal) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TpcpatchToTgeography wraps MEOS C function tpcpatch_to_tgeography.
 func TpcpatchToTgeography(temp *Temporal) (_r0 *Temporal, _err error) {
@@ -2199,7 +2017,6 @@ func TpcpatchToTgeography(temp *Temporal) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TpcpointinstMake wraps MEOS C function tpcpointinst_make.
 func TpcpointinstMake(pt *Pcpoint, t int64) (_r0 *TInstant, _err error) {
 	C.meos_errno_reset()
@@ -2209,7 +2026,6 @@ func TpcpointinstMake(pt *Pcpoint, t int64) (_r0 *TInstant, _err error) {
 	}
 	return &TInstant{_inner: _cret}, nil
 }
-
 
 // TpcpointseqFromBaseTstzset wraps MEOS C function tpcpointseq_from_base_tstzset.
 func TpcpointseqFromBaseTstzset(pt *Pcpoint, s *Set) (_r0 *TSequence, _err error) {
@@ -2221,7 +2037,6 @@ func TpcpointseqFromBaseTstzset(pt *Pcpoint, s *Set) (_r0 *TSequence, _err error
 	return &TSequence{_inner: _cret}, nil
 }
 
-
 // TpcpointseqFromBaseTstzspan wraps MEOS C function tpcpointseq_from_base_tstzspan.
 func TpcpointseqFromBaseTstzspan(pt *Pcpoint, sp *Span) (_r0 *TSequence, _err error) {
 	C.meos_errno_reset()
@@ -2231,7 +2046,6 @@ func TpcpointseqFromBaseTstzspan(pt *Pcpoint, sp *Span) (_r0 *TSequence, _err er
 	}
 	return &TSequence{_inner: _cret}, nil
 }
-
 
 // TpcpointseqsetFromBaseTstzspanset wraps MEOS C function tpcpointseqset_from_base_tstzspanset.
 func TpcpointseqsetFromBaseTstzspanset(pt *Pcpoint, ss *SpanSet) (_r0 *TSequenceSet, _err error) {
@@ -2243,7 +2057,6 @@ func TpcpointseqsetFromBaseTstzspanset(pt *Pcpoint, ss *SpanSet) (_r0 *TSequence
 	return &TSequenceSet{_inner: _cret}, nil
 }
 
-
 // TpcpointFromBaseTemp wraps MEOS C function tpcpoint_from_base_temp.
 func TpcpointFromBaseTemp(pt *Pcpoint, temp *Temporal) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -2253,7 +2066,6 @@ func TpcpointFromBaseTemp(pt *Pcpoint, temp *Temporal) (_r0 *Temporal, _err erro
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TpcpointStartValue wraps MEOS C function tpcpoint_start_value.
 func TpcpointStartValue(temp *Temporal) (_r0 *Pcpoint, _err error) {
@@ -2265,7 +2077,6 @@ func TpcpointStartValue(temp *Temporal) (_r0 *Pcpoint, _err error) {
 	return &Pcpoint{_inner: _cret}, nil
 }
 
-
 // TpcpointEndValue wraps MEOS C function tpcpoint_end_value.
 func TpcpointEndValue(temp *Temporal) (_r0 *Pcpoint, _err error) {
 	C.meos_errno_reset()
@@ -2275,7 +2086,6 @@ func TpcpointEndValue(temp *Temporal) (_r0 *Pcpoint, _err error) {
 	}
 	return &Pcpoint{_inner: _cret}, nil
 }
-
 
 // TpcpointValue wraps MEOS C function tpcpoint_value.
 func TpcpointValue(temp *Temporal) (_r0 *Pcpoint, _err error) {
@@ -2287,7 +2097,6 @@ func TpcpointValue(temp *Temporal) (_r0 *Pcpoint, _err error) {
 	return &Pcpoint{_inner: _cret}, nil
 }
 
-
 // TpcpointGetX wraps MEOS C function tpcpoint_get_x.
 func TpcpointGetX(temp *Temporal) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -2297,7 +2106,6 @@ func TpcpointGetX(temp *Temporal) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TpcpointGetY wraps MEOS C function tpcpoint_get_y.
 func TpcpointGetY(temp *Temporal) (_r0 *Temporal, _err error) {
@@ -2309,7 +2117,6 @@ func TpcpointGetY(temp *Temporal) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TpcpointGetZ wraps MEOS C function tpcpoint_get_z.
 func TpcpointGetZ(temp *Temporal) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -2319,7 +2126,6 @@ func TpcpointGetZ(temp *Temporal) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TpcpointGetDim wraps MEOS C function tpcpoint_get_dim.
 func TpcpointGetDim(temp *Temporal, name string) (_r0 *Temporal, _err error) {
@@ -2333,7 +2139,6 @@ func TpcpointGetDim(temp *Temporal, name string) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TpcpointValueN wraps MEOS C function tpcpoint_value_n.
 func TpcpointValueN(temp *Temporal, n int) (_r0 bool, _r1 *Pcpoint, _err error) {
 	var _out_result *C.Pcpoint
@@ -2345,7 +2150,6 @@ func TpcpointValueN(temp *Temporal, n int) (_r0 bool, _r1 *Pcpoint, _err error) 
 	return bool(_cret), &Pcpoint{_inner: _out_result}, nil
 }
 
-
 // TpcpointValues wraps MEOS C function tpcpoint_values.
 func TpcpointValues(temp *Temporal, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -2356,7 +2160,6 @@ func TpcpointValues(temp *Temporal, count unsafe.Pointer) (_r0 unsafe.Pointer, _
 	return unsafe.Pointer(_cret), nil
 }
 
-
 // TpcpointUnnest wraps MEOS C function tpcpoint_unnest.
 func TpcpointUnnest(temp *Temporal, values unsafe.Pointer, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -2366,7 +2169,6 @@ func TpcpointUnnest(temp *Temporal, values unsafe.Pointer, count unsafe.Pointer)
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // TpcpointValueAtTimestamptz wraps MEOS C function tpcpoint_value_at_timestamptz.
 func TpcpointValueAtTimestamptz(temp *Temporal, t int64, strict bool) (_r0 bool, _r1 *Pcpoint, _err error) {
@@ -2379,7 +2181,6 @@ func TpcpointValueAtTimestamptz(temp *Temporal, t int64, strict bool) (_r0 bool,
 	return bool(_cret), &Pcpoint{_inner: _out_value}, nil
 }
 
-
 // TpcpointAtValue wraps MEOS C function tpcpoint_at_value.
 func TpcpointAtValue(temp *Temporal, pt *Pcpoint) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -2389,7 +2190,6 @@ func TpcpointAtValue(temp *Temporal, pt *Pcpoint) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TpcpointMinusValue wraps MEOS C function tpcpoint_minus_value.
 func TpcpointMinusValue(temp *Temporal, pt *Pcpoint) (_r0 *Temporal, _err error) {
@@ -2401,7 +2201,6 @@ func TpcpointMinusValue(temp *Temporal, pt *Pcpoint) (_r0 *Temporal, _err error)
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TpcpointAtTpcbox wraps MEOS C function tpcpoint_at_tpcbox.
 func TpcpointAtTpcbox(temp *Temporal, box *TPCBox, border_inc bool) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -2411,7 +2210,6 @@ func TpcpointAtTpcbox(temp *Temporal, box *TPCBox, border_inc bool) (_r0 *Tempor
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TpcpointMinusTpcbox wraps MEOS C function tpcpoint_minus_tpcbox.
 func TpcpointMinusTpcbox(temp *Temporal, box *TPCBox, border_inc bool) (_r0 *Temporal, _err error) {
@@ -2423,7 +2221,6 @@ func TpcpointMinusTpcbox(temp *Temporal, box *TPCBox, border_inc bool) (_r0 *Tem
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TpcpointPcid wraps MEOS C function tpcpoint_pcid.
 func TpcpointPcid(temp *Temporal) (_r0 uint32, _err error) {
 	C.meos_errno_reset()
@@ -2433,7 +2230,6 @@ func TpcpointPcid(temp *Temporal) (_r0 uint32, _err error) {
 	}
 	return uint32(_cret), nil
 }
-
 
 // TpcpatchinstMake wraps MEOS C function tpcpatchinst_make.
 func TpcpatchinstMake(pa *Pcpatch, t int64) (_r0 *TInstant, _err error) {
@@ -2445,7 +2241,6 @@ func TpcpatchinstMake(pa *Pcpatch, t int64) (_r0 *TInstant, _err error) {
 	return &TInstant{_inner: _cret}, nil
 }
 
-
 // TpcpatchseqFromBaseTstzset wraps MEOS C function tpcpatchseq_from_base_tstzset.
 func TpcpatchseqFromBaseTstzset(pa *Pcpatch, s *Set) (_r0 *TSequence, _err error) {
 	C.meos_errno_reset()
@@ -2455,7 +2250,6 @@ func TpcpatchseqFromBaseTstzset(pa *Pcpatch, s *Set) (_r0 *TSequence, _err error
 	}
 	return &TSequence{_inner: _cret}, nil
 }
-
 
 // TpcpatchseqFromBaseTstzspan wraps MEOS C function tpcpatchseq_from_base_tstzspan.
 func TpcpatchseqFromBaseTstzspan(pa *Pcpatch, sp *Span) (_r0 *TSequence, _err error) {
@@ -2467,7 +2261,6 @@ func TpcpatchseqFromBaseTstzspan(pa *Pcpatch, sp *Span) (_r0 *TSequence, _err er
 	return &TSequence{_inner: _cret}, nil
 }
 
-
 // TpcpatchseqsetFromBaseTstzspanset wraps MEOS C function tpcpatchseqset_from_base_tstzspanset.
 func TpcpatchseqsetFromBaseTstzspanset(pa *Pcpatch, ss *SpanSet) (_r0 *TSequenceSet, _err error) {
 	C.meos_errno_reset()
@@ -2477,7 +2270,6 @@ func TpcpatchseqsetFromBaseTstzspanset(pa *Pcpatch, ss *SpanSet) (_r0 *TSequence
 	}
 	return &TSequenceSet{_inner: _cret}, nil
 }
-
 
 // TpcpatchFromBaseTemp wraps MEOS C function tpcpatch_from_base_temp.
 func TpcpatchFromBaseTemp(pa *Pcpatch, temp *Temporal) (_r0 *Temporal, _err error) {
@@ -2489,7 +2281,6 @@ func TpcpatchFromBaseTemp(pa *Pcpatch, temp *Temporal) (_r0 *Temporal, _err erro
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TpcpatchStartValue wraps MEOS C function tpcpatch_start_value.
 func TpcpatchStartValue(temp *Temporal) (_r0 *Pcpatch, _err error) {
 	C.meos_errno_reset()
@@ -2499,7 +2290,6 @@ func TpcpatchStartValue(temp *Temporal) (_r0 *Pcpatch, _err error) {
 	}
 	return &Pcpatch{_inner: _cret}, nil
 }
-
 
 // TpcpatchEndValue wraps MEOS C function tpcpatch_end_value.
 func TpcpatchEndValue(temp *Temporal) (_r0 *Pcpatch, _err error) {
@@ -2511,7 +2301,6 @@ func TpcpatchEndValue(temp *Temporal) (_r0 *Pcpatch, _err error) {
 	return &Pcpatch{_inner: _cret}, nil
 }
 
-
 // TpcpatchValue wraps MEOS C function tpcpatch_value.
 func TpcpatchValue(temp *Temporal) (_r0 *Pcpatch, _err error) {
 	C.meos_errno_reset()
@@ -2521,7 +2310,6 @@ func TpcpatchValue(temp *Temporal) (_r0 *Pcpatch, _err error) {
 	}
 	return &Pcpatch{_inner: _cret}, nil
 }
-
 
 // TpcpatchValueN wraps MEOS C function tpcpatch_value_n.
 func TpcpatchValueN(temp *Temporal, n int) (_r0 bool, _r1 *Pcpatch, _err error) {
@@ -2534,7 +2322,6 @@ func TpcpatchValueN(temp *Temporal, n int) (_r0 bool, _r1 *Pcpatch, _err error) 
 	return bool(_cret), &Pcpatch{_inner: _out_result}, nil
 }
 
-
 // TpcpatchValues wraps MEOS C function tpcpatch_values.
 func TpcpatchValues(temp *Temporal, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -2545,7 +2332,6 @@ func TpcpatchValues(temp *Temporal, count unsafe.Pointer) (_r0 unsafe.Pointer, _
 	return unsafe.Pointer(_cret), nil
 }
 
-
 // TpcpatchUnnest wraps MEOS C function tpcpatch_unnest.
 func TpcpatchUnnest(temp *Temporal, values unsafe.Pointer, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -2555,7 +2341,6 @@ func TpcpatchUnnest(temp *Temporal, values unsafe.Pointer, count unsafe.Pointer)
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // TpcpatchValueAtTimestamptz wraps MEOS C function tpcpatch_value_at_timestamptz.
 func TpcpatchValueAtTimestamptz(temp *Temporal, t int64, strict bool) (_r0 bool, _r1 *Pcpatch, _err error) {
@@ -2568,7 +2353,6 @@ func TpcpatchValueAtTimestamptz(temp *Temporal, t int64, strict bool) (_r0 bool,
 	return bool(_cret), &Pcpatch{_inner: _out_value}, nil
 }
 
-
 // TpcpatchAtValue wraps MEOS C function tpcpatch_at_value.
 func TpcpatchAtValue(temp *Temporal, pa *Pcpatch) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -2578,7 +2362,6 @@ func TpcpatchAtValue(temp *Temporal, pa *Pcpatch) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TpcpatchMinusValue wraps MEOS C function tpcpatch_minus_value.
 func TpcpatchMinusValue(temp *Temporal, pa *Pcpatch) (_r0 *Temporal, _err error) {
@@ -2590,7 +2373,6 @@ func TpcpatchMinusValue(temp *Temporal, pa *Pcpatch) (_r0 *Temporal, _err error)
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TpcpatchAtTpcbox wraps MEOS C function tpcpatch_at_tpcbox.
 func TpcpatchAtTpcbox(temp *Temporal, box *TPCBox, border_inc bool) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -2600,7 +2382,6 @@ func TpcpatchAtTpcbox(temp *Temporal, box *TPCBox, border_inc bool) (_r0 *Tempor
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TpcpatchMinusTpcbox wraps MEOS C function tpcpatch_minus_tpcbox.
 func TpcpatchMinusTpcbox(temp *Temporal, box *TPCBox, border_inc bool) (_r0 *Temporal, _err error) {
@@ -2612,7 +2393,6 @@ func TpcpatchMinusTpcbox(temp *Temporal, box *TPCBox, border_inc bool) (_r0 *Tem
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TpcpatchAtTpcboxFine wraps MEOS C function tpcpatch_at_tpcbox_fine.
 func TpcpatchAtTpcboxFine(temp *Temporal, box *TPCBox, border_inc bool) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -2622,7 +2402,6 @@ func TpcpatchAtTpcboxFine(temp *Temporal, box *TPCBox, border_inc bool) (_r0 *Te
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TpcpatchMinusTpcboxFine wraps MEOS C function tpcpatch_minus_tpcbox_fine.
 func TpcpatchMinusTpcboxFine(temp *Temporal, box *TPCBox, border_inc bool) (_r0 *Temporal, _err error) {
@@ -2634,7 +2413,6 @@ func TpcpatchMinusTpcboxFine(temp *Temporal, box *TPCBox, border_inc bool) (_r0 
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TpcpatchPcid wraps MEOS C function tpcpatch_pcid.
 func TpcpatchPcid(temp *Temporal) (_r0 uint32, _err error) {
 	C.meos_errno_reset()
@@ -2644,7 +2422,6 @@ func TpcpatchPcid(temp *Temporal) (_r0 uint32, _err error) {
 	}
 	return uint32(_cret), nil
 }
-
 
 // TpcpatchStartNpoints wraps MEOS C function tpcpatch_start_npoints.
 func TpcpatchStartNpoints(temp *Temporal) (_r0 uint32, _err error) {
@@ -2656,7 +2433,6 @@ func TpcpatchStartNpoints(temp *Temporal) (_r0 uint32, _err error) {
 	return uint32(_cret), nil
 }
 
-
 // TpcpatchEndNpoints wraps MEOS C function tpcpatch_end_npoints.
 func TpcpatchEndNpoints(temp *Temporal) (_r0 uint32, _err error) {
 	C.meos_errno_reset()
@@ -2666,7 +2442,6 @@ func TpcpatchEndNpoints(temp *Temporal) (_r0 uint32, _err error) {
 	}
 	return uint32(_cret), nil
 }
-
 
 // TpcpatchNpoints wraps MEOS C function tpcpatch_npoints.
 func TpcpatchNpoints(temp *Temporal) (_r0 int64, _err error) {
@@ -2678,7 +2453,6 @@ func TpcpatchNpoints(temp *Temporal) (_r0 int64, _err error) {
 	return int64(_cret), nil
 }
 
-
 // TpcpatchSwath wraps MEOS C function tpcpatch_swath.
 func TpcpatchSwath(temp *Temporal, maxt *Interval) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
@@ -2688,7 +2462,6 @@ func TpcpatchSwath(temp *Temporal, maxt *Interval) (_r0 *Geom, _err error) {
 	}
 	return &Geom{_inner: _cret}, nil
 }
-
 
 // EverEqPcpointTpcpoint wraps MEOS C function ever_eq_pcpoint_tpcpoint.
 func EverEqPcpointTpcpoint(pt *Pcpoint, temp *Temporal) (_r0 int, _err error) {
@@ -2700,7 +2473,6 @@ func EverEqPcpointTpcpoint(pt *Pcpoint, temp *Temporal) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
-
 // EverEqTpcpointPcpoint wraps MEOS C function ever_eq_tpcpoint_pcpoint.
 func EverEqTpcpointPcpoint(temp *Temporal, pt *Pcpoint) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -2710,7 +2482,6 @@ func EverEqTpcpointPcpoint(temp *Temporal, pt *Pcpoint) (_r0 int, _err error) {
 	}
 	return int(_cret), nil
 }
-
 
 // EverEqTpcpointTpcpoint wraps MEOS C function ever_eq_tpcpoint_tpcpoint.
 func EverEqTpcpointTpcpoint(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
@@ -2722,7 +2493,6 @@ func EverEqTpcpointTpcpoint(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err err
 	return int(_cret), nil
 }
 
-
 // EverNePcpointTpcpoint wraps MEOS C function ever_ne_pcpoint_tpcpoint.
 func EverNePcpointTpcpoint(pt *Pcpoint, temp *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -2732,7 +2502,6 @@ func EverNePcpointTpcpoint(pt *Pcpoint, temp *Temporal) (_r0 int, _err error) {
 	}
 	return int(_cret), nil
 }
-
 
 // EverNeTpcpointPcpoint wraps MEOS C function ever_ne_tpcpoint_pcpoint.
 func EverNeTpcpointPcpoint(temp *Temporal, pt *Pcpoint) (_r0 int, _err error) {
@@ -2744,7 +2513,6 @@ func EverNeTpcpointPcpoint(temp *Temporal, pt *Pcpoint) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
-
 // EverNeTpcpointTpcpoint wraps MEOS C function ever_ne_tpcpoint_tpcpoint.
 func EverNeTpcpointTpcpoint(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -2754,7 +2522,6 @@ func EverNeTpcpointTpcpoint(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err err
 	}
 	return int(_cret), nil
 }
-
 
 // AlwaysEqPcpointTpcpoint wraps MEOS C function always_eq_pcpoint_tpcpoint.
 func AlwaysEqPcpointTpcpoint(pt *Pcpoint, temp *Temporal) (_r0 int, _err error) {
@@ -2766,7 +2533,6 @@ func AlwaysEqPcpointTpcpoint(pt *Pcpoint, temp *Temporal) (_r0 int, _err error) 
 	return int(_cret), nil
 }
 
-
 // AlwaysEqTpcpointPcpoint wraps MEOS C function always_eq_tpcpoint_pcpoint.
 func AlwaysEqTpcpointPcpoint(temp *Temporal, pt *Pcpoint) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -2776,7 +2542,6 @@ func AlwaysEqTpcpointPcpoint(temp *Temporal, pt *Pcpoint) (_r0 int, _err error) 
 	}
 	return int(_cret), nil
 }
-
 
 // AlwaysEqTpcpointTpcpoint wraps MEOS C function always_eq_tpcpoint_tpcpoint.
 func AlwaysEqTpcpointTpcpoint(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
@@ -2788,7 +2553,6 @@ func AlwaysEqTpcpointTpcpoint(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err e
 	return int(_cret), nil
 }
 
-
 // AlwaysNePcpointTpcpoint wraps MEOS C function always_ne_pcpoint_tpcpoint.
 func AlwaysNePcpointTpcpoint(pt *Pcpoint, temp *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -2798,7 +2562,6 @@ func AlwaysNePcpointTpcpoint(pt *Pcpoint, temp *Temporal) (_r0 int, _err error) 
 	}
 	return int(_cret), nil
 }
-
 
 // AlwaysNeTpcpointPcpoint wraps MEOS C function always_ne_tpcpoint_pcpoint.
 func AlwaysNeTpcpointPcpoint(temp *Temporal, pt *Pcpoint) (_r0 int, _err error) {
@@ -2810,7 +2573,6 @@ func AlwaysNeTpcpointPcpoint(temp *Temporal, pt *Pcpoint) (_r0 int, _err error) 
 	return int(_cret), nil
 }
 
-
 // AlwaysNeTpcpointTpcpoint wraps MEOS C function always_ne_tpcpoint_tpcpoint.
 func AlwaysNeTpcpointTpcpoint(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -2820,7 +2582,6 @@ func AlwaysNeTpcpointTpcpoint(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err e
 	}
 	return int(_cret), nil
 }
-
 
 // EverOverlapsTpcboxTpcpoint wraps MEOS C function ever_overlaps_tpcbox_tpcpoint.
 func EverOverlapsTpcboxTpcpoint(box *TPCBox, temp *Temporal) (_r0 int, _err error) {
@@ -2832,7 +2593,6 @@ func EverOverlapsTpcboxTpcpoint(box *TPCBox, temp *Temporal) (_r0 int, _err erro
 	return int(_cret), nil
 }
 
-
 // EverOverlapsTpcpointTpcbox wraps MEOS C function ever_overlaps_tpcpoint_tpcbox.
 func EverOverlapsTpcpointTpcbox(temp *Temporal, box *TPCBox) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -2842,7 +2602,6 @@ func EverOverlapsTpcpointTpcbox(temp *Temporal, box *TPCBox) (_r0 int, _err erro
 	}
 	return int(_cret), nil
 }
-
 
 // AlwaysOverlapsTpcboxTpcpoint wraps MEOS C function always_overlaps_tpcbox_tpcpoint.
 func AlwaysOverlapsTpcboxTpcpoint(box *TPCBox, temp *Temporal) (_r0 int, _err error) {
@@ -2854,7 +2613,6 @@ func AlwaysOverlapsTpcboxTpcpoint(box *TPCBox, temp *Temporal) (_r0 int, _err er
 	return int(_cret), nil
 }
 
-
 // AlwaysOverlapsTpcpointTpcbox wraps MEOS C function always_overlaps_tpcpoint_tpcbox.
 func AlwaysOverlapsTpcpointTpcbox(temp *Temporal, box *TPCBox) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -2864,7 +2622,6 @@ func AlwaysOverlapsTpcpointTpcbox(temp *Temporal, box *TPCBox) (_r0 int, _err er
 	}
 	return int(_cret), nil
 }
-
 
 // EverEqPcpatchTpcpatch wraps MEOS C function ever_eq_pcpatch_tpcpatch.
 func EverEqPcpatchTpcpatch(pa *Pcpatch, temp *Temporal) (_r0 int, _err error) {
@@ -2876,7 +2633,6 @@ func EverEqPcpatchTpcpatch(pa *Pcpatch, temp *Temporal) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
-
 // EverEqTpcpatchPcpatch wraps MEOS C function ever_eq_tpcpatch_pcpatch.
 func EverEqTpcpatchPcpatch(temp *Temporal, pa *Pcpatch) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -2886,7 +2642,6 @@ func EverEqTpcpatchPcpatch(temp *Temporal, pa *Pcpatch) (_r0 int, _err error) {
 	}
 	return int(_cret), nil
 }
-
 
 // EverEqTpcpatchTpcpatch wraps MEOS C function ever_eq_tpcpatch_tpcpatch.
 func EverEqTpcpatchTpcpatch(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
@@ -2898,7 +2653,6 @@ func EverEqTpcpatchTpcpatch(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err err
 	return int(_cret), nil
 }
 
-
 // EverNePcpatchTpcpatch wraps MEOS C function ever_ne_pcpatch_tpcpatch.
 func EverNePcpatchTpcpatch(pa *Pcpatch, temp *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -2908,7 +2662,6 @@ func EverNePcpatchTpcpatch(pa *Pcpatch, temp *Temporal) (_r0 int, _err error) {
 	}
 	return int(_cret), nil
 }
-
 
 // EverNeTpcpatchPcpatch wraps MEOS C function ever_ne_tpcpatch_pcpatch.
 func EverNeTpcpatchPcpatch(temp *Temporal, pa *Pcpatch) (_r0 int, _err error) {
@@ -2920,7 +2673,6 @@ func EverNeTpcpatchPcpatch(temp *Temporal, pa *Pcpatch) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
-
 // EverNeTpcpatchTpcpatch wraps MEOS C function ever_ne_tpcpatch_tpcpatch.
 func EverNeTpcpatchTpcpatch(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -2930,7 +2682,6 @@ func EverNeTpcpatchTpcpatch(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err err
 	}
 	return int(_cret), nil
 }
-
 
 // AlwaysEqPcpatchTpcpatch wraps MEOS C function always_eq_pcpatch_tpcpatch.
 func AlwaysEqPcpatchTpcpatch(pa *Pcpatch, temp *Temporal) (_r0 int, _err error) {
@@ -2942,7 +2693,6 @@ func AlwaysEqPcpatchTpcpatch(pa *Pcpatch, temp *Temporal) (_r0 int, _err error) 
 	return int(_cret), nil
 }
 
-
 // AlwaysEqTpcpatchPcpatch wraps MEOS C function always_eq_tpcpatch_pcpatch.
 func AlwaysEqTpcpatchPcpatch(temp *Temporal, pa *Pcpatch) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -2952,7 +2702,6 @@ func AlwaysEqTpcpatchPcpatch(temp *Temporal, pa *Pcpatch) (_r0 int, _err error) 
 	}
 	return int(_cret), nil
 }
-
 
 // AlwaysEqTpcpatchTpcpatch wraps MEOS C function always_eq_tpcpatch_tpcpatch.
 func AlwaysEqTpcpatchTpcpatch(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
@@ -2964,7 +2713,6 @@ func AlwaysEqTpcpatchTpcpatch(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err e
 	return int(_cret), nil
 }
 
-
 // AlwaysNePcpatchTpcpatch wraps MEOS C function always_ne_pcpatch_tpcpatch.
 func AlwaysNePcpatchTpcpatch(pa *Pcpatch, temp *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -2974,7 +2722,6 @@ func AlwaysNePcpatchTpcpatch(pa *Pcpatch, temp *Temporal) (_r0 int, _err error) 
 	}
 	return int(_cret), nil
 }
-
 
 // AlwaysNeTpcpatchPcpatch wraps MEOS C function always_ne_tpcpatch_pcpatch.
 func AlwaysNeTpcpatchPcpatch(temp *Temporal, pa *Pcpatch) (_r0 int, _err error) {
@@ -2986,7 +2733,6 @@ func AlwaysNeTpcpatchPcpatch(temp *Temporal, pa *Pcpatch) (_r0 int, _err error) 
 	return int(_cret), nil
 }
 
-
 // AlwaysNeTpcpatchTpcpatch wraps MEOS C function always_ne_tpcpatch_tpcpatch.
 func AlwaysNeTpcpatchTpcpatch(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -2996,7 +2742,6 @@ func AlwaysNeTpcpatchTpcpatch(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err e
 	}
 	return int(_cret), nil
 }
-
 
 // EverOverlapsTpcboxTpcpatch wraps MEOS C function ever_overlaps_tpcbox_tpcpatch.
 func EverOverlapsTpcboxTpcpatch(box *TPCBox, temp *Temporal) (_r0 int, _err error) {
@@ -3008,7 +2753,6 @@ func EverOverlapsTpcboxTpcpatch(box *TPCBox, temp *Temporal) (_r0 int, _err erro
 	return int(_cret), nil
 }
 
-
 // EverOverlapsTpcpatchTpcbox wraps MEOS C function ever_overlaps_tpcpatch_tpcbox.
 func EverOverlapsTpcpatchTpcbox(temp *Temporal, box *TPCBox) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -3018,7 +2762,6 @@ func EverOverlapsTpcpatchTpcbox(temp *Temporal, box *TPCBox) (_r0 int, _err erro
 	}
 	return int(_cret), nil
 }
-
 
 // AlwaysOverlapsTpcboxTpcpatch wraps MEOS C function always_overlaps_tpcbox_tpcpatch.
 func AlwaysOverlapsTpcboxTpcpatch(box *TPCBox, temp *Temporal) (_r0 int, _err error) {
@@ -3030,7 +2773,6 @@ func AlwaysOverlapsTpcboxTpcpatch(box *TPCBox, temp *Temporal) (_r0 int, _err er
 	return int(_cret), nil
 }
 
-
 // AlwaysOverlapsTpcpatchTpcbox wraps MEOS C function always_overlaps_tpcpatch_tpcbox.
 func AlwaysOverlapsTpcpatchTpcbox(temp *Temporal, box *TPCBox) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -3040,7 +2782,6 @@ func AlwaysOverlapsTpcpatchTpcbox(temp *Temporal, box *TPCBox) (_r0 int, _err er
 	}
 	return int(_cret), nil
 }
-
 
 // TeqPcpointTpcpoint wraps MEOS C function teq_pcpoint_tpcpoint.
 func TeqPcpointTpcpoint(pt *Pcpoint, temp *Temporal) (_r0 *Temporal, _err error) {
@@ -3052,7 +2793,6 @@ func TeqPcpointTpcpoint(pt *Pcpoint, temp *Temporal) (_r0 *Temporal, _err error)
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TeqTpcpointPcpoint wraps MEOS C function teq_tpcpoint_pcpoint.
 func TeqTpcpointPcpoint(temp *Temporal, pt *Pcpoint) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -3062,7 +2802,6 @@ func TeqTpcpointPcpoint(temp *Temporal, pt *Pcpoint) (_r0 *Temporal, _err error)
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TnePcpointTpcpoint wraps MEOS C function tne_pcpoint_tpcpoint.
 func TnePcpointTpcpoint(pt *Pcpoint, temp *Temporal) (_r0 *Temporal, _err error) {
@@ -3074,7 +2813,6 @@ func TnePcpointTpcpoint(pt *Pcpoint, temp *Temporal) (_r0 *Temporal, _err error)
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TneTpcpointPcpoint wraps MEOS C function tne_tpcpoint_pcpoint.
 func TneTpcpointPcpoint(temp *Temporal, pt *Pcpoint) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -3084,7 +2822,6 @@ func TneTpcpointPcpoint(temp *Temporal, pt *Pcpoint) (_r0 *Temporal, _err error)
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TeqPcpatchTpcpatch wraps MEOS C function teq_pcpatch_tpcpatch.
 func TeqPcpatchTpcpatch(pa *Pcpatch, temp *Temporal) (_r0 *Temporal, _err error) {
@@ -3096,7 +2833,6 @@ func TeqPcpatchTpcpatch(pa *Pcpatch, temp *Temporal) (_r0 *Temporal, _err error)
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TeqTpcpatchPcpatch wraps MEOS C function teq_tpcpatch_pcpatch.
 func TeqTpcpatchPcpatch(temp *Temporal, pa *Pcpatch) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -3106,7 +2842,6 @@ func TeqTpcpatchPcpatch(temp *Temporal, pa *Pcpatch) (_r0 *Temporal, _err error)
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TnePcpatchTpcpatch wraps MEOS C function tne_pcpatch_tpcpatch.
 func TnePcpatchTpcpatch(pa *Pcpatch, temp *Temporal) (_r0 *Temporal, _err error) {
@@ -3118,7 +2853,6 @@ func TnePcpatchTpcpatch(pa *Pcpatch, temp *Temporal) (_r0 *Temporal, _err error)
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TneTpcpatchPcpatch wraps MEOS C function tne_tpcpatch_pcpatch.
 func TneTpcpatchPcpatch(temp *Temporal, pa *Pcpatch) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -3128,7 +2862,6 @@ func TneTpcpatchPcpatch(temp *Temporal, pa *Pcpatch) (_r0 *Temporal, _err error)
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // AdjacentTpcboxTpointcloud wraps MEOS C function adjacent_tpcbox_tpointcloud.
 func AdjacentTpcboxTpointcloud(box *TPCBox, temp *Temporal) (_r0 bool, _err error) {
@@ -3140,7 +2873,6 @@ func AdjacentTpcboxTpointcloud(box *TPCBox, temp *Temporal) (_r0 bool, _err erro
 	return bool(_cret), nil
 }
 
-
 // AdjacentTpointcloudTpcbox wraps MEOS C function adjacent_tpointcloud_tpcbox.
 func AdjacentTpointcloudTpcbox(temp *Temporal, box *TPCBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -3150,7 +2882,6 @@ func AdjacentTpointcloudTpcbox(temp *Temporal, box *TPCBox) (_r0 bool, _err erro
 	}
 	return bool(_cret), nil
 }
-
 
 // AdjacentTpointcloudTpointcloud wraps MEOS C function adjacent_tpointcloud_tpointcloud.
 func AdjacentTpointcloudTpointcloud(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err error) {
@@ -3162,7 +2893,6 @@ func AdjacentTpointcloudTpointcloud(temp1 *Temporal, temp2 *Temporal) (_r0 bool,
 	return bool(_cret), nil
 }
 
-
 // ContainedTpcboxTpointcloud wraps MEOS C function contained_tpcbox_tpointcloud.
 func ContainedTpcboxTpointcloud(box *TPCBox, temp *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -3172,7 +2902,6 @@ func ContainedTpcboxTpointcloud(box *TPCBox, temp *Temporal) (_r0 bool, _err err
 	}
 	return bool(_cret), nil
 }
-
 
 // ContainedTpointcloudTpcbox wraps MEOS C function contained_tpointcloud_tpcbox.
 func ContainedTpointcloudTpcbox(temp *Temporal, box *TPCBox) (_r0 bool, _err error) {
@@ -3184,7 +2913,6 @@ func ContainedTpointcloudTpcbox(temp *Temporal, box *TPCBox) (_r0 bool, _err err
 	return bool(_cret), nil
 }
 
-
 // ContainedTpointcloudTpointcloud wraps MEOS C function contained_tpointcloud_tpointcloud.
 func ContainedTpointcloudTpointcloud(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -3194,7 +2922,6 @@ func ContainedTpointcloudTpointcloud(temp1 *Temporal, temp2 *Temporal) (_r0 bool
 	}
 	return bool(_cret), nil
 }
-
 
 // ContainsTpcboxTpointcloud wraps MEOS C function contains_tpcbox_tpointcloud.
 func ContainsTpcboxTpointcloud(box *TPCBox, temp *Temporal) (_r0 bool, _err error) {
@@ -3206,7 +2933,6 @@ func ContainsTpcboxTpointcloud(box *TPCBox, temp *Temporal) (_r0 bool, _err erro
 	return bool(_cret), nil
 }
 
-
 // ContainsTpointcloudTpcbox wraps MEOS C function contains_tpointcloud_tpcbox.
 func ContainsTpointcloudTpcbox(temp *Temporal, box *TPCBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -3216,7 +2942,6 @@ func ContainsTpointcloudTpcbox(temp *Temporal, box *TPCBox) (_r0 bool, _err erro
 	}
 	return bool(_cret), nil
 }
-
 
 // ContainsTpointcloudTpointcloud wraps MEOS C function contains_tpointcloud_tpointcloud.
 func ContainsTpointcloudTpointcloud(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err error) {
@@ -3228,7 +2953,6 @@ func ContainsTpointcloudTpointcloud(temp1 *Temporal, temp2 *Temporal) (_r0 bool,
 	return bool(_cret), nil
 }
 
-
 // OverlapsTpcboxTpointcloud wraps MEOS C function overlaps_tpcbox_tpointcloud.
 func OverlapsTpcboxTpointcloud(box *TPCBox, temp *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -3238,7 +2962,6 @@ func OverlapsTpcboxTpointcloud(box *TPCBox, temp *Temporal) (_r0 bool, _err erro
 	}
 	return bool(_cret), nil
 }
-
 
 // OverlapsTpointcloudTpcbox wraps MEOS C function overlaps_tpointcloud_tpcbox.
 func OverlapsTpointcloudTpcbox(temp *Temporal, box *TPCBox) (_r0 bool, _err error) {
@@ -3250,7 +2973,6 @@ func OverlapsTpointcloudTpcbox(temp *Temporal, box *TPCBox) (_r0 bool, _err erro
 	return bool(_cret), nil
 }
 
-
 // OverlapsTpointcloudTpointcloud wraps MEOS C function overlaps_tpointcloud_tpointcloud.
 func OverlapsTpointcloudTpointcloud(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -3260,7 +2982,6 @@ func OverlapsTpointcloudTpointcloud(temp1 *Temporal, temp2 *Temporal) (_r0 bool,
 	}
 	return bool(_cret), nil
 }
-
 
 // SameTpcboxTpointcloud wraps MEOS C function same_tpcbox_tpointcloud.
 func SameTpcboxTpointcloud(box *TPCBox, temp *Temporal) (_r0 bool, _err error) {
@@ -3272,7 +2993,6 @@ func SameTpcboxTpointcloud(box *TPCBox, temp *Temporal) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // SameTpointcloudTpcbox wraps MEOS C function same_tpointcloud_tpcbox.
 func SameTpointcloudTpcbox(temp *Temporal, box *TPCBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -3282,7 +3002,6 @@ func SameTpointcloudTpcbox(temp *Temporal, box *TPCBox) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // SameTpointcloudTpointcloud wraps MEOS C function same_tpointcloud_tpointcloud.
 func SameTpointcloudTpointcloud(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err error) {
@@ -3294,7 +3013,6 @@ func SameTpointcloudTpointcloud(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _er
 	return bool(_cret), nil
 }
 
-
 // LeftTpcboxTpointcloud wraps MEOS C function left_tpcbox_tpointcloud.
 func LeftTpcboxTpointcloud(box *TPCBox, temp *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -3304,7 +3022,6 @@ func LeftTpcboxTpointcloud(box *TPCBox, temp *Temporal) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // LeftTpointcloudTpcbox wraps MEOS C function left_tpointcloud_tpcbox.
 func LeftTpointcloudTpcbox(temp *Temporal, box *TPCBox) (_r0 bool, _err error) {
@@ -3316,7 +3033,6 @@ func LeftTpointcloudTpcbox(temp *Temporal, box *TPCBox) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // LeftTpointcloudTpointcloud wraps MEOS C function left_tpointcloud_tpointcloud.
 func LeftTpointcloudTpointcloud(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -3326,7 +3042,6 @@ func LeftTpointcloudTpointcloud(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _er
 	}
 	return bool(_cret), nil
 }
-
 
 // OverleftTpcboxTpointcloud wraps MEOS C function overleft_tpcbox_tpointcloud.
 func OverleftTpcboxTpointcloud(box *TPCBox, temp *Temporal) (_r0 bool, _err error) {
@@ -3338,7 +3053,6 @@ func OverleftTpcboxTpointcloud(box *TPCBox, temp *Temporal) (_r0 bool, _err erro
 	return bool(_cret), nil
 }
 
-
 // OverleftTpointcloudTpcbox wraps MEOS C function overleft_tpointcloud_tpcbox.
 func OverleftTpointcloudTpcbox(temp *Temporal, box *TPCBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -3348,7 +3062,6 @@ func OverleftTpointcloudTpcbox(temp *Temporal, box *TPCBox) (_r0 bool, _err erro
 	}
 	return bool(_cret), nil
 }
-
 
 // OverleftTpointcloudTpointcloud wraps MEOS C function overleft_tpointcloud_tpointcloud.
 func OverleftTpointcloudTpointcloud(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err error) {
@@ -3360,7 +3073,6 @@ func OverleftTpointcloudTpointcloud(temp1 *Temporal, temp2 *Temporal) (_r0 bool,
 	return bool(_cret), nil
 }
 
-
 // RightTpcboxTpointcloud wraps MEOS C function right_tpcbox_tpointcloud.
 func RightTpcboxTpointcloud(box *TPCBox, temp *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -3370,7 +3082,6 @@ func RightTpcboxTpointcloud(box *TPCBox, temp *Temporal) (_r0 bool, _err error) 
 	}
 	return bool(_cret), nil
 }
-
 
 // RightTpointcloudTpcbox wraps MEOS C function right_tpointcloud_tpcbox.
 func RightTpointcloudTpcbox(temp *Temporal, box *TPCBox) (_r0 bool, _err error) {
@@ -3382,7 +3093,6 @@ func RightTpointcloudTpcbox(temp *Temporal, box *TPCBox) (_r0 bool, _err error) 
 	return bool(_cret), nil
 }
 
-
 // RightTpointcloudTpointcloud wraps MEOS C function right_tpointcloud_tpointcloud.
 func RightTpointcloudTpointcloud(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -3392,7 +3102,6 @@ func RightTpointcloudTpointcloud(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _e
 	}
 	return bool(_cret), nil
 }
-
 
 // OverrightTpcboxTpointcloud wraps MEOS C function overright_tpcbox_tpointcloud.
 func OverrightTpcboxTpointcloud(box *TPCBox, temp *Temporal) (_r0 bool, _err error) {
@@ -3404,7 +3113,6 @@ func OverrightTpcboxTpointcloud(box *TPCBox, temp *Temporal) (_r0 bool, _err err
 	return bool(_cret), nil
 }
 
-
 // OverrightTpointcloudTpcbox wraps MEOS C function overright_tpointcloud_tpcbox.
 func OverrightTpointcloudTpcbox(temp *Temporal, box *TPCBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -3414,7 +3122,6 @@ func OverrightTpointcloudTpcbox(temp *Temporal, box *TPCBox) (_r0 bool, _err err
 	}
 	return bool(_cret), nil
 }
-
 
 // OverrightTpointcloudTpointcloud wraps MEOS C function overright_tpointcloud_tpointcloud.
 func OverrightTpointcloudTpointcloud(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err error) {
@@ -3426,7 +3133,6 @@ func OverrightTpointcloudTpointcloud(temp1 *Temporal, temp2 *Temporal) (_r0 bool
 	return bool(_cret), nil
 }
 
-
 // BelowTpcboxTpointcloud wraps MEOS C function below_tpcbox_tpointcloud.
 func BelowTpcboxTpointcloud(box *TPCBox, temp *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -3436,7 +3142,6 @@ func BelowTpcboxTpointcloud(box *TPCBox, temp *Temporal) (_r0 bool, _err error) 
 	}
 	return bool(_cret), nil
 }
-
 
 // BelowTpointcloudTpcbox wraps MEOS C function below_tpointcloud_tpcbox.
 func BelowTpointcloudTpcbox(temp *Temporal, box *TPCBox) (_r0 bool, _err error) {
@@ -3448,7 +3153,6 @@ func BelowTpointcloudTpcbox(temp *Temporal, box *TPCBox) (_r0 bool, _err error) 
 	return bool(_cret), nil
 }
 
-
 // BelowTpointcloudTpointcloud wraps MEOS C function below_tpointcloud_tpointcloud.
 func BelowTpointcloudTpointcloud(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -3458,7 +3162,6 @@ func BelowTpointcloudTpointcloud(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _e
 	}
 	return bool(_cret), nil
 }
-
 
 // OverbelowTpcboxTpointcloud wraps MEOS C function overbelow_tpcbox_tpointcloud.
 func OverbelowTpcboxTpointcloud(box *TPCBox, temp *Temporal) (_r0 bool, _err error) {
@@ -3470,7 +3173,6 @@ func OverbelowTpcboxTpointcloud(box *TPCBox, temp *Temporal) (_r0 bool, _err err
 	return bool(_cret), nil
 }
 
-
 // OverbelowTpointcloudTpcbox wraps MEOS C function overbelow_tpointcloud_tpcbox.
 func OverbelowTpointcloudTpcbox(temp *Temporal, box *TPCBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -3480,7 +3182,6 @@ func OverbelowTpointcloudTpcbox(temp *Temporal, box *TPCBox) (_r0 bool, _err err
 	}
 	return bool(_cret), nil
 }
-
 
 // OverbelowTpointcloudTpointcloud wraps MEOS C function overbelow_tpointcloud_tpointcloud.
 func OverbelowTpointcloudTpointcloud(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err error) {
@@ -3492,7 +3193,6 @@ func OverbelowTpointcloudTpointcloud(temp1 *Temporal, temp2 *Temporal) (_r0 bool
 	return bool(_cret), nil
 }
 
-
 // AboveTpcboxTpointcloud wraps MEOS C function above_tpcbox_tpointcloud.
 func AboveTpcboxTpointcloud(box *TPCBox, temp *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -3502,7 +3202,6 @@ func AboveTpcboxTpointcloud(box *TPCBox, temp *Temporal) (_r0 bool, _err error) 
 	}
 	return bool(_cret), nil
 }
-
 
 // AboveTpointcloudTpcbox wraps MEOS C function above_tpointcloud_tpcbox.
 func AboveTpointcloudTpcbox(temp *Temporal, box *TPCBox) (_r0 bool, _err error) {
@@ -3514,7 +3213,6 @@ func AboveTpointcloudTpcbox(temp *Temporal, box *TPCBox) (_r0 bool, _err error) 
 	return bool(_cret), nil
 }
 
-
 // AboveTpointcloudTpointcloud wraps MEOS C function above_tpointcloud_tpointcloud.
 func AboveTpointcloudTpointcloud(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -3524,7 +3222,6 @@ func AboveTpointcloudTpointcloud(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _e
 	}
 	return bool(_cret), nil
 }
-
 
 // OveraboveTpcboxTpointcloud wraps MEOS C function overabove_tpcbox_tpointcloud.
 func OveraboveTpcboxTpointcloud(box *TPCBox, temp *Temporal) (_r0 bool, _err error) {
@@ -3536,7 +3233,6 @@ func OveraboveTpcboxTpointcloud(box *TPCBox, temp *Temporal) (_r0 bool, _err err
 	return bool(_cret), nil
 }
 
-
 // OveraboveTpointcloudTpcbox wraps MEOS C function overabove_tpointcloud_tpcbox.
 func OveraboveTpointcloudTpcbox(temp *Temporal, box *TPCBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -3546,7 +3242,6 @@ func OveraboveTpointcloudTpcbox(temp *Temporal, box *TPCBox) (_r0 bool, _err err
 	}
 	return bool(_cret), nil
 }
-
 
 // OveraboveTpointcloudTpointcloud wraps MEOS C function overabove_tpointcloud_tpointcloud.
 func OveraboveTpointcloudTpointcloud(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err error) {
@@ -3558,7 +3253,6 @@ func OveraboveTpointcloudTpointcloud(temp1 *Temporal, temp2 *Temporal) (_r0 bool
 	return bool(_cret), nil
 }
 
-
 // FrontTpcboxTpointcloud wraps MEOS C function front_tpcbox_tpointcloud.
 func FrontTpcboxTpointcloud(box *TPCBox, temp *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -3568,7 +3262,6 @@ func FrontTpcboxTpointcloud(box *TPCBox, temp *Temporal) (_r0 bool, _err error) 
 	}
 	return bool(_cret), nil
 }
-
 
 // FrontTpointcloudTpcbox wraps MEOS C function front_tpointcloud_tpcbox.
 func FrontTpointcloudTpcbox(temp *Temporal, box *TPCBox) (_r0 bool, _err error) {
@@ -3580,7 +3273,6 @@ func FrontTpointcloudTpcbox(temp *Temporal, box *TPCBox) (_r0 bool, _err error) 
 	return bool(_cret), nil
 }
 
-
 // FrontTpointcloudTpointcloud wraps MEOS C function front_tpointcloud_tpointcloud.
 func FrontTpointcloudTpointcloud(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -3590,7 +3282,6 @@ func FrontTpointcloudTpointcloud(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _e
 	}
 	return bool(_cret), nil
 }
-
 
 // OverfrontTpcboxTpointcloud wraps MEOS C function overfront_tpcbox_tpointcloud.
 func OverfrontTpcboxTpointcloud(box *TPCBox, temp *Temporal) (_r0 bool, _err error) {
@@ -3602,7 +3293,6 @@ func OverfrontTpcboxTpointcloud(box *TPCBox, temp *Temporal) (_r0 bool, _err err
 	return bool(_cret), nil
 }
 
-
 // OverfrontTpointcloudTpcbox wraps MEOS C function overfront_tpointcloud_tpcbox.
 func OverfrontTpointcloudTpcbox(temp *Temporal, box *TPCBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -3612,7 +3302,6 @@ func OverfrontTpointcloudTpcbox(temp *Temporal, box *TPCBox) (_r0 bool, _err err
 	}
 	return bool(_cret), nil
 }
-
 
 // OverfrontTpointcloudTpointcloud wraps MEOS C function overfront_tpointcloud_tpointcloud.
 func OverfrontTpointcloudTpointcloud(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err error) {
@@ -3624,7 +3313,6 @@ func OverfrontTpointcloudTpointcloud(temp1 *Temporal, temp2 *Temporal) (_r0 bool
 	return bool(_cret), nil
 }
 
-
 // BackTpcboxTpointcloud wraps MEOS C function back_tpcbox_tpointcloud.
 func BackTpcboxTpointcloud(box *TPCBox, temp *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -3634,7 +3322,6 @@ func BackTpcboxTpointcloud(box *TPCBox, temp *Temporal) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // BackTpointcloudTpcbox wraps MEOS C function back_tpointcloud_tpcbox.
 func BackTpointcloudTpcbox(temp *Temporal, box *TPCBox) (_r0 bool, _err error) {
@@ -3646,7 +3333,6 @@ func BackTpointcloudTpcbox(temp *Temporal, box *TPCBox) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // BackTpointcloudTpointcloud wraps MEOS C function back_tpointcloud_tpointcloud.
 func BackTpointcloudTpointcloud(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -3656,7 +3342,6 @@ func BackTpointcloudTpointcloud(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _er
 	}
 	return bool(_cret), nil
 }
-
 
 // OverbackTpcboxTpointcloud wraps MEOS C function overback_tpcbox_tpointcloud.
 func OverbackTpcboxTpointcloud(box *TPCBox, temp *Temporal) (_r0 bool, _err error) {
@@ -3668,7 +3353,6 @@ func OverbackTpcboxTpointcloud(box *TPCBox, temp *Temporal) (_r0 bool, _err erro
 	return bool(_cret), nil
 }
 
-
 // OverbackTpointcloudTpcbox wraps MEOS C function overback_tpointcloud_tpcbox.
 func OverbackTpointcloudTpcbox(temp *Temporal, box *TPCBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -3678,7 +3362,6 @@ func OverbackTpointcloudTpcbox(temp *Temporal, box *TPCBox) (_r0 bool, _err erro
 	}
 	return bool(_cret), nil
 }
-
 
 // OverbackTpointcloudTpointcloud wraps MEOS C function overback_tpointcloud_tpointcloud.
 func OverbackTpointcloudTpointcloud(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err error) {
@@ -3690,7 +3373,6 @@ func OverbackTpointcloudTpointcloud(temp1 *Temporal, temp2 *Temporal) (_r0 bool,
 	return bool(_cret), nil
 }
 
-
 // BeforeTpcboxTpointcloud wraps MEOS C function before_tpcbox_tpointcloud.
 func BeforeTpcboxTpointcloud(box *TPCBox, temp *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -3700,7 +3382,6 @@ func BeforeTpcboxTpointcloud(box *TPCBox, temp *Temporal) (_r0 bool, _err error)
 	}
 	return bool(_cret), nil
 }
-
 
 // BeforeTpointcloudTpcbox wraps MEOS C function before_tpointcloud_tpcbox.
 func BeforeTpointcloudTpcbox(temp *Temporal, box *TPCBox) (_r0 bool, _err error) {
@@ -3712,7 +3393,6 @@ func BeforeTpointcloudTpcbox(temp *Temporal, box *TPCBox) (_r0 bool, _err error)
 	return bool(_cret), nil
 }
 
-
 // BeforeTpointcloudTpointcloud wraps MEOS C function before_tpointcloud_tpointcloud.
 func BeforeTpointcloudTpointcloud(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -3722,7 +3402,6 @@ func BeforeTpointcloudTpointcloud(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _
 	}
 	return bool(_cret), nil
 }
-
 
 // OverbeforeTpcboxTpointcloud wraps MEOS C function overbefore_tpcbox_tpointcloud.
 func OverbeforeTpcboxTpointcloud(box *TPCBox, temp *Temporal) (_r0 bool, _err error) {
@@ -3734,7 +3413,6 @@ func OverbeforeTpcboxTpointcloud(box *TPCBox, temp *Temporal) (_r0 bool, _err er
 	return bool(_cret), nil
 }
 
-
 // OverbeforeTpointcloudTpcbox wraps MEOS C function overbefore_tpointcloud_tpcbox.
 func OverbeforeTpointcloudTpcbox(temp *Temporal, box *TPCBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -3744,7 +3422,6 @@ func OverbeforeTpointcloudTpcbox(temp *Temporal, box *TPCBox) (_r0 bool, _err er
 	}
 	return bool(_cret), nil
 }
-
 
 // OverbeforeTpointcloudTpointcloud wraps MEOS C function overbefore_tpointcloud_tpointcloud.
 func OverbeforeTpointcloudTpointcloud(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err error) {
@@ -3756,7 +3433,6 @@ func OverbeforeTpointcloudTpointcloud(temp1 *Temporal, temp2 *Temporal) (_r0 boo
 	return bool(_cret), nil
 }
 
-
 // AfterTpcboxTpointcloud wraps MEOS C function after_tpcbox_tpointcloud.
 func AfterTpcboxTpointcloud(box *TPCBox, temp *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -3766,7 +3442,6 @@ func AfterTpcboxTpointcloud(box *TPCBox, temp *Temporal) (_r0 bool, _err error) 
 	}
 	return bool(_cret), nil
 }
-
 
 // AfterTpointcloudTpcbox wraps MEOS C function after_tpointcloud_tpcbox.
 func AfterTpointcloudTpcbox(temp *Temporal, box *TPCBox) (_r0 bool, _err error) {
@@ -3778,7 +3453,6 @@ func AfterTpointcloudTpcbox(temp *Temporal, box *TPCBox) (_r0 bool, _err error) 
 	return bool(_cret), nil
 }
 
-
 // AfterTpointcloudTpointcloud wraps MEOS C function after_tpointcloud_tpointcloud.
 func AfterTpointcloudTpointcloud(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -3788,7 +3462,6 @@ func AfterTpointcloudTpointcloud(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _e
 	}
 	return bool(_cret), nil
 }
-
 
 // OverafterTpcboxTpointcloud wraps MEOS C function overafter_tpcbox_tpointcloud.
 func OverafterTpcboxTpointcloud(box *TPCBox, temp *Temporal) (_r0 bool, _err error) {
@@ -3800,7 +3473,6 @@ func OverafterTpcboxTpointcloud(box *TPCBox, temp *Temporal) (_r0 bool, _err err
 	return bool(_cret), nil
 }
 
-
 // OverafterTpointcloudTpcbox wraps MEOS C function overafter_tpointcloud_tpcbox.
 func OverafterTpointcloudTpcbox(temp *Temporal, box *TPCBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -3810,7 +3482,6 @@ func OverafterTpointcloudTpcbox(temp *Temporal, box *TPCBox) (_r0 bool, _err err
 	}
 	return bool(_cret), nil
 }
-
 
 // OverafterTpointcloudTpointcloud wraps MEOS C function overafter_tpointcloud_tpointcloud.
 func OverafterTpointcloudTpointcloud(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err error) {
@@ -3822,7 +3493,6 @@ func OverafterTpointcloudTpointcloud(temp1 *Temporal, temp2 *Temporal) (_r0 bool
 	return bool(_cret), nil
 }
 
-
 // NadTpcboxTpcbox wraps MEOS C function nad_tpcbox_tpcbox.
 func NadTpcboxTpcbox(box1 *TPCBox, box2 *TPCBox) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -3832,7 +3502,6 @@ func NadTpcboxTpcbox(box1 *TPCBox, box2 *TPCBox) (_r0 float64, _err error) {
 	}
 	return float64(_cret), nil
 }
-
 
 // NadTpointcloudTpcbox wraps MEOS C function nad_tpointcloud_tpcbox.
 func NadTpointcloudTpcbox(temp *Temporal, box *TPCBox) (_r0 float64, _err error) {
@@ -3844,7 +3513,6 @@ func NadTpointcloudTpcbox(temp *Temporal, box *TPCBox) (_r0 float64, _err error)
 	return float64(_cret), nil
 }
 
-
 // NadTpointcloudTpointcloud wraps MEOS C function nad_tpointcloud_tpointcloud.
 func NadTpointcloudTpointcloud(temp1 *Temporal, temp2 *Temporal) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -3854,7 +3522,6 @@ func NadTpointcloudTpointcloud(temp1 *Temporal, temp2 *Temporal) (_r0 float64, _
 	}
 	return float64(_cret), nil
 }
-
 
 // TpcExtentTransfn wraps MEOS C function tpc_extent_transfn.
 func TpcExtentTransfn(state *TPCBox, temp *Temporal) (_r0 *TPCBox, _err error) {
@@ -3866,7 +3533,6 @@ func TpcExtentTransfn(state *TPCBox, temp *Temporal) (_r0 *TPCBox, _err error) {
 	return &TPCBox{_inner: _cret}, nil
 }
 
-
 // TpcboxExtentTransfn wraps MEOS C function tpcbox_extent_transfn.
 func TpcboxExtentTransfn(state *TPCBox, box *TPCBox) (_r0 *TPCBox, _err error) {
 	C.meos_errno_reset()
@@ -3876,7 +3542,6 @@ func TpcboxExtentTransfn(state *TPCBox, box *TPCBox) (_r0 *TPCBox, _err error) {
 	}
 	return &TPCBox{_inner: _cret}, nil
 }
-
 
 // TpcpatchTdensityTransfn wraps MEOS C function tpcpatch_tdensity_transfn.
 func TpcpatchTdensityTransfn(state *SkipList, temp *Temporal) (_r0 *SkipList, _err error) {
@@ -3888,7 +3553,6 @@ func TpcpatchTdensityTransfn(state *SkipList, temp *Temporal) (_r0 *SkipList, _e
 	return &SkipList{_inner: _cret}, nil
 }
 
-
 // TpcpatchTnpointsTransfn wraps MEOS C function tpcpatch_tnpoints_transfn.
 func TpcpatchTnpointsTransfn(state *SkipList, temp *Temporal) (_r0 *SkipList, _err error) {
 	C.meos_errno_reset()
@@ -3898,7 +3562,6 @@ func TpcpatchTnpointsTransfn(state *SkipList, temp *Temporal) (_r0 *SkipList, _e
 	}
 	return &SkipList{_inner: _cret}, nil
 }
-
 
 // EintersectsTpcpointGeo wraps MEOS C function eintersects_tpcpoint_geo.
 func EintersectsTpcpointGeo(temp *Temporal, gs *Geom) (_r0 bool, _err error) {
@@ -3910,7 +3573,6 @@ func EintersectsTpcpointGeo(temp *Temporal, gs *Geom) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // NadTpcpointGeo wraps MEOS C function nad_tpcpoint_geo.
 func NadTpcpointGeo(temp *Temporal, gs *Geom) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -3920,4 +3582,3 @@ func NadTpcpointGeo(temp *Temporal, gs *Geom) (_r0 float64, _err error) {
 	}
 	return float64(_cret), nil
 }
-

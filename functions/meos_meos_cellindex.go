@@ -116,7 +116,6 @@ func TcellindexGetResolution(temp *Temporal) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TcellindexIsValidCell wraps MEOS C function tcellindex_is_valid_cell.
 func TcellindexIsValidCell(temp *Temporal) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -126,7 +125,6 @@ func TcellindexIsValidCell(temp *Temporal) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TcellindexCellToParent wraps MEOS C function tcellindex_cell_to_parent.
 func TcellindexCellToParent(temp *Temporal, resolution int32) (_r0 *Temporal, _err error) {
@@ -138,7 +136,6 @@ func TcellindexCellToParent(temp *Temporal, resolution int32) (_r0 *Temporal, _e
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TcellindexCellToPoint wraps MEOS C function tcellindex_cell_to_point.
 func TcellindexCellToPoint(temp *Temporal) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -148,7 +145,6 @@ func TcellindexCellToPoint(temp *Temporal) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TcellindexCellToBoundary wraps MEOS C function tcellindex_cell_to_boundary.
 func TcellindexCellToBoundary(temp *Temporal) (_r0 *Temporal, _err error) {
@@ -160,7 +156,6 @@ func TcellindexCellToBoundary(temp *Temporal) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TcellindexCellArea wraps MEOS C function tcellindex_cell_area.
 func TcellindexCellArea(temp *Temporal) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -170,7 +165,6 @@ func TcellindexCellArea(temp *Temporal) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TcellindexAtSTBOX wraps MEOS C function tcellindex_at_stbox.
 func TcellindexAtSTBOX(temp *Temporal, box *STBox, border_inc bool) (_r0 *Temporal, _err error) {
@@ -182,7 +176,6 @@ func TcellindexAtSTBOX(temp *Temporal, box *STBox, border_inc bool) (_r0 *Tempor
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TcellindexMinusSTBOX wraps MEOS C function tcellindex_minus_stbox.
 func TcellindexMinusSTBOX(temp *Temporal, box *STBox, border_inc bool) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -192,7 +185,6 @@ func TcellindexMinusSTBOX(temp *Temporal, box *STBox, border_inc bool) (_r0 *Tem
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // EverOverlapsTcellindexSTBOX wraps MEOS C function ever_overlaps_tcellindex_stbox.
 func EverOverlapsTcellindexSTBOX(temp *Temporal, box *STBox) (_r0 int, _err error) {
@@ -204,7 +196,6 @@ func EverOverlapsTcellindexSTBOX(temp *Temporal, box *STBox) (_r0 int, _err erro
 	return int(_cret), nil
 }
 
-
 // AlwaysOverlapsTcellindexSTBOX wraps MEOS C function always_overlaps_tcellindex_stbox.
 func AlwaysOverlapsTcellindexSTBOX(temp *Temporal, box *STBox) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -214,7 +205,6 @@ func AlwaysOverlapsTcellindexSTBOX(temp *Temporal, box *STBox) (_r0 int, _err er
 	}
 	return int(_cret), nil
 }
-
 
 // EverOverlapsSTBOXTcellindex wraps MEOS C function ever_overlaps_stbox_tcellindex.
 func EverOverlapsSTBOXTcellindex(box *STBox, temp *Temporal) (_r0 int, _err error) {
@@ -226,7 +216,6 @@ func EverOverlapsSTBOXTcellindex(box *STBox, temp *Temporal) (_r0 int, _err erro
 	return int(_cret), nil
 }
 
-
 // AlwaysOverlapsSTBOXTcellindex wraps MEOS C function always_overlaps_stbox_tcellindex.
 func AlwaysOverlapsSTBOXTcellindex(box *STBox, temp *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -236,4 +225,3 @@ func AlwaysOverlapsSTBOXTcellindex(box *STBox, temp *Temporal) (_r0 int, _err er
 	}
 	return int(_cret), nil
 }
-

@@ -116,7 +116,6 @@ func CharHash(c byte) (_r0 uint32, _err error) {
 	return uint32(_cret), nil
 }
 
-
 // CharHashExtended wraps MEOS C function char_hash_extended.
 func CharHashExtended(c byte, seed uint64) (_r0 uint64, _err error) {
 	C.meos_errno_reset()
@@ -126,7 +125,6 @@ func CharHashExtended(c byte, seed uint64) (_r0 uint64, _err error) {
 	}
 	return uint64(_cret), nil
 }
-
 
 // IcuUnicodeVersion wraps MEOS C function icu_unicode_version.
 func IcuUnicodeVersion() (_r0 string, _err error) {
@@ -138,7 +136,6 @@ func IcuUnicodeVersion() (_r0 string, _err error) {
 	return C.GoString(C.text_to_cstring(_cret)), nil
 }
 
-
 // Int32ToBin wraps MEOS C function int32_to_bin.
 func Int32ToBin(num int32) (_r0 string, _err error) {
 	C.meos_errno_reset()
@@ -148,7 +145,6 @@ func Int32ToBin(num int32) (_r0 string, _err error) {
 	}
 	return C.GoString(C.text_to_cstring(_cret)), nil
 }
-
 
 // Int32ToHex wraps MEOS C function int32_to_hex.
 func Int32ToHex(num int32) (_r0 string, _err error) {
@@ -160,7 +156,6 @@ func Int32ToHex(num int32) (_r0 string, _err error) {
 	return C.GoString(C.text_to_cstring(_cret)), nil
 }
 
-
 // Int32ToOct wraps MEOS C function int32_to_oct.
 func Int32ToOct(num int32) (_r0 string, _err error) {
 	C.meos_errno_reset()
@@ -170,7 +165,6 @@ func Int32ToOct(num int32) (_r0 string, _err error) {
 	}
 	return C.GoString(C.text_to_cstring(_cret)), nil
 }
-
 
 // Int64ToBin wraps MEOS C function int64_to_bin.
 func Int64ToBin(num int64) (_r0 string, _err error) {
@@ -182,7 +176,6 @@ func Int64ToBin(num int64) (_r0 string, _err error) {
 	return C.GoString(C.text_to_cstring(_cret)), nil
 }
 
-
 // Int64ToHex wraps MEOS C function int64_to_hex.
 func Int64ToHex(num int64) (_r0 string, _err error) {
 	C.meos_errno_reset()
@@ -193,7 +186,6 @@ func Int64ToHex(num int64) (_r0 string, _err error) {
 	return C.GoString(C.text_to_cstring(_cret)), nil
 }
 
-
 // Int64ToOct wraps MEOS C function int64_to_oct.
 func Int64ToOct(num int64) (_r0 string, _err error) {
 	C.meos_errno_reset()
@@ -203,7 +195,6 @@ func Int64ToOct(num int64) (_r0 string, _err error) {
 	}
 	return C.GoString(C.text_to_cstring(_cret)), nil
 }
-
 
 // TextCat wraps MEOS C function text_cat.
 func TextCat(txt1 string, txt2 string) (_r0 string, _err error) {
@@ -219,7 +210,6 @@ func TextCat(txt1 string, txt2 string) (_r0 string, _err error) {
 	return C.GoString(C.text_to_cstring(_cret)), nil
 }
 
-
 // TextConcat wraps MEOS C function text_concat.
 func TextConcat(textarr unsafe.Pointer, count int) (_r0 string, _err error) {
 	C.meos_errno_reset()
@@ -229,7 +219,6 @@ func TextConcat(textarr unsafe.Pointer, count int) (_r0 string, _err error) {
 	}
 	return C.GoString(C.text_to_cstring(_cret)), nil
 }
-
 
 // TextConcatWs wraps MEOS C function text_concat_ws.
 func TextConcatWs(textarr unsafe.Pointer, count int, sep string) (_r0 string, _err error) {
@@ -242,7 +231,6 @@ func TextConcatWs(textarr unsafe.Pointer, count int, sep string) (_r0 string, _e
 	}
 	return C.GoString(C.text_to_cstring(_cret)), nil
 }
-
 
 // TextEq wraps MEOS C function text_eq.
 func TextEq(txt1 string, txt2 string) (_r0 bool, _err error) {
@@ -258,7 +246,6 @@ func TextEq(txt1 string, txt2 string) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // TextGe wraps MEOS C function text_ge.
 func TextGe(txt1 string, txt2 string) (_r0 bool, _err error) {
 	_c_txt1 := C.cstring_to_text(C.CString(txt1))
@@ -272,7 +259,6 @@ func TextGe(txt1 string, txt2 string) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // TextGt wraps MEOS C function text_gt.
 func TextGt(txt1 string, txt2 string) (_r0 bool, _err error) {
@@ -288,7 +274,6 @@ func TextGt(txt1 string, txt2 string) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // TextHash wraps MEOS C function text_hash.
 func TextHash(txt string, collid uint32) (_r0 uint32, _err error) {
 	_c_txt := C.cstring_to_text(C.CString(txt))
@@ -301,7 +286,6 @@ func TextHash(txt string, collid uint32) (_r0 uint32, _err error) {
 	return uint32(_cret), nil
 }
 
-
 // TextHashExtended wraps MEOS C function text_hash_extended.
 func TextHashExtended(txt string, seed uint64, collid uint32) (_r0 uint64, _err error) {
 	_c_txt := C.cstring_to_text(C.CString(txt))
@@ -313,7 +297,6 @@ func TextHashExtended(txt string, seed uint64, collid uint32) (_r0 uint64, _err 
 	}
 	return uint64(_cret), nil
 }
-
 
 // TextLarger wraps MEOS C function text_larger.
 func TextLarger(txt1 string, txt2 string) (_r0 string, _err error) {
@@ -329,7 +312,6 @@ func TextLarger(txt1 string, txt2 string) (_r0 string, _err error) {
 	return C.GoString(C.text_to_cstring(_cret)), nil
 }
 
-
 // TextLe wraps MEOS C function text_le.
 func TextLe(txt1 string, txt2 string) (_r0 bool, _err error) {
 	_c_txt1 := C.cstring_to_text(C.CString(txt1))
@@ -344,7 +326,6 @@ func TextLe(txt1 string, txt2 string) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // TextLeft wraps MEOS C function text_left.
 func TextLeft(txt string, n int) (_r0 string, _err error) {
 	_c_txt := C.cstring_to_text(C.CString(txt))
@@ -357,7 +338,6 @@ func TextLeft(txt string, n int) (_r0 string, _err error) {
 	return C.GoString(C.text_to_cstring(_cret)), nil
 }
 
-
 // TextLen wraps MEOS C function text_len.
 func TextLen(txt string) (_r0 int32, _err error) {
 	_c_txt := C.cstring_to_text(C.CString(txt))
@@ -369,7 +349,6 @@ func TextLen(txt string) (_r0 int32, _err error) {
 	}
 	return int32(_cret), nil
 }
-
 
 // TextLt wraps MEOS C function text_lt.
 func TextLt(txt1 string, txt2 string) (_r0 bool, _err error) {
@@ -385,7 +364,6 @@ func TextLt(txt1 string, txt2 string) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // TextNe wraps MEOS C function text_ne.
 func TextNe(txt1 string, txt2 string) (_r0 bool, _err error) {
 	_c_txt1 := C.cstring_to_text(C.CString(txt1))
@@ -400,7 +378,6 @@ func TextNe(txt1 string, txt2 string) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // TextOctetlen wraps MEOS C function text_octetlen.
 func TextOctetlen(txt string) (_r0 int32, _err error) {
 	_c_txt := C.cstring_to_text(C.CString(txt))
@@ -412,7 +389,6 @@ func TextOctetlen(txt string) (_r0 int32, _err error) {
 	}
 	return int32(_cret), nil
 }
-
 
 // TextOverlay wraps MEOS C function text_overlay.
 func TextOverlay(txt1 string, txt2 string, from int, count int) (_r0 string, _err error) {
@@ -428,7 +404,6 @@ func TextOverlay(txt1 string, txt2 string, from int, count int) (_r0 string, _er
 	return C.GoString(C.text_to_cstring(_cret)), nil
 }
 
-
 // TextOverlayNoLen wraps MEOS C function text_overlay_no_len.
 func TextOverlayNoLen(txt1 string, txt2 string, from int) (_r0 string, _err error) {
 	_c_txt1 := C.cstring_to_text(C.CString(txt1))
@@ -442,7 +417,6 @@ func TextOverlayNoLen(txt1 string, txt2 string, from int) (_r0 string, _err erro
 	}
 	return C.GoString(C.text_to_cstring(_cret)), nil
 }
-
 
 // TextPatternGe wraps MEOS C function text_pattern_ge.
 func TextPatternGe(txt1 string, txt2 string) (_r0 bool, _err error) {
@@ -458,7 +432,6 @@ func TextPatternGe(txt1 string, txt2 string) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // TextPatternGt wraps MEOS C function text_pattern_gt.
 func TextPatternGt(txt1 string, txt2 string) (_r0 bool, _err error) {
 	_c_txt1 := C.cstring_to_text(C.CString(txt1))
@@ -472,7 +445,6 @@ func TextPatternGt(txt1 string, txt2 string) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // TextPatternLe wraps MEOS C function text_pattern_le.
 func TextPatternLe(txt1 string, txt2 string) (_r0 bool, _err error) {
@@ -488,7 +460,6 @@ func TextPatternLe(txt1 string, txt2 string) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // TextPatternLt wraps MEOS C function text_pattern_lt.
 func TextPatternLt(txt1 string, txt2 string) (_r0 bool, _err error) {
 	_c_txt1 := C.cstring_to_text(C.CString(txt1))
@@ -503,7 +474,6 @@ func TextPatternLt(txt1 string, txt2 string) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // TextPos wraps MEOS C function text_pos.
 func TextPos(txt string, search string) (_r0 int32, _err error) {
 	_c_txt := C.cstring_to_text(C.CString(txt))
@@ -517,7 +487,6 @@ func TextPos(txt string, search string) (_r0 int32, _err error) {
 	}
 	return int32(_cret), nil
 }
-
 
 // TextReplace wraps MEOS C function text_replace.
 func TextReplace(txt string, from string, to string) (_r0 string, _err error) {
@@ -535,7 +504,6 @@ func TextReplace(txt string, from string, to string) (_r0 string, _err error) {
 	return C.GoString(C.text_to_cstring(_cret)), nil
 }
 
-
 // TextReverse wraps MEOS C function text_reverse.
 func TextReverse(txt string) (_r0 string, _err error) {
 	_c_txt := C.cstring_to_text(C.CString(txt))
@@ -548,7 +516,6 @@ func TextReverse(txt string) (_r0 string, _err error) {
 	return C.GoString(C.text_to_cstring(_cret)), nil
 }
 
-
 // TextRight wraps MEOS C function text_right.
 func TextRight(txt string, n int) (_r0 string, _err error) {
 	_c_txt := C.cstring_to_text(C.CString(txt))
@@ -560,7 +527,6 @@ func TextRight(txt string, n int) (_r0 string, _err error) {
 	}
 	return C.GoString(C.text_to_cstring(_cret)), nil
 }
-
 
 // TextSmaller wraps MEOS C function text_smaller.
 func TextSmaller(txt1 string, txt2 string) (_r0 string, _err error) {
@@ -576,7 +542,6 @@ func TextSmaller(txt1 string, txt2 string) (_r0 string, _err error) {
 	return C.GoString(C.text_to_cstring(_cret)), nil
 }
 
-
 // TextSplitPart wraps MEOS C function text_split_part.
 func TextSplitPart(txt string, sep string, fldnum int) (_r0 string, _err error) {
 	_c_txt := C.cstring_to_text(C.CString(txt))
@@ -590,7 +555,6 @@ func TextSplitPart(txt string, sep string, fldnum int) (_r0 string, _err error) 
 	}
 	return C.GoString(C.text_to_cstring(_cret)), nil
 }
-
 
 // TextStartsWith wraps MEOS C function text_starts_with.
 func TextStartsWith(txt1 string, txt2 string) (_r0 bool, _err error) {
@@ -606,7 +570,6 @@ func TextStartsWith(txt1 string, txt2 string) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // TextSubstr wraps MEOS C function text_substr.
 func TextSubstr(txt string, start int32, length int32) (_r0 string, _err error) {
 	_c_txt := C.cstring_to_text(C.CString(txt))
@@ -618,7 +581,6 @@ func TextSubstr(txt string, start int32, length int32) (_r0 string, _err error) 
 	}
 	return C.GoString(C.text_to_cstring(_cret)), nil
 }
-
 
 // TextSubstrNoLen wraps MEOS C function text_substr_no_len.
 func TextSubstrNoLen(txt string, start int32) (_r0 string, _err error) {
@@ -632,7 +594,6 @@ func TextSubstrNoLen(txt string, start int32) (_r0 string, _err error) {
 	return C.GoString(C.text_to_cstring(_cret)), nil
 }
 
-
 // UnicodeAssigned wraps MEOS C function unicode_assigned.
 func UnicodeAssigned(txt string) (_r0 bool, _err error) {
 	_c_txt := C.cstring_to_text(C.CString(txt))
@@ -644,7 +605,6 @@ func UnicodeAssigned(txt string) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // UnicodeIsNormalized wraps MEOS C function unicode_is_normalized.
 func UnicodeIsNormalized(txt string, fmt string) (_r0 bool, _err error) {
@@ -660,7 +620,6 @@ func UnicodeIsNormalized(txt string, fmt string) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // UnicodeNormalizeFunc wraps MEOS C function unicode_normalize_func.
 func UnicodeNormalizeFunc(txt string, fmt string) (_r0 string, _err error) {
 	_c_txt := C.cstring_to_text(C.CString(txt))
@@ -675,7 +634,6 @@ func UnicodeNormalizeFunc(txt string, fmt string) (_r0 string, _err error) {
 	return C.GoString(C.text_to_cstring(_cret)), nil
 }
 
-
 // UnicodeVersion wraps MEOS C function unicode_version.
 func UnicodeVersion() (_r0 string, _err error) {
 	C.meos_errno_reset()
@@ -685,7 +643,6 @@ func UnicodeVersion() (_r0 string, _err error) {
 	}
 	return C.GoString(C.text_to_cstring(_cret)), nil
 }
-
 
 // Unistr wraps MEOS C function unistr.
 func Unistr(txt string) (_r0 string, _err error) {
@@ -698,4 +655,3 @@ func Unistr(txt string) (_r0 string, _err error) {
 	}
 	return C.GoString(C.text_to_cstring(_cret)), nil
 }
-

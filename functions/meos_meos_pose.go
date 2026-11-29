@@ -116,7 +116,6 @@ func PoseAsEWKB(pose *Pose, variant uint8, size_out unsafe.Pointer) (_r0 unsafe.
 	return unsafe.Pointer(_cret), nil
 }
 
-
 // PoseAsEWKT wraps MEOS C function pose_as_ewkt.
 func PoseAsEWKT(pose *Pose, maxdd int) (_r0 string, _err error) {
 	var _size C.size_t
@@ -128,7 +127,6 @@ func PoseAsEWKT(pose *Pose, maxdd int) (_r0 string, _err error) {
 	defer C.free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
-
 
 // PoseAsHexewkb wraps MEOS C function pose_as_hexewkb.
 func PoseAsHexewkb(pose *Pose, variant uint8) (_r0 string, _err error) {
@@ -142,7 +140,6 @@ func PoseAsHexewkb(pose *Pose, variant uint8) (_r0 string, _err error) {
 	return takeString(_cret, _size), nil
 }
 
-
 // PoseAsHexwkb wraps MEOS C function pose_as_hexwkb.
 func PoseAsHexwkb(pose *Pose, variant uint8) (_r0 string, _err error) {
 	var _size C.size_t
@@ -154,7 +151,6 @@ func PoseAsHexwkb(pose *Pose, variant uint8) (_r0 string, _err error) {
 	defer C.free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
-
 
 // PoseAsText wraps MEOS C function pose_as_text.
 func PoseAsText(pose *Pose, maxdd int) (_r0 string, _err error) {
@@ -168,7 +164,6 @@ func PoseAsText(pose *Pose, maxdd int) (_r0 string, _err error) {
 	return takeString(_cret, _size), nil
 }
 
-
 // PosearrAsEWKT wraps MEOS C function posearr_as_ewkt.
 func PosearrAsEWKT(posearr unsafe.Pointer, count int, maxdd int) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -178,7 +173,6 @@ func PosearrAsEWKT(posearr unsafe.Pointer, count int, maxdd int) (_r0 unsafe.Poi
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // PosearrAsText wraps MEOS C function posearr_as_text.
 func PosearrAsText(posearr unsafe.Pointer, count int, maxdd int) (_r0 unsafe.Pointer, _err error) {
@@ -190,7 +184,6 @@ func PosearrAsText(posearr unsafe.Pointer, count int, maxdd int) (_r0 unsafe.Poi
 	return unsafe.Pointer(_cret), nil
 }
 
-
 // PoseAsWKB wraps MEOS C function pose_as_wkb.
 func PoseAsWKB(pose *Pose, variant uint8, size_out unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -201,7 +194,6 @@ func PoseAsWKB(pose *Pose, variant uint8, size_out unsafe.Pointer) (_r0 unsafe.P
 	return unsafe.Pointer(_cret), nil
 }
 
-
 // PoseFromWKB wraps MEOS C function pose_from_wkb.
 func PoseFromWKB(wkb unsafe.Pointer, size uint) (_r0 *Pose, _err error) {
 	C.meos_errno_reset()
@@ -211,7 +203,6 @@ func PoseFromWKB(wkb unsafe.Pointer, size uint) (_r0 *Pose, _err error) {
 	}
 	return &Pose{_inner: _cret}, nil
 }
-
 
 // PoseFromHexwkb wraps MEOS C function pose_from_hexwkb.
 func PoseFromHexwkb(hexwkb string) (_r0 *Pose, _err error) {
@@ -225,7 +216,6 @@ func PoseFromHexwkb(hexwkb string) (_r0 *Pose, _err error) {
 	return &Pose{_inner: _cret}, nil
 }
 
-
 // PoseFromText wraps MEOS C function pose_from_text.
 func PoseFromText(str string) (_r0 *Pose, _err error) {
 	_c_str := C.CString(str)
@@ -237,7 +227,6 @@ func PoseFromText(str string) (_r0 *Pose, _err error) {
 	}
 	return &Pose{_inner: _cret}, nil
 }
-
 
 // PoseIn wraps MEOS C function pose_in.
 func PoseIn(str string) (_r0 *Pose, _err error) {
@@ -251,7 +240,6 @@ func PoseIn(str string) (_r0 *Pose, _err error) {
 	return &Pose{_inner: _cret}, nil
 }
 
-
 // PoseOut wraps MEOS C function pose_out.
 func PoseOut(pose *Pose, maxdd int) (_r0 string, _err error) {
 	var _size C.size_t
@@ -263,7 +251,6 @@ func PoseOut(pose *Pose, maxdd int) (_r0 string, _err error) {
 	defer C.free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
-
 
 // PoseFromGeopose wraps MEOS C function pose_from_geopose.
 func PoseFromGeopose(json string) (_r0 *Pose, _err error) {
@@ -277,7 +264,6 @@ func PoseFromGeopose(json string) (_r0 *Pose, _err error) {
 	return &Pose{_inner: _cret}, nil
 }
 
-
 // PoseAsGeopose wraps MEOS C function pose_as_geopose.
 func PoseAsGeopose(pose *Pose, conformance int, precision int) (_r0 string, _err error) {
 	var _size C.size_t
@@ -289,7 +275,6 @@ func PoseAsGeopose(pose *Pose, conformance int, precision int) (_r0 string, _err
 	defer C.free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
-
 
 // TposeFromGeopose wraps MEOS C function tpose_from_geopose.
 func TposeFromGeopose(json string) (_r0 *Temporal, _err error) {
@@ -303,7 +288,6 @@ func TposeFromGeopose(json string) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TposeAsGeopose wraps MEOS C function tpose_as_geopose.
 func TposeAsGeopose(temp *Temporal, conformance int, precision int) (_r0 string, _err error) {
 	var _size C.size_t
@@ -315,7 +299,6 @@ func TposeAsGeopose(temp *Temporal, conformance int, precision int) (_r0 string,
 	defer C.free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
-
 
 // TposeAsGeoposeStreamHeader wraps MEOS C function tpose_as_geopose_stream_header.
 func TposeAsGeoposeStreamHeader(temp *Temporal, precision int) (_r0 string, _err error) {
@@ -329,7 +312,6 @@ func TposeAsGeoposeStreamHeader(temp *Temporal, precision int) (_r0 string, _err
 	return takeString(_cret, _size), nil
 }
 
-
 // TposeAsGeoposeStreamElement wraps MEOS C function tpose_as_geopose_stream_element.
 func TposeAsGeoposeStreamElement(temp *Temporal, inst *TInstant, precision int) (_r0 string, _err error) {
 	var _size C.size_t
@@ -341,7 +323,6 @@ func TposeAsGeoposeStreamElement(temp *Temporal, inst *TInstant, precision int) 
 	defer C.free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
-
 
 // TposeAsGeoposeStream wraps MEOS C function tpose_as_geopose_stream.
 func TposeAsGeoposeStream(temp *Temporal, precision int) (_r0 string, _err error) {
@@ -355,7 +336,6 @@ func TposeAsGeoposeStream(temp *Temporal, precision int) (_r0 string, _err error
 	return takeString(_cret, _size), nil
 }
 
-
 // GeoposeFrames wraps MEOS C function geopose_frames.
 func GeoposeFrames(count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -366,7 +346,6 @@ func GeoposeFrames(count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	return unsafe.Pointer(_cret), nil
 }
 
-
 // GeoposeFrame wraps MEOS C function geopose_frame.
 func GeoposeFrame(frame_id int32) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -376,7 +355,6 @@ func GeoposeFrame(frame_id int32) (_r0 unsafe.Pointer, _err error) {
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // GeoposeFrameName wraps MEOS C function geopose_frame_name.
 func GeoposeFrameName(frame_id int32) (_r0 string, _err error) {
@@ -390,7 +368,6 @@ func GeoposeFrameName(frame_id int32) (_r0 string, _err error) {
 	return takeString(_cret, _size), nil
 }
 
-
 // GeoposeFrameSRID wraps MEOS C function geopose_frame_srid.
 func GeoposeFrameSRID(frame_id int32) (_r0 int32, _err error) {
 	C.meos_errno_reset()
@@ -400,7 +377,6 @@ func GeoposeFrameSRID(frame_id int32) (_r0 int32, _err error) {
 	}
 	return int32(_cret), nil
 }
-
 
 // GeoposeFrameIsGeographic wraps MEOS C function geopose_frame_is_geographic.
 func GeoposeFrameIsGeographic(frame_id int32) (_r0 bool, _err error) {
@@ -412,7 +388,6 @@ func GeoposeFrameIsGeographic(frame_id int32) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // PoseApplyGeo wraps MEOS C function pose_apply_geo.
 func PoseApplyGeo(pose *Pose, body *Geom) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
@@ -422,7 +397,6 @@ func PoseApplyGeo(pose *Pose, body *Geom) (_r0 *Geom, _err error) {
 	}
 	return &Geom{_inner: _cret}, nil
 }
-
 
 // TposeApplyGeo wraps MEOS C function tpose_apply_geo.
 func TposeApplyGeo(temp *Temporal, body *Geom) (_r0 *Temporal, _err error) {
@@ -434,7 +408,6 @@ func TposeApplyGeo(temp *Temporal, body *Geom) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TposeComposePose wraps MEOS C function tpose_compose_pose.
 func TposeComposePose(body *Temporal, frame *Pose) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -444,7 +417,6 @@ func TposeComposePose(body *Temporal, frame *Pose) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // PoseComposeTpose wraps MEOS C function pose_compose_tpose.
 func PoseComposeTpose(body *Pose, frame *Temporal) (_r0 *Temporal, _err error) {
@@ -456,7 +428,6 @@ func PoseComposeTpose(body *Pose, frame *Temporal) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TposeComposeTpose wraps MEOS C function tpose_compose_tpose.
 func TposeComposeTpose(body *Temporal, frame *Temporal) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -466,7 +437,6 @@ func TposeComposeTpose(body *Temporal, frame *Temporal) (_r0 *Temporal, _err err
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TposeInverse wraps MEOS C function tpose_inverse.
 func TposeInverse(temp *Temporal) (_r0 *Temporal, _err error) {
@@ -478,7 +448,6 @@ func TposeInverse(temp *Temporal) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TposeRotate wraps MEOS C function tpose_rotate.
 func TposeRotate(temp *Temporal, angle float64, x0 float64, y0 float64) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -488,7 +457,6 @@ func TposeRotate(temp *Temporal, angle float64, x0 float64, y0 float64) (_r0 *Te
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TposeRotateX wraps MEOS C function tpose_rotate_x.
 func TposeRotateX(temp *Temporal, angle float64) (_r0 *Temporal, _err error) {
@@ -500,7 +468,6 @@ func TposeRotateX(temp *Temporal, angle float64) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TposeRotateY wraps MEOS C function tpose_rotate_y.
 func TposeRotateY(temp *Temporal, angle float64) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -510,7 +477,6 @@ func TposeRotateY(temp *Temporal, angle float64) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TposeForce2d wraps MEOS C function tpose_force2d.
 func TposeForce2d(temp *Temporal) (_r0 *Temporal, _err error) {
@@ -522,7 +488,6 @@ func TposeForce2d(temp *Temporal) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TposeRotateZ wraps MEOS C function tpose_rotate_z.
 func TposeRotateZ(temp *Temporal, angle float64) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -532,7 +497,6 @@ func TposeRotateZ(temp *Temporal, angle float64) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TposeTranslate wraps MEOS C function tpose_translate.
 func TposeTranslate(temp *Temporal, deltax float64, deltay float64, deltaz float64) (_r0 *Temporal, _err error) {
@@ -544,7 +508,6 @@ func TposeTranslate(temp *Temporal, deltax float64, deltay float64, deltaz float
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // PoseCopy wraps MEOS C function pose_copy.
 func PoseCopy(pose *Pose) (_r0 *Pose, _err error) {
 	C.meos_errno_reset()
@@ -554,7 +517,6 @@ func PoseCopy(pose *Pose) (_r0 *Pose, _err error) {
 	}
 	return &Pose{_inner: _cret}, nil
 }
-
 
 // PoseMake2d wraps MEOS C function pose_make_2d.
 func PoseMake2d(x float64, y float64, theta float64, geodetic bool, srid int32) (_r0 *Pose, _err error) {
@@ -566,7 +528,6 @@ func PoseMake2d(x float64, y float64, theta float64, geodetic bool, srid int32) 
 	return &Pose{_inner: _cret}, nil
 }
 
-
 // PoseMake3d wraps MEOS C function pose_make_3d.
 func PoseMake3d(x float64, y float64, z float64, W float64, X float64, Y float64, Z float64, geodetic bool, srid int32) (_r0 *Pose, _err error) {
 	C.meos_errno_reset()
@@ -576,7 +537,6 @@ func PoseMake3d(x float64, y float64, z float64, W float64, X float64, Y float64
 	}
 	return &Pose{_inner: _cret}, nil
 }
-
 
 // PoseMakePoint2d wraps MEOS C function pose_make_point2d.
 func PoseMakePoint2d(gs *Geom, theta float64) (_r0 *Pose, _err error) {
@@ -588,7 +548,6 @@ func PoseMakePoint2d(gs *Geom, theta float64) (_r0 *Pose, _err error) {
 	return &Pose{_inner: _cret}, nil
 }
 
-
 // PoseMakePoint3d wraps MEOS C function pose_make_point3d.
 func PoseMakePoint3d(gs *Geom, W float64, X float64, Y float64, Z float64) (_r0 *Pose, _err error) {
 	C.meos_errno_reset()
@@ -598,7 +557,6 @@ func PoseMakePoint3d(gs *Geom, W float64, X float64, Y float64, Z float64) (_r0 
 	}
 	return &Pose{_inner: _cret}, nil
 }
-
 
 // PoseMakePoint3dYpr wraps MEOS C function pose_make_point3d_ypr.
 func PoseMakePoint3dYpr(gs *Geom, yaw float64, pitch float64, roll float64) (_r0 *Pose, _err error) {
@@ -610,7 +568,6 @@ func PoseMakePoint3dYpr(gs *Geom, yaw float64, pitch float64, roll float64) (_r0
 	return &Pose{_inner: _cret}, nil
 }
 
-
 // PoseToGeog wraps MEOS C function pose_to_geog.
 func PoseToGeog(pose *Pose) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
@@ -620,7 +577,6 @@ func PoseToGeog(pose *Pose) (_r0 *Geom, _err error) {
 	}
 	return &Geom{_inner: _cret}, nil
 }
-
 
 // PoseToPoint wraps MEOS C function pose_to_point.
 func PoseToPoint(pose *Pose) (_r0 *Geom, _err error) {
@@ -632,7 +588,6 @@ func PoseToPoint(pose *Pose) (_r0 *Geom, _err error) {
 	return &Geom{_inner: _cret}, nil
 }
 
-
 // PoseToSTBOX wraps MEOS C function pose_to_stbox.
 func PoseToSTBOX(pose *Pose) (_r0 *STBox, _err error) {
 	C.meos_errno_reset()
@@ -642,7 +597,6 @@ func PoseToSTBOX(pose *Pose) (_r0 *STBox, _err error) {
 	}
 	return &STBox{_inner: _cret}, nil
 }
-
 
 // PoseHash wraps MEOS C function pose_hash.
 func PoseHash(pose *Pose) (_r0 uint32, _err error) {
@@ -654,7 +608,6 @@ func PoseHash(pose *Pose) (_r0 uint32, _err error) {
 	return uint32(_cret), nil
 }
 
-
 // PoseHashExtended wraps MEOS C function pose_hash_extended.
 func PoseHashExtended(pose *Pose, seed uint64) (_r0 uint64, _err error) {
 	C.meos_errno_reset()
@@ -664,7 +617,6 @@ func PoseHashExtended(pose *Pose, seed uint64) (_r0 uint64, _err error) {
 	}
 	return uint64(_cret), nil
 }
-
 
 // PoseMemSize wraps MEOS C function pose_mem_size.
 func PoseMemSize(pose *Pose) (_r0 int, _err error) {
@@ -676,7 +628,6 @@ func PoseMemSize(pose *Pose) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
-
 // PoseQuaternion wraps MEOS C function pose_quaternion.
 func PoseQuaternion(pose *Pose, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -686,7 +637,6 @@ func PoseQuaternion(pose *Pose, count unsafe.Pointer) (_r0 unsafe.Pointer, _err 
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // PoseYpr wraps MEOS C function pose_ypr.
 func PoseYpr(pose *Pose, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
@@ -698,7 +648,6 @@ func PoseYpr(pose *Pose, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) 
 	return unsafe.Pointer(_cret), nil
 }
 
-
 // PoseYaw wraps MEOS C function pose_yaw.
 func PoseYaw(pose *Pose) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -708,7 +657,6 @@ func PoseYaw(pose *Pose) (_r0 float64, _err error) {
 	}
 	return float64(_cret), nil
 }
-
 
 // PosePitch wraps MEOS C function pose_pitch.
 func PosePitch(pose *Pose) (_r0 float64, _err error) {
@@ -720,7 +668,6 @@ func PosePitch(pose *Pose) (_r0 float64, _err error) {
 	return float64(_cret), nil
 }
 
-
 // PoseRoll wraps MEOS C function pose_roll.
 func PoseRoll(pose *Pose) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -730,7 +677,6 @@ func PoseRoll(pose *Pose) (_r0 float64, _err error) {
 	}
 	return float64(_cret), nil
 }
-
 
 // PoseAngularDistance wraps MEOS C function pose_angular_distance.
 func PoseAngularDistance(pose1 *Pose, pose2 *Pose) (_r0 float64, _err error) {
@@ -742,7 +688,6 @@ func PoseAngularDistance(pose1 *Pose, pose2 *Pose) (_r0 float64, _err error) {
 	return float64(_cret), nil
 }
 
-
 // PoseCompose wraps MEOS C function pose_compose.
 func PoseCompose(body *Pose, frame *Pose) (_r0 *Pose, _err error) {
 	C.meos_errno_reset()
@@ -752,7 +697,6 @@ func PoseCompose(body *Pose, frame *Pose) (_r0 *Pose, _err error) {
 	}
 	return &Pose{_inner: _cret}, nil
 }
-
 
 // PoseInverse wraps MEOS C function pose_inverse.
 func PoseInverse(pose *Pose) (_r0 *Pose, _err error) {
@@ -764,7 +708,6 @@ func PoseInverse(pose *Pose) (_r0 *Pose, _err error) {
 	return &Pose{_inner: _cret}, nil
 }
 
-
 // PoseNormalize wraps MEOS C function pose_normalize.
 func PoseNormalize(pose *Pose) (_r0 *Pose, _err error) {
 	C.meos_errno_reset()
@@ -774,7 +717,6 @@ func PoseNormalize(pose *Pose) (_r0 *Pose, _err error) {
 	}
 	return &Pose{_inner: _cret}, nil
 }
-
 
 // PoseRound wraps MEOS C function pose_round.
 func PoseRound(pose *Pose, maxdd int) (_r0 *Pose, _err error) {
@@ -786,7 +728,6 @@ func PoseRound(pose *Pose, maxdd int) (_r0 *Pose, _err error) {
 	return &Pose{_inner: _cret}, nil
 }
 
-
 // PosearrRound wraps MEOS C function posearr_round.
 func PosearrRound(posearr unsafe.Pointer, count int, maxdd int) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -796,7 +737,6 @@ func PosearrRound(posearr unsafe.Pointer, count int, maxdd int) (_r0 unsafe.Poin
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // PoseSetSRID wraps MEOS C function pose_set_srid.
 func PoseSetSRID(pose *Pose, srid int32) (_r0 *Pose, _err error) {
@@ -808,7 +748,6 @@ func PoseSetSRID(pose *Pose, srid int32) (_r0 *Pose, _err error) {
 	return &Pose{_inner: _cret}, nil
 }
 
-
 // PoseSRID wraps MEOS C function pose_srid.
 func PoseSRID(pose *Pose) (_r0 int32, _err error) {
 	C.meos_errno_reset()
@@ -819,7 +758,6 @@ func PoseSRID(pose *Pose) (_r0 int32, _err error) {
 	return int32(_cret), nil
 }
 
-
 // PoseTransform wraps MEOS C function pose_transform.
 func PoseTransform(pose *Pose, srid int32) (_r0 *Pose, _err error) {
 	C.meos_errno_reset()
@@ -829,7 +767,6 @@ func PoseTransform(pose *Pose, srid int32) (_r0 *Pose, _err error) {
 	}
 	return &Pose{_inner: _cret}, nil
 }
-
 
 // PoseTransformPipeline wraps MEOS C function pose_transform_pipeline.
 func PoseTransformPipeline(pose *Pose, pipelinestr string, srid int32, is_forward bool) (_r0 *Pose, _err error) {
@@ -843,7 +780,6 @@ func PoseTransformPipeline(pose *Pose, pipelinestr string, srid int32, is_forwar
 	return &Pose{_inner: _cret}, nil
 }
 
-
 // PoseTstzspanToSTBOX wraps MEOS C function pose_tstzspan_to_stbox.
 func PoseTstzspanToSTBOX(pose *Pose, s *Span) (_r0 *STBox, _err error) {
 	C.meos_errno_reset()
@@ -853,7 +789,6 @@ func PoseTstzspanToSTBOX(pose *Pose, s *Span) (_r0 *STBox, _err error) {
 	}
 	return &STBox{_inner: _cret}, nil
 }
-
 
 // PoseTimestamptzToSTBOX wraps MEOS C function pose_timestamptz_to_stbox.
 func PoseTimestamptzToSTBOX(pose *Pose, t int64) (_r0 *STBox, _err error) {
@@ -865,7 +800,6 @@ func PoseTimestamptzToSTBOX(pose *Pose, t int64) (_r0 *STBox, _err error) {
 	return &STBox{_inner: _cret}, nil
 }
 
-
 // DistancePoseGeo wraps MEOS C function distance_pose_geo.
 func DistancePoseGeo(pose *Pose, gs *Geom) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -875,7 +809,6 @@ func DistancePoseGeo(pose *Pose, gs *Geom) (_r0 float64, _err error) {
 	}
 	return float64(_cret), nil
 }
-
 
 // DistancePosePose wraps MEOS C function distance_pose_pose.
 func DistancePosePose(pose1 *Pose, pose2 *Pose) (_r0 float64, _err error) {
@@ -887,7 +820,6 @@ func DistancePosePose(pose1 *Pose, pose2 *Pose) (_r0 float64, _err error) {
 	return float64(_cret), nil
 }
 
-
 // DistancePoseSTBOX wraps MEOS C function distance_pose_stbox.
 func DistancePoseSTBOX(pose *Pose, box *STBox) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -897,7 +829,6 @@ func DistancePoseSTBOX(pose *Pose, box *STBox) (_r0 float64, _err error) {
 	}
 	return float64(_cret), nil
 }
-
 
 // PoseCmp wraps MEOS C function pose_cmp.
 func PoseCmp(pose1 *Pose, pose2 *Pose) (_r0 int, _err error) {
@@ -909,7 +840,6 @@ func PoseCmp(pose1 *Pose, pose2 *Pose) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
-
 // PoseEq wraps MEOS C function pose_eq.
 func PoseEq(pose1 *Pose, pose2 *Pose) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -919,7 +849,6 @@ func PoseEq(pose1 *Pose, pose2 *Pose) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // PoseGe wraps MEOS C function pose_ge.
 func PoseGe(pose1 *Pose, pose2 *Pose) (_r0 bool, _err error) {
@@ -931,7 +860,6 @@ func PoseGe(pose1 *Pose, pose2 *Pose) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // PoseGt wraps MEOS C function pose_gt.
 func PoseGt(pose1 *Pose, pose2 *Pose) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -941,7 +869,6 @@ func PoseGt(pose1 *Pose, pose2 *Pose) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // PoseLe wraps MEOS C function pose_le.
 func PoseLe(pose1 *Pose, pose2 *Pose) (_r0 bool, _err error) {
@@ -953,7 +880,6 @@ func PoseLe(pose1 *Pose, pose2 *Pose) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // PoseLt wraps MEOS C function pose_lt.
 func PoseLt(pose1 *Pose, pose2 *Pose) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -964,7 +890,6 @@ func PoseLt(pose1 *Pose, pose2 *Pose) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // PoseNe wraps MEOS C function pose_ne.
 func PoseNe(pose1 *Pose, pose2 *Pose) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -974,7 +899,6 @@ func PoseNe(pose1 *Pose, pose2 *Pose) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // PosesetIn wraps MEOS C function poseset_in.
 func PosesetIn(str string) (_r0 *Set, _err error) {
@@ -988,7 +912,6 @@ func PosesetIn(str string) (_r0 *Set, _err error) {
 	return &Set{_inner: _cret}, nil
 }
 
-
 // PosesetMake wraps MEOS C function poseset_make.
 func PosesetMake(values unsafe.Pointer, count int) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
@@ -998,7 +921,6 @@ func PosesetMake(values unsafe.Pointer, count int) (_r0 *Set, _err error) {
 	}
 	return &Set{_inner: _cret}, nil
 }
-
 
 // PoseToSet wraps MEOS C function pose_to_set.
 func PoseToSet(pose *Pose) (_r0 *Set, _err error) {
@@ -1010,7 +932,6 @@ func PoseToSet(pose *Pose) (_r0 *Set, _err error) {
 	return &Set{_inner: _cret}, nil
 }
 
-
 // PosesetEndValue wraps MEOS C function poseset_end_value.
 func PosesetEndValue(s *Set) (_r0 *Pose, _err error) {
 	C.meos_errno_reset()
@@ -1021,7 +942,6 @@ func PosesetEndValue(s *Set) (_r0 *Pose, _err error) {
 	return &Pose{_inner: _cret}, nil
 }
 
-
 // PosesetStartValue wraps MEOS C function poseset_start_value.
 func PosesetStartValue(s *Set) (_r0 *Pose, _err error) {
 	C.meos_errno_reset()
@@ -1031,7 +951,6 @@ func PosesetStartValue(s *Set) (_r0 *Pose, _err error) {
 	}
 	return &Pose{_inner: _cret}, nil
 }
-
 
 // PosesetValueN wraps MEOS C function poseset_value_n.
 func PosesetValueN(s *Set, n int) (_r0 bool, _r1 *Pose, _err error) {
@@ -1044,7 +963,6 @@ func PosesetValueN(s *Set, n int) (_r0 bool, _r1 *Pose, _err error) {
 	return bool(_cret), &Pose{_inner: _out_result}, nil
 }
 
-
 // PosesetValues wraps MEOS C function poseset_values.
 func PosesetValues(s *Set, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -1054,7 +972,6 @@ func PosesetValues(s *Set, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // ContainedPoseSet wraps MEOS C function contained_pose_set.
 func ContainedPoseSet(pose *Pose, s *Set) (_r0 bool, _err error) {
@@ -1066,7 +983,6 @@ func ContainedPoseSet(pose *Pose, s *Set) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // ContainsSetPose wraps MEOS C function contains_set_pose.
 func ContainsSetPose(s *Set, pose *Pose) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -1076,7 +992,6 @@ func ContainsSetPose(s *Set, pose *Pose) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // IntersectionPoseSet wraps MEOS C function intersection_pose_set.
 func IntersectionPoseSet(pose *Pose, s *Set) (_r0 *Set, _err error) {
@@ -1088,7 +1003,6 @@ func IntersectionPoseSet(pose *Pose, s *Set) (_r0 *Set, _err error) {
 	return &Set{_inner: _cret}, nil
 }
 
-
 // IntersectionSetPose wraps MEOS C function intersection_set_pose.
 func IntersectionSetPose(s *Set, pose *Pose) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
@@ -1098,7 +1012,6 @@ func IntersectionSetPose(s *Set, pose *Pose) (_r0 *Set, _err error) {
 	}
 	return &Set{_inner: _cret}, nil
 }
-
 
 // MinusPoseSet wraps MEOS C function minus_pose_set.
 func MinusPoseSet(pose *Pose, s *Set) (_r0 *Set, _err error) {
@@ -1110,7 +1023,6 @@ func MinusPoseSet(pose *Pose, s *Set) (_r0 *Set, _err error) {
 	return &Set{_inner: _cret}, nil
 }
 
-
 // MinusSetPose wraps MEOS C function minus_set_pose.
 func MinusSetPose(s *Set, pose *Pose) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
@@ -1120,7 +1032,6 @@ func MinusSetPose(s *Set, pose *Pose) (_r0 *Set, _err error) {
 	}
 	return &Set{_inner: _cret}, nil
 }
-
 
 // PoseUnionTransfn wraps MEOS C function pose_union_transfn.
 func PoseUnionTransfn(state *Set, pose *Pose) (_r0 *Set, _err error) {
@@ -1132,7 +1043,6 @@ func PoseUnionTransfn(state *Set, pose *Pose) (_r0 *Set, _err error) {
 	return &Set{_inner: _cret}, nil
 }
 
-
 // UnionPoseSet wraps MEOS C function union_pose_set.
 func UnionPoseSet(pose *Pose, s *Set) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
@@ -1142,7 +1052,6 @@ func UnionPoseSet(pose *Pose, s *Set) (_r0 *Set, _err error) {
 	}
 	return &Set{_inner: _cret}, nil
 }
-
 
 // UnionSetPose wraps MEOS C function union_set_pose.
 func UnionSetPose(s *Set, pose *Pose) (_r0 *Set, _err error) {
@@ -1154,7 +1063,6 @@ func UnionSetPose(s *Set, pose *Pose) (_r0 *Set, _err error) {
 	return &Set{_inner: _cret}, nil
 }
 
-
 // DistancePosesetPoseset wraps MEOS C function distance_poseset_poseset.
 func DistancePosesetPoseset(s1 *Set, s2 *Set) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -1164,7 +1072,6 @@ func DistancePosesetPoseset(s1 *Set, s2 *Set) (_r0 float64, _err error) {
 	}
 	return float64(_cret), nil
 }
-
 
 // TposeFromMFJSON wraps MEOS C function tpose_from_mfjson.
 func TposeFromMFJSON(str string) (_r0 *Temporal, _err error) {
@@ -1178,7 +1085,6 @@ func TposeFromMFJSON(str string) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TposeIn wraps MEOS C function tpose_in.
 func TposeIn(str string) (_r0 *Temporal, _err error) {
 	_c_str := C.CString(str)
@@ -1191,7 +1097,6 @@ func TposeIn(str string) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TposeinstMake wraps MEOS C function tposeinst_make.
 func TposeinstMake(pose *Pose, t int64) (_r0 *TInstant, _err error) {
 	C.meos_errno_reset()
@@ -1201,7 +1106,6 @@ func TposeinstMake(pose *Pose, t int64) (_r0 *TInstant, _err error) {
 	}
 	return &TInstant{_inner: _cret}, nil
 }
-
 
 // TposeFromBaseTemp wraps MEOS C function tpose_from_base_temp.
 func TposeFromBaseTemp(pose *Pose, temp *Temporal) (_r0 *Temporal, _err error) {
@@ -1213,7 +1117,6 @@ func TposeFromBaseTemp(pose *Pose, temp *Temporal) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TposeseqFromBaseTstzset wraps MEOS C function tposeseq_from_base_tstzset.
 func TposeseqFromBaseTstzset(pose *Pose, s *Set) (_r0 *TSequence, _err error) {
 	C.meos_errno_reset()
@@ -1223,7 +1126,6 @@ func TposeseqFromBaseTstzset(pose *Pose, s *Set) (_r0 *TSequence, _err error) {
 	}
 	return &TSequence{_inner: _cret}, nil
 }
-
 
 // TposeseqFromBaseTstzspan wraps MEOS C function tposeseq_from_base_tstzspan.
 func TposeseqFromBaseTstzspan(pose *Pose, s *Span, interp Interpolation) (_r0 *TSequence, _err error) {
@@ -1235,7 +1137,6 @@ func TposeseqFromBaseTstzspan(pose *Pose, s *Span, interp Interpolation) (_r0 *T
 	return &TSequence{_inner: _cret}, nil
 }
 
-
 // TposeseqsetFromBaseTstzspanset wraps MEOS C function tposeseqset_from_base_tstzspanset.
 func TposeseqsetFromBaseTstzspanset(pose *Pose, ss *SpanSet, interp Interpolation) (_r0 *TSequenceSet, _err error) {
 	C.meos_errno_reset()
@@ -1245,7 +1146,6 @@ func TposeseqsetFromBaseTstzspanset(pose *Pose, ss *SpanSet, interp Interpolatio
 	}
 	return &TSequenceSet{_inner: _cret}, nil
 }
-
 
 // TposeMake wraps MEOS C function tpose_make.
 func TposeMake(tpoint *Temporal, ttheta *Temporal) (_r0 *Temporal, _err error) {
@@ -1257,7 +1157,6 @@ func TposeMake(tpoint *Temporal, ttheta *Temporal) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TposeToTpoint wraps MEOS C function tpose_to_tpoint.
 func TposeToTpoint(temp *Temporal) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -1267,7 +1166,6 @@ func TposeToTpoint(temp *Temporal) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TposeToTgeompoint wraps MEOS C function tpose_to_tgeompoint.
 func TposeToTgeompoint(temp *Temporal) (_r0 *Temporal, _err error) {
@@ -1279,7 +1177,6 @@ func TposeToTgeompoint(temp *Temporal) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TposeToTgeogpoint wraps MEOS C function tpose_to_tgeogpoint.
 func TposeToTgeogpoint(temp *Temporal) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -1289,7 +1186,6 @@ func TposeToTgeogpoint(temp *Temporal) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TposeEndValue wraps MEOS C function tpose_end_value.
 func TposeEndValue(temp *Temporal) (_r0 *Pose, _err error) {
@@ -1301,7 +1197,6 @@ func TposeEndValue(temp *Temporal) (_r0 *Pose, _err error) {
 	return &Pose{_inner: _cret}, nil
 }
 
-
 // TposePoints wraps MEOS C function tpose_points.
 func TposePoints(temp *Temporal) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
@@ -1311,7 +1206,6 @@ func TposePoints(temp *Temporal) (_r0 *Set, _err error) {
 	}
 	return &Set{_inner: _cret}, nil
 }
-
 
 // TposeYaw wraps MEOS C function tpose_yaw.
 func TposeYaw(temp *Temporal) (_r0 *Temporal, _err error) {
@@ -1323,7 +1217,6 @@ func TposeYaw(temp *Temporal) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TposePitch wraps MEOS C function tpose_pitch.
 func TposePitch(temp *Temporal) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -1333,7 +1226,6 @@ func TposePitch(temp *Temporal) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TposeRoll wraps MEOS C function tpose_roll.
 func TposeRoll(temp *Temporal) (_r0 *Temporal, _err error) {
@@ -1345,7 +1237,6 @@ func TposeRoll(temp *Temporal) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TposeSpeed wraps MEOS C function tpose_speed.
 func TposeSpeed(temp *Temporal) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -1355,7 +1246,6 @@ func TposeSpeed(temp *Temporal) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TposeAngularSpeed wraps MEOS C function tpose_angular_speed.
 func TposeAngularSpeed(temp *Temporal) (_r0 *Temporal, _err error) {
@@ -1367,7 +1257,6 @@ func TposeAngularSpeed(temp *Temporal) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TposeStartValue wraps MEOS C function tpose_start_value.
 func TposeStartValue(temp *Temporal) (_r0 *Pose, _err error) {
 	C.meos_errno_reset()
@@ -1377,7 +1266,6 @@ func TposeStartValue(temp *Temporal) (_r0 *Pose, _err error) {
 	}
 	return &Pose{_inner: _cret}, nil
 }
-
 
 // TposeTrajectory wraps MEOS C function tpose_trajectory.
 func TposeTrajectory(temp *Temporal) (_r0 *Geom, _err error) {
@@ -1389,7 +1277,6 @@ func TposeTrajectory(temp *Temporal) (_r0 *Geom, _err error) {
 	return &Geom{_inner: _cret}, nil
 }
 
-
 // TposeValue wraps MEOS C function tpose_value.
 func TposeValue(temp *Temporal) (_r0 *Pose, _err error) {
 	C.meos_errno_reset()
@@ -1399,7 +1286,6 @@ func TposeValue(temp *Temporal) (_r0 *Pose, _err error) {
 	}
 	return &Pose{_inner: _cret}, nil
 }
-
 
 // TposeValueAtTimestamptz wraps MEOS C function tpose_value_at_timestamptz.
 func TposeValueAtTimestamptz(temp *Temporal, t int64, strict bool) (_r0 bool, _r1 *Pose, _err error) {
@@ -1412,7 +1298,6 @@ func TposeValueAtTimestamptz(temp *Temporal, t int64, strict bool) (_r0 bool, _r
 	return bool(_cret), &Pose{_inner: _out_result}, nil
 }
 
-
 // TposeValueN wraps MEOS C function tpose_value_n.
 func TposeValueN(temp *Temporal, n int) (_r0 bool, _r1 *Pose, _err error) {
 	var _out_result *C.Pose
@@ -1424,7 +1309,6 @@ func TposeValueN(temp *Temporal, n int) (_r0 bool, _r1 *Pose, _err error) {
 	return bool(_cret), &Pose{_inner: _out_result}, nil
 }
 
-
 // TposeValues wraps MEOS C function tpose_values.
 func TposeValues(temp *Temporal, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -1434,7 +1318,6 @@ func TposeValues(temp *Temporal, count unsafe.Pointer) (_r0 unsafe.Pointer, _err
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // TposeUnnest wraps MEOS C function tpose_unnest.
 func TposeUnnest(temp *Temporal, values unsafe.Pointer, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
@@ -1446,7 +1329,6 @@ func TposeUnnest(temp *Temporal, values unsafe.Pointer, count unsafe.Pointer) (_
 	return unsafe.Pointer(_cret), nil
 }
 
-
 // TposeAtElevation wraps MEOS C function tpose_at_elevation.
 func TposeAtElevation(temp *Temporal, s *Span) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -1456,7 +1338,6 @@ func TposeAtElevation(temp *Temporal, s *Span) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TposeAtGeom wraps MEOS C function tpose_at_geom.
 func TposeAtGeom(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
@@ -1468,7 +1349,6 @@ func TposeAtGeom(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TposeAtSTBOX wraps MEOS C function tpose_at_stbox.
 func TposeAtSTBOX(temp *Temporal, box *STBox, border_inc bool) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -1478,7 +1358,6 @@ func TposeAtSTBOX(temp *Temporal, box *STBox, border_inc bool) (_r0 *Temporal, _
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TposeAtPose wraps MEOS C function tpose_at_pose.
 func TposeAtPose(temp *Temporal, pose *Pose) (_r0 *Temporal, _err error) {
@@ -1490,7 +1369,6 @@ func TposeAtPose(temp *Temporal, pose *Pose) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TposeMinusElevation wraps MEOS C function tpose_minus_elevation.
 func TposeMinusElevation(temp *Temporal, s *Span) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -1500,7 +1378,6 @@ func TposeMinusElevation(temp *Temporal, s *Span) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TposeMinusGeom wraps MEOS C function tpose_minus_geom.
 func TposeMinusGeom(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
@@ -1512,7 +1389,6 @@ func TposeMinusGeom(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TposeMinusPose wraps MEOS C function tpose_minus_pose.
 func TposeMinusPose(temp *Temporal, pose *Pose) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -1522,7 +1398,6 @@ func TposeMinusPose(temp *Temporal, pose *Pose) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TposeMinusSTBOX wraps MEOS C function tpose_minus_stbox.
 func TposeMinusSTBOX(temp *Temporal, box *STBox, border_inc bool) (_r0 *Temporal, _err error) {
@@ -1534,7 +1409,6 @@ func TposeMinusSTBOX(temp *Temporal, box *STBox, border_inc bool) (_r0 *Temporal
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TdistanceTposePose wraps MEOS C function tdistance_tpose_pose.
 func TdistanceTposePose(temp *Temporal, pose *Pose) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -1544,7 +1418,6 @@ func TdistanceTposePose(temp *Temporal, pose *Pose) (_r0 *Temporal, _err error) 
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TdistanceTposeGeo wraps MEOS C function tdistance_tpose_geo.
 func TdistanceTposeGeo(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
@@ -1556,7 +1429,6 @@ func TdistanceTposeGeo(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TdistanceTposeTpose wraps MEOS C function tdistance_tpose_tpose.
 func TdistanceTposeTpose(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -1566,7 +1438,6 @@ func TdistanceTposeTpose(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _err 
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // NadTposeGeo wraps MEOS C function nad_tpose_geo.
 func NadTposeGeo(temp *Temporal, gs *Geom) (_r0 float64, _err error) {
@@ -1578,7 +1449,6 @@ func NadTposeGeo(temp *Temporal, gs *Geom) (_r0 float64, _err error) {
 	return float64(_cret), nil
 }
 
-
 // NadTposePose wraps MEOS C function nad_tpose_pose.
 func NadTposePose(temp *Temporal, pose *Pose) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -1588,7 +1458,6 @@ func NadTposePose(temp *Temporal, pose *Pose) (_r0 float64, _err error) {
 	}
 	return float64(_cret), nil
 }
-
 
 // NadTposeSTBOX wraps MEOS C function nad_tpose_stbox.
 func NadTposeSTBOX(temp *Temporal, box *STBox) (_r0 float64, _err error) {
@@ -1600,7 +1469,6 @@ func NadTposeSTBOX(temp *Temporal, box *STBox) (_r0 float64, _err error) {
 	return float64(_cret), nil
 }
 
-
 // NadTposeTpose wraps MEOS C function nad_tpose_tpose.
 func NadTposeTpose(temp1 *Temporal, temp2 *Temporal) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -1610,7 +1478,6 @@ func NadTposeTpose(temp1 *Temporal, temp2 *Temporal) (_r0 float64, _err error) {
 	}
 	return float64(_cret), nil
 }
-
 
 // NaiTposeGeo wraps MEOS C function nai_tpose_geo.
 func NaiTposeGeo(temp *Temporal, gs *Geom) (_r0 *TInstant, _err error) {
@@ -1622,7 +1489,6 @@ func NaiTposeGeo(temp *Temporal, gs *Geom) (_r0 *TInstant, _err error) {
 	return &TInstant{_inner: _cret}, nil
 }
 
-
 // NaiTposePose wraps MEOS C function nai_tpose_pose.
 func NaiTposePose(temp *Temporal, pose *Pose) (_r0 *TInstant, _err error) {
 	C.meos_errno_reset()
@@ -1632,7 +1498,6 @@ func NaiTposePose(temp *Temporal, pose *Pose) (_r0 *TInstant, _err error) {
 	}
 	return &TInstant{_inner: _cret}, nil
 }
-
 
 // NaiTposeTpose wraps MEOS C function nai_tpose_tpose.
 func NaiTposeTpose(temp1 *Temporal, temp2 *Temporal) (_r0 *TInstant, _err error) {
@@ -1644,7 +1509,6 @@ func NaiTposeTpose(temp1 *Temporal, temp2 *Temporal) (_r0 *TInstant, _err error)
 	return &TInstant{_inner: _cret}, nil
 }
 
-
 // ShortestlineTposeGeo wraps MEOS C function shortestline_tpose_geo.
 func ShortestlineTposeGeo(temp *Temporal, gs *Geom) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
@@ -1654,7 +1518,6 @@ func ShortestlineTposeGeo(temp *Temporal, gs *Geom) (_r0 *Geom, _err error) {
 	}
 	return &Geom{_inner: _cret}, nil
 }
-
 
 // ShortestlineTposePose wraps MEOS C function shortestline_tpose_pose.
 func ShortestlineTposePose(temp *Temporal, pose *Pose) (_r0 *Geom, _err error) {
@@ -1666,7 +1529,6 @@ func ShortestlineTposePose(temp *Temporal, pose *Pose) (_r0 *Geom, _err error) {
 	return &Geom{_inner: _cret}, nil
 }
 
-
 // ShortestlineTposeTpose wraps MEOS C function shortestline_tpose_tpose.
 func ShortestlineTposeTpose(temp1 *Temporal, temp2 *Temporal) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
@@ -1676,7 +1538,6 @@ func ShortestlineTposeTpose(temp1 *Temporal, temp2 *Temporal) (_r0 *Geom, _err e
 	}
 	return &Geom{_inner: _cret}, nil
 }
-
 
 // AlwaysEqPoseTpose wraps MEOS C function always_eq_pose_tpose.
 func AlwaysEqPoseTpose(pose *Pose, temp *Temporal) (_r0 int, _err error) {
@@ -1688,7 +1549,6 @@ func AlwaysEqPoseTpose(pose *Pose, temp *Temporal) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
-
 // AlwaysEqTposePose wraps MEOS C function always_eq_tpose_pose.
 func AlwaysEqTposePose(temp *Temporal, pose *Pose) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -1698,7 +1558,6 @@ func AlwaysEqTposePose(temp *Temporal, pose *Pose) (_r0 int, _err error) {
 	}
 	return int(_cret), nil
 }
-
 
 // AlwaysEqTposeTpose wraps MEOS C function always_eq_tpose_tpose.
 func AlwaysEqTposeTpose(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
@@ -1710,7 +1569,6 @@ func AlwaysEqTposeTpose(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) 
 	return int(_cret), nil
 }
 
-
 // AlwaysNePoseTpose wraps MEOS C function always_ne_pose_tpose.
 func AlwaysNePoseTpose(pose *Pose, temp *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -1720,7 +1578,6 @@ func AlwaysNePoseTpose(pose *Pose, temp *Temporal) (_r0 int, _err error) {
 	}
 	return int(_cret), nil
 }
-
 
 // AlwaysNeTposePose wraps MEOS C function always_ne_tpose_pose.
 func AlwaysNeTposePose(temp *Temporal, pose *Pose) (_r0 int, _err error) {
@@ -1732,7 +1589,6 @@ func AlwaysNeTposePose(temp *Temporal, pose *Pose) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
-
 // AlwaysNeTposeTpose wraps MEOS C function always_ne_tpose_tpose.
 func AlwaysNeTposeTpose(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -1742,7 +1598,6 @@ func AlwaysNeTposeTpose(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) 
 	}
 	return int(_cret), nil
 }
-
 
 // AlwaysOverlapsSTBOXTpose wraps MEOS C function always_overlaps_stbox_tpose.
 func AlwaysOverlapsSTBOXTpose(box *STBox, temp *Temporal) (_r0 int, _err error) {
@@ -1754,7 +1609,6 @@ func AlwaysOverlapsSTBOXTpose(box *STBox, temp *Temporal) (_r0 int, _err error) 
 	return int(_cret), nil
 }
 
-
 // AlwaysOverlapsTposeSTBOX wraps MEOS C function always_overlaps_tpose_stbox.
 func AlwaysOverlapsTposeSTBOX(temp *Temporal, box *STBox) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -1764,7 +1618,6 @@ func AlwaysOverlapsTposeSTBOX(temp *Temporal, box *STBox) (_r0 int, _err error) 
 	}
 	return int(_cret), nil
 }
-
 
 // AlwaysOverlapsTposeTpose wraps MEOS C function always_overlaps_tpose_tpose.
 func AlwaysOverlapsTposeTpose(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
@@ -1776,7 +1629,6 @@ func AlwaysOverlapsTposeTpose(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err e
 	return int(_cret), nil
 }
 
-
 // EverEqPoseTpose wraps MEOS C function ever_eq_pose_tpose.
 func EverEqPoseTpose(pose *Pose, temp *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -1786,7 +1638,6 @@ func EverEqPoseTpose(pose *Pose, temp *Temporal) (_r0 int, _err error) {
 	}
 	return int(_cret), nil
 }
-
 
 // EverEqTposePose wraps MEOS C function ever_eq_tpose_pose.
 func EverEqTposePose(temp *Temporal, pose *Pose) (_r0 int, _err error) {
@@ -1798,7 +1649,6 @@ func EverEqTposePose(temp *Temporal, pose *Pose) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
-
 // EverEqTposeTpose wraps MEOS C function ever_eq_tpose_tpose.
 func EverEqTposeTpose(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -1808,7 +1658,6 @@ func EverEqTposeTpose(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
 	}
 	return int(_cret), nil
 }
-
 
 // EverNePoseTpose wraps MEOS C function ever_ne_pose_tpose.
 func EverNePoseTpose(pose *Pose, temp *Temporal) (_r0 int, _err error) {
@@ -1820,7 +1669,6 @@ func EverNePoseTpose(pose *Pose, temp *Temporal) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
-
 // EverNeTposePose wraps MEOS C function ever_ne_tpose_pose.
 func EverNeTposePose(temp *Temporal, pose *Pose) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -1830,7 +1678,6 @@ func EverNeTposePose(temp *Temporal, pose *Pose) (_r0 int, _err error) {
 	}
 	return int(_cret), nil
 }
-
 
 // EverNeTposeTpose wraps MEOS C function ever_ne_tpose_tpose.
 func EverNeTposeTpose(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
@@ -1842,7 +1689,6 @@ func EverNeTposeTpose(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
-
 // EverOverlapsSTBOXTpose wraps MEOS C function ever_overlaps_stbox_tpose.
 func EverOverlapsSTBOXTpose(box *STBox, temp *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -1852,7 +1698,6 @@ func EverOverlapsSTBOXTpose(box *STBox, temp *Temporal) (_r0 int, _err error) {
 	}
 	return int(_cret), nil
 }
-
 
 // EverOverlapsTposeSTBOX wraps MEOS C function ever_overlaps_tpose_stbox.
 func EverOverlapsTposeSTBOX(temp *Temporal, box *STBox) (_r0 int, _err error) {
@@ -1864,7 +1709,6 @@ func EverOverlapsTposeSTBOX(temp *Temporal, box *STBox) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
-
 // EverOverlapsTposeTpose wraps MEOS C function ever_overlaps_tpose_tpose.
 func EverOverlapsTposeTpose(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -1874,7 +1718,6 @@ func EverOverlapsTposeTpose(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err err
 	}
 	return int(_cret), nil
 }
-
 
 // TeqPoseTpose wraps MEOS C function teq_pose_tpose.
 func TeqPoseTpose(pose *Pose, temp *Temporal) (_r0 *Temporal, _err error) {
@@ -1886,7 +1729,6 @@ func TeqPoseTpose(pose *Pose, temp *Temporal) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TeqTposePose wraps MEOS C function teq_tpose_pose.
 func TeqTposePose(temp *Temporal, pose *Pose) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -1896,7 +1738,6 @@ func TeqTposePose(temp *Temporal, pose *Pose) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TnePoseTpose wraps MEOS C function tne_pose_tpose.
 func TnePoseTpose(pose *Pose, temp *Temporal) (_r0 *Temporal, _err error) {
@@ -1908,7 +1749,6 @@ func TnePoseTpose(pose *Pose, temp *Temporal) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TneTposePose wraps MEOS C function tne_tpose_pose.
 func TneTposePose(temp *Temporal, pose *Pose) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -1918,7 +1758,6 @@ func TneTposePose(temp *Temporal, pose *Pose) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // PosechainIn wraps MEOS C function posechain_in.
 func PosechainIn(str string) (_r0 unsafe.Pointer, _err error) {
@@ -1932,7 +1771,6 @@ func PosechainIn(str string) (_r0 unsafe.Pointer, _err error) {
 	return unsafe.Pointer(_cret), nil
 }
 
-
 // PosechainOut wraps MEOS C function posechain_out.
 func PosechainOut(pc unsafe.Pointer, maxdd int) (_r0 string, _err error) {
 	var _size C.size_t
@@ -1944,7 +1782,6 @@ func PosechainOut(pc unsafe.Pointer, maxdd int) (_r0 string, _err error) {
 	defer C.free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
-
 
 // PosechainAsText wraps MEOS C function posechain_as_text.
 func PosechainAsText(pc unsafe.Pointer, maxdd int) (_r0 string, _err error) {
@@ -1958,7 +1795,6 @@ func PosechainAsText(pc unsafe.Pointer, maxdd int) (_r0 string, _err error) {
 	return takeString(_cret, _size), nil
 }
 
-
 // PosechainarrAsEWKT wraps MEOS C function posechainarr_as_ewkt.
 func PosechainarrAsEWKT(posechainarr unsafe.Pointer, count int, maxdd int) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -1968,7 +1804,6 @@ func PosechainarrAsEWKT(posechainarr unsafe.Pointer, count int, maxdd int) (_r0 
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // PosechainarrAsText wraps MEOS C function posechainarr_as_text.
 func PosechainarrAsText(posechainarr unsafe.Pointer, count int, maxdd int) (_r0 unsafe.Pointer, _err error) {
@@ -1980,7 +1815,6 @@ func PosechainarrAsText(posechainarr unsafe.Pointer, count int, maxdd int) (_r0 
 	return unsafe.Pointer(_cret), nil
 }
 
-
 // PosechainAsEWKB wraps MEOS C function posechain_as_ewkb.
 func PosechainAsEWKB(pc unsafe.Pointer, variant uint8, size_out unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -1990,7 +1824,6 @@ func PosechainAsEWKB(pc unsafe.Pointer, variant uint8, size_out unsafe.Pointer) 
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // PosechainAsEWKT wraps MEOS C function posechain_as_ewkt.
 func PosechainAsEWKT(pc unsafe.Pointer, maxdd int) (_r0 string, _err error) {
@@ -2004,7 +1837,6 @@ func PosechainAsEWKT(pc unsafe.Pointer, maxdd int) (_r0 string, _err error) {
 	return takeString(_cret, _size), nil
 }
 
-
 // PosechainAsWKB wraps MEOS C function posechain_as_wkb.
 func PosechainAsWKB(pc unsafe.Pointer, variant uint8, size_out unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -2014,7 +1846,6 @@ func PosechainAsWKB(pc unsafe.Pointer, variant uint8, size_out unsafe.Pointer) (
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // PosechainAsHexewkb wraps MEOS C function posechain_as_hexewkb.
 func PosechainAsHexewkb(pc unsafe.Pointer, variant uint8) (_r0 string, _err error) {
@@ -2028,7 +1859,6 @@ func PosechainAsHexewkb(pc unsafe.Pointer, variant uint8) (_r0 string, _err erro
 	return takeString(_cret, _size), nil
 }
 
-
 // PosechainAsHexwkb wraps MEOS C function posechain_as_hexwkb.
 func PosechainAsHexwkb(pc unsafe.Pointer, variant uint8) (_r0 string, _err error) {
 	var _size C.size_t
@@ -2041,7 +1871,6 @@ func PosechainAsHexwkb(pc unsafe.Pointer, variant uint8) (_r0 string, _err error
 	return takeString(_cret, _size), nil
 }
 
-
 // PosechainFromWKB wraps MEOS C function posechain_from_wkb.
 func PosechainFromWKB(wkb unsafe.Pointer, size uint) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -2051,7 +1880,6 @@ func PosechainFromWKB(wkb unsafe.Pointer, size uint) (_r0 unsafe.Pointer, _err e
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // PosechainFromHexwkb wraps MEOS C function posechain_from_hexwkb.
 func PosechainFromHexwkb(hexwkb string) (_r0 unsafe.Pointer, _err error) {
@@ -2065,7 +1893,6 @@ func PosechainFromHexwkb(hexwkb string) (_r0 unsafe.Pointer, _err error) {
 	return unsafe.Pointer(_cret), nil
 }
 
-
 // PosechainMake wraps MEOS C function posechain_make.
 func PosechainMake(poses unsafe.Pointer, count int) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -2075,7 +1902,6 @@ func PosechainMake(poses unsafe.Pointer, count int) (_r0 unsafe.Pointer, _err er
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // PosechainCopy wraps MEOS C function posechain_copy.
 func PosechainCopy(pc unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
@@ -2087,7 +1913,6 @@ func PosechainCopy(pc unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	return unsafe.Pointer(_cret), nil
 }
 
-
 // PosechainAppend wraps MEOS C function posechain_append.
 func PosechainAppend(pc unsafe.Pointer, pose *Pose) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -2097,7 +1922,6 @@ func PosechainAppend(pc unsafe.Pointer, pose *Pose) (_r0 unsafe.Pointer, _err er
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // PoseToPosechain wraps MEOS C function pose_to_posechain.
 func PoseToPosechain(pose *Pose) (_r0 unsafe.Pointer, _err error) {
@@ -2109,7 +1933,6 @@ func PoseToPosechain(pose *Pose) (_r0 unsafe.Pointer, _err error) {
 	return unsafe.Pointer(_cret), nil
 }
 
-
 // PosechainToPose wraps MEOS C function posechain_to_pose.
 func PosechainToPose(pc unsafe.Pointer) (_r0 *Pose, _err error) {
 	C.meos_errno_reset()
@@ -2119,7 +1942,6 @@ func PosechainToPose(pc unsafe.Pointer) (_r0 *Pose, _err error) {
 	}
 	return &Pose{_inner: _cret}, nil
 }
-
 
 // PosechainPrefixPose wraps MEOS C function posechain_prefix_pose.
 func PosechainPrefixPose(pc unsafe.Pointer, n int) (_r0 *Pose, _err error) {
@@ -2131,7 +1953,6 @@ func PosechainPrefixPose(pc unsafe.Pointer, n int) (_r0 *Pose, _err error) {
 	return &Pose{_inner: _cret}, nil
 }
 
-
 // PosechainToPoint wraps MEOS C function posechain_to_point.
 func PosechainToPoint(pc unsafe.Pointer) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
@@ -2141,7 +1962,6 @@ func PosechainToPoint(pc unsafe.Pointer) (_r0 *Geom, _err error) {
 	}
 	return &Geom{_inner: _cret}, nil
 }
-
 
 // PosechainToGeog wraps MEOS C function posechain_to_geog.
 func PosechainToGeog(pc unsafe.Pointer) (_r0 *Geom, _err error) {
@@ -2153,7 +1973,6 @@ func PosechainToGeog(pc unsafe.Pointer) (_r0 *Geom, _err error) {
 	return &Geom{_inner: _cret}, nil
 }
 
-
 // PosechainToSTBOX wraps MEOS C function posechain_to_stbox.
 func PosechainToSTBOX(pc unsafe.Pointer) (_r0 *STBox, _err error) {
 	C.meos_errno_reset()
@@ -2163,7 +1982,6 @@ func PosechainToSTBOX(pc unsafe.Pointer) (_r0 *STBox, _err error) {
 	}
 	return &STBox{_inner: _cret}, nil
 }
-
 
 // PosechainTimestamptzToSTBOX wraps MEOS C function posechain_timestamptz_to_stbox.
 func PosechainTimestamptzToSTBOX(pc unsafe.Pointer, t int64) (_r0 *STBox, _err error) {
@@ -2175,7 +1993,6 @@ func PosechainTimestamptzToSTBOX(pc unsafe.Pointer, t int64) (_r0 *STBox, _err e
 	return &STBox{_inner: _cret}, nil
 }
 
-
 // PosechainTstzspanToSTBOX wraps MEOS C function posechain_tstzspan_to_stbox.
 func PosechainTstzspanToSTBOX(pc unsafe.Pointer, s *Span) (_r0 *STBox, _err error) {
 	C.meos_errno_reset()
@@ -2185,7 +2002,6 @@ func PosechainTstzspanToSTBOX(pc unsafe.Pointer, s *Span) (_r0 *STBox, _err erro
 	}
 	return &STBox{_inner: _cret}, nil
 }
-
 
 // PosechainNumPoses wraps MEOS C function posechain_num_poses.
 func PosechainNumPoses(pc unsafe.Pointer) (_r0 int, _err error) {
@@ -2197,7 +2013,6 @@ func PosechainNumPoses(pc unsafe.Pointer) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
-
 // PosechainStartPose wraps MEOS C function posechain_start_pose.
 func PosechainStartPose(pc unsafe.Pointer) (_r0 *Pose, _err error) {
 	C.meos_errno_reset()
@@ -2207,7 +2022,6 @@ func PosechainStartPose(pc unsafe.Pointer) (_r0 *Pose, _err error) {
 	}
 	return &Pose{_inner: _cret}, nil
 }
-
 
 // PosechainEndPose wraps MEOS C function posechain_end_pose.
 func PosechainEndPose(pc unsafe.Pointer) (_r0 *Pose, _err error) {
@@ -2219,7 +2033,6 @@ func PosechainEndPose(pc unsafe.Pointer) (_r0 *Pose, _err error) {
 	return &Pose{_inner: _cret}, nil
 }
 
-
 // PosechainPoseN wraps MEOS C function posechain_pose_n.
 func PosechainPoseN(pc unsafe.Pointer, n int) (_r0 *Pose, _err error) {
 	C.meos_errno_reset()
@@ -2229,7 +2042,6 @@ func PosechainPoseN(pc unsafe.Pointer, n int) (_r0 *Pose, _err error) {
 	}
 	return &Pose{_inner: _cret}, nil
 }
-
 
 // PosechainPoses wraps MEOS C function posechain_poses.
 func PosechainPoses(pc unsafe.Pointer, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
@@ -2241,7 +2053,6 @@ func PosechainPoses(pc unsafe.Pointer, count unsafe.Pointer) (_r0 unsafe.Pointer
 	return unsafe.Pointer(_cret), nil
 }
 
-
 // PosechainHash wraps MEOS C function posechain_hash.
 func PosechainHash(pc unsafe.Pointer) (_r0 uint32, _err error) {
 	C.meos_errno_reset()
@@ -2251,7 +2062,6 @@ func PosechainHash(pc unsafe.Pointer) (_r0 uint32, _err error) {
 	}
 	return uint32(_cret), nil
 }
-
 
 // PosechainHashExtended wraps MEOS C function posechain_hash_extended.
 func PosechainHashExtended(pc unsafe.Pointer, seed uint64) (_r0 uint64, _err error) {
@@ -2263,7 +2073,6 @@ func PosechainHashExtended(pc unsafe.Pointer, seed uint64) (_r0 uint64, _err err
 	return uint64(_cret), nil
 }
 
-
 // PosechainMemSize wraps MEOS C function posechain_mem_size.
 func PosechainMemSize(pc unsafe.Pointer) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -2273,7 +2082,6 @@ func PosechainMemSize(pc unsafe.Pointer) (_r0 int, _err error) {
 	}
 	return int(_cret), nil
 }
-
 
 // PosechainRound wraps MEOS C function posechain_round.
 func PosechainRound(pc unsafe.Pointer, maxdd int) (_r0 unsafe.Pointer, _err error) {
@@ -2285,7 +2093,6 @@ func PosechainRound(pc unsafe.Pointer, maxdd int) (_r0 unsafe.Pointer, _err erro
 	return unsafe.Pointer(_cret), nil
 }
 
-
 // PosechainSRID wraps MEOS C function posechain_srid.
 func PosechainSRID(pc unsafe.Pointer) (_r0 int32, _err error) {
 	C.meos_errno_reset()
@@ -2295,7 +2102,6 @@ func PosechainSRID(pc unsafe.Pointer) (_r0 int32, _err error) {
 	}
 	return int32(_cret), nil
 }
-
 
 // PosechainSetSRID wraps MEOS C function posechain_set_srid.
 func PosechainSetSRID(pc unsafe.Pointer, srid int32) (_r0 unsafe.Pointer, _err error) {
@@ -2307,7 +2113,6 @@ func PosechainSetSRID(pc unsafe.Pointer, srid int32) (_r0 unsafe.Pointer, _err e
 	return unsafe.Pointer(_cret), nil
 }
 
-
 // PosechainTransform wraps MEOS C function posechain_transform.
 func PosechainTransform(pc unsafe.Pointer, srid_to int32) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -2317,7 +2122,6 @@ func PosechainTransform(pc unsafe.Pointer, srid_to int32) (_r0 unsafe.Pointer, _
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // PosechainTransformPipeline wraps MEOS C function posechain_transform_pipeline.
 func PosechainTransformPipeline(pc unsafe.Pointer, pipelinestr string, srid int32, is_forward bool) (_r0 unsafe.Pointer, _err error) {
@@ -2331,7 +2135,6 @@ func PosechainTransformPipeline(pc unsafe.Pointer, pipelinestr string, srid int3
 	return unsafe.Pointer(_cret), nil
 }
 
-
 // TposechainFromGeopose wraps MEOS C function tposechain_from_geopose.
 func TposechainFromGeopose(json string) (_r0 *Temporal, _err error) {
 	_c_json := C.CString(json)
@@ -2343,7 +2146,6 @@ func TposechainFromGeopose(json string) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TposechainAsGeopose wraps MEOS C function tposechain_as_geopose.
 func TposechainAsGeopose(temp *Temporal, precision int) (_r0 string, _err error) {
@@ -2357,7 +2159,6 @@ func TposechainAsGeopose(temp *Temporal, precision int) (_r0 string, _err error)
 	return takeString(_cret, _size), nil
 }
 
-
 // TposechainarrAsGeopose wraps MEOS C function tposechainarr_as_geopose.
 func TposechainarrAsGeopose(temparr unsafe.Pointer, count int, precision int) (_r0 string, _err error) {
 	var _size C.size_t
@@ -2370,7 +2171,6 @@ func TposechainarrAsGeopose(temparr unsafe.Pointer, count int, precision int) (_
 	return takeString(_cret, _size), nil
 }
 
-
 // PosechainEq wraps MEOS C function posechain_eq.
 func PosechainEq(pc1 unsafe.Pointer, pc2 unsafe.Pointer) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -2380,7 +2180,6 @@ func PosechainEq(pc1 unsafe.Pointer, pc2 unsafe.Pointer) (_r0 bool, _err error) 
 	}
 	return bool(_cret), nil
 }
-
 
 // PosechainNe wraps MEOS C function posechain_ne.
 func PosechainNe(pc1 unsafe.Pointer, pc2 unsafe.Pointer) (_r0 bool, _err error) {
@@ -2392,7 +2191,6 @@ func PosechainNe(pc1 unsafe.Pointer, pc2 unsafe.Pointer) (_r0 bool, _err error) 
 	return bool(_cret), nil
 }
 
-
 // PosechainCmp wraps MEOS C function posechain_cmp.
 func PosechainCmp(pc1 unsafe.Pointer, pc2 unsafe.Pointer) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -2402,7 +2200,6 @@ func PosechainCmp(pc1 unsafe.Pointer, pc2 unsafe.Pointer) (_r0 int, _err error) 
 	}
 	return int(_cret), nil
 }
-
 
 // PosechainLt wraps MEOS C function posechain_lt.
 func PosechainLt(pc1 unsafe.Pointer, pc2 unsafe.Pointer) (_r0 bool, _err error) {
@@ -2414,7 +2211,6 @@ func PosechainLt(pc1 unsafe.Pointer, pc2 unsafe.Pointer) (_r0 bool, _err error) 
 	return bool(_cret), nil
 }
 
-
 // PosechainLe wraps MEOS C function posechain_le.
 func PosechainLe(pc1 unsafe.Pointer, pc2 unsafe.Pointer) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -2424,7 +2220,6 @@ func PosechainLe(pc1 unsafe.Pointer, pc2 unsafe.Pointer) (_r0 bool, _err error) 
 	}
 	return bool(_cret), nil
 }
-
 
 // PosechainGt wraps MEOS C function posechain_gt.
 func PosechainGt(pc1 unsafe.Pointer, pc2 unsafe.Pointer) (_r0 bool, _err error) {
@@ -2436,7 +2231,6 @@ func PosechainGt(pc1 unsafe.Pointer, pc2 unsafe.Pointer) (_r0 bool, _err error) 
 	return bool(_cret), nil
 }
 
-
 // PosechainGe wraps MEOS C function posechain_ge.
 func PosechainGe(pc1 unsafe.Pointer, pc2 unsafe.Pointer) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -2446,7 +2240,6 @@ func PosechainGe(pc1 unsafe.Pointer, pc2 unsafe.Pointer) (_r0 bool, _err error) 
 	}
 	return bool(_cret), nil
 }
-
 
 // DistancePosechainGeo wraps MEOS C function distance_posechain_geo.
 func DistancePosechainGeo(pc unsafe.Pointer, gs *Geom) (_r0 float64, _err error) {
@@ -2458,7 +2251,6 @@ func DistancePosechainGeo(pc unsafe.Pointer, gs *Geom) (_r0 float64, _err error)
 	return float64(_cret), nil
 }
 
-
 // DistancePosechainPosechain wraps MEOS C function distance_posechain_posechain.
 func DistancePosechainPosechain(pc1 unsafe.Pointer, pc2 unsafe.Pointer) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -2469,7 +2261,6 @@ func DistancePosechainPosechain(pc1 unsafe.Pointer, pc2 unsafe.Pointer) (_r0 flo
 	return float64(_cret), nil
 }
 
-
 // DistancePosechainSTBOX wraps MEOS C function distance_posechain_stbox.
 func DistancePosechainSTBOX(pc unsafe.Pointer, box *STBox) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -2479,7 +2270,6 @@ func DistancePosechainSTBOX(pc unsafe.Pointer, box *STBox) (_r0 float64, _err er
 	}
 	return float64(_cret), nil
 }
-
 
 // PosechainsetIn wraps MEOS C function posechainset_in.
 func PosechainsetIn(str string) (_r0 *Set, _err error) {
@@ -2493,7 +2283,6 @@ func PosechainsetIn(str string) (_r0 *Set, _err error) {
 	return &Set{_inner: _cret}, nil
 }
 
-
 // PosechainsetMake wraps MEOS C function posechainset_make.
 func PosechainsetMake(values unsafe.Pointer, count int) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
@@ -2503,7 +2292,6 @@ func PosechainsetMake(values unsafe.Pointer, count int) (_r0 *Set, _err error) {
 	}
 	return &Set{_inner: _cret}, nil
 }
-
 
 // PosechainToSet wraps MEOS C function posechain_to_set.
 func PosechainToSet(pc unsafe.Pointer) (_r0 *Set, _err error) {
@@ -2515,7 +2303,6 @@ func PosechainToSet(pc unsafe.Pointer) (_r0 *Set, _err error) {
 	return &Set{_inner: _cret}, nil
 }
 
-
 // PosechainsetEndValue wraps MEOS C function posechainset_end_value.
 func PosechainsetEndValue(s *Set) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -2525,7 +2312,6 @@ func PosechainsetEndValue(s *Set) (_r0 unsafe.Pointer, _err error) {
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // PosechainsetStartValue wraps MEOS C function posechainset_start_value.
 func PosechainsetStartValue(s *Set) (_r0 unsafe.Pointer, _err error) {
@@ -2537,10 +2323,8 @@ func PosechainsetStartValue(s *Set) (_r0 unsafe.Pointer, _err error) {
 	return unsafe.Pointer(_cret), nil
 }
 
-
 // TODO posechainset_value_n: unhandled OUTPUT_SCALAR shape struct_PoseChain **
 // func PosechainsetValueN(...) { /* not yet handled by codegen */ }
-
 
 // PosechainsetValues wraps MEOS C function posechainset_values.
 func PosechainsetValues(s *Set, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
@@ -2552,7 +2336,6 @@ func PosechainsetValues(s *Set, count unsafe.Pointer) (_r0 unsafe.Pointer, _err 
 	return unsafe.Pointer(_cret), nil
 }
 
-
 // ContainedPosechainSet wraps MEOS C function contained_posechain_set.
 func ContainedPosechainSet(pc unsafe.Pointer, s *Set) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -2562,7 +2345,6 @@ func ContainedPosechainSet(pc unsafe.Pointer, s *Set) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // ContainsSetPosechain wraps MEOS C function contains_set_posechain.
 func ContainsSetPosechain(s *Set, pc unsafe.Pointer) (_r0 bool, _err error) {
@@ -2574,7 +2356,6 @@ func ContainsSetPosechain(s *Set, pc unsafe.Pointer) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // IntersectionPosechainSet wraps MEOS C function intersection_posechain_set.
 func IntersectionPosechainSet(pc unsafe.Pointer, s *Set) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
@@ -2584,7 +2365,6 @@ func IntersectionPosechainSet(pc unsafe.Pointer, s *Set) (_r0 *Set, _err error) 
 	}
 	return &Set{_inner: _cret}, nil
 }
-
 
 // IntersectionSetPosechain wraps MEOS C function intersection_set_posechain.
 func IntersectionSetPosechain(s *Set, pc unsafe.Pointer) (_r0 *Set, _err error) {
@@ -2596,7 +2376,6 @@ func IntersectionSetPosechain(s *Set, pc unsafe.Pointer) (_r0 *Set, _err error) 
 	return &Set{_inner: _cret}, nil
 }
 
-
 // MinusPosechainSet wraps MEOS C function minus_posechain_set.
 func MinusPosechainSet(pc unsafe.Pointer, s *Set) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
@@ -2606,7 +2385,6 @@ func MinusPosechainSet(pc unsafe.Pointer, s *Set) (_r0 *Set, _err error) {
 	}
 	return &Set{_inner: _cret}, nil
 }
-
 
 // MinusSetPosechain wraps MEOS C function minus_set_posechain.
 func MinusSetPosechain(s *Set, pc unsafe.Pointer) (_r0 *Set, _err error) {
@@ -2618,7 +2396,6 @@ func MinusSetPosechain(s *Set, pc unsafe.Pointer) (_r0 *Set, _err error) {
 	return &Set{_inner: _cret}, nil
 }
 
-
 // PosechainUnionTransfn wraps MEOS C function posechain_union_transfn.
 func PosechainUnionTransfn(state *Set, pc unsafe.Pointer) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
@@ -2628,7 +2405,6 @@ func PosechainUnionTransfn(state *Set, pc unsafe.Pointer) (_r0 *Set, _err error)
 	}
 	return &Set{_inner: _cret}, nil
 }
-
 
 // UnionPosechainSet wraps MEOS C function union_posechain_set.
 func UnionPosechainSet(pc unsafe.Pointer, s *Set) (_r0 *Set, _err error) {
@@ -2640,7 +2416,6 @@ func UnionPosechainSet(pc unsafe.Pointer, s *Set) (_r0 *Set, _err error) {
 	return &Set{_inner: _cret}, nil
 }
 
-
 // UnionSetPosechain wraps MEOS C function union_set_posechain.
 func UnionSetPosechain(s *Set, pc unsafe.Pointer) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
@@ -2651,7 +2426,6 @@ func UnionSetPosechain(s *Set, pc unsafe.Pointer) (_r0 *Set, _err error) {
 	return &Set{_inner: _cret}, nil
 }
 
-
 // DistancePosechainsetPosechainset wraps MEOS C function distance_posechainset_posechainset.
 func DistancePosechainsetPosechainset(s1 *Set, s2 *Set) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -2661,7 +2435,6 @@ func DistancePosechainsetPosechainset(s1 *Set, s2 *Set) (_r0 float64, _err error
 	}
 	return float64(_cret), nil
 }
-
 
 // TposechainIn wraps MEOS C function tposechain_in.
 func TposechainIn(str string) (_r0 *Temporal, _err error) {
@@ -2675,7 +2448,6 @@ func TposechainIn(str string) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TposechainFromMFJSON wraps MEOS C function tposechain_from_mfjson.
 func TposechainFromMFJSON(mfjson string) (_r0 *Temporal, _err error) {
 	_c_mfjson := C.CString(mfjson)
@@ -2688,7 +2460,6 @@ func TposechainFromMFJSON(mfjson string) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TposechaininstMake wraps MEOS C function tposechaininst_make.
 func TposechaininstMake(pc unsafe.Pointer, t int64) (_r0 *TInstant, _err error) {
 	C.meos_errno_reset()
@@ -2698,7 +2469,6 @@ func TposechaininstMake(pc unsafe.Pointer, t int64) (_r0 *TInstant, _err error) 
 	}
 	return &TInstant{_inner: _cret}, nil
 }
-
 
 // TposechainFromBaseTemp wraps MEOS C function tposechain_from_base_temp.
 func TposechainFromBaseTemp(pc unsafe.Pointer, temp *Temporal) (_r0 *Temporal, _err error) {
@@ -2710,7 +2480,6 @@ func TposechainFromBaseTemp(pc unsafe.Pointer, temp *Temporal) (_r0 *Temporal, _
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TposechainseqFromBaseTstzset wraps MEOS C function tposechainseq_from_base_tstzset.
 func TposechainseqFromBaseTstzset(pc unsafe.Pointer, s *Set) (_r0 *TSequence, _err error) {
 	C.meos_errno_reset()
@@ -2720,7 +2489,6 @@ func TposechainseqFromBaseTstzset(pc unsafe.Pointer, s *Set) (_r0 *TSequence, _e
 	}
 	return &TSequence{_inner: _cret}, nil
 }
-
 
 // TposechainseqFromBaseTstzspan wraps MEOS C function tposechainseq_from_base_tstzspan.
 func TposechainseqFromBaseTstzspan(pc unsafe.Pointer, s *Span, interp Interpolation) (_r0 *TSequence, _err error) {
@@ -2732,7 +2500,6 @@ func TposechainseqFromBaseTstzspan(pc unsafe.Pointer, s *Span, interp Interpolat
 	return &TSequence{_inner: _cret}, nil
 }
 
-
 // TposechainseqsetFromBaseTstzspanset wraps MEOS C function tposechainseqset_from_base_tstzspanset.
 func TposechainseqsetFromBaseTstzspanset(pc unsafe.Pointer, ss *SpanSet, interp Interpolation) (_r0 *TSequenceSet, _err error) {
 	C.meos_errno_reset()
@@ -2742,7 +2509,6 @@ func TposechainseqsetFromBaseTstzspanset(pc unsafe.Pointer, ss *SpanSet, interp 
 	}
 	return &TSequenceSet{_inner: _cret}, nil
 }
-
 
 // TposechainToTpose wraps MEOS C function tposechain_to_tpose.
 func TposechainToTpose(temp *Temporal) (_r0 *Temporal, _err error) {
@@ -2754,7 +2520,6 @@ func TposechainToTpose(temp *Temporal) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TposechainToTgeompoint wraps MEOS C function tposechain_to_tgeompoint.
 func TposechainToTgeompoint(temp *Temporal) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -2764,7 +2529,6 @@ func TposechainToTgeompoint(temp *Temporal) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TposechainToTgeogpoint wraps MEOS C function tposechain_to_tgeogpoint.
 func TposechainToTgeogpoint(temp *Temporal) (_r0 *Temporal, _err error) {
@@ -2776,7 +2540,6 @@ func TposechainToTgeogpoint(temp *Temporal) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TposechainEndValue wraps MEOS C function tposechain_end_value.
 func TposechainEndValue(temp *Temporal) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -2786,7 +2549,6 @@ func TposechainEndValue(temp *Temporal) (_r0 unsafe.Pointer, _err error) {
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // TposechainNumPoses wraps MEOS C function tposechain_num_poses.
 func TposechainNumPoses(temp *Temporal) (_r0 int, _err error) {
@@ -2798,7 +2560,6 @@ func TposechainNumPoses(temp *Temporal) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
-
 // TposechainStartValue wraps MEOS C function tposechain_start_value.
 func TposechainStartValue(temp *Temporal) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -2808,7 +2569,6 @@ func TposechainStartValue(temp *Temporal) (_r0 unsafe.Pointer, _err error) {
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // TposechainValue wraps MEOS C function tposechain_value.
 func TposechainValue(temp *Temporal) (_r0 unsafe.Pointer, _err error) {
@@ -2820,14 +2580,11 @@ func TposechainValue(temp *Temporal) (_r0 unsafe.Pointer, _err error) {
 	return unsafe.Pointer(_cret), nil
 }
 
-
 // TODO tposechain_value_at_timestamptz: unhandled OUTPUT_SCALAR shape struct_PoseChain **
 // func TposechainValueAtTimestamptz(...) { /* not yet handled by codegen */ }
 
-
 // TODO tposechain_value_n: unhandled OUTPUT_SCALAR shape struct_PoseChain **
 // func TposechainValueN(...) { /* not yet handled by codegen */ }
-
 
 // TposechainValues wraps MEOS C function tposechain_values.
 func TposechainValues(temp *Temporal, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
@@ -2839,7 +2596,6 @@ func TposechainValues(temp *Temporal, count unsafe.Pointer) (_r0 unsafe.Pointer,
 	return unsafe.Pointer(_cret), nil
 }
 
-
 // TposechainUnnest wraps MEOS C function tposechain_unnest.
 func TposechainUnnest(temp *Temporal, values unsafe.Pointer, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -2849,7 +2605,6 @@ func TposechainUnnest(temp *Temporal, values unsafe.Pointer, count unsafe.Pointe
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // TposechainRotate wraps MEOS C function tposechain_rotate.
 func TposechainRotate(temp *Temporal, angle float64, x0 float64, y0 float64) (_r0 *Temporal, _err error) {
@@ -2861,7 +2616,6 @@ func TposechainRotate(temp *Temporal, angle float64, x0 float64, y0 float64) (_r
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TposechainRotateX wraps MEOS C function tposechain_rotate_x.
 func TposechainRotateX(temp *Temporal, angle float64) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -2871,7 +2625,6 @@ func TposechainRotateX(temp *Temporal, angle float64) (_r0 *Temporal, _err error
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TposechainRotateY wraps MEOS C function tposechain_rotate_y.
 func TposechainRotateY(temp *Temporal, angle float64) (_r0 *Temporal, _err error) {
@@ -2883,7 +2636,6 @@ func TposechainRotateY(temp *Temporal, angle float64) (_r0 *Temporal, _err error
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TposechainRotateZ wraps MEOS C function tposechain_rotate_z.
 func TposechainRotateZ(temp *Temporal, angle float64) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -2893,7 +2645,6 @@ func TposechainRotateZ(temp *Temporal, angle float64) (_r0 *Temporal, _err error
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TposechainTranslate wraps MEOS C function tposechain_translate.
 func TposechainTranslate(temp *Temporal, deltax float64, deltay float64, deltaz float64) (_r0 *Temporal, _err error) {
@@ -2905,7 +2656,6 @@ func TposechainTranslate(temp *Temporal, deltax float64, deltay float64, deltaz 
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TposechainAtSTBOX wraps MEOS C function tposechain_at_stbox.
 func TposechainAtSTBOX(temp *Temporal, box *STBox, border_inc bool) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -2915,7 +2665,6 @@ func TposechainAtSTBOX(temp *Temporal, box *STBox, border_inc bool) (_r0 *Tempor
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TposechainAtValue wraps MEOS C function tposechain_at_value.
 func TposechainAtValue(temp *Temporal, pc unsafe.Pointer) (_r0 *Temporal, _err error) {
@@ -2927,7 +2676,6 @@ func TposechainAtValue(temp *Temporal, pc unsafe.Pointer) (_r0 *Temporal, _err e
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TposechainMinusSTBOX wraps MEOS C function tposechain_minus_stbox.
 func TposechainMinusSTBOX(temp *Temporal, box *STBox, border_inc bool) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -2937,7 +2685,6 @@ func TposechainMinusSTBOX(temp *Temporal, box *STBox, border_inc bool) (_r0 *Tem
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TposechainMinusValue wraps MEOS C function tposechain_minus_value.
 func TposechainMinusValue(temp *Temporal, pc unsafe.Pointer) (_r0 *Temporal, _err error) {
@@ -2949,7 +2696,6 @@ func TposechainMinusValue(temp *Temporal, pc unsafe.Pointer) (_r0 *Temporal, _er
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TdistanceTposechainGeo wraps MEOS C function tdistance_tposechain_geo.
 func TdistanceTposechainGeo(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -2959,7 +2705,6 @@ func TdistanceTposechainGeo(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TdistanceTposechainPosechain wraps MEOS C function tdistance_tposechain_posechain.
 func TdistanceTposechainPosechain(temp *Temporal, pc unsafe.Pointer) (_r0 *Temporal, _err error) {
@@ -2971,7 +2716,6 @@ func TdistanceTposechainPosechain(temp *Temporal, pc unsafe.Pointer) (_r0 *Tempo
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TdistanceTposechainTposechain wraps MEOS C function tdistance_tposechain_tposechain.
 func TdistanceTposechainTposechain(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -2981,7 +2725,6 @@ func TdistanceTposechainTposechain(temp1 *Temporal, temp2 *Temporal) (_r0 *Tempo
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // NadTposechainGeo wraps MEOS C function nad_tposechain_geo.
 func NadTposechainGeo(temp *Temporal, gs *Geom) (_r0 float64, _err error) {
@@ -2993,7 +2736,6 @@ func NadTposechainGeo(temp *Temporal, gs *Geom) (_r0 float64, _err error) {
 	return float64(_cret), nil
 }
 
-
 // NadTposechainPosechain wraps MEOS C function nad_tposechain_posechain.
 func NadTposechainPosechain(temp *Temporal, pc unsafe.Pointer) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -3003,7 +2745,6 @@ func NadTposechainPosechain(temp *Temporal, pc unsafe.Pointer) (_r0 float64, _er
 	}
 	return float64(_cret), nil
 }
-
 
 // NadTposechainSTBOX wraps MEOS C function nad_tposechain_stbox.
 func NadTposechainSTBOX(temp *Temporal, box *STBox) (_r0 float64, _err error) {
@@ -3015,7 +2756,6 @@ func NadTposechainSTBOX(temp *Temporal, box *STBox) (_r0 float64, _err error) {
 	return float64(_cret), nil
 }
 
-
 // NadTposechainTposechain wraps MEOS C function nad_tposechain_tposechain.
 func NadTposechainTposechain(temp1 *Temporal, temp2 *Temporal) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -3025,7 +2765,6 @@ func NadTposechainTposechain(temp1 *Temporal, temp2 *Temporal) (_r0 float64, _er
 	}
 	return float64(_cret), nil
 }
-
 
 // NaiTposechainGeo wraps MEOS C function nai_tposechain_geo.
 func NaiTposechainGeo(temp *Temporal, gs *Geom) (_r0 *TInstant, _err error) {
@@ -3037,7 +2776,6 @@ func NaiTposechainGeo(temp *Temporal, gs *Geom) (_r0 *TInstant, _err error) {
 	return &TInstant{_inner: _cret}, nil
 }
 
-
 // NaiTposechainPosechain wraps MEOS C function nai_tposechain_posechain.
 func NaiTposechainPosechain(temp *Temporal, pc unsafe.Pointer) (_r0 *TInstant, _err error) {
 	C.meos_errno_reset()
@@ -3047,7 +2785,6 @@ func NaiTposechainPosechain(temp *Temporal, pc unsafe.Pointer) (_r0 *TInstant, _
 	}
 	return &TInstant{_inner: _cret}, nil
 }
-
 
 // NaiTposechainTposechain wraps MEOS C function nai_tposechain_tposechain.
 func NaiTposechainTposechain(temp1 *Temporal, temp2 *Temporal) (_r0 *TInstant, _err error) {
@@ -3059,7 +2796,6 @@ func NaiTposechainTposechain(temp1 *Temporal, temp2 *Temporal) (_r0 *TInstant, _
 	return &TInstant{_inner: _cret}, nil
 }
 
-
 // ShortestlineTposechainGeo wraps MEOS C function shortestline_tposechain_geo.
 func ShortestlineTposechainGeo(temp *Temporal, gs *Geom) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
@@ -3069,7 +2805,6 @@ func ShortestlineTposechainGeo(temp *Temporal, gs *Geom) (_r0 *Geom, _err error)
 	}
 	return &Geom{_inner: _cret}, nil
 }
-
 
 // ShortestlineTposechainPosechain wraps MEOS C function shortestline_tposechain_posechain.
 func ShortestlineTposechainPosechain(temp *Temporal, pc unsafe.Pointer) (_r0 *Geom, _err error) {
@@ -3081,7 +2816,6 @@ func ShortestlineTposechainPosechain(temp *Temporal, pc unsafe.Pointer) (_r0 *Ge
 	return &Geom{_inner: _cret}, nil
 }
 
-
 // ShortestlineTposechainTposechain wraps MEOS C function shortestline_tposechain_tposechain.
 func ShortestlineTposechainTposechain(temp1 *Temporal, temp2 *Temporal) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
@@ -3091,7 +2825,6 @@ func ShortestlineTposechainTposechain(temp1 *Temporal, temp2 *Temporal) (_r0 *Ge
 	}
 	return &Geom{_inner: _cret}, nil
 }
-
 
 // AlwaysEqPosechainTposechain wraps MEOS C function always_eq_posechain_tposechain.
 func AlwaysEqPosechainTposechain(posechain unsafe.Pointer, temp *Temporal) (_r0 int, _err error) {
@@ -3103,7 +2836,6 @@ func AlwaysEqPosechainTposechain(posechain unsafe.Pointer, temp *Temporal) (_r0 
 	return int(_cret), nil
 }
 
-
 // AlwaysEqTposechainPosechain wraps MEOS C function always_eq_tposechain_posechain.
 func AlwaysEqTposechainPosechain(temp *Temporal, posechain unsafe.Pointer) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -3113,7 +2845,6 @@ func AlwaysEqTposechainPosechain(temp *Temporal, posechain unsafe.Pointer) (_r0 
 	}
 	return int(_cret), nil
 }
-
 
 // AlwaysEqTposechainTposechain wraps MEOS C function always_eq_tposechain_tposechain.
 func AlwaysEqTposechainTposechain(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
@@ -3125,7 +2856,6 @@ func AlwaysEqTposechainTposechain(temp1 *Temporal, temp2 *Temporal) (_r0 int, _e
 	return int(_cret), nil
 }
 
-
 // AlwaysNePosechainTposechain wraps MEOS C function always_ne_posechain_tposechain.
 func AlwaysNePosechainTposechain(posechain unsafe.Pointer, temp *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -3135,7 +2865,6 @@ func AlwaysNePosechainTposechain(posechain unsafe.Pointer, temp *Temporal) (_r0 
 	}
 	return int(_cret), nil
 }
-
 
 // AlwaysNeTposechainPosechain wraps MEOS C function always_ne_tposechain_posechain.
 func AlwaysNeTposechainPosechain(temp *Temporal, posechain unsafe.Pointer) (_r0 int, _err error) {
@@ -3147,7 +2876,6 @@ func AlwaysNeTposechainPosechain(temp *Temporal, posechain unsafe.Pointer) (_r0 
 	return int(_cret), nil
 }
 
-
 // AlwaysNeTposechainTposechain wraps MEOS C function always_ne_tposechain_tposechain.
 func AlwaysNeTposechainTposechain(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -3157,7 +2885,6 @@ func AlwaysNeTposechainTposechain(temp1 *Temporal, temp2 *Temporal) (_r0 int, _e
 	}
 	return int(_cret), nil
 }
-
 
 // AlwaysOverlapsSTBOXTposechain wraps MEOS C function always_overlaps_stbox_tposechain.
 func AlwaysOverlapsSTBOXTposechain(box *STBox, temp *Temporal) (_r0 int, _err error) {
@@ -3169,7 +2896,6 @@ func AlwaysOverlapsSTBOXTposechain(box *STBox, temp *Temporal) (_r0 int, _err er
 	return int(_cret), nil
 }
 
-
 // AlwaysOverlapsTposechainSTBOX wraps MEOS C function always_overlaps_tposechain_stbox.
 func AlwaysOverlapsTposechainSTBOX(temp *Temporal, box *STBox) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -3179,7 +2905,6 @@ func AlwaysOverlapsTposechainSTBOX(temp *Temporal, box *STBox) (_r0 int, _err er
 	}
 	return int(_cret), nil
 }
-
 
 // EverEqPosechainTposechain wraps MEOS C function ever_eq_posechain_tposechain.
 func EverEqPosechainTposechain(posechain unsafe.Pointer, temp *Temporal) (_r0 int, _err error) {
@@ -3191,7 +2916,6 @@ func EverEqPosechainTposechain(posechain unsafe.Pointer, temp *Temporal) (_r0 in
 	return int(_cret), nil
 }
 
-
 // EverEqTposechainPosechain wraps MEOS C function ever_eq_tposechain_posechain.
 func EverEqTposechainPosechain(temp *Temporal, posechain unsafe.Pointer) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -3201,7 +2925,6 @@ func EverEqTposechainPosechain(temp *Temporal, posechain unsafe.Pointer) (_r0 in
 	}
 	return int(_cret), nil
 }
-
 
 // EverEqTposechainTposechain wraps MEOS C function ever_eq_tposechain_tposechain.
 func EverEqTposechainTposechain(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
@@ -3213,7 +2936,6 @@ func EverEqTposechainTposechain(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err
 	return int(_cret), nil
 }
 
-
 // EverNePosechainTposechain wraps MEOS C function ever_ne_posechain_tposechain.
 func EverNePosechainTposechain(posechain unsafe.Pointer, temp *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -3223,7 +2945,6 @@ func EverNePosechainTposechain(posechain unsafe.Pointer, temp *Temporal) (_r0 in
 	}
 	return int(_cret), nil
 }
-
 
 // EverNeTposechainPosechain wraps MEOS C function ever_ne_tposechain_posechain.
 func EverNeTposechainPosechain(temp *Temporal, posechain unsafe.Pointer) (_r0 int, _err error) {
@@ -3235,7 +2956,6 @@ func EverNeTposechainPosechain(temp *Temporal, posechain unsafe.Pointer) (_r0 in
 	return int(_cret), nil
 }
 
-
 // EverNeTposechainTposechain wraps MEOS C function ever_ne_tposechain_tposechain.
 func EverNeTposechainTposechain(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -3245,7 +2965,6 @@ func EverNeTposechainTposechain(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err
 	}
 	return int(_cret), nil
 }
-
 
 // EverOverlapsSTBOXTposechain wraps MEOS C function ever_overlaps_stbox_tposechain.
 func EverOverlapsSTBOXTposechain(box *STBox, temp *Temporal) (_r0 int, _err error) {
@@ -3257,7 +2976,6 @@ func EverOverlapsSTBOXTposechain(box *STBox, temp *Temporal) (_r0 int, _err erro
 	return int(_cret), nil
 }
 
-
 // EverOverlapsTposechainSTBOX wraps MEOS C function ever_overlaps_tposechain_stbox.
 func EverOverlapsTposechainSTBOX(temp *Temporal, box *STBox) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -3267,7 +2985,6 @@ func EverOverlapsTposechainSTBOX(temp *Temporal, box *STBox) (_r0 int, _err erro
 	}
 	return int(_cret), nil
 }
-
 
 // TeqPosechainTposechain wraps MEOS C function teq_posechain_tposechain.
 func TeqPosechainTposechain(posechain unsafe.Pointer, temp *Temporal) (_r0 *Temporal, _err error) {
@@ -3279,7 +2996,6 @@ func TeqPosechainTposechain(posechain unsafe.Pointer, temp *Temporal) (_r0 *Temp
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TeqTposechainPosechain wraps MEOS C function teq_tposechain_posechain.
 func TeqTposechainPosechain(temp *Temporal, posechain unsafe.Pointer) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -3289,7 +3005,6 @@ func TeqTposechainPosechain(temp *Temporal, posechain unsafe.Pointer) (_r0 *Temp
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TnePosechainTposechain wraps MEOS C function tne_posechain_tposechain.
 func TnePosechainTposechain(posechain unsafe.Pointer, temp *Temporal) (_r0 *Temporal, _err error) {
@@ -3301,7 +3016,6 @@ func TnePosechainTposechain(posechain unsafe.Pointer, temp *Temporal) (_r0 *Temp
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TneTposechainPosechain wraps MEOS C function tne_tposechain_posechain.
 func TneTposechainPosechain(temp *Temporal, posechain unsafe.Pointer) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -3311,4 +3025,3 @@ func TneTposechainPosechain(temp *Temporal, posechain unsafe.Pointer) (_r0 *Temp
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-

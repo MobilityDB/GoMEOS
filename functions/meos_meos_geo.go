@@ -116,7 +116,6 @@ func Box3dMake(xmin float64, xmax float64, ymin float64, ymax float64, zmin floa
 	return &Box3D{_inner: _cret}, nil
 }
 
-
 // Box3dIn wraps MEOS C function box3d_in.
 func Box3dIn(str string) (_r0 *Box3D, _err error) {
 	_c_str := C.CString(str)
@@ -128,7 +127,6 @@ func Box3dIn(str string) (_r0 *Box3D, _err error) {
 	}
 	return &Box3D{_inner: _cret}, nil
 }
-
 
 // Box3dOut wraps MEOS C function box3d_out.
 func Box3dOut(box *Box3D, maxdd int) (_r0 string, _err error) {
@@ -142,7 +140,6 @@ func Box3dOut(box *Box3D, maxdd int) (_r0 string, _err error) {
 	return takeString(_cret, _size), nil
 }
 
-
 // GboxMake wraps MEOS C function gbox_make.
 func GboxMake(hasz bool, hasm bool, geodetic bool, xmin float64, xmax float64, ymin float64, ymax float64, zmin float64, zmax float64, mmin float64, mmax float64) (_r0 *GBox, _err error) {
 	C.meos_errno_reset()
@@ -152,7 +149,6 @@ func GboxMake(hasz bool, hasm bool, geodetic bool, xmin float64, xmax float64, y
 	}
 	return &GBox{_inner: _cret}, nil
 }
-
 
 // GboxIn wraps MEOS C function gbox_in.
 func GboxIn(str string) (_r0 *GBox, _err error) {
@@ -166,7 +162,6 @@ func GboxIn(str string) (_r0 *GBox, _err error) {
 	return &GBox{_inner: _cret}, nil
 }
 
-
 // GboxOut wraps MEOS C function gbox_out.
 func GboxOut(box *GBox, maxdd int) (_r0 string, _err error) {
 	var _size C.size_t
@@ -178,7 +173,6 @@ func GboxOut(box *GBox, maxdd int) (_r0 string, _err error) {
 	defer C.free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
-
 
 // GeoAsEWKB wraps MEOS C function geo_as_ewkb.
 func GeoAsEWKB(gs *Geom, endian *string, size unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
@@ -195,7 +189,6 @@ func GeoAsEWKB(gs *Geom, endian *string, size unsafe.Pointer) (_r0 unsafe.Pointe
 	return unsafe.Pointer(_cret), nil
 }
 
-
 // GeoarrAsEWKT wraps MEOS C function geoarr_as_ewkt.
 func GeoarrAsEWKT(geoarr unsafe.Pointer, count int, precision int) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -206,7 +199,6 @@ func GeoarrAsEWKT(geoarr unsafe.Pointer, count int, precision int) (_r0 unsafe.P
 	return unsafe.Pointer(_cret), nil
 }
 
-
 // GeoarrAsText wraps MEOS C function geoarr_as_text.
 func GeoarrAsText(geoarr unsafe.Pointer, count int, precision int) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -216,7 +208,6 @@ func GeoarrAsText(geoarr unsafe.Pointer, count int, precision int) (_r0 unsafe.P
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // GeoAsEWKT wraps MEOS C function geo_as_ewkt.
 func GeoAsEWKT(gs *Geom, precision int) (_r0 string, _err error) {
@@ -229,7 +220,6 @@ func GeoAsEWKT(gs *Geom, precision int) (_r0 string, _err error) {
 	defer C.free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
-
 
 // GeoAsGeojson wraps MEOS C function geo_as_geojson.
 func GeoAsGeojson(gs *Geom, option int, precision int, srs *string) (_r0 string, _err error) {
@@ -248,7 +238,6 @@ func GeoAsGeojson(gs *Geom, option int, precision int, srs *string) (_r0 string,
 	return takeString(_cret, _size), nil
 }
 
-
 // GeoAsHexewkb wraps MEOS C function geo_as_hexewkb.
 func GeoAsHexewkb(gs *Geom, endian *string) (_r0 string, _err error) {
 	var _c_endian *C.char
@@ -265,7 +254,6 @@ func GeoAsHexewkb(gs *Geom, endian *string) (_r0 string, _err error) {
 	defer C.free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
-
 
 // GeoAsHexwkb wraps MEOS C function geo_as_hexwkb.
 func GeoAsHexwkb(gs *Geom, endian *string) (_r0 string, _err error) {
@@ -284,7 +272,6 @@ func GeoAsHexwkb(gs *Geom, endian *string) (_r0 string, _err error) {
 	return takeString(_cret, _size), nil
 }
 
-
 // GeoAsText wraps MEOS C function geo_as_text.
 func GeoAsText(gs *Geom, precision int) (_r0 string, _err error) {
 	var _size C.size_t
@@ -296,7 +283,6 @@ func GeoAsText(gs *Geom, precision int) (_r0 string, _err error) {
 	defer C.free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
-
 
 // GeoAsWKB wraps MEOS C function geo_as_wkb.
 func GeoAsWKB(gs *Geom, endian *string, size unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
@@ -313,7 +299,6 @@ func GeoAsWKB(gs *Geom, endian *string, size unsafe.Pointer) (_r0 unsafe.Pointer
 	return unsafe.Pointer(_cret), nil
 }
 
-
 // GeoFromEWKB wraps MEOS C function geo_from_ewkb.
 func GeoFromEWKB(wkb unsafe.Pointer, wkb_size uint, srid int32) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
@@ -323,7 +308,6 @@ func GeoFromEWKB(wkb unsafe.Pointer, wkb_size uint, srid int32) (_r0 *Geom, _err
 	}
 	return &Geom{_inner: _cret}, nil
 }
-
 
 // GeoFromGeojson wraps MEOS C function geo_from_geojson.
 func GeoFromGeojson(geojson string) (_r0 *Geom, _err error) {
@@ -337,7 +321,6 @@ func GeoFromGeojson(geojson string) (_r0 *Geom, _err error) {
 	return &Geom{_inner: _cret}, nil
 }
 
-
 // GeoFromText wraps MEOS C function geo_from_text.
 func GeoFromText(wkt string, srid int32) (_r0 *Geom, _err error) {
 	_c_wkt := C.CString(wkt)
@@ -349,7 +332,6 @@ func GeoFromText(wkt string, srid int32) (_r0 *Geom, _err error) {
 	}
 	return &Geom{_inner: _cret}, nil
 }
-
 
 // GeoOut wraps MEOS C function geo_out.
 func GeoOut(gs *Geom) (_r0 string, _err error) {
@@ -363,7 +345,6 @@ func GeoOut(gs *Geom) (_r0 string, _err error) {
 	return takeString(_cret, _size), nil
 }
 
-
 // GeogFromEWKB wraps MEOS C function geog_from_ewkb.
 func GeogFromEWKB(wkb unsafe.Pointer, wkb_size uint) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
@@ -373,7 +354,6 @@ func GeogFromEWKB(wkb unsafe.Pointer, wkb_size uint) (_r0 *Geom, _err error) {
 	}
 	return &Geom{_inner: _cret}, nil
 }
-
 
 // GeogFromEWKT wraps MEOS C function geog_from_ewkt.
 func GeogFromEWKT(ewkt string) (_r0 *Geom, _err error) {
@@ -387,7 +367,6 @@ func GeogFromEWKT(ewkt string) (_r0 *Geom, _err error) {
 	return &Geom{_inner: _cret}, nil
 }
 
-
 // GeogFromGeojson wraps MEOS C function geog_from_geojson.
 func GeogFromGeojson(geojson string) (_r0 *Geom, _err error) {
 	_c_geojson := C.CString(geojson)
@@ -399,7 +378,6 @@ func GeogFromGeojson(geojson string) (_r0 *Geom, _err error) {
 	}
 	return &Geom{_inner: _cret}, nil
 }
-
 
 // GeogFromHexewkb wraps MEOS C function geog_from_hexewkb.
 func GeogFromHexewkb(hexwkb string) (_r0 *Geom, _err error) {
@@ -413,7 +391,6 @@ func GeogFromHexewkb(hexwkb string) (_r0 *Geom, _err error) {
 	return &Geom{_inner: _cret}, nil
 }
 
-
 // GeogIn wraps MEOS C function geog_in.
 func GeogIn(str string, typmod int32) (_r0 *Geom, _err error) {
 	_c_str := C.CString(str)
@@ -425,7 +402,6 @@ func GeogIn(str string, typmod int32) (_r0 *Geom, _err error) {
 	}
 	return &Geom{_inner: _cret}, nil
 }
-
 
 // GeomFromEWKT wraps MEOS C function geom_from_ewkt.
 func GeomFromEWKT(ewkt string) (_r0 *Geom, _err error) {
@@ -439,7 +415,6 @@ func GeomFromEWKT(ewkt string) (_r0 *Geom, _err error) {
 	return &Geom{_inner: _cret}, nil
 }
 
-
 // GeomFromHexewkb wraps MEOS C function geom_from_hexewkb.
 func GeomFromHexewkb(hexwkb string) (_r0 *Geom, _err error) {
 	_c_hexwkb := C.CString(hexwkb)
@@ -451,7 +426,6 @@ func GeomFromHexewkb(hexwkb string) (_r0 *Geom, _err error) {
 	}
 	return &Geom{_inner: _cret}, nil
 }
-
 
 // GeomIn wraps MEOS C function geom_in.
 func GeomIn(str string, typmod int32) (_r0 *Geom, _err error) {
@@ -465,7 +439,6 @@ func GeomIn(str string, typmod int32) (_r0 *Geom, _err error) {
 	return &Geom{_inner: _cret}, nil
 }
 
-
 // GeoCopy wraps MEOS C function geo_copy.
 func GeoCopy(gs *Geom) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
@@ -475,7 +448,6 @@ func GeoCopy(gs *Geom) (_r0 *Geom, _err error) {
 	}
 	return &Geom{_inner: _cret}, nil
 }
-
 
 // GeogpointMake2d wraps MEOS C function geogpoint_make2d.
 func GeogpointMake2d(srid int32, x float64, y float64) (_r0 *Geom, _err error) {
@@ -487,7 +459,6 @@ func GeogpointMake2d(srid int32, x float64, y float64) (_r0 *Geom, _err error) {
 	return &Geom{_inner: _cret}, nil
 }
 
-
 // GeogpointMake3dz wraps MEOS C function geogpoint_make3dz.
 func GeogpointMake3dz(srid int32, x float64, y float64, z float64) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
@@ -497,7 +468,6 @@ func GeogpointMake3dz(srid int32, x float64, y float64, z float64) (_r0 *Geom, _
 	}
 	return &Geom{_inner: _cret}, nil
 }
-
 
 // GeompointMake2d wraps MEOS C function geompoint_make2d.
 func GeompointMake2d(srid int32, x float64, y float64) (_r0 *Geom, _err error) {
@@ -509,7 +479,6 @@ func GeompointMake2d(srid int32, x float64, y float64) (_r0 *Geom, _err error) {
 	return &Geom{_inner: _cret}, nil
 }
 
-
 // GeompointMake3dz wraps MEOS C function geompoint_make3dz.
 func GeompointMake3dz(srid int32, x float64, y float64, z float64) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
@@ -519,7 +488,6 @@ func GeompointMake3dz(srid int32, x float64, y float64, z float64) (_r0 *Geom, _
 	}
 	return &Geom{_inner: _cret}, nil
 }
-
 
 // GeomToGeog wraps MEOS C function geom_to_geog.
 func GeomToGeog(geom *Geom) (_r0 *Geom, _err error) {
@@ -531,7 +499,6 @@ func GeomToGeog(geom *Geom) (_r0 *Geom, _err error) {
 	return &Geom{_inner: _cret}, nil
 }
 
-
 // GeogToGeom wraps MEOS C function geog_to_geom.
 func GeogToGeom(geog *Geom) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
@@ -541,7 +508,6 @@ func GeogToGeom(geog *Geom) (_r0 *Geom, _err error) {
 	}
 	return &Geom{_inner: _cret}, nil
 }
-
 
 // GeoIsEmpty wraps MEOS C function geo_is_empty.
 func GeoIsEmpty(gs *Geom) (_r0 bool, _err error) {
@@ -553,7 +519,6 @@ func GeoIsEmpty(gs *Geom) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // GeoIsUnitary wraps MEOS C function geo_is_unitary.
 func GeoIsUnitary(gs *Geom) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -563,7 +528,6 @@ func GeoIsUnitary(gs *Geom) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // GeoMemSize wraps MEOS C function geo_mem_size.
 func GeoMemSize(gs *Geom) (_r0 int, _err error) {
@@ -575,7 +539,6 @@ func GeoMemSize(gs *Geom) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
-
 // GeoArea wraps MEOS C function geo_area.
 func GeoArea(gs *Geom, spheroid bool) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -585,7 +548,6 @@ func GeoArea(gs *Geom, spheroid bool) (_r0 float64, _err error) {
 	}
 	return float64(_cret), nil
 }
-
 
 // GeoCentroid wraps MEOS C function geo_centroid.
 func GeoCentroid(gs *Geom, spheroid bool) (_r0 *Geom, _err error) {
@@ -597,7 +559,6 @@ func GeoCentroid(gs *Geom, spheroid bool) (_r0 *Geom, _err error) {
 	return &Geom{_inner: _cret}, nil
 }
 
-
 // GeoLength wraps MEOS C function geo_length.
 func GeoLength(gs *Geom, spheroid bool) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -607,7 +568,6 @@ func GeoLength(gs *Geom, spheroid bool) (_r0 float64, _err error) {
 	}
 	return float64(_cret), nil
 }
-
 
 // GeoPerimeter wraps MEOS C function geo_perimeter.
 func GeoPerimeter(gs *Geom, spheroid bool) (_r0 float64, _err error) {
@@ -619,7 +579,6 @@ func GeoPerimeter(gs *Geom, spheroid bool) (_r0 float64, _err error) {
 	return float64(_cret), nil
 }
 
-
 // GeoTypename wraps MEOS C function geo_typename.
 func GeoTypename(type_ int) (_r0 string, _err error) {
 	C.meos_errno_reset()
@@ -629,7 +588,6 @@ func GeoTypename(type_ int) (_r0 string, _err error) {
 	}
 	return C.GoString(_cret), nil
 }
-
 
 // GeomAzimuth wraps MEOS C function geom_azimuth.
 func GeomAzimuth(gs1 *Geom, gs2 *Geom) (_r0 bool, _r1 float64, _err error) {
@@ -642,7 +600,6 @@ func GeomAzimuth(gs1 *Geom, gs2 *Geom) (_r0 bool, _r1 float64, _err error) {
 	return bool(_cret), float64(_out_result), nil
 }
 
-
 // LineNumpoints wraps MEOS C function line_numpoints.
 func LineNumpoints(gs *Geom) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -652,7 +609,6 @@ func LineNumpoints(gs *Geom) (_r0 int, _err error) {
 	}
 	return int(_cret), nil
 }
-
 
 // LinePointN wraps MEOS C function line_point_n.
 func LinePointN(geom *Geom, n int) (_r0 *Geom, _err error) {
@@ -664,7 +620,6 @@ func LinePointN(geom *Geom, n int) (_r0 *Geom, _err error) {
 	return &Geom{_inner: _cret}, nil
 }
 
-
 // GeoAffine wraps MEOS C function geo_affine.
 func GeoAffine(gs *Geom, a float64, b float64, c float64, d float64, e float64, f float64, g float64, h float64, i float64, xoff float64, yoff float64, zoff float64) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
@@ -674,7 +629,6 @@ func GeoAffine(gs *Geom, a float64, b float64, c float64, d float64, e float64, 
 	}
 	return &Geom{_inner: _cret}, nil
 }
-
 
 // GeoReverse wraps MEOS C function geo_reverse.
 func GeoReverse(gs *Geom) (_r0 *Geom, _err error) {
@@ -686,7 +640,6 @@ func GeoReverse(gs *Geom) (_r0 *Geom, _err error) {
 	return &Geom{_inner: _cret}, nil
 }
 
-
 // GeoRotate wraps MEOS C function geo_rotate.
 func GeoRotate(gs *Geom, angle float64, x0 float64, y0 float64) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
@@ -696,7 +649,6 @@ func GeoRotate(gs *Geom, angle float64, x0 float64, y0 float64) (_r0 *Geom, _err
 	}
 	return &Geom{_inner: _cret}, nil
 }
-
 
 // GeoRotateGeo wraps MEOS C function geo_rotate_geo.
 func GeoRotateGeo(gs *Geom, angle float64, origin *Geom) (_r0 *Geom, _err error) {
@@ -708,7 +660,6 @@ func GeoRotateGeo(gs *Geom, angle float64, origin *Geom) (_r0 *Geom, _err error)
 	return &Geom{_inner: _cret}, nil
 }
 
-
 // GeoRotateX wraps MEOS C function geo_rotate_x.
 func GeoRotateX(gs *Geom, angle float64) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
@@ -718,7 +669,6 @@ func GeoRotateX(gs *Geom, angle float64) (_r0 *Geom, _err error) {
 	}
 	return &Geom{_inner: _cret}, nil
 }
-
 
 // GeoRotateY wraps MEOS C function geo_rotate_y.
 func GeoRotateY(gs *Geom, angle float64) (_r0 *Geom, _err error) {
@@ -730,7 +680,6 @@ func GeoRotateY(gs *Geom, angle float64) (_r0 *Geom, _err error) {
 	return &Geom{_inner: _cret}, nil
 }
 
-
 // GeoRotateZ wraps MEOS C function geo_rotate_z.
 func GeoRotateZ(gs *Geom, angle float64) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
@@ -740,7 +689,6 @@ func GeoRotateZ(gs *Geom, angle float64) (_r0 *Geom, _err error) {
 	}
 	return &Geom{_inner: _cret}, nil
 }
-
 
 // GeoRound wraps MEOS C function geo_round.
 func GeoRound(gs *Geom, maxdd int) (_r0 *Geom, _err error) {
@@ -752,7 +700,6 @@ func GeoRound(gs *Geom, maxdd int) (_r0 *Geom, _err error) {
 	return &Geom{_inner: _cret}, nil
 }
 
-
 // GeoScale wraps MEOS C function geo_scale.
 func GeoScale(gs *Geom, xfactor float64, yfactor float64, zfactor float64) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
@@ -762,7 +709,6 @@ func GeoScale(gs *Geom, xfactor float64, yfactor float64, zfactor float64) (_r0 
 	}
 	return &Geom{_inner: _cret}, nil
 }
-
 
 // GeoScaleGeo wraps MEOS C function geo_scale_geo.
 func GeoScaleGeo(gs *Geom, scale *Geom) (_r0 *Geom, _err error) {
@@ -774,7 +720,6 @@ func GeoScaleGeo(gs *Geom, scale *Geom) (_r0 *Geom, _err error) {
 	return &Geom{_inner: _cret}, nil
 }
 
-
 // GeoScaleGeoOrigin wraps MEOS C function geo_scale_geo_origin.
 func GeoScaleGeoOrigin(gs *Geom, scale *Geom, sorigin *Geom) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
@@ -784,7 +729,6 @@ func GeoScaleGeoOrigin(gs *Geom, scale *Geom, sorigin *Geom) (_r0 *Geom, _err er
 	}
 	return &Geom{_inner: _cret}, nil
 }
-
 
 // GeoSegmentize wraps MEOS C function geo_segmentize.
 func GeoSegmentize(gs *Geom, max_seg_length float64) (_r0 *Geom, _err error) {
@@ -796,7 +740,6 @@ func GeoSegmentize(gs *Geom, max_seg_length float64) (_r0 *Geom, _err error) {
 	return &Geom{_inner: _cret}, nil
 }
 
-
 // GeoTranslate wraps MEOS C function geo_translate.
 func GeoTranslate(gs *Geom, deltax float64, deltay float64, deltaz float64) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
@@ -806,7 +749,6 @@ func GeoTranslate(gs *Geom, deltax float64, deltay float64, deltaz float64) (_r0
 	}
 	return &Geom{_inner: _cret}, nil
 }
-
 
 // GeoTransscale wraps MEOS C function geo_transscale.
 func GeoTransscale(gs *Geom, deltax float64, deltay float64, xfactor float64, yfactor float64) (_r0 *Geom, _err error) {
@@ -818,7 +760,6 @@ func GeoTransscale(gs *Geom, deltax float64, deltay float64, xfactor float64, yf
 	return &Geom{_inner: _cret}, nil
 }
 
-
 // GeoSetSRID wraps MEOS C function geo_set_srid.
 func GeoSetSRID(gs *Geom, srid int32) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
@@ -828,7 +769,6 @@ func GeoSetSRID(gs *Geom, srid int32) (_r0 *Geom, _err error) {
 	}
 	return &Geom{_inner: _cret}, nil
 }
-
 
 // GeoSRID wraps MEOS C function geo_srid.
 func GeoSRID(gs *Geom) (_r0 int32, _err error) {
@@ -840,7 +780,6 @@ func GeoSRID(gs *Geom) (_r0 int32, _err error) {
 	return int32(_cret), nil
 }
 
-
 // GeoTransform wraps MEOS C function geo_transform.
 func GeoTransform(geom *Geom, srid_to int32) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
@@ -850,7 +789,6 @@ func GeoTransform(geom *Geom, srid_to int32) (_r0 *Geom, _err error) {
 	}
 	return &Geom{_inner: _cret}, nil
 }
-
 
 // GeoTransformPipeline wraps MEOS C function geo_transform_pipeline.
 func GeoTransformPipeline(gs *Geom, pipelinestr string, srid int32, is_forward bool) (_r0 *Geom, _err error) {
@@ -864,7 +802,6 @@ func GeoTransformPipeline(gs *Geom, pipelinestr string, srid int32, is_forward b
 	return &Geom{_inner: _cret}, nil
 }
 
-
 // GeoCollectGarray wraps MEOS C function geo_collect_garray.
 func GeoCollectGarray(gsarr unsafe.Pointer, count int) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
@@ -874,7 +811,6 @@ func GeoCollectGarray(gsarr unsafe.Pointer, count int) (_r0 *Geom, _err error) {
 	}
 	return &Geom{_inner: _cret}, nil
 }
-
 
 // GeoMakelineGarray wraps MEOS C function geo_makeline_garray.
 func GeoMakelineGarray(gsarr unsafe.Pointer, count int) (_r0 *Geom, _err error) {
@@ -886,7 +822,6 @@ func GeoMakelineGarray(gsarr unsafe.Pointer, count int) (_r0 *Geom, _err error) 
 	return &Geom{_inner: _cret}, nil
 }
 
-
 // GeoNumPoints wraps MEOS C function geo_num_points.
 func GeoNumPoints(gs *Geom) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -896,7 +831,6 @@ func GeoNumPoints(gs *Geom) (_r0 int, _err error) {
 	}
 	return int(_cret), nil
 }
-
 
 // GeoNumGeos wraps MEOS C function geo_num_geos.
 func GeoNumGeos(gs *Geom) (_r0 int, _err error) {
@@ -908,7 +842,6 @@ func GeoNumGeos(gs *Geom) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
-
 // GeoGeoN wraps MEOS C function geo_geo_n.
 func GeoGeoN(geom *Geom, n int) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
@@ -918,7 +851,6 @@ func GeoGeoN(geom *Geom, n int) (_r0 *Geom, _err error) {
 	}
 	return &Geom{_inner: _cret}, nil
 }
-
 
 // GeoPointarr wraps MEOS C function geo_pointarr.
 func GeoPointarr(gs *Geom, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
@@ -930,7 +862,6 @@ func GeoPointarr(gs *Geom, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error
 	return unsafe.Pointer(_cret), nil
 }
 
-
 // GeoPoints wraps MEOS C function geo_points.
 func GeoPoints(gs *Geom) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
@@ -940,7 +871,6 @@ func GeoPoints(gs *Geom) (_r0 *Geom, _err error) {
 	}
 	return &Geom{_inner: _cret}, nil
 }
-
 
 // GeomArrayUnion wraps MEOS C function geom_array_union.
 func GeomArrayUnion(gsarr unsafe.Pointer, count int) (_r0 *Geom, _err error) {
@@ -952,7 +882,6 @@ func GeomArrayUnion(gsarr unsafe.Pointer, count int) (_r0 *Geom, _err error) {
 	return &Geom{_inner: _cret}, nil
 }
 
-
 // GeogArrayUnion wraps MEOS C function geog_array_union.
 func GeogArrayUnion(gsarr unsafe.Pointer, count int) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
@@ -963,7 +892,6 @@ func GeogArrayUnion(gsarr unsafe.Pointer, count int) (_r0 *Geom, _err error) {
 	return &Geom{_inner: _cret}, nil
 }
 
-
 // GeomBoundary wraps MEOS C function geom_boundary.
 func GeomBoundary(gs *Geom) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
@@ -973,7 +901,6 @@ func GeomBoundary(gs *Geom) (_r0 *Geom, _err error) {
 	}
 	return &Geom{_inner: _cret}, nil
 }
-
 
 // GeomBuffer wraps MEOS C function geom_buffer.
 func GeomBuffer(gs *Geom, size float64, params string) (_r0 *Geom, _err error) {
@@ -987,7 +914,6 @@ func GeomBuffer(gs *Geom, size float64, params string) (_r0 *Geom, _err error) {
 	return &Geom{_inner: _cret}, nil
 }
 
-
 // GeomConvexHull wraps MEOS C function geom_convex_hull.
 func GeomConvexHull(gs *Geom) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
@@ -997,7 +923,6 @@ func GeomConvexHull(gs *Geom) (_r0 *Geom, _err error) {
 	}
 	return &Geom{_inner: _cret}, nil
 }
-
 
 // GeomDifference2d wraps MEOS C function geom_difference2d.
 func GeomDifference2d(gs1 *Geom, gs2 *Geom) (_r0 *Geom, _err error) {
@@ -1009,7 +934,6 @@ func GeomDifference2d(gs1 *Geom, gs2 *Geom) (_r0 *Geom, _err error) {
 	return &Geom{_inner: _cret}, nil
 }
 
-
 // GeomIsSimple wraps MEOS C function geom_is_simple.
 func GeomIsSimple(gs *Geom) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -1019,7 +943,6 @@ func GeomIsSimple(gs *Geom) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // GeomIntersection2d wraps MEOS C function geom_intersection2d.
 func GeomIntersection2d(gs1 *Geom, gs2 *Geom) (_r0 *Geom, _err error) {
@@ -1031,7 +954,6 @@ func GeomIntersection2d(gs1 *Geom, gs2 *Geom) (_r0 *Geom, _err error) {
 	return &Geom{_inner: _cret}, nil
 }
 
-
 // GeomIntersection2dColl wraps MEOS C function geom_intersection2d_coll.
 func GeomIntersection2dColl(gs1 *Geom, gs2 *Geom) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
@@ -1041,7 +963,6 @@ func GeomIntersection2dColl(gs1 *Geom, gs2 *Geom) (_r0 *Geom, _err error) {
 	}
 	return &Geom{_inner: _cret}, nil
 }
-
 
 // GeomMinimumBoundingRadius wraps MEOS C function geom_minimum_bounding_radius.
 func GeomMinimumBoundingRadius(geom *Geom, radius unsafe.Pointer) (_r0 *Geom, _err error) {
@@ -1053,7 +974,6 @@ func GeomMinimumBoundingRadius(geom *Geom, radius unsafe.Pointer) (_r0 *Geom, _e
 	return &Geom{_inner: _cret}, nil
 }
 
-
 // GeomOrientedEnvelope wraps MEOS C function geom_oriented_envelope.
 func GeomOrientedEnvelope(gs *Geom) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
@@ -1063,7 +983,6 @@ func GeomOrientedEnvelope(gs *Geom) (_r0 *Geom, _err error) {
 	}
 	return &Geom{_inner: _cret}, nil
 }
-
 
 // GeomShortestline2d wraps MEOS C function geom_shortestline2d.
 func GeomShortestline2d(gs1 *Geom, gs2 *Geom) (_r0 *Geom, _err error) {
@@ -1075,7 +994,6 @@ func GeomShortestline2d(gs1 *Geom, gs2 *Geom) (_r0 *Geom, _err error) {
 	return &Geom{_inner: _cret}, nil
 }
 
-
 // GeomShortestline3d wraps MEOS C function geom_shortestline3d.
 func GeomShortestline3d(gs1 *Geom, gs2 *Geom) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
@@ -1085,7 +1003,6 @@ func GeomShortestline3d(gs1 *Geom, gs2 *Geom) (_r0 *Geom, _err error) {
 	}
 	return &Geom{_inner: _cret}, nil
 }
-
 
 // GeomSymdifference2d wraps MEOS C function geom_symdifference2d.
 func GeomSymdifference2d(gs1 *Geom, gs2 *Geom) (_r0 *Geom, _err error) {
@@ -1097,7 +1014,6 @@ func GeomSymdifference2d(gs1 *Geom, gs2 *Geom) (_r0 *Geom, _err error) {
 	return &Geom{_inner: _cret}, nil
 }
 
-
 // GeomUnaryUnion wraps MEOS C function geom_unary_union.
 func GeomUnaryUnion(gs *Geom) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
@@ -1107,7 +1023,6 @@ func GeomUnaryUnion(gs *Geom) (_r0 *Geom, _err error) {
 	}
 	return &Geom{_inner: _cret}, nil
 }
-
 
 // GeomUnion2d wraps MEOS C function geom_union2d.
 func GeomUnion2d(gs1 *Geom, gs2 *Geom) (_r0 *Geom, _err error) {
@@ -1119,7 +1034,6 @@ func GeomUnion2d(gs1 *Geom, gs2 *Geom) (_r0 *Geom, _err error) {
 	return &Geom{_inner: _cret}, nil
 }
 
-
 // LineInterpolatePoint wraps MEOS C function line_interpolate_point.
 func LineInterpolatePoint(gs *Geom, distance_fraction float64, repeat bool) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
@@ -1129,7 +1043,6 @@ func LineInterpolatePoint(gs *Geom, distance_fraction float64, repeat bool) (_r0
 	}
 	return &Geom{_inner: _cret}, nil
 }
-
 
 // LineLocatePoint wraps MEOS C function line_locate_point.
 func LineLocatePoint(gs1 *Geom, gs2 *Geom) (_r0 float64, _err error) {
@@ -1141,7 +1054,6 @@ func LineLocatePoint(gs1 *Geom, gs2 *Geom) (_r0 float64, _err error) {
 	return float64(_cret), nil
 }
 
-
 // LineSubstring wraps MEOS C function line_substring.
 func LineSubstring(gs *Geom, from float64, to float64) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
@@ -1151,7 +1063,6 @@ func LineSubstring(gs *Geom, from float64, to float64) (_r0 *Geom, _err error) {
 	}
 	return &Geom{_inner: _cret}, nil
 }
-
 
 // GeogDwithin wraps MEOS C function geog_dwithin.
 func GeogDwithin(g1 *Geom, g2 *Geom, tolerance float64, use_spheroid bool) (_r0 bool, _err error) {
@@ -1163,7 +1074,6 @@ func GeogDwithin(g1 *Geom, g2 *Geom, tolerance float64, use_spheroid bool) (_r0 
 	return bool(_cret), nil
 }
 
-
 // GeogDisjoint wraps MEOS C function geog_disjoint.
 func GeogDisjoint(gs1 *Geom, gs2 *Geom, use_spheroid bool) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -1173,7 +1083,6 @@ func GeogDisjoint(gs1 *Geom, gs2 *Geom, use_spheroid bool) (_r0 bool, _err error
 	}
 	return bool(_cret), nil
 }
-
 
 // GeogIntersects wraps MEOS C function geog_intersects.
 func GeogIntersects(gs1 *Geom, gs2 *Geom, use_spheroid bool) (_r0 bool, _err error) {
@@ -1185,7 +1094,6 @@ func GeogIntersects(gs1 *Geom, gs2 *Geom, use_spheroid bool) (_r0 bool, _err err
 	return bool(_cret), nil
 }
 
-
 // GeomContains wraps MEOS C function geom_contains.
 func GeomContains(gs1 *Geom, gs2 *Geom) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -1195,7 +1103,6 @@ func GeomContains(gs1 *Geom, gs2 *Geom) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // GeomCovers wraps MEOS C function geom_covers.
 func GeomCovers(gs1 *Geom, gs2 *Geom) (_r0 bool, _err error) {
@@ -1207,7 +1114,6 @@ func GeomCovers(gs1 *Geom, gs2 *Geom) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // GeomDisjoint wraps MEOS C function geom_disjoint.
 func GeomDisjoint(gs1 *Geom, gs2 *Geom) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -1217,7 +1123,6 @@ func GeomDisjoint(gs1 *Geom, gs2 *Geom) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // GeomDisjoint2d wraps MEOS C function geom_disjoint2d.
 func GeomDisjoint2d(gs1 *Geom, gs2 *Geom) (_r0 bool, _err error) {
@@ -1229,7 +1134,6 @@ func GeomDisjoint2d(gs1 *Geom, gs2 *Geom) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // GeomDwithin wraps MEOS C function geom_dwithin.
 func GeomDwithin(gs1 *Geom, gs2 *Geom, dist float64) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -1240,7 +1144,6 @@ func GeomDwithin(gs1 *Geom, gs2 *Geom, dist float64) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // GeomIntersects wraps MEOS C function geom_intersects.
 func GeomIntersects(gs1 *Geom, gs2 *Geom) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -1250,7 +1153,6 @@ func GeomIntersects(gs1 *Geom, gs2 *Geom) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // GeomRelate wraps MEOS C function geom_relate.
 func GeomRelate(gs1 *Geom, gs2 *Geom) (_r0 string, _err error) {
@@ -1264,7 +1166,6 @@ func GeomRelate(gs1 *Geom, gs2 *Geom) (_r0 string, _err error) {
 	return takeString(_cret, _size), nil
 }
 
-
 // GeomRelatePattern wraps MEOS C function geom_relate_pattern.
 func GeomRelatePattern(gs1 *Geom, gs2 *Geom, patt string) (_r0 bool, _err error) {
 	_c_patt := C.CString(patt)
@@ -1277,7 +1178,6 @@ func GeomRelatePattern(gs1 *Geom, gs2 *Geom, patt string) (_r0 bool, _err error)
 	return bool(_cret), nil
 }
 
-
 // GeomTouches wraps MEOS C function geom_touches.
 func GeomTouches(gs1 *Geom, gs2 *Geom) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -1287,7 +1187,6 @@ func GeomTouches(gs1 *Geom, gs2 *Geom) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // GeoStboxes wraps MEOS C function geo_stboxes.
 func GeoStboxes(gs *Geom, count unsafe.Pointer) (_r0 *STBox, _err error) {
@@ -1299,7 +1198,6 @@ func GeoStboxes(gs *Geom, count unsafe.Pointer) (_r0 *STBox, _err error) {
 	return &STBox{_inner: _cret}, nil
 }
 
-
 // GeoMergeEachNStboxes wraps MEOS C function geo_merge_each_n_stboxes.
 func GeoMergeEachNStboxes(gs *Geom, elem_count int, count unsafe.Pointer) (_r0 *STBox, _err error) {
 	C.meos_errno_reset()
@@ -1309,7 +1207,6 @@ func GeoMergeEachNStboxes(gs *Geom, elem_count int, count unsafe.Pointer) (_r0 *
 	}
 	return &STBox{_inner: _cret}, nil
 }
-
 
 // GeoMergeNStboxes wraps MEOS C function geo_merge_n_stboxes.
 func GeoMergeNStboxes(gs *Geom, box_count int, count unsafe.Pointer) (_r0 *STBox, _err error) {
@@ -1321,7 +1218,6 @@ func GeoMergeNStboxes(gs *Geom, box_count int, count unsafe.Pointer) (_r0 *STBox
 	return &STBox{_inner: _cret}, nil
 }
 
-
 // GeoMergeQueryStboxes wraps MEOS C function geo_merge_query_stboxes.
 func GeoMergeQueryStboxes(gs *Geom, query *STBox, count unsafe.Pointer) (_r0 *STBox, _err error) {
 	C.meos_errno_reset()
@@ -1331,7 +1227,6 @@ func GeoMergeQueryStboxes(gs *Geom, query *STBox, count unsafe.Pointer) (_r0 *ST
 	}
 	return &STBox{_inner: _cret}, nil
 }
-
 
 // GeoSplitEachNStboxes wraps MEOS C function geo_split_each_n_stboxes.
 func GeoSplitEachNStboxes(gs *Geom, elem_count int, count unsafe.Pointer) (_r0 *STBox, _err error) {
@@ -1343,7 +1238,6 @@ func GeoSplitEachNStboxes(gs *Geom, elem_count int, count unsafe.Pointer) (_r0 *
 	return &STBox{_inner: _cret}, nil
 }
 
-
 // GeoSplitNStboxes wraps MEOS C function geo_split_n_stboxes.
 func GeoSplitNStboxes(gs *Geom, box_count int, count unsafe.Pointer) (_r0 *STBox, _err error) {
 	C.meos_errno_reset()
@@ -1353,7 +1247,6 @@ func GeoSplitNStboxes(gs *Geom, box_count int, count unsafe.Pointer) (_r0 *STBox
 	}
 	return &STBox{_inner: _cret}, nil
 }
-
 
 // GeoDistance wraps MEOS C function geo_distance.
 func GeoDistance(gs1 *Geom, gs2 *Geom, spheroid bool) (_r0 float64, _err error) {
@@ -1365,7 +1258,6 @@ func GeoDistance(gs1 *Geom, gs2 *Geom, spheroid bool) (_r0 float64, _err error) 
 	return float64(_cret), nil
 }
 
-
 // GeoShortestline wraps MEOS C function geo_shortestline.
 func GeoShortestline(gs1 *Geom, gs2 *Geom, spheroid bool) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
@@ -1375,7 +1267,6 @@ func GeoShortestline(gs1 *Geom, gs2 *Geom, spheroid bool) (_r0 *Geom, _err error
 	}
 	return &Geom{_inner: _cret}, nil
 }
-
 
 // GeogDistance wraps MEOS C function geog_distance.
 func GeogDistance(g1 *Geom, g2 *Geom, use_spheroid bool) (_r0 float64, _err error) {
@@ -1387,7 +1278,6 @@ func GeogDistance(g1 *Geom, g2 *Geom, use_spheroid bool) (_r0 float64, _err erro
 	return float64(_cret), nil
 }
 
-
 // GeomDistance wraps MEOS C function geom_distance.
 func GeomDistance(gs1 *Geom, gs2 *Geom) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -1397,7 +1287,6 @@ func GeomDistance(gs1 *Geom, gs2 *Geom) (_r0 float64, _err error) {
 	}
 	return float64(_cret), nil
 }
-
 
 // GeomDistance2d wraps MEOS C function geom_distance2d.
 func GeomDistance2d(gs1 *Geom, gs2 *Geom) (_r0 float64, _err error) {
@@ -1409,7 +1298,6 @@ func GeomDistance2d(gs1 *Geom, gs2 *Geom) (_r0 float64, _err error) {
 	return float64(_cret), nil
 }
 
-
 // GeomMaxDistance wraps MEOS C function geom_max_distance.
 func GeomMaxDistance(gs1 *Geom, gs2 *Geom) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -1419,7 +1307,6 @@ func GeomMaxDistance(gs1 *Geom, gs2 *Geom) (_r0 float64, _err error) {
 	}
 	return float64(_cret), nil
 }
-
 
 // GeomDistance3d wraps MEOS C function geom_distance3d.
 func GeomDistance3d(gs1 *Geom, gs2 *Geom) (_r0 float64, _err error) {
@@ -1431,7 +1318,6 @@ func GeomDistance3d(gs1 *Geom, gs2 *Geom) (_r0 float64, _err error) {
 	return float64(_cret), nil
 }
 
-
 // GeoEquals wraps MEOS C function geo_equals.
 func GeoEquals(gs1 *Geom, gs2 *Geom) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -1442,7 +1328,6 @@ func GeoEquals(gs1 *Geom, gs2 *Geom) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
-
 // GeoSame wraps MEOS C function geo_same.
 func GeoSame(gs1 *Geom, gs2 *Geom) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -1452,7 +1337,6 @@ func GeoSame(gs1 *Geom, gs2 *Geom) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // GeogsetIn wraps MEOS C function geogset_in.
 func GeogsetIn(str string) (_r0 *Set, _err error) {
@@ -1466,7 +1350,6 @@ func GeogsetIn(str string) (_r0 *Set, _err error) {
 	return &Set{_inner: _cret}, nil
 }
 
-
 // GeomsetIn wraps MEOS C function geomset_in.
 func GeomsetIn(str string) (_r0 *Set, _err error) {
 	_c_str := C.CString(str)
@@ -1478,7 +1361,6 @@ func GeomsetIn(str string) (_r0 *Set, _err error) {
 	}
 	return &Set{_inner: _cret}, nil
 }
-
 
 // SpatialsetAsText wraps MEOS C function spatialset_as_text.
 func SpatialsetAsText(set *Set, maxdd int) (_r0 string, _err error) {
@@ -1492,7 +1374,6 @@ func SpatialsetAsText(set *Set, maxdd int) (_r0 string, _err error) {
 	return takeString(_cret, _size), nil
 }
 
-
 // SpatialsetAsEWKB wraps MEOS C function spatialset_as_ewkb.
 func SpatialsetAsEWKB(s *Set, variant uint8, size_out unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -1502,7 +1383,6 @@ func SpatialsetAsEWKB(s *Set, variant uint8, size_out unsafe.Pointer) (_r0 unsaf
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // SpatialsetAsEWKT wraps MEOS C function spatialset_as_ewkt.
 func SpatialsetAsEWKT(set *Set, maxdd int) (_r0 string, _err error) {
@@ -1516,7 +1396,6 @@ func SpatialsetAsEWKT(set *Set, maxdd int) (_r0 string, _err error) {
 	return takeString(_cret, _size), nil
 }
 
-
 // SpatialsetAsHexewkb wraps MEOS C function spatialset_as_hexewkb.
 func SpatialsetAsHexewkb(s *Set, variant uint8) (_r0 string, _err error) {
 	var _size C.size_t
@@ -1529,7 +1408,6 @@ func SpatialsetAsHexewkb(s *Set, variant uint8) (_r0 string, _err error) {
 	return takeString(_cret, _size), nil
 }
 
-
 // GeosetMake wraps MEOS C function geoset_make.
 func GeosetMake(values unsafe.Pointer, count int) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
@@ -1539,7 +1417,6 @@ func GeosetMake(values unsafe.Pointer, count int) (_r0 *Set, _err error) {
 	}
 	return &Set{_inner: _cret}, nil
 }
-
 
 // GeoToSet wraps MEOS C function geo_to_set.
 func GeoToSet(gs *Geom) (_r0 *Set, _err error) {
@@ -1551,7 +1428,6 @@ func GeoToSet(gs *Geom) (_r0 *Set, _err error) {
 	return &Set{_inner: _cret}, nil
 }
 
-
 // GeosetToGeo wraps MEOS C function geoset_to_geo.
 func GeosetToGeo(s *Set) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
@@ -1561,7 +1437,6 @@ func GeosetToGeo(s *Set) (_r0 *Geom, _err error) {
 	}
 	return &Geom{_inner: _cret}, nil
 }
-
 
 // GeomsetToGeogset wraps MEOS C function geomset_to_geogset.
 func GeomsetToGeogset(s *Set) (_r0 *Set, _err error) {
@@ -1573,7 +1448,6 @@ func GeomsetToGeogset(s *Set) (_r0 *Set, _err error) {
 	return &Set{_inner: _cret}, nil
 }
 
-
 // GeogsetToGeomset wraps MEOS C function geogset_to_geomset.
 func GeogsetToGeomset(s *Set) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
@@ -1583,7 +1457,6 @@ func GeogsetToGeomset(s *Set) (_r0 *Set, _err error) {
 	}
 	return &Set{_inner: _cret}, nil
 }
-
 
 // GeosetEndValue wraps MEOS C function geoset_end_value.
 func GeosetEndValue(s *Set) (_r0 *Geom, _err error) {
@@ -1595,7 +1468,6 @@ func GeosetEndValue(s *Set) (_r0 *Geom, _err error) {
 	return &Geom{_inner: _cret}, nil
 }
 
-
 // GeosetStartValue wraps MEOS C function geoset_start_value.
 func GeosetStartValue(s *Set) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
@@ -1605,7 +1477,6 @@ func GeosetStartValue(s *Set) (_r0 *Geom, _err error) {
 	}
 	return &Geom{_inner: _cret}, nil
 }
-
 
 // GeosetValueN wraps MEOS C function geoset_value_n.
 func GeosetValueN(s *Set, n int) (_r0 bool, _r1 *Geom, _err error) {
@@ -1618,7 +1489,6 @@ func GeosetValueN(s *Set, n int) (_r0 bool, _r1 *Geom, _err error) {
 	return bool(_cret), &Geom{_inner: _out_result}, nil
 }
 
-
 // GeosetValues wraps MEOS C function geoset_values.
 func GeosetValues(s *Set, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -1628,7 +1498,6 @@ func GeosetValues(s *Set, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error)
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // ContainedGeoSet wraps MEOS C function contained_geo_set.
 func ContainedGeoSet(gs *Geom, s *Set) (_r0 bool, _err error) {
@@ -1640,7 +1509,6 @@ func ContainedGeoSet(gs *Geom, s *Set) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // ContainsSetGeo wraps MEOS C function contains_set_geo.
 func ContainsSetGeo(s *Set, gs *Geom) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -1650,7 +1518,6 @@ func ContainsSetGeo(s *Set, gs *Geom) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // GeoUnionTransfn wraps MEOS C function geo_union_transfn.
 func GeoUnionTransfn(state *Set, gs *Geom) (_r0 *Set, _err error) {
@@ -1662,7 +1529,6 @@ func GeoUnionTransfn(state *Set, gs *Geom) (_r0 *Set, _err error) {
 	return &Set{_inner: _cret}, nil
 }
 
-
 // IntersectionGeoSet wraps MEOS C function intersection_geo_set.
 func IntersectionGeoSet(gs *Geom, s *Set) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
@@ -1672,7 +1538,6 @@ func IntersectionGeoSet(gs *Geom, s *Set) (_r0 *Set, _err error) {
 	}
 	return &Set{_inner: _cret}, nil
 }
-
 
 // IntersectionSetGeo wraps MEOS C function intersection_set_geo.
 func IntersectionSetGeo(s *Set, gs *Geom) (_r0 *Set, _err error) {
@@ -1684,7 +1549,6 @@ func IntersectionSetGeo(s *Set, gs *Geom) (_r0 *Set, _err error) {
 	return &Set{_inner: _cret}, nil
 }
 
-
 // MinusGeoSet wraps MEOS C function minus_geo_set.
 func MinusGeoSet(gs *Geom, s *Set) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
@@ -1694,7 +1558,6 @@ func MinusGeoSet(gs *Geom, s *Set) (_r0 *Set, _err error) {
 	}
 	return &Set{_inner: _cret}, nil
 }
-
 
 // MinusSetGeo wraps MEOS C function minus_set_geo.
 func MinusSetGeo(s *Set, gs *Geom) (_r0 *Set, _err error) {
@@ -1706,7 +1569,6 @@ func MinusSetGeo(s *Set, gs *Geom) (_r0 *Set, _err error) {
 	return &Set{_inner: _cret}, nil
 }
 
-
 // UnionGeoSet wraps MEOS C function union_geo_set.
 func UnionGeoSet(gs *Geom, s *Set) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
@@ -1716,7 +1578,6 @@ func UnionGeoSet(gs *Geom, s *Set) (_r0 *Set, _err error) {
 	}
 	return &Set{_inner: _cret}, nil
 }
-
 
 // UnionSetGeo wraps MEOS C function union_set_geo.
 func UnionSetGeo(s *Set, gs *Geom) (_r0 *Set, _err error) {
@@ -1728,7 +1589,6 @@ func UnionSetGeo(s *Set, gs *Geom) (_r0 *Set, _err error) {
 	return &Set{_inner: _cret}, nil
 }
 
-
 // DistanceGeosetGeoset wraps MEOS C function distance_geoset_geoset.
 func DistanceGeosetGeoset(s1 *Set, s2 *Set, spheroid bool) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -1738,7 +1598,6 @@ func DistanceGeosetGeoset(s1 *Set, s2 *Set, spheroid bool) (_r0 float64, _err er
 	}
 	return float64(_cret), nil
 }
-
 
 // DistanceSetGeo wraps MEOS C function distance_set_geo.
 func DistanceSetGeo(s *Set, gs *Geom, spheroid bool) (_r0 float64, _err error) {
@@ -1750,7 +1609,6 @@ func DistanceSetGeo(s *Set, gs *Geom, spheroid bool) (_r0 float64, _err error) {
 	return float64(_cret), nil
 }
 
-
 // SpatialsetSetSRID wraps MEOS C function spatialset_set_srid.
 func SpatialsetSetSRID(s *Set, srid int32) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
@@ -1760,7 +1618,6 @@ func SpatialsetSetSRID(s *Set, srid int32) (_r0 *Set, _err error) {
 	}
 	return &Set{_inner: _cret}, nil
 }
-
 
 // SpatialsetSRID wraps MEOS C function spatialset_srid.
 func SpatialsetSRID(s *Set) (_r0 int32, _err error) {
@@ -1772,7 +1629,6 @@ func SpatialsetSRID(s *Set) (_r0 int32, _err error) {
 	return int32(_cret), nil
 }
 
-
 // SpatialsetTransform wraps MEOS C function spatialset_transform.
 func SpatialsetTransform(s *Set, srid int32) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
@@ -1782,7 +1638,6 @@ func SpatialsetTransform(s *Set, srid int32) (_r0 *Set, _err error) {
 	}
 	return &Set{_inner: _cret}, nil
 }
-
 
 // SpatialsetTransformPipeline wraps MEOS C function spatialset_transform_pipeline.
 func SpatialsetTransformPipeline(s *Set, pipelinestr string, srid int32, is_forward bool) (_r0 *Set, _err error) {
@@ -1796,7 +1651,6 @@ func SpatialsetTransformPipeline(s *Set, pipelinestr string, srid int32, is_forw
 	return &Set{_inner: _cret}, nil
 }
 
-
 // STBOXAsEWKB wraps MEOS C function stbox_as_ewkb.
 func STBOXAsEWKB(box *STBox, variant uint8, size_out unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -1806,7 +1660,6 @@ func STBOXAsEWKB(box *STBox, variant uint8, size_out unsafe.Pointer) (_r0 unsafe
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // STBOXAsHexewkb wraps MEOS C function stbox_as_hexewkb.
 func STBOXAsHexewkb(box *STBox, variant uint8) (_r0 string, _err error) {
@@ -1820,7 +1673,6 @@ func STBOXAsHexewkb(box *STBox, variant uint8) (_r0 string, _err error) {
 	return takeString(_cret, _size), nil
 }
 
-
 // STBOXAsHexwkb wraps MEOS C function stbox_as_hexwkb.
 func STBOXAsHexwkb(box *STBox, variant uint8) (_r0 string, _err error) {
 	var _size C.size_t
@@ -1832,7 +1684,6 @@ func STBOXAsHexwkb(box *STBox, variant uint8) (_r0 string, _err error) {
 	defer C.free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
-
 
 // STBOXAsText wraps MEOS C function stbox_as_text.
 func STBOXAsText(box *STBox, maxdd int) (_r0 string, _err error) {
@@ -1846,7 +1697,6 @@ func STBOXAsText(box *STBox, maxdd int) (_r0 string, _err error) {
 	return takeString(_cret, _size), nil
 }
 
-
 // STBOXAsWKB wraps MEOS C function stbox_as_wkb.
 func STBOXAsWKB(box *STBox, variant uint8, size_out unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -1856,7 +1706,6 @@ func STBOXAsWKB(box *STBox, variant uint8, size_out unsafe.Pointer) (_r0 unsafe.
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // STBOXFromHexwkb wraps MEOS C function stbox_from_hexwkb.
 func STBOXFromHexwkb(hexwkb string) (_r0 *STBox, _err error) {
@@ -1870,7 +1719,6 @@ func STBOXFromHexwkb(hexwkb string) (_r0 *STBox, _err error) {
 	return &STBox{_inner: _cret}, nil
 }
 
-
 // STBOXFromWKB wraps MEOS C function stbox_from_wkb.
 func STBOXFromWKB(wkb unsafe.Pointer, size uint) (_r0 *STBox, _err error) {
 	C.meos_errno_reset()
@@ -1880,7 +1728,6 @@ func STBOXFromWKB(wkb unsafe.Pointer, size uint) (_r0 *STBox, _err error) {
 	}
 	return &STBox{_inner: _cret}, nil
 }
-
 
 // STBOXIn wraps MEOS C function stbox_in.
 func STBOXIn(str string) (_r0 *STBox, _err error) {
@@ -1894,7 +1741,6 @@ func STBOXIn(str string) (_r0 *STBox, _err error) {
 	return &STBox{_inner: _cret}, nil
 }
 
-
 // STBOXOut wraps MEOS C function stbox_out.
 func STBOXOut(box *STBox, maxdd int) (_r0 string, _err error) {
 	var _size C.size_t
@@ -1907,7 +1753,6 @@ func STBOXOut(box *STBox, maxdd int) (_r0 string, _err error) {
 	return takeString(_cret, _size), nil
 }
 
-
 // GeoTimestamptzToSTBOX wraps MEOS C function geo_timestamptz_to_stbox.
 func GeoTimestamptzToSTBOX(gs *Geom, t int64) (_r0 *STBox, _err error) {
 	C.meos_errno_reset()
@@ -1917,7 +1762,6 @@ func GeoTimestamptzToSTBOX(gs *Geom, t int64) (_r0 *STBox, _err error) {
 	}
 	return &STBox{_inner: _cret}, nil
 }
-
 
 // GeoTstzspanToSTBOX wraps MEOS C function geo_tstzspan_to_stbox.
 func GeoTstzspanToSTBOX(gs *Geom, s *Span) (_r0 *STBox, _err error) {
@@ -1929,7 +1773,6 @@ func GeoTstzspanToSTBOX(gs *Geom, s *Span) (_r0 *STBox, _err error) {
 	return &STBox{_inner: _cret}, nil
 }
 
-
 // STBOXCopy wraps MEOS C function stbox_copy.
 func STBOXCopy(box *STBox) (_r0 *STBox, _err error) {
 	C.meos_errno_reset()
@@ -1939,7 +1782,6 @@ func STBOXCopy(box *STBox) (_r0 *STBox, _err error) {
 	}
 	return &STBox{_inner: _cret}, nil
 }
-
 
 // STBOXMake wraps MEOS C function stbox_make.
 func STBOXMake(hasx bool, hasz bool, geodetic bool, srid int32, xmin float64, xmax float64, ymin float64, ymax float64, zmin float64, zmax float64, s *Span) (_r0 *STBox, _err error) {
@@ -1951,7 +1793,6 @@ func STBOXMake(hasx bool, hasz bool, geodetic bool, srid int32, xmin float64, xm
 	return &STBox{_inner: _cret}, nil
 }
 
-
 // GeoToSTBOX wraps MEOS C function geo_to_stbox.
 func GeoToSTBOX(gs *Geom) (_r0 *STBox, _err error) {
 	C.meos_errno_reset()
@@ -1961,7 +1802,6 @@ func GeoToSTBOX(gs *Geom) (_r0 *STBox, _err error) {
 	}
 	return &STBox{_inner: _cret}, nil
 }
-
 
 // SpatialsetToSTBOX wraps MEOS C function spatialset_to_stbox.
 func SpatialsetToSTBOX(s *Set) (_r0 *STBox, _err error) {
@@ -1973,7 +1813,6 @@ func SpatialsetToSTBOX(s *Set) (_r0 *STBox, _err error) {
 	return &STBox{_inner: _cret}, nil
 }
 
-
 // STBOXToBox3d wraps MEOS C function stbox_to_box3d.
 func STBOXToBox3d(box *STBox) (_r0 *Box3D, _err error) {
 	C.meos_errno_reset()
@@ -1983,7 +1822,6 @@ func STBOXToBox3d(box *STBox) (_r0 *Box3D, _err error) {
 	}
 	return &Box3D{_inner: _cret}, nil
 }
-
 
 // STBOXToGbox wraps MEOS C function stbox_to_gbox.
 func STBOXToGbox(box *STBox) (_r0 *GBox, _err error) {
@@ -1995,7 +1833,6 @@ func STBOXToGbox(box *STBox) (_r0 *GBox, _err error) {
 	return &GBox{_inner: _cret}, nil
 }
 
-
 // STBOXToGeo wraps MEOS C function stbox_to_geo.
 func STBOXToGeo(box *STBox) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
@@ -2005,7 +1842,6 @@ func STBOXToGeo(box *STBox) (_r0 *Geom, _err error) {
 	}
 	return &Geom{_inner: _cret}, nil
 }
-
 
 // STBOXToGeom wraps MEOS C function stbox_to_geom.
 func STBOXToGeom(box *STBox) (_r0 *Geom, _err error) {
@@ -2017,7 +1853,6 @@ func STBOXToGeom(box *STBox) (_r0 *Geom, _err error) {
 	return &Geom{_inner: _cret}, nil
 }
 
-
 // STBOXToGeog wraps MEOS C function stbox_to_geog.
 func STBOXToGeog(box *STBox) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
@@ -2027,7 +1862,6 @@ func STBOXToGeog(box *STBox) (_r0 *Geom, _err error) {
 	}
 	return &Geom{_inner: _cret}, nil
 }
-
 
 // STBOXToTstzspan wraps MEOS C function stbox_to_tstzspan.
 func STBOXToTstzspan(box *STBox) (_r0 *Span, _err error) {
@@ -2039,7 +1873,6 @@ func STBOXToTstzspan(box *STBox) (_r0 *Span, _err error) {
 	return &Span{_inner: _cret}, nil
 }
 
-
 // TimestamptzToSTBOX wraps MEOS C function timestamptz_to_stbox.
 func TimestamptzToSTBOX(t int64) (_r0 *STBox, _err error) {
 	C.meos_errno_reset()
@@ -2049,7 +1882,6 @@ func TimestamptzToSTBOX(t int64) (_r0 *STBox, _err error) {
 	}
 	return &STBox{_inner: _cret}, nil
 }
-
 
 // TstzsetToSTBOX wraps MEOS C function tstzset_to_stbox.
 func TstzsetToSTBOX(s *Set) (_r0 *STBox, _err error) {
@@ -2061,7 +1893,6 @@ func TstzsetToSTBOX(s *Set) (_r0 *STBox, _err error) {
 	return &STBox{_inner: _cret}, nil
 }
 
-
 // TstzspanToSTBOX wraps MEOS C function tstzspan_to_stbox.
 func TstzspanToSTBOX(s *Span) (_r0 *STBox, _err error) {
 	C.meos_errno_reset()
@@ -2071,7 +1902,6 @@ func TstzspanToSTBOX(s *Span) (_r0 *STBox, _err error) {
 	}
 	return &STBox{_inner: _cret}, nil
 }
-
 
 // TstzspansetToSTBOX wraps MEOS C function tstzspanset_to_stbox.
 func TstzspansetToSTBOX(ss *SpanSet) (_r0 *STBox, _err error) {
@@ -2083,7 +1913,6 @@ func TstzspansetToSTBOX(ss *SpanSet) (_r0 *STBox, _err error) {
 	return &STBox{_inner: _cret}, nil
 }
 
-
 // STBOXArea wraps MEOS C function stbox_area.
 func STBOXArea(box *STBox, spheroid bool) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -2093,7 +1922,6 @@ func STBOXArea(box *STBox, spheroid bool) (_r0 float64, _err error) {
 	}
 	return float64(_cret), nil
 }
-
 
 // STBOXHash wraps MEOS C function stbox_hash.
 func STBOXHash(box *STBox) (_r0 uint32, _err error) {
@@ -2105,7 +1933,6 @@ func STBOXHash(box *STBox) (_r0 uint32, _err error) {
 	return uint32(_cret), nil
 }
 
-
 // STBOXHashExtended wraps MEOS C function stbox_hash_extended.
 func STBOXHashExtended(box *STBox, seed uint64) (_r0 uint64, _err error) {
 	C.meos_errno_reset()
@@ -2115,7 +1942,6 @@ func STBOXHashExtended(box *STBox, seed uint64) (_r0 uint64, _err error) {
 	}
 	return uint64(_cret), nil
 }
-
 
 // STBOXHast wraps MEOS C function stbox_hast.
 func STBOXHast(box *STBox) (_r0 bool, _err error) {
@@ -2127,7 +1953,6 @@ func STBOXHast(box *STBox) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // STBOXHasx wraps MEOS C function stbox_hasx.
 func STBOXHasx(box *STBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -2137,7 +1962,6 @@ func STBOXHasx(box *STBox) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // STBOXHasz wraps MEOS C function stbox_hasz.
 func STBOXHasz(box *STBox) (_r0 bool, _err error) {
@@ -2149,7 +1973,6 @@ func STBOXHasz(box *STBox) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // STBOXIsgeodetic wraps MEOS C function stbox_isgeodetic.
 func STBOXIsgeodetic(box *STBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -2160,7 +1983,6 @@ func STBOXIsgeodetic(box *STBox) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // STBOXPerimeter wraps MEOS C function stbox_perimeter.
 func STBOXPerimeter(box *STBox, spheroid bool) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -2170,7 +1992,6 @@ func STBOXPerimeter(box *STBox, spheroid bool) (_r0 float64, _err error) {
 	}
 	return float64(_cret), nil
 }
-
 
 // STBOXTmax wraps MEOS C function stbox_tmax.
 func STBOXTmax(box *STBox) (_r0 bool, _r1 int64, _err error) {
@@ -2183,7 +2004,6 @@ func STBOXTmax(box *STBox) (_r0 bool, _r1 int64, _err error) {
 	return bool(_cret), int64(_out_result), nil
 }
 
-
 // STBOXTmaxInc wraps MEOS C function stbox_tmax_inc.
 func STBOXTmaxInc(box *STBox) (_r0 bool, _r1 bool, _err error) {
 	var _out_result C.bool
@@ -2194,7 +2014,6 @@ func STBOXTmaxInc(box *STBox) (_r0 bool, _r1 bool, _err error) {
 	}
 	return bool(_cret), bool(_out_result), nil
 }
-
 
 // STBOXTmin wraps MEOS C function stbox_tmin.
 func STBOXTmin(box *STBox) (_r0 bool, _r1 int64, _err error) {
@@ -2207,7 +2026,6 @@ func STBOXTmin(box *STBox) (_r0 bool, _r1 int64, _err error) {
 	return bool(_cret), int64(_out_result), nil
 }
 
-
 // STBOXTminInc wraps MEOS C function stbox_tmin_inc.
 func STBOXTminInc(box *STBox) (_r0 bool, _r1 bool, _err error) {
 	var _out_result C.bool
@@ -2219,7 +2037,6 @@ func STBOXTminInc(box *STBox) (_r0 bool, _r1 bool, _err error) {
 	return bool(_cret), bool(_out_result), nil
 }
 
-
 // STBOXVolume wraps MEOS C function stbox_volume.
 func STBOXVolume(box *STBox) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -2229,7 +2046,6 @@ func STBOXVolume(box *STBox) (_r0 float64, _err error) {
 	}
 	return float64(_cret), nil
 }
-
 
 // STBOXXmax wraps MEOS C function stbox_xmax.
 func STBOXXmax(box *STBox) (_r0 bool, _r1 float64, _err error) {
@@ -2242,7 +2058,6 @@ func STBOXXmax(box *STBox) (_r0 bool, _r1 float64, _err error) {
 	return bool(_cret), float64(_out_result), nil
 }
 
-
 // STBOXXmin wraps MEOS C function stbox_xmin.
 func STBOXXmin(box *STBox) (_r0 bool, _r1 float64, _err error) {
 	var _out_result C.double
@@ -2253,7 +2068,6 @@ func STBOXXmin(box *STBox) (_r0 bool, _r1 float64, _err error) {
 	}
 	return bool(_cret), float64(_out_result), nil
 }
-
 
 // STBOXYmax wraps MEOS C function stbox_ymax.
 func STBOXYmax(box *STBox) (_r0 bool, _r1 float64, _err error) {
@@ -2266,7 +2080,6 @@ func STBOXYmax(box *STBox) (_r0 bool, _r1 float64, _err error) {
 	return bool(_cret), float64(_out_result), nil
 }
 
-
 // STBOXYmin wraps MEOS C function stbox_ymin.
 func STBOXYmin(box *STBox) (_r0 bool, _r1 float64, _err error) {
 	var _out_result C.double
@@ -2277,7 +2090,6 @@ func STBOXYmin(box *STBox) (_r0 bool, _r1 float64, _err error) {
 	}
 	return bool(_cret), float64(_out_result), nil
 }
-
 
 // STBOXZmax wraps MEOS C function stbox_zmax.
 func STBOXZmax(box *STBox) (_r0 bool, _r1 float64, _err error) {
@@ -2290,7 +2102,6 @@ func STBOXZmax(box *STBox) (_r0 bool, _r1 float64, _err error) {
 	return bool(_cret), float64(_out_result), nil
 }
 
-
 // STBOXZmin wraps MEOS C function stbox_zmin.
 func STBOXZmin(box *STBox) (_r0 bool, _r1 float64, _err error) {
 	var _out_result C.double
@@ -2302,7 +2113,6 @@ func STBOXZmin(box *STBox) (_r0 bool, _r1 float64, _err error) {
 	return bool(_cret), float64(_out_result), nil
 }
 
-
 // STBOXExpandSpace wraps MEOS C function stbox_expand_space.
 func STBOXExpandSpace(box *STBox, d float64) (_r0 *STBox, _err error) {
 	C.meos_errno_reset()
@@ -2312,7 +2122,6 @@ func STBOXExpandSpace(box *STBox, d float64) (_r0 *STBox, _err error) {
 	}
 	return &STBox{_inner: _cret}, nil
 }
-
 
 // STBOXExpandTime wraps MEOS C function stbox_expand_time.
 func STBOXExpandTime(box *STBox, interv *Interval) (_r0 *STBox, _err error) {
@@ -2324,7 +2133,6 @@ func STBOXExpandTime(box *STBox, interv *Interval) (_r0 *STBox, _err error) {
 	return &STBox{_inner: _cret}, nil
 }
 
-
 // STBOXGetSpace wraps MEOS C function stbox_get_space.
 func STBOXGetSpace(box *STBox) (_r0 *STBox, _err error) {
 	C.meos_errno_reset()
@@ -2334,7 +2142,6 @@ func STBOXGetSpace(box *STBox) (_r0 *STBox, _err error) {
 	}
 	return &STBox{_inner: _cret}, nil
 }
-
 
 // STBOXQuadSplit wraps MEOS C function stbox_quad_split.
 func STBOXQuadSplit(box *STBox, count unsafe.Pointer) (_r0 *STBox, _err error) {
@@ -2346,7 +2153,6 @@ func STBOXQuadSplit(box *STBox, count unsafe.Pointer) (_r0 *STBox, _err error) {
 	return &STBox{_inner: _cret}, nil
 }
 
-
 // STBOXRound wraps MEOS C function stbox_round.
 func STBOXRound(box *STBox, maxdd int) (_r0 *STBox, _err error) {
 	C.meos_errno_reset()
@@ -2356,7 +2162,6 @@ func STBOXRound(box *STBox, maxdd int) (_r0 *STBox, _err error) {
 	}
 	return &STBox{_inner: _cret}, nil
 }
-
 
 // STBOXScaleTime wraps MEOS C function stbox_scale_time.
 func STBOXScaleTime(box *STBox, duration *Interval) (_r0 *STBox, _err error) {
@@ -2368,7 +2173,6 @@ func STBOXScaleTime(box *STBox, duration *Interval) (_r0 *STBox, _err error) {
 	return &STBox{_inner: _cret}, nil
 }
 
-
 // STBOXShiftScaleTime wraps MEOS C function stbox_shift_scale_time.
 func STBOXShiftScaleTime(box *STBox, shift *Interval, duration *Interval) (_r0 *STBox, _err error) {
 	C.meos_errno_reset()
@@ -2378,7 +2182,6 @@ func STBOXShiftScaleTime(box *STBox, shift *Interval, duration *Interval) (_r0 *
 	}
 	return &STBox{_inner: _cret}, nil
 }
-
 
 // STBOXShiftTime wraps MEOS C function stbox_shift_time.
 func STBOXShiftTime(box *STBox, shift *Interval) (_r0 *STBox, _err error) {
@@ -2390,7 +2193,6 @@ func STBOXShiftTime(box *STBox, shift *Interval) (_r0 *STBox, _err error) {
 	return &STBox{_inner: _cret}, nil
 }
 
-
 // StboxarrRound wraps MEOS C function stboxarr_round.
 func StboxarrRound(boxarr *STBox, count int, maxdd int) (_r0 *STBox, _err error) {
 	C.meos_errno_reset()
@@ -2400,7 +2202,6 @@ func StboxarrRound(boxarr *STBox, count int, maxdd int) (_r0 *STBox, _err error)
 	}
 	return &STBox{_inner: _cret}, nil
 }
-
 
 // STBOXSetSRID wraps MEOS C function stbox_set_srid.
 func STBOXSetSRID(box *STBox, srid int32) (_r0 *STBox, _err error) {
@@ -2412,7 +2213,6 @@ func STBOXSetSRID(box *STBox, srid int32) (_r0 *STBox, _err error) {
 	return &STBox{_inner: _cret}, nil
 }
 
-
 // STBOXSRID wraps MEOS C function stbox_srid.
 func STBOXSRID(box *STBox) (_r0 int32, _err error) {
 	C.meos_errno_reset()
@@ -2423,7 +2223,6 @@ func STBOXSRID(box *STBox) (_r0 int32, _err error) {
 	return int32(_cret), nil
 }
 
-
 // STBOXTransform wraps MEOS C function stbox_transform.
 func STBOXTransform(box *STBox, srid int32) (_r0 *STBox, _err error) {
 	C.meos_errno_reset()
@@ -2433,7 +2232,6 @@ func STBOXTransform(box *STBox, srid int32) (_r0 *STBox, _err error) {
 	}
 	return &STBox{_inner: _cret}, nil
 }
-
 
 // STBOXTransformPipeline wraps MEOS C function stbox_transform_pipeline.
 func STBOXTransformPipeline(box *STBox, pipelinestr string, srid int32, is_forward bool) (_r0 *STBox, _err error) {
@@ -2447,7 +2245,6 @@ func STBOXTransformPipeline(box *STBox, pipelinestr string, srid int32, is_forwa
 	return &STBox{_inner: _cret}, nil
 }
 
-
 // AdjacentSTBOXSTBOX wraps MEOS C function adjacent_stbox_stbox.
 func AdjacentSTBOXSTBOX(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -2457,7 +2254,6 @@ func AdjacentSTBOXSTBOX(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // ContainedSTBOXSTBOX wraps MEOS C function contained_stbox_stbox.
 func ContainedSTBOXSTBOX(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
@@ -2469,7 +2265,6 @@ func ContainedSTBOXSTBOX(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // ContainsSTBOXSTBOX wraps MEOS C function contains_stbox_stbox.
 func ContainsSTBOXSTBOX(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -2479,7 +2274,6 @@ func ContainsSTBOXSTBOX(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // OverlapsSTBOXSTBOX wraps MEOS C function overlaps_stbox_stbox.
 func OverlapsSTBOXSTBOX(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
@@ -2491,7 +2285,6 @@ func OverlapsSTBOXSTBOX(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // SameSTBOXSTBOX wraps MEOS C function same_stbox_stbox.
 func SameSTBOXSTBOX(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -2501,7 +2294,6 @@ func SameSTBOXSTBOX(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // AboveSTBOXSTBOX wraps MEOS C function above_stbox_stbox.
 func AboveSTBOXSTBOX(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
@@ -2513,7 +2305,6 @@ func AboveSTBOXSTBOX(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // AfterSTBOXSTBOX wraps MEOS C function after_stbox_stbox.
 func AfterSTBOXSTBOX(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -2523,7 +2314,6 @@ func AfterSTBOXSTBOX(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // BackSTBOXSTBOX wraps MEOS C function back_stbox_stbox.
 func BackSTBOXSTBOX(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
@@ -2535,7 +2325,6 @@ func BackSTBOXSTBOX(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // BeforeSTBOXSTBOX wraps MEOS C function before_stbox_stbox.
 func BeforeSTBOXSTBOX(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -2545,7 +2334,6 @@ func BeforeSTBOXSTBOX(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // BelowSTBOXSTBOX wraps MEOS C function below_stbox_stbox.
 func BelowSTBOXSTBOX(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
@@ -2557,7 +2345,6 @@ func BelowSTBOXSTBOX(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // FrontSTBOXSTBOX wraps MEOS C function front_stbox_stbox.
 func FrontSTBOXSTBOX(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -2567,7 +2354,6 @@ func FrontSTBOXSTBOX(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // LeftSTBOXSTBOX wraps MEOS C function left_stbox_stbox.
 func LeftSTBOXSTBOX(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
@@ -2579,7 +2365,6 @@ func LeftSTBOXSTBOX(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // OveraboveSTBOXSTBOX wraps MEOS C function overabove_stbox_stbox.
 func OveraboveSTBOXSTBOX(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -2589,7 +2374,6 @@ func OveraboveSTBOXSTBOX(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // OverafterSTBOXSTBOX wraps MEOS C function overafter_stbox_stbox.
 func OverafterSTBOXSTBOX(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
@@ -2601,7 +2385,6 @@ func OverafterSTBOXSTBOX(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // OverbackSTBOXSTBOX wraps MEOS C function overback_stbox_stbox.
 func OverbackSTBOXSTBOX(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -2611,7 +2394,6 @@ func OverbackSTBOXSTBOX(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // OverbeforeSTBOXSTBOX wraps MEOS C function overbefore_stbox_stbox.
 func OverbeforeSTBOXSTBOX(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
@@ -2623,7 +2405,6 @@ func OverbeforeSTBOXSTBOX(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // OverbelowSTBOXSTBOX wraps MEOS C function overbelow_stbox_stbox.
 func OverbelowSTBOXSTBOX(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -2633,7 +2414,6 @@ func OverbelowSTBOXSTBOX(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // OverfrontSTBOXSTBOX wraps MEOS C function overfront_stbox_stbox.
 func OverfrontSTBOXSTBOX(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
@@ -2645,7 +2425,6 @@ func OverfrontSTBOXSTBOX(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // OverleftSTBOXSTBOX wraps MEOS C function overleft_stbox_stbox.
 func OverleftSTBOXSTBOX(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -2655,7 +2434,6 @@ func OverleftSTBOXSTBOX(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // OverrightSTBOXSTBOX wraps MEOS C function overright_stbox_stbox.
 func OverrightSTBOXSTBOX(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
@@ -2667,7 +2445,6 @@ func OverrightSTBOXSTBOX(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // RightSTBOXSTBOX wraps MEOS C function right_stbox_stbox.
 func RightSTBOXSTBOX(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -2677,7 +2454,6 @@ func RightSTBOXSTBOX(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // UnionSTBOXSTBOX wraps MEOS C function union_stbox_stbox.
 func UnionSTBOXSTBOX(box1 *STBox, box2 *STBox, strict bool) (_r0 *STBox, _err error) {
@@ -2689,7 +2465,6 @@ func UnionSTBOXSTBOX(box1 *STBox, box2 *STBox, strict bool) (_r0 *STBox, _err er
 	return &STBox{_inner: _cret}, nil
 }
 
-
 // IntersectionSTBOXSTBOX wraps MEOS C function intersection_stbox_stbox.
 func IntersectionSTBOXSTBOX(box1 *STBox, box2 *STBox) (_r0 *STBox, _err error) {
 	C.meos_errno_reset()
@@ -2699,7 +2474,6 @@ func IntersectionSTBOXSTBOX(box1 *STBox, box2 *STBox) (_r0 *STBox, _err error) {
 	}
 	return &STBox{_inner: _cret}, nil
 }
-
 
 // STBOXCmp wraps MEOS C function stbox_cmp.
 func STBOXCmp(box1 *STBox, box2 *STBox) (_r0 int, _err error) {
@@ -2711,7 +2485,6 @@ func STBOXCmp(box1 *STBox, box2 *STBox) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
-
 // STBOXEq wraps MEOS C function stbox_eq.
 func STBOXEq(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -2721,7 +2494,6 @@ func STBOXEq(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // STBOXGe wraps MEOS C function stbox_ge.
 func STBOXGe(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
@@ -2733,7 +2505,6 @@ func STBOXGe(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // STBOXGt wraps MEOS C function stbox_gt.
 func STBOXGt(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -2743,7 +2514,6 @@ func STBOXGt(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // STBOXLe wraps MEOS C function stbox_le.
 func STBOXLe(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
@@ -2755,7 +2525,6 @@ func STBOXLe(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // STBOXLt wraps MEOS C function stbox_lt.
 func STBOXLt(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -2765,7 +2534,6 @@ func STBOXLt(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // STBOXNe wraps MEOS C function stbox_ne.
 func STBOXNe(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
@@ -2777,7 +2545,6 @@ func STBOXNe(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // STBOXSortkey wraps MEOS C function stbox_sortkey.
 func STBOXSortkey(box *STBox, size unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -2787,7 +2554,6 @@ func STBOXSortkey(box *STBox, size unsafe.Pointer) (_r0 unsafe.Pointer, _err err
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // TgeogpointFromMFJSON wraps MEOS C function tgeogpoint_from_mfjson.
 func TgeogpointFromMFJSON(str string) (_r0 *Temporal, _err error) {
@@ -2801,7 +2567,6 @@ func TgeogpointFromMFJSON(str string) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TgeogpointIn wraps MEOS C function tgeogpoint_in.
 func TgeogpointIn(str string) (_r0 *Temporal, _err error) {
 	_c_str := C.CString(str)
@@ -2813,7 +2578,6 @@ func TgeogpointIn(str string) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TgeographyFromMFJSON wraps MEOS C function tgeography_from_mfjson.
 func TgeographyFromMFJSON(mfjson string) (_r0 *Temporal, _err error) {
@@ -2827,7 +2591,6 @@ func TgeographyFromMFJSON(mfjson string) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TgeographyIn wraps MEOS C function tgeography_in.
 func TgeographyIn(str string) (_r0 *Temporal, _err error) {
 	_c_str := C.CString(str)
@@ -2839,7 +2602,6 @@ func TgeographyIn(str string) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TgeometryFromMFJSON wraps MEOS C function tgeometry_from_mfjson.
 func TgeometryFromMFJSON(str string) (_r0 *Temporal, _err error) {
@@ -2853,7 +2615,6 @@ func TgeometryFromMFJSON(str string) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TgeometryIn wraps MEOS C function tgeometry_in.
 func TgeometryIn(str string) (_r0 *Temporal, _err error) {
 	_c_str := C.CString(str)
@@ -2865,7 +2626,6 @@ func TgeometryIn(str string) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TgeompointFromMFJSON wraps MEOS C function tgeompoint_from_mfjson.
 func TgeompointFromMFJSON(str string) (_r0 *Temporal, _err error) {
@@ -2879,7 +2639,6 @@ func TgeompointFromMFJSON(str string) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TgeompointIn wraps MEOS C function tgeompoint_in.
 func TgeompointIn(str string) (_r0 *Temporal, _err error) {
 	_c_str := C.CString(str)
@@ -2892,7 +2651,6 @@ func TgeompointIn(str string) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TspatialAsEWKB wraps MEOS C function tspatial_as_ewkb.
 func TspatialAsEWKB(temp *Temporal, variant uint8, size_out unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -2902,7 +2660,6 @@ func TspatialAsEWKB(temp *Temporal, variant uint8, size_out unsafe.Pointer) (_r0
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // TspatialAsEWKT wraps MEOS C function tspatial_as_ewkt.
 func TspatialAsEWKT(temp *Temporal, maxdd int) (_r0 string, _err error) {
@@ -2916,7 +2673,6 @@ func TspatialAsEWKT(temp *Temporal, maxdd int) (_r0 string, _err error) {
 	return takeString(_cret, _size), nil
 }
 
-
 // TspatialAsHexewkb wraps MEOS C function tspatial_as_hexewkb.
 func TspatialAsHexewkb(temp *Temporal, variant uint8) (_r0 string, _err error) {
 	var _size C.size_t
@@ -2928,7 +2684,6 @@ func TspatialAsHexewkb(temp *Temporal, variant uint8) (_r0 string, _err error) {
 	defer C.free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
-
 
 // TspatialAsText wraps MEOS C function tspatial_as_text.
 func TspatialAsText(temp *Temporal, maxdd int) (_r0 string, _err error) {
@@ -2942,7 +2697,6 @@ func TspatialAsText(temp *Temporal, maxdd int) (_r0 string, _err error) {
 	return takeString(_cret, _size), nil
 }
 
-
 // TspatialarrAsEWKT wraps MEOS C function tspatialarr_as_ewkt.
 func TspatialarrAsEWKT(temparr unsafe.Pointer, count int, maxdd int) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -2952,7 +2706,6 @@ func TspatialarrAsEWKT(temparr unsafe.Pointer, count int, maxdd int) (_r0 unsafe
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // TspatialarrAsText wraps MEOS C function tspatialarr_as_text.
 func TspatialarrAsText(temparr unsafe.Pointer, count int, maxdd int) (_r0 unsafe.Pointer, _err error) {
@@ -2964,7 +2717,6 @@ func TspatialarrAsText(temparr unsafe.Pointer, count int, maxdd int) (_r0 unsafe
 	return unsafe.Pointer(_cret), nil
 }
 
-
 // TgeoFromBaseTemp wraps MEOS C function tgeo_from_base_temp.
 func TgeoFromBaseTemp(gs *Geom, temp *Temporal) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -2974,7 +2726,6 @@ func TgeoFromBaseTemp(gs *Geom, temp *Temporal) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TgeoinstMake wraps MEOS C function tgeoinst_make.
 func TgeoinstMake(gs *Geom, t int64) (_r0 *TInstant, _err error) {
@@ -2986,7 +2737,6 @@ func TgeoinstMake(gs *Geom, t int64) (_r0 *TInstant, _err error) {
 	return &TInstant{_inner: _cret}, nil
 }
 
-
 // TgeoseqFromBaseTstzset wraps MEOS C function tgeoseq_from_base_tstzset.
 func TgeoseqFromBaseTstzset(gs *Geom, s *Set) (_r0 *TSequence, _err error) {
 	C.meos_errno_reset()
@@ -2996,7 +2746,6 @@ func TgeoseqFromBaseTstzset(gs *Geom, s *Set) (_r0 *TSequence, _err error) {
 	}
 	return &TSequence{_inner: _cret}, nil
 }
-
 
 // TgeoseqFromBaseTstzspan wraps MEOS C function tgeoseq_from_base_tstzspan.
 func TgeoseqFromBaseTstzspan(gs *Geom, s *Span, interp Interpolation) (_r0 *TSequence, _err error) {
@@ -3008,7 +2757,6 @@ func TgeoseqFromBaseTstzspan(gs *Geom, s *Span, interp Interpolation) (_r0 *TSeq
 	return &TSequence{_inner: _cret}, nil
 }
 
-
 // TgeoseqsetFromBaseTstzspanset wraps MEOS C function tgeoseqset_from_base_tstzspanset.
 func TgeoseqsetFromBaseTstzspanset(gs *Geom, ss *SpanSet, interp Interpolation) (_r0 *TSequenceSet, _err error) {
 	C.meos_errno_reset()
@@ -3018,7 +2766,6 @@ func TgeoseqsetFromBaseTstzspanset(gs *Geom, ss *SpanSet, interp Interpolation) 
 	}
 	return &TSequenceSet{_inner: _cret}, nil
 }
-
 
 // TpointFromBaseTemp wraps MEOS C function tpoint_from_base_temp.
 func TpointFromBaseTemp(gs *Geom, temp *Temporal) (_r0 *Temporal, _err error) {
@@ -3030,7 +2777,6 @@ func TpointFromBaseTemp(gs *Geom, temp *Temporal) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TpointinstMake wraps MEOS C function tpointinst_make.
 func TpointinstMake(gs *Geom, t int64) (_r0 *TInstant, _err error) {
 	C.meos_errno_reset()
@@ -3040,7 +2786,6 @@ func TpointinstMake(gs *Geom, t int64) (_r0 *TInstant, _err error) {
 	}
 	return &TInstant{_inner: _cret}, nil
 }
-
 
 // TpointseqFromBaseTstzset wraps MEOS C function tpointseq_from_base_tstzset.
 func TpointseqFromBaseTstzset(gs *Geom, s *Set) (_r0 *TSequence, _err error) {
@@ -3052,7 +2797,6 @@ func TpointseqFromBaseTstzset(gs *Geom, s *Set) (_r0 *TSequence, _err error) {
 	return &TSequence{_inner: _cret}, nil
 }
 
-
 // TpointseqFromBaseTstzspan wraps MEOS C function tpointseq_from_base_tstzspan.
 func TpointseqFromBaseTstzspan(gs *Geom, s *Span, interp Interpolation) (_r0 *TSequence, _err error) {
 	C.meos_errno_reset()
@@ -3062,7 +2806,6 @@ func TpointseqFromBaseTstzspan(gs *Geom, s *Span, interp Interpolation) (_r0 *TS
 	}
 	return &TSequence{_inner: _cret}, nil
 }
-
 
 // TpointseqMakeCoords wraps MEOS C function tpointseq_make_coords.
 func TpointseqMakeCoords(xcoords unsafe.Pointer, ycoords unsafe.Pointer, zcoords unsafe.Pointer, times unsafe.Pointer, count int, srid int32, geodetic bool, lower_inc bool, upper_inc bool, interp Interpolation, normalize bool) (_r0 *TSequence, _err error) {
@@ -3074,7 +2817,6 @@ func TpointseqMakeCoords(xcoords unsafe.Pointer, ycoords unsafe.Pointer, zcoords
 	return &TSequence{_inner: _cret}, nil
 }
 
-
 // TpointseqsetFromBaseTstzspanset wraps MEOS C function tpointseqset_from_base_tstzspanset.
 func TpointseqsetFromBaseTstzspanset(gs *Geom, ss *SpanSet, interp Interpolation) (_r0 *TSequenceSet, _err error) {
 	C.meos_errno_reset()
@@ -3084,7 +2826,6 @@ func TpointseqsetFromBaseTstzspanset(gs *Geom, ss *SpanSet, interp Interpolation
 	}
 	return &TSequenceSet{_inner: _cret}, nil
 }
-
 
 // Box3dToSTBOX wraps MEOS C function box3d_to_stbox.
 func Box3dToSTBOX(box *Box3D) (_r0 *STBox, _err error) {
@@ -3096,7 +2837,6 @@ func Box3dToSTBOX(box *Box3D) (_r0 *STBox, _err error) {
 	return &STBox{_inner: _cret}, nil
 }
 
-
 // GboxToSTBOX wraps MEOS C function gbox_to_stbox.
 func GboxToSTBOX(box *GBox) (_r0 *STBox, _err error) {
 	C.meos_errno_reset()
@@ -3106,7 +2846,6 @@ func GboxToSTBOX(box *GBox) (_r0 *STBox, _err error) {
 	}
 	return &STBox{_inner: _cret}, nil
 }
-
 
 // GeomeasToTpoint wraps MEOS C function geomeas_to_tpoint.
 func GeomeasToTpoint(gs *Geom) (_r0 *Temporal, _err error) {
@@ -3118,7 +2857,6 @@ func GeomeasToTpoint(gs *Geom) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TgeogpointToTgeography wraps MEOS C function tgeogpoint_to_tgeography.
 func TgeogpointToTgeography(temp *Temporal) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -3128,7 +2866,6 @@ func TgeogpointToTgeography(temp *Temporal) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TgeographyToTgeogpoint wraps MEOS C function tgeography_to_tgeogpoint.
 func TgeographyToTgeogpoint(temp *Temporal) (_r0 *Temporal, _err error) {
@@ -3140,7 +2877,6 @@ func TgeographyToTgeogpoint(temp *Temporal) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TgeographyToTgeometry wraps MEOS C function tgeography_to_tgeometry.
 func TgeographyToTgeometry(temp *Temporal) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -3150,7 +2886,6 @@ func TgeographyToTgeometry(temp *Temporal) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TgeometryToTgeography wraps MEOS C function tgeometry_to_tgeography.
 func TgeometryToTgeography(temp *Temporal) (_r0 *Temporal, _err error) {
@@ -3162,7 +2897,6 @@ func TgeometryToTgeography(temp *Temporal) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TgeogpointToTgeompoint wraps MEOS C function tgeogpoint_to_tgeompoint.
 func TgeogpointToTgeompoint(temp *Temporal) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -3172,7 +2906,6 @@ func TgeogpointToTgeompoint(temp *Temporal) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TgeompointToTgeogpoint wraps MEOS C function tgeompoint_to_tgeogpoint.
 func TgeompointToTgeogpoint(temp *Temporal) (_r0 *Temporal, _err error) {
@@ -3184,7 +2917,6 @@ func TgeompointToTgeogpoint(temp *Temporal) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TgeometryToTgeompoint wraps MEOS C function tgeometry_to_tgeompoint.
 func TgeometryToTgeompoint(temp *Temporal) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -3194,7 +2926,6 @@ func TgeometryToTgeompoint(temp *Temporal) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TgeompointToTgeometry wraps MEOS C function tgeompoint_to_tgeometry.
 func TgeompointToTgeometry(temp *Temporal) (_r0 *Temporal, _err error) {
@@ -3206,7 +2937,6 @@ func TgeompointToTgeometry(temp *Temporal) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TpointAsMvtgeom wraps MEOS C function tpoint_as_mvtgeom.
 func TpointAsMvtgeom(temp *Temporal, bounds *STBox, extent int32, buffer int32, clip_geom bool, timesarr unsafe.Pointer, count unsafe.Pointer) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
@@ -3216,7 +2946,6 @@ func TpointAsMvtgeom(temp *Temporal, bounds *STBox, extent int32, buffer int32, 
 	}
 	return &Geom{_inner: _cret}, nil
 }
-
 
 // TpointTfloatToGeomeas wraps MEOS C function tpoint_tfloat_to_geomeas.
 func TpointTfloatToGeomeas(tpoint *Temporal, measure *Temporal, segmentize bool) (_r0 bool, _r1 *Geom, _err error) {
@@ -3229,7 +2958,6 @@ func TpointTfloatToGeomeas(tpoint *Temporal, measure *Temporal, segmentize bool)
 	return bool(_cret), &Geom{_inner: _out_result}, nil
 }
 
-
 // TpointToGeomeas wraps MEOS C function tpoint_to_geomeas.
 func TpointToGeomeas(tpoint *Temporal, segmentize bool) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
@@ -3240,7 +2968,6 @@ func TpointToGeomeas(tpoint *Temporal, segmentize bool) (_r0 *Geom, _err error) 
 	return &Geom{_inner: _cret}, nil
 }
 
-
 // TspatialToSTBOX wraps MEOS C function tspatial_to_stbox.
 func TspatialToSTBOX(temp *Temporal) (_r0 *STBox, _err error) {
 	C.meos_errno_reset()
@@ -3250,7 +2977,6 @@ func TspatialToSTBOX(temp *Temporal) (_r0 *STBox, _err error) {
 	}
 	return &STBox{_inner: _cret}, nil
 }
-
 
 // BearingPointPoint wraps MEOS C function bearing_point_point.
 func BearingPointPoint(gs1 *Geom, gs2 *Geom) (_r0 bool, _r1 float64, _err error) {
@@ -3263,7 +2989,6 @@ func BearingPointPoint(gs1 *Geom, gs2 *Geom) (_r0 bool, _r1 float64, _err error)
 	return bool(_cret), float64(_out_result), nil
 }
 
-
 // BearingPointTpoint wraps MEOS C function bearing_point_tpoint.
 func BearingPointTpoint(gs *Geom, temp *Temporal) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -3273,7 +2998,6 @@ func BearingPointTpoint(gs *Geom, temp *Temporal) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // BearingTpointPoint wraps MEOS C function bearing_tpoint_point.
 func BearingTpointPoint(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
@@ -3285,7 +3009,6 @@ func BearingTpointPoint(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // BearingTpointTpoint wraps MEOS C function bearing_tpoint_tpoint.
 func BearingTpointTpoint(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -3295,7 +3018,6 @@ func BearingTpointTpoint(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _err 
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TgeoCentroid wraps MEOS C function tgeo_centroid.
 func TgeoCentroid(temp *Temporal, spheroid bool) (_r0 *Temporal, _err error) {
@@ -3307,7 +3029,6 @@ func TgeoCentroid(temp *Temporal, spheroid bool) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TgeoConvexHull wraps MEOS C function tgeo_convex_hull.
 func TgeoConvexHull(temp *Temporal) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
@@ -3317,7 +3038,6 @@ func TgeoConvexHull(temp *Temporal) (_r0 *Geom, _err error) {
 	}
 	return &Geom{_inner: _cret}, nil
 }
-
 
 // TgeoEndValue wraps MEOS C function tgeo_end_value.
 func TgeoEndValue(temp *Temporal) (_r0 *Geom, _err error) {
@@ -3329,7 +3049,6 @@ func TgeoEndValue(temp *Temporal) (_r0 *Geom, _err error) {
 	return &Geom{_inner: _cret}, nil
 }
 
-
 // TgeoSpaceTimeVolume wraps MEOS C function tgeo_space_time_volume.
 func TgeoSpaceTimeVolume(temp *Temporal, spheroid bool) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -3339,7 +3058,6 @@ func TgeoSpaceTimeVolume(temp *Temporal, spheroid bool) (_r0 float64, _err error
 	}
 	return float64(_cret), nil
 }
-
 
 // TgeoStartValue wraps MEOS C function tgeo_start_value.
 func TgeoStartValue(temp *Temporal) (_r0 *Geom, _err error) {
@@ -3351,7 +3069,6 @@ func TgeoStartValue(temp *Temporal) (_r0 *Geom, _err error) {
 	return &Geom{_inner: _cret}, nil
 }
 
-
 // TgeoTraversedArea wraps MEOS C function tgeo_traversed_area.
 func TgeoTraversedArea(temp *Temporal, unary_union bool) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
@@ -3362,7 +3079,6 @@ func TgeoTraversedArea(temp *Temporal, unary_union bool) (_r0 *Geom, _err error)
 	return &Geom{_inner: _cret}, nil
 }
 
-
 // TgeoValue wraps MEOS C function tgeo_value.
 func TgeoValue(temp *Temporal) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
@@ -3372,7 +3088,6 @@ func TgeoValue(temp *Temporal) (_r0 *Geom, _err error) {
 	}
 	return &Geom{_inner: _cret}, nil
 }
-
 
 // TgeoValueAtTimestamptz wraps MEOS C function tgeo_value_at_timestamptz.
 func TgeoValueAtTimestamptz(temp *Temporal, t int64, strict bool) (_r0 bool, _r1 *Geom, _err error) {
@@ -3385,7 +3100,6 @@ func TgeoValueAtTimestamptz(temp *Temporal, t int64, strict bool) (_r0 bool, _r1
 	return bool(_cret), &Geom{_inner: _out_result}, nil
 }
 
-
 // TgeoValueN wraps MEOS C function tgeo_value_n.
 func TgeoValueN(temp *Temporal, n int) (_r0 bool, _r1 *Geom, _err error) {
 	var _out_result *C.GSERIALIZED
@@ -3397,7 +3111,6 @@ func TgeoValueN(temp *Temporal, n int) (_r0 bool, _r1 *Geom, _err error) {
 	return bool(_cret), &Geom{_inner: _out_result}, nil
 }
 
-
 // TgeoValues wraps MEOS C function tgeo_values.
 func TgeoValues(temp *Temporal, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -3407,7 +3120,6 @@ func TgeoValues(temp *Temporal, count unsafe.Pointer) (_r0 unsafe.Pointer, _err 
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // TgeoUnnest wraps MEOS C function tgeo_unnest.
 func TgeoUnnest(temp *Temporal, values unsafe.Pointer, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
@@ -3419,7 +3131,6 @@ func TgeoUnnest(temp *Temporal, values unsafe.Pointer, count unsafe.Pointer) (_r
 	return unsafe.Pointer(_cret), nil
 }
 
-
 // TpointAngularDifference wraps MEOS C function tpoint_angular_difference.
 func TpointAngularDifference(temp *Temporal) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -3429,7 +3140,6 @@ func TpointAngularDifference(temp *Temporal) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TpointAzimuth wraps MEOS C function tpoint_azimuth.
 func TpointAzimuth(temp *Temporal) (_r0 *Temporal, _err error) {
@@ -3441,7 +3151,6 @@ func TpointAzimuth(temp *Temporal) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TpointCumulativeLength wraps MEOS C function tpoint_cumulative_length.
 func TpointCumulativeLength(temp *Temporal, spheroid bool) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -3451,7 +3160,6 @@ func TpointCumulativeLength(temp *Temporal, spheroid bool) (_r0 *Temporal, _err 
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TpointDirection wraps MEOS C function tpoint_direction.
 func TpointDirection(temp *Temporal) (_r0 bool, _r1 float64, _err error) {
@@ -3464,7 +3172,6 @@ func TpointDirection(temp *Temporal) (_r0 bool, _r1 float64, _err error) {
 	return bool(_cret), float64(_out_result), nil
 }
 
-
 // TpointGetX wraps MEOS C function tpoint_get_x.
 func TpointGetX(temp *Temporal) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -3474,7 +3181,6 @@ func TpointGetX(temp *Temporal) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TpointGetY wraps MEOS C function tpoint_get_y.
 func TpointGetY(temp *Temporal) (_r0 *Temporal, _err error) {
@@ -3486,7 +3192,6 @@ func TpointGetY(temp *Temporal) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TpointGetZ wraps MEOS C function tpoint_get_z.
 func TpointGetZ(temp *Temporal) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -3496,7 +3201,6 @@ func TpointGetZ(temp *Temporal) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TpointCoords wraps MEOS C function tpoint_coords.
 func TpointCoords(temp *Temporal, ycoords unsafe.Pointer, zcoords unsafe.Pointer, times unsafe.Pointer, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
@@ -3508,7 +3212,6 @@ func TpointCoords(temp *Temporal, ycoords unsafe.Pointer, zcoords unsafe.Pointer
 	return unsafe.Pointer(_cret), nil
 }
 
-
 // TpointIsSimple wraps MEOS C function tpoint_is_simple.
 func TpointIsSimple(temp *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -3518,7 +3221,6 @@ func TpointIsSimple(temp *Temporal) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // TpointLength wraps MEOS C function tpoint_length.
 func TpointLength(temp *Temporal, spheroid bool) (_r0 float64, _err error) {
@@ -3530,7 +3232,6 @@ func TpointLength(temp *Temporal, spheroid bool) (_r0 float64, _err error) {
 	return float64(_cret), nil
 }
 
-
 // TpointSpeed wraps MEOS C function tpoint_speed.
 func TpointSpeed(temp *Temporal, spheroid bool) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -3540,7 +3241,6 @@ func TpointSpeed(temp *Temporal, spheroid bool) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TpointTrajectory wraps MEOS C function tpoint_trajectory.
 func TpointTrajectory(temp *Temporal, unary_union bool) (_r0 *Geom, _err error) {
@@ -3552,7 +3252,6 @@ func TpointTrajectory(temp *Temporal, unary_union bool) (_r0 *Geom, _err error) 
 	return &Geom{_inner: _cret}, nil
 }
 
-
 // TpointTwcentroid wraps MEOS C function tpoint_twcentroid.
 func TpointTwcentroid(temp *Temporal) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
@@ -3562,7 +3261,6 @@ func TpointTwcentroid(temp *Temporal) (_r0 *Geom, _err error) {
 	}
 	return &Geom{_inner: _cret}, nil
 }
-
 
 // TgeoAffine wraps MEOS C function tgeo_affine.
 func TgeoAffine(temp *Temporal, a float64, b float64, c float64, d float64, e float64, f float64, g float64, h float64, i float64, xoff float64, yoff float64, zoff float64) (_r0 *Temporal, _err error) {
@@ -3574,7 +3272,6 @@ func TgeoAffine(temp *Temporal, a float64, b float64, c float64, d float64, e fl
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TgeoForce2d wraps MEOS C function tgeo_force2d.
 func TgeoForce2d(temp *Temporal) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -3584,7 +3281,6 @@ func TgeoForce2d(temp *Temporal) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TgeoForce3d wraps MEOS C function tgeo_force3d.
 func TgeoForce3d(temp *Temporal, zvalue float64) (_r0 *Temporal, _err error) {
@@ -3596,7 +3292,6 @@ func TgeoForce3d(temp *Temporal, zvalue float64) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TgeoRotate wraps MEOS C function tgeo_rotate.
 func TgeoRotate(temp *Temporal, angle float64, x0 float64, y0 float64) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -3606,7 +3301,6 @@ func TgeoRotate(temp *Temporal, angle float64, x0 float64, y0 float64) (_r0 *Tem
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TgeoRotateGeo wraps MEOS C function tgeo_rotate_geo.
 func TgeoRotateGeo(temp *Temporal, angle float64, origin *Geom) (_r0 *Temporal, _err error) {
@@ -3618,7 +3312,6 @@ func TgeoRotateGeo(temp *Temporal, angle float64, origin *Geom) (_r0 *Temporal, 
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TgeoRotateX wraps MEOS C function tgeo_rotate_x.
 func TgeoRotateX(temp *Temporal, angle float64) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -3628,7 +3321,6 @@ func TgeoRotateX(temp *Temporal, angle float64) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TgeoRotateY wraps MEOS C function tgeo_rotate_y.
 func TgeoRotateY(temp *Temporal, angle float64) (_r0 *Temporal, _err error) {
@@ -3640,7 +3332,6 @@ func TgeoRotateY(temp *Temporal, angle float64) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TgeoRotateZ wraps MEOS C function tgeo_rotate_z.
 func TgeoRotateZ(temp *Temporal, angle float64) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -3650,7 +3341,6 @@ func TgeoRotateZ(temp *Temporal, angle float64) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TgeoScale wraps MEOS C function tgeo_scale.
 func TgeoScale(temp *Temporal, xfactor float64, yfactor float64, zfactor float64) (_r0 *Temporal, _err error) {
@@ -3662,7 +3352,6 @@ func TgeoScale(temp *Temporal, xfactor float64, yfactor float64, zfactor float64
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TgeoScaleGeo wraps MEOS C function tgeo_scale_geo.
 func TgeoScaleGeo(temp *Temporal, scale *Geom) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -3672,7 +3361,6 @@ func TgeoScaleGeo(temp *Temporal, scale *Geom) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TgeoScaleGeoOrigin wraps MEOS C function tgeo_scale_geo_origin.
 func TgeoScaleGeoOrigin(temp *Temporal, scale *Geom, sorigin *Geom) (_r0 *Temporal, _err error) {
@@ -3684,7 +3372,6 @@ func TgeoScaleGeoOrigin(temp *Temporal, scale *Geom, sorigin *Geom) (_r0 *Tempor
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TgeoTranslate wraps MEOS C function tgeo_translate.
 func TgeoTranslate(temp *Temporal, deltax float64, deltay float64, deltaz float64) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -3694,7 +3381,6 @@ func TgeoTranslate(temp *Temporal, deltax float64, deltay float64, deltaz float6
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TgeoTransscale wraps MEOS C function tgeo_transscale.
 func TgeoTransscale(temp *Temporal, deltax float64, deltay float64, xfactor float64, yfactor float64) (_r0 *Temporal, _err error) {
@@ -3706,7 +3392,6 @@ func TgeoTransscale(temp *Temporal, deltax float64, deltay float64, xfactor floa
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TpointMakeSimple wraps MEOS C function tpoint_make_simple.
 func TpointMakeSimple(temp *Temporal, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -3716,7 +3401,6 @@ func TpointMakeSimple(temp *Temporal, count unsafe.Pointer) (_r0 unsafe.Pointer,
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // TspatialSRID wraps MEOS C function tspatial_srid.
 func TspatialSRID(temp *Temporal) (_r0 int32, _err error) {
@@ -3728,7 +3412,6 @@ func TspatialSRID(temp *Temporal) (_r0 int32, _err error) {
 	return int32(_cret), nil
 }
 
-
 // TspatialSetSRID wraps MEOS C function tspatial_set_srid.
 func TspatialSetSRID(temp *Temporal, srid int32) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -3739,7 +3422,6 @@ func TspatialSetSRID(temp *Temporal, srid int32) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TspatialTransform wraps MEOS C function tspatial_transform.
 func TspatialTransform(temp *Temporal, srid int32) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -3749,7 +3431,6 @@ func TspatialTransform(temp *Temporal, srid int32) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TspatialTransformPipeline wraps MEOS C function tspatial_transform_pipeline.
 func TspatialTransformPipeline(temp *Temporal, pipelinestr string, srid int32, is_forward bool) (_r0 *Temporal, _err error) {
@@ -3763,7 +3444,6 @@ func TspatialTransformPipeline(temp *Temporal, pipelinestr string, srid int32, i
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TgeoAtGeom wraps MEOS C function tgeo_at_geom.
 func TgeoAtGeom(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -3773,7 +3453,6 @@ func TgeoAtGeom(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TgeoAtSTBOX wraps MEOS C function tgeo_at_stbox.
 func TgeoAtSTBOX(temp *Temporal, box *STBox, border_inc bool) (_r0 *Temporal, _err error) {
@@ -3785,7 +3464,6 @@ func TgeoAtSTBOX(temp *Temporal, box *STBox, border_inc bool) (_r0 *Temporal, _e
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TgeoAtValue wraps MEOS C function tgeo_at_value.
 func TgeoAtValue(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -3795,7 +3473,6 @@ func TgeoAtValue(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TgeoMinusGeom wraps MEOS C function tgeo_minus_geom.
 func TgeoMinusGeom(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
@@ -3807,7 +3484,6 @@ func TgeoMinusGeom(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TgeoMinusSTBOX wraps MEOS C function tgeo_minus_stbox.
 func TgeoMinusSTBOX(temp *Temporal, box *STBox, border_inc bool) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -3817,7 +3493,6 @@ func TgeoMinusSTBOX(temp *Temporal, box *STBox, border_inc bool) (_r0 *Temporal,
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TgeoMinusValue wraps MEOS C function tgeo_minus_value.
 func TgeoMinusValue(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
@@ -3829,7 +3504,6 @@ func TgeoMinusValue(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TpointAtElevation wraps MEOS C function tpoint_at_elevation.
 func TpointAtElevation(temp *Temporal, s *Span) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -3839,7 +3513,6 @@ func TpointAtElevation(temp *Temporal, s *Span) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TpointMinusElevation wraps MEOS C function tpoint_minus_elevation.
 func TpointMinusElevation(temp *Temporal, s *Span) (_r0 *Temporal, _err error) {
@@ -3851,7 +3524,6 @@ func TpointMinusElevation(temp *Temporal, s *Span) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // AlwaysEqGeoTgeo wraps MEOS C function always_eq_geo_tgeo.
 func AlwaysEqGeoTgeo(gs *Geom, temp *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -3861,7 +3533,6 @@ func AlwaysEqGeoTgeo(gs *Geom, temp *Temporal) (_r0 int, _err error) {
 	}
 	return int(_cret), nil
 }
-
 
 // AlwaysEqTgeoGeo wraps MEOS C function always_eq_tgeo_geo.
 func AlwaysEqTgeoGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
@@ -3873,7 +3544,6 @@ func AlwaysEqTgeoGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
-
 // AlwaysEqTgeoTgeo wraps MEOS C function always_eq_tgeo_tgeo.
 func AlwaysEqTgeoTgeo(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -3883,7 +3553,6 @@ func AlwaysEqTgeoTgeo(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
 	}
 	return int(_cret), nil
 }
-
 
 // AlwaysNeGeoTgeo wraps MEOS C function always_ne_geo_tgeo.
 func AlwaysNeGeoTgeo(gs *Geom, temp *Temporal) (_r0 int, _err error) {
@@ -3895,7 +3564,6 @@ func AlwaysNeGeoTgeo(gs *Geom, temp *Temporal) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
-
 // AlwaysNeTgeoGeo wraps MEOS C function always_ne_tgeo_geo.
 func AlwaysNeTgeoGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -3905,7 +3573,6 @@ func AlwaysNeTgeoGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 	}
 	return int(_cret), nil
 }
-
 
 // AlwaysNeTgeoTgeo wraps MEOS C function always_ne_tgeo_tgeo.
 func AlwaysNeTgeoTgeo(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
@@ -3917,7 +3584,6 @@ func AlwaysNeTgeoTgeo(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
-
 // AlwaysOverlapsSTBOXTgeo wraps MEOS C function always_overlaps_stbox_tgeo.
 func AlwaysOverlapsSTBOXTgeo(box *STBox, temp *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -3927,7 +3593,6 @@ func AlwaysOverlapsSTBOXTgeo(box *STBox, temp *Temporal) (_r0 int, _err error) {
 	}
 	return int(_cret), nil
 }
-
 
 // AlwaysOverlapsTgeoSTBOX wraps MEOS C function always_overlaps_tgeo_stbox.
 func AlwaysOverlapsTgeoSTBOX(temp *Temporal, box *STBox) (_r0 int, _err error) {
@@ -3939,7 +3604,6 @@ func AlwaysOverlapsTgeoSTBOX(temp *Temporal, box *STBox) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
-
 // AlwaysOverlapsTgeoTgeo wraps MEOS C function always_overlaps_tgeo_tgeo.
 func AlwaysOverlapsTgeoTgeo(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -3949,7 +3613,6 @@ func AlwaysOverlapsTgeoTgeo(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err err
 	}
 	return int(_cret), nil
 }
-
 
 // EverEqGeoTgeo wraps MEOS C function ever_eq_geo_tgeo.
 func EverEqGeoTgeo(gs *Geom, temp *Temporal) (_r0 int, _err error) {
@@ -3961,7 +3624,6 @@ func EverEqGeoTgeo(gs *Geom, temp *Temporal) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
-
 // EverEqTgeoGeo wraps MEOS C function ever_eq_tgeo_geo.
 func EverEqTgeoGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -3971,7 +3633,6 @@ func EverEqTgeoGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 	}
 	return int(_cret), nil
 }
-
 
 // EverEqTgeoTgeo wraps MEOS C function ever_eq_tgeo_tgeo.
 func EverEqTgeoTgeo(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
@@ -3983,7 +3644,6 @@ func EverEqTgeoTgeo(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
-
 // EverNeGeoTgeo wraps MEOS C function ever_ne_geo_tgeo.
 func EverNeGeoTgeo(gs *Geom, temp *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -3993,7 +3653,6 @@ func EverNeGeoTgeo(gs *Geom, temp *Temporal) (_r0 int, _err error) {
 	}
 	return int(_cret), nil
 }
-
 
 // EverNeTgeoGeo wraps MEOS C function ever_ne_tgeo_geo.
 func EverNeTgeoGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
@@ -4005,7 +3664,6 @@ func EverNeTgeoGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
-
 // EverNeTgeoTgeo wraps MEOS C function ever_ne_tgeo_tgeo.
 func EverNeTgeoTgeo(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -4015,7 +3673,6 @@ func EverNeTgeoTgeo(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
 	}
 	return int(_cret), nil
 }
-
 
 // EverOverlapsSTBOXTgeo wraps MEOS C function ever_overlaps_stbox_tgeo.
 func EverOverlapsSTBOXTgeo(box *STBox, temp *Temporal) (_r0 int, _err error) {
@@ -4027,7 +3684,6 @@ func EverOverlapsSTBOXTgeo(box *STBox, temp *Temporal) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
-
 // EverOverlapsTgeoSTBOX wraps MEOS C function ever_overlaps_tgeo_stbox.
 func EverOverlapsTgeoSTBOX(temp *Temporal, box *STBox) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -4037,7 +3693,6 @@ func EverOverlapsTgeoSTBOX(temp *Temporal, box *STBox) (_r0 int, _err error) {
 	}
 	return int(_cret), nil
 }
-
 
 // EverOverlapsTgeoTgeo wraps MEOS C function ever_overlaps_tgeo_tgeo.
 func EverOverlapsTgeoTgeo(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
@@ -4049,7 +3704,6 @@ func EverOverlapsTgeoTgeo(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error
 	return int(_cret), nil
 }
 
-
 // TeqGeoTgeo wraps MEOS C function teq_geo_tgeo.
 func TeqGeoTgeo(gs *Geom, temp *Temporal) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -4059,7 +3713,6 @@ func TeqGeoTgeo(gs *Geom, temp *Temporal) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TeqTgeoGeo wraps MEOS C function teq_tgeo_geo.
 func TeqTgeoGeo(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
@@ -4071,7 +3724,6 @@ func TeqTgeoGeo(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TneGeoTgeo wraps MEOS C function tne_geo_tgeo.
 func TneGeoTgeo(gs *Geom, temp *Temporal) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -4081,7 +3733,6 @@ func TneGeoTgeo(gs *Geom, temp *Temporal) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TneTgeoGeo wraps MEOS C function tne_tgeo_geo.
 func TneTgeoGeo(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
@@ -4093,7 +3744,6 @@ func TneTgeoGeo(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TgeoStboxes wraps MEOS C function tgeo_stboxes.
 func TgeoStboxes(temp *Temporal, count unsafe.Pointer) (_r0 *STBox, _err error) {
 	C.meos_errno_reset()
@@ -4103,7 +3753,6 @@ func TgeoStboxes(temp *Temporal, count unsafe.Pointer) (_r0 *STBox, _err error) 
 	}
 	return &STBox{_inner: _cret}, nil
 }
-
 
 // TgeoSpaceBoxes wraps MEOS C function tgeo_space_boxes.
 func TgeoSpaceBoxes(temp *Temporal, xsize float64, ysize float64, zsize float64, sorigin *Geom, bitmatrix bool, border_inc bool, count unsafe.Pointer) (_r0 *STBox, _err error) {
@@ -4115,7 +3764,6 @@ func TgeoSpaceBoxes(temp *Temporal, xsize float64, ysize float64, zsize float64,
 	return &STBox{_inner: _cret}, nil
 }
 
-
 // TgeoTimeBoxes wraps MEOS C function tgeo_time_boxes.
 func TgeoTimeBoxes(temp *Temporal, duration *Interval, torigin int64, bitmatrix bool, border_inc bool, count unsafe.Pointer) (_r0 *STBox, _err error) {
 	C.meos_errno_reset()
@@ -4125,7 +3773,6 @@ func TgeoTimeBoxes(temp *Temporal, duration *Interval, torigin int64, bitmatrix 
 	}
 	return &STBox{_inner: _cret}, nil
 }
-
 
 // TgeoSpaceTimeBoxes wraps MEOS C function tgeo_space_time_boxes.
 func TgeoSpaceTimeBoxes(temp *Temporal, xsize float64, ysize float64, zsize float64, duration *Interval, sorigin *Geom, torigin int64, bitmatrix bool, border_inc bool, count unsafe.Pointer) (_r0 *STBox, _err error) {
@@ -4137,7 +3784,6 @@ func TgeoSpaceTimeBoxes(temp *Temporal, xsize float64, ysize float64, zsize floa
 	return &STBox{_inner: _cret}, nil
 }
 
-
 // TgeoMergeEachNStboxes wraps MEOS C function tgeo_merge_each_n_stboxes.
 func TgeoMergeEachNStboxes(temp *Temporal, elem_count int, count unsafe.Pointer) (_r0 *STBox, _err error) {
 	C.meos_errno_reset()
@@ -4147,7 +3793,6 @@ func TgeoMergeEachNStboxes(temp *Temporal, elem_count int, count unsafe.Pointer)
 	}
 	return &STBox{_inner: _cret}, nil
 }
-
 
 // TgeoMergeNStboxes wraps MEOS C function tgeo_merge_n_stboxes.
 func TgeoMergeNStboxes(temp *Temporal, box_count int, count unsafe.Pointer) (_r0 *STBox, _err error) {
@@ -4159,7 +3804,6 @@ func TgeoMergeNStboxes(temp *Temporal, box_count int, count unsafe.Pointer) (_r0
 	return &STBox{_inner: _cret}, nil
 }
 
-
 // TgeoMergeQueryStboxes wraps MEOS C function tgeo_merge_query_stboxes.
 func TgeoMergeQueryStboxes(temp *Temporal, query *STBox, count unsafe.Pointer) (_r0 *STBox, _err error) {
 	C.meos_errno_reset()
@@ -4169,7 +3813,6 @@ func TgeoMergeQueryStboxes(temp *Temporal, query *STBox, count unsafe.Pointer) (
 	}
 	return &STBox{_inner: _cret}, nil
 }
-
 
 // TgeoSplitEachNStboxes wraps MEOS C function tgeo_split_each_n_stboxes.
 func TgeoSplitEachNStboxes(temp *Temporal, elem_count int, count unsafe.Pointer) (_r0 *STBox, _err error) {
@@ -4181,7 +3824,6 @@ func TgeoSplitEachNStboxes(temp *Temporal, elem_count int, count unsafe.Pointer)
 	return &STBox{_inner: _cret}, nil
 }
 
-
 // TgeoSplitNStboxes wraps MEOS C function tgeo_split_n_stboxes.
 func TgeoSplitNStboxes(temp *Temporal, box_count int, count unsafe.Pointer) (_r0 *STBox, _err error) {
 	C.meos_errno_reset()
@@ -4191,7 +3833,6 @@ func TgeoSplitNStboxes(temp *Temporal, box_count int, count unsafe.Pointer) (_r0
 	}
 	return &STBox{_inner: _cret}, nil
 }
-
 
 // AdjacentSTBOXTspatial wraps MEOS C function adjacent_stbox_tspatial.
 func AdjacentSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
@@ -4203,7 +3844,6 @@ func AdjacentSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // AdjacentTspatialSTBOX wraps MEOS C function adjacent_tspatial_stbox.
 func AdjacentTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -4213,7 +3853,6 @@ func AdjacentTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // AdjacentTspatialTspatial wraps MEOS C function adjacent_tspatial_tspatial.
 func AdjacentTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err error) {
@@ -4225,7 +3864,6 @@ func AdjacentTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err 
 	return bool(_cret), nil
 }
 
-
 // ContainedSTBOXTspatial wraps MEOS C function contained_stbox_tspatial.
 func ContainedSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -4235,7 +3873,6 @@ func ContainedSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // ContainedTspatialSTBOX wraps MEOS C function contained_tspatial_stbox.
 func ContainedTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
@@ -4247,7 +3884,6 @@ func ContainedTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // ContainedTspatialTspatial wraps MEOS C function contained_tspatial_tspatial.
 func ContainedTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -4257,7 +3893,6 @@ func ContainedTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err
 	}
 	return bool(_cret), nil
 }
-
 
 // ContainsSTBOXTspatial wraps MEOS C function contains_stbox_tspatial.
 func ContainsSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
@@ -4269,7 +3904,6 @@ func ContainsSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // ContainsTspatialSTBOX wraps MEOS C function contains_tspatial_stbox.
 func ContainsTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -4279,7 +3913,6 @@ func ContainsTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // ContainsTspatialTspatial wraps MEOS C function contains_tspatial_tspatial.
 func ContainsTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err error) {
@@ -4291,7 +3924,6 @@ func ContainsTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err 
 	return bool(_cret), nil
 }
 
-
 // OverlapsSTBOXTspatial wraps MEOS C function overlaps_stbox_tspatial.
 func OverlapsSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -4301,7 +3933,6 @@ func OverlapsSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // OverlapsTspatialSTBOX wraps MEOS C function overlaps_tspatial_stbox.
 func OverlapsTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
@@ -4313,7 +3944,6 @@ func OverlapsTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // OverlapsTspatialTspatial wraps MEOS C function overlaps_tspatial_tspatial.
 func OverlapsTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -4323,7 +3953,6 @@ func OverlapsTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err 
 	}
 	return bool(_cret), nil
 }
-
 
 // SameSTBOXTspatial wraps MEOS C function same_stbox_tspatial.
 func SameSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
@@ -4335,7 +3964,6 @@ func SameSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // SameTspatialSTBOX wraps MEOS C function same_tspatial_stbox.
 func SameTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -4345,7 +3973,6 @@ func SameTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // SameTspatialTspatial wraps MEOS C function same_tspatial_tspatial.
 func SameTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err error) {
@@ -4357,7 +3984,6 @@ func SameTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err erro
 	return bool(_cret), nil
 }
 
-
 // AboveSTBOXTspatial wraps MEOS C function above_stbox_tspatial.
 func AboveSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -4367,7 +3993,6 @@ func AboveSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // AboveTspatialSTBOX wraps MEOS C function above_tspatial_stbox.
 func AboveTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
@@ -4379,7 +4004,6 @@ func AboveTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // AboveTspatialTspatial wraps MEOS C function above_tspatial_tspatial.
 func AboveTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -4389,7 +4013,6 @@ func AboveTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err err
 	}
 	return bool(_cret), nil
 }
-
 
 // AfterSTBOXTspatial wraps MEOS C function after_stbox_tspatial.
 func AfterSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
@@ -4401,7 +4024,6 @@ func AfterSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // AfterTspatialSTBOX wraps MEOS C function after_tspatial_stbox.
 func AfterTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -4411,7 +4033,6 @@ func AfterTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // AfterTspatialTspatial wraps MEOS C function after_tspatial_tspatial.
 func AfterTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err error) {
@@ -4423,7 +4044,6 @@ func AfterTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err err
 	return bool(_cret), nil
 }
 
-
 // BackSTBOXTspatial wraps MEOS C function back_stbox_tspatial.
 func BackSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -4433,7 +4053,6 @@ func BackSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // BackTspatialSTBOX wraps MEOS C function back_tspatial_stbox.
 func BackTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
@@ -4445,7 +4064,6 @@ func BackTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // BackTspatialTspatial wraps MEOS C function back_tspatial_tspatial.
 func BackTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -4455,7 +4073,6 @@ func BackTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err erro
 	}
 	return bool(_cret), nil
 }
-
 
 // BeforeSTBOXTspatial wraps MEOS C function before_stbox_tspatial.
 func BeforeSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
@@ -4467,7 +4084,6 @@ func BeforeSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // BeforeTspatialSTBOX wraps MEOS C function before_tspatial_stbox.
 func BeforeTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -4477,7 +4093,6 @@ func BeforeTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // BeforeTspatialTspatial wraps MEOS C function before_tspatial_tspatial.
 func BeforeTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err error) {
@@ -4489,7 +4104,6 @@ func BeforeTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err er
 	return bool(_cret), nil
 }
 
-
 // BelowSTBOXTspatial wraps MEOS C function below_stbox_tspatial.
 func BelowSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -4499,7 +4113,6 @@ func BelowSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // BelowTspatialSTBOX wraps MEOS C function below_tspatial_stbox.
 func BelowTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
@@ -4511,7 +4124,6 @@ func BelowTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // BelowTspatialTspatial wraps MEOS C function below_tspatial_tspatial.
 func BelowTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -4521,7 +4133,6 @@ func BelowTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err err
 	}
 	return bool(_cret), nil
 }
-
 
 // FrontSTBOXTspatial wraps MEOS C function front_stbox_tspatial.
 func FrontSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
@@ -4533,7 +4144,6 @@ func FrontSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // FrontTspatialSTBOX wraps MEOS C function front_tspatial_stbox.
 func FrontTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -4543,7 +4153,6 @@ func FrontTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // FrontTspatialTspatial wraps MEOS C function front_tspatial_tspatial.
 func FrontTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err error) {
@@ -4555,7 +4164,6 @@ func FrontTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err err
 	return bool(_cret), nil
 }
 
-
 // LeftSTBOXTspatial wraps MEOS C function left_stbox_tspatial.
 func LeftSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -4565,7 +4173,6 @@ func LeftSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // LeftTspatialSTBOX wraps MEOS C function left_tspatial_stbox.
 func LeftTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
@@ -4577,7 +4184,6 @@ func LeftTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // LeftTspatialTspatial wraps MEOS C function left_tspatial_tspatial.
 func LeftTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -4587,7 +4193,6 @@ func LeftTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err erro
 	}
 	return bool(_cret), nil
 }
-
 
 // OveraboveSTBOXTspatial wraps MEOS C function overabove_stbox_tspatial.
 func OveraboveSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
@@ -4599,7 +4204,6 @@ func OveraboveSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // OveraboveTspatialSTBOX wraps MEOS C function overabove_tspatial_stbox.
 func OveraboveTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -4609,7 +4213,6 @@ func OveraboveTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // OveraboveTspatialTspatial wraps MEOS C function overabove_tspatial_tspatial.
 func OveraboveTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err error) {
@@ -4621,7 +4224,6 @@ func OveraboveTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err
 	return bool(_cret), nil
 }
 
-
 // OverafterSTBOXTspatial wraps MEOS C function overafter_stbox_tspatial.
 func OverafterSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -4631,7 +4233,6 @@ func OverafterSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // OverafterTspatialSTBOX wraps MEOS C function overafter_tspatial_stbox.
 func OverafterTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
@@ -4643,7 +4244,6 @@ func OverafterTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // OverafterTspatialTspatial wraps MEOS C function overafter_tspatial_tspatial.
 func OverafterTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -4653,7 +4253,6 @@ func OverafterTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err
 	}
 	return bool(_cret), nil
 }
-
 
 // OverbackSTBOXTspatial wraps MEOS C function overback_stbox_tspatial.
 func OverbackSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
@@ -4665,7 +4264,6 @@ func OverbackSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // OverbackTspatialSTBOX wraps MEOS C function overback_tspatial_stbox.
 func OverbackTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -4675,7 +4273,6 @@ func OverbackTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // OverbackTspatialTspatial wraps MEOS C function overback_tspatial_tspatial.
 func OverbackTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err error) {
@@ -4687,7 +4284,6 @@ func OverbackTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err 
 	return bool(_cret), nil
 }
 
-
 // OverbeforeSTBOXTspatial wraps MEOS C function overbefore_stbox_tspatial.
 func OverbeforeSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -4697,7 +4293,6 @@ func OverbeforeSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) 
 	}
 	return bool(_cret), nil
 }
-
 
 // OverbeforeTspatialSTBOX wraps MEOS C function overbefore_tspatial_stbox.
 func OverbeforeTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
@@ -4709,7 +4304,6 @@ func OverbeforeTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) 
 	return bool(_cret), nil
 }
 
-
 // OverbeforeTspatialTspatial wraps MEOS C function overbefore_tspatial_tspatial.
 func OverbeforeTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -4719,7 +4313,6 @@ func OverbeforeTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _er
 	}
 	return bool(_cret), nil
 }
-
 
 // OverbelowSTBOXTspatial wraps MEOS C function overbelow_stbox_tspatial.
 func OverbelowSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
@@ -4731,7 +4324,6 @@ func OverbelowSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // OverbelowTspatialSTBOX wraps MEOS C function overbelow_tspatial_stbox.
 func OverbelowTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -4741,7 +4333,6 @@ func OverbelowTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // OverbelowTspatialTspatial wraps MEOS C function overbelow_tspatial_tspatial.
 func OverbelowTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err error) {
@@ -4753,7 +4344,6 @@ func OverbelowTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err
 	return bool(_cret), nil
 }
 
-
 // OverfrontSTBOXTspatial wraps MEOS C function overfront_stbox_tspatial.
 func OverfrontSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -4763,7 +4353,6 @@ func OverfrontSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // OverfrontTspatialSTBOX wraps MEOS C function overfront_tspatial_stbox.
 func OverfrontTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
@@ -4775,7 +4364,6 @@ func OverfrontTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // OverfrontTspatialTspatial wraps MEOS C function overfront_tspatial_tspatial.
 func OverfrontTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -4785,7 +4373,6 @@ func OverfrontTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err
 	}
 	return bool(_cret), nil
 }
-
 
 // OverleftSTBOXTspatial wraps MEOS C function overleft_stbox_tspatial.
 func OverleftSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
@@ -4797,7 +4384,6 @@ func OverleftSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // OverleftTspatialSTBOX wraps MEOS C function overleft_tspatial_stbox.
 func OverleftTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -4807,7 +4393,6 @@ func OverleftTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // OverleftTspatialTspatial wraps MEOS C function overleft_tspatial_tspatial.
 func OverleftTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err error) {
@@ -4819,7 +4404,6 @@ func OverleftTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err 
 	return bool(_cret), nil
 }
 
-
 // OverrightSTBOXTspatial wraps MEOS C function overright_stbox_tspatial.
 func OverrightSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -4829,7 +4413,6 @@ func OverrightSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // OverrightTspatialSTBOX wraps MEOS C function overright_tspatial_stbox.
 func OverrightTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
@@ -4841,7 +4424,6 @@ func OverrightTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // OverrightTspatialTspatial wraps MEOS C function overright_tspatial_tspatial.
 func OverrightTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -4851,7 +4433,6 @@ func OverrightTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err
 	}
 	return bool(_cret), nil
 }
-
 
 // RightSTBOXTspatial wraps MEOS C function right_stbox_tspatial.
 func RightSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
@@ -4863,7 +4444,6 @@ func RightSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // RightTspatialSTBOX wraps MEOS C function right_tspatial_stbox.
 func RightTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -4873,7 +4453,6 @@ func RightTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // RightTspatialTspatial wraps MEOS C function right_tspatial_tspatial.
 func RightTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err error) {
@@ -4885,7 +4464,6 @@ func RightTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err err
 	return bool(_cret), nil
 }
 
-
 // AcontainsGeoTgeo wraps MEOS C function acontains_geo_tgeo.
 func AcontainsGeoTgeo(gs *Geom, temp *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -4895,7 +4473,6 @@ func AcontainsGeoTgeo(gs *Geom, temp *Temporal) (_r0 int, _err error) {
 	}
 	return int(_cret), nil
 }
-
 
 // AcontainsTgeoGeo wraps MEOS C function acontains_tgeo_geo.
 func AcontainsTgeoGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
@@ -4907,7 +4484,6 @@ func AcontainsTgeoGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
-
 // AcontainsTgeoTgeo wraps MEOS C function acontains_tgeo_tgeo.
 func AcontainsTgeoTgeo(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -4917,7 +4493,6 @@ func AcontainsTgeoTgeo(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
 	}
 	return int(_cret), nil
 }
-
 
 // AcoversGeoTgeo wraps MEOS C function acovers_geo_tgeo.
 func AcoversGeoTgeo(gs *Geom, temp *Temporal) (_r0 int, _err error) {
@@ -4929,7 +4504,6 @@ func AcoversGeoTgeo(gs *Geom, temp *Temporal) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
-
 // AcoversTgeoGeo wraps MEOS C function acovers_tgeo_geo.
 func AcoversTgeoGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -4939,7 +4513,6 @@ func AcoversTgeoGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 	}
 	return int(_cret), nil
 }
-
 
 // AcoversTgeoTgeo wraps MEOS C function acovers_tgeo_tgeo.
 func AcoversTgeoTgeo(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
@@ -4951,7 +4524,6 @@ func AcoversTgeoTgeo(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
-
 // AdisjointGeoTgeo wraps MEOS C function adisjoint_geo_tgeo.
 func AdisjointGeoTgeo(gs *Geom, temp *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -4961,7 +4533,6 @@ func AdisjointGeoTgeo(gs *Geom, temp *Temporal) (_r0 int, _err error) {
 	}
 	return int(_cret), nil
 }
-
 
 // AdisjointTgeoGeo wraps MEOS C function adisjoint_tgeo_geo.
 func AdisjointTgeoGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
@@ -4973,7 +4544,6 @@ func AdisjointTgeoGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
-
 // AdisjointTgeoTgeo wraps MEOS C function adisjoint_tgeo_tgeo.
 func AdisjointTgeoTgeo(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -4983,7 +4553,6 @@ func AdisjointTgeoTgeo(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
 	}
 	return int(_cret), nil
 }
-
 
 // AdwithinGeoTgeo wraps MEOS C function adwithin_geo_tgeo.
 func AdwithinGeoTgeo(gs *Geom, temp *Temporal, dist float64, spheroid bool) (_r0 int, _err error) {
@@ -4995,7 +4564,6 @@ func AdwithinGeoTgeo(gs *Geom, temp *Temporal, dist float64, spheroid bool) (_r0
 	return int(_cret), nil
 }
 
-
 // AdwithinTgeoGeo wraps MEOS C function adwithin_tgeo_geo.
 func AdwithinTgeoGeo(temp *Temporal, gs *Geom, dist float64, spheroid bool) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -5005,7 +4573,6 @@ func AdwithinTgeoGeo(temp *Temporal, gs *Geom, dist float64, spheroid bool) (_r0
 	}
 	return int(_cret), nil
 }
-
 
 // AdwithinTgeoTgeo wraps MEOS C function adwithin_tgeo_tgeo.
 func AdwithinTgeoTgeo(temp1 *Temporal, temp2 *Temporal, dist float64, spheroid bool) (_r0 int, _err error) {
@@ -5017,7 +4584,6 @@ func AdwithinTgeoTgeo(temp1 *Temporal, temp2 *Temporal, dist float64, spheroid b
 	return int(_cret), nil
 }
 
-
 // AintersectsGeoTgeo wraps MEOS C function aintersects_geo_tgeo.
 func AintersectsGeoTgeo(gs *Geom, temp *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -5027,7 +4593,6 @@ func AintersectsGeoTgeo(gs *Geom, temp *Temporal) (_r0 int, _err error) {
 	}
 	return int(_cret), nil
 }
-
 
 // AintersectsTgeoGeo wraps MEOS C function aintersects_tgeo_geo.
 func AintersectsTgeoGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
@@ -5039,7 +4604,6 @@ func AintersectsTgeoGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
-
 // AintersectsTgeoTgeo wraps MEOS C function aintersects_tgeo_tgeo.
 func AintersectsTgeoTgeo(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -5049,7 +4613,6 @@ func AintersectsTgeoTgeo(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error)
 	}
 	return int(_cret), nil
 }
-
 
 // AtouchesGeoTgeo wraps MEOS C function atouches_geo_tgeo.
 func AtouchesGeoTgeo(gs *Geom, temp *Temporal) (_r0 int, _err error) {
@@ -5061,7 +4624,6 @@ func AtouchesGeoTgeo(gs *Geom, temp *Temporal) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
-
 // AtouchesTgeoGeo wraps MEOS C function atouches_tgeo_geo.
 func AtouchesTgeoGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -5071,7 +4633,6 @@ func AtouchesTgeoGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 	}
 	return int(_cret), nil
 }
-
 
 // AtouchesTgeoTgeo wraps MEOS C function atouches_tgeo_tgeo.
 func AtouchesTgeoTgeo(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
@@ -5083,7 +4644,6 @@ func AtouchesTgeoTgeo(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
-
 // AtouchesTpointGeo wraps MEOS C function atouches_tpoint_geo.
 func AtouchesTpointGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -5093,7 +4653,6 @@ func AtouchesTpointGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 	}
 	return int(_cret), nil
 }
-
 
 // AtouchesGeoTpoint wraps MEOS C function atouches_geo_tpoint.
 func AtouchesGeoTpoint(gs *Geom, temp *Temporal) (_r0 int, _err error) {
@@ -5105,7 +4664,6 @@ func AtouchesGeoTpoint(gs *Geom, temp *Temporal) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
-
 // EcontainsGeoTgeo wraps MEOS C function econtains_geo_tgeo.
 func EcontainsGeoTgeo(gs *Geom, temp *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -5115,7 +4673,6 @@ func EcontainsGeoTgeo(gs *Geom, temp *Temporal) (_r0 int, _err error) {
 	}
 	return int(_cret), nil
 }
-
 
 // EcontainsTgeoGeo wraps MEOS C function econtains_tgeo_geo.
 func EcontainsTgeoGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
@@ -5127,7 +4684,6 @@ func EcontainsTgeoGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
-
 // EcontainsTgeoTgeo wraps MEOS C function econtains_tgeo_tgeo.
 func EcontainsTgeoTgeo(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -5137,7 +4693,6 @@ func EcontainsTgeoTgeo(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
 	}
 	return int(_cret), nil
 }
-
 
 // EcoversGeoTgeo wraps MEOS C function ecovers_geo_tgeo.
 func EcoversGeoTgeo(gs *Geom, temp *Temporal) (_r0 int, _err error) {
@@ -5149,7 +4704,6 @@ func EcoversGeoTgeo(gs *Geom, temp *Temporal) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
-
 // EcoversTgeoGeo wraps MEOS C function ecovers_tgeo_geo.
 func EcoversTgeoGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -5159,7 +4713,6 @@ func EcoversTgeoGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 	}
 	return int(_cret), nil
 }
-
 
 // EcoversTgeoTgeo wraps MEOS C function ecovers_tgeo_tgeo.
 func EcoversTgeoTgeo(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
@@ -5171,7 +4724,6 @@ func EcoversTgeoTgeo(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
-
 // EdisjointGeoTgeo wraps MEOS C function edisjoint_geo_tgeo.
 func EdisjointGeoTgeo(gs *Geom, temp *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -5181,7 +4733,6 @@ func EdisjointGeoTgeo(gs *Geom, temp *Temporal) (_r0 int, _err error) {
 	}
 	return int(_cret), nil
 }
-
 
 // EdisjointTgeoGeo wraps MEOS C function edisjoint_tgeo_geo.
 func EdisjointTgeoGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
@@ -5193,7 +4744,6 @@ func EdisjointTgeoGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
-
 // EdisjointTgeoTgeo wraps MEOS C function edisjoint_tgeo_tgeo.
 func EdisjointTgeoTgeo(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -5203,7 +4753,6 @@ func EdisjointTgeoTgeo(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
 	}
 	return int(_cret), nil
 }
-
 
 // EdwithinGeoTgeo wraps MEOS C function edwithin_geo_tgeo.
 func EdwithinGeoTgeo(gs *Geom, temp *Temporal, dist float64, spheroid bool) (_r0 int, _err error) {
@@ -5215,7 +4764,6 @@ func EdwithinGeoTgeo(gs *Geom, temp *Temporal, dist float64, spheroid bool) (_r0
 	return int(_cret), nil
 }
 
-
 // EdwithinTgeoGeo wraps MEOS C function edwithin_tgeo_geo.
 func EdwithinTgeoGeo(temp *Temporal, gs *Geom, dist float64, spheroid bool) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -5225,7 +4773,6 @@ func EdwithinTgeoGeo(temp *Temporal, gs *Geom, dist float64, spheroid bool) (_r0
 	}
 	return int(_cret), nil
 }
-
 
 // EdwithinTgeoTgeo wraps MEOS C function edwithin_tgeo_tgeo.
 func EdwithinTgeoTgeo(temp1 *Temporal, temp2 *Temporal, dist float64, spheroid bool) (_r0 int, _err error) {
@@ -5237,7 +4784,6 @@ func EdwithinTgeoTgeo(temp1 *Temporal, temp2 *Temporal, dist float64, spheroid b
 	return int(_cret), nil
 }
 
-
 // EintersectsGeoTgeo wraps MEOS C function eintersects_geo_tgeo.
 func EintersectsGeoTgeo(gs *Geom, temp *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -5247,7 +4793,6 @@ func EintersectsGeoTgeo(gs *Geom, temp *Temporal) (_r0 int, _err error) {
 	}
 	return int(_cret), nil
 }
-
 
 // EintersectsTgeoGeo wraps MEOS C function eintersects_tgeo_geo.
 func EintersectsTgeoGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
@@ -5259,7 +4804,6 @@ func EintersectsTgeoGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
-
 // EintersectsTgeoTgeo wraps MEOS C function eintersects_tgeo_tgeo.
 func EintersectsTgeoTgeo(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -5269,7 +4813,6 @@ func EintersectsTgeoTgeo(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error)
 	}
 	return int(_cret), nil
 }
-
 
 // EtouchesGeoTgeo wraps MEOS C function etouches_geo_tgeo.
 func EtouchesGeoTgeo(gs *Geom, temp *Temporal) (_r0 int, _err error) {
@@ -5281,7 +4824,6 @@ func EtouchesGeoTgeo(gs *Geom, temp *Temporal) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
-
 // EtouchesTgeoGeo wraps MEOS C function etouches_tgeo_geo.
 func EtouchesTgeoGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -5291,7 +4833,6 @@ func EtouchesTgeoGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 	}
 	return int(_cret), nil
 }
-
 
 // EtouchesTgeoTgeo wraps MEOS C function etouches_tgeo_tgeo.
 func EtouchesTgeoTgeo(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
@@ -5303,7 +4844,6 @@ func EtouchesTgeoTgeo(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
-
 // EtouchesTpointGeo wraps MEOS C function etouches_tpoint_geo.
 func EtouchesTpointGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -5313,7 +4853,6 @@ func EtouchesTpointGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 	}
 	return int(_cret), nil
 }
-
 
 // EtouchesGeoTpoint wraps MEOS C function etouches_geo_tpoint.
 func EtouchesGeoTpoint(gs *Geom, temp *Temporal) (_r0 int, _err error) {
@@ -5325,7 +4864,6 @@ func EtouchesGeoTpoint(gs *Geom, temp *Temporal) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
-
 // TcontainsGeoTgeo wraps MEOS C function tcontains_geo_tgeo.
 func TcontainsGeoTgeo(gs *Geom, temp *Temporal) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -5335,7 +4873,6 @@ func TcontainsGeoTgeo(gs *Geom, temp *Temporal) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TcontainsTgeoGeo wraps MEOS C function tcontains_tgeo_geo.
 func TcontainsTgeoGeo(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
@@ -5347,7 +4884,6 @@ func TcontainsTgeoGeo(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TcontainsTgeoTgeo wraps MEOS C function tcontains_tgeo_tgeo.
 func TcontainsTgeoTgeo(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -5357,7 +4893,6 @@ func TcontainsTgeoTgeo(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _err er
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TcoversGeoTgeo wraps MEOS C function tcovers_geo_tgeo.
 func TcoversGeoTgeo(gs *Geom, temp *Temporal) (_r0 *Temporal, _err error) {
@@ -5369,7 +4904,6 @@ func TcoversGeoTgeo(gs *Geom, temp *Temporal) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TcoversTgeoGeo wraps MEOS C function tcovers_tgeo_geo.
 func TcoversTgeoGeo(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -5379,7 +4913,6 @@ func TcoversTgeoGeo(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TcoversTgeoTgeo wraps MEOS C function tcovers_tgeo_tgeo.
 func TcoversTgeoTgeo(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _err error) {
@@ -5391,7 +4924,6 @@ func TcoversTgeoTgeo(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _err erro
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TdisjointGeoTgeo wraps MEOS C function tdisjoint_geo_tgeo.
 func TdisjointGeoTgeo(gs *Geom, temp *Temporal) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -5401,7 +4933,6 @@ func TdisjointGeoTgeo(gs *Geom, temp *Temporal) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TdisjointTgeoGeo wraps MEOS C function tdisjoint_tgeo_geo.
 func TdisjointTgeoGeo(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
@@ -5413,7 +4944,6 @@ func TdisjointTgeoGeo(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TdisjointTgeoTgeo wraps MEOS C function tdisjoint_tgeo_tgeo.
 func TdisjointTgeoTgeo(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -5423,7 +4953,6 @@ func TdisjointTgeoTgeo(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _err er
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TdwithinGeoTgeo wraps MEOS C function tdwithin_geo_tgeo.
 func TdwithinGeoTgeo(gs *Geom, temp *Temporal, dist float64, spheroid bool) (_r0 *Temporal, _err error) {
@@ -5435,7 +4964,6 @@ func TdwithinGeoTgeo(gs *Geom, temp *Temporal, dist float64, spheroid bool) (_r0
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TdwithinTgeoGeo wraps MEOS C function tdwithin_tgeo_geo.
 func TdwithinTgeoGeo(temp *Temporal, gs *Geom, dist float64, spheroid bool) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -5445,7 +4973,6 @@ func TdwithinTgeoGeo(temp *Temporal, gs *Geom, dist float64, spheroid bool) (_r0
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TdwithinTgeoTgeo wraps MEOS C function tdwithin_tgeo_tgeo.
 func TdwithinTgeoTgeo(temp1 *Temporal, temp2 *Temporal, dist float64, spheroid bool) (_r0 *Temporal, _err error) {
@@ -5457,7 +4984,6 @@ func TdwithinTgeoTgeo(temp1 *Temporal, temp2 *Temporal, dist float64, spheroid b
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TintersectsGeoTgeo wraps MEOS C function tintersects_geo_tgeo.
 func TintersectsGeoTgeo(gs *Geom, temp *Temporal) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -5467,7 +4993,6 @@ func TintersectsGeoTgeo(gs *Geom, temp *Temporal) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TintersectsTgeoGeo wraps MEOS C function tintersects_tgeo_geo.
 func TintersectsTgeoGeo(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
@@ -5479,7 +5004,6 @@ func TintersectsTgeoGeo(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TintersectsTgeoTgeo wraps MEOS C function tintersects_tgeo_tgeo.
 func TintersectsTgeoTgeo(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -5489,7 +5013,6 @@ func TintersectsTgeoTgeo(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _err 
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TtouchesGeoTgeo wraps MEOS C function ttouches_geo_tgeo.
 func TtouchesGeoTgeo(gs *Geom, temp *Temporal) (_r0 *Temporal, _err error) {
@@ -5501,7 +5024,6 @@ func TtouchesGeoTgeo(gs *Geom, temp *Temporal) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TtouchesTgeoGeo wraps MEOS C function ttouches_tgeo_geo.
 func TtouchesTgeoGeo(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -5511,7 +5033,6 @@ func TtouchesTgeoGeo(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TtouchesTgeoTgeo wraps MEOS C function ttouches_tgeo_tgeo.
 func TtouchesTgeoTgeo(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _err error) {
@@ -5523,7 +5044,6 @@ func TtouchesTgeoTgeo(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _err err
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // EdwithinTgeoarrTgeoarr wraps MEOS C function edwithin_tgeoarr_tgeoarr.
 func EdwithinTgeoarrTgeoarr(arr1 unsafe.Pointer, count1 int, arr2 unsafe.Pointer, count2 int, dist float64, spheroid bool, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -5533,7 +5053,6 @@ func EdwithinTgeoarrTgeoarr(arr1 unsafe.Pointer, count1 int, arr2 unsafe.Pointer
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // AdwithinTgeoarrTgeoarr wraps MEOS C function adwithin_tgeoarr_tgeoarr.
 func AdwithinTgeoarrTgeoarr(arr1 unsafe.Pointer, count1 int, arr2 unsafe.Pointer, count2 int, dist float64, spheroid bool, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
@@ -5545,7 +5064,6 @@ func AdwithinTgeoarrTgeoarr(arr1 unsafe.Pointer, count1 int, arr2 unsafe.Pointer
 	return unsafe.Pointer(_cret), nil
 }
 
-
 // EintersectsTgeoarrTgeoarr wraps MEOS C function eintersects_tgeoarr_tgeoarr.
 func EintersectsTgeoarrTgeoarr(arr1 unsafe.Pointer, count1 int, arr2 unsafe.Pointer, count2 int, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -5555,7 +5073,6 @@ func EintersectsTgeoarrTgeoarr(arr1 unsafe.Pointer, count1 int, arr2 unsafe.Poin
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // AintersectsTgeoarrTgeoarr wraps MEOS C function aintersects_tgeoarr_tgeoarr.
 func AintersectsTgeoarrTgeoarr(arr1 unsafe.Pointer, count1 int, arr2 unsafe.Pointer, count2 int, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
@@ -5567,7 +5084,6 @@ func AintersectsTgeoarrTgeoarr(arr1 unsafe.Pointer, count1 int, arr2 unsafe.Poin
 	return unsafe.Pointer(_cret), nil
 }
 
-
 // EtouchesTgeoarrTgeoarr wraps MEOS C function etouches_tgeoarr_tgeoarr.
 func EtouchesTgeoarrTgeoarr(arr1 unsafe.Pointer, count1 int, arr2 unsafe.Pointer, count2 int, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -5577,7 +5093,6 @@ func EtouchesTgeoarrTgeoarr(arr1 unsafe.Pointer, count1 int, arr2 unsafe.Pointer
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // AtouchesTgeoarrTgeoarr wraps MEOS C function atouches_tgeoarr_tgeoarr.
 func AtouchesTgeoarrTgeoarr(arr1 unsafe.Pointer, count1 int, arr2 unsafe.Pointer, count2 int, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
@@ -5589,7 +5104,6 @@ func AtouchesTgeoarrTgeoarr(arr1 unsafe.Pointer, count1 int, arr2 unsafe.Pointer
 	return unsafe.Pointer(_cret), nil
 }
 
-
 // EcontainsTgeoarrTgeoarr wraps MEOS C function econtains_tgeoarr_tgeoarr.
 func EcontainsTgeoarrTgeoarr(arr1 unsafe.Pointer, count1 int, arr2 unsafe.Pointer, count2 int, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -5599,7 +5113,6 @@ func EcontainsTgeoarrTgeoarr(arr1 unsafe.Pointer, count1 int, arr2 unsafe.Pointe
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // AcontainsTgeoarrTgeoarr wraps MEOS C function acontains_tgeoarr_tgeoarr.
 func AcontainsTgeoarrTgeoarr(arr1 unsafe.Pointer, count1 int, arr2 unsafe.Pointer, count2 int, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
@@ -5611,7 +5124,6 @@ func AcontainsTgeoarrTgeoarr(arr1 unsafe.Pointer, count1 int, arr2 unsafe.Pointe
 	return unsafe.Pointer(_cret), nil
 }
 
-
 // EcoversTgeoarrTgeoarr wraps MEOS C function ecovers_tgeoarr_tgeoarr.
 func EcoversTgeoarrTgeoarr(arr1 unsafe.Pointer, count1 int, arr2 unsafe.Pointer, count2 int, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -5621,7 +5133,6 @@ func EcoversTgeoarrTgeoarr(arr1 unsafe.Pointer, count1 int, arr2 unsafe.Pointer,
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // AcoversTgeoarrTgeoarr wraps MEOS C function acovers_tgeoarr_tgeoarr.
 func AcoversTgeoarrTgeoarr(arr1 unsafe.Pointer, count1 int, arr2 unsafe.Pointer, count2 int, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
@@ -5633,7 +5144,6 @@ func AcoversTgeoarrTgeoarr(arr1 unsafe.Pointer, count1 int, arr2 unsafe.Pointer,
 	return unsafe.Pointer(_cret), nil
 }
 
-
 // EdisjointTgeoarrTgeoarr wraps MEOS C function edisjoint_tgeoarr_tgeoarr.
 func EdisjointTgeoarrTgeoarr(arr1 unsafe.Pointer, count1 int, arr2 unsafe.Pointer, count2 int, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -5643,7 +5153,6 @@ func EdisjointTgeoarrTgeoarr(arr1 unsafe.Pointer, count1 int, arr2 unsafe.Pointe
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // AdisjointTgeoarrTgeoarr wraps MEOS C function adisjoint_tgeoarr_tgeoarr.
 func AdisjointTgeoarrTgeoarr(arr1 unsafe.Pointer, count1 int, arr2 unsafe.Pointer, count2 int, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
@@ -5655,7 +5164,6 @@ func AdisjointTgeoarrTgeoarr(arr1 unsafe.Pointer, count1 int, arr2 unsafe.Pointe
 	return unsafe.Pointer(_cret), nil
 }
 
-
 // TdwithinTgeoarrTgeoarr wraps MEOS C function tdwithin_tgeoarr_tgeoarr.
 func TdwithinTgeoarrTgeoarr(arr1 unsafe.Pointer, count1 int, arr2 unsafe.Pointer, count2 int, dist float64, spheroid bool, count unsafe.Pointer, periods unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -5665,7 +5173,6 @@ func TdwithinTgeoarrTgeoarr(arr1 unsafe.Pointer, count1 int, arr2 unsafe.Pointer
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // TintersectsTgeoarrTgeoarr wraps MEOS C function tintersects_tgeoarr_tgeoarr.
 func TintersectsTgeoarrTgeoarr(arr1 unsafe.Pointer, count1 int, arr2 unsafe.Pointer, count2 int, count unsafe.Pointer, periods unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
@@ -5677,7 +5184,6 @@ func TintersectsTgeoarrTgeoarr(arr1 unsafe.Pointer, count1 int, arr2 unsafe.Poin
 	return unsafe.Pointer(_cret), nil
 }
 
-
 // TtouchesTgeoarrTgeoarr wraps MEOS C function ttouches_tgeoarr_tgeoarr.
 func TtouchesTgeoarrTgeoarr(arr1 unsafe.Pointer, count1 int, arr2 unsafe.Pointer, count2 int, count unsafe.Pointer, periods unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -5687,7 +5193,6 @@ func TtouchesTgeoarrTgeoarr(arr1 unsafe.Pointer, count1 int, arr2 unsafe.Pointer
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // TcontainsTgeoarrTgeoarr wraps MEOS C function tcontains_tgeoarr_tgeoarr.
 func TcontainsTgeoarrTgeoarr(arr1 unsafe.Pointer, count1 int, arr2 unsafe.Pointer, count2 int, count unsafe.Pointer, periods unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
@@ -5699,7 +5204,6 @@ func TcontainsTgeoarrTgeoarr(arr1 unsafe.Pointer, count1 int, arr2 unsafe.Pointe
 	return unsafe.Pointer(_cret), nil
 }
 
-
 // TcoversTgeoarrTgeoarr wraps MEOS C function tcovers_tgeoarr_tgeoarr.
 func TcoversTgeoarrTgeoarr(arr1 unsafe.Pointer, count1 int, arr2 unsafe.Pointer, count2 int, count unsafe.Pointer, periods unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -5709,7 +5213,6 @@ func TcoversTgeoarrTgeoarr(arr1 unsafe.Pointer, count1 int, arr2 unsafe.Pointer,
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // TdisjointTgeoarrTgeoarr wraps MEOS C function tdisjoint_tgeoarr_tgeoarr.
 func TdisjointTgeoarrTgeoarr(arr1 unsafe.Pointer, count1 int, arr2 unsafe.Pointer, count2 int, count unsafe.Pointer, periods unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
@@ -5721,7 +5224,6 @@ func TdisjointTgeoarrTgeoarr(arr1 unsafe.Pointer, count1 int, arr2 unsafe.Pointe
 	return unsafe.Pointer(_cret), nil
 }
 
-
 // TdistanceTgeoGeo wraps MEOS C function tdistance_tgeo_geo.
 func TdistanceTgeoGeo(temp *Temporal, gs *Geom, spheroid bool) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -5731,7 +5233,6 @@ func TdistanceTgeoGeo(temp *Temporal, gs *Geom, spheroid bool) (_r0 *Temporal, _
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TdistanceTgeoTgeo wraps MEOS C function tdistance_tgeo_tgeo.
 func TdistanceTgeoTgeo(temp1 *Temporal, temp2 *Temporal, spheroid bool) (_r0 *Temporal, _err error) {
@@ -5743,7 +5244,6 @@ func TdistanceTgeoTgeo(temp1 *Temporal, temp2 *Temporal, spheroid bool) (_r0 *Te
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // NadSTBOXGeo wraps MEOS C function nad_stbox_geo.
 func NadSTBOXGeo(box *STBox, gs *Geom, spheroid bool) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -5753,7 +5253,6 @@ func NadSTBOXGeo(box *STBox, gs *Geom, spheroid bool) (_r0 float64, _err error) 
 	}
 	return float64(_cret), nil
 }
-
 
 // NadSTBOXSTBOX wraps MEOS C function nad_stbox_stbox.
 func NadSTBOXSTBOX(box1 *STBox, box2 *STBox, spheroid bool) (_r0 float64, _err error) {
@@ -5765,7 +5264,6 @@ func NadSTBOXSTBOX(box1 *STBox, box2 *STBox, spheroid bool) (_r0 float64, _err e
 	return float64(_cret), nil
 }
 
-
 // STBOXSpatialDistance wraps MEOS C function stbox_spatial_distance.
 func STBOXSpatialDistance(box1 *STBox, box2 *STBox) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -5775,7 +5273,6 @@ func STBOXSpatialDistance(box1 *STBox, box2 *STBox) (_r0 float64, _err error) {
 	}
 	return float64(_cret), nil
 }
-
 
 // NadTgeoGeo wraps MEOS C function nad_tgeo_geo.
 func NadTgeoGeo(temp *Temporal, gs *Geom, spheroid bool) (_r0 float64, _err error) {
@@ -5787,7 +5284,6 @@ func NadTgeoGeo(temp *Temporal, gs *Geom, spheroid bool) (_r0 float64, _err erro
 	return float64(_cret), nil
 }
 
-
 // NadTgeoSTBOX wraps MEOS C function nad_tgeo_stbox.
 func NadTgeoSTBOX(temp *Temporal, box *STBox, spheroid bool) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -5797,7 +5293,6 @@ func NadTgeoSTBOX(temp *Temporal, box *STBox, spheroid bool) (_r0 float64, _err 
 	}
 	return float64(_cret), nil
 }
-
 
 // NadTgeoTgeo wraps MEOS C function nad_tgeo_tgeo.
 func NadTgeoTgeo(temp1 *Temporal, temp2 *Temporal, spheroid bool) (_r0 float64, _err error) {
@@ -5809,7 +5304,6 @@ func NadTgeoTgeo(temp1 *Temporal, temp2 *Temporal, spheroid bool) (_r0 float64, 
 	return float64(_cret), nil
 }
 
-
 // NaiTgeoGeo wraps MEOS C function nai_tgeo_geo.
 func NaiTgeoGeo(temp *Temporal, gs *Geom, spheroid bool) (_r0 *TInstant, _err error) {
 	C.meos_errno_reset()
@@ -5819,7 +5313,6 @@ func NaiTgeoGeo(temp *Temporal, gs *Geom, spheroid bool) (_r0 *TInstant, _err er
 	}
 	return &TInstant{_inner: _cret}, nil
 }
-
 
 // NaiTgeoTgeo wraps MEOS C function nai_tgeo_tgeo.
 func NaiTgeoTgeo(temp1 *Temporal, temp2 *Temporal, spheroid bool) (_r0 *TInstant, _err error) {
@@ -5831,7 +5324,6 @@ func NaiTgeoTgeo(temp1 *Temporal, temp2 *Temporal, spheroid bool) (_r0 *TInstant
 	return &TInstant{_inner: _cret}, nil
 }
 
-
 // ShortestlineTgeoGeo wraps MEOS C function shortestline_tgeo_geo.
 func ShortestlineTgeoGeo(temp *Temporal, gs *Geom, spheroid bool) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
@@ -5841,7 +5333,6 @@ func ShortestlineTgeoGeo(temp *Temporal, gs *Geom, spheroid bool) (_r0 *Geom, _e
 	}
 	return &Geom{_inner: _cret}, nil
 }
-
 
 // ShortestlineTgeoTgeo wraps MEOS C function shortestline_tgeo_tgeo.
 func ShortestlineTgeoTgeo(temp1 *Temporal, temp2 *Temporal, spheroid bool) (_r0 *Geom, _err error) {
@@ -5853,7 +5344,6 @@ func ShortestlineTgeoTgeo(temp1 *Temporal, temp2 *Temporal, spheroid bool) (_r0 
 	return &Geom{_inner: _cret}, nil
 }
 
-
 // MindistanceTgeoarrTgeoarr wraps MEOS C function mindistance_tgeoarr_tgeoarr.
 func MindistanceTgeoarrTgeoarr(arr1 unsafe.Pointer, count1 int, arr2 unsafe.Pointer, count2 int, spheroid bool) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -5863,7 +5353,6 @@ func MindistanceTgeoarrTgeoarr(arr1 unsafe.Pointer, count1 int, arr2 unsafe.Poin
 	}
 	return float64(_cret), nil
 }
-
 
 // TpointTcentroidCombinefn wraps MEOS C function tpoint_tcentroid_combinefn.
 func TpointTcentroidCombinefn(state1 *SkipList, state2 *SkipList) (_r0 *SkipList, _err error) {
@@ -5875,7 +5364,6 @@ func TpointTcentroidCombinefn(state1 *SkipList, state2 *SkipList) (_r0 *SkipList
 	return &SkipList{_inner: _cret}, nil
 }
 
-
 // TpointTcentroidFinalfn wraps MEOS C function tpoint_tcentroid_finalfn.
 func TpointTcentroidFinalfn(state *SkipList) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -5885,7 +5373,6 @@ func TpointTcentroidFinalfn(state *SkipList) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TpointTcentroidTransfn wraps MEOS C function tpoint_tcentroid_transfn.
 func TpointTcentroidTransfn(state *SkipList, temp *Temporal) (_r0 *SkipList, _err error) {
@@ -5897,7 +5384,6 @@ func TpointTcentroidTransfn(state *SkipList, temp *Temporal) (_r0 *SkipList, _er
 	return &SkipList{_inner: _cret}, nil
 }
 
-
 // STBOXExtentTransfn wraps MEOS C function stbox_extent_transfn.
 func STBOXExtentTransfn(state *STBox, box *STBox) (_r0 *STBox, _err error) {
 	C.meos_errno_reset()
@@ -5907,7 +5393,6 @@ func STBOXExtentTransfn(state *STBox, box *STBox) (_r0 *STBox, _err error) {
 	}
 	return &STBox{_inner: _cret}, nil
 }
-
 
 // TspatialExtentTransfn wraps MEOS C function tspatial_extent_transfn.
 func TspatialExtentTransfn(state *STBox, temp *Temporal) (_r0 *STBox, _err error) {
@@ -5919,7 +5404,6 @@ func TspatialExtentTransfn(state *STBox, temp *Temporal) (_r0 *STBox, _err error
 	return &STBox{_inner: _cret}, nil
 }
 
-
 // STBOXGetSpaceTile wraps MEOS C function stbox_get_space_tile.
 func STBOXGetSpaceTile(point *Geom, xsize float64, ysize float64, zsize float64, sorigin *Geom) (_r0 *STBox, _err error) {
 	C.meos_errno_reset()
@@ -5929,7 +5413,6 @@ func STBOXGetSpaceTile(point *Geom, xsize float64, ysize float64, zsize float64,
 	}
 	return &STBox{_inner: _cret}, nil
 }
-
 
 // STBOXGetSpaceTimeTile wraps MEOS C function stbox_get_space_time_tile.
 func STBOXGetSpaceTimeTile(point *Geom, t int64, xsize float64, ysize float64, zsize float64, duration *Interval, sorigin *Geom, torigin int64) (_r0 *STBox, _err error) {
@@ -5941,7 +5424,6 @@ func STBOXGetSpaceTimeTile(point *Geom, t int64, xsize float64, ysize float64, z
 	return &STBox{_inner: _cret}, nil
 }
 
-
 // STBOXGetTimeTile wraps MEOS C function stbox_get_time_tile.
 func STBOXGetTimeTile(t int64, duration *Interval, torigin int64) (_r0 *STBox, _err error) {
 	C.meos_errno_reset()
@@ -5951,7 +5433,6 @@ func STBOXGetTimeTile(t int64, duration *Interval, torigin int64) (_r0 *STBox, _
 	}
 	return &STBox{_inner: _cret}, nil
 }
-
 
 // STBOXSpaceTiles wraps MEOS C function stbox_space_tiles.
 func STBOXSpaceTiles(bounds *STBox, xsize float64, ysize float64, zsize float64, sorigin *Geom, border_inc bool, count unsafe.Pointer) (_r0 *STBox, _err error) {
@@ -5963,7 +5444,6 @@ func STBOXSpaceTiles(bounds *STBox, xsize float64, ysize float64, zsize float64,
 	return &STBox{_inner: _cret}, nil
 }
 
-
 // STBOXSpaceTimeTiles wraps MEOS C function stbox_space_time_tiles.
 func STBOXSpaceTimeTiles(bounds *STBox, xsize float64, ysize float64, zsize float64, duration *Interval, sorigin *Geom, torigin int64, border_inc bool, count unsafe.Pointer) (_r0 *STBox, _err error) {
 	C.meos_errno_reset()
@@ -5973,7 +5453,6 @@ func STBOXSpaceTimeTiles(bounds *STBox, xsize float64, ysize float64, zsize floa
 	}
 	return &STBox{_inner: _cret}, nil
 }
-
 
 // STBOXTimeTiles wraps MEOS C function stbox_time_tiles.
 func STBOXTimeTiles(bounds *STBox, duration *Interval, torigin int64, border_inc bool, count unsafe.Pointer) (_r0 *STBox, _err error) {
@@ -5985,7 +5464,6 @@ func STBOXTimeTiles(bounds *STBox, duration *Interval, torigin int64, border_inc
 	return &STBox{_inner: _cret}, nil
 }
 
-
 // TgeoSpaceSplit wraps MEOS C function tgeo_space_split.
 func TgeoSpaceSplit(temp *Temporal, xsize float64, ysize float64, zsize float64, sorigin *Geom, bitmatrix bool, border_inc bool, space_bins unsafe.Pointer, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -5995,7 +5473,6 @@ func TgeoSpaceSplit(temp *Temporal, xsize float64, ysize float64, zsize float64,
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // TgeoSpaceTimeSplit wraps MEOS C function tgeo_space_time_split.
 func TgeoSpaceTimeSplit(temp *Temporal, xsize float64, ysize float64, zsize float64, duration *Interval, sorigin *Geom, torigin int64, bitmatrix bool, border_inc bool, space_bins unsafe.Pointer, time_bins unsafe.Pointer, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
@@ -6007,7 +5484,6 @@ func TgeoSpaceTimeSplit(temp *Temporal, xsize float64, ysize float64, zsize floa
 	return unsafe.Pointer(_cret), nil
 }
 
-
 // GeoClusterKmeans wraps MEOS C function geo_cluster_kmeans.
 func GeoClusterKmeans(geoms unsafe.Pointer, ngeoms uint32, k uint32, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -6017,7 +5493,6 @@ func GeoClusterKmeans(geoms unsafe.Pointer, ngeoms uint32, k uint32, count unsaf
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // GeoClusterDbscan wraps MEOS C function geo_cluster_dbscan.
 func GeoClusterDbscan(geoms unsafe.Pointer, ngeoms uint32, tolerance float64, minpoints int, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
@@ -6029,7 +5504,6 @@ func GeoClusterDbscan(geoms unsafe.Pointer, ngeoms uint32, tolerance float64, mi
 	return unsafe.Pointer(_cret), nil
 }
 
-
 // GeoClusterIntersecting wraps MEOS C function geo_cluster_intersecting.
 func GeoClusterIntersecting(geoms unsafe.Pointer, ngeoms uint32, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -6040,7 +5514,6 @@ func GeoClusterIntersecting(geoms unsafe.Pointer, ngeoms uint32, count unsafe.Po
 	return unsafe.Pointer(_cret), nil
 }
 
-
 // GeoClusterWithin wraps MEOS C function geo_cluster_within.
 func GeoClusterWithin(geoms unsafe.Pointer, ngeoms uint32, tolerance float64, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -6050,4 +5523,3 @@ func GeoClusterWithin(geoms unsafe.Pointer, ngeoms uint32, tolerance float64, co
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
