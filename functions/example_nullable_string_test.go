@@ -1,4 +1,4 @@
-package gomeos
+package functions_test
 
 // A string argument MEOS accepts as NULL is a *string in the generated
 // package, and nil passes NULL. The MF-JSON of a temporal point names no

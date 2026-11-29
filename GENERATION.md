@@ -32,13 +32,20 @@ This document states the rule every MobilityDB binding follows, as MobilityDB's
    that libmeos; the committed `functions/` and `types/` are a snapshot for `go get`, which the job
    regenerates and reports, with a notice, when it lags master.
 5. **A binding's object layer is generated from the catalog's object model.** `types/` is the object
-   model's projection: every class, method, name and default string comes from `objectModel`. GoMEOS
-   departs from this part too: the package at the repository root, `gomeos`, is hand-written, 31 Go
-   files and the cgo bridge `cast.c`/`cast.h`, beside the generated `types/`.
+   model's projection: every class, method, name and default string comes from `objectModel`, and it
+   is the package users import, beside the flat `functions/` its methods call. An array a function
+   takes or answers, as the shape's `inputArrays` and `arrayReturn` state it, is a Go slice: of the
+   class of each element, or of the scalar it is. `python3 tools/objectgen.py --report` names each
+   function the object model assigns a class and the object layer leaves out, with its reason.
 
 ## What is open
 
 - Rule 3: the flat layer declares each C prototype from its catalog signature, so a cgo preamble
   includes a header only for the types it defines.
-- Rule 5 (MobilityDB #3928, row B22): `types/` becomes the package users import, and the
-  hand-written root package is removed.
+- Rule 5: `python3 tools/objectgen.py --report` lists 77 parts of the object model the object layer
+  leaves to the flat layer. 45 are operators Go's one method per name cannot dispatch: 24 whose
+  overloads take the same Go type (`econtains`, `acontains`), 17 whose overloads take more than
+  their operand or answer different types (`edwithin` and `adwithin` take a distance; `bearing` of
+  a geometry answers a float for a point and a temporal float for a temporal point), and 4 whose
+  name a method of the class already has. 29 are functions that take no value of their class as
+  the receiver, and 3 have no wrapper in the flat layer.

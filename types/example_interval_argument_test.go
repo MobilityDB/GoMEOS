@@ -1,4 +1,4 @@
-package gomeos
+package types_test
 
 // A handle the flat layer declares for a structure no model class wraps, an
 // interval, is taken and answered as that handle, `*functions.Interval`, built

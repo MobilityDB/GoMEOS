@@ -21,3 +21,14 @@ func TestMain(m *testing.M) {
 	_ = functions.MeosFinalize()
 	os.Exit(code)
 }
+
+// text is the string a writer of the package answers, or the error it answers in
+// its place, so an example prints either in one call: fmt.Println(text(v.AsText(15))).
+// The package's examples share no other helper; it stands beside #TestMain, which
+// they share as well.
+func text(s string, err error) string {
+	if err != nil {
+		return err.Error()
+	}
+	return s
+}

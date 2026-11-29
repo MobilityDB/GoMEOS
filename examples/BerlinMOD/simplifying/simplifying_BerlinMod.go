@@ -1,6 +1,7 @@
 package main
 
-//MEOS example: meos/examples/08_berlinmod_simplify.c
+// MEOS example: meos/examples/08_berlinmod_simplify.c, each trip read from its
+// HexWKB as #ExampleTGeomPointFromHexEWKB of types/example_types_io_test.go reads one.
 
 import (
 	"bufio"
@@ -11,7 +12,8 @@ import (
 	"strconv"
 	"time"
 
-	gomeos "github.com/MobilityDB/GoMEOS"
+	"github.com/MobilityDB/GoMEOS/functions"
+	"github.com/MobilityDB/GoMEOS/types"
 )
 
 const (
@@ -26,21 +28,22 @@ type TripRecord struct {
 	VehID  int
 	Day    time.Time
 	Seq    int
-	Trip   *gomeos.TGeomPointSeq
+	Trip   *types.TGeomPoint
 }
 
 func main() {
 	// Arrays to compute the results
 	var trips [MaxNoTrips]TripRecord
 	// var currInst [MaxNoTrips]int
-	var tripsDP [MaxNoTrips]*gomeos.TGeomPointSeq
-	var tripsSED [MaxNoTrips]*gomeos.TGeomPointSeq
+	var tripsDP [MaxNoTrips]*types.Temporal
+	var tripsSED [MaxNoTrips]*types.Temporal
 
 	// Get start time
 	startTime := time.Now()
 
 	// Initialize MEOS
-	gomeos.MeosInitialize("UTC")
+	functions.MeosInitialize()
+	functions.MeosInitializeTimezone("UTC")
 
 	// Open the input CSV file
 	file, err := os.Open("data/berlinmod_trips.csv")
@@ -82,7 +85,7 @@ func main() {
 		}
 
 		// Transform the trip string into a Temporal value
-		trip := gomeos.NewTGeomPointSeqFromWKB(tripBuffer)
+		trip, _ := types.TGeomPointFromHexWKB(tripBuffer)
 
 		// Save the trip record
 		trips[i] = TripRecord{
@@ -102,8 +105,8 @@ func main() {
 
 	for i := 0; i < recordsIn; i++ {
 		// Simplify the trip using the DP and SED algorithms
-		tripsDP[i] = gomeos.TemporalSimplifyDP(trips[i].Trip, &gomeos.TGeomPointSeq{}, 2, false)
-		tripsSED[i] = gomeos.TemporalSimplifyDP(trips[i].Trip, &gomeos.TGeomPointSeq{}, 2, true)
+		tripsDP[i], _ = trips[i].Trip.SimplifyDp(2, false)
+		tripsSED[i], _ = trips[i].Trip.SimplifyDp(2, true)
 
 		// Convert the day to a string
 		dayStr := trips[i].Day.Format("2006-01-02")
@@ -112,9 +115,7 @@ func main() {
 		fmt.Printf("Vehicle: %d, Date: %s, Seq: %d, No. of instants: %d, "+
 			"No. of instants DP: %d, No. of instants SED: %d\n",
 			trips[i].VehID, dayStr, trips[i].Seq,
-			gomeos.TemporalNumInstants(trips[i].Trip),
-			gomeos.TemporalNumInstants(tripsDP[i]),
-			gomeos.TemporalNumInstants(tripsSED[i]))
+			numInstants(&trips[i].Trip.Temporal), numInstants(tripsDP[i]), numInstants(tripsSED[i]))
 
 	}
 	elapsedTime := time.Since(startTime)
@@ -122,5 +123,12 @@ func main() {
 
 	// Free memory (handled automatically in Go)
 	// Finalize MEOS
-	gomeos.MeosFinalize()
+	functions.MeosFinalize()
+}
+
+// numInstants is the number of instants of a temporal value, or 0 when MEOS
+// answers an error
+func numInstants(t *types.Temporal) int {
+	n, _ := t.NumInstants()
+	return n
 }

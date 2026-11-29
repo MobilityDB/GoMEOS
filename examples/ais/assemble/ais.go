@@ -1,7 +1,9 @@
 package main
 
-//MEOS example: meos/examples/02_ais_read.c
-//MEOS example: meos/examples/03_ais_assemble.c
+// MEOS example: meos/examples/02_ais_read.c
+// MEOS example: meos/examples/03_ais_assemble.c
+// Each instant is read from its text as #ExampleTGeomPointFromText of
+// types/example_types_io_test.go reads a temporal point.
 import (
 	"encoding/csv"
 	"fmt"
@@ -10,7 +12,8 @@ import (
 	"strconv"
 	"time"
 
-	gomeos "github.com/MobilityDB/GoMEOS"
+	"github.com/MobilityDB/GoMEOS/functions"
+	"github.com/MobilityDB/GoMEOS/types"
 )
 
 // Define the AISRecord struct
@@ -26,10 +29,10 @@ type AISRecord struct {
 type TripRecord struct {
 	MMSI int64
 	// numinstants   int
-	trip_instants []*gomeos.TGeogPointInst
-	SOG_instants  []*gomeos.TFloatInst
-	trip          *gomeos.TGeogPointSeq
-	SOG           *gomeos.TFloatSeq
+	trip_instants []*types.Temporal
+	SOG_instants  []*types.Temporal
+	trip          *types.TGeogPoint
+	SOG           *types.TFloat
 }
 
 const (
@@ -40,13 +43,14 @@ const (
 func main() {
 	// Get start time
 	startTime := time.Now()
-	gomeos.MeosInitialize("UTC")
+	functions.MeosInitialize()
+	functions.MeosInitializeTimezone("UTC")
 	// Open the CSV file
 
 	file, err := os.Open("data/ais_instants.csv")
 	if err != nil {
 		log.Fatalf("Error opening input file: %v", err)
-		gomeos.MeosFinalize()
+		functions.MeosFinalize()
 	}
 	defer file.Close()
 
@@ -138,10 +142,10 @@ func main() {
 		strFloat := fmt.Sprintf("%f@%s", rec.SOG, rec.Timestamp.Format("2006-01-02 15:04:05"))
 		// fmt.Println(strPoint)
 		// fmt.Println(strFloat)
-		instPoint := gomeos.NewTGeogPointInst(strPoint)
-		instFloat := gomeos.NewTFloatInst(strFloat)
-		trips[tripIndex].trip_instants = append(trips[tripIndex].trip_instants, instPoint)
-		trips[tripIndex].SOG_instants = append(trips[tripIndex].SOG_instants, instFloat)
+		instPoint, _ := types.TGeogPointFromText(strPoint)
+		instFloat, _ := types.TFloatFromText(strFloat)
+		trips[tripIndex].trip_instants = append(trips[tripIndex].trip_instants, &instPoint.Temporal)
+		trips[tripIndex].SOG_instants = append(trips[tripIndex].SOG_instants, &instFloat.Temporal)
 
 		// Print marker for batches
 		recordCount++
@@ -179,16 +183,22 @@ func main() {
 		for j, trip_instant := range trip.trip_instants {
 			writer.Write([]string{
 				strconv.FormatInt(trip.MMSI, 10),
-				trip_instant.TPointOut(5),
-				trip.SOG_instants[j].TPointOut(5),
+				text(types.TGeogPointFromPointer(trip_instant.Pointer()).AsText(5)),
+				text(trip.SOG_instants[j].AsText(5)),
 			})
 		}
 	}
 	for i := 0; i < numships; i++ {
-		trips[i].trip = gomeos.TSequenceMake(trips[i].trip_instants, len(trips[i].trip_instants), true, true, gomeos.LINEAR, true, &gomeos.TGeogPointSeq{})
-		fmt.Printf("  Trip -> Number of instants: %d, Distance travelled %f\n", gomeos.TemporalNumInstants(trips[i].trip), gomeos.TPointLength(trips[i].trip))
-		trips[i].SOG = gomeos.TSequenceMake(trips[i].SOG_instants, len(trips[i].SOG_instants), true, true, gomeos.LINEAR, true, &gomeos.TFloatSeq{})
-		fmt.Printf("  SOG -> Number of instants: %d, Time-weighted average %f\n", gomeos.TemporalNumInstants(trips[i].SOG), gomeos.TNumberTwavg(trips[i].SOG))
+		seq, _ := types.TSequenceMake(trips[i].trip_instants, true, true, functions.Interpolation_LINEAR, true)
+		trips[i].trip = types.TGeogPointFromPointer(seq.Pointer())
+		n, _ := trips[i].trip.NumInstants()
+		d, _ := trips[i].trip.Length(true)
+		fmt.Printf("  Trip -> Number of instants: %d, Distance travelled %f\n", n, d)
+		sog, _ := types.TSequenceMake(trips[i].SOG_instants, true, true, functions.Interpolation_LINEAR, true)
+		trips[i].SOG = types.TFloatFromPointer(sog.Pointer())
+		n, _ = trips[i].SOG.NumInstants()
+		avg, _ := trips[i].SOG.Twavg()
+		fmt.Printf("  SOG -> Number of instants: %d, Time-weighted average %f\n", n, avg)
 	}
 
 	// Write the output to a new CSV file
@@ -205,11 +215,19 @@ func main() {
 	for i := 0; i < numships; i++ {
 		writer2.Write([]string{
 			strconv.FormatInt(trips[i].MMSI, 6),
-			trips[i].trip.TPointOut(6),
-			trips[i].SOG.TPointOut(6),
+			text(trips[i].trip.AsText(6)),
+			text(trips[i].SOG.AsText(6)),
 		})
 	}
 	// Calculate the elapsed time
 	elapsedTime := time.Since(startTime)
 	fmt.Printf("The program took %f seconds to execute\n", elapsedTime.Seconds())
+}
+
+// text is the string a writer answers, or "" when MEOS answers an error
+func text(s string, err error) string {
+	if err != nil {
+		return ""
+	}
+	return s
 }

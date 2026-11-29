@@ -1,4 +1,4 @@
-package gomeos
+package functions_test
 
 // A string MEOS answers comes with its size, written through a size_t *, so the
 // generated wrapper takes no such argument and answers the string alone, as
