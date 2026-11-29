@@ -31,3 +31,12 @@ func TRGeometryInstMake(geom *Geo, pose *Pose, t int64) (*Temporal, error) {
 	}
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
+
+// Timestamptz is MEOS tinstant_timestamptz.
+func (x *TRGeometryInst) Timestamptz() (int64, error) {
+	_r0, _err := functions.TinstantTimestamptz(functions.TInstantFromPointer(x.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}

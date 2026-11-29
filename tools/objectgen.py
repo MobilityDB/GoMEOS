@@ -144,11 +144,14 @@ class Model:
         # carries the leaf's family surface (TGeomPointSeq the methods of
         # TGeomPoint), as #_build of MEOS.NET's tools/objectgen.py makes the
         # leaf its base.
+        # The template subtype of each concrete class, as MEOS.NET's Model.subtype_of.
+        self.subtype_of: dict[str, str] = {}
         for leaf in [n for n, v in self.om["lattice"].items()
                      if isinstance(v, dict) and v.get("kind") == "leaf"]:
-            for suffix in SUBTYPE_SUFFIX.values():
+            for subtype, suffix in SUBTYPE_SUFFIX.items():
                 if leaf + suffix in self.om["classes"]:
                     self.parent[leaf + suffix] = leaf
+                    self.subtype_of[leaf + suffix] = subtype
 
         for family in [k for k in self.om["companions"] if not k.startswith("_")]:
             for name, node in self.om["companions"][family]["nodes"].items():
@@ -1103,6 +1106,24 @@ class Generator:
             if head in seen:
                 continue
             seen.add(head)
+            methods.append(code)
+            own.append(self.last)
+            entries.append(entry)
+        # A concrete class embeds its leaf, so a value of it is no value of its
+        # template subtype: the class carries each instance member of its subtype,
+        # one taking the subtype's struct as its receiver, as #emit_class of
+        # MEOS.NET's tools/objectgen.py gives them; Go's outer method wins over an
+        # embedded one of the same name. The subtype's other members stay on its class.
+        subtype = self.m.subtype_of.get(cls)
+        for entry in (self.m.om["classes"].get(subtype) or {}).get("methods", []) if subtype else []:
+            f = self.m.functions.get(entry["function"]) or {}
+            first = ((f.get("params") or [{}])[0].get("canonical") or "").replace("const ", "")
+            if entry.get("ooExclude") or self.plumbing(entry) or first.strip() != f"{subtype} *":
+                continue
+            code = self.method_for(cls, entry)
+            if code is None or code.split("\n")[1] in seen:
+                continue
+            seen.add(code.split("\n")[1])
             methods.append(code)
             own.append(self.last)
             entries.append(entry)

@@ -104,3 +104,16 @@ func ExampleTemporal_AppendTinstant_nil() {
 	// Output:
 	// 3
 }
+
+// A concrete class carries the instance members of its template subtype, an instant
+// read from its text as #ExampleTemporal_SetInterp reads one: the timestamp of an
+// instant is its start.
+func ExampleTFloatInst_Timestamptz() {
+	t, _ := types.TFloatFromText("1.5@2020-01-01")
+	inst := types.TFloatInstFromPointer(t.Pointer())
+	ts, _ := inst.Timestamptz()
+	start, _ := t.StartTimestamptz()
+	fmt.Println(ts == start)
+	// Output:
+	// true
+}
