@@ -16,13 +16,6 @@ import (
 	"github.com/MobilityDB/GoMEOS/types"
 )
 
-const (
-	MaxLengthTrip   = 170001
-	MaxLengthHeader = 1024
-	MaxLengthDate   = 12
-	MaxNoTrips      = 64
-)
-
 type TripRecord struct {
 	TripID int
 	VehID  int
@@ -32,11 +25,8 @@ type TripRecord struct {
 }
 
 func main() {
-	// Arrays to compute the results
-	var trips [MaxNoTrips]TripRecord
-	// var currInst [MaxNoTrips]int
-	var tripsDP [MaxNoTrips]*types.Temporal
-	var tripsSED [MaxNoTrips]*types.Temporal
+	// The trips read and their simplifications, as many as the file holds
+	var trips []TripRecord
 
 	// Get start time
 	startTime := time.Now()
@@ -88,18 +78,20 @@ func main() {
 		trip, _ := types.TGeomPointFromHexWKB(tripBuffer)
 
 		// Save the trip record
-		trips[i] = TripRecord{
+		trips = append(trips, TripRecord{
 			TripID: tripID,
 			VehID:  vehID,
 			Day:    day,
 			Seq:    seq,
 			Trip:   trip,
-		}
+		})
 
 		i++
 	}
 
 	recordsIn := i
+	tripsDP := make([]*types.Temporal, recordsIn)
+	tripsSED := make([]*types.Temporal, recordsIn)
 
 	fmt.Println("finish reading csv")
 
