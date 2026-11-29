@@ -115,8 +115,12 @@ func (x *JsonbSet) ArrayLength() (*Set, error) {
 }
 
 // ObjectField is MEOS jsonbset_object_field.
-func (x *JsonbSet) ObjectField(key string, null_handle functions.NullHandleType) (*Set, error) {
-	_r0, _err := functions.JsonbsetObjectField(functions.SetFromPointer(x.Pointer()), key, null_handle)
+func (x *JsonbSet) ObjectField(key string, null_handle string) (*Set, error) {
+	_e_null_handle, _err := functions.NullhandletypeFromString(null_handle)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.JsonbsetObjectField(functions.SetFromPointer(x.Pointer()), key, _e_null_handle)
 	if _err != nil {
 		return nil, _err
 	}
@@ -124,8 +128,12 @@ func (x *JsonbSet) ObjectField(key string, null_handle functions.NullHandleType)
 }
 
 // ObjectFieldText is MEOS jsonbset_object_field_text.
-func (x *JsonbSet) ObjectFieldText(key string, null_handle functions.NullHandleType) (*Set, error) {
-	_r0, _err := functions.JsonbsetObjectFieldText(functions.SetFromPointer(x.Pointer()), key, null_handle)
+func (x *JsonbSet) ObjectFieldText(key string, null_handle string) (*Set, error) {
+	_e_null_handle, _err := functions.NullhandletypeFromString(null_handle)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.JsonbsetObjectFieldText(functions.SetFromPointer(x.Pointer()), key, _e_null_handle)
 	if _err != nil {
 		return nil, _err
 	}
@@ -133,8 +141,12 @@ func (x *JsonbSet) ObjectFieldText(key string, null_handle functions.NullHandleT
 }
 
 // ArrayElement is MEOS jsonbset_array_element.
-func (x *JsonbSet) ArrayElement(idx int, null_handle functions.NullHandleType) (*Set, error) {
-	_r0, _err := functions.JsonbsetArrayElement(functions.SetFromPointer(x.Pointer()), idx, null_handle)
+func (x *JsonbSet) ArrayElement(idx int, null_handle string) (*Set, error) {
+	_e_null_handle, _err := functions.NullhandletypeFromString(null_handle)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.JsonbsetArrayElement(functions.SetFromPointer(x.Pointer()), idx, _e_null_handle)
 	if _err != nil {
 		return nil, _err
 	}
@@ -142,8 +154,12 @@ func (x *JsonbSet) ArrayElement(idx int, null_handle functions.NullHandleType) (
 }
 
 // ArrayElementText is MEOS jsonbset_array_element_text.
-func (x *JsonbSet) ArrayElementText(idx int, null_handle functions.NullHandleType) (*Set, error) {
-	_r0, _err := functions.JsonbsetArrayElementText(functions.SetFromPointer(x.Pointer()), idx, null_handle)
+func (x *JsonbSet) ArrayElementText(idx int, null_handle string) (*Set, error) {
+	_e_null_handle, _err := functions.NullhandletypeFromString(null_handle)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.JsonbsetArrayElementText(functions.SetFromPointer(x.Pointer()), idx, _e_null_handle)
 	if _err != nil {
 		return nil, _err
 	}
@@ -250,8 +266,16 @@ func (x *JsonbSet) SetLax(keys []*Text, newjb *Jsonb, create bool, null_handle s
 }
 
 // ToAlphanumset is MEOS jsonbset_to_alphanumset.
-func (x *JsonbSet) ToAlphanumset(key string, settype functions.MeosType, null_handle functions.NullHandleType) (*Set, error) {
-	_r0, _err := functions.JsonbsetToAlphanumset(functions.SetFromPointer(x.Pointer()), key, settype, null_handle)
+func (x *JsonbSet) ToAlphanumset(key string, settype string, null_handle string) (*Set, error) {
+	_e_settype, _err := functions.MeostypeFromString(settype)
+	if _err != nil {
+		return nil, _err
+	}
+	_e_null_handle, _err := functions.NullhandletypeFromString(null_handle)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.JsonbsetToAlphanumset(functions.SetFromPointer(x.Pointer()), key, _e_settype, _e_null_handle)
 	if _err != nil {
 		return nil, _err
 	}
@@ -259,8 +283,12 @@ func (x *JsonbSet) ToAlphanumset(key string, settype functions.MeosType, null_ha
 }
 
 // ToIntset is MEOS jsonbset_to_intset.
-func (x *JsonbSet) ToIntset(key string, null_handle functions.NullHandleType) (*Set, error) {
-	_r0, _err := functions.JsonbsetToIntset(functions.SetFromPointer(x.Pointer()), key, null_handle)
+func (x *JsonbSet) ToIntset(key string, null_handle string) (*Set, error) {
+	_e_null_handle, _err := functions.NullhandletypeFromString(null_handle)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.JsonbsetToIntset(functions.SetFromPointer(x.Pointer()), key, _e_null_handle)
 	if _err != nil {
 		return nil, _err
 	}
@@ -268,8 +296,12 @@ func (x *JsonbSet) ToIntset(key string, null_handle functions.NullHandleType) (*
 }
 
 // ToBigintset is MEOS jsonbset_to_bigintset.
-func (x *JsonbSet) ToBigintset(key string, null_handle functions.NullHandleType) (*Set, error) {
-	_r0, _err := functions.JsonbsetToBigintset(functions.SetFromPointer(x.Pointer()), key, null_handle)
+func (x *JsonbSet) ToBigintset(key string, null_handle string) (*Set, error) {
+	_e_null_handle, _err := functions.NullhandletypeFromString(null_handle)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.JsonbsetToBigintset(functions.SetFromPointer(x.Pointer()), key, _e_null_handle)
 	if _err != nil {
 		return nil, _err
 	}
@@ -277,8 +309,12 @@ func (x *JsonbSet) ToBigintset(key string, null_handle functions.NullHandleType)
 }
 
 // ToFloatset is MEOS jsonbset_to_floatset.
-func (x *JsonbSet) ToFloatset(key string, null_handle functions.NullHandleType) (*Set, error) {
-	_r0, _err := functions.JsonbsetToFloatset(functions.SetFromPointer(x.Pointer()), key, null_handle)
+func (x *JsonbSet) ToFloatset(key string, null_handle string) (*Set, error) {
+	_e_null_handle, _err := functions.NullhandletypeFromString(null_handle)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.JsonbsetToFloatset(functions.SetFromPointer(x.Pointer()), key, _e_null_handle)
 	if _err != nil {
 		return nil, _err
 	}
@@ -286,8 +322,12 @@ func (x *JsonbSet) ToFloatset(key string, null_handle functions.NullHandleType) 
 }
 
 // ToTextsetKey is MEOS jsonbset_to_textset_key.
-func (x *JsonbSet) ToTextsetKey(key string, null_handle functions.NullHandleType) (*Set, error) {
-	_r0, _err := functions.JsonbsetToTextsetKey(functions.SetFromPointer(x.Pointer()), key, null_handle)
+func (x *JsonbSet) ToTextsetKey(key string, null_handle string) (*Set, error) {
+	_e_null_handle, _err := functions.NullhandletypeFromString(null_handle)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.JsonbsetToTextsetKey(functions.SetFromPointer(x.Pointer()), key, _e_null_handle)
 	if _err != nil {
 		return nil, _err
 	}
@@ -330,7 +370,7 @@ func (x *JsonbSet) DeletePath(path_elems []*Text) (*Set, error) {
 }
 
 // ExtractPath is MEOS jsonbset_extract_path.
-func (x *JsonbSet) ExtractPath(path_elems []*Text, null_handle functions.NullHandleType) (*Set, error) {
+func (x *JsonbSet) ExtractPath(path_elems []*Text, null_handle string) (*Set, error) {
 	_ptrs_path_elems := make([]unsafe.Pointer, len(path_elems))
 	for _i, _v := range path_elems {
 		_ptrs_path_elems[_i] = _v.Pointer()
@@ -339,7 +379,11 @@ func (x *JsonbSet) ExtractPath(path_elems []*Text, null_handle functions.NullHan
 	if len(_ptrs_path_elems) > 0 {
 		_p_path_elems = unsafe.Pointer(&_ptrs_path_elems[0])
 	}
-	_r0, _err := functions.JsonbsetExtractPath(functions.SetFromPointer(x.Pointer()), _p_path_elems, int(len(path_elems)), null_handle)
+	_e_null_handle, _err := functions.NullhandletypeFromString(null_handle)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.JsonbsetExtractPath(functions.SetFromPointer(x.Pointer()), _p_path_elems, int(len(path_elems)), _e_null_handle)
 	if _err != nil {
 		return nil, _err
 	}
@@ -347,7 +391,7 @@ func (x *JsonbSet) ExtractPath(path_elems []*Text, null_handle functions.NullHan
 }
 
 // ExtractPathText is MEOS jsonbset_extract_path_text.
-func (x *JsonbSet) ExtractPathText(path_elems []*Text, null_handle functions.NullHandleType) (*Set, error) {
+func (x *JsonbSet) ExtractPathText(path_elems []*Text, null_handle string) (*Set, error) {
 	_ptrs_path_elems := make([]unsafe.Pointer, len(path_elems))
 	for _i, _v := range path_elems {
 		_ptrs_path_elems[_i] = _v.Pointer()
@@ -356,7 +400,11 @@ func (x *JsonbSet) ExtractPathText(path_elems []*Text, null_handle functions.Nul
 	if len(_ptrs_path_elems) > 0 {
 		_p_path_elems = unsafe.Pointer(&_ptrs_path_elems[0])
 	}
-	_r0, _err := functions.JsonbsetExtractPathText(functions.SetFromPointer(x.Pointer()), _p_path_elems, int(len(path_elems)), null_handle)
+	_e_null_handle, _err := functions.NullhandletypeFromString(null_handle)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.JsonbsetExtractPathText(functions.SetFromPointer(x.Pointer()), _p_path_elems, int(len(path_elems)), _e_null_handle)
 	if _err != nil {
 		return nil, _err
 	}

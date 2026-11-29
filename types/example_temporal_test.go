@@ -53,3 +53,31 @@ func ExampleTemporal_AsHexWKB() {
 	// Output:
 	// 011A000603000000030000E06E8FEC8C020000004046AD008D02000000A01DCB148D0200
 }
+
+// An interpolation is taken as SQL writes it, read by MEOS interptype_from_string.
+func ExampleTemporal_SetInterp() {
+	seq, _ := types.TFloatFromText("Interp=Step;[1@2022-10-01, 2@2022-10-02]")
+	lin, _ := seq.SetInterp("linear")
+	interp, _ := lin.Interp()
+	fmt.Println(interp)
+	// Output:
+	// Linear
+}
+
+func ExampleTemporal_SetInterp_step() {
+	seq, _ := types.TFloatFromText("[1@2022-10-01, 1@2022-10-02]")
+	step, _ := seq.SetInterp("step")
+	interp, _ := step.Interp()
+	fmt.Println(interp)
+	// Output:
+	// Step
+}
+
+// A text MEOS does not name is an error, as MEOS reports it.
+func ExampleTemporal_SetInterp_unknown() {
+	seq, _ := types.TFloatFromText("[1@2022-10-01, 2@2022-10-02]")
+	_, err := seq.SetInterp("curved")
+	fmt.Println(err != nil)
+	// Output:
+	// true
+}

@@ -33,8 +33,12 @@ func TCBufferSeqFromBaseTstzset(cb *CBuffer, s *Set) (*Temporal, error) {
 }
 
 // TCBufferSeqFromBaseTstzspan is MEOS tcbufferseq_from_base_tstzspan.
-func TCBufferSeqFromBaseTstzspan(cb *CBuffer, s *Span, interp functions.Interpolation) (*Temporal, error) {
-	_r0, _err := functions.TcbufferseqFromBaseTstzspan(functions.CbufferFromPointer(cb.Pointer()), functions.SpanFromPointer(s.Pointer()), interp)
+func TCBufferSeqFromBaseTstzspan(cb *CBuffer, s *Span, interp string) (*Temporal, error) {
+	_e_interp, _err := functions.InterptypeFromString(interp)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TcbufferseqFromBaseTstzspan(functions.CbufferFromPointer(cb.Pointer()), functions.SpanFromPointer(s.Pointer()), _e_interp)
 	if _err != nil {
 		return nil, _err
 	}

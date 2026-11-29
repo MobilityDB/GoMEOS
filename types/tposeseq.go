@@ -33,8 +33,12 @@ func TPoseSeqFromBaseTstzset(pose *Pose, s *Set) (*Temporal, error) {
 }
 
 // TPoseSeqFromBaseTstzspan is MEOS tposeseq_from_base_tstzspan.
-func TPoseSeqFromBaseTstzspan(pose *Pose, s *Span, interp functions.Interpolation) (*Temporal, error) {
-	_r0, _err := functions.TposeseqFromBaseTstzspan(functions.PoseFromPointer(pose.Pointer()), functions.SpanFromPointer(s.Pointer()), interp)
+func TPoseSeqFromBaseTstzspan(pose *Pose, s *Span, interp string) (*Temporal, error) {
+	_e_interp, _err := functions.InterptypeFromString(interp)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TposeseqFromBaseTstzspan(functions.PoseFromPointer(pose.Pointer()), functions.SpanFromPointer(s.Pointer()), _e_interp)
 	if _err != nil {
 		return nil, _err
 	}

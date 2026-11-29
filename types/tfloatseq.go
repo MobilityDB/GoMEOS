@@ -33,8 +33,12 @@ func TFloatSeqFromBaseTstzset(d float64, s *Set) (*Temporal, error) {
 }
 
 // TFloatSeqFromBaseTstzspan is MEOS tfloatseq_from_base_tstzspan.
-func TFloatSeqFromBaseTstzspan(d float64, s *Span, interp functions.Interpolation) (*Temporal, error) {
-	_r0, _err := functions.TfloatseqFromBaseTstzspan(d, functions.SpanFromPointer(s.Pointer()), interp)
+func TFloatSeqFromBaseTstzspan(d float64, s *Span, interp string) (*Temporal, error) {
+	_e_interp, _err := functions.InterptypeFromString(interp)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TfloatseqFromBaseTstzspan(d, functions.SpanFromPointer(s.Pointer()), _e_interp)
 	if _err != nil {
 		return nil, _err
 	}

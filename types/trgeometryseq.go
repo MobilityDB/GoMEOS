@@ -24,7 +24,7 @@ func TRGeometrySeqFromPointer(p unsafe.Pointer) *TRGeometrySeq {
 }
 
 // TRGeometrySeqMake is MEOS trgeometryseq_make.
-func TRGeometrySeqMake(geom *Geo, instants []*Temporal, lower_inc bool, upper_inc bool, interp functions.Interpolation, normalize bool) (*Temporal, error) {
+func TRGeometrySeqMake(geom *Geo, instants []*Temporal, lower_inc bool, upper_inc bool, interp string, normalize bool) (*Temporal, error) {
 	_ptrs_instants := make([]unsafe.Pointer, len(instants))
 	for _i, _v := range instants {
 		_ptrs_instants[_i] = _v.Pointer()
@@ -33,7 +33,11 @@ func TRGeometrySeqMake(geom *Geo, instants []*Temporal, lower_inc bool, upper_in
 	if len(_ptrs_instants) > 0 {
 		_p_instants = unsafe.Pointer(&_ptrs_instants[0])
 	}
-	_r0, _err := functions.TrgeometryseqMake(functions.GeomFromPointer(geom.Pointer()), _p_instants, int(len(instants)), lower_inc, upper_inc, interp, normalize)
+	_e_interp, _err := functions.InterptypeFromString(interp)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TrgeometryseqMake(functions.GeomFromPointer(geom.Pointer()), _p_instants, int(len(instants)), lower_inc, upper_inc, _e_interp, normalize)
 	if _err != nil {
 		return nil, _err
 	}

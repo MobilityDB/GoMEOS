@@ -24,8 +24,12 @@ func RaQuetFromPointer(p unsafe.Pointer) *RaQuet {
 }
 
 // RaQuetPixtypeSize is MEOS raquet_pixtype_size.
-func RaQuetPixtypeSize(pixtype functions.MeosPixType) (uint, error) {
-	_r0, _err := functions.RaquetPixtypeSize(pixtype)
+func RaQuetPixtypeSize(pixtype string) (uint, error) {
+	_e_pixtype, _err := functions.MeospixtypeFromString(pixtype)
+	if _err != nil {
+		return 0, _err
+	}
+	_r0, _err := functions.RaquetPixtypeSize(_e_pixtype)
 	if _err != nil {
 		return 0, _err
 	}
@@ -83,12 +87,16 @@ func (x *RaQuet) AsCoverageJSON() (string, error) {
 }
 
 // RaQuetMake is MEOS raquet_make.
-func RaQuetMake(quadbin Quadbin, width int32, height int32, pixtype functions.MeosPixType, nodata float64, has_nodata bool, pixels []byte) (*RaQuet, error) {
+func RaQuetMake(quadbin Quadbin, width int32, height int32, pixtype string, nodata float64, has_nodata bool, pixels []byte) (*RaQuet, error) {
 	var _p_pixels unsafe.Pointer
 	if len(pixels) > 0 {
 		_p_pixels = unsafe.Pointer(&pixels[0])
 	}
-	_r0, _err := functions.RaquetMake(functions.Quadbin(quadbin), width, height, pixtype, nodata, has_nodata, _p_pixels, uint(len(pixels)))
+	_e_pixtype, _err := functions.MeospixtypeFromString(pixtype)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.RaquetMake(functions.Quadbin(quadbin), width, height, _e_pixtype, nodata, has_nodata, _p_pixels, uint(len(pixels)))
 	if _err != nil {
 		return nil, _err
 	}

@@ -143,8 +143,12 @@ func (x *TJsonb) Unnest(values unsafe.Pointer) ([]*SpanSet, error) {
 }
 
 // ArrayElement is MEOS tjsonb_array_element.
-func (x *TJsonb) ArrayElement(idx int, null_handle functions.NullHandleType) (*Temporal, error) {
-	_r0, _err := functions.TjsonbArrayElement(functions.TemporalFromPointer(x.Pointer()), idx, null_handle)
+func (x *TJsonb) ArrayElement(idx int, null_handle string) (*Temporal, error) {
+	_e_null_handle, _err := functions.NullhandletypeFromString(null_handle)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TjsonbArrayElement(functions.TemporalFromPointer(x.Pointer()), idx, _e_null_handle)
 	if _err != nil {
 		return nil, _err
 	}
@@ -152,8 +156,12 @@ func (x *TJsonb) ArrayElement(idx int, null_handle functions.NullHandleType) (*T
 }
 
 // ArrayElementText is MEOS tjsonb_array_element_text.
-func (x *TJsonb) ArrayElementText(idx int, null_handle functions.NullHandleType) (*Temporal, error) {
-	_r0, _err := functions.TjsonbArrayElementText(functions.TemporalFromPointer(x.Pointer()), idx, null_handle)
+func (x *TJsonb) ArrayElementText(idx int, null_handle string) (*Temporal, error) {
+	_e_null_handle, _err := functions.NullhandletypeFromString(null_handle)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TjsonbArrayElementText(functions.TemporalFromPointer(x.Pointer()), idx, _e_null_handle)
 	if _err != nil {
 		return nil, _err
 	}
@@ -282,7 +290,7 @@ func (x *TJsonb) ExistsArray(keys []*Text, any bool) (*Temporal, error) {
 }
 
 // ExtractPath is MEOS tjsonb_extract_path.
-func (x *TJsonb) ExtractPath(path_elems []*Text, null_handle functions.NullHandleType) (*Temporal, error) {
+func (x *TJsonb) ExtractPath(path_elems []*Text, null_handle string) (*Temporal, error) {
 	_ptrs_path_elems := make([]unsafe.Pointer, len(path_elems))
 	for _i, _v := range path_elems {
 		_ptrs_path_elems[_i] = _v.Pointer()
@@ -291,7 +299,11 @@ func (x *TJsonb) ExtractPath(path_elems []*Text, null_handle functions.NullHandl
 	if len(_ptrs_path_elems) > 0 {
 		_p_path_elems = unsafe.Pointer(&_ptrs_path_elems[0])
 	}
-	_r0, _err := functions.TjsonbExtractPath(functions.TemporalFromPointer(x.Pointer()), _p_path_elems, int(len(path_elems)), null_handle)
+	_e_null_handle, _err := functions.NullhandletypeFromString(null_handle)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TjsonbExtractPath(functions.TemporalFromPointer(x.Pointer()), _p_path_elems, int(len(path_elems)), _e_null_handle)
 	if _err != nil {
 		return nil, _err
 	}
@@ -299,7 +311,7 @@ func (x *TJsonb) ExtractPath(path_elems []*Text, null_handle functions.NullHandl
 }
 
 // ExtractPathText is MEOS tjsonb_extract_path_text.
-func (x *TJsonb) ExtractPathText(path_elems []*Text, null_handle functions.NullHandleType) (*Temporal, error) {
+func (x *TJsonb) ExtractPathText(path_elems []*Text, null_handle string) (*Temporal, error) {
 	_ptrs_path_elems := make([]unsafe.Pointer, len(path_elems))
 	for _i, _v := range path_elems {
 		_ptrs_path_elems[_i] = _v.Pointer()
@@ -308,7 +320,11 @@ func (x *TJsonb) ExtractPathText(path_elems []*Text, null_handle functions.NullH
 	if len(_ptrs_path_elems) > 0 {
 		_p_path_elems = unsafe.Pointer(&_ptrs_path_elems[0])
 	}
-	_r0, _err := functions.TjsonbExtractPathText(functions.TemporalFromPointer(x.Pointer()), _p_path_elems, int(len(path_elems)), null_handle)
+	_e_null_handle, _err := functions.NullhandletypeFromString(null_handle)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TjsonbExtractPathText(functions.TemporalFromPointer(x.Pointer()), _p_path_elems, int(len(path_elems)), _e_null_handle)
 	if _err != nil {
 		return nil, _err
 	}
@@ -333,8 +349,12 @@ func (x *TJsonb) Insert(keys []*Text, newjb *Jsonb, after bool) (*Temporal, erro
 }
 
 // ObjectField is MEOS tjsonb_object_field.
-func (x *TJsonb) ObjectField(key string, null_handle functions.NullHandleType) (*Temporal, error) {
-	_r0, _err := functions.TjsonbObjectField(functions.TemporalFromPointer(x.Pointer()), key, null_handle)
+func (x *TJsonb) ObjectField(key string, null_handle string) (*Temporal, error) {
+	_e_null_handle, _err := functions.NullhandletypeFromString(null_handle)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TjsonbObjectField(functions.TemporalFromPointer(x.Pointer()), key, _e_null_handle)
 	if _err != nil {
 		return nil, _err
 	}
@@ -342,8 +362,12 @@ func (x *TJsonb) ObjectField(key string, null_handle functions.NullHandleType) (
 }
 
 // ObjectFieldText is MEOS tjsonb_object_field_text.
-func (x *TJsonb) ObjectFieldText(key string, null_handle functions.NullHandleType) (*Temporal, error) {
-	_r0, _err := functions.TjsonbObjectFieldText(functions.TemporalFromPointer(x.Pointer()), key, null_handle)
+func (x *TJsonb) ObjectFieldText(key string, null_handle string) (*Temporal, error) {
+	_e_null_handle, _err := functions.NullhandletypeFromString(null_handle)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TjsonbObjectFieldText(functions.TemporalFromPointer(x.Pointer()), key, _e_null_handle)
 	if _err != nil {
 		return nil, _err
 	}
@@ -439,8 +463,12 @@ func (x *TJsonb) StripNulls(strip_in_arrays bool) (*Temporal, error) {
 }
 
 // ToTbigint is MEOS tjsonb_to_tbigint.
-func (x *TJsonb) ToTbigint(key string, null_handle functions.NullHandleType) (*Temporal, error) {
-	_r0, _err := functions.TjsonbToTbigint(functions.TemporalFromPointer(x.Pointer()), key, null_handle)
+func (x *TJsonb) ToTbigint(key string, null_handle string) (*Temporal, error) {
+	_e_null_handle, _err := functions.NullhandletypeFromString(null_handle)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TjsonbToTbigint(functions.TemporalFromPointer(x.Pointer()), key, _e_null_handle)
 	if _err != nil {
 		return nil, _err
 	}
@@ -448,8 +476,12 @@ func (x *TJsonb) ToTbigint(key string, null_handle functions.NullHandleType) (*T
 }
 
 // ToTbool is MEOS tjsonb_to_tbool.
-func (x *TJsonb) ToTbool(key string, null_handle functions.NullHandleType) (*Temporal, error) {
-	_r0, _err := functions.TjsonbToTbool(functions.TemporalFromPointer(x.Pointer()), key, null_handle)
+func (x *TJsonb) ToTbool(key string, null_handle string) (*Temporal, error) {
+	_e_null_handle, _err := functions.NullhandletypeFromString(null_handle)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TjsonbToTbool(functions.TemporalFromPointer(x.Pointer()), key, _e_null_handle)
 	if _err != nil {
 		return nil, _err
 	}
@@ -457,8 +489,16 @@ func (x *TJsonb) ToTbool(key string, null_handle functions.NullHandleType) (*Tem
 }
 
 // ToTfloat is MEOS tjsonb_to_tfloat.
-func (x *TJsonb) ToTfloat(key string, interp functions.Interpolation, null_handle functions.NullHandleType) (*Temporal, error) {
-	_r0, _err := functions.TjsonbToTfloat(functions.TemporalFromPointer(x.Pointer()), key, interp, null_handle)
+func (x *TJsonb) ToTfloat(key string, interp string, null_handle string) (*Temporal, error) {
+	_e_interp, _err := functions.InterptypeFromString(interp)
+	if _err != nil {
+		return nil, _err
+	}
+	_e_null_handle, _err := functions.NullhandletypeFromString(null_handle)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TjsonbToTfloat(functions.TemporalFromPointer(x.Pointer()), key, _e_interp, _e_null_handle)
 	if _err != nil {
 		return nil, _err
 	}
@@ -466,8 +506,16 @@ func (x *TJsonb) ToTfloat(key string, interp functions.Interpolation, null_handl
 }
 
 // ToTgeogpoint is MEOS tjsonb_to_tgeogpoint.
-func (x *TJsonb) ToTgeogpoint(key string, interp functions.Interpolation, null_handle functions.NullHandleType) (*Temporal, error) {
-	_r0, _err := functions.TjsonbToTgeogpoint(functions.TemporalFromPointer(x.Pointer()), key, interp, null_handle)
+func (x *TJsonb) ToTgeogpoint(key string, interp string, null_handle string) (*Temporal, error) {
+	_e_interp, _err := functions.InterptypeFromString(interp)
+	if _err != nil {
+		return nil, _err
+	}
+	_e_null_handle, _err := functions.NullhandletypeFromString(null_handle)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TjsonbToTgeogpoint(functions.TemporalFromPointer(x.Pointer()), key, _e_interp, _e_null_handle)
 	if _err != nil {
 		return nil, _err
 	}
@@ -475,8 +523,12 @@ func (x *TJsonb) ToTgeogpoint(key string, interp functions.Interpolation, null_h
 }
 
 // ToTgeography is MEOS tjsonb_to_tgeography.
-func (x *TJsonb) ToTgeography(key string, null_handle functions.NullHandleType) (*Temporal, error) {
-	_r0, _err := functions.TjsonbToTgeography(functions.TemporalFromPointer(x.Pointer()), key, null_handle)
+func (x *TJsonb) ToTgeography(key string, null_handle string) (*Temporal, error) {
+	_e_null_handle, _err := functions.NullhandletypeFromString(null_handle)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TjsonbToTgeography(functions.TemporalFromPointer(x.Pointer()), key, _e_null_handle)
 	if _err != nil {
 		return nil, _err
 	}
@@ -484,8 +536,12 @@ func (x *TJsonb) ToTgeography(key string, null_handle functions.NullHandleType) 
 }
 
 // ToTgeometry is MEOS tjsonb_to_tgeometry.
-func (x *TJsonb) ToTgeometry(key string, null_handle functions.NullHandleType) (*Temporal, error) {
-	_r0, _err := functions.TjsonbToTgeometry(functions.TemporalFromPointer(x.Pointer()), key, null_handle)
+func (x *TJsonb) ToTgeometry(key string, null_handle string) (*Temporal, error) {
+	_e_null_handle, _err := functions.NullhandletypeFromString(null_handle)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TjsonbToTgeometry(functions.TemporalFromPointer(x.Pointer()), key, _e_null_handle)
 	if _err != nil {
 		return nil, _err
 	}
@@ -493,8 +549,16 @@ func (x *TJsonb) ToTgeometry(key string, null_handle functions.NullHandleType) (
 }
 
 // ToTgeompoint is MEOS tjsonb_to_tgeompoint.
-func (x *TJsonb) ToTgeompoint(key string, interp functions.Interpolation, null_handle functions.NullHandleType) (*Temporal, error) {
-	_r0, _err := functions.TjsonbToTgeompoint(functions.TemporalFromPointer(x.Pointer()), key, interp, null_handle)
+func (x *TJsonb) ToTgeompoint(key string, interp string, null_handle string) (*Temporal, error) {
+	_e_interp, _err := functions.InterptypeFromString(interp)
+	if _err != nil {
+		return nil, _err
+	}
+	_e_null_handle, _err := functions.NullhandletypeFromString(null_handle)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TjsonbToTgeompoint(functions.TemporalFromPointer(x.Pointer()), key, _e_interp, _e_null_handle)
 	if _err != nil {
 		return nil, _err
 	}
@@ -502,8 +566,12 @@ func (x *TJsonb) ToTgeompoint(key string, interp functions.Interpolation, null_h
 }
 
 // ToTint is MEOS tjsonb_to_tint.
-func (x *TJsonb) ToTint(key string, null_handle functions.NullHandleType) (*Temporal, error) {
-	_r0, _err := functions.TjsonbToTint(functions.TemporalFromPointer(x.Pointer()), key, null_handle)
+func (x *TJsonb) ToTint(key string, null_handle string) (*Temporal, error) {
+	_e_null_handle, _err := functions.NullhandletypeFromString(null_handle)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TjsonbToTint(functions.TemporalFromPointer(x.Pointer()), key, _e_null_handle)
 	if _err != nil {
 		return nil, _err
 	}
@@ -511,8 +579,12 @@ func (x *TJsonb) ToTint(key string, null_handle functions.NullHandleType) (*Temp
 }
 
 // ToTtextKey is MEOS tjsonb_to_ttext_key.
-func (x *TJsonb) ToTtextKey(key string, null_handle functions.NullHandleType) (*Temporal, error) {
-	_r0, _err := functions.TjsonbToTtextKey(functions.TemporalFromPointer(x.Pointer()), key, null_handle)
+func (x *TJsonb) ToTtextKey(key string, null_handle string) (*Temporal, error) {
+	_e_null_handle, _err := functions.NullhandletypeFromString(null_handle)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TjsonbToTtextKey(functions.TemporalFromPointer(x.Pointer()), key, _e_null_handle)
 	if _err != nil {
 		return nil, _err
 	}
@@ -859,10 +931,14 @@ func TJsonbMergeAgg(values []*TJsonb) (*Temporal, error) {
 }
 
 // TJsonbAppendInstantAgg is the aggregate appendInstantAgg: MEOS temporal_app_tinst_transfn over the values, then temporal_append_finalfn.
-func TJsonbAppendInstantAgg(values []*TJsonb, interp functions.Interpolation, maxdist float64, maxt *functions.Interval) (*Temporal, error) {
+func TJsonbAppendInstantAgg(values []*TJsonb, interp string, maxdist float64, maxt *functions.Interval) (*Temporal, error) {
 	_state := &functions.Temporal{}
+	_e_interp, _err := functions.InterptypeFromString(interp)
+	if _err != nil {
+		return nil, _err
+	}
 	for _, _v := range values {
-		_s, _err := functions.TemporalAppTinstTransfn(_state, functions.TInstantFromPointer(_v.Pointer()), interp, maxdist, maxt)
+		_s, _err := functions.TemporalAppTinstTransfn(_state, functions.TInstantFromPointer(_v.Pointer()), _e_interp, maxdist, maxt)
 		if _err != nil {
 			return nil, _err
 		}

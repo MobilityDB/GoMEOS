@@ -41,7 +41,7 @@ func TRGeometrySeqSetMake(geom *Geo, sequences []*Temporal, normalize bool) (*Te
 }
 
 // TRGeometrySeqSetMakeGaps is MEOS trgeometryseqset_make_gaps.
-func TRGeometrySeqSetMakeGaps(geom *Geo, instants []*Temporal, interp functions.Interpolation, maxt *functions.Interval, maxdist float64) (*Temporal, error) {
+func TRGeometrySeqSetMakeGaps(geom *Geo, instants []*Temporal, interp string, maxt *functions.Interval, maxdist float64) (*Temporal, error) {
 	_ptrs_instants := make([]unsafe.Pointer, len(instants))
 	for _i, _v := range instants {
 		_ptrs_instants[_i] = _v.Pointer()
@@ -50,7 +50,11 @@ func TRGeometrySeqSetMakeGaps(geom *Geo, instants []*Temporal, interp functions.
 	if len(_ptrs_instants) > 0 {
 		_p_instants = unsafe.Pointer(&_ptrs_instants[0])
 	}
-	_r0, _err := functions.TrgeometryseqsetMakeGaps(functions.GeomFromPointer(geom.Pointer()), _p_instants, int(len(instants)), interp, maxt, maxdist)
+	_e_interp, _err := functions.InterptypeFromString(interp)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TrgeometryseqsetMakeGaps(functions.GeomFromPointer(geom.Pointer()), _p_instants, int(len(instants)), _e_interp, maxt, maxdist)
 	if _err != nil {
 		return nil, _err
 	}
