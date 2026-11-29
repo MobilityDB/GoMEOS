@@ -139,6 +139,33 @@ func IntSpanSetFromWKB(wkb []byte) (*IntSpanSet, error) {
 	return IntSpanSetFromPointer(r.Pointer()), nil
 }
 
+// IntSpanSetOverleft is MEOS overleft_int_spanset.
+func IntSpanSetOverleft(i int, ss *SpanSet) (bool, error) {
+	_r0, _err := functions.OverleftIntSpanset(i, functions.SpanSetFromPointer(ss.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// IntSpanSetOverright is MEOS overright_int_spanset.
+func IntSpanSetOverright(i int, ss *SpanSet) (bool, error) {
+	_r0, _err := functions.OverrightIntSpanset(i, functions.SpanSetFromPointer(ss.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// IntSpanSetMinus is MEOS minus_int_spanset.
+func IntSpanSetMinus(i int, ss *SpanSet) (*SpanSet, error) {
+	_r0, _err := functions.MinusIntSpanset(i, functions.SpanSetFromPointer(ss.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return SpanSetFromPointer(_r0.Pointer()), nil
+}
+
 // op_adjacent_spanset_int is MEOS adjacent_spanset_int.
 func (x *IntSpanSet) op_adjacent_spanset_int(i int) (bool, error) {
 	_r0, _err := functions.AdjacentSpansetInt(functions.SpanSetFromPointer(x.Pointer()), i)

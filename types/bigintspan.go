@@ -175,6 +175,24 @@ func BigIntSpanFromWKB(wkb []byte) (*BigIntSpan, error) {
 	return BigIntSpanFromPointer(r.Pointer()), nil
 }
 
+// BigIntSpanOverleft is MEOS overleft_bigint_span.
+func BigIntSpanOverleft(i int64, s *Span) (bool, error) {
+	_r0, _err := functions.OverleftBigintSpan(i, functions.SpanFromPointer(s.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// BigIntSpanOverright is MEOS overright_bigint_span.
+func BigIntSpanOverright(i int64, s *Span) (bool, error) {
+	_r0, _err := functions.OverrightBigintSpan(i, functions.SpanFromPointer(s.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
 // op_adjacent_span_bigint is MEOS adjacent_span_bigint.
 func (x *BigIntSpan) op_adjacent_span_bigint(i int64) (bool, error) {
 	_r0, _err := functions.AdjacentSpanBigint(functions.SpanFromPointer(x.Pointer()), i)

@@ -35,8 +35,11 @@ This document states the rule every MobilityDB binding follows, as MobilityDB's
    model's projection: every class, method, name and default string comes from `objectModel`, and it
    is the package users import, beside the flat `functions/` its methods call. An array a function
    takes or answers, as the shape's `inputArrays` and `arrayReturn` state it, is a Go slice: of the
-   class of each element, or of the scalar it is. `python3 tools/objectgen.py --report` names each
-   function the object model assigns a class and the object layer leaves out, with its reason.
+   class of each element, or of the scalar it is. An operator the object model makes static, an
+   operation with no SQL commutator onto its right operand (`receiver: none`), is a function of its
+   class taking the operands in SQL order: `Raster.sub(10, r)` is `types.RasterSub(10, r)`.
+   `python3 tools/objectgen.py --report` names each function the object model assigns a class and
+   the object layer leaves out, with its reason.
 
 ## What is open
 

@@ -962,6 +962,24 @@ func RasterATileValueSeries(traj *Temporal, rqarr []*RaQuet, spans *Span, vspan 
 	return _r0, nil
 }
 
+// RasterDiv is MEOS div_float_raster.
+func RasterDiv(d float64, rast *Raster) (*Raster, error) {
+	_r0, _err := functions.DivFloatRaster(d, rast.Pointer())
+	if _err != nil {
+		return nil, _err
+	}
+	return RasterFromPointer(_r0), nil
+}
+
+// RasterSub is MEOS sub_float_raster.
+func RasterSub(d float64, rast *Raster) (*Raster, error) {
+	_r0, _err := functions.SubFloatRaster(d, rast.Pointer())
+	if _err != nil {
+		return nil, _err
+	}
+	return RasterFromPointer(_r0), nil
+}
+
 // op_add_raster_float is MEOS add_raster_float.
 func (x *Raster) op_add_raster_float(d float64) (*Raster, error) {
 	_r0, _err := functions.AddRasterFloat(x.Pointer(), d)

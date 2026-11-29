@@ -233,6 +233,42 @@ func (x *TS2Cell) String() string {
 	return s
 }
 
+// TS2CellEverEq is MEOS ever_eq_s2cell_ts2cell.
+func TS2CellEverEq(cell S2Cell, temp *Temporal) (int, error) {
+	_r0, _err := functions.EverEqS2cellTs2cell(functions.S2CellId(cell), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// TS2CellEverNe is MEOS ever_ne_s2cell_ts2cell.
+func TS2CellEverNe(cell S2Cell, temp *Temporal) (int, error) {
+	_r0, _err := functions.EverNeS2cellTs2cell(functions.S2CellId(cell), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// TS2CellAlwaysEq is MEOS always_eq_s2cell_ts2cell.
+func TS2CellAlwaysEq(cell S2Cell, temp *Temporal) (int, error) {
+	_r0, _err := functions.AlwaysEqS2cellTs2cell(functions.S2CellId(cell), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// TS2CellAlwaysNe is MEOS always_ne_s2cell_ts2cell.
+func TS2CellAlwaysNe(cell S2Cell, temp *Temporal) (int, error) {
+	_r0, _err := functions.AlwaysNeS2cellTs2cell(functions.S2CellId(cell), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
 // op_always_eq_ts2cell_s2cell is MEOS always_eq_ts2cell_s2cell.
 func (x *TS2Cell) op_always_eq_ts2cell_s2cell(cell S2Cell) (int, error) {
 	_r0, _err := functions.AlwaysEqTs2cellS2cell(functions.TemporalFromPointer(x.Pointer()), functions.S2CellId(cell))

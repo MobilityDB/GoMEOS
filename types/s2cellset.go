@@ -161,6 +161,15 @@ func (x *S2CellSet) String() string {
 	return s
 }
 
+// S2CellSetMinus is MEOS minus_s2cell_set.
+func S2CellSetMinus(cell S2Cell, s *Set) (*Set, error) {
+	_r0, _err := functions.MinusS2cellSet(functions.S2CellId(cell), functions.SetFromPointer(s.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return SetFromPointer(_r0.Pointer()), nil
+}
+
 // op_contains_set_s2cell is MEOS contains_set_s2cell.
 func (x *S2CellSet) op_contains_set_s2cell(cell S2Cell) (bool, error) {
 	_r0, _err := functions.ContainsSetS2cell(functions.SetFromPointer(x.Pointer()), functions.S2CellId(cell))

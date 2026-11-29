@@ -327,6 +327,132 @@ func (x *TInt) String() string {
 	return s
 }
 
+// TIntAlwaysEq is MEOS always_eq_int_tint.
+func TIntAlwaysEq(i int, temp *Temporal) (int, error) {
+	_r0, _err := functions.AlwaysEqIntTint(i, functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// TIntAlwaysGe is MEOS always_ge_int_tint.
+func TIntAlwaysGe(i int, temp *Temporal) (int, error) {
+	_r0, _err := functions.AlwaysGeIntTint(i, functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// TIntAlwaysGt is MEOS always_gt_int_tint.
+func TIntAlwaysGt(i int, temp *Temporal) (int, error) {
+	_r0, _err := functions.AlwaysGtIntTint(i, functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// TIntAlwaysLe is MEOS always_le_int_tint.
+func TIntAlwaysLe(i int, temp *Temporal) (int, error) {
+	_r0, _err := functions.AlwaysLeIntTint(i, functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// TIntAlwaysLt is MEOS always_lt_int_tint.
+func TIntAlwaysLt(i int, temp *Temporal) (int, error) {
+	_r0, _err := functions.AlwaysLtIntTint(i, functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// TIntAlwaysNe is MEOS always_ne_int_tint.
+func TIntAlwaysNe(i int, temp *Temporal) (int, error) {
+	_r0, _err := functions.AlwaysNeIntTint(i, functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// TIntEverEq is MEOS ever_eq_int_tint.
+func TIntEverEq(i int, temp *Temporal) (int, error) {
+	_r0, _err := functions.EverEqIntTint(i, functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// TIntEverGe is MEOS ever_ge_int_tint.
+func TIntEverGe(i int, temp *Temporal) (int, error) {
+	_r0, _err := functions.EverGeIntTint(i, functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// TIntEverGt is MEOS ever_gt_int_tint.
+func TIntEverGt(i int, temp *Temporal) (int, error) {
+	_r0, _err := functions.EverGtIntTint(i, functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// TIntEverLe is MEOS ever_le_int_tint.
+func TIntEverLe(i int, temp *Temporal) (int, error) {
+	_r0, _err := functions.EverLeIntTint(i, functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// TIntEverLt is MEOS ever_lt_int_tint.
+func TIntEverLt(i int, temp *Temporal) (int, error) {
+	_r0, _err := functions.EverLtIntTint(i, functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// TIntEverNe is MEOS ever_ne_int_tint.
+func TIntEverNe(i int, temp *Temporal) (int, error) {
+	_r0, _err := functions.EverNeIntTint(i, functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// TIntDiv is MEOS div_int_tint.
+func TIntDiv(i int, tnumber *Temporal) (*Temporal, error) {
+	_r0, _err := functions.DivIntTint(i, functions.TemporalFromPointer(tnumber.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// TIntSub is MEOS sub_int_tint.
+func TIntSub(i int, tnumber *Temporal) (*Temporal, error) {
+	_r0, _err := functions.SubIntTint(i, functions.TemporalFromPointer(tnumber.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
 // op_add_tint_int is MEOS add_tint_int.
 func (x *TInt) op_add_tint_int(i int) (*Temporal, error) {
 	_r0, _err := functions.AddTintInt(functions.TemporalFromPointer(x.Pointer()), i)

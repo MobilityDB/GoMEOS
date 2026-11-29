@@ -165,6 +165,33 @@ func (x *DateSet) String() string {
 	return s
 }
 
+// DateSetOverafter is MEOS overafter_date_set.
+func DateSetOverafter(d int32, s *Set) (bool, error) {
+	_r0, _err := functions.OverafterDateSet(d, functions.SetFromPointer(s.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// DateSetOverbefore is MEOS overbefore_date_set.
+func DateSetOverbefore(d int32, s *Set) (bool, error) {
+	_r0, _err := functions.OverbeforeDateSet(d, functions.SetFromPointer(s.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// DateSetMinus is MEOS minus_date_set.
+func DateSetMinus(d int32, s *Set) (*Set, error) {
+	_r0, _err := functions.MinusDateSet(d, functions.SetFromPointer(s.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return SetFromPointer(_r0.Pointer()), nil
+}
+
 // op_after_set_date is MEOS after_set_date.
 func (x *DateSet) op_after_set_date(d int32) (bool, error) {
 	_r0, _err := functions.AfterSetDate(functions.SetFromPointer(x.Pointer()), d)

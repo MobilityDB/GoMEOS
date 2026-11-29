@@ -156,6 +156,33 @@ func (x *IntSet) String() string {
 	return s
 }
 
+// IntSetOverleft is MEOS overleft_int_set.
+func IntSetOverleft(i int, s *Set) (bool, error) {
+	_r0, _err := functions.OverleftIntSet(i, functions.SetFromPointer(s.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// IntSetOverright is MEOS overright_int_set.
+func IntSetOverright(i int, s *Set) (bool, error) {
+	_r0, _err := functions.OverrightIntSet(i, functions.SetFromPointer(s.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// IntSetMinus is MEOS minus_int_set.
+func IntSetMinus(i int, s *Set) (*Set, error) {
+	_r0, _err := functions.MinusIntSet(i, functions.SetFromPointer(s.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return SetFromPointer(_r0.Pointer()), nil
+}
+
 // op_contains_set_int is MEOS contains_set_int.
 func (x *IntSet) op_contains_set_int(i int) (bool, error) {
 	_r0, _err := functions.ContainsSetInt(functions.SetFromPointer(x.Pointer()), i)
