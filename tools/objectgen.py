@@ -478,6 +478,9 @@ class Generator:
         prelude = []
 
         args, decl = [], []
+        # The parameters MEOS accepts as NULL, by the Go name the flat layer gives them.
+        nullable = {codegen._go_param_name(n)
+                    for n in (f.get("shape") or {}).get("nullable") or []}
         # The enumerations taken as their text (#enum_text_of): each is read
         # through its from-string function at the top of the body.
         enum_reads: list[tuple[str, str, str]] = []
@@ -524,6 +527,16 @@ class Generator:
                 self.deferred[cls].append(f"{oo}: parameter {pname} is {ptype}")
                 return None
             gotype, expr = mapped
+            # A class MEOS accepts as NULL (`shape.nullable`, from its @nullable) takes
+            # nil, as #nullableParam of MEOS.js's codegen/ObjectGenerator.ts reads it: a
+            # nil handle has no field to reach its pointer through, so the pointer is
+            # read only for a value and NULL passes otherwise.
+            reach = f"{ident(pname)}.Pointer()"
+            if pname in nullable and reach in expr:
+                local = f"_p_{pname}"
+                prelude.append(f"\tvar {local} unsafe.Pointer\n"
+                               f"\tif {ident(pname)} != nil {{\n\t\t{local} = {reach}\n\t}}")
+                expr = expr.replace(reach, local)
             decl.append(f"{ident(pname)} {gotype}")
             args.append(expr)
 

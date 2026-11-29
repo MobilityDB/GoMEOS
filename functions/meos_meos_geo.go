@@ -1655,7 +1655,7 @@ func ContainsSetGeo(s *Set, gs *Geom) (_r0 bool, _err error) {
 // GeoUnionTransfn wraps MEOS C function geo_union_transfn.
 func GeoUnionTransfn(state *Set, gs *Geom) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
-	_cret := C.geo_union_transfn(state._inner, gs._inner)
+	_cret := C.geo_union_transfn(state.Inner(), gs._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1944,7 +1944,7 @@ func STBOXCopy(box *STBox) (_r0 *STBox, _err error) {
 // STBOXMake wraps MEOS C function stbox_make.
 func STBOXMake(hasx bool, hasz bool, geodetic bool, srid int32, xmin float64, xmax float64, ymin float64, ymax float64, zmin float64, zmax float64, s *Span) (_r0 *STBox, _err error) {
 	C.meos_errno_reset()
-	_cret := C.stbox_make(C.bool(hasx), C.bool(hasz), C.bool(geodetic), C.int32_t(srid), C.double(xmin), C.double(xmax), C.double(ymin), C.double(ymax), C.double(zmin), C.double(zmax), s._inner)
+	_cret := C.stbox_make(C.bool(hasx), C.bool(hasz), C.bool(geodetic), C.int32_t(srid), C.double(xmin), C.double(xmax), C.double(ymin), C.double(ymax), C.double(zmin), C.double(zmax), s.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -5868,7 +5868,7 @@ func MindistanceTgeoarrTgeoarr(arr1 unsafe.Pointer, count1 int, arr2 unsafe.Poin
 // TpointTcentroidCombinefn wraps MEOS C function tpoint_tcentroid_combinefn.
 func TpointTcentroidCombinefn(state1 *SkipList, state2 *SkipList) (_r0 *SkipList, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tpoint_tcentroid_combinefn(state1._inner, state2._inner)
+	_cret := C.tpoint_tcentroid_combinefn(state1.Inner(), state2.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -5879,7 +5879,7 @@ func TpointTcentroidCombinefn(state1 *SkipList, state2 *SkipList) (_r0 *SkipList
 // TpointTcentroidFinalfn wraps MEOS C function tpoint_tcentroid_finalfn.
 func TpointTcentroidFinalfn(state *SkipList) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tpoint_tcentroid_finalfn(state._inner)
+	_cret := C.tpoint_tcentroid_finalfn(state.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -5890,7 +5890,7 @@ func TpointTcentroidFinalfn(state *SkipList) (_r0 *Temporal, _err error) {
 // TpointTcentroidTransfn wraps MEOS C function tpoint_tcentroid_transfn.
 func TpointTcentroidTransfn(state *SkipList, temp *Temporal) (_r0 *SkipList, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tpoint_tcentroid_transfn(state._inner, temp._inner)
+	_cret := C.tpoint_tcentroid_transfn(state.Inner(), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -5901,7 +5901,7 @@ func TpointTcentroidTransfn(state *SkipList, temp *Temporal) (_r0 *SkipList, _er
 // STBOXExtentTransfn wraps MEOS C function stbox_extent_transfn.
 func STBOXExtentTransfn(state *STBox, box *STBox) (_r0 *STBox, _err error) {
 	C.meos_errno_reset()
-	_cret := C.stbox_extent_transfn(state._inner, box._inner)
+	_cret := C.stbox_extent_transfn(state.Inner(), box.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -5912,7 +5912,7 @@ func STBOXExtentTransfn(state *STBox, box *STBox) (_r0 *STBox, _err error) {
 // TspatialExtentTransfn wraps MEOS C function tspatial_extent_transfn.
 func TspatialExtentTransfn(state *STBox, temp *Temporal) (_r0 *STBox, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tspatial_extent_transfn(state._inner, temp._inner)
+	_cret := C.tspatial_extent_transfn(state.Inner(), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}

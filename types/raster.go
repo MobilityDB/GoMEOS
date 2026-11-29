@@ -460,7 +460,11 @@ func (x *Raster) Reclass(band int, expr string, pixeltype string, has_nodata boo
 
 // Slope is MEOS raster_slope.
 func (x *Raster) Slope(band int, customextent *Raster, pixeltype string, units string, scale float64, interpolate_nodata bool) (*Raster, error) {
-	_r0, _err := functions.RasterSlope(x.Pointer(), band, customextent.Pointer(), pixeltype, units, scale, interpolate_nodata)
+	var _p_customextent unsafe.Pointer
+	if customextent != nil {
+		_p_customextent = customextent.Pointer()
+	}
+	_r0, _err := functions.RasterSlope(x.Pointer(), band, _p_customextent, pixeltype, units, scale, interpolate_nodata)
 	if _err != nil {
 		return nil, _err
 	}
@@ -469,7 +473,11 @@ func (x *Raster) Slope(band int, customextent *Raster, pixeltype string, units s
 
 // Tpi is MEOS raster_tpi.
 func (x *Raster) Tpi(band int, customextent *Raster, pixeltype string, interpolate_nodata bool) (*Raster, error) {
-	_r0, _err := functions.RasterTpi(x.Pointer(), band, customextent.Pointer(), pixeltype, interpolate_nodata)
+	var _p_customextent unsafe.Pointer
+	if customextent != nil {
+		_p_customextent = customextent.Pointer()
+	}
+	_r0, _err := functions.RasterTpi(x.Pointer(), band, _p_customextent, pixeltype, interpolate_nodata)
 	if _err != nil {
 		return nil, _err
 	}
@@ -478,7 +486,11 @@ func (x *Raster) Tpi(band int, customextent *Raster, pixeltype string, interpola
 
 // Tri is MEOS raster_tri.
 func (x *Raster) Tri(band int, customextent *Raster, pixeltype string, interpolate_nodata bool) (*Raster, error) {
-	_r0, _err := functions.RasterTri(x.Pointer(), band, customextent.Pointer(), pixeltype, interpolate_nodata)
+	var _p_customextent unsafe.Pointer
+	if customextent != nil {
+		_p_customextent = customextent.Pointer()
+	}
+	_r0, _err := functions.RasterTri(x.Pointer(), band, _p_customextent, pixeltype, interpolate_nodata)
 	if _err != nil {
 		return nil, _err
 	}
@@ -487,7 +499,11 @@ func (x *Raster) Tri(band int, customextent *Raster, pixeltype string, interpola
 
 // MapAlgebra is MEOS raster_map_algebra.
 func (x *Raster) MapAlgebra(band int, stat string, pixeltype *string, extenttype *string, customextent *Raster, distancex int32, distancey int32) (*Raster, error) {
-	_r0, _err := functions.RasterMapAlgebra(x.Pointer(), band, stat, pixeltype, extenttype, customextent.Pointer(), distancex, distancey)
+	var _p_customextent unsafe.Pointer
+	if customextent != nil {
+		_p_customextent = customextent.Pointer()
+	}
+	_r0, _err := functions.RasterMapAlgebra(x.Pointer(), band, stat, pixeltype, extenttype, _p_customextent, distancex, distancey)
 	if _err != nil {
 		return nil, _err
 	}

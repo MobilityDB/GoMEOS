@@ -590,7 +590,11 @@ func (x *Temporal) Insert(temp2 *Temporal, connect bool) (*Temporal, error) {
 
 // Merge is MEOS temporal_merge.
 func (x *Temporal) Merge(temp2 *Temporal) (*Temporal, error) {
-	_r0, _err := functions.TemporalMerge(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
+	var _p_temp2 unsafe.Pointer
+	if temp2 != nil {
+		_p_temp2 = temp2.Pointer()
+	}
+	_r0, _err := functions.TemporalMerge(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(_p_temp2))
 	if _err != nil {
 		return nil, _err
 	}

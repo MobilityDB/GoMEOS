@@ -795,7 +795,7 @@ func UnionSetS2cell(s *Set, cell S2CellId) (_r0 *Set, _err error) {
 // S2cellUnionTransfn wraps MEOS C function s2cell_union_transfn.
 func S2cellUnionTransfn(state *Set, cell S2CellId) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
-	_cret := C.s2cell_union_transfn(state._inner, C.S2CellId(cell))
+	_cret := C.s2cell_union_transfn(state.Inner(), C.S2CellId(cell))
 	if _err = meosError(); _err != nil {
 		return
 	}

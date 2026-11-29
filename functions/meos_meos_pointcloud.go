@@ -1024,7 +1024,7 @@ func UnionSetPcpoint(s *Set, pt *Pcpoint) (_r0 *Set, _err error) {
 // PcpointUnionTransfn wraps MEOS C function pcpoint_union_transfn.
 func PcpointUnionTransfn(state *Set, pt *Pcpoint) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
-	_cret := C.pcpoint_union_transfn(state._inner, pt._inner)
+	_cret := C.pcpoint_union_transfn(state.Inner(), pt._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1203,7 +1203,7 @@ func UnionSetPcpatch(s *Set, pa *Pcpatch) (_r0 *Set, _err error) {
 // PcpatchUnionTransfn wraps MEOS C function pcpatch_union_transfn.
 func PcpatchUnionTransfn(state *Set, pa *Pcpatch) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
-	_cret := C.pcpatch_union_transfn(state._inner, pa._inner)
+	_cret := C.pcpatch_union_transfn(state.Inner(), pa._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1336,7 +1336,7 @@ func TpcboxOut(box *TPCBox, maxdd int) (_r0 string, _err error) {
 // TpcboxMake wraps MEOS C function tpcbox_make.
 func TpcboxMake(hasx bool, hasz bool, geodetic bool, pcid uint32, xmin float64, xmax float64, ymin float64, ymax float64, zmin float64, zmax float64, period *Span) (_r0 *TPCBox, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tpcbox_make(C.bool(hasx), C.bool(hasz), C.bool(geodetic), C.uint32_t(pcid), C.double(xmin), C.double(xmax), C.double(ymin), C.double(ymax), C.double(zmin), C.double(zmax), period._inner)
+	_cret := C.tpcbox_make(C.bool(hasx), C.bool(hasz), C.bool(geodetic), C.uint32_t(pcid), C.double(xmin), C.double(xmax), C.double(ymin), C.double(ymax), C.double(zmin), C.double(zmax), period.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2682,7 +2682,7 @@ func TpcpatchNpoints(temp *Temporal) (_r0 int64, _err error) {
 // TpcpatchSwath wraps MEOS C function tpcpatch_swath.
 func TpcpatchSwath(temp *Temporal, maxt *Interval) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tpcpatch_swath(temp._inner, maxt._inner)
+	_cret := C.tpcpatch_swath(temp._inner, maxt.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -3859,7 +3859,7 @@ func NadTpointcloudTpointcloud(temp1 *Temporal, temp2 *Temporal) (_r0 float64, _
 // TpcExtentTransfn wraps MEOS C function tpc_extent_transfn.
 func TpcExtentTransfn(state *TPCBox, temp *Temporal) (_r0 *TPCBox, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tpc_extent_transfn(state._inner, temp._inner)
+	_cret := C.tpc_extent_transfn(state.Inner(), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -3870,7 +3870,7 @@ func TpcExtentTransfn(state *TPCBox, temp *Temporal) (_r0 *TPCBox, _err error) {
 // TpcboxExtentTransfn wraps MEOS C function tpcbox_extent_transfn.
 func TpcboxExtentTransfn(state *TPCBox, box *TPCBox) (_r0 *TPCBox, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tpcbox_extent_transfn(state._inner, box._inner)
+	_cret := C.tpcbox_extent_transfn(state.Inner(), box.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -3881,7 +3881,7 @@ func TpcboxExtentTransfn(state *TPCBox, box *TPCBox) (_r0 *TPCBox, _err error) {
 // TpcpatchTdensityTransfn wraps MEOS C function tpcpatch_tdensity_transfn.
 func TpcpatchTdensityTransfn(state *SkipList, temp *Temporal) (_r0 *SkipList, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tpcpatch_tdensity_transfn(state._inner, temp._inner)
+	_cret := C.tpcpatch_tdensity_transfn(state.Inner(), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -3892,7 +3892,7 @@ func TpcpatchTdensityTransfn(state *SkipList, temp *Temporal) (_r0 *SkipList, _e
 // TpcpatchTnpointsTransfn wraps MEOS C function tpcpatch_tnpoints_transfn.
 func TpcpatchTnpointsTransfn(state *SkipList, temp *Temporal) (_r0 *SkipList, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tpcpatch_tnpoints_transfn(state._inner, temp._inner)
+	_cret := C.tpcpatch_tnpoints_transfn(state.Inner(), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}

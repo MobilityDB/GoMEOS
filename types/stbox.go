@@ -123,7 +123,11 @@ func (x *STBox) Copy() (*STBox, error) {
 
 // STBoxMake is MEOS stbox_make.
 func STBoxMake(hasx bool, hasz bool, geodetic bool, srid int32, xmin float64, xmax float64, ymin float64, ymax float64, zmin float64, zmax float64, s *Span) (*STBox, error) {
-	_r0, _err := functions.STBOXMake(hasx, hasz, geodetic, srid, xmin, xmax, ymin, ymax, zmin, zmax, functions.SpanFromPointer(s.Pointer()))
+	var _p_s unsafe.Pointer
+	if s != nil {
+		_p_s = s.Pointer()
+	}
+	_r0, _err := functions.STBOXMake(hasx, hasz, geodetic, srid, xmin, xmax, ymin, ymax, zmin, zmax, functions.SpanFromPointer(_p_s))
 	if _err != nil {
 		return nil, _err
 	}

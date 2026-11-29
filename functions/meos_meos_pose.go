@@ -1125,7 +1125,7 @@ func MinusSetPose(s *Set, pose *Pose) (_r0 *Set, _err error) {
 // PoseUnionTransfn wraps MEOS C function pose_union_transfn.
 func PoseUnionTransfn(state *Set, pose *Pose) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
-	_cret := C.pose_union_transfn(state._inner, pose._inner)
+	_cret := C.pose_union_transfn(state.Inner(), pose._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2622,7 +2622,7 @@ func MinusSetPosechain(s *Set, pc unsafe.Pointer) (_r0 *Set, _err error) {
 // PosechainUnionTransfn wraps MEOS C function posechain_union_transfn.
 func PosechainUnionTransfn(state *Set, pc unsafe.Pointer) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
-	_cret := C.posechain_union_transfn(state._inner, (*C.struct_PoseChain)(unsafe.Pointer(pc)))
+	_cret := C.posechain_union_transfn(state.Inner(), (*C.struct_PoseChain)(unsafe.Pointer(pc)))
 	if _err = meosError(); _err != nil {
 		return
 	}

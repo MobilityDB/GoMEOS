@@ -492,7 +492,7 @@ func MeosArrayResetFree(array *MeosArray) (_err error) {
 // MeosArrayDestroy wraps MEOS C function meos_array_destroy.
 func MeosArrayDestroy(array *MeosArray) (_err error) {
 	C.meos_errno_reset()
-	C.meos_array_destroy(array._inner)
+	C.meos_array_destroy(array.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -503,7 +503,7 @@ func MeosArrayDestroy(array *MeosArray) (_err error) {
 // MeosArrayDestroyFree wraps MEOS C function meos_array_destroy_free.
 func MeosArrayDestroyFree(array *MeosArray) (_err error) {
 	C.meos_errno_reset()
-	C.meos_array_destroy_free(array._inner)
+	C.meos_array_destroy_free(array.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -8563,7 +8563,7 @@ func DistanceTstzspansetTstzspanset(ss1 *SpanSet, ss2 *SpanSet) (_r0 *Interval, 
 // BigintExtentTransfn wraps MEOS C function bigint_extent_transfn.
 func BigintExtentTransfn(state *Span, i int64) (_r0 *Span, _err error) {
 	C.meos_errno_reset()
-	_cret := C.bigint_extent_transfn(state._inner, C.int64_t(i))
+	_cret := C.bigint_extent_transfn(state.Inner(), C.int64_t(i))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -8574,7 +8574,7 @@ func BigintExtentTransfn(state *Span, i int64) (_r0 *Span, _err error) {
 // BigintUnionTransfn wraps MEOS C function bigint_union_transfn.
 func BigintUnionTransfn(state *Set, i int64) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
-	_cret := C.bigint_union_transfn(state._inner, C.int64_t(i))
+	_cret := C.bigint_union_transfn(state.Inner(), C.int64_t(i))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -8585,7 +8585,7 @@ func BigintUnionTransfn(state *Set, i int64) (_r0 *Set, _err error) {
 // DateExtentTransfn wraps MEOS C function date_extent_transfn.
 func DateExtentTransfn(state *Span, d int32) (_r0 *Span, _err error) {
 	C.meos_errno_reset()
-	_cret := C.date_extent_transfn(state._inner, C.DateADT(d))
+	_cret := C.date_extent_transfn(state.Inner(), C.DateADT(d))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -8596,7 +8596,7 @@ func DateExtentTransfn(state *Span, d int32) (_r0 *Span, _err error) {
 // DateUnionTransfn wraps MEOS C function date_union_transfn.
 func DateUnionTransfn(state *Set, d int32) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
-	_cret := C.date_union_transfn(state._inner, C.DateADT(d))
+	_cret := C.date_union_transfn(state.Inner(), C.DateADT(d))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -8607,7 +8607,7 @@ func DateUnionTransfn(state *Set, d int32) (_r0 *Set, _err error) {
 // FloatExtentTransfn wraps MEOS C function float_extent_transfn.
 func FloatExtentTransfn(state *Span, d float64) (_r0 *Span, _err error) {
 	C.meos_errno_reset()
-	_cret := C.float_extent_transfn(state._inner, C.double(d))
+	_cret := C.float_extent_transfn(state.Inner(), C.double(d))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -8618,7 +8618,7 @@ func FloatExtentTransfn(state *Span, d float64) (_r0 *Span, _err error) {
 // FloatUnionTransfn wraps MEOS C function float_union_transfn.
 func FloatUnionTransfn(state *Set, d float64) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
-	_cret := C.float_union_transfn(state._inner, C.double(d))
+	_cret := C.float_union_transfn(state.Inner(), C.double(d))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -8629,7 +8629,7 @@ func FloatUnionTransfn(state *Set, d float64) (_r0 *Set, _err error) {
 // IntExtentTransfn wraps MEOS C function int_extent_transfn.
 func IntExtentTransfn(state *Span, i int) (_r0 *Span, _err error) {
 	C.meos_errno_reset()
-	_cret := C.int_extent_transfn(state._inner, C.int(i))
+	_cret := C.int_extent_transfn(state.Inner(), C.int(i))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -8640,7 +8640,7 @@ func IntExtentTransfn(state *Span, i int) (_r0 *Span, _err error) {
 // IntUnionTransfn wraps MEOS C function int_union_transfn.
 func IntUnionTransfn(state *Set, i int32) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
-	_cret := C.int_union_transfn(state._inner, C.int32_t(i))
+	_cret := C.int_union_transfn(state.Inner(), C.int32_t(i))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -8651,7 +8651,7 @@ func IntUnionTransfn(state *Set, i int32) (_r0 *Set, _err error) {
 // SetExtentTransfn wraps MEOS C function set_extent_transfn.
 func SetExtentTransfn(state *Span, s *Set) (_r0 *Span, _err error) {
 	C.meos_errno_reset()
-	_cret := C.set_extent_transfn(state._inner, s._inner)
+	_cret := C.set_extent_transfn(state.Inner(), s.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -8662,7 +8662,7 @@ func SetExtentTransfn(state *Span, s *Set) (_r0 *Span, _err error) {
 // SetUnionCombinefn wraps MEOS C function set_union_combinefn.
 func SetUnionCombinefn(state1 *Set, state2 *Set) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
-	_cret := C.set_union_combinefn(state1._inner, state2._inner)
+	_cret := C.set_union_combinefn(state1.Inner(), state2.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -8673,7 +8673,7 @@ func SetUnionCombinefn(state1 *Set, state2 *Set) (_r0 *Set, _err error) {
 // SetUnionFinalfn wraps MEOS C function set_union_finalfn.
 func SetUnionFinalfn(state *Set) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
-	_cret := C.set_union_finalfn(state._inner)
+	_cret := C.set_union_finalfn(state.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -8684,7 +8684,7 @@ func SetUnionFinalfn(state *Set) (_r0 *Set, _err error) {
 // SetUnionTransfn wraps MEOS C function set_union_transfn.
 func SetUnionTransfn(state *Set, s *Set) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
-	_cret := C.set_union_transfn(state._inner, s._inner)
+	_cret := C.set_union_transfn(state.Inner(), s.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -8717,7 +8717,7 @@ func SetstateSerialize(state *Set, size_out unsafe.Pointer) (_r0 unsafe.Pointer,
 // SpanExtentTransfn wraps MEOS C function span_extent_transfn.
 func SpanExtentTransfn(state *Span, s *Span) (_r0 *Span, _err error) {
 	C.meos_errno_reset()
-	_cret := C.span_extent_transfn(state._inner, s._inner)
+	_cret := C.span_extent_transfn(state.Inner(), s.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -8728,7 +8728,7 @@ func SpanExtentTransfn(state *Span, s *Span) (_r0 *Span, _err error) {
 // SpanUnionTransfn wraps MEOS C function span_union_transfn.
 func SpanUnionTransfn(state *SpanSet, s *Span) (_r0 *SpanSet, _err error) {
 	C.meos_errno_reset()
-	_cret := C.span_union_transfn(state._inner, s._inner)
+	_cret := C.span_union_transfn(state.Inner(), s.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -8739,7 +8739,7 @@ func SpanUnionTransfn(state *SpanSet, s *Span) (_r0 *SpanSet, _err error) {
 // SpansetExtentTransfn wraps MEOS C function spanset_extent_transfn.
 func SpansetExtentTransfn(state *Span, ss *SpanSet) (_r0 *Span, _err error) {
 	C.meos_errno_reset()
-	_cret := C.spanset_extent_transfn(state._inner, ss._inner)
+	_cret := C.spanset_extent_transfn(state.Inner(), ss.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -8750,7 +8750,7 @@ func SpansetExtentTransfn(state *Span, ss *SpanSet) (_r0 *Span, _err error) {
 // SpansetUnionCombinefn wraps MEOS C function spanset_union_combinefn.
 func SpansetUnionCombinefn(state1 *SpanSet, state2 *SpanSet) (_r0 *SpanSet, _err error) {
 	C.meos_errno_reset()
-	_cret := C.spanset_union_combinefn(state1._inner, state2._inner)
+	_cret := C.spanset_union_combinefn(state1.Inner(), state2.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -8761,7 +8761,7 @@ func SpansetUnionCombinefn(state1 *SpanSet, state2 *SpanSet) (_r0 *SpanSet, _err
 // SpansetUnionFinalfn wraps MEOS C function spanset_union_finalfn.
 func SpansetUnionFinalfn(state *SpanSet) (_r0 *SpanSet, _err error) {
 	C.meos_errno_reset()
-	_cret := C.spanset_union_finalfn(state._inner)
+	_cret := C.spanset_union_finalfn(state.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -8772,7 +8772,7 @@ func SpansetUnionFinalfn(state *SpanSet) (_r0 *SpanSet, _err error) {
 // SpansetUnionTransfn wraps MEOS C function spanset_union_transfn.
 func SpansetUnionTransfn(state *SpanSet, ss *SpanSet) (_r0 *SpanSet, _err error) {
 	C.meos_errno_reset()
-	_cret := C.spanset_union_transfn(state._inner, ss._inner)
+	_cret := C.spanset_union_transfn(state.Inner(), ss.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -8807,7 +8807,7 @@ func TextUnionTransfn(state *Set, txt string) (_r0 *Set, _err error) {
 	_c_txt := C.cstring_to_text(C.CString(txt))
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
-	_cret := C.text_union_transfn(state._inner, _c_txt)
+	_cret := C.text_union_transfn(state.Inner(), _c_txt)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -8818,7 +8818,7 @@ func TextUnionTransfn(state *Set, txt string) (_r0 *Set, _err error) {
 // TimestamptzExtentTransfn wraps MEOS C function timestamptz_extent_transfn.
 func TimestamptzExtentTransfn(state *Span, t int64) (_r0 *Span, _err error) {
 	C.meos_errno_reset()
-	_cret := C.timestamptz_extent_transfn(state._inner, C.TimestampTz(t))
+	_cret := C.timestamptz_extent_transfn(state.Inner(), C.TimestampTz(t))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -8829,7 +8829,7 @@ func TimestamptzExtentTransfn(state *Span, t int64) (_r0 *Span, _err error) {
 // TimestamptzUnionTransfn wraps MEOS C function timestamptz_union_transfn.
 func TimestamptzUnionTransfn(state *Set, t int64) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
-	_cret := C.timestamptz_union_transfn(state._inner, C.TimestampTz(t))
+	_cret := C.timestamptz_union_transfn(state.Inner(), C.TimestampTz(t))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -9233,7 +9233,7 @@ func TBOXCopy(box *TBox) (_r0 *TBox, _err error) {
 // TBOXMake wraps MEOS C function tbox_make.
 func TBOXMake(s *Span, p *Span) (_r0 *TBox, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tbox_make(s._inner, p._inner)
+	_cret := C.tbox_make(s.Inner(), p.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -10926,7 +10926,7 @@ func TsequencesetMake(sequences unsafe.Pointer, count int, normalize bool) (_r0 
 // TsequencesetMakeGaps wraps MEOS C function tsequenceset_make_gaps.
 func TsequencesetMakeGaps(instants unsafe.Pointer, count int, interp Interpolation, maxt *Interval, maxdist float64) (_r0 *TSequenceSet, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tsequenceset_make_gaps((**C.TInstant)(unsafe.Pointer(instants)), C.int(count), C.interpType(interp), maxt._inner, C.double(maxdist))
+	_cret := C.tsequenceset_make_gaps((**C.TInstant)(unsafe.Pointer(instants)), C.int(count), C.interpType(interp), maxt.Inner(), C.double(maxdist))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -12289,7 +12289,7 @@ func TbigintShiftValue(temp *Temporal, shift int64) (_r0 *Temporal, _err error) 
 // TemporalAppendTinstant wraps MEOS C function temporal_append_tinstant.
 func TemporalAppendTinstant(temp *Temporal, inst *TInstant, interp Interpolation, maxdist float64, maxt *Interval, expand bool) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
-	_cret := C.temporal_append_tinstant(temp._inner, inst._inner, C.interpType(interp), C.double(maxdist), maxt._inner, C.bool(expand))
+	_cret := C.temporal_append_tinstant(temp._inner, inst._inner, C.interpType(interp), C.double(maxdist), maxt.Inner(), C.bool(expand))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -12366,7 +12366,7 @@ func TemporalInsert(temp1 *Temporal, temp2 *Temporal, connect bool) (_r0 *Tempor
 // TemporalMerge wraps MEOS C function temporal_merge.
 func TemporalMerge(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
-	_cret := C.temporal_merge(temp1._inner, temp2._inner)
+	_cret := C.temporal_merge(temp1.Inner(), temp2.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -16835,7 +16835,7 @@ func TaggstateSerialize(state *SkipList, size_out unsafe.Pointer) (_r0 unsafe.Po
 // TbigintTmaxTransfn wraps MEOS C function tbigint_tmax_transfn.
 func TbigintTmaxTransfn(state *SkipList, temp *Temporal) (_r0 *SkipList, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tbigint_tmax_transfn(state._inner, temp._inner)
+	_cret := C.tbigint_tmax_transfn(state.Inner(), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -16846,7 +16846,7 @@ func TbigintTmaxTransfn(state *SkipList, temp *Temporal) (_r0 *SkipList, _err er
 // TbigintTminTransfn wraps MEOS C function tbigint_tmin_transfn.
 func TbigintTminTransfn(state *SkipList, temp *Temporal) (_r0 *SkipList, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tbigint_tmin_transfn(state._inner, temp._inner)
+	_cret := C.tbigint_tmin_transfn(state.Inner(), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -16857,7 +16857,7 @@ func TbigintTminTransfn(state *SkipList, temp *Temporal) (_r0 *SkipList, _err er
 // TbigintTsumTransfn wraps MEOS C function tbigint_tsum_transfn.
 func TbigintTsumTransfn(state *SkipList, temp *Temporal) (_r0 *SkipList, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tbigint_tsum_transfn(state._inner, temp._inner)
+	_cret := C.tbigint_tsum_transfn(state.Inner(), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -16868,7 +16868,7 @@ func TbigintTsumTransfn(state *SkipList, temp *Temporal) (_r0 *SkipList, _err er
 // TbigintWmaxTransfn wraps MEOS C function tbigint_wmax_transfn.
 func TbigintWmaxTransfn(state *SkipList, temp *Temporal, interv *Interval) (_r0 *SkipList, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tbigint_wmax_transfn(state._inner, temp._inner, interv._inner)
+	_cret := C.tbigint_wmax_transfn(state.Inner(), temp.Inner(), interv._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -16879,7 +16879,7 @@ func TbigintWmaxTransfn(state *SkipList, temp *Temporal, interv *Interval) (_r0 
 // TbigintWminTransfn wraps MEOS C function tbigint_wmin_transfn.
 func TbigintWminTransfn(state *SkipList, temp *Temporal, interv *Interval) (_r0 *SkipList, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tbigint_wmin_transfn(state._inner, temp._inner, interv._inner)
+	_cret := C.tbigint_wmin_transfn(state.Inner(), temp.Inner(), interv._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -16890,7 +16890,7 @@ func TbigintWminTransfn(state *SkipList, temp *Temporal, interv *Interval) (_r0 
 // TbigintWsumTransfn wraps MEOS C function tbigint_wsum_transfn.
 func TbigintWsumTransfn(state *SkipList, temp *Temporal, interv *Interval) (_r0 *SkipList, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tbigint_wsum_transfn(state._inner, temp._inner, interv._inner)
+	_cret := C.tbigint_wsum_transfn(state.Inner(), temp.Inner(), interv._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -16901,7 +16901,7 @@ func TbigintWsumTransfn(state *SkipList, temp *Temporal, interv *Interval) (_r0 
 // TboolTandTransfn wraps MEOS C function tbool_tand_transfn.
 func TboolTandTransfn(state *SkipList, temp *Temporal) (_r0 *SkipList, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tbool_tand_transfn(state._inner, temp._inner)
+	_cret := C.tbool_tand_transfn(state.Inner(), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -16923,7 +16923,7 @@ func TboolTandCombinefn(state1 *SkipList, state2 *SkipList) (_r0 *SkipList, _err
 // TboolTorTransfn wraps MEOS C function tbool_tor_transfn.
 func TboolTorTransfn(state *SkipList, temp *Temporal) (_r0 *SkipList, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tbool_tor_transfn(state._inner, temp._inner)
+	_cret := C.tbool_tor_transfn(state.Inner(), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -16945,7 +16945,7 @@ func TboolTorCombinefn(state1 *SkipList, state2 *SkipList) (_r0 *SkipList, _err 
 // TemporalAppTinstTransfn wraps MEOS C function temporal_app_tinst_transfn.
 func TemporalAppTinstTransfn(state *Temporal, inst *TInstant, interp Interpolation, maxdist float64, maxt *Interval) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
-	_cret := C.temporal_app_tinst_transfn(state._inner, inst._inner, C.interpType(interp), C.double(maxdist), maxt._inner)
+	_cret := C.temporal_app_tinst_transfn(state.Inner(), inst._inner, C.interpType(interp), C.double(maxdist), maxt.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -16956,7 +16956,7 @@ func TemporalAppTinstTransfn(state *Temporal, inst *TInstant, interp Interpolati
 // TemporalAppTseqTransfn wraps MEOS C function temporal_app_tseq_transfn.
 func TemporalAppTseqTransfn(state *Temporal, seq *TSequence) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
-	_cret := C.temporal_app_tseq_transfn(state._inner, seq._inner)
+	_cret := C.temporal_app_tseq_transfn(state.Inner(), seq._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -16967,7 +16967,7 @@ func TemporalAppTseqTransfn(state *Temporal, seq *TSequence) (_r0 *Temporal, _er
 // TemporalAppendFinalfn wraps MEOS C function temporal_append_finalfn.
 func TemporalAppendFinalfn(state *Temporal) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
-	_cret := C.temporal_append_finalfn(state._inner)
+	_cret := C.temporal_append_finalfn(state.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -16978,7 +16978,7 @@ func TemporalAppendFinalfn(state *Temporal) (_r0 *Temporal, _err error) {
 // TemporalExtentTransfn wraps MEOS C function temporal_extent_transfn.
 func TemporalExtentTransfn(state *Span, temp *Temporal) (_r0 *Span, _err error) {
 	C.meos_errno_reset()
-	_cret := C.temporal_extent_transfn(state._inner, temp._inner)
+	_cret := C.temporal_extent_transfn(state.Inner(), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -16989,7 +16989,7 @@ func TemporalExtentTransfn(state *Span, temp *Temporal) (_r0 *Span, _err error) 
 // TemporalTaggFinalfn wraps MEOS C function temporal_tagg_finalfn.
 func TemporalTaggFinalfn(state *SkipList) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
-	_cret := C.temporal_tagg_finalfn(state._inner)
+	_cret := C.temporal_tagg_finalfn(state.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -17000,7 +17000,7 @@ func TemporalTaggFinalfn(state *SkipList) (_r0 *Temporal, _err error) {
 // TemporalTcountTransfn wraps MEOS C function temporal_tcount_transfn.
 func TemporalTcountTransfn(state *SkipList, temp *Temporal) (_r0 *SkipList, _err error) {
 	C.meos_errno_reset()
-	_cret := C.temporal_tcount_transfn(state._inner, temp._inner)
+	_cret := C.temporal_tcount_transfn(state.Inner(), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -17044,7 +17044,7 @@ func TemporalTminCombinefn(state1 *SkipList, state2 *SkipList) (_r0 *SkipList, _
 // TemporalWcountTransfn wraps MEOS C function temporal_wcount_transfn.
 func TemporalWcountTransfn(state *SkipList, temp *Temporal, interv *Interval) (_r0 *SkipList, _err error) {
 	C.meos_errno_reset()
-	_cret := C.temporal_wcount_transfn(state._inner, temp._inner, interv._inner)
+	_cret := C.temporal_wcount_transfn(state.Inner(), temp.Inner(), interv._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -17066,7 +17066,7 @@ func TemporalToTaggstate(temp *Temporal) (_r0 *SkipList, _err error) {
 // TfloatTmaxTransfn wraps MEOS C function tfloat_tmax_transfn.
 func TfloatTmaxTransfn(state *SkipList, temp *Temporal) (_r0 *SkipList, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tfloat_tmax_transfn(state._inner, temp._inner)
+	_cret := C.tfloat_tmax_transfn(state.Inner(), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -17077,7 +17077,7 @@ func TfloatTmaxTransfn(state *SkipList, temp *Temporal) (_r0 *SkipList, _err err
 // TfloatTminTransfn wraps MEOS C function tfloat_tmin_transfn.
 func TfloatTminTransfn(state *SkipList, temp *Temporal) (_r0 *SkipList, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tfloat_tmin_transfn(state._inner, temp._inner)
+	_cret := C.tfloat_tmin_transfn(state.Inner(), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -17088,7 +17088,7 @@ func TfloatTminTransfn(state *SkipList, temp *Temporal) (_r0 *SkipList, _err err
 // TfloatTsumTransfn wraps MEOS C function tfloat_tsum_transfn.
 func TfloatTsumTransfn(state *SkipList, temp *Temporal) (_r0 *SkipList, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tfloat_tsum_transfn(state._inner, temp._inner)
+	_cret := C.tfloat_tsum_transfn(state.Inner(), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -17099,7 +17099,7 @@ func TfloatTsumTransfn(state *SkipList, temp *Temporal) (_r0 *SkipList, _err err
 // TfloatWmaxTransfn wraps MEOS C function tfloat_wmax_transfn.
 func TfloatWmaxTransfn(state *SkipList, temp *Temporal, interv *Interval) (_r0 *SkipList, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tfloat_wmax_transfn(state._inner, temp._inner, interv._inner)
+	_cret := C.tfloat_wmax_transfn(state.Inner(), temp.Inner(), interv._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -17110,7 +17110,7 @@ func TfloatWmaxTransfn(state *SkipList, temp *Temporal, interv *Interval) (_r0 *
 // TfloatWminTransfn wraps MEOS C function tfloat_wmin_transfn.
 func TfloatWminTransfn(state *SkipList, temp *Temporal, interv *Interval) (_r0 *SkipList, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tfloat_wmin_transfn(state._inner, temp._inner, interv._inner)
+	_cret := C.tfloat_wmin_transfn(state.Inner(), temp.Inner(), interv._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -17121,7 +17121,7 @@ func TfloatWminTransfn(state *SkipList, temp *Temporal, interv *Interval) (_r0 *
 // TfloatWsumTransfn wraps MEOS C function tfloat_wsum_transfn.
 func TfloatWsumTransfn(state *SkipList, temp *Temporal, interv *Interval) (_r0 *SkipList, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tfloat_wsum_transfn(state._inner, temp._inner, interv._inner)
+	_cret := C.tfloat_wsum_transfn(state.Inner(), temp.Inner(), interv._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -17132,7 +17132,7 @@ func TfloatWsumTransfn(state *SkipList, temp *Temporal, interv *Interval) (_r0 *
 // TimestamptzTcountTransfn wraps MEOS C function timestamptz_tcount_transfn.
 func TimestamptzTcountTransfn(state *SkipList, t int64) (_r0 *SkipList, _err error) {
 	C.meos_errno_reset()
-	_cret := C.timestamptz_tcount_transfn(state._inner, C.TimestampTz(t))
+	_cret := C.timestamptz_tcount_transfn(state.Inner(), C.TimestampTz(t))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -17143,7 +17143,7 @@ func TimestamptzTcountTransfn(state *SkipList, t int64) (_r0 *SkipList, _err err
 // TintTmaxTransfn wraps MEOS C function tint_tmax_transfn.
 func TintTmaxTransfn(state *SkipList, temp *Temporal) (_r0 *SkipList, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tint_tmax_transfn(state._inner, temp._inner)
+	_cret := C.tint_tmax_transfn(state.Inner(), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -17154,7 +17154,7 @@ func TintTmaxTransfn(state *SkipList, temp *Temporal) (_r0 *SkipList, _err error
 // TintTminTransfn wraps MEOS C function tint_tmin_transfn.
 func TintTminTransfn(state *SkipList, temp *Temporal) (_r0 *SkipList, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tint_tmin_transfn(state._inner, temp._inner)
+	_cret := C.tint_tmin_transfn(state.Inner(), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -17165,7 +17165,7 @@ func TintTminTransfn(state *SkipList, temp *Temporal) (_r0 *SkipList, _err error
 // TintTsumTransfn wraps MEOS C function tint_tsum_transfn.
 func TintTsumTransfn(state *SkipList, temp *Temporal) (_r0 *SkipList, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tint_tsum_transfn(state._inner, temp._inner)
+	_cret := C.tint_tsum_transfn(state.Inner(), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -17176,7 +17176,7 @@ func TintTsumTransfn(state *SkipList, temp *Temporal) (_r0 *SkipList, _err error
 // TintWmaxTransfn wraps MEOS C function tint_wmax_transfn.
 func TintWmaxTransfn(state *SkipList, temp *Temporal, interv *Interval) (_r0 *SkipList, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tint_wmax_transfn(state._inner, temp._inner, interv._inner)
+	_cret := C.tint_wmax_transfn(state.Inner(), temp.Inner(), interv._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -17187,7 +17187,7 @@ func TintWmaxTransfn(state *SkipList, temp *Temporal, interv *Interval) (_r0 *Sk
 // TintWminTransfn wraps MEOS C function tint_wmin_transfn.
 func TintWminTransfn(state *SkipList, temp *Temporal, interv *Interval) (_r0 *SkipList, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tint_wmin_transfn(state._inner, temp._inner, interv._inner)
+	_cret := C.tint_wmin_transfn(state.Inner(), temp.Inner(), interv._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -17198,7 +17198,7 @@ func TintWminTransfn(state *SkipList, temp *Temporal, interv *Interval) (_r0 *Sk
 // TintWsumTransfn wraps MEOS C function tint_wsum_transfn.
 func TintWsumTransfn(state *SkipList, temp *Temporal, interv *Interval) (_r0 *SkipList, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tint_wsum_transfn(state._inner, temp._inner, interv._inner)
+	_cret := C.tint_wsum_transfn(state.Inner(), temp.Inner(), interv._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -17209,7 +17209,7 @@ func TintWsumTransfn(state *SkipList, temp *Temporal, interv *Interval) (_r0 *Sk
 // TBOXExtentTransfn wraps MEOS C function tbox_extent_transfn.
 func TBOXExtentTransfn(state *TBox, box *TBox) (_r0 *TBox, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tbox_extent_transfn(state._inner, box._inner)
+	_cret := C.tbox_extent_transfn(state.Inner(), box.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -17220,7 +17220,7 @@ func TBOXExtentTransfn(state *TBox, box *TBox) (_r0 *TBox, _err error) {
 // TnumberExtentTransfn wraps MEOS C function tnumber_extent_transfn.
 func TnumberExtentTransfn(state *TBox, temp *Temporal) (_r0 *TBox, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tnumber_extent_transfn(state._inner, temp._inner)
+	_cret := C.tnumber_extent_transfn(state.Inner(), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -17231,7 +17231,7 @@ func TnumberExtentTransfn(state *TBox, temp *Temporal) (_r0 *TBox, _err error) {
 // TnumberTavgFinalfn wraps MEOS C function tnumber_tavg_finalfn.
 func TnumberTavgFinalfn(state *SkipList) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tnumber_tavg_finalfn(state._inner)
+	_cret := C.tnumber_tavg_finalfn(state.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -17242,7 +17242,7 @@ func TnumberTavgFinalfn(state *SkipList) (_r0 *Temporal, _err error) {
 // TnumberTavgTransfn wraps MEOS C function tnumber_tavg_transfn.
 func TnumberTavgTransfn(state *SkipList, temp *Temporal) (_r0 *SkipList, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tnumber_tavg_transfn(state._inner, temp._inner)
+	_cret := C.tnumber_tavg_transfn(state.Inner(), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -17275,7 +17275,7 @@ func TnumberTsumCombinefn(state1 *SkipList, state2 *SkipList) (_r0 *SkipList, _e
 // TnumberWavgTransfn wraps MEOS C function tnumber_wavg_transfn.
 func TnumberWavgTransfn(state *SkipList, temp *Temporal, interv *Interval) (_r0 *SkipList, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tnumber_wavg_transfn(state._inner, temp._inner, interv._inner)
+	_cret := C.tnumber_wavg_transfn(state.Inner(), temp.Inner(), interv._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -17286,7 +17286,7 @@ func TnumberWavgTransfn(state *SkipList, temp *Temporal, interv *Interval) (_r0 
 // TstzsetTcountTransfn wraps MEOS C function tstzset_tcount_transfn.
 func TstzsetTcountTransfn(state *SkipList, s *Set) (_r0 *SkipList, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tstzset_tcount_transfn(state._inner, s._inner)
+	_cret := C.tstzset_tcount_transfn(state.Inner(), s.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -17297,7 +17297,7 @@ func TstzsetTcountTransfn(state *SkipList, s *Set) (_r0 *SkipList, _err error) {
 // TstzspanTcountTransfn wraps MEOS C function tstzspan_tcount_transfn.
 func TstzspanTcountTransfn(state *SkipList, s *Span) (_r0 *SkipList, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tstzspan_tcount_transfn(state._inner, s._inner)
+	_cret := C.tstzspan_tcount_transfn(state.Inner(), s.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -17308,7 +17308,7 @@ func TstzspanTcountTransfn(state *SkipList, s *Span) (_r0 *SkipList, _err error)
 // TstzspansetTcountTransfn wraps MEOS C function tstzspanset_tcount_transfn.
 func TstzspansetTcountTransfn(state *SkipList, ss *SpanSet) (_r0 *SkipList, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tstzspanset_tcount_transfn(state._inner, ss._inner)
+	_cret := C.tstzspanset_tcount_transfn(state.Inner(), ss.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -17319,7 +17319,7 @@ func TstzspansetTcountTransfn(state *SkipList, ss *SpanSet) (_r0 *SkipList, _err
 // TemporalMergeTransfn wraps MEOS C function temporal_merge_transfn.
 func TemporalMergeTransfn(state *SkipList, temp *Temporal) (_r0 *SkipList, _err error) {
 	C.meos_errno_reset()
-	_cret := C.temporal_merge_transfn(state._inner, temp._inner)
+	_cret := C.temporal_merge_transfn(state.Inner(), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -17341,7 +17341,7 @@ func TemporalMergeCombinefn(state1 *SkipList, state2 *SkipList) (_r0 *SkipList, 
 // TtextTmaxTransfn wraps MEOS C function ttext_tmax_transfn.
 func TtextTmaxTransfn(state *SkipList, temp *Temporal) (_r0 *SkipList, _err error) {
 	C.meos_errno_reset()
-	_cret := C.ttext_tmax_transfn(state._inner, temp._inner)
+	_cret := C.ttext_tmax_transfn(state.Inner(), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -17352,7 +17352,7 @@ func TtextTmaxTransfn(state *SkipList, temp *Temporal) (_r0 *SkipList, _err erro
 // TtextTminTransfn wraps MEOS C function ttext_tmin_transfn.
 func TtextTminTransfn(state *SkipList, temp *Temporal) (_r0 *SkipList, _err error) {
 	C.meos_errno_reset()
-	_cret := C.ttext_tmin_transfn(state._inner, temp._inner)
+	_cret := C.ttext_tmin_transfn(state.Inner(), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}

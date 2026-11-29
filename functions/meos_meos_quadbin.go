@@ -788,7 +788,7 @@ func UnionSetQuadbin(s *Set, cell Quadbin) (_r0 *Set, _err error) {
 // QuadbinUnionTransfn wraps MEOS C function quadbin_union_transfn.
 func QuadbinUnionTransfn(state *Set, cell Quadbin) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
-	_cret := C.quadbin_union_transfn(state._inner, C.Quadbin(cell))
+	_cret := C.quadbin_union_transfn(state.Inner(), C.Quadbin(cell))
 	if _err = meosError(); _err != nil {
 		return
 	}

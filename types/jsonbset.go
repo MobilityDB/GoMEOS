@@ -258,7 +258,11 @@ func (x *JsonbSet) SetLax(keys []*Text, newjb *Jsonb, create bool, null_handle s
 	if len(_ptrs_keys) > 0 {
 		_p_keys = unsafe.Pointer(&_ptrs_keys[0])
 	}
-	_r0, _err := functions.JsonbsetSetLax(functions.SetFromPointer(x.Pointer()), _p_keys, int(len(keys)), functions.JsonbFromPointer(newjb.Pointer()), create, null_handle)
+	var _p_newjb unsafe.Pointer
+	if newjb != nil {
+		_p_newjb = newjb.Pointer()
+	}
+	_r0, _err := functions.JsonbsetSetLax(functions.SetFromPointer(x.Pointer()), _p_keys, int(len(keys)), functions.JsonbFromPointer(_p_newjb), create, null_handle)
 	if _err != nil {
 		return nil, _err
 	}

@@ -2803,7 +2803,7 @@ func TinstantMergeArray(instants unsafe.Pointer, count int) (_r0 *Temporal, _err
 // TsequenceAppendTinstant wraps MEOS C function tsequence_append_tinstant.
 func TsequenceAppendTinstant(seq *TSequence, inst *TInstant, maxdist float64, maxt *Interval, expand bool) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tsequence_append_tinstant(seq._inner, inst._inner, C.double(maxdist), maxt._inner, C.bool(expand))
+	_cret := C.tsequence_append_tinstant(seq._inner, inst._inner, C.double(maxdist), maxt.Inner(), C.bool(expand))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2902,7 +2902,7 @@ func TsequenceMergeArray(sequences unsafe.Pointer, count int) (_r0 *Temporal, _e
 // TsequencesetAppendTinstant wraps MEOS C function tsequenceset_append_tinstant.
 func TsequencesetAppendTinstant(ss *TSequenceSet, inst *TInstant, maxdist float64, maxt *Interval, expand bool) (_r0 *TSequenceSet, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tsequenceset_append_tinstant(ss._inner, inst._inner, C.double(maxdist), maxt._inner, C.bool(expand))
+	_cret := C.tsequenceset_append_tinstant(ss._inner, inst._inner, C.double(maxdist), maxt.Inner(), C.bool(expand))
 	if _err = meosError(); _err != nil {
 		return
 	}

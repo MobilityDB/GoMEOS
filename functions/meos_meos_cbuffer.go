@@ -744,7 +744,7 @@ func CbuffersetValues(s *Set, count unsafe.Pointer) (_r0 unsafe.Pointer, _err er
 // CbufferUnionTransfn wraps MEOS C function cbuffer_union_transfn.
 func CbufferUnionTransfn(state *Set, cb *Cbuffer) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
-	_cret := C.cbuffer_union_transfn(state._inner, cb._inner)
+	_cret := C.cbuffer_union_transfn(state.Inner(), cb._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}

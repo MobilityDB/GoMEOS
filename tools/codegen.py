@@ -1201,6 +1201,10 @@ def emit_function(entry: dict) -> EmittedFunc:
             deferred.append(f"\tdefer C.free(unsafe.Pointer({local}))")
             deferred.append("}")
             inner_args.append(local)
+        elif c_cast == "$x._inner" and p["name"] in nullable:
+            # A wrapper MEOS accepts as NULL (``shape.nullable``) is read through its
+            # nil-safe Inner(), so a nil handle passes NULL where `._inner` would panic.
+            inner_args.append(f"{pname}.Inner()")
         else:
             cast_expr = c_cast.replace("$x", pname)
             if go_t == "string":

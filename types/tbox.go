@@ -95,7 +95,15 @@ func (x *TBox) Copy() (*TBox, error) {
 
 // TBoxMake is MEOS tbox_make.
 func TBoxMake(s *Span, p *Span) (*TBox, error) {
-	_r0, _err := functions.TBOXMake(functions.SpanFromPointer(s.Pointer()), functions.SpanFromPointer(p.Pointer()))
+	var _p_s unsafe.Pointer
+	if s != nil {
+		_p_s = s.Pointer()
+	}
+	var _p_p unsafe.Pointer
+	if p != nil {
+		_p_p = p.Pointer()
+	}
+	_r0, _err := functions.TBOXMake(functions.SpanFromPointer(_p_s), functions.SpanFromPointer(_p_p))
 	if _err != nil {
 		return nil, _err
 	}
