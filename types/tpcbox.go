@@ -5,6 +5,8 @@ package types
 import (
 	"fmt"
 
+	"runtime"
+
 	"unsafe"
 
 	"github.com/MobilityDB/GoMEOS/functions"
@@ -16,17 +18,20 @@ type TPCBox struct {
 
 // TPCBoxFromPointer wraps a MEOS pointer, answering nil for nil so an
 // absent MEOS result stays absent rather than becoming a live handle.
+// The value answered owns p and releases it (#own): p is a value MEOS
+// allocated and nothing else frees.
 func TPCBoxFromPointer(p unsafe.Pointer) *TPCBox {
 	if p == nil {
 		return nil
 	}
 	v := &TPCBox{}
-	v.ptr = p
+	v.own(p, functions.Free)
 	return v
 }
 
 // AsEWKB is MEOS tpcbox_as_ewkb.
 func (x *TPCBox) AsEWKB(variant uint8) ([]byte, error) {
+	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.TpcboxAsEWKB(functions.TPCBoxFromPointer(x.Pointer()), variant, unsafe.Pointer(&_size))
 	if _err != nil {
@@ -37,6 +42,7 @@ func (x *TPCBox) AsEWKB(variant uint8) ([]byte, error) {
 
 // AsHexEWKB is MEOS tpcbox_as_hexewkb.
 func (x *TPCBox) AsHexEWKB(variant uint8) (string, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TpcboxAsHexewkb(functions.TPCBoxFromPointer(x.Pointer()), variant)
 	if _err != nil {
 		return "", _err
@@ -46,6 +52,7 @@ func (x *TPCBox) AsHexEWKB(variant uint8) (string, error) {
 
 // AsHexWKB is MEOS tpcbox_as_hexwkb.
 func (x *TPCBox) AsHexWKB(variant uint8) (string, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TpcboxAsHexwkb(functions.TPCBoxFromPointer(x.Pointer()), variant)
 	if _err != nil {
 		return "", _err
@@ -55,6 +62,7 @@ func (x *TPCBox) AsHexWKB(variant uint8) (string, error) {
 
 // AsWKB is MEOS tpcbox_as_wkb.
 func (x *TPCBox) AsWKB(variant uint8) ([]byte, error) {
+	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.TpcboxAsWKB(functions.TPCBoxFromPointer(x.Pointer()), variant, unsafe.Pointer(&_size))
 	if _err != nil {
@@ -87,6 +95,7 @@ func TPCBoxFromWKB(wkb []byte) (*TPCBox, error) {
 
 // AsText is MEOS tpcbox_as_text.
 func (x *TPCBox) AsText(maxdd int) (string, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TpcboxAsText(functions.TPCBoxFromPointer(x.Pointer()), maxdd)
 	if _err != nil {
 		return "", _err
@@ -105,6 +114,7 @@ func TPCBoxFromText(str string) (*TPCBox, error) {
 
 // AsEWKT is the portable asEWKT of MEOS tpcbox_out.
 func (x *TPCBox) AsEWKT(maxdd int) (string, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TpcboxOut(functions.TPCBoxFromPointer(x.Pointer()), maxdd)
 	if _err != nil {
 		return "", _err
@@ -114,6 +124,7 @@ func (x *TPCBox) AsEWKT(maxdd int) (string, error) {
 
 // TPCBoxMake is MEOS tpcbox_make.
 func TPCBoxMake(hasx bool, hasz bool, geodetic bool, pcid uint32, xmin float64, xmax float64, ymin float64, ymax float64, zmin float64, zmax float64, period *Span) (*TPCBox, error) {
+	defer runtime.KeepAlive(period)
 	var _p_period unsafe.Pointer
 	if period != nil {
 		_p_period = period.Pointer()
@@ -127,6 +138,7 @@ func TPCBoxMake(hasx bool, hasz bool, geodetic bool, pcid uint32, xmin float64, 
 
 // Copy is MEOS tpcbox_copy.
 func (x *TPCBox) Copy() (*TPCBox, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TpcboxCopy(functions.TPCBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -136,6 +148,7 @@ func (x *TPCBox) Copy() (*TPCBox, error) {
 
 // HasX is MEOS tpcbox_hasx.
 func (x *TPCBox) HasX() (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TpcboxHasx(functions.TPCBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -145,6 +158,7 @@ func (x *TPCBox) HasX() (bool, error) {
 
 // HasZ is MEOS tpcbox_hasz.
 func (x *TPCBox) HasZ() (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TpcboxHasz(functions.TPCBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -154,6 +168,7 @@ func (x *TPCBox) HasZ() (bool, error) {
 
 // HasT is MEOS tpcbox_hast.
 func (x *TPCBox) HasT() (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TpcboxHast(functions.TPCBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -163,6 +178,7 @@ func (x *TPCBox) HasT() (bool, error) {
 
 // Geodetic is MEOS tpcbox_geodetic.
 func (x *TPCBox) Geodetic() (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TpcboxGeodetic(functions.TPCBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -172,6 +188,7 @@ func (x *TPCBox) Geodetic() (bool, error) {
 
 // XMin is MEOS tpcbox_xmin.
 func (x *TPCBox) XMin() (float64, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TpcboxXmin(functions.TPCBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, false, _err
@@ -184,6 +201,7 @@ func (x *TPCBox) XMin() (float64, bool, error) {
 
 // XMax is MEOS tpcbox_xmax.
 func (x *TPCBox) XMax() (float64, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TpcboxXmax(functions.TPCBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, false, _err
@@ -196,6 +214,7 @@ func (x *TPCBox) XMax() (float64, bool, error) {
 
 // YMin is MEOS tpcbox_ymin.
 func (x *TPCBox) YMin() (float64, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TpcboxYmin(functions.TPCBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, false, _err
@@ -208,6 +227,7 @@ func (x *TPCBox) YMin() (float64, bool, error) {
 
 // YMax is MEOS tpcbox_ymax.
 func (x *TPCBox) YMax() (float64, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TpcboxYmax(functions.TPCBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, false, _err
@@ -220,6 +240,7 @@ func (x *TPCBox) YMax() (float64, bool, error) {
 
 // ZMin is MEOS tpcbox_zmin.
 func (x *TPCBox) ZMin() (float64, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TpcboxZmin(functions.TPCBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, false, _err
@@ -232,6 +253,7 @@ func (x *TPCBox) ZMin() (float64, bool, error) {
 
 // ZMax is MEOS tpcbox_zmax.
 func (x *TPCBox) ZMax() (float64, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TpcboxZmax(functions.TPCBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, false, _err
@@ -244,6 +266,7 @@ func (x *TPCBox) ZMax() (float64, bool, error) {
 
 // TMin is MEOS tpcbox_tmin.
 func (x *TPCBox) TMin() (int64, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TpcboxTmin(functions.TPCBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, false, _err
@@ -256,6 +279,7 @@ func (x *TPCBox) TMin() (int64, bool, error) {
 
 // TMinInc is MEOS tpcbox_tmin_inc.
 func (x *TPCBox) TMinInc() (bool, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TpcboxTminInc(functions.TPCBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, false, _err
@@ -268,6 +292,7 @@ func (x *TPCBox) TMinInc() (bool, bool, error) {
 
 // TMax is MEOS tpcbox_tmax.
 func (x *TPCBox) TMax() (int64, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TpcboxTmax(functions.TPCBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, false, _err
@@ -280,6 +305,7 @@ func (x *TPCBox) TMax() (int64, bool, error) {
 
 // TMaxInc is MEOS tpcbox_tmax_inc.
 func (x *TPCBox) TMaxInc() (bool, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TpcboxTmaxInc(functions.TPCBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, false, _err
@@ -292,6 +318,7 @@ func (x *TPCBox) TMaxInc() (bool, bool, error) {
 
 // SRID is MEOS tpcbox_srid.
 func (x *TPCBox) SRID() (int32, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TpcboxSRID(functions.TPCBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -301,6 +328,7 @@ func (x *TPCBox) SRID() (int32, error) {
 
 // Pcid is MEOS tpcbox_pcid.
 func (x *TPCBox) Pcid() (uint32, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TpcboxPcid(functions.TPCBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -310,6 +338,7 @@ func (x *TPCBox) Pcid() (uint32, error) {
 
 // ToStbox is MEOS tpcbox_to_stbox.
 func (x *TPCBox) ToStbox() (*STBox, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TpcboxToSTBOX(functions.TPCBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -319,6 +348,7 @@ func (x *TPCBox) ToStbox() (*STBox, error) {
 
 // Round is MEOS tpcbox_round.
 func (x *TPCBox) Round(maxdd int) (*TPCBox, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TpcboxRound(functions.TPCBoxFromPointer(x.Pointer()), maxdd)
 	if _err != nil {
 		return nil, _err
@@ -328,6 +358,7 @@ func (x *TPCBox) Round(maxdd int) (*TPCBox, error) {
 
 // Transform is MEOS tpcbox_transform.
 func (x *TPCBox) Transform(pcid uint32) (*TPCBox, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TpcboxTransform(functions.TPCBoxFromPointer(x.Pointer()), pcid)
 	if _err != nil {
 		return nil, _err
@@ -337,6 +368,8 @@ func (x *TPCBox) Transform(pcid uint32) (*TPCBox, error) {
 
 // Cmp is MEOS tpcbox_cmp.
 func (x *TPCBox) Cmp(box2 *TPCBox) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box2)
 	_r0, _err := functions.TpcboxCmp(functions.TPCBoxFromPointer(x.Pointer()), functions.TPCBoxFromPointer(box2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -346,6 +379,8 @@ func (x *TPCBox) Cmp(box2 *TPCBox) (int, error) {
 
 // Eq is MEOS tpcbox_eq.
 func (x *TPCBox) Eq(box2 *TPCBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box2)
 	_r0, _err := functions.TpcboxEq(functions.TPCBoxFromPointer(x.Pointer()), functions.TPCBoxFromPointer(box2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -355,6 +390,8 @@ func (x *TPCBox) Eq(box2 *TPCBox) (bool, error) {
 
 // Ne is MEOS tpcbox_ne.
 func (x *TPCBox) Ne(box2 *TPCBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box2)
 	_r0, _err := functions.TpcboxNe(functions.TPCBoxFromPointer(x.Pointer()), functions.TPCBoxFromPointer(box2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -364,6 +401,7 @@ func (x *TPCBox) Ne(box2 *TPCBox) (bool, error) {
 
 // Sortkey is MEOS tpcbox_sortkey.
 func (x *TPCBox) Sortkey() ([]byte, error) {
+	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.TpcboxSortkey(functions.TPCBoxFromPointer(x.Pointer()), unsafe.Pointer(&_size))
 	if _err != nil {
@@ -374,6 +412,8 @@ func (x *TPCBox) Sortkey() ([]byte, error) {
 
 // Lt is MEOS tpcbox_lt.
 func (x *TPCBox) Lt(box2 *TPCBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box2)
 	_r0, _err := functions.TpcboxLt(functions.TPCBoxFromPointer(x.Pointer()), functions.TPCBoxFromPointer(box2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -383,6 +423,8 @@ func (x *TPCBox) Lt(box2 *TPCBox) (bool, error) {
 
 // Le is MEOS tpcbox_le.
 func (x *TPCBox) Le(box2 *TPCBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box2)
 	_r0, _err := functions.TpcboxLe(functions.TPCBoxFromPointer(x.Pointer()), functions.TPCBoxFromPointer(box2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -392,6 +434,8 @@ func (x *TPCBox) Le(box2 *TPCBox) (bool, error) {
 
 // Gt is MEOS tpcbox_gt.
 func (x *TPCBox) Gt(box2 *TPCBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box2)
 	_r0, _err := functions.TpcboxGt(functions.TPCBoxFromPointer(x.Pointer()), functions.TPCBoxFromPointer(box2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -401,6 +445,8 @@ func (x *TPCBox) Gt(box2 *TPCBox) (bool, error) {
 
 // Ge is MEOS tpcbox_ge.
 func (x *TPCBox) Ge(box2 *TPCBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box2)
 	_r0, _err := functions.TpcboxGe(functions.TPCBoxFromPointer(x.Pointer()), functions.TPCBoxFromPointer(box2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -410,6 +456,7 @@ func (x *TPCBox) Ge(box2 *TPCBox) (bool, error) {
 
 // TPCBoxFromTpointcloud is MEOS tpointcloud_to_tpcbox.
 func TPCBoxFromTpointcloud(temp *Temporal) (*TPCBox, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.TpointcloudToTpcbox(functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -443,6 +490,8 @@ func (x *TPCBox) String() string {
 
 // op_above_tpcbox_tpcbox is MEOS above_tpcbox_tpcbox.
 func (x *TPCBox) op_above_tpcbox_tpcbox(box2 *TPCBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box2)
 	_r0, _err := functions.AboveTpcboxTpcbox(functions.TPCBoxFromPointer(x.Pointer()), functions.TPCBoxFromPointer(box2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -452,6 +501,8 @@ func (x *TPCBox) op_above_tpcbox_tpcbox(box2 *TPCBox) (bool, error) {
 
 // op_above_tpcbox_tpointcloud is MEOS above_tpcbox_tpointcloud.
 func (x *TPCBox) op_above_tpcbox_tpointcloud(temp *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.AboveTpcboxTpointcloud(functions.TPCBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -472,6 +523,8 @@ func (x *TPCBox) Above(other any) (bool, error) {
 
 // op_adjacent_tpcbox_tpcbox is MEOS adjacent_tpcbox_tpcbox.
 func (x *TPCBox) op_adjacent_tpcbox_tpcbox(box2 *TPCBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box2)
 	_r0, _err := functions.AdjacentTpcboxTpcbox(functions.TPCBoxFromPointer(x.Pointer()), functions.TPCBoxFromPointer(box2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -481,6 +534,8 @@ func (x *TPCBox) op_adjacent_tpcbox_tpcbox(box2 *TPCBox) (bool, error) {
 
 // op_adjacent_tpcbox_tpointcloud is MEOS adjacent_tpcbox_tpointcloud.
 func (x *TPCBox) op_adjacent_tpcbox_tpointcloud(temp *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.AdjacentTpcboxTpointcloud(functions.TPCBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -501,6 +556,8 @@ func (x *TPCBox) Adjacent(other any) (bool, error) {
 
 // op_after_tpcbox_tpcbox is MEOS after_tpcbox_tpcbox.
 func (x *TPCBox) op_after_tpcbox_tpcbox(box2 *TPCBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box2)
 	_r0, _err := functions.AfterTpcboxTpcbox(functions.TPCBoxFromPointer(x.Pointer()), functions.TPCBoxFromPointer(box2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -510,6 +567,8 @@ func (x *TPCBox) op_after_tpcbox_tpcbox(box2 *TPCBox) (bool, error) {
 
 // op_after_tpcbox_tpointcloud is MEOS after_tpcbox_tpointcloud.
 func (x *TPCBox) op_after_tpcbox_tpointcloud(temp *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.AfterTpcboxTpointcloud(functions.TPCBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -530,6 +589,8 @@ func (x *TPCBox) After(other any) (bool, error) {
 
 // op_back_tpcbox_tpcbox is MEOS back_tpcbox_tpcbox.
 func (x *TPCBox) op_back_tpcbox_tpcbox(box2 *TPCBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box2)
 	_r0, _err := functions.BackTpcboxTpcbox(functions.TPCBoxFromPointer(x.Pointer()), functions.TPCBoxFromPointer(box2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -539,6 +600,8 @@ func (x *TPCBox) op_back_tpcbox_tpcbox(box2 *TPCBox) (bool, error) {
 
 // op_back_tpcbox_tpointcloud is MEOS back_tpcbox_tpointcloud.
 func (x *TPCBox) op_back_tpcbox_tpointcloud(temp *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.BackTpcboxTpointcloud(functions.TPCBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -559,6 +622,8 @@ func (x *TPCBox) Back(other any) (bool, error) {
 
 // op_before_tpcbox_tpcbox is MEOS before_tpcbox_tpcbox.
 func (x *TPCBox) op_before_tpcbox_tpcbox(box2 *TPCBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box2)
 	_r0, _err := functions.BeforeTpcboxTpcbox(functions.TPCBoxFromPointer(x.Pointer()), functions.TPCBoxFromPointer(box2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -568,6 +633,8 @@ func (x *TPCBox) op_before_tpcbox_tpcbox(box2 *TPCBox) (bool, error) {
 
 // op_before_tpcbox_tpointcloud is MEOS before_tpcbox_tpointcloud.
 func (x *TPCBox) op_before_tpcbox_tpointcloud(temp *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.BeforeTpcboxTpointcloud(functions.TPCBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -588,6 +655,8 @@ func (x *TPCBox) Before(other any) (bool, error) {
 
 // op_below_tpcbox_tpcbox is MEOS below_tpcbox_tpcbox.
 func (x *TPCBox) op_below_tpcbox_tpcbox(box2 *TPCBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box2)
 	_r0, _err := functions.BelowTpcboxTpcbox(functions.TPCBoxFromPointer(x.Pointer()), functions.TPCBoxFromPointer(box2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -597,6 +666,8 @@ func (x *TPCBox) op_below_tpcbox_tpcbox(box2 *TPCBox) (bool, error) {
 
 // op_below_tpcbox_tpointcloud is MEOS below_tpcbox_tpointcloud.
 func (x *TPCBox) op_below_tpcbox_tpointcloud(temp *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.BelowTpcboxTpointcloud(functions.TPCBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -617,6 +688,8 @@ func (x *TPCBox) Below(other any) (bool, error) {
 
 // op_contained_tpcbox_tpcbox is MEOS contained_tpcbox_tpcbox.
 func (x *TPCBox) op_contained_tpcbox_tpcbox(box2 *TPCBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box2)
 	_r0, _err := functions.ContainedTpcboxTpcbox(functions.TPCBoxFromPointer(x.Pointer()), functions.TPCBoxFromPointer(box2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -626,6 +699,8 @@ func (x *TPCBox) op_contained_tpcbox_tpcbox(box2 *TPCBox) (bool, error) {
 
 // op_contained_tpcbox_tpointcloud is MEOS contained_tpcbox_tpointcloud.
 func (x *TPCBox) op_contained_tpcbox_tpointcloud(temp *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.ContainedTpcboxTpointcloud(functions.TPCBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -646,6 +721,8 @@ func (x *TPCBox) Contained(other any) (bool, error) {
 
 // op_contains_tpcbox_tpcbox is MEOS contains_tpcbox_tpcbox.
 func (x *TPCBox) op_contains_tpcbox_tpcbox(box2 *TPCBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box2)
 	_r0, _err := functions.ContainsTpcboxTpcbox(functions.TPCBoxFromPointer(x.Pointer()), functions.TPCBoxFromPointer(box2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -655,6 +732,8 @@ func (x *TPCBox) op_contains_tpcbox_tpcbox(box2 *TPCBox) (bool, error) {
 
 // op_contains_tpcbox_tpointcloud is MEOS contains_tpcbox_tpointcloud.
 func (x *TPCBox) op_contains_tpcbox_tpointcloud(temp *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.ContainsTpcboxTpointcloud(functions.TPCBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -675,6 +754,8 @@ func (x *TPCBox) Contains(other any) (bool, error) {
 
 // op_front_tpcbox_tpcbox is MEOS front_tpcbox_tpcbox.
 func (x *TPCBox) op_front_tpcbox_tpcbox(box2 *TPCBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box2)
 	_r0, _err := functions.FrontTpcboxTpcbox(functions.TPCBoxFromPointer(x.Pointer()), functions.TPCBoxFromPointer(box2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -684,6 +765,8 @@ func (x *TPCBox) op_front_tpcbox_tpcbox(box2 *TPCBox) (bool, error) {
 
 // op_front_tpcbox_tpointcloud is MEOS front_tpcbox_tpointcloud.
 func (x *TPCBox) op_front_tpcbox_tpointcloud(temp *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.FrontTpcboxTpointcloud(functions.TPCBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -704,6 +787,8 @@ func (x *TPCBox) Front(other any) (bool, error) {
 
 // op_intersection_tpcbox_tpcbox is MEOS intersection_tpcbox_tpcbox.
 func (x *TPCBox) op_intersection_tpcbox_tpcbox(box2 *TPCBox) (*TPCBox, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box2)
 	_r0, _err := functions.IntersectionTpcboxTpcbox(functions.TPCBoxFromPointer(x.Pointer()), functions.TPCBoxFromPointer(box2.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -718,6 +803,8 @@ func (x *TPCBox) Intersection(box2 *TPCBox) (*TPCBox, error) {
 
 // op_left_tpcbox_tpcbox is MEOS left_tpcbox_tpcbox.
 func (x *TPCBox) op_left_tpcbox_tpcbox(box2 *TPCBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box2)
 	_r0, _err := functions.LeftTpcboxTpcbox(functions.TPCBoxFromPointer(x.Pointer()), functions.TPCBoxFromPointer(box2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -727,6 +814,8 @@ func (x *TPCBox) op_left_tpcbox_tpcbox(box2 *TPCBox) (bool, error) {
 
 // op_left_tpcbox_tpointcloud is MEOS left_tpcbox_tpointcloud.
 func (x *TPCBox) op_left_tpcbox_tpointcloud(temp *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.LeftTpcboxTpointcloud(functions.TPCBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -747,6 +836,8 @@ func (x *TPCBox) Left(other any) (bool, error) {
 
 // op_nad_tpcbox_tpcbox is MEOS nad_tpcbox_tpcbox.
 func (x *TPCBox) op_nad_tpcbox_tpcbox(box2 *TPCBox) (float64, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box2)
 	_r0, _err := functions.NadTpcboxTpcbox(functions.TPCBoxFromPointer(x.Pointer()), functions.TPCBoxFromPointer(box2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -761,6 +852,8 @@ func (x *TPCBox) Nad(box2 *TPCBox) (float64, error) {
 
 // op_overabove_tpcbox_tpcbox is MEOS overabove_tpcbox_tpcbox.
 func (x *TPCBox) op_overabove_tpcbox_tpcbox(box2 *TPCBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box2)
 	_r0, _err := functions.OveraboveTpcboxTpcbox(functions.TPCBoxFromPointer(x.Pointer()), functions.TPCBoxFromPointer(box2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -770,6 +863,8 @@ func (x *TPCBox) op_overabove_tpcbox_tpcbox(box2 *TPCBox) (bool, error) {
 
 // op_overabove_tpcbox_tpointcloud is MEOS overabove_tpcbox_tpointcloud.
 func (x *TPCBox) op_overabove_tpcbox_tpointcloud(temp *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.OveraboveTpcboxTpointcloud(functions.TPCBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -790,6 +885,8 @@ func (x *TPCBox) Overabove(other any) (bool, error) {
 
 // op_overafter_tpcbox_tpcbox is MEOS overafter_tpcbox_tpcbox.
 func (x *TPCBox) op_overafter_tpcbox_tpcbox(box2 *TPCBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box2)
 	_r0, _err := functions.OverafterTpcboxTpcbox(functions.TPCBoxFromPointer(x.Pointer()), functions.TPCBoxFromPointer(box2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -799,6 +896,8 @@ func (x *TPCBox) op_overafter_tpcbox_tpcbox(box2 *TPCBox) (bool, error) {
 
 // op_overafter_tpcbox_tpointcloud is MEOS overafter_tpcbox_tpointcloud.
 func (x *TPCBox) op_overafter_tpcbox_tpointcloud(temp *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.OverafterTpcboxTpointcloud(functions.TPCBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -819,6 +918,8 @@ func (x *TPCBox) Overafter(other any) (bool, error) {
 
 // op_overback_tpcbox_tpcbox is MEOS overback_tpcbox_tpcbox.
 func (x *TPCBox) op_overback_tpcbox_tpcbox(box2 *TPCBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box2)
 	_r0, _err := functions.OverbackTpcboxTpcbox(functions.TPCBoxFromPointer(x.Pointer()), functions.TPCBoxFromPointer(box2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -828,6 +929,8 @@ func (x *TPCBox) op_overback_tpcbox_tpcbox(box2 *TPCBox) (bool, error) {
 
 // op_overback_tpcbox_tpointcloud is MEOS overback_tpcbox_tpointcloud.
 func (x *TPCBox) op_overback_tpcbox_tpointcloud(temp *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.OverbackTpcboxTpointcloud(functions.TPCBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -848,6 +951,8 @@ func (x *TPCBox) Overback(other any) (bool, error) {
 
 // op_overbefore_tpcbox_tpcbox is MEOS overbefore_tpcbox_tpcbox.
 func (x *TPCBox) op_overbefore_tpcbox_tpcbox(box2 *TPCBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box2)
 	_r0, _err := functions.OverbeforeTpcboxTpcbox(functions.TPCBoxFromPointer(x.Pointer()), functions.TPCBoxFromPointer(box2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -857,6 +962,8 @@ func (x *TPCBox) op_overbefore_tpcbox_tpcbox(box2 *TPCBox) (bool, error) {
 
 // op_overbefore_tpcbox_tpointcloud is MEOS overbefore_tpcbox_tpointcloud.
 func (x *TPCBox) op_overbefore_tpcbox_tpointcloud(temp *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.OverbeforeTpcboxTpointcloud(functions.TPCBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -877,6 +984,8 @@ func (x *TPCBox) Overbefore(other any) (bool, error) {
 
 // op_overbelow_tpcbox_tpcbox is MEOS overbelow_tpcbox_tpcbox.
 func (x *TPCBox) op_overbelow_tpcbox_tpcbox(box2 *TPCBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box2)
 	_r0, _err := functions.OverbelowTpcboxTpcbox(functions.TPCBoxFromPointer(x.Pointer()), functions.TPCBoxFromPointer(box2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -886,6 +995,8 @@ func (x *TPCBox) op_overbelow_tpcbox_tpcbox(box2 *TPCBox) (bool, error) {
 
 // op_overbelow_tpcbox_tpointcloud is MEOS overbelow_tpcbox_tpointcloud.
 func (x *TPCBox) op_overbelow_tpcbox_tpointcloud(temp *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.OverbelowTpcboxTpointcloud(functions.TPCBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -906,6 +1017,8 @@ func (x *TPCBox) Overbelow(other any) (bool, error) {
 
 // op_overfront_tpcbox_tpcbox is MEOS overfront_tpcbox_tpcbox.
 func (x *TPCBox) op_overfront_tpcbox_tpcbox(box2 *TPCBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box2)
 	_r0, _err := functions.OverfrontTpcboxTpcbox(functions.TPCBoxFromPointer(x.Pointer()), functions.TPCBoxFromPointer(box2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -915,6 +1028,8 @@ func (x *TPCBox) op_overfront_tpcbox_tpcbox(box2 *TPCBox) (bool, error) {
 
 // op_overfront_tpcbox_tpointcloud is MEOS overfront_tpcbox_tpointcloud.
 func (x *TPCBox) op_overfront_tpcbox_tpointcloud(temp *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.OverfrontTpcboxTpointcloud(functions.TPCBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -935,6 +1050,8 @@ func (x *TPCBox) Overfront(other any) (bool, error) {
 
 // op_overlaps_tpcbox_tpcbox is MEOS overlaps_tpcbox_tpcbox.
 func (x *TPCBox) op_overlaps_tpcbox_tpcbox(box2 *TPCBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box2)
 	_r0, _err := functions.OverlapsTpcboxTpcbox(functions.TPCBoxFromPointer(x.Pointer()), functions.TPCBoxFromPointer(box2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -944,6 +1061,8 @@ func (x *TPCBox) op_overlaps_tpcbox_tpcbox(box2 *TPCBox) (bool, error) {
 
 // op_overlaps_tpcbox_tpointcloud is MEOS overlaps_tpcbox_tpointcloud.
 func (x *TPCBox) op_overlaps_tpcbox_tpointcloud(temp *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.OverlapsTpcboxTpointcloud(functions.TPCBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -964,6 +1083,8 @@ func (x *TPCBox) Overlaps(other any) (bool, error) {
 
 // op_overleft_tpcbox_tpcbox is MEOS overleft_tpcbox_tpcbox.
 func (x *TPCBox) op_overleft_tpcbox_tpcbox(box2 *TPCBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box2)
 	_r0, _err := functions.OverleftTpcboxTpcbox(functions.TPCBoxFromPointer(x.Pointer()), functions.TPCBoxFromPointer(box2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -973,6 +1094,8 @@ func (x *TPCBox) op_overleft_tpcbox_tpcbox(box2 *TPCBox) (bool, error) {
 
 // op_overleft_tpcbox_tpointcloud is MEOS overleft_tpcbox_tpointcloud.
 func (x *TPCBox) op_overleft_tpcbox_tpointcloud(temp *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.OverleftTpcboxTpointcloud(functions.TPCBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -993,6 +1116,8 @@ func (x *TPCBox) Overleft(other any) (bool, error) {
 
 // op_overright_tpcbox_tpcbox is MEOS overright_tpcbox_tpcbox.
 func (x *TPCBox) op_overright_tpcbox_tpcbox(box2 *TPCBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box2)
 	_r0, _err := functions.OverrightTpcboxTpcbox(functions.TPCBoxFromPointer(x.Pointer()), functions.TPCBoxFromPointer(box2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -1002,6 +1127,8 @@ func (x *TPCBox) op_overright_tpcbox_tpcbox(box2 *TPCBox) (bool, error) {
 
 // op_overright_tpcbox_tpointcloud is MEOS overright_tpcbox_tpointcloud.
 func (x *TPCBox) op_overright_tpcbox_tpointcloud(temp *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.OverrightTpcboxTpointcloud(functions.TPCBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -1022,6 +1149,8 @@ func (x *TPCBox) Overright(other any) (bool, error) {
 
 // op_right_tpcbox_tpcbox is MEOS right_tpcbox_tpcbox.
 func (x *TPCBox) op_right_tpcbox_tpcbox(box2 *TPCBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box2)
 	_r0, _err := functions.RightTpcboxTpcbox(functions.TPCBoxFromPointer(x.Pointer()), functions.TPCBoxFromPointer(box2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -1031,6 +1160,8 @@ func (x *TPCBox) op_right_tpcbox_tpcbox(box2 *TPCBox) (bool, error) {
 
 // op_right_tpcbox_tpointcloud is MEOS right_tpcbox_tpointcloud.
 func (x *TPCBox) op_right_tpcbox_tpointcloud(temp *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.RightTpcboxTpointcloud(functions.TPCBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -1051,6 +1182,8 @@ func (x *TPCBox) Right(other any) (bool, error) {
 
 // op_same_tpcbox_tpcbox is MEOS same_tpcbox_tpcbox.
 func (x *TPCBox) op_same_tpcbox_tpcbox(box2 *TPCBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box2)
 	_r0, _err := functions.SameTpcboxTpcbox(functions.TPCBoxFromPointer(x.Pointer()), functions.TPCBoxFromPointer(box2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -1060,6 +1193,8 @@ func (x *TPCBox) op_same_tpcbox_tpcbox(box2 *TPCBox) (bool, error) {
 
 // op_same_tpcbox_tpointcloud is MEOS same_tpcbox_tpointcloud.
 func (x *TPCBox) op_same_tpcbox_tpointcloud(temp *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.SameTpcboxTpointcloud(functions.TPCBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -1080,6 +1215,8 @@ func (x *TPCBox) Same(other any) (bool, error) {
 
 // op_union_tpcbox_tpcbox is MEOS union_tpcbox_tpcbox.
 func (x *TPCBox) op_union_tpcbox_tpcbox(box2 *TPCBox, strict bool) (*TPCBox, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box2)
 	_r0, _err := functions.UnionTpcboxTpcbox(functions.TPCBoxFromPointer(x.Pointer()), functions.TPCBoxFromPointer(box2.Pointer()), strict)
 	if _err != nil {
 		return nil, _err

@@ -5,6 +5,8 @@ package types
 import (
 	"fmt"
 
+	"runtime"
+
 	"unsafe"
 
 	"github.com/MobilityDB/GoMEOS/functions"
@@ -16,12 +18,14 @@ type PoseSet struct {
 
 // PoseSetFromPointer wraps a MEOS pointer, answering nil for nil so an
 // absent MEOS result stays absent rather than becoming a live handle.
+// The value answered owns p and releases it (#own): p is a value MEOS
+// allocated and nothing else frees.
 func PoseSetFromPointer(p unsafe.Pointer) *PoseSet {
 	if p == nil {
 		return nil
 	}
 	v := &PoseSet{}
-	v.ptr = p
+	v.own(p, functions.Free)
 	return v
 }
 
@@ -36,6 +40,7 @@ func PoseSetFromText(str string) (*PoseSet, error) {
 
 // PoseSetMake is MEOS poseset_make.
 func PoseSetMake(values []*Pose) (*Set, error) {
+	defer runtime.KeepAlive(values)
 	_ptrs_values := make([]unsafe.Pointer, len(values))
 	for _i, _v := range values {
 		_ptrs_values[_i] = _v.Pointer()
@@ -53,6 +58,7 @@ func PoseSetMake(values []*Pose) (*Set, error) {
 
 // EndValue is MEOS poseset_end_value.
 func (x *PoseSet) EndValue() (*Pose, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.PosesetEndValue(functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -62,6 +68,7 @@ func (x *PoseSet) EndValue() (*Pose, error) {
 
 // StartValue is MEOS poseset_start_value.
 func (x *PoseSet) StartValue() (*Pose, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.PosesetStartValue(functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -71,6 +78,7 @@ func (x *PoseSet) StartValue() (*Pose, error) {
 
 // ValueN is MEOS poseset_value_n.
 func (x *PoseSet) ValueN(n int) (*Pose, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.PosesetValueN(functions.SetFromPointer(x.Pointer()), n)
 	if _err != nil {
 		return nil, false, _err
@@ -83,6 +91,7 @@ func (x *PoseSet) ValueN(n int) (*Pose, bool, error) {
 
 // Values is MEOS poseset_values.
 func (x *PoseSet) Values() ([]*Pose, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.PosesetValues(functions.SetFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
@@ -102,7 +111,7 @@ func PoseSetFromEWKB(wkb []byte) (*PoseSet, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return PoseSetFromPointer(r.Pointer()), nil
+	return Cast[PoseSet](r), nil
 }
 
 // PoseSetFromEWKT is the portable fromEWKT of MEOS poseset_in.
@@ -116,7 +125,7 @@ func PoseSetFromHexEWKB(hexwkb string) (*PoseSet, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return PoseSetFromPointer(r.Pointer()), nil
+	return Cast[PoseSet](r), nil
 }
 
 // PoseSetFromHexWKB is the portable fromHexWKB of MEOS set_from_hexwkb.
@@ -125,7 +134,7 @@ func PoseSetFromHexWKB(hexwkb string) (*PoseSet, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return PoseSetFromPointer(r.Pointer()), nil
+	return Cast[PoseSet](r), nil
 }
 
 // PoseSetFromWKB is the portable fromWKB of MEOS set_from_wkb.
@@ -134,7 +143,7 @@ func PoseSetFromWKB(wkb []byte) (*PoseSet, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return PoseSetFromPointer(r.Pointer()), nil
+	return Cast[PoseSet](r), nil
 }
 
 // String is the text MEOS writes this value as, MEOS spatialset_as_text.
@@ -148,6 +157,8 @@ func (x *PoseSet) String() string {
 
 // op_contains_set_pose is MEOS contains_set_pose.
 func (x *PoseSet) op_contains_set_pose(pose *Pose) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(pose)
 	_r0, _err := functions.ContainsSetPose(functions.SetFromPointer(x.Pointer()), functions.PoseFromPointer(pose.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -168,6 +179,8 @@ func (x *PoseSet) Contains(other any) (bool, error) {
 
 // op_distance_poseset_poseset is MEOS distance_poseset_poseset.
 func (x *PoseSet) op_distance_poseset_poseset(s2 *Set) (float64, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s2)
 	_r0, _err := functions.DistancePosesetPoseset(functions.SetFromPointer(x.Pointer()), functions.SetFromPointer(s2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -182,6 +195,8 @@ func (x *PoseSet) Distance(s2 *Set) (float64, error) {
 
 // op_intersection_set_pose is MEOS intersection_set_pose.
 func (x *PoseSet) op_intersection_set_pose(pose *Pose) (*Set, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(pose)
 	_r0, _err := functions.IntersectionSetPose(functions.SetFromPointer(x.Pointer()), functions.PoseFromPointer(pose.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -202,6 +217,8 @@ func (x *PoseSet) Intersection(other any) (*Set, error) {
 
 // op_minus_set_pose is MEOS minus_set_pose.
 func (x *PoseSet) op_minus_set_pose(pose *Pose) (*Set, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(pose)
 	_r0, _err := functions.MinusSetPose(functions.SetFromPointer(x.Pointer()), functions.PoseFromPointer(pose.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -222,6 +239,8 @@ func (x *PoseSet) Minus(other any) (*Set, error) {
 
 // op_union_set_pose is MEOS union_set_pose.
 func (x *PoseSet) op_union_set_pose(pose *Pose) (*Set, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(pose)
 	_r0, _err := functions.UnionSetPose(functions.SetFromPointer(x.Pointer()), functions.PoseFromPointer(pose.Pointer()))
 	if _err != nil {
 		return nil, _err

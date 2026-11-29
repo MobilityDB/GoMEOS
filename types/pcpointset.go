@@ -5,6 +5,8 @@ package types
 import (
 	"fmt"
 
+	"runtime"
+
 	"unsafe"
 
 	"github.com/MobilityDB/GoMEOS/functions"
@@ -16,12 +18,14 @@ type PCPointSet struct {
 
 // PCPointSetFromPointer wraps a MEOS pointer, answering nil for nil so an
 // absent MEOS result stays absent rather than becoming a live handle.
+// The value answered owns p and releases it (#own): p is a value MEOS
+// allocated and nothing else frees.
 func PCPointSetFromPointer(p unsafe.Pointer) *PCPointSet {
 	if p == nil {
 		return nil
 	}
 	v := &PCPointSet{}
-	v.ptr = p
+	v.own(p, functions.Free)
 	return v
 }
 
@@ -36,6 +40,7 @@ func PCPointSetFromText(str string) (*PCPointSet, error) {
 
 // PCPointSetMake is MEOS pcpointset_make.
 func PCPointSetMake(values []*PCPoint) (*Set, error) {
+	defer runtime.KeepAlive(values)
 	_ptrs_values := make([]unsafe.Pointer, len(values))
 	for _i, _v := range values {
 		_ptrs_values[_i] = _v.Pointer()
@@ -53,6 +58,7 @@ func PCPointSetMake(values []*PCPoint) (*Set, error) {
 
 // StartValue is MEOS pcpointset_start_value.
 func (x *PCPointSet) StartValue() (*PCPoint, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.PcpointsetStartValue(functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -62,6 +68,7 @@ func (x *PCPointSet) StartValue() (*PCPoint, error) {
 
 // EndValue is MEOS pcpointset_end_value.
 func (x *PCPointSet) EndValue() (*PCPoint, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.PcpointsetEndValue(functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -71,6 +78,7 @@ func (x *PCPointSet) EndValue() (*PCPoint, error) {
 
 // ValueN is MEOS pcpointset_value_n.
 func (x *PCPointSet) ValueN(n int) (*PCPoint, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.PcpointsetValueN(functions.SetFromPointer(x.Pointer()), n)
 	if _err != nil {
 		return nil, false, _err
@@ -83,6 +91,7 @@ func (x *PCPointSet) ValueN(n int) (*PCPoint, bool, error) {
 
 // Values is MEOS pcpointset_values.
 func (x *PCPointSet) Values() ([]*PCPoint, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.PcpointsetValues(functions.SetFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
@@ -102,7 +111,7 @@ func PCPointSetFromEWKB(wkb []byte) (*PCPointSet, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return PCPointSetFromPointer(r.Pointer()), nil
+	return Cast[PCPointSet](r), nil
 }
 
 // PCPointSetFromEWKT is the portable fromEWKT of MEOS pcpointset_in.
@@ -116,7 +125,7 @@ func PCPointSetFromHexEWKB(hexwkb string) (*PCPointSet, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return PCPointSetFromPointer(r.Pointer()), nil
+	return Cast[PCPointSet](r), nil
 }
 
 // PCPointSetFromHexWKB is the portable fromHexWKB of MEOS set_from_hexwkb.
@@ -125,7 +134,7 @@ func PCPointSetFromHexWKB(hexwkb string) (*PCPointSet, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return PCPointSetFromPointer(r.Pointer()), nil
+	return Cast[PCPointSet](r), nil
 }
 
 // PCPointSetFromWKB is the portable fromWKB of MEOS set_from_wkb.
@@ -134,7 +143,7 @@ func PCPointSetFromWKB(wkb []byte) (*PCPointSet, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return PCPointSetFromPointer(r.Pointer()), nil
+	return Cast[PCPointSet](r), nil
 }
 
 // String is the text MEOS writes this value as, MEOS spatialset_as_text.
@@ -148,6 +157,8 @@ func (x *PCPointSet) String() string {
 
 // op_contains_set_pcpoint is MEOS contains_set_pcpoint.
 func (x *PCPointSet) op_contains_set_pcpoint(pt *PCPoint) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(pt)
 	_r0, _err := functions.ContainsSetPcpoint(functions.SetFromPointer(x.Pointer()), functions.PcpointFromPointer(pt.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -168,6 +179,8 @@ func (x *PCPointSet) Contains(other any) (bool, error) {
 
 // op_intersection_set_pcpoint is MEOS intersection_set_pcpoint.
 func (x *PCPointSet) op_intersection_set_pcpoint(pt *PCPoint) (*Set, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(pt)
 	_r0, _err := functions.IntersectionSetPcpoint(functions.SetFromPointer(x.Pointer()), functions.PcpointFromPointer(pt.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -188,6 +201,8 @@ func (x *PCPointSet) Intersection(other any) (*Set, error) {
 
 // op_minus_set_pcpoint is MEOS minus_set_pcpoint.
 func (x *PCPointSet) op_minus_set_pcpoint(pt *PCPoint) (*Set, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(pt)
 	_r0, _err := functions.MinusSetPcpoint(functions.SetFromPointer(x.Pointer()), functions.PcpointFromPointer(pt.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -208,6 +223,8 @@ func (x *PCPointSet) Minus(other any) (*Set, error) {
 
 // op_union_set_pcpoint is MEOS union_set_pcpoint.
 func (x *PCPointSet) op_union_set_pcpoint(pt *PCPoint) (*Set, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(pt)
 	_r0, _err := functions.UnionSetPcpoint(functions.SetFromPointer(x.Pointer()), functions.PcpointFromPointer(pt.Pointer()))
 	if _err != nil {
 		return nil, _err

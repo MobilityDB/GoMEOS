@@ -5,6 +5,8 @@ package types
 import (
 	"fmt"
 
+	"runtime"
+
 	"unsafe"
 
 	"github.com/MobilityDB/GoMEOS/functions"
@@ -16,17 +18,20 @@ type BigIntSpan struct {
 
 // BigIntSpanFromPointer wraps a MEOS pointer, answering nil for nil so an
 // absent MEOS result stays absent rather than becoming a live handle.
+// The value answered owns p and releases it (#own): p is a value MEOS
+// allocated and nothing else frees.
 func BigIntSpanFromPointer(p unsafe.Pointer) *BigIntSpan {
 	if p == nil {
 		return nil
 	}
 	v := &BigIntSpan{}
-	v.ptr = p
+	v.own(p, functions.Free)
 	return v
 }
 
 // Expand is MEOS bigintspan_expand.
 func (x *BigIntSpan) Expand(value int64) (*Span, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.BigintspanExpand(functions.SpanFromPointer(x.Pointer()), value)
 	if _err != nil {
 		return nil, _err
@@ -54,6 +59,7 @@ func BigIntSpanMake(lower int64, upper int64, lower_inc bool, upper_inc bool) (*
 
 // ToIntspan is MEOS bigintspan_to_intspan.
 func (x *BigIntSpan) ToIntspan() (*Span, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.BigintspanToIntspan(functions.SpanFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -63,6 +69,7 @@ func (x *BigIntSpan) ToIntspan() (*Span, error) {
 
 // ToFloatspan is MEOS bigintspan_to_floatspan.
 func (x *BigIntSpan) ToFloatspan() (*Span, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.BigintspanToFloatspan(functions.SpanFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -72,6 +79,7 @@ func (x *BigIntSpan) ToFloatspan() (*Span, error) {
 
 // Lower is MEOS bigintspan_lower.
 func (x *BigIntSpan) Lower() (int64, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.BigintspanLower(functions.SpanFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -81,6 +89,7 @@ func (x *BigIntSpan) Lower() (int64, error) {
 
 // Upper is MEOS bigintspan_upper.
 func (x *BigIntSpan) Upper() (int64, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.BigintspanUpper(functions.SpanFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -90,6 +99,7 @@ func (x *BigIntSpan) Upper() (int64, error) {
 
 // Width is MEOS bigintspan_width.
 func (x *BigIntSpan) Width() (int64, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.BigintspanWidth(functions.SpanFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -99,6 +109,7 @@ func (x *BigIntSpan) Width() (int64, error) {
 
 // Scale is MEOS bigintspan_scale.
 func (x *BigIntSpan) Scale(width int64) (*Span, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.BigintspanScale(functions.SpanFromPointer(x.Pointer()), width)
 	if _err != nil {
 		return nil, _err
@@ -108,6 +119,7 @@ func (x *BigIntSpan) Scale(width int64) (*Span, error) {
 
 // ShiftScale is MEOS bigintspan_shift_scale.
 func (x *BigIntSpan) ShiftScale(shift int64, width int64) (*Span, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.BigintspanShiftScale(functions.SpanFromPointer(x.Pointer()), shift, width)
 	if _err != nil {
 		return nil, _err
@@ -117,6 +129,7 @@ func (x *BigIntSpan) ShiftScale(shift int64, width int64) (*Span, error) {
 
 // Shift is MEOS bigintspan_shift.
 func (x *BigIntSpan) Shift(shift int64) (*Span, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.BigintspanShift(functions.SpanFromPointer(x.Pointer()), shift)
 	if _err != nil {
 		return nil, _err
@@ -126,6 +139,7 @@ func (x *BigIntSpan) Shift(shift int64) (*Span, error) {
 
 // Bins is MEOS bigintspan_bins.
 func (x *BigIntSpan) Bins(vsize int64, vorigin int64, border_inc bool) ([]*Span, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.BigintspanBins(functions.SpanFromPointer(x.Pointer()), vsize, vorigin, border_inc, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -163,7 +177,7 @@ func BigIntSpanFromHexWKB(hexwkb string) (*BigIntSpan, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return BigIntSpanFromPointer(r.Pointer()), nil
+	return Cast[BigIntSpan](r), nil
 }
 
 // BigIntSpanFromWKB is the portable fromWKB of MEOS span_from_wkb.
@@ -172,11 +186,12 @@ func BigIntSpanFromWKB(wkb []byte) (*BigIntSpan, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return BigIntSpanFromPointer(r.Pointer()), nil
+	return Cast[BigIntSpan](r), nil
 }
 
 // BigIntSpanOverleft is MEOS overleft_bigint_span.
 func BigIntSpanOverleft(i int64, s *Span) (bool, error) {
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.OverleftBigintSpan(i, functions.SpanFromPointer(s.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -186,6 +201,7 @@ func BigIntSpanOverleft(i int64, s *Span) (bool, error) {
 
 // BigIntSpanOverright is MEOS overright_bigint_span.
 func BigIntSpanOverright(i int64, s *Span) (bool, error) {
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.OverrightBigintSpan(i, functions.SpanFromPointer(s.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -195,6 +211,7 @@ func BigIntSpanOverright(i int64, s *Span) (bool, error) {
 
 // op_adjacent_span_bigint is MEOS adjacent_span_bigint.
 func (x *BigIntSpan) op_adjacent_span_bigint(i int64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AdjacentSpanBigint(functions.SpanFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return false, _err
@@ -217,6 +234,7 @@ func (x *BigIntSpan) Adjacent(other any) (bool, error) {
 
 // op_contains_span_bigint is MEOS contains_span_bigint.
 func (x *BigIntSpan) op_contains_span_bigint(i int64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.ContainsSpanBigint(functions.SpanFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return false, _err
@@ -239,6 +257,8 @@ func (x *BigIntSpan) Contains(other any) (bool, error) {
 
 // op_distance_bigintspan_bigintspan is MEOS distance_bigintspan_bigintspan.
 func (x *BigIntSpan) op_distance_bigintspan_bigintspan(s2 *Span) (int64, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s2)
 	_r0, _err := functions.DistanceBigintspanBigintspan(functions.SpanFromPointer(x.Pointer()), functions.SpanFromPointer(s2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -248,6 +268,7 @@ func (x *BigIntSpan) op_distance_bigintspan_bigintspan(s2 *Span) (int64, error) 
 
 // op_distance_span_bigint is MEOS distance_span_bigint.
 func (x *BigIntSpan) op_distance_span_bigint(i int64) (int64, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.DistanceSpanBigint(functions.SpanFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return 0, _err
@@ -268,6 +289,7 @@ func (x *BigIntSpan) Distance(other any) (int64, error) {
 
 // op_intersection_span_bigint is MEOS intersection_span_bigint.
 func (x *BigIntSpan) op_intersection_span_bigint(i int64) (*Span, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.IntersectionSpanBigint(functions.SpanFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return nil, _err
@@ -282,6 +304,7 @@ func (x *BigIntSpan) Intersection(i int64) (*Span, error) {
 
 // op_left_span_bigint is MEOS left_span_bigint.
 func (x *BigIntSpan) op_left_span_bigint(i int64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.LeftSpanBigint(functions.SpanFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return false, _err
@@ -304,6 +327,7 @@ func (x *BigIntSpan) Left(other any) (bool, error) {
 
 // op_minus_span_bigint is MEOS minus_span_bigint.
 func (x *BigIntSpan) op_minus_span_bigint(i int64) (*SpanSet, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.MinusSpanBigint(functions.SpanFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return nil, _err
@@ -326,6 +350,8 @@ func (x *BigIntSpan) Minus(other any) (*SpanSet, error) {
 
 // op_nad_bigintspan_tbox is MEOS nad_bigintspan_tbox.
 func (x *BigIntSpan) op_nad_bigintspan_tbox(box *TBox) (int64, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box)
 	_r0, _err := functions.NadBigintspanTBOX(functions.SpanFromPointer(x.Pointer()), functions.TBoxFromPointer(box.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -340,6 +366,7 @@ func (x *BigIntSpan) Nad(box *TBox) (int64, error) {
 
 // op_overleft_span_bigint is MEOS overleft_span_bigint.
 func (x *BigIntSpan) op_overleft_span_bigint(i int64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.OverleftSpanBigint(functions.SpanFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return false, _err
@@ -362,6 +389,7 @@ func (x *BigIntSpan) Overleft(other any) (bool, error) {
 
 // op_overright_span_bigint is MEOS overright_span_bigint.
 func (x *BigIntSpan) op_overright_span_bigint(i int64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.OverrightSpanBigint(functions.SpanFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return false, _err
@@ -384,6 +412,7 @@ func (x *BigIntSpan) Overright(other any) (bool, error) {
 
 // op_adjacent_bigint_span is MEOS adjacent_bigint_span.
 func (x *BigIntSpan) op_adjacent_bigint_span(i int64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AdjacentBigintSpan(i, functions.SpanFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -398,6 +427,7 @@ func (x *BigIntSpan) Radjacent(i int64) (bool, error) {
 
 // op_contained_bigint_span is MEOS contained_bigint_span.
 func (x *BigIntSpan) op_contained_bigint_span(i int64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.ContainedBigintSpan(i, functions.SpanFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -412,6 +442,7 @@ func (x *BigIntSpan) Rcontained(i int64) (bool, error) {
 
 // op_right_span_bigint is MEOS right_span_bigint.
 func (x *BigIntSpan) op_right_span_bigint(i int64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.RightSpanBigint(functions.SpanFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return false, _err
@@ -434,6 +465,7 @@ func (x *BigIntSpan) Right(other any) (bool, error) {
 
 // op_intersection_bigint_span is MEOS intersection_bigint_span.
 func (x *BigIntSpan) op_intersection_bigint_span(i int64) (*Span, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.IntersectionBigintSpan(i, functions.SpanFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -448,6 +480,7 @@ func (x *BigIntSpan) Rintersection(i int64) (*Span, error) {
 
 // op_left_bigint_span is MEOS left_bigint_span.
 func (x *BigIntSpan) op_left_bigint_span(i int64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.LeftBigintSpan(i, functions.SpanFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -462,6 +495,7 @@ func (x *BigIntSpan) Rleft(i int64) (bool, error) {
 
 // op_minus_bigint_span is MEOS minus_bigint_span.
 func (x *BigIntSpan) op_minus_bigint_span(i int64) (*SpanSet, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.MinusBigintSpan(i, functions.SpanFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -476,6 +510,7 @@ func (x *BigIntSpan) Rminus(i int64) (*SpanSet, error) {
 
 // op_overleft_bigint_span is MEOS overleft_bigint_span.
 func (x *BigIntSpan) op_overleft_bigint_span(i int64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.OverleftBigintSpan(i, functions.SpanFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -490,6 +525,7 @@ func (x *BigIntSpan) Roverleft(i int64) (bool, error) {
 
 // op_overright_bigint_span is MEOS overright_bigint_span.
 func (x *BigIntSpan) op_overright_bigint_span(i int64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.OverrightBigintSpan(i, functions.SpanFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -504,6 +540,7 @@ func (x *BigIntSpan) Roverright(i int64) (bool, error) {
 
 // op_right_bigint_span is MEOS right_bigint_span.
 func (x *BigIntSpan) op_right_bigint_span(i int64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.RightBigintSpan(i, functions.SpanFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -518,6 +555,7 @@ func (x *BigIntSpan) Rright(i int64) (bool, error) {
 
 // op_union_bigint_span is MEOS union_bigint_span.
 func (x *BigIntSpan) op_union_bigint_span(i int64) (*SpanSet, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.UnionBigintSpan(i, functions.SpanFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -532,6 +570,7 @@ func (x *BigIntSpan) Runion(i int64) (*SpanSet, error) {
 
 // op_union_span_bigint is MEOS union_span_bigint.
 func (x *BigIntSpan) op_union_span_bigint(i int64) (*SpanSet, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.UnionSpanBigint(functions.SpanFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return nil, _err

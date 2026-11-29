@@ -5,6 +5,8 @@ package types
 import (
 	"fmt"
 
+	"runtime"
+
 	"unsafe"
 
 	"github.com/MobilityDB/GoMEOS/functions"
@@ -16,12 +18,14 @@ type Raster struct {
 
 // RasterFromPointer wraps a MEOS pointer, answering nil for nil so an
 // absent MEOS result stays absent rather than becoming a live handle.
+// The value answered owns p and releases it (#own): p is a value MEOS
+// allocated and nothing else frees.
 func RasterFromPointer(p unsafe.Pointer) *Raster {
 	if p == nil {
 		return nil
 	}
 	v := &Raster{}
-	v.ptr = p
+	v.own(p, functions.Free)
 	return v
 }
 
@@ -40,6 +44,7 @@ func RasterFromWKB(wkb []byte) (*Raster, error) {
 
 // AsCoverageJSON is MEOS raster_as_coveragejson.
 func (x *Raster) AsCoverageJSON() (string, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.RasterAsCoveragejson(x.Pointer())
 	if _err != nil {
 		return "", _err
@@ -49,6 +54,8 @@ func (x *Raster) AsCoverageJSON() (string, error) {
 
 // AsGdal is MEOS raster_as_gdal.
 func (x *Raster) AsGdal(format string, options []*Text, srid int32) ([]byte, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(options)
 	_ptrs_options := make([]unsafe.Pointer, len(options))
 	for _i, _v := range options {
 		_ptrs_options[_i] = _v.Pointer()
@@ -67,6 +74,8 @@ func (x *Raster) AsGdal(format string, options []*Text, srid int32) ([]byte, err
 
 // AsTIFF is MEOS raster_as_tiff.
 func (x *Raster) AsTIFF(options []*Text, srid int32) ([]byte, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(options)
 	_ptrs_options := make([]unsafe.Pointer, len(options))
 	for _i, _v := range options {
 		_ptrs_options[_i] = _v.Pointer()
@@ -85,6 +94,8 @@ func (x *Raster) AsTIFF(options []*Text, srid int32) ([]byte, error) {
 
 // AsPNG is MEOS raster_as_png.
 func (x *Raster) AsPNG(options []*Text) ([]byte, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(options)
 	_ptrs_options := make([]unsafe.Pointer, len(options))
 	for _i, _v := range options {
 		_ptrs_options[_i] = _v.Pointer()
@@ -103,6 +114,8 @@ func (x *Raster) AsPNG(options []*Text) ([]byte, error) {
 
 // AsJPEG is MEOS raster_as_jpeg.
 func (x *Raster) AsJPEG(options []*Text) ([]byte, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(options)
 	_ptrs_options := make([]unsafe.Pointer, len(options))
 	for _i, _v := range options {
 		_ptrs_options[_i] = _v.Pointer()
@@ -143,6 +156,7 @@ func RasterFromHexWKB(hexwkb string) (*Raster, error) {
 
 // AsWKB is MEOS raster_as_wkb.
 func (x *Raster) AsWKB(variant uint8) ([]byte, error) {
+	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.RasterAsWKB(x.Pointer(), variant, unsafe.Pointer(&_size))
 	if _err != nil {
@@ -153,6 +167,7 @@ func (x *Raster) AsWKB(variant uint8) ([]byte, error) {
 
 // AsHexWKB is MEOS raster_as_hexwkb.
 func (x *Raster) AsHexWKB(variant uint8) (string, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.RasterAsHexwkb(x.Pointer(), variant)
 	if _err != nil {
 		return "", _err
@@ -162,6 +177,7 @@ func (x *Raster) AsHexWKB(variant uint8) (string, error) {
 
 // Copy is MEOS raster_copy.
 func (x *Raster) Copy() (*Raster, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.RasterCopy(x.Pointer())
 	if _err != nil {
 		return nil, _err
@@ -193,6 +209,7 @@ func RasterMakeEmpty(width int, height int, upperleftx float64, upperlefty float
 
 // AddBand is MEOS raster_add_band.
 func (x *Raster) AddBand(index int, pixeltype string, initialvalue float64, nodataval float64, has_nodata bool) (*Raster, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.RasterAddBand(x.Pointer(), index, pixeltype, initialvalue, nodataval, has_nodata)
 	if _err != nil {
 		return nil, _err
@@ -202,6 +219,8 @@ func (x *Raster) AddBand(index int, pixeltype string, initialvalue float64, noda
 
 // AddBandRaster is MEOS raster_add_band_raster.
 func (x *Raster) AddBandRaster(fromrast *Raster, fromband int, toindex int) (*Raster, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(fromrast)
 	_r0, _err := functions.RasterAddBandRaster(x.Pointer(), fromrast.Pointer(), fromband, toindex)
 	if _err != nil {
 		return nil, _err
@@ -211,6 +230,7 @@ func (x *Raster) AddBandRaster(fromrast *Raster, fromband int, toindex int) (*Ra
 
 // MemSize is MEOS raster_mem_size.
 func (x *Raster) MemSize() (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.RasterMemSize(x.Pointer())
 	if _err != nil {
 		return 0, _err
@@ -220,6 +240,7 @@ func (x *Raster) MemSize() (int, error) {
 
 // NumBands is MEOS raster_num_bands.
 func (x *Raster) NumBands() (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.RasterNumBands(x.Pointer())
 	if _err != nil {
 		return 0, _err
@@ -229,6 +250,7 @@ func (x *Raster) NumBands() (int, error) {
 
 // Width is MEOS raster_width.
 func (x *Raster) Width() (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.RasterWidth(x.Pointer())
 	if _err != nil {
 		return 0, _err
@@ -238,6 +260,7 @@ func (x *Raster) Width() (int, error) {
 
 // Height is MEOS raster_height.
 func (x *Raster) Height() (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.RasterHeight(x.Pointer())
 	if _err != nil {
 		return 0, _err
@@ -247,6 +270,7 @@ func (x *Raster) Height() (int, error) {
 
 // SRID is MEOS raster_srid.
 func (x *Raster) SRID() (int32, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.RasterSRID(x.Pointer())
 	if _err != nil {
 		return 0, _err
@@ -256,6 +280,7 @@ func (x *Raster) SRID() (int32, error) {
 
 // UpperLeftX is MEOS raster_upper_left_x.
 func (x *Raster) UpperLeftX() (float64, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.RasterUpperLeftX(x.Pointer())
 	if _err != nil {
 		return 0, _err
@@ -265,6 +290,7 @@ func (x *Raster) UpperLeftX() (float64, error) {
 
 // UpperLeftY is MEOS raster_upper_left_y.
 func (x *Raster) UpperLeftY() (float64, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.RasterUpperLeftY(x.Pointer())
 	if _err != nil {
 		return 0, _err
@@ -274,6 +300,7 @@ func (x *Raster) UpperLeftY() (float64, error) {
 
 // ScaleX is MEOS raster_scale_x.
 func (x *Raster) ScaleX() (float64, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.RasterScaleX(x.Pointer())
 	if _err != nil {
 		return 0, _err
@@ -283,6 +310,7 @@ func (x *Raster) ScaleX() (float64, error) {
 
 // ScaleY is MEOS raster_scale_y.
 func (x *Raster) ScaleY() (float64, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.RasterScaleY(x.Pointer())
 	if _err != nil {
 		return 0, _err
@@ -292,6 +320,7 @@ func (x *Raster) ScaleY() (float64, error) {
 
 // SkewX is MEOS raster_skew_x.
 func (x *Raster) SkewX() (float64, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.RasterSkewX(x.Pointer())
 	if _err != nil {
 		return 0, _err
@@ -301,6 +330,7 @@ func (x *Raster) SkewX() (float64, error) {
 
 // SkewY is MEOS raster_skew_y.
 func (x *Raster) SkewY() (float64, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.RasterSkewY(x.Pointer())
 	if _err != nil {
 		return 0, _err
@@ -310,6 +340,7 @@ func (x *Raster) SkewY() (float64, error) {
 
 // BandPixelType is MEOS raster_band_pixel_type.
 func (x *Raster) BandPixelType(band int) (string, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.RasterBandPixelType(x.Pointer(), band)
 	if _err != nil {
 		return "", _err
@@ -319,6 +350,7 @@ func (x *Raster) BandPixelType(band int) (string, error) {
 
 // BandHasNoDataValue is MEOS raster_band_has_nodata_value.
 func (x *Raster) BandHasNoDataValue(band int) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.RasterBandHasNodataValue(x.Pointer(), band)
 	if _err != nil {
 		return false, _err
@@ -328,6 +360,7 @@ func (x *Raster) BandHasNoDataValue(band int) (bool, error) {
 
 // BandNoDataValue is MEOS raster_band_nodata_value.
 func (x *Raster) BandNoDataValue(band int) (float64, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.RasterBandNodataValue(x.Pointer(), band)
 	if _err != nil {
 		return 0, false, _err
@@ -340,6 +373,7 @@ func (x *Raster) BandNoDataValue(band int) (float64, bool, error) {
 
 // BandPixels is MEOS raster_band_pixels.
 func (x *Raster) BandPixels(band int) ([]byte, error) {
+	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.RasterBandPixels(x.Pointer(), band, unsafe.Pointer(&_size))
 	if _err != nil {
@@ -350,6 +384,8 @@ func (x *Raster) BandPixels(band int) ([]byte, error) {
 
 // Clip is MEOS raster_clip.
 func (x *Raster) Clip(bands unsafe.Pointer, nbands int, gs *Geo, nodata unsafe.Pointer, nnodata int, crop bool, touched bool) (*Raster, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.RasterClip(x.Pointer(), bands, nbands, functions.GeomFromPointer(gs.Pointer()), nodata, nnodata, crop, touched)
 	if _err != nil {
 		return nil, _err
@@ -359,6 +395,7 @@ func (x *Raster) Clip(bands unsafe.Pointer, nbands int, gs *Geo, nodata unsafe.P
 
 // Transform is MEOS raster_transform.
 func (x *Raster) Transform(srid int32, algorithm string, max_err float64, scale_x float64, scale_y float64) (*Raster, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.RasterTransform(x.Pointer(), srid, algorithm, max_err, scale_x, scale_y)
 	if _err != nil {
 		return nil, _err
@@ -368,6 +405,7 @@ func (x *Raster) Transform(srid int32, algorithm string, max_err float64, scale_
 
 // TransformPipeline is MEOS raster_transform_pipeline.
 func (x *Raster) TransformPipeline(pipelinestr string, srid int32, is_forward bool, algorithm string, max_err float64, scale_x float64, scale_y float64) (*Raster, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.RasterTransformPipeline(x.Pointer(), pipelinestr, srid, is_forward, algorithm, max_err, scale_x, scale_y)
 	if _err != nil {
 		return nil, _err
@@ -377,6 +415,8 @@ func (x *Raster) TransformPipeline(pipelinestr string, srid int32, is_forward bo
 
 // TransformRaster is MEOS raster_transform_raster.
 func (x *Raster) TransformRaster(alignto *Raster, algorithm string, max_err float64) (*Raster, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(alignto)
 	_r0, _err := functions.RasterTransformRaster(x.Pointer(), alignto.Pointer(), algorithm, max_err)
 	if _err != nil {
 		return nil, _err
@@ -386,6 +426,7 @@ func (x *Raster) TransformRaster(alignto *Raster, algorithm string, max_err floa
 
 // Rescale is MEOS raster_rescale.
 func (x *Raster) Rescale(scale_x float64, scale_y float64, algorithm string, max_err float64) (*Raster, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.RasterRescale(x.Pointer(), scale_x, scale_y, algorithm, max_err)
 	if _err != nil {
 		return nil, _err
@@ -395,6 +436,7 @@ func (x *Raster) Rescale(scale_x float64, scale_y float64, algorithm string, max
 
 // DumpAsPolygons is MEOS raster_dump_as_polygons.
 func (x *Raster) DumpAsPolygons(band int, exclude_nodata bool, count unsafe.Pointer) (unsafe.Pointer, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.RasterDumpAsPolygons(x.Pointer(), band, exclude_nodata, count)
 	if _err != nil {
 		return nil, _err
@@ -404,6 +446,7 @@ func (x *Raster) DumpAsPolygons(band int, exclude_nodata bool, count unsafe.Poin
 
 // DumpValues is MEOS raster_dump_values.
 func (x *Raster) DumpValues(band int, exclude_nodata bool, nodata unsafe.Pointer) ([]float64, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.RasterDumpValues(x.Pointer(), band, exclude_nodata, nodata, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -415,6 +458,7 @@ func (x *Raster) DumpValues(band int, exclude_nodata bool, nodata unsafe.Pointer
 
 // PixelAsPoints is MEOS raster_pixel_as_points.
 func (x *Raster) PixelAsPoints(band int, exclude_nodata bool, count unsafe.Pointer) (unsafe.Pointer, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.RasterPixelAsPoints(x.Pointer(), band, exclude_nodata, count)
 	if _err != nil {
 		return nil, _err
@@ -424,6 +468,7 @@ func (x *Raster) PixelAsPoints(band int, exclude_nodata bool, count unsafe.Point
 
 // SummaryStats is MEOS raster_summary_stats.
 func (x *Raster) SummaryStats(band int, exclude_nodata bool) (*BandStats, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.RasterSummaryStats(x.Pointer(), band, exclude_nodata)
 	if _err != nil {
 		return nil, _err
@@ -433,6 +478,7 @@ func (x *Raster) SummaryStats(band int, exclude_nodata bool) (*BandStats, error)
 
 // ValueCount is MEOS raster_value_count.
 func (x *Raster) ValueCount(band int, exclude_nodata bool, searchvalues unsafe.Pointer, nsearch int, roundto float64, count unsafe.Pointer) (unsafe.Pointer, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.RasterValueCount(x.Pointer(), band, exclude_nodata, searchvalues, nsearch, roundto, count)
 	if _err != nil {
 		return nil, _err
@@ -442,6 +488,7 @@ func (x *Raster) ValueCount(band int, exclude_nodata bool, searchvalues unsafe.P
 
 // SetValues is MEOS raster_set_values.
 func (x *Raster) SetValues(band int, x_ int, y int, width int, height int, values unsafe.Pointer, nodata unsafe.Pointer, noset unsafe.Pointer, nosetwidth int, nosetheight int, count int, keepnodata bool) (*Raster, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.RasterSetValues(x.Pointer(), band, x_, y, width, height, values, nodata, noset, nosetwidth, nosetheight, count, keepnodata)
 	if _err != nil {
 		return nil, _err
@@ -451,6 +498,7 @@ func (x *Raster) SetValues(band int, x_ int, y int, width int, height int, value
 
 // Reclass is MEOS raster_reclass.
 func (x *Raster) Reclass(band int, expr string, pixeltype string, has_nodata bool, nodataval float64) (*Raster, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.RasterReclass(x.Pointer(), band, expr, pixeltype, has_nodata, nodataval)
 	if _err != nil {
 		return nil, _err
@@ -460,6 +508,8 @@ func (x *Raster) Reclass(band int, expr string, pixeltype string, has_nodata boo
 
 // Slope is MEOS raster_slope.
 func (x *Raster) Slope(band int, customextent *Raster, pixeltype string, units string, scale float64, interpolate_nodata bool) (*Raster, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(customextent)
 	var _p_customextent unsafe.Pointer
 	if customextent != nil {
 		_p_customextent = customextent.Pointer()
@@ -473,6 +523,8 @@ func (x *Raster) Slope(band int, customextent *Raster, pixeltype string, units s
 
 // Tpi is MEOS raster_tpi.
 func (x *Raster) Tpi(band int, customextent *Raster, pixeltype string, interpolate_nodata bool) (*Raster, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(customextent)
 	var _p_customextent unsafe.Pointer
 	if customextent != nil {
 		_p_customextent = customextent.Pointer()
@@ -486,6 +538,8 @@ func (x *Raster) Tpi(band int, customextent *Raster, pixeltype string, interpola
 
 // Tri is MEOS raster_tri.
 func (x *Raster) Tri(band int, customextent *Raster, pixeltype string, interpolate_nodata bool) (*Raster, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(customextent)
 	var _p_customextent unsafe.Pointer
 	if customextent != nil {
 		_p_customextent = customextent.Pointer()
@@ -499,6 +553,10 @@ func (x *Raster) Tri(band int, customextent *Raster, pixeltype string, interpola
 
 // MapAlgebra is MEOS raster_map_algebra.
 func (x *Raster) MapAlgebra(band int, stat string, pixeltype *string, extenttype *string, customextent *Raster, distancex int32, distancey int32) (*Raster, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(pixeltype)
+	defer runtime.KeepAlive(extenttype)
+	defer runtime.KeepAlive(customextent)
 	var _p_customextent unsafe.Pointer
 	if customextent != nil {
 		_p_customextent = customextent.Pointer()
@@ -512,6 +570,8 @@ func (x *Raster) MapAlgebra(band int, stat string, pixeltype *string, extenttype
 
 // SameAlignment is MEOS raster_same_alignment.
 func (x *Raster) SameAlignment(rast2 *Raster) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(rast2)
 	_r0, _err := functions.RasterSameAlignment(x.Pointer(), rast2.Pointer())
 	if _err != nil {
 		return false, _err
@@ -521,6 +581,8 @@ func (x *Raster) SameAlignment(rast2 *Raster) (bool, error) {
 
 // NotSameAlignmentReason is MEOS raster_not_same_alignment_reason.
 func (x *Raster) NotSameAlignmentReason(rast2 *Raster) (string, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(rast2)
 	_r0, _err := functions.RasterNotSameAlignmentReason(x.Pointer(), rast2.Pointer())
 	if _err != nil {
 		return "", _err
@@ -530,6 +592,7 @@ func (x *Raster) NotSameAlignmentReason(rast2 *Raster) (string, error) {
 
 // ToStbox is MEOS raster_to_stbox.
 func (x *Raster) ToStbox() (*STBox, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.RasterToSTBOX(x.Pointer())
 	if _err != nil {
 		return nil, _err
@@ -539,6 +602,7 @@ func (x *Raster) ToStbox() (*STBox, error) {
 
 // Hash is MEOS raster_hash.
 func (x *Raster) Hash() (uint32, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.RasterHash(x.Pointer())
 	if _err != nil {
 		return 0, _err
@@ -548,6 +612,7 @@ func (x *Raster) Hash() (uint32, error) {
 
 // HashExtended is MEOS raster_hash_extended.
 func (x *Raster) HashExtended(seed uint64) (uint64, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.RasterHashExtended(x.Pointer(), seed)
 	if _err != nil {
 		return 0, _err
@@ -557,6 +622,8 @@ func (x *Raster) HashExtended(seed uint64) (uint64, error) {
 
 // RasterValue is MEOS raster_value.
 func RasterValue(traj *Temporal, rast *Raster, band int, exclude_nodata bool, resample string) (*Temporal, error) {
+	defer runtime.KeepAlive(traj)
+	defer runtime.KeepAlive(rast)
 	_r0, _err := functions.RasterValue(functions.TemporalFromPointer(traj.Pointer()), rast.Pointer(), band, exclude_nodata, resample)
 	if _err != nil {
 		return nil, _err
@@ -566,6 +633,9 @@ func RasterValue(traj *Temporal, rast *Raster, band int, exclude_nodata bool, re
 
 // RasterAtValue is MEOS raster_at_value.
 func RasterAtValue(traj *Temporal, rast *Raster, band int, vspan *Span) (*Temporal, error) {
+	defer runtime.KeepAlive(traj)
+	defer runtime.KeepAlive(rast)
+	defer runtime.KeepAlive(vspan)
 	_r0, _err := functions.RasterAtValue(functions.TemporalFromPointer(traj.Pointer()), rast.Pointer(), band, functions.SpanFromPointer(vspan.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -575,6 +645,9 @@ func RasterAtValue(traj *Temporal, rast *Raster, band int, vspan *Span) (*Tempor
 
 // RasterMinusValue is MEOS raster_minus_value.
 func RasterMinusValue(traj *Temporal, rast *Raster, band int, vspan *Span) (*Temporal, error) {
+	defer runtime.KeepAlive(traj)
+	defer runtime.KeepAlive(rast)
+	defer runtime.KeepAlive(vspan)
 	_r0, _err := functions.RasterMinusValue(functions.TemporalFromPointer(traj.Pointer()), rast.Pointer(), band, functions.SpanFromPointer(vspan.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -584,6 +657,9 @@ func RasterMinusValue(traj *Temporal, rast *Raster, band int, vspan *Span) (*Tem
 
 // RasterEValue is MEOS eraster_value.
 func RasterEValue(traj *Temporal, rast *Raster, band int, vspan *Span) (int, error) {
+	defer runtime.KeepAlive(traj)
+	defer runtime.KeepAlive(rast)
+	defer runtime.KeepAlive(vspan)
 	_r0, _err := functions.ErasterValue(functions.TemporalFromPointer(traj.Pointer()), rast.Pointer(), band, functions.SpanFromPointer(vspan.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -593,6 +669,9 @@ func RasterEValue(traj *Temporal, rast *Raster, band int, vspan *Span) (int, err
 
 // RasterAValue is MEOS araster_value.
 func RasterAValue(traj *Temporal, rast *Raster, band int, vspan *Span) (int, error) {
+	defer runtime.KeepAlive(traj)
+	defer runtime.KeepAlive(rast)
+	defer runtime.KeepAlive(vspan)
 	_r0, _err := functions.ArasterValue(functions.TemporalFromPointer(traj.Pointer()), rast.Pointer(), band, functions.SpanFromPointer(vspan.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -602,6 +681,7 @@ func RasterAValue(traj *Temporal, rast *Raster, band int, vspan *Span) (int, err
 
 // RasterValueGdal is MEOS raster_value_gdal.
 func RasterValueGdal(traj *Temporal, path string, band int) (*Temporal, error) {
+	defer runtime.KeepAlive(traj)
 	_r0, _err := functions.RasterValueGdal(functions.TemporalFromPointer(traj.Pointer()), path, band)
 	if _err != nil {
 		return nil, _err
@@ -611,6 +691,8 @@ func RasterValueGdal(traj *Temporal, path string, band int) (*Temporal, error) {
 
 // RasterAtValueGdal is MEOS raster_at_value_gdal.
 func RasterAtValueGdal(traj *Temporal, path string, band int, vspan *Span) (*Temporal, error) {
+	defer runtime.KeepAlive(traj)
+	defer runtime.KeepAlive(vspan)
 	_r0, _err := functions.RasterAtValueGdal(functions.TemporalFromPointer(traj.Pointer()), path, band, functions.SpanFromPointer(vspan.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -620,6 +702,8 @@ func RasterAtValueGdal(traj *Temporal, path string, band int, vspan *Span) (*Tem
 
 // RasterMinusValueGdal is MEOS raster_minus_value_gdal.
 func RasterMinusValueGdal(traj *Temporal, path string, band int, vspan *Span) (*Temporal, error) {
+	defer runtime.KeepAlive(traj)
+	defer runtime.KeepAlive(vspan)
 	_r0, _err := functions.RasterMinusValueGdal(functions.TemporalFromPointer(traj.Pointer()), path, band, functions.SpanFromPointer(vspan.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -629,6 +713,8 @@ func RasterMinusValueGdal(traj *Temporal, path string, band int, vspan *Span) (*
 
 // RasterEValueGdal is MEOS eraster_value_gdal.
 func RasterEValueGdal(traj *Temporal, path string, band int, vspan *Span) (int, error) {
+	defer runtime.KeepAlive(traj)
+	defer runtime.KeepAlive(vspan)
 	_r0, _err := functions.ErasterValueGdal(functions.TemporalFromPointer(traj.Pointer()), path, band, functions.SpanFromPointer(vspan.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -638,6 +724,8 @@ func RasterEValueGdal(traj *Temporal, path string, band int, vspan *Span) (int, 
 
 // RasterAValueGdal is MEOS araster_value_gdal.
 func RasterAValueGdal(traj *Temporal, path string, band int, vspan *Span) (int, error) {
+	defer runtime.KeepAlive(traj)
+	defer runtime.KeepAlive(vspan)
 	_r0, _err := functions.ArasterValueGdal(functions.TemporalFromPointer(traj.Pointer()), path, band, functions.SpanFromPointer(vspan.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -647,6 +735,7 @@ func RasterAValueGdal(traj *Temporal, path string, band int, vspan *Span) (int, 
 
 // RasterTileValueQuadbin is MEOS raster_tile_value_quadbin.
 func RasterTileValueQuadbin(traj *Temporal, pixels []byte, width int32, height int32, quadbin Quadbin, pixtype string, nodata float64, has_nodata bool) (*Temporal, error) {
+	defer runtime.KeepAlive(traj)
 	var _p_pixels unsafe.Pointer
 	if len(pixels) > 0 {
 		_p_pixels = unsafe.Pointer(&pixels[0])
@@ -664,6 +753,8 @@ func RasterTileValueQuadbin(traj *Temporal, pixels []byte, width int32, height i
 
 // RasterTileValue is MEOS raster_tile_value.
 func RasterTileValue(traj *Temporal, rq *RaQuet) (*Temporal, error) {
+	defer runtime.KeepAlive(traj)
+	defer runtime.KeepAlive(rq)
 	_r0, _err := functions.RasterTileValue(functions.TemporalFromPointer(traj.Pointer()), rq.Pointer())
 	if _err != nil {
 		return nil, _err
@@ -673,6 +764,8 @@ func RasterTileValue(traj *Temporal, rq *RaQuet) (*Temporal, error) {
 
 // RasterTileValueArray is MEOS raster_tile_value_array.
 func RasterTileValueArray(traj *Temporal, rqarr []*RaQuet) (*Temporal, error) {
+	defer runtime.KeepAlive(traj)
+	defer runtime.KeepAlive(rqarr)
 	_ptrs_rqarr := make([]unsafe.Pointer, len(rqarr))
 	for _i, _v := range rqarr {
 		_ptrs_rqarr[_i] = _v.Pointer()
@@ -690,6 +783,9 @@ func RasterTileValueArray(traj *Temporal, rqarr []*RaQuet) (*Temporal, error) {
 
 // RasterTileAtValue is MEOS raster_tile_at_value.
 func RasterTileAtValue(traj *Temporal, rq *RaQuet, vspan *Span) (*Temporal, error) {
+	defer runtime.KeepAlive(traj)
+	defer runtime.KeepAlive(rq)
+	defer runtime.KeepAlive(vspan)
 	_r0, _err := functions.RasterTileAtValue(functions.TemporalFromPointer(traj.Pointer()), rq.Pointer(), functions.SpanFromPointer(vspan.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -699,6 +795,9 @@ func RasterTileAtValue(traj *Temporal, rq *RaQuet, vspan *Span) (*Temporal, erro
 
 // RasterTileMinusValue is MEOS raster_tile_minus_value.
 func RasterTileMinusValue(traj *Temporal, rq *RaQuet, vspan *Span) (*Temporal, error) {
+	defer runtime.KeepAlive(traj)
+	defer runtime.KeepAlive(rq)
+	defer runtime.KeepAlive(vspan)
 	_r0, _err := functions.RasterTileMinusValue(functions.TemporalFromPointer(traj.Pointer()), rq.Pointer(), functions.SpanFromPointer(vspan.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -708,6 +807,9 @@ func RasterTileMinusValue(traj *Temporal, rq *RaQuet, vspan *Span) (*Temporal, e
 
 // RasterETileValue is MEOS eraster_tile_value.
 func RasterETileValue(traj *Temporal, rq *RaQuet, vspan *Span) (int, error) {
+	defer runtime.KeepAlive(traj)
+	defer runtime.KeepAlive(rq)
+	defer runtime.KeepAlive(vspan)
 	_r0, _err := functions.ErasterTileValue(functions.TemporalFromPointer(traj.Pointer()), rq.Pointer(), functions.SpanFromPointer(vspan.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -717,6 +819,9 @@ func RasterETileValue(traj *Temporal, rq *RaQuet, vspan *Span) (int, error) {
 
 // RasterATileValue is MEOS araster_tile_value.
 func RasterATileValue(traj *Temporal, rq *RaQuet, vspan *Span) (int, error) {
+	defer runtime.KeepAlive(traj)
+	defer runtime.KeepAlive(rq)
+	defer runtime.KeepAlive(vspan)
 	_r0, _err := functions.ArasterTileValue(functions.TemporalFromPointer(traj.Pointer()), rq.Pointer(), functions.SpanFromPointer(vspan.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -726,6 +831,9 @@ func RasterATileValue(traj *Temporal, rq *RaQuet, vspan *Span) (int, error) {
 
 // RasterTileAtValueArray is MEOS raster_tile_at_value_array.
 func RasterTileAtValueArray(traj *Temporal, rqarr []*RaQuet, vspan *Span) (*Temporal, error) {
+	defer runtime.KeepAlive(traj)
+	defer runtime.KeepAlive(rqarr)
+	defer runtime.KeepAlive(vspan)
 	_ptrs_rqarr := make([]unsafe.Pointer, len(rqarr))
 	for _i, _v := range rqarr {
 		_ptrs_rqarr[_i] = _v.Pointer()
@@ -743,6 +851,9 @@ func RasterTileAtValueArray(traj *Temporal, rqarr []*RaQuet, vspan *Span) (*Temp
 
 // RasterTileMinusValueArray is MEOS raster_tile_minus_value_array.
 func RasterTileMinusValueArray(traj *Temporal, rqarr []*RaQuet, vspan *Span) (*Temporal, error) {
+	defer runtime.KeepAlive(traj)
+	defer runtime.KeepAlive(rqarr)
+	defer runtime.KeepAlive(vspan)
 	_ptrs_rqarr := make([]unsafe.Pointer, len(rqarr))
 	for _i, _v := range rqarr {
 		_ptrs_rqarr[_i] = _v.Pointer()
@@ -760,6 +871,9 @@ func RasterTileMinusValueArray(traj *Temporal, rqarr []*RaQuet, vspan *Span) (*T
 
 // RasterETileValueArray is MEOS eraster_tile_value_array.
 func RasterETileValueArray(traj *Temporal, rqarr []*RaQuet, vspan *Span) (int, error) {
+	defer runtime.KeepAlive(traj)
+	defer runtime.KeepAlive(rqarr)
+	defer runtime.KeepAlive(vspan)
 	_ptrs_rqarr := make([]unsafe.Pointer, len(rqarr))
 	for _i, _v := range rqarr {
 		_ptrs_rqarr[_i] = _v.Pointer()
@@ -777,6 +891,9 @@ func RasterETileValueArray(traj *Temporal, rqarr []*RaQuet, vspan *Span) (int, e
 
 // RasterATileValueArray is MEOS araster_tile_value_array.
 func RasterATileValueArray(traj *Temporal, rqarr []*RaQuet, vspan *Span) (int, error) {
+	defer runtime.KeepAlive(traj)
+	defer runtime.KeepAlive(rqarr)
+	defer runtime.KeepAlive(vspan)
 	_ptrs_rqarr := make([]unsafe.Pointer, len(rqarr))
 	for _i, _v := range rqarr {
 		_ptrs_rqarr[_i] = _v.Pointer()
@@ -794,6 +911,9 @@ func RasterATileValueArray(traj *Temporal, rqarr []*RaQuet, vspan *Span) (int, e
 
 // RasterValueSeries is MEOS raster_value_series.
 func RasterValueSeries(traj *Temporal, rasts []*Raster, spans *Span, band int) (*Temporal, error) {
+	defer runtime.KeepAlive(traj)
+	defer runtime.KeepAlive(rasts)
+	defer runtime.KeepAlive(spans)
 	_ptrs_rasts := make([]unsafe.Pointer, len(rasts))
 	for _i, _v := range rasts {
 		_ptrs_rasts[_i] = _v.Pointer()
@@ -811,6 +931,10 @@ func RasterValueSeries(traj *Temporal, rasts []*Raster, spans *Span, band int) (
 
 // RasterAtValueSeries is MEOS raster_at_value_series.
 func RasterAtValueSeries(traj *Temporal, rasts []*Raster, spans *Span, band int, vspan *Span) (*Temporal, error) {
+	defer runtime.KeepAlive(traj)
+	defer runtime.KeepAlive(rasts)
+	defer runtime.KeepAlive(spans)
+	defer runtime.KeepAlive(vspan)
 	_ptrs_rasts := make([]unsafe.Pointer, len(rasts))
 	for _i, _v := range rasts {
 		_ptrs_rasts[_i] = _v.Pointer()
@@ -828,6 +952,10 @@ func RasterAtValueSeries(traj *Temporal, rasts []*Raster, spans *Span, band int,
 
 // RasterMinusValueSeries is MEOS raster_minus_value_series.
 func RasterMinusValueSeries(traj *Temporal, rasts []*Raster, spans *Span, band int, vspan *Span) (*Temporal, error) {
+	defer runtime.KeepAlive(traj)
+	defer runtime.KeepAlive(rasts)
+	defer runtime.KeepAlive(spans)
+	defer runtime.KeepAlive(vspan)
 	_ptrs_rasts := make([]unsafe.Pointer, len(rasts))
 	for _i, _v := range rasts {
 		_ptrs_rasts[_i] = _v.Pointer()
@@ -845,6 +973,10 @@ func RasterMinusValueSeries(traj *Temporal, rasts []*Raster, spans *Span, band i
 
 // RasterEValueSeries is MEOS eraster_value_series.
 func RasterEValueSeries(traj *Temporal, rasts []*Raster, spans *Span, band int, vspan *Span) (int, error) {
+	defer runtime.KeepAlive(traj)
+	defer runtime.KeepAlive(rasts)
+	defer runtime.KeepAlive(spans)
+	defer runtime.KeepAlive(vspan)
 	_ptrs_rasts := make([]unsafe.Pointer, len(rasts))
 	for _i, _v := range rasts {
 		_ptrs_rasts[_i] = _v.Pointer()
@@ -862,6 +994,10 @@ func RasterEValueSeries(traj *Temporal, rasts []*Raster, spans *Span, band int, 
 
 // RasterAValueSeries is MEOS araster_value_series.
 func RasterAValueSeries(traj *Temporal, rasts []*Raster, spans *Span, band int, vspan *Span) (int, error) {
+	defer runtime.KeepAlive(traj)
+	defer runtime.KeepAlive(rasts)
+	defer runtime.KeepAlive(spans)
+	defer runtime.KeepAlive(vspan)
 	_ptrs_rasts := make([]unsafe.Pointer, len(rasts))
 	for _i, _v := range rasts {
 		_ptrs_rasts[_i] = _v.Pointer()
@@ -879,6 +1015,9 @@ func RasterAValueSeries(traj *Temporal, rasts []*Raster, spans *Span, band int, 
 
 // RasterTileValueSeries is MEOS raster_tile_value_series.
 func RasterTileValueSeries(traj *Temporal, rqarr []*RaQuet, spans *Span) (*Temporal, error) {
+	defer runtime.KeepAlive(traj)
+	defer runtime.KeepAlive(rqarr)
+	defer runtime.KeepAlive(spans)
 	_ptrs_rqarr := make([]unsafe.Pointer, len(rqarr))
 	for _i, _v := range rqarr {
 		_ptrs_rqarr[_i] = _v.Pointer()
@@ -896,6 +1035,10 @@ func RasterTileValueSeries(traj *Temporal, rqarr []*RaQuet, spans *Span) (*Tempo
 
 // RasterTileAtValueSeries is MEOS raster_tile_at_value_series.
 func RasterTileAtValueSeries(traj *Temporal, rqarr []*RaQuet, spans *Span, vspan *Span) (*Temporal, error) {
+	defer runtime.KeepAlive(traj)
+	defer runtime.KeepAlive(rqarr)
+	defer runtime.KeepAlive(spans)
+	defer runtime.KeepAlive(vspan)
 	_ptrs_rqarr := make([]unsafe.Pointer, len(rqarr))
 	for _i, _v := range rqarr {
 		_ptrs_rqarr[_i] = _v.Pointer()
@@ -913,6 +1056,10 @@ func RasterTileAtValueSeries(traj *Temporal, rqarr []*RaQuet, spans *Span, vspan
 
 // RasterTileMinusValueSeries is MEOS raster_tile_minus_value_series.
 func RasterTileMinusValueSeries(traj *Temporal, rqarr []*RaQuet, spans *Span, vspan *Span) (*Temporal, error) {
+	defer runtime.KeepAlive(traj)
+	defer runtime.KeepAlive(rqarr)
+	defer runtime.KeepAlive(spans)
+	defer runtime.KeepAlive(vspan)
 	_ptrs_rqarr := make([]unsafe.Pointer, len(rqarr))
 	for _i, _v := range rqarr {
 		_ptrs_rqarr[_i] = _v.Pointer()
@@ -930,6 +1077,10 @@ func RasterTileMinusValueSeries(traj *Temporal, rqarr []*RaQuet, spans *Span, vs
 
 // RasterETileValueSeries is MEOS eraster_tile_value_series.
 func RasterETileValueSeries(traj *Temporal, rqarr []*RaQuet, spans *Span, vspan *Span) (int, error) {
+	defer runtime.KeepAlive(traj)
+	defer runtime.KeepAlive(rqarr)
+	defer runtime.KeepAlive(spans)
+	defer runtime.KeepAlive(vspan)
 	_ptrs_rqarr := make([]unsafe.Pointer, len(rqarr))
 	for _i, _v := range rqarr {
 		_ptrs_rqarr[_i] = _v.Pointer()
@@ -947,6 +1098,10 @@ func RasterETileValueSeries(traj *Temporal, rqarr []*RaQuet, spans *Span, vspan 
 
 // RasterATileValueSeries is MEOS araster_tile_value_series.
 func RasterATileValueSeries(traj *Temporal, rqarr []*RaQuet, spans *Span, vspan *Span) (int, error) {
+	defer runtime.KeepAlive(traj)
+	defer runtime.KeepAlive(rqarr)
+	defer runtime.KeepAlive(spans)
+	defer runtime.KeepAlive(vspan)
 	_ptrs_rqarr := make([]unsafe.Pointer, len(rqarr))
 	for _i, _v := range rqarr {
 		_ptrs_rqarr[_i] = _v.Pointer()
@@ -964,6 +1119,7 @@ func RasterATileValueSeries(traj *Temporal, rqarr []*RaQuet, spans *Span, vspan 
 
 // RasterDiv is MEOS div_float_raster.
 func RasterDiv(d float64, rast *Raster) (*Raster, error) {
+	defer runtime.KeepAlive(rast)
 	_r0, _err := functions.DivFloatRaster(d, rast.Pointer())
 	if _err != nil {
 		return nil, _err
@@ -973,6 +1129,7 @@ func RasterDiv(d float64, rast *Raster) (*Raster, error) {
 
 // RasterSub is MEOS sub_float_raster.
 func RasterSub(d float64, rast *Raster) (*Raster, error) {
+	defer runtime.KeepAlive(rast)
 	_r0, _err := functions.SubFloatRaster(d, rast.Pointer())
 	if _err != nil {
 		return nil, _err
@@ -982,6 +1139,7 @@ func RasterSub(d float64, rast *Raster) (*Raster, error) {
 
 // op_add_raster_float is MEOS add_raster_float.
 func (x *Raster) op_add_raster_float(d float64) (*Raster, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AddRasterFloat(x.Pointer(), d)
 	if _err != nil {
 		return nil, _err
@@ -991,6 +1149,8 @@ func (x *Raster) op_add_raster_float(d float64) (*Raster, error) {
 
 // op_add_raster_raster is MEOS add_raster_raster.
 func (x *Raster) op_add_raster_raster(rast2 *Raster) (*Raster, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(rast2)
 	_r0, _err := functions.AddRasterRaster(x.Pointer(), rast2.Pointer())
 	if _err != nil {
 		return nil, _err
@@ -1011,6 +1171,7 @@ func (x *Raster) Add(other any) (*Raster, error) {
 
 // op_div_raster_float is MEOS div_raster_float.
 func (x *Raster) op_div_raster_float(d float64) (*Raster, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.DivRasterFloat(x.Pointer(), d)
 	if _err != nil {
 		return nil, _err
@@ -1020,6 +1181,8 @@ func (x *Raster) op_div_raster_float(d float64) (*Raster, error) {
 
 // op_div_raster_raster is MEOS div_raster_raster.
 func (x *Raster) op_div_raster_raster(rast2 *Raster) (*Raster, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(rast2)
 	_r0, _err := functions.DivRasterRaster(x.Pointer(), rast2.Pointer())
 	if _err != nil {
 		return nil, _err
@@ -1040,6 +1203,7 @@ func (x *Raster) Div(other any) (*Raster, error) {
 
 // op_mul_raster_float is MEOS mul_raster_float.
 func (x *Raster) op_mul_raster_float(d float64) (*Raster, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.MulRasterFloat(x.Pointer(), d)
 	if _err != nil {
 		return nil, _err
@@ -1049,6 +1213,8 @@ func (x *Raster) op_mul_raster_float(d float64) (*Raster, error) {
 
 // op_mul_raster_raster is MEOS mul_raster_raster.
 func (x *Raster) op_mul_raster_raster(rast2 *Raster) (*Raster, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(rast2)
 	_r0, _err := functions.MulRasterRaster(x.Pointer(), rast2.Pointer())
 	if _err != nil {
 		return nil, _err
@@ -1069,6 +1235,7 @@ func (x *Raster) Mul(other any) (*Raster, error) {
 
 // op_add_float_raster is MEOS add_float_raster.
 func (x *Raster) op_add_float_raster(d float64) (*Raster, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AddFloatRaster(d, x.Pointer())
 	if _err != nil {
 		return nil, _err
@@ -1083,6 +1250,7 @@ func (x *Raster) RAdd(d float64) (*Raster, error) {
 
 // op_div_float_raster is MEOS div_float_raster.
 func (x *Raster) op_div_float_raster(d float64) (*Raster, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.DivFloatRaster(d, x.Pointer())
 	if _err != nil {
 		return nil, _err
@@ -1097,6 +1265,7 @@ func (x *Raster) RDiv(d float64) (*Raster, error) {
 
 // op_mul_float_raster is MEOS mul_float_raster.
 func (x *Raster) op_mul_float_raster(d float64) (*Raster, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.MulFloatRaster(d, x.Pointer())
 	if _err != nil {
 		return nil, _err
@@ -1111,6 +1280,7 @@ func (x *Raster) RMul(d float64) (*Raster, error) {
 
 // op_sub_float_raster is MEOS sub_float_raster.
 func (x *Raster) op_sub_float_raster(d float64) (*Raster, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.SubFloatRaster(d, x.Pointer())
 	if _err != nil {
 		return nil, _err
@@ -1125,6 +1295,7 @@ func (x *Raster) RSub(d float64) (*Raster, error) {
 
 // op_sub_raster_float is MEOS sub_raster_float.
 func (x *Raster) op_sub_raster_float(d float64) (*Raster, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.SubRasterFloat(x.Pointer(), d)
 	if _err != nil {
 		return nil, _err
@@ -1134,6 +1305,8 @@ func (x *Raster) op_sub_raster_float(d float64) (*Raster, error) {
 
 // op_sub_raster_raster is MEOS sub_raster_raster.
 func (x *Raster) op_sub_raster_raster(rast2 *Raster) (*Raster, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(rast2)
 	_r0, _err := functions.SubRasterRaster(x.Pointer(), rast2.Pointer())
 	if _err != nil {
 		return nil, _err
@@ -1154,6 +1327,7 @@ func (x *Raster) Sub(other any) (*Raster, error) {
 
 // RasterSameAlignmentAgg is the aggregate sameAlignmentAgg: MEOS raster_same_alignment_transfn over the values, then raster_same_alignment_finalfn.
 func RasterSameAlignmentAgg(values []*Raster) (bool, error) {
+	defer runtime.KeepAlive(values)
 	var _state unsafe.Pointer
 	for _, _v := range values {
 		_s, _err := functions.RasterSameAlignmentTransfn(_state, _v.Pointer())
@@ -1171,6 +1345,8 @@ func RasterSameAlignmentAgg(values []*Raster) (bool, error) {
 
 // RasterRasterUnion is the aggregate rasterUnion: MEOS raster_union_transfn over the values, then raster_union_finalfn.
 func RasterRasterUnion(values []*Raster, band int, uniontype *string) (*Raster, error) {
+	defer runtime.KeepAlive(values)
+	defer runtime.KeepAlive(uniontype)
 	var _state unsafe.Pointer
 	for _, _v := range values {
 		_s, _err := functions.RasterUnionTransfn(_state, _v.Pointer(), band, uniontype)
@@ -1188,6 +1364,7 @@ func RasterRasterUnion(values []*Raster, band int, uniontype *string) (*Raster, 
 
 // RasterSummaryStatsAgg is the aggregate summaryStatsAgg: MEOS raster_summary_stats_transfn over the values, then raster_summary_stats_finalfn.
 func RasterSummaryStatsAgg(values []*Raster, band int, exclude_nodata bool) (*BandStats, error) {
+	defer runtime.KeepAlive(values)
 	var _state unsafe.Pointer
 	for _, _v := range values {
 		_s, _err := functions.RasterSummaryStatsTransfn(_state, _v.Pointer(), band, exclude_nodata)

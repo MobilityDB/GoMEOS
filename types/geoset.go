@@ -5,6 +5,8 @@ package types
 import (
 	"fmt"
 
+	"runtime"
+
 	"unsafe"
 
 	"github.com/MobilityDB/GoMEOS/functions"
@@ -16,17 +18,20 @@ type GeoSet struct {
 
 // GeoSetFromPointer wraps a MEOS pointer, answering nil for nil so an
 // absent MEOS result stays absent rather than becoming a live handle.
+// The value answered owns p and releases it (#own): p is a value MEOS
+// allocated and nothing else frees.
 func GeoSetFromPointer(p unsafe.Pointer) *GeoSet {
 	if p == nil {
 		return nil
 	}
 	v := &GeoSet{}
-	v.ptr = p
+	v.own(p, functions.Free)
 	return v
 }
 
 // GeoSetMake is MEOS geoset_make.
 func GeoSetMake(values []*Geo) (*Set, error) {
+	defer runtime.KeepAlive(values)
 	_ptrs_values := make([]unsafe.Pointer, len(values))
 	for _i, _v := range values {
 		_ptrs_values[_i] = _v.Pointer()
@@ -44,6 +49,7 @@ func GeoSetMake(values []*Geo) (*Set, error) {
 
 // ToGeo is MEOS geoset_to_geo.
 func (x *GeoSet) ToGeo() (*Geo, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.GeosetToGeo(functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -53,6 +59,7 @@ func (x *GeoSet) ToGeo() (*Geo, error) {
 
 // EndValue is MEOS geoset_end_value.
 func (x *GeoSet) EndValue() (*Geo, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.GeosetEndValue(functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -62,6 +69,7 @@ func (x *GeoSet) EndValue() (*Geo, error) {
 
 // StartValue is MEOS geoset_start_value.
 func (x *GeoSet) StartValue() (*Geo, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.GeosetStartValue(functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -71,6 +79,7 @@ func (x *GeoSet) StartValue() (*Geo, error) {
 
 // ValueN is MEOS geoset_value_n.
 func (x *GeoSet) ValueN(n int) (*Geo, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.GeosetValueN(functions.SetFromPointer(x.Pointer()), n)
 	if _err != nil {
 		return nil, false, _err
@@ -83,6 +92,7 @@ func (x *GeoSet) ValueN(n int) (*Geo, bool, error) {
 
 // Values is MEOS geoset_values.
 func (x *GeoSet) Values() ([]*Geo, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.GeosetValues(functions.SetFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
@@ -98,6 +108,8 @@ func (x *GeoSet) Values() ([]*Geo, error) {
 
 // op_contains_set_geo is MEOS contains_set_geo.
 func (x *GeoSet) op_contains_set_geo(gs *Geo) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.ContainsSetGeo(functions.SetFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -118,6 +130,8 @@ func (x *GeoSet) Contains(other any) (bool, error) {
 
 // op_intersection_set_geo is MEOS intersection_set_geo.
 func (x *GeoSet) op_intersection_set_geo(gs *Geo) (*Set, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.IntersectionSetGeo(functions.SetFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -138,6 +152,8 @@ func (x *GeoSet) Intersection(other any) (*Set, error) {
 
 // op_minus_set_geo is MEOS minus_set_geo.
 func (x *GeoSet) op_minus_set_geo(gs *Geo) (*Set, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.MinusSetGeo(functions.SetFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -158,6 +174,8 @@ func (x *GeoSet) Minus(other any) (*Set, error) {
 
 // op_union_set_geo is MEOS union_set_geo.
 func (x *GeoSet) op_union_set_geo(gs *Geo) (*Set, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.UnionSetGeo(functions.SetFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
 		return nil, _err

@@ -5,6 +5,8 @@ package types
 import (
 	"fmt"
 
+	"runtime"
+
 	"unsafe"
 
 	"github.com/MobilityDB/GoMEOS/functions"
@@ -16,12 +18,14 @@ type TBool struct {
 
 // TBoolFromPointer wraps a MEOS pointer, answering nil for nil so an
 // absent MEOS result stays absent rather than becoming a live handle.
+// The value answered owns p and releases it (#own): p is a value MEOS
+// allocated and nothing else frees.
 func TBoolFromPointer(p unsafe.Pointer) *TBool {
 	if p == nil {
 		return nil
 	}
 	v := &TBool{}
-	v.ptr = p
+	v.own(p, functions.Free)
 	return v
 }
 
@@ -45,6 +49,7 @@ func TBoolFromText(str string) (*TBool, error) {
 
 // TBoolFromBaseTemp is MEOS tbool_from_base_temp.
 func TBoolFromBaseTemp(b bool, temp *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.TboolFromBaseTemp(b, functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -54,6 +59,7 @@ func TBoolFromBaseTemp(b bool, temp *Temporal) (*Temporal, error) {
 
 // ToTint is MEOS tbool_to_tint.
 func (x *TBool) ToTint() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TboolToTint(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -63,6 +69,7 @@ func (x *TBool) ToTint() (*Temporal, error) {
 
 // EndValue is MEOS tbool_end_value.
 func (x *TBool) EndValue() (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TboolEndValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -72,6 +79,7 @@ func (x *TBool) EndValue() (bool, error) {
 
 // StartValue is MEOS tbool_start_value.
 func (x *TBool) StartValue() (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TboolStartValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -81,6 +89,7 @@ func (x *TBool) StartValue() (bool, error) {
 
 // Value is MEOS tbool_value.
 func (x *TBool) Value() (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TboolValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -90,6 +99,7 @@ func (x *TBool) Value() (bool, error) {
 
 // ValueAtTimestamptz is MEOS tbool_value_at_timestamptz.
 func (x *TBool) ValueAtTimestamptz(t int64, strict bool) (bool, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TboolValueAtTimestamptz(functions.TemporalFromPointer(x.Pointer()), t, strict)
 	if _err != nil {
 		return false, false, _err
@@ -102,6 +112,7 @@ func (x *TBool) ValueAtTimestamptz(t int64, strict bool) (bool, bool, error) {
 
 // ValueN is MEOS tbool_value_n.
 func (x *TBool) ValueN(n int) (bool, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TboolValueN(functions.TemporalFromPointer(x.Pointer()), n)
 	if _err != nil {
 		return false, false, _err
@@ -114,6 +125,7 @@ func (x *TBool) ValueN(n int) (bool, bool, error) {
 
 // Values is MEOS tbool_values.
 func (x *TBool) Values() ([]bool, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TboolValues(functions.TemporalFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
@@ -125,6 +137,7 @@ func (x *TBool) Values() ([]bool, error) {
 
 // Unnest is MEOS tbool_unnest.
 func (x *TBool) Unnest(values unsafe.Pointer) ([]*SpanSet, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TboolUnnest(functions.TemporalFromPointer(x.Pointer()), values, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -140,6 +153,7 @@ func (x *TBool) Unnest(values unsafe.Pointer) ([]*SpanSet, error) {
 
 // AtValue is MEOS tbool_at_value.
 func (x *TBool) AtValue(b bool) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TboolAtValue(functions.TemporalFromPointer(x.Pointer()), b)
 	if _err != nil {
 		return nil, _err
@@ -149,6 +163,7 @@ func (x *TBool) AtValue(b bool) (*Temporal, error) {
 
 // MinusValue is MEOS tbool_minus_value.
 func (x *TBool) MinusValue(b bool) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TboolMinusValue(functions.TemporalFromPointer(x.Pointer()), b)
 	if _err != nil {
 		return nil, _err
@@ -158,6 +173,7 @@ func (x *TBool) MinusValue(b bool) (*Temporal, error) {
 
 // WhenTrue is MEOS tbool_when_true.
 func (x *TBool) WhenTrue() (*SpanSet, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TboolWhenTrue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -171,7 +187,7 @@ func TBoolFromHexWKB(hexwkb string) (*TBool, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return TBoolFromPointer(r.Pointer()), nil
+	return Cast[TBool](r), nil
 }
 
 // TBoolFromWKB is the portable fromWKB of MEOS temporal_from_wkb.
@@ -180,7 +196,7 @@ func TBoolFromWKB(wkb []byte) (*TBool, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return TBoolFromPointer(r.Pointer()), nil
+	return Cast[TBool](r), nil
 }
 
 // String is the text MEOS writes this value as, MEOS temporal_out.
@@ -194,6 +210,7 @@ func (x *TBool) String() string {
 
 // TBoolAlwaysEq is MEOS always_eq_bool_tbool.
 func TBoolAlwaysEq(b bool, temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.AlwaysEqBoolTbool(b, functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -203,6 +220,7 @@ func TBoolAlwaysEq(b bool, temp *Temporal) (int, error) {
 
 // TBoolAlwaysNe is MEOS always_ne_bool_tbool.
 func TBoolAlwaysNe(b bool, temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.AlwaysNeBoolTbool(b, functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -212,6 +230,7 @@ func TBoolAlwaysNe(b bool, temp *Temporal) (int, error) {
 
 // TBoolEverEq is MEOS ever_eq_bool_tbool.
 func TBoolEverEq(b bool, temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.EverEqBoolTbool(b, functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -221,6 +240,7 @@ func TBoolEverEq(b bool, temp *Temporal) (int, error) {
 
 // TBoolEverNe is MEOS ever_ne_bool_tbool.
 func TBoolEverNe(b bool, temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.EverNeBoolTbool(b, functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -230,6 +250,7 @@ func TBoolEverNe(b bool, temp *Temporal) (int, error) {
 
 // op_always_eq_tbool_bool is MEOS always_eq_tbool_bool.
 func (x *TBool) op_always_eq_tbool_bool(b bool) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysEqTboolBool(functions.TemporalFromPointer(x.Pointer()), b)
 	if _err != nil {
 		return 0, _err
@@ -250,6 +271,7 @@ func (x *TBool) AlwaysEq(other any) (int, error) {
 
 // op_always_ne_tbool_bool is MEOS always_ne_tbool_bool.
 func (x *TBool) op_always_ne_tbool_bool(b bool) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysNeTboolBool(functions.TemporalFromPointer(x.Pointer()), b)
 	if _err != nil {
 		return 0, _err
@@ -270,6 +292,7 @@ func (x *TBool) AlwaysNe(other any) (int, error) {
 
 // op_ever_eq_tbool_bool is MEOS ever_eq_tbool_bool.
 func (x *TBool) op_ever_eq_tbool_bool(b bool) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverEqTboolBool(functions.TemporalFromPointer(x.Pointer()), b)
 	if _err != nil {
 		return 0, _err
@@ -290,6 +313,7 @@ func (x *TBool) EverEq(other any) (int, error) {
 
 // op_ever_ne_tbool_bool is MEOS ever_ne_tbool_bool.
 func (x *TBool) op_ever_ne_tbool_bool(b bool) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverNeTboolBool(functions.TemporalFromPointer(x.Pointer()), b)
 	if _err != nil {
 		return 0, _err
@@ -310,6 +334,7 @@ func (x *TBool) EverNe(other any) (int, error) {
 
 // op_always_eq_bool_tbool is MEOS always_eq_bool_tbool.
 func (x *TBool) op_always_eq_bool_tbool(b bool) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysEqBoolTbool(b, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -324,6 +349,7 @@ func (x *TBool) RalwaysEq(b bool) (int, error) {
 
 // op_always_ne_bool_tbool is MEOS always_ne_bool_tbool.
 func (x *TBool) op_always_ne_bool_tbool(b bool) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysNeBoolTbool(b, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -338,6 +364,7 @@ func (x *TBool) RalwaysNe(b bool) (int, error) {
 
 // op_ever_eq_bool_tbool is MEOS ever_eq_bool_tbool.
 func (x *TBool) op_ever_eq_bool_tbool(b bool) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverEqBoolTbool(b, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -352,6 +379,7 @@ func (x *TBool) ReverEq(b bool) (int, error) {
 
 // op_ever_ne_bool_tbool is MEOS ever_ne_bool_tbool.
 func (x *TBool) op_ever_ne_bool_tbool(b bool) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverNeBoolTbool(b, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -366,6 +394,7 @@ func (x *TBool) ReverNe(b bool) (int, error) {
 
 // op_tand_bool_tbool is MEOS tand_bool_tbool.
 func (x *TBool) op_tand_bool_tbool(b bool) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TandBoolTbool(b, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -380,6 +409,7 @@ func (x *TBool) Rtand(b bool) (*Temporal, error) {
 
 // op_teq_bool_tbool is MEOS teq_bool_tbool.
 func (x *TBool) op_teq_bool_tbool(b bool) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TeqBoolTbool(b, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -394,6 +424,7 @@ func (x *TBool) Rteq(b bool) (*Temporal, error) {
 
 // op_tne_bool_tbool is MEOS tne_bool_tbool.
 func (x *TBool) op_tne_bool_tbool(b bool) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TneBoolTbool(b, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -408,6 +439,7 @@ func (x *TBool) Rtne(b bool) (*Temporal, error) {
 
 // op_tor_bool_tbool is MEOS tor_bool_tbool.
 func (x *TBool) op_tor_bool_tbool(b bool) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TorBoolTbool(b, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -422,6 +454,7 @@ func (x *TBool) Rtor(b bool) (*Temporal, error) {
 
 // op_tand_tbool_bool is MEOS tand_tbool_bool.
 func (x *TBool) op_tand_tbool_bool(b bool) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TandTboolBool(functions.TemporalFromPointer(x.Pointer()), b)
 	if _err != nil {
 		return nil, _err
@@ -431,6 +464,8 @@ func (x *TBool) op_tand_tbool_bool(b bool) (*Temporal, error) {
 
 // op_tand_tbool_tbool is MEOS tand_tbool_tbool.
 func (x *TBool) op_tand_tbool_tbool(temp2 *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.TandTboolTbool(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -451,6 +486,7 @@ func (x *TBool) TAnd(other any) (*Temporal, error) {
 
 // op_tnot_tbool is MEOS tnot_tbool.
 func (x *TBool) op_tnot_tbool() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TnotTbool(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -465,6 +501,7 @@ func (x *TBool) TNot() (*Temporal, error) {
 
 // op_tor_tbool_bool is MEOS tor_tbool_bool.
 func (x *TBool) op_tor_tbool_bool(b bool) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TorTboolBool(functions.TemporalFromPointer(x.Pointer()), b)
 	if _err != nil {
 		return nil, _err
@@ -474,6 +511,8 @@ func (x *TBool) op_tor_tbool_bool(b bool) (*Temporal, error) {
 
 // op_tor_tbool_tbool is MEOS tor_tbool_tbool.
 func (x *TBool) op_tor_tbool_tbool(temp2 *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.TorTboolTbool(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -494,6 +533,7 @@ func (x *TBool) TOr(other any) (*Temporal, error) {
 
 // op_teq_tbool_bool is MEOS teq_tbool_bool.
 func (x *TBool) op_teq_tbool_bool(b bool) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TeqTboolBool(functions.TemporalFromPointer(x.Pointer()), b)
 	if _err != nil {
 		return nil, _err
@@ -514,6 +554,7 @@ func (x *TBool) Teq(other any) (*Temporal, error) {
 
 // op_tne_tbool_bool is MEOS tne_tbool_bool.
 func (x *TBool) op_tne_tbool_bool(b bool) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TneTboolBool(functions.TemporalFromPointer(x.Pointer()), b)
 	if _err != nil {
 		return nil, _err
@@ -534,6 +575,7 @@ func (x *TBool) Tne(other any) (*Temporal, error) {
 
 // TBoolTCount is the aggregate tCount: MEOS temporal_tcount_transfn over the values, then temporal_tagg_finalfn.
 func TBoolTCount(values []*TBool) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TemporalTcountTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
@@ -551,6 +593,7 @@ func TBoolTCount(values []*TBool) (*Temporal, error) {
 
 // TBoolTAndAgg is the aggregate tAndAgg: MEOS tbool_tand_transfn over the values, then temporal_tagg_finalfn.
 func TBoolTAndAgg(values []*TBool) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TboolTandTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
@@ -568,6 +611,7 @@ func TBoolTAndAgg(values []*TBool) (*Temporal, error) {
 
 // TBoolTOrAgg is the aggregate tOrAgg: MEOS tbool_tor_transfn over the values, then temporal_tagg_finalfn.
 func TBoolTOrAgg(values []*TBool) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TboolTorTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
@@ -585,6 +629,7 @@ func TBoolTOrAgg(values []*TBool) (*Temporal, error) {
 
 // TBoolMergeAgg is the aggregate mergeAgg: MEOS temporal_merge_transfn over the values, then temporal_tagg_finalfn.
 func TBoolMergeAgg(values []*TBool) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TemporalMergeTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
@@ -602,6 +647,8 @@ func TBoolMergeAgg(values []*TBool) (*Temporal, error) {
 
 // TBoolAppendInstantAgg is the aggregate appendInstantAgg: MEOS temporal_app_tinst_transfn over the values, then temporal_append_finalfn.
 func TBoolAppendInstantAgg(values []*TBool, interp string, maxdist float64, maxt *functions.Interval) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
+	defer runtime.KeepAlive(maxt)
 	_state := &functions.Temporal{}
 	_e_interp, _err := functions.InterptypeFromString(interp)
 	if _err != nil {
@@ -623,6 +670,7 @@ func TBoolAppendInstantAgg(values []*TBool, interp string, maxdist float64, maxt
 
 // TBoolAppendSequenceAgg is the aggregate appendSequenceAgg: MEOS temporal_app_tseq_transfn over the values, then temporal_append_finalfn.
 func TBoolAppendSequenceAgg(values []*TBool) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.Temporal{}
 	for _, _v := range values {
 		_s, _err := functions.TemporalAppTseqTransfn(_state, functions.TSequenceFromPointer(_v.Pointer()))

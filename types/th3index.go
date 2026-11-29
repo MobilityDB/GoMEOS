@@ -5,6 +5,8 @@ package types
 import (
 	"fmt"
 
+	"runtime"
+
 	"unsafe"
 
 	"github.com/MobilityDB/GoMEOS/functions"
@@ -16,12 +18,14 @@ type TH3Index struct {
 
 // TH3IndexFromPointer wraps a MEOS pointer, answering nil for nil so an
 // absent MEOS result stays absent rather than becoming a live handle.
+// The value answered owns p and releases it (#own): p is a value MEOS
+// allocated and nothing else frees.
 func TH3IndexFromPointer(p unsafe.Pointer) *TH3Index {
 	if p == nil {
 		return nil
 	}
 	v := &TH3Index{}
-	v.ptr = p
+	v.own(p, functions.Free)
 	return v
 }
 
@@ -45,6 +49,7 @@ func TH3IndexFromMFJSON(mfjson string) (*Temporal, error) {
 
 // TH3IndexFromBaseTemp is MEOS th3index_from_base_temp.
 func TH3IndexFromBaseTemp(value H3Index, temp *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.Th3indexFromBaseTemp(functions.H3Index(value), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -54,6 +59,7 @@ func TH3IndexFromBaseTemp(value H3Index, temp *Temporal) (*Temporal, error) {
 
 // StartValue is MEOS th3index_start_value.
 func (x *TH3Index) StartValue() (H3Index, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.Th3indexStartValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -63,6 +69,7 @@ func (x *TH3Index) StartValue() (H3Index, error) {
 
 // EndValue is MEOS th3index_end_value.
 func (x *TH3Index) EndValue() (H3Index, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.Th3indexEndValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -72,6 +79,7 @@ func (x *TH3Index) EndValue() (H3Index, error) {
 
 // Value is MEOS th3index_value.
 func (x *TH3Index) Value() (H3Index, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.Th3indexValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -81,6 +89,7 @@ func (x *TH3Index) Value() (H3Index, error) {
 
 // ValueN is MEOS th3index_value_n.
 func (x *TH3Index) ValueN(n int) (H3Index, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.Th3indexValueN(functions.TemporalFromPointer(x.Pointer()), n)
 	if _err != nil {
 		return 0, false, _err
@@ -93,6 +102,7 @@ func (x *TH3Index) ValueN(n int) (H3Index, bool, error) {
 
 // Values is MEOS th3index_values.
 func (x *TH3Index) Values() ([]uint64, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.Th3indexValues(functions.TemporalFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
@@ -104,6 +114,7 @@ func (x *TH3Index) Values() ([]uint64, error) {
 
 // Unnest is MEOS th3index_unnest.
 func (x *TH3Index) Unnest(values unsafe.Pointer) ([]*SpanSet, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.Th3indexUnnest(functions.TemporalFromPointer(x.Pointer()), values, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -119,6 +130,7 @@ func (x *TH3Index) Unnest(values unsafe.Pointer) ([]*SpanSet, error) {
 
 // ValueAtTimestamptz is MEOS th3index_value_at_timestamptz.
 func (x *TH3Index) ValueAtTimestamptz(t int64, strict bool) (H3Index, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.Th3indexValueAtTimestamptz(functions.TemporalFromPointer(x.Pointer()), t, strict)
 	if _err != nil {
 		return 0, false, _err
@@ -131,6 +143,7 @@ func (x *TH3Index) ValueAtTimestamptz(t int64, strict bool) (H3Index, bool, erro
 
 // ToTbigint is MEOS th3index_to_tbigint.
 func (x *TH3Index) ToTbigint() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.Th3indexToTbigint(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -140,6 +153,7 @@ func (x *TH3Index) ToTbigint() (*Temporal, error) {
 
 // AtValue is MEOS th3index_at_value.
 func (x *TH3Index) AtValue(cell H3Index) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.Th3indexAtValue(functions.TemporalFromPointer(x.Pointer()), functions.H3Index(cell))
 	if _err != nil {
 		return nil, _err
@@ -149,6 +163,7 @@ func (x *TH3Index) AtValue(cell H3Index) (*Temporal, error) {
 
 // MinusValue is MEOS th3index_minus_value.
 func (x *TH3Index) MinusValue(cell H3Index) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.Th3indexMinusValue(functions.TemporalFromPointer(x.Pointer()), functions.H3Index(cell))
 	if _err != nil {
 		return nil, _err
@@ -158,6 +173,7 @@ func (x *TH3Index) MinusValue(cell H3Index) (*Temporal, error) {
 
 // GetBaseCellNumber is MEOS th3index_get_base_cell_number.
 func (x *TH3Index) GetBaseCellNumber() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.Th3indexGetBaseCellNumber(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -167,6 +183,7 @@ func (x *TH3Index) GetBaseCellNumber() (*Temporal, error) {
 
 // IsResClassIii is MEOS th3index_is_res_class_iii.
 func (x *TH3Index) IsResClassIii() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.Th3indexIsResClassIii(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -176,6 +193,7 @@ func (x *TH3Index) IsResClassIii() (*Temporal, error) {
 
 // IsPentagon is MEOS th3index_is_pentagon.
 func (x *TH3Index) IsPentagon() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.Th3indexIsPentagon(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -185,6 +203,7 @@ func (x *TH3Index) IsPentagon() (*Temporal, error) {
 
 // CellToParentNext is MEOS th3index_cell_to_parent_next.
 func (x *TH3Index) CellToParentNext() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.Th3indexCellToParentNext(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -194,6 +213,7 @@ func (x *TH3Index) CellToParentNext() (*Temporal, error) {
 
 // CellToCenterChild is MEOS th3index_cell_to_center_child.
 func (x *TH3Index) CellToCenterChild(resolution int32) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.Th3indexCellToCenterChild(functions.TemporalFromPointer(x.Pointer()), resolution)
 	if _err != nil {
 		return nil, _err
@@ -203,6 +223,7 @@ func (x *TH3Index) CellToCenterChild(resolution int32) (*Temporal, error) {
 
 // CellToCenterChildNext is MEOS th3index_cell_to_center_child_next.
 func (x *TH3Index) CellToCenterChildNext() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.Th3indexCellToCenterChildNext(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -212,6 +233,7 @@ func (x *TH3Index) CellToCenterChildNext() (*Temporal, error) {
 
 // CellToChildPos is MEOS th3index_cell_to_child_pos.
 func (x *TH3Index) CellToChildPos(parent_res int32) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.Th3indexCellToChildPos(functions.TemporalFromPointer(x.Pointer()), parent_res)
 	if _err != nil {
 		return nil, _err
@@ -221,6 +243,8 @@ func (x *TH3Index) CellToChildPos(parent_res int32) (*Temporal, error) {
 
 // ChildPosToCell is MEOS th3index_child_pos_to_cell.
 func (x *TH3Index) ChildPosToCell(parent *Temporal, child_res int32) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(parent)
 	_r0, _err := functions.Th3indexChildPosToCell(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(parent.Pointer()), child_res)
 	if _err != nil {
 		return nil, _err
@@ -230,6 +254,7 @@ func (x *TH3Index) ChildPosToCell(parent *Temporal, child_res int32) (*Temporal,
 
 // ToTgeogpoint is MEOS th3index_to_tgeogpoint.
 func (x *TH3Index) ToTgeogpoint() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.Th3indexToTgeogpoint(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -239,6 +264,7 @@ func (x *TH3Index) ToTgeogpoint() (*Temporal, error) {
 
 // ToTgeompoint is MEOS th3index_to_tgeompoint.
 func (x *TH3Index) ToTgeompoint() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.Th3indexToTgeompoint(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -248,6 +274,8 @@ func (x *TH3Index) ToTgeompoint() (*Temporal, error) {
 
 // AreNeighborCells is MEOS th3index_are_neighbor_cells.
 func (x *TH3Index) AreNeighborCells(dest *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(dest)
 	_r0, _err := functions.Th3indexAreNeighborCells(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(dest.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -257,6 +285,8 @@ func (x *TH3Index) AreNeighborCells(dest *Temporal) (*Temporal, error) {
 
 // CellsToDirectedEdge is MEOS th3index_cells_to_directed_edge.
 func (x *TH3Index) CellsToDirectedEdge(dest *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(dest)
 	_r0, _err := functions.Th3indexCellsToDirectedEdge(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(dest.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -266,6 +296,7 @@ func (x *TH3Index) CellsToDirectedEdge(dest *Temporal) (*Temporal, error) {
 
 // IsValidDirectedEdge is MEOS th3index_is_valid_directed_edge.
 func (x *TH3Index) IsValidDirectedEdge() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.Th3indexIsValidDirectedEdge(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -275,6 +306,7 @@ func (x *TH3Index) IsValidDirectedEdge() (*Temporal, error) {
 
 // GetDirectedEdgeOrigin is MEOS th3index_get_directed_edge_origin.
 func (x *TH3Index) GetDirectedEdgeOrigin() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.Th3indexGetDirectedEdgeOrigin(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -284,6 +316,7 @@ func (x *TH3Index) GetDirectedEdgeOrigin() (*Temporal, error) {
 
 // GetDirectedEdgeDestination is MEOS th3index_get_directed_edge_destination.
 func (x *TH3Index) GetDirectedEdgeDestination() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.Th3indexGetDirectedEdgeDestination(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -293,6 +326,7 @@ func (x *TH3Index) GetDirectedEdgeDestination() (*Temporal, error) {
 
 // DirectedEdgeToBoundary is MEOS th3index_directed_edge_to_boundary.
 func (x *TH3Index) DirectedEdgeToBoundary() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.Th3indexDirectedEdgeToBoundary(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -302,6 +336,7 @@ func (x *TH3Index) DirectedEdgeToBoundary() (*Temporal, error) {
 
 // CellToVertex is MEOS th3index_cell_to_vertex.
 func (x *TH3Index) CellToVertex(vertex_num int32) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.Th3indexCellToVertex(functions.TemporalFromPointer(x.Pointer()), vertex_num)
 	if _err != nil {
 		return nil, _err
@@ -311,6 +346,7 @@ func (x *TH3Index) CellToVertex(vertex_num int32) (*Temporal, error) {
 
 // VertexToLatlng is MEOS th3index_vertex_to_latlng.
 func (x *TH3Index) VertexToLatlng() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.Th3indexVertexToLatlng(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -320,6 +356,7 @@ func (x *TH3Index) VertexToLatlng() (*Temporal, error) {
 
 // IsValidVertex is MEOS th3index_is_valid_vertex.
 func (x *TH3Index) IsValidVertex() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.Th3indexIsValidVertex(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -329,6 +366,8 @@ func (x *TH3Index) IsValidVertex() (*Temporal, error) {
 
 // GridDistance is MEOS th3index_grid_distance.
 func (x *TH3Index) GridDistance(dest *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(dest)
 	_r0, _err := functions.Th3indexGridDistance(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(dest.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -338,6 +377,8 @@ func (x *TH3Index) GridDistance(dest *Temporal) (*Temporal, error) {
 
 // CellToLocalIj is MEOS th3index_cell_to_local_ij.
 func (x *TH3Index) CellToLocalIj(cell *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(cell)
 	_r0, _err := functions.Th3indexCellToLocalIj(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(cell.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -347,6 +388,8 @@ func (x *TH3Index) CellToLocalIj(cell *Temporal) (*Temporal, error) {
 
 // LocalIjToCell is MEOS th3index_local_ij_to_cell.
 func (x *TH3Index) LocalIjToCell(coord *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(coord)
 	_r0, _err := functions.Th3indexLocalIjToCell(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(coord.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -356,6 +399,7 @@ func (x *TH3Index) LocalIjToCell(coord *Temporal) (*Temporal, error) {
 
 // EdgeLength is MEOS th3index_edge_length.
 func (x *TH3Index) EdgeLength() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.Th3indexEdgeLength(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -369,7 +413,7 @@ func TH3IndexFromEWKB(wkb []byte) (*TH3Index, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return TH3IndexFromPointer(r.Pointer()), nil
+	return Cast[TH3Index](r), nil
 }
 
 // TH3IndexFromEWKT is the portable fromEWKT of MEOS th3index_in.
@@ -383,7 +427,7 @@ func TH3IndexFromHexEWKB(hexwkb string) (*TH3Index, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return TH3IndexFromPointer(r.Pointer()), nil
+	return Cast[TH3Index](r), nil
 }
 
 // TH3IndexFromHexWKB is the portable fromHexWKB of MEOS temporal_from_hexwkb.
@@ -392,7 +436,7 @@ func TH3IndexFromHexWKB(hexwkb string) (*TH3Index, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return TH3IndexFromPointer(r.Pointer()), nil
+	return Cast[TH3Index](r), nil
 }
 
 // TH3IndexFromWKB is the portable fromWKB of MEOS temporal_from_wkb.
@@ -401,7 +445,7 @@ func TH3IndexFromWKB(wkb []byte) (*TH3Index, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return TH3IndexFromPointer(r.Pointer()), nil
+	return Cast[TH3Index](r), nil
 }
 
 // String is the text MEOS writes this value as, MEOS temporal_out.
@@ -415,6 +459,7 @@ func (x *TH3Index) String() string {
 
 // TH3IndexEverEq is MEOS ever_eq_h3index_th3index.
 func TH3IndexEverEq(cell H3Index, temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.EverEqH3indexTh3index(functions.H3Index(cell), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -424,6 +469,7 @@ func TH3IndexEverEq(cell H3Index, temp *Temporal) (int, error) {
 
 // TH3IndexEverNe is MEOS ever_ne_h3index_th3index.
 func TH3IndexEverNe(cell H3Index, temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.EverNeH3indexTh3index(functions.H3Index(cell), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -433,6 +479,7 @@ func TH3IndexEverNe(cell H3Index, temp *Temporal) (int, error) {
 
 // TH3IndexAlwaysEq is MEOS always_eq_h3index_th3index.
 func TH3IndexAlwaysEq(cell H3Index, temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.AlwaysEqH3indexTh3index(functions.H3Index(cell), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -442,6 +489,7 @@ func TH3IndexAlwaysEq(cell H3Index, temp *Temporal) (int, error) {
 
 // TH3IndexAlwaysNe is MEOS always_ne_h3index_th3index.
 func TH3IndexAlwaysNe(cell H3Index, temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.AlwaysNeH3indexTh3index(functions.H3Index(cell), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -451,6 +499,7 @@ func TH3IndexAlwaysNe(cell H3Index, temp *Temporal) (int, error) {
 
 // op_always_eq_th3index_h3index is MEOS always_eq_th3index_h3index.
 func (x *TH3Index) op_always_eq_th3index_h3index(cell H3Index) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysEqTh3indexH3index(functions.TemporalFromPointer(x.Pointer()), functions.H3Index(cell))
 	if _err != nil {
 		return 0, _err
@@ -460,6 +509,8 @@ func (x *TH3Index) op_always_eq_th3index_h3index(cell H3Index) (int, error) {
 
 // op_always_eq_th3index_th3index is MEOS always_eq_th3index_th3index.
 func (x *TH3Index) op_always_eq_th3index_th3index(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.AlwaysEqTh3indexTh3index(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -480,6 +531,7 @@ func (x *TH3Index) AlwaysEq(other any) (int, error) {
 
 // op_always_ne_th3index_h3index is MEOS always_ne_th3index_h3index.
 func (x *TH3Index) op_always_ne_th3index_h3index(cell H3Index) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysNeTh3indexH3index(functions.TemporalFromPointer(x.Pointer()), functions.H3Index(cell))
 	if _err != nil {
 		return 0, _err
@@ -489,6 +541,8 @@ func (x *TH3Index) op_always_ne_th3index_h3index(cell H3Index) (int, error) {
 
 // op_always_ne_th3index_th3index is MEOS always_ne_th3index_th3index.
 func (x *TH3Index) op_always_ne_th3index_th3index(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.AlwaysNeTh3indexTh3index(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -509,6 +563,7 @@ func (x *TH3Index) AlwaysNe(other any) (int, error) {
 
 // op_ever_eq_th3index_h3index is MEOS ever_eq_th3index_h3index.
 func (x *TH3Index) op_ever_eq_th3index_h3index(cell H3Index) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverEqTh3indexH3index(functions.TemporalFromPointer(x.Pointer()), functions.H3Index(cell))
 	if _err != nil {
 		return 0, _err
@@ -518,6 +573,8 @@ func (x *TH3Index) op_ever_eq_th3index_h3index(cell H3Index) (int, error) {
 
 // op_ever_eq_th3index_th3index is MEOS ever_eq_th3index_th3index.
 func (x *TH3Index) op_ever_eq_th3index_th3index(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.EverEqTh3indexTh3index(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -527,6 +584,8 @@ func (x *TH3Index) op_ever_eq_th3index_th3index(temp2 *Temporal) (int, error) {
 
 // op_ever_eq_th3index_h3indexset is MEOS ever_eq_th3index_h3indexset.
 func (x *TH3Index) op_ever_eq_th3index_h3indexset(cells *Set) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(cells)
 	_r0, _err := functions.EverEqTh3indexH3indexset(functions.TemporalFromPointer(x.Pointer()), functions.SetFromPointer(cells.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -549,6 +608,7 @@ func (x *TH3Index) EverEq(other any) (int, error) {
 
 // op_ever_ne_th3index_h3index is MEOS ever_ne_th3index_h3index.
 func (x *TH3Index) op_ever_ne_th3index_h3index(cell H3Index) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverNeTh3indexH3index(functions.TemporalFromPointer(x.Pointer()), functions.H3Index(cell))
 	if _err != nil {
 		return 0, _err
@@ -558,6 +618,8 @@ func (x *TH3Index) op_ever_ne_th3index_h3index(cell H3Index) (int, error) {
 
 // op_ever_ne_th3index_th3index is MEOS ever_ne_th3index_th3index.
 func (x *TH3Index) op_ever_ne_th3index_th3index(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.EverNeTh3indexTh3index(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -578,6 +640,7 @@ func (x *TH3Index) EverNe(other any) (int, error) {
 
 // op_always_eq_h3index_th3index is MEOS always_eq_h3index_th3index.
 func (x *TH3Index) op_always_eq_h3index_th3index(cell H3Index) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysEqH3indexTh3index(functions.H3Index(cell), functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -592,6 +655,7 @@ func (x *TH3Index) RalwaysEq(cell H3Index) (int, error) {
 
 // op_always_ne_h3index_th3index is MEOS always_ne_h3index_th3index.
 func (x *TH3Index) op_always_ne_h3index_th3index(cell H3Index) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysNeH3indexTh3index(functions.H3Index(cell), functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -606,6 +670,7 @@ func (x *TH3Index) RalwaysNe(cell H3Index) (int, error) {
 
 // op_ever_eq_h3index_th3index is MEOS ever_eq_h3index_th3index.
 func (x *TH3Index) op_ever_eq_h3index_th3index(cell H3Index) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverEqH3indexTh3index(functions.H3Index(cell), functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -620,6 +685,7 @@ func (x *TH3Index) ReverEq(cell H3Index) (int, error) {
 
 // op_ever_ne_h3index_th3index is MEOS ever_ne_h3index_th3index.
 func (x *TH3Index) op_ever_ne_h3index_th3index(cell H3Index) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverNeH3indexTh3index(functions.H3Index(cell), functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -634,6 +700,7 @@ func (x *TH3Index) ReverNe(cell H3Index) (int, error) {
 
 // op_teq_h3index_th3index is MEOS teq_h3index_th3index.
 func (x *TH3Index) op_teq_h3index_th3index(cell H3Index) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TeqH3indexTh3index(functions.H3Index(cell), functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -648,6 +715,7 @@ func (x *TH3Index) Rteq(cell H3Index) (*Temporal, error) {
 
 // op_tne_h3index_th3index is MEOS tne_h3index_th3index.
 func (x *TH3Index) op_tne_h3index_th3index(cell H3Index) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TneH3indexTh3index(functions.H3Index(cell), functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -662,6 +730,7 @@ func (x *TH3Index) Rtne(cell H3Index) (*Temporal, error) {
 
 // op_teq_th3index_h3index is MEOS teq_th3index_h3index.
 func (x *TH3Index) op_teq_th3index_h3index(cell H3Index) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TeqTh3indexH3index(functions.TemporalFromPointer(x.Pointer()), functions.H3Index(cell))
 	if _err != nil {
 		return nil, _err
@@ -671,6 +740,8 @@ func (x *TH3Index) op_teq_th3index_h3index(cell H3Index) (*Temporal, error) {
 
 // op_teq_th3index_th3index is MEOS teq_th3index_th3index.
 func (x *TH3Index) op_teq_th3index_th3index(temp2 *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.TeqTh3indexTh3index(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -691,6 +762,7 @@ func (x *TH3Index) Teq(other any) (*Temporal, error) {
 
 // op_tne_th3index_h3index is MEOS tne_th3index_h3index.
 func (x *TH3Index) op_tne_th3index_h3index(cell H3Index) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TneTh3indexH3index(functions.TemporalFromPointer(x.Pointer()), functions.H3Index(cell))
 	if _err != nil {
 		return nil, _err
@@ -700,6 +772,8 @@ func (x *TH3Index) op_tne_th3index_h3index(cell H3Index) (*Temporal, error) {
 
 // op_tne_th3index_th3index is MEOS tne_th3index_th3index.
 func (x *TH3Index) op_tne_th3index_th3index(temp2 *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.TneTh3indexTh3index(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -720,6 +794,7 @@ func (x *TH3Index) Tne(other any) (*Temporal, error) {
 
 // TH3IndexTCount is the aggregate tCount: MEOS temporal_tcount_transfn over the values, then temporal_tagg_finalfn.
 func TH3IndexTCount(values []*TH3Index) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TemporalTcountTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
@@ -737,6 +812,8 @@ func TH3IndexTCount(values []*TH3Index) (*Temporal, error) {
 
 // TH3IndexWCount is the aggregate wCount: MEOS temporal_wcount_transfn over the values, then temporal_tagg_finalfn.
 func TH3IndexWCount(values []*TH3Index, interv *functions.Interval) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
+	defer runtime.KeepAlive(interv)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TemporalWcountTransfn(_state, functions.TemporalFromPointer(_v.Pointer()), interv)
@@ -754,6 +831,7 @@ func TH3IndexWCount(values []*TH3Index, interv *functions.Interval) (*Temporal, 
 
 // TH3IndexMergeAgg is the aggregate mergeAgg: MEOS temporal_merge_transfn over the values, then temporal_tagg_finalfn.
 func TH3IndexMergeAgg(values []*TH3Index) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TemporalMergeTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
@@ -771,6 +849,8 @@ func TH3IndexMergeAgg(values []*TH3Index) (*Temporal, error) {
 
 // TH3IndexAppendInstantAgg is the aggregate appendInstantAgg: MEOS temporal_app_tinst_transfn over the values, then temporal_append_finalfn.
 func TH3IndexAppendInstantAgg(values []*TH3Index, interp string, maxdist float64, maxt *functions.Interval) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
+	defer runtime.KeepAlive(maxt)
 	_state := &functions.Temporal{}
 	_e_interp, _err := functions.InterptypeFromString(interp)
 	if _err != nil {
@@ -792,6 +872,7 @@ func TH3IndexAppendInstantAgg(values []*TH3Index, interp string, maxdist float64
 
 // TH3IndexAppendSequenceAgg is the aggregate appendSequenceAgg: MEOS temporal_app_tseq_transfn over the values, then temporal_append_finalfn.
 func TH3IndexAppendSequenceAgg(values []*TH3Index) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.Temporal{}
 	for _, _v := range values {
 		_s, _err := functions.TemporalAppTseqTransfn(_state, functions.TSequenceFromPointer(_v.Pointer()))

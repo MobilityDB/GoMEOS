@@ -5,6 +5,8 @@ package types
 import (
 	"fmt"
 
+	"runtime"
+
 	"unsafe"
 
 	"github.com/MobilityDB/GoMEOS/functions"
@@ -16,12 +18,14 @@ type TsTzSet struct {
 
 // TsTzSetFromPointer wraps a MEOS pointer, answering nil for nil so an
 // absent MEOS result stays absent rather than becoming a live handle.
+// The value answered owns p and releases it (#own): p is a value MEOS
+// allocated and nothing else frees.
 func TsTzSetFromPointer(p unsafe.Pointer) *TsTzSet {
 	if p == nil {
 		return nil
 	}
 	v := &TsTzSet{}
-	v.ptr = p
+	v.own(p, functions.Free)
 	return v
 }
 
@@ -45,6 +49,7 @@ func TsTzSetMake(values unsafe.Pointer, count int) (*Set, error) {
 
 // ToDateset is MEOS tstzset_to_dateset.
 func (x *TsTzSet) ToDateset() (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TstzsetToDateset(functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -54,6 +59,7 @@ func (x *TsTzSet) ToDateset() (*Set, error) {
 
 // EndValue is MEOS tstzset_end_value.
 func (x *TsTzSet) EndValue() (int64, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TstzsetEndValue(functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -63,6 +69,7 @@ func (x *TsTzSet) EndValue() (int64, error) {
 
 // StartValue is MEOS tstzset_start_value.
 func (x *TsTzSet) StartValue() (int64, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TstzsetStartValue(functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -72,6 +79,7 @@ func (x *TsTzSet) StartValue() (int64, error) {
 
 // ValueN is MEOS tstzset_value_n.
 func (x *TsTzSet) ValueN(n int) (int64, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TstzsetValueN(functions.SetFromPointer(x.Pointer()), n)
 	if _err != nil {
 		return 0, false, _err
@@ -84,6 +92,7 @@ func (x *TsTzSet) ValueN(n int) (int64, bool, error) {
 
 // Values is MEOS tstzset_values.
 func (x *TsTzSet) Values() ([]int64, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TstzsetValues(functions.SetFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
@@ -95,6 +104,8 @@ func (x *TsTzSet) Values() ([]int64, error) {
 
 // Scale is MEOS tstzset_scale.
 func (x *TsTzSet) Scale(duration *functions.Interval) (*Set, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(duration)
 	_r0, _err := functions.TstzsetScale(functions.SetFromPointer(x.Pointer()), duration)
 	if _err != nil {
 		return nil, _err
@@ -104,6 +115,8 @@ func (x *TsTzSet) Scale(duration *functions.Interval) (*Set, error) {
 
 // Shift is MEOS tstzset_shift.
 func (x *TsTzSet) Shift(shift *functions.Interval) (*Set, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(shift)
 	_r0, _err := functions.TstzsetShift(functions.SetFromPointer(x.Pointer()), shift)
 	if _err != nil {
 		return nil, _err
@@ -113,6 +126,9 @@ func (x *TsTzSet) Shift(shift *functions.Interval) (*Set, error) {
 
 // ShiftScale is MEOS tstzset_shift_scale.
 func (x *TsTzSet) ShiftScale(shift *functions.Interval, duration *functions.Interval) (*Set, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(shift)
+	defer runtime.KeepAlive(duration)
 	_r0, _err := functions.TstzsetShiftScale(functions.SetFromPointer(x.Pointer()), shift, duration)
 	if _err != nil {
 		return nil, _err
@@ -122,6 +138,8 @@ func (x *TsTzSet) ShiftScale(shift *functions.Interval, duration *functions.Inte
 
 // Tprecision is MEOS tstzset_tprecision.
 func (x *TsTzSet) Tprecision(duration *functions.Interval, torigin int64) (*Set, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(duration)
 	_r0, _err := functions.TstzsetTprecision(functions.SetFromPointer(x.Pointer()), duration, torigin)
 	if _err != nil {
 		return nil, _err
@@ -131,6 +149,7 @@ func (x *TsTzSet) Tprecision(duration *functions.Interval, torigin int64) (*Set,
 
 // ToStbox is MEOS tstzset_to_stbox.
 func (x *TsTzSet) ToStbox() (*STBox, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TstzsetToSTBOX(functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -153,7 +172,7 @@ func TsTzSetFromHexWKB(hexwkb string) (*TsTzSet, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return TsTzSetFromPointer(r.Pointer()), nil
+	return Cast[TsTzSet](r), nil
 }
 
 // TsTzSetFromWKB is the portable fromWKB of MEOS set_from_wkb.
@@ -162,7 +181,7 @@ func TsTzSetFromWKB(wkb []byte) (*TsTzSet, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return TsTzSetFromPointer(r.Pointer()), nil
+	return Cast[TsTzSet](r), nil
 }
 
 // String is the text MEOS writes this value as, MEOS set_out.
@@ -176,6 +195,7 @@ func (x *TsTzSet) String() string {
 
 // TsTzSetOverafter is MEOS overafter_timestamptz_set.
 func TsTzSetOverafter(t int64, s *Set) (bool, error) {
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.OverafterTimestamptzSet(t, functions.SetFromPointer(s.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -185,6 +205,7 @@ func TsTzSetOverafter(t int64, s *Set) (bool, error) {
 
 // TsTzSetOverbefore is MEOS overbefore_timestamptz_set.
 func TsTzSetOverbefore(t int64, s *Set) (bool, error) {
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.OverbeforeTimestamptzSet(t, functions.SetFromPointer(s.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -194,6 +215,7 @@ func TsTzSetOverbefore(t int64, s *Set) (bool, error) {
 
 // TsTzSetMinus is MEOS minus_timestamptz_set.
 func TsTzSetMinus(t int64, s *Set) (*Set, error) {
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.MinusTimestamptzSet(t, functions.SetFromPointer(s.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -203,6 +225,7 @@ func TsTzSetMinus(t int64, s *Set) (*Set, error) {
 
 // op_after_set_timestamptz is MEOS after_set_timestamptz.
 func (x *TsTzSet) op_after_set_timestamptz(t int64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AfterSetTimestamptz(functions.SetFromPointer(x.Pointer()), t)
 	if _err != nil {
 		return false, _err
@@ -217,6 +240,7 @@ func (x *TsTzSet) After(t int64) (bool, error) {
 
 // op_before_set_timestamptz is MEOS before_set_timestamptz.
 func (x *TsTzSet) op_before_set_timestamptz(t int64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.BeforeSetTimestamptz(functions.SetFromPointer(x.Pointer()), t)
 	if _err != nil {
 		return false, _err
@@ -231,6 +255,7 @@ func (x *TsTzSet) Before(t int64) (bool, error) {
 
 // op_contains_set_timestamptz is MEOS contains_set_timestamptz.
 func (x *TsTzSet) op_contains_set_timestamptz(t int64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.ContainsSetTimestamptz(functions.SetFromPointer(x.Pointer()), t)
 	if _err != nil {
 		return false, _err
@@ -251,6 +276,7 @@ func (x *TsTzSet) Contains(other any) (bool, error) {
 
 // op_distance_set_timestamptz is MEOS distance_set_timestamptz.
 func (x *TsTzSet) op_distance_set_timestamptz(t int64) (*functions.Interval, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.DistanceSetTimestamptz(functions.SetFromPointer(x.Pointer()), t)
 	if _err != nil {
 		return nil, _err
@@ -260,6 +286,8 @@ func (x *TsTzSet) op_distance_set_timestamptz(t int64) (*functions.Interval, err
 
 // op_distance_tstzset_tstzset is MEOS distance_tstzset_tstzset.
 func (x *TsTzSet) op_distance_tstzset_tstzset(s2 *Set) (*functions.Interval, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s2)
 	_r0, _err := functions.DistanceTstzsetTstzset(functions.SetFromPointer(x.Pointer()), functions.SetFromPointer(s2.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -280,6 +308,7 @@ func (x *TsTzSet) Distance(other any) (*functions.Interval, error) {
 
 // op_intersection_set_timestamptz is MEOS intersection_set_timestamptz.
 func (x *TsTzSet) op_intersection_set_timestamptz(t int64) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.IntersectionSetTimestamptz(functions.SetFromPointer(x.Pointer()), t)
 	if _err != nil {
 		return nil, _err
@@ -300,6 +329,7 @@ func (x *TsTzSet) Intersection(other any) (*Set, error) {
 
 // op_minus_set_timestamptz is MEOS minus_set_timestamptz.
 func (x *TsTzSet) op_minus_set_timestamptz(t int64) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.MinusSetTimestamptz(functions.SetFromPointer(x.Pointer()), t)
 	if _err != nil {
 		return nil, _err
@@ -320,6 +350,7 @@ func (x *TsTzSet) Minus(other any) (*Set, error) {
 
 // op_overafter_set_timestamptz is MEOS overafter_set_timestamptz.
 func (x *TsTzSet) op_overafter_set_timestamptz(t int64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.OverafterSetTimestamptz(functions.SetFromPointer(x.Pointer()), t)
 	if _err != nil {
 		return false, _err
@@ -334,6 +365,7 @@ func (x *TsTzSet) Overafter(t int64) (bool, error) {
 
 // op_overbefore_set_timestamptz is MEOS overbefore_set_timestamptz.
 func (x *TsTzSet) op_overbefore_set_timestamptz(t int64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.OverbeforeSetTimestamptz(functions.SetFromPointer(x.Pointer()), t)
 	if _err != nil {
 		return false, _err
@@ -348,6 +380,7 @@ func (x *TsTzSet) Overbefore(t int64) (bool, error) {
 
 // op_after_timestamptz_set is MEOS after_timestamptz_set.
 func (x *TsTzSet) op_after_timestamptz_set(t int64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AfterTimestamptzSet(t, functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -362,6 +395,7 @@ func (x *TsTzSet) Rafter(t int64) (bool, error) {
 
 // op_before_timestamptz_set is MEOS before_timestamptz_set.
 func (x *TsTzSet) op_before_timestamptz_set(t int64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.BeforeTimestamptzSet(t, functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -376,6 +410,7 @@ func (x *TsTzSet) Rbefore(t int64) (bool, error) {
 
 // op_contained_timestamptz_set is MEOS contained_timestamptz_set.
 func (x *TsTzSet) op_contained_timestamptz_set(t int64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.ContainedTimestamptzSet(t, functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -390,6 +425,7 @@ func (x *TsTzSet) Rcontained(t int64) (bool, error) {
 
 // op_intersection_timestamptz_set is MEOS intersection_timestamptz_set.
 func (x *TsTzSet) op_intersection_timestamptz_set(t int64) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.IntersectionTimestamptzSet(t, functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -404,6 +440,7 @@ func (x *TsTzSet) Rintersection(t int64) (*Set, error) {
 
 // op_minus_timestamptz_set is MEOS minus_timestamptz_set.
 func (x *TsTzSet) op_minus_timestamptz_set(t int64) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.MinusTimestamptzSet(t, functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -418,6 +455,7 @@ func (x *TsTzSet) Rminus(t int64) (*Set, error) {
 
 // op_overafter_timestamptz_set is MEOS overafter_timestamptz_set.
 func (x *TsTzSet) op_overafter_timestamptz_set(t int64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.OverafterTimestamptzSet(t, functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -432,6 +470,7 @@ func (x *TsTzSet) Roverafter(t int64) (bool, error) {
 
 // op_overbefore_timestamptz_set is MEOS overbefore_timestamptz_set.
 func (x *TsTzSet) op_overbefore_timestamptz_set(t int64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.OverbeforeTimestamptzSet(t, functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -446,6 +485,7 @@ func (x *TsTzSet) Roverbefore(t int64) (bool, error) {
 
 // op_union_timestamptz_set is MEOS union_timestamptz_set.
 func (x *TsTzSet) op_union_timestamptz_set(t int64) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.UnionTimestamptzSet(t, functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -460,6 +500,7 @@ func (x *TsTzSet) Runion(t int64) (*Set, error) {
 
 // op_union_set_timestamptz is MEOS union_set_timestamptz.
 func (x *TsTzSet) op_union_set_timestamptz(t int64) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.UnionSetTimestamptz(functions.SetFromPointer(x.Pointer()), t)
 	if _err != nil {
 		return nil, _err

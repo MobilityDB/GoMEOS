@@ -5,6 +5,8 @@ package types
 import (
 	"fmt"
 
+	"runtime"
+
 	"unsafe"
 
 	"github.com/MobilityDB/GoMEOS/functions"
@@ -16,12 +18,14 @@ type TsTzSpanSet struct {
 
 // TsTzSpanSetFromPointer wraps a MEOS pointer, answering nil for nil so an
 // absent MEOS result stays absent rather than becoming a live handle.
+// The value answered owns p and releases it (#own): p is a value MEOS
+// allocated and nothing else frees.
 func TsTzSpanSetFromPointer(p unsafe.Pointer) *TsTzSpanSet {
 	if p == nil {
 		return nil
 	}
 	v := &TsTzSpanSet{}
-	v.ptr = p
+	v.own(p, functions.Free)
 	return v
 }
 
@@ -36,6 +40,7 @@ func TsTzSpanSetFromText(str string) (*TsTzSpanSet, error) {
 
 // ToDatespanset is MEOS tstzspanset_to_datespanset.
 func (x *TsTzSpanSet) ToDatespanset() (*SpanSet, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TstzspansetToDatespanset(functions.SpanSetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -45,6 +50,7 @@ func (x *TsTzSpanSet) ToDatespanset() (*SpanSet, error) {
 
 // Duration is MEOS tstzspanset_duration.
 func (x *TsTzSpanSet) Duration(boundspan bool) (*functions.Interval, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TstzspansetDuration(functions.SpanSetFromPointer(x.Pointer()), boundspan)
 	if _err != nil {
 		return nil, _err
@@ -54,6 +60,7 @@ func (x *TsTzSpanSet) Duration(boundspan bool) (*functions.Interval, error) {
 
 // EndTimestamptz is MEOS tstzspanset_end_timestamptz.
 func (x *TsTzSpanSet) EndTimestamptz() (int64, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TstzspansetEndTimestamptz(functions.SpanSetFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -63,6 +70,7 @@ func (x *TsTzSpanSet) EndTimestamptz() (int64, error) {
 
 // Lower is MEOS tstzspanset_lower.
 func (x *TsTzSpanSet) Lower() (int64, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TstzspansetLower(functions.SpanSetFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -72,6 +80,7 @@ func (x *TsTzSpanSet) Lower() (int64, error) {
 
 // NumTimestamps is MEOS tstzspanset_num_timestamps.
 func (x *TsTzSpanSet) NumTimestamps() (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TstzspansetNumTimestamps(functions.SpanSetFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -81,6 +90,7 @@ func (x *TsTzSpanSet) NumTimestamps() (int, error) {
 
 // StartTimestamptz is MEOS tstzspanset_start_timestamptz.
 func (x *TsTzSpanSet) StartTimestamptz() (int64, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TstzspansetStartTimestamptz(functions.SpanSetFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -90,6 +100,7 @@ func (x *TsTzSpanSet) StartTimestamptz() (int64, error) {
 
 // Timestamps is MEOS tstzspanset_timestamps.
 func (x *TsTzSpanSet) Timestamps() (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TstzspansetTimestamps(functions.SpanSetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -99,6 +110,7 @@ func (x *TsTzSpanSet) Timestamps() (*Set, error) {
 
 // TimestamptzN is MEOS tstzspanset_timestamptz_n.
 func (x *TsTzSpanSet) TimestamptzN(n int) (int64, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TstzspansetTimestamptzN(functions.SpanSetFromPointer(x.Pointer()), n)
 	if _err != nil {
 		return 0, false, _err
@@ -111,6 +123,7 @@ func (x *TsTzSpanSet) TimestamptzN(n int) (int64, bool, error) {
 
 // Upper is MEOS tstzspanset_upper.
 func (x *TsTzSpanSet) Upper() (int64, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TstzspansetUpper(functions.SpanSetFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -120,6 +133,8 @@ func (x *TsTzSpanSet) Upper() (int64, error) {
 
 // Scale is MEOS tstzspanset_scale.
 func (x *TsTzSpanSet) Scale(duration *functions.Interval) (*SpanSet, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(duration)
 	_r0, _err := functions.TstzspansetScale(functions.SpanSetFromPointer(x.Pointer()), duration)
 	if _err != nil {
 		return nil, _err
@@ -129,6 +144,8 @@ func (x *TsTzSpanSet) Scale(duration *functions.Interval) (*SpanSet, error) {
 
 // Shift is MEOS tstzspanset_shift.
 func (x *TsTzSpanSet) Shift(shift *functions.Interval) (*SpanSet, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(shift)
 	_r0, _err := functions.TstzspansetShift(functions.SpanSetFromPointer(x.Pointer()), shift)
 	if _err != nil {
 		return nil, _err
@@ -138,6 +155,9 @@ func (x *TsTzSpanSet) Shift(shift *functions.Interval) (*SpanSet, error) {
 
 // ShiftScale is MEOS tstzspanset_shift_scale.
 func (x *TsTzSpanSet) ShiftScale(shift *functions.Interval, duration *functions.Interval) (*SpanSet, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(shift)
+	defer runtime.KeepAlive(duration)
 	_r0, _err := functions.TstzspansetShiftScale(functions.SpanSetFromPointer(x.Pointer()), shift, duration)
 	if _err != nil {
 		return nil, _err
@@ -147,6 +167,8 @@ func (x *TsTzSpanSet) ShiftScale(shift *functions.Interval, duration *functions.
 
 // Tprecision is MEOS tstzspanset_tprecision.
 func (x *TsTzSpanSet) Tprecision(duration *functions.Interval, torigin int64) (*SpanSet, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(duration)
 	_r0, _err := functions.TstzspansetTprecision(functions.SpanSetFromPointer(x.Pointer()), duration, torigin)
 	if _err != nil {
 		return nil, _err
@@ -156,6 +178,8 @@ func (x *TsTzSpanSet) Tprecision(duration *functions.Interval, torigin int64) (*
 
 // Bins is MEOS tstzspanset_bins.
 func (x *TsTzSpanSet) Bins(duration *functions.Interval, torigin int64, border_inc bool) ([]*Span, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(duration)
 	var _count int32
 	_r0, _err := functions.TstzspansetBins(functions.SpanSetFromPointer(x.Pointer()), duration, torigin, border_inc, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -171,6 +195,7 @@ func (x *TsTzSpanSet) Bins(duration *functions.Interval, torigin int64, border_i
 
 // ToStbox is MEOS tstzspanset_to_stbox.
 func (x *TsTzSpanSet) ToStbox() (*STBox, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TstzspansetToSTBOX(functions.SpanSetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -193,7 +218,7 @@ func TsTzSpanSetFromHexWKB(hexwkb string) (*TsTzSpanSet, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return TsTzSpanSetFromPointer(r.Pointer()), nil
+	return Cast[TsTzSpanSet](r), nil
 }
 
 // TsTzSpanSetFromWKB is the portable fromWKB of MEOS spanset_from_wkb.
@@ -202,11 +227,12 @@ func TsTzSpanSetFromWKB(wkb []byte) (*TsTzSpanSet, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return TsTzSpanSetFromPointer(r.Pointer()), nil
+	return Cast[TsTzSpanSet](r), nil
 }
 
 // TsTzSpanSetOverafter is MEOS overafter_timestamptz_spanset.
 func TsTzSpanSetOverafter(t int64, ss *SpanSet) (bool, error) {
+	defer runtime.KeepAlive(ss)
 	_r0, _err := functions.OverafterTimestamptzSpanset(t, functions.SpanSetFromPointer(ss.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -216,6 +242,7 @@ func TsTzSpanSetOverafter(t int64, ss *SpanSet) (bool, error) {
 
 // TsTzSpanSetOverbefore is MEOS overbefore_timestamptz_spanset.
 func TsTzSpanSetOverbefore(t int64, ss *SpanSet) (bool, error) {
+	defer runtime.KeepAlive(ss)
 	_r0, _err := functions.OverbeforeTimestamptzSpanset(t, functions.SpanSetFromPointer(ss.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -225,6 +252,7 @@ func TsTzSpanSetOverbefore(t int64, ss *SpanSet) (bool, error) {
 
 // TsTzSpanSetMinus is MEOS minus_timestamptz_spanset.
 func TsTzSpanSetMinus(t int64, ss *SpanSet) (*SpanSet, error) {
+	defer runtime.KeepAlive(ss)
 	_r0, _err := functions.MinusTimestamptzSpanset(t, functions.SpanSetFromPointer(ss.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -234,6 +262,7 @@ func TsTzSpanSetMinus(t int64, ss *SpanSet) (*SpanSet, error) {
 
 // op_adjacent_spanset_timestamptz is MEOS adjacent_spanset_timestamptz.
 func (x *TsTzSpanSet) op_adjacent_spanset_timestamptz(t int64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AdjacentSpansetTimestamptz(functions.SpanSetFromPointer(x.Pointer()), t)
 	if _err != nil {
 		return false, _err
@@ -256,6 +285,7 @@ func (x *TsTzSpanSet) Adjacent(other any) (bool, error) {
 
 // op_after_spanset_timestamptz is MEOS after_spanset_timestamptz.
 func (x *TsTzSpanSet) op_after_spanset_timestamptz(t int64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AfterSpansetTimestamptz(functions.SpanSetFromPointer(x.Pointer()), t)
 	if _err != nil {
 		return false, _err
@@ -270,6 +300,7 @@ func (x *TsTzSpanSet) After(t int64) (bool, error) {
 
 // op_before_spanset_timestamptz is MEOS before_spanset_timestamptz.
 func (x *TsTzSpanSet) op_before_spanset_timestamptz(t int64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.BeforeSpansetTimestamptz(functions.SpanSetFromPointer(x.Pointer()), t)
 	if _err != nil {
 		return false, _err
@@ -284,6 +315,7 @@ func (x *TsTzSpanSet) Before(t int64) (bool, error) {
 
 // op_contains_spanset_timestamptz is MEOS contains_spanset_timestamptz.
 func (x *TsTzSpanSet) op_contains_spanset_timestamptz(t int64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.ContainsSpansetTimestamptz(functions.SpanSetFromPointer(x.Pointer()), t)
 	if _err != nil {
 		return false, _err
@@ -306,6 +338,7 @@ func (x *TsTzSpanSet) Contains(other any) (bool, error) {
 
 // op_distance_spanset_timestamptz is MEOS distance_spanset_timestamptz.
 func (x *TsTzSpanSet) op_distance_spanset_timestamptz(t int64) (*functions.Interval, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.DistanceSpansetTimestamptz(functions.SpanSetFromPointer(x.Pointer()), t)
 	if _err != nil {
 		return nil, _err
@@ -315,6 +348,8 @@ func (x *TsTzSpanSet) op_distance_spanset_timestamptz(t int64) (*functions.Inter
 
 // op_distance_tstzspanset_tstzspan is MEOS distance_tstzspanset_tstzspan.
 func (x *TsTzSpanSet) op_distance_tstzspanset_tstzspan(s *Span) (*functions.Interval, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.DistanceTstzspansetTstzspan(functions.SpanSetFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -324,6 +359,8 @@ func (x *TsTzSpanSet) op_distance_tstzspanset_tstzspan(s *Span) (*functions.Inte
 
 // op_distance_tstzspanset_tstzspanset is MEOS distance_tstzspanset_tstzspanset.
 func (x *TsTzSpanSet) op_distance_tstzspanset_tstzspanset(ss2 *SpanSet) (*functions.Interval, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(ss2)
 	_r0, _err := functions.DistanceTstzspansetTstzspanset(functions.SpanSetFromPointer(x.Pointer()), functions.SpanSetFromPointer(ss2.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -346,6 +383,7 @@ func (x *TsTzSpanSet) Distance(other any) (*functions.Interval, error) {
 
 // op_intersection_spanset_timestamptz is MEOS intersection_spanset_timestamptz.
 func (x *TsTzSpanSet) op_intersection_spanset_timestamptz(t int64) (*SpanSet, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.IntersectionSpansetTimestamptz(functions.SpanSetFromPointer(x.Pointer()), t)
 	if _err != nil {
 		return nil, _err
@@ -368,6 +406,7 @@ func (x *TsTzSpanSet) Intersection(other any) (*SpanSet, error) {
 
 // op_minus_spanset_timestamptz is MEOS minus_spanset_timestamptz.
 func (x *TsTzSpanSet) op_minus_spanset_timestamptz(t int64) (*SpanSet, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.MinusSpansetTimestamptz(functions.SpanSetFromPointer(x.Pointer()), t)
 	if _err != nil {
 		return nil, _err
@@ -390,6 +429,7 @@ func (x *TsTzSpanSet) Minus(other any) (*SpanSet, error) {
 
 // op_overafter_spanset_timestamptz is MEOS overafter_spanset_timestamptz.
 func (x *TsTzSpanSet) op_overafter_spanset_timestamptz(t int64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.OverafterSpansetTimestamptz(functions.SpanSetFromPointer(x.Pointer()), t)
 	if _err != nil {
 		return false, _err
@@ -404,6 +444,7 @@ func (x *TsTzSpanSet) Overafter(t int64) (bool, error) {
 
 // op_overbefore_spanset_timestamptz is MEOS overbefore_spanset_timestamptz.
 func (x *TsTzSpanSet) op_overbefore_spanset_timestamptz(t int64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.OverbeforeSpansetTimestamptz(functions.SpanSetFromPointer(x.Pointer()), t)
 	if _err != nil {
 		return false, _err
@@ -418,6 +459,7 @@ func (x *TsTzSpanSet) Overbefore(t int64) (bool, error) {
 
 // op_adjacent_timestamptz_spanset is MEOS adjacent_timestamptz_spanset.
 func (x *TsTzSpanSet) op_adjacent_timestamptz_spanset(t int64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AdjacentTimestamptzSpanset(t, functions.SpanSetFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -432,6 +474,7 @@ func (x *TsTzSpanSet) Radjacent(t int64) (bool, error) {
 
 // op_after_timestamptz_spanset is MEOS after_timestamptz_spanset.
 func (x *TsTzSpanSet) op_after_timestamptz_spanset(t int64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AfterTimestamptzSpanset(t, functions.SpanSetFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -446,6 +489,7 @@ func (x *TsTzSpanSet) Rafter(t int64) (bool, error) {
 
 // op_before_timestamptz_spanset is MEOS before_timestamptz_spanset.
 func (x *TsTzSpanSet) op_before_timestamptz_spanset(t int64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.BeforeTimestamptzSpanset(t, functions.SpanSetFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -460,6 +504,7 @@ func (x *TsTzSpanSet) Rbefore(t int64) (bool, error) {
 
 // op_contained_timestamptz_spanset is MEOS contained_timestamptz_spanset.
 func (x *TsTzSpanSet) op_contained_timestamptz_spanset(t int64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.ContainedTimestamptzSpanset(t, functions.SpanSetFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -474,6 +519,7 @@ func (x *TsTzSpanSet) Rcontained(t int64) (bool, error) {
 
 // op_intersection_timestamptz_spanset is MEOS intersection_timestamptz_spanset.
 func (x *TsTzSpanSet) op_intersection_timestamptz_spanset(t int64) (*SpanSet, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.IntersectionTimestamptzSpanset(t, functions.SpanSetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -488,6 +534,7 @@ func (x *TsTzSpanSet) Rintersection(t int64) (*SpanSet, error) {
 
 // op_minus_timestamptz_spanset is MEOS minus_timestamptz_spanset.
 func (x *TsTzSpanSet) op_minus_timestamptz_spanset(t int64) (*SpanSet, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.MinusTimestamptzSpanset(t, functions.SpanSetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -502,6 +549,7 @@ func (x *TsTzSpanSet) Rminus(t int64) (*SpanSet, error) {
 
 // op_overafter_timestamptz_spanset is MEOS overafter_timestamptz_spanset.
 func (x *TsTzSpanSet) op_overafter_timestamptz_spanset(t int64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.OverafterTimestamptzSpanset(t, functions.SpanSetFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -516,6 +564,7 @@ func (x *TsTzSpanSet) Roverafter(t int64) (bool, error) {
 
 // op_overbefore_timestamptz_spanset is MEOS overbefore_timestamptz_spanset.
 func (x *TsTzSpanSet) op_overbefore_timestamptz_spanset(t int64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.OverbeforeTimestamptzSpanset(t, functions.SpanSetFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -530,6 +579,7 @@ func (x *TsTzSpanSet) Roverbefore(t int64) (bool, error) {
 
 // op_union_timestamptz_spanset is MEOS union_timestamptz_spanset.
 func (x *TsTzSpanSet) op_union_timestamptz_spanset(t int64) (*SpanSet, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.UnionTimestamptzSpanset(t, functions.SpanSetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -544,6 +594,7 @@ func (x *TsTzSpanSet) Runion(t int64) (*SpanSet, error) {
 
 // op_union_spanset_timestamptz is MEOS union_spanset_timestamptz.
 func (x *TsTzSpanSet) op_union_spanset_timestamptz(t int64) (*SpanSet, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.UnionSpansetTimestamptz(functions.SpanSetFromPointer(x.Pointer()), t)
 	if _err != nil {
 		return nil, _err

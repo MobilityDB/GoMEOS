@@ -5,6 +5,8 @@ package types
 import (
 	"fmt"
 
+	"runtime"
+
 	"unsafe"
 
 	"github.com/MobilityDB/GoMEOS/functions"
@@ -18,17 +20,21 @@ type TAlpha struct {
 
 // TAlphaFromPointer wraps a MEOS pointer, answering nil for nil so an
 // absent MEOS result stays absent rather than becoming a live handle.
+// The value answered owns p and releases it (#own): p is a value MEOS
+// allocated and nothing else frees.
 func TAlphaFromPointer(p unsafe.Pointer) *TAlpha {
 	if p == nil {
 		return nil
 	}
 	v := &TAlpha{}
-	v.ptr = p
+	v.own(p, functions.Free)
 	return v
 }
 
 // op_adjacent_temporal_temporal is MEOS adjacent_temporal_temporal.
 func (x *TAlpha) op_adjacent_temporal_temporal(temp2 *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.AdjacentTemporalTemporal(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -49,6 +55,8 @@ func (x *TAlpha) Adjacent(other any) (bool, error) {
 
 // op_after_temporal_temporal is MEOS after_temporal_temporal.
 func (x *TAlpha) op_after_temporal_temporal(temp2 *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.AfterTemporalTemporal(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -69,6 +77,8 @@ func (x *TAlpha) After(other any) (bool, error) {
 
 // op_always_overlaps_temporal_tstzspan is MEOS always_overlaps_temporal_tstzspan.
 func (x *TAlpha) op_always_overlaps_temporal_tstzspan(s *Span) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.AlwaysOverlapsTemporalTstzspan(functions.TemporalFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -89,6 +99,8 @@ func (x *TAlpha) AlwaysOverlaps(other any) (int, error) {
 
 // op_before_temporal_temporal is MEOS before_temporal_temporal.
 func (x *TAlpha) op_before_temporal_temporal(temp2 *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.BeforeTemporalTemporal(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -109,6 +121,8 @@ func (x *TAlpha) Before(other any) (bool, error) {
 
 // op_contained_temporal_temporal is MEOS contained_temporal_temporal.
 func (x *TAlpha) op_contained_temporal_temporal(temp2 *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.ContainedTemporalTemporal(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -129,6 +143,8 @@ func (x *TAlpha) Contained(other any) (bool, error) {
 
 // op_contains_temporal_temporal is MEOS contains_temporal_temporal.
 func (x *TAlpha) op_contains_temporal_temporal(temp2 *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.ContainsTemporalTemporal(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -149,6 +165,8 @@ func (x *TAlpha) Contains(other any) (bool, error) {
 
 // op_ever_overlaps_temporal_tstzspan is MEOS ever_overlaps_temporal_tstzspan.
 func (x *TAlpha) op_ever_overlaps_temporal_tstzspan(s *Span) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.EverOverlapsTemporalTstzspan(functions.TemporalFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -169,6 +187,8 @@ func (x *TAlpha) EverOverlaps(other any) (int, error) {
 
 // op_overafter_temporal_temporal is MEOS overafter_temporal_temporal.
 func (x *TAlpha) op_overafter_temporal_temporal(temp2 *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.OverafterTemporalTemporal(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -189,6 +209,8 @@ func (x *TAlpha) Overafter(other any) (bool, error) {
 
 // op_overbefore_temporal_temporal is MEOS overbefore_temporal_temporal.
 func (x *TAlpha) op_overbefore_temporal_temporal(temp2 *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.OverbeforeTemporalTemporal(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -209,6 +231,8 @@ func (x *TAlpha) Overbefore(other any) (bool, error) {
 
 // op_overlaps_temporal_temporal is MEOS overlaps_temporal_temporal.
 func (x *TAlpha) op_overlaps_temporal_temporal(temp2 *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.OverlapsTemporalTemporal(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -229,6 +253,8 @@ func (x *TAlpha) Overlaps(other any) (bool, error) {
 
 // op_same_temporal_temporal is MEOS same_temporal_temporal.
 func (x *TAlpha) op_same_temporal_temporal(temp2 *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.SameTemporalTemporal(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return false, _err

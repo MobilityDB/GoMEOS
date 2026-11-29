@@ -20,7 +20,7 @@ func main() {
 	fmt.Printf("----------------------------\n%s\n", output)
 
 	transformed, _ := seq.Transform(25832)
-	transformed_output, _ := types.TGeomPointFromPointer(transformed.Pointer()).AsEWKT(6)
+	transformed_output, _ := types.Cast[types.TGeomPoint](transformed).AsEWKT(6)
 	fmt.Printf("----------------------------\n")
 	fmt.Printf(" Original trip in SRID 4326\n")
 	fmt.Printf("----------------------------\n%s\n", transformed_output)

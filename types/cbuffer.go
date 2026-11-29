@@ -5,6 +5,8 @@ package types
 import (
 	"fmt"
 
+	"runtime"
+
 	"unsafe"
 
 	"github.com/MobilityDB/GoMEOS/functions"
@@ -16,17 +18,20 @@ type CBuffer struct {
 
 // CBufferFromPointer wraps a MEOS pointer, answering nil for nil so an
 // absent MEOS result stays absent rather than becoming a live handle.
+// The value answered owns p and releases it (#own): p is a value MEOS
+// allocated and nothing else frees.
 func CBufferFromPointer(p unsafe.Pointer) *CBuffer {
 	if p == nil {
 		return nil
 	}
 	v := &CBuffer{}
-	v.ptr = p
+	v.own(p, functions.Free)
 	return v
 }
 
 // AsEWKB is MEOS cbuffer_as_ewkb.
 func (x *CBuffer) AsEWKB(variant uint8) ([]byte, error) {
+	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.CbufferAsEWKB(functions.CbufferFromPointer(x.Pointer()), variant, unsafe.Pointer(&_size))
 	if _err != nil {
@@ -37,6 +42,7 @@ func (x *CBuffer) AsEWKB(variant uint8) ([]byte, error) {
 
 // AsEWKT is MEOS cbuffer_as_ewkt.
 func (x *CBuffer) AsEWKT(maxdd int) (string, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.CbufferAsEWKT(functions.CbufferFromPointer(x.Pointer()), maxdd)
 	if _err != nil {
 		return "", _err
@@ -46,6 +52,7 @@ func (x *CBuffer) AsEWKT(maxdd int) (string, error) {
 
 // AsHexEWKB is MEOS cbuffer_as_hexewkb.
 func (x *CBuffer) AsHexEWKB(variant uint8) (string, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.CbufferAsHexewkb(functions.CbufferFromPointer(x.Pointer()), variant)
 	if _err != nil {
 		return "", _err
@@ -55,6 +62,7 @@ func (x *CBuffer) AsHexEWKB(variant uint8) (string, error) {
 
 // AsHexWKB is MEOS cbuffer_as_hexwkb.
 func (x *CBuffer) AsHexWKB(variant uint8) (string, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.CbufferAsHexwkb(functions.CbufferFromPointer(x.Pointer()), variant)
 	if _err != nil {
 		return "", _err
@@ -64,6 +72,7 @@ func (x *CBuffer) AsHexWKB(variant uint8) (string, error) {
 
 // AsText is MEOS cbuffer_as_text.
 func (x *CBuffer) AsText(maxdd int) (string, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.CbufferAsText(functions.CbufferFromPointer(x.Pointer()), maxdd)
 	if _err != nil {
 		return "", _err
@@ -73,6 +82,7 @@ func (x *CBuffer) AsText(maxdd int) (string, error) {
 
 // AsWKB is MEOS cbuffer_as_wkb.
 func (x *CBuffer) AsWKB(variant uint8) ([]byte, error) {
+	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.CbufferAsWKB(functions.CbufferFromPointer(x.Pointer()), variant, unsafe.Pointer(&_size))
 	if _err != nil {
@@ -114,6 +124,7 @@ func CBufferFromText(str string) (*CBuffer, error) {
 
 // Copy is MEOS cbuffer_copy.
 func (x *CBuffer) Copy() (*CBuffer, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.CbufferCopy(functions.CbufferFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -123,6 +134,7 @@ func (x *CBuffer) Copy() (*CBuffer, error) {
 
 // CBufferMake is MEOS cbuffer_make.
 func CBufferMake(point *Geo, radius float64) (*CBuffer, error) {
+	defer runtime.KeepAlive(point)
 	_r0, _err := functions.CbufferMake(functions.GeomFromPointer(point.Pointer()), radius)
 	if _err != nil {
 		return nil, _err
@@ -132,6 +144,7 @@ func CBufferMake(point *Geo, radius float64) (*CBuffer, error) {
 
 // ToGeom is MEOS cbuffer_to_geom.
 func (x *CBuffer) ToGeom() (*Geo, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.CbufferToGeom(functions.CbufferFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -141,6 +154,7 @@ func (x *CBuffer) ToGeom() (*Geo, error) {
 
 // ToGeog is MEOS cbuffer_to_geog.
 func (x *CBuffer) ToGeog() (*Geo, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.CbufferToGeog(functions.CbufferFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -150,6 +164,7 @@ func (x *CBuffer) ToGeog() (*Geo, error) {
 
 // ToStbox is MEOS cbuffer_to_stbox.
 func (x *CBuffer) ToStbox() (*STBox, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.CbufferToSTBOX(functions.CbufferFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -159,6 +174,7 @@ func (x *CBuffer) ToStbox() (*STBox, error) {
 
 // Hash is MEOS cbuffer_hash.
 func (x *CBuffer) Hash() (uint32, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.CbufferHash(functions.CbufferFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -168,6 +184,7 @@ func (x *CBuffer) Hash() (uint32, error) {
 
 // HashExtended is MEOS cbuffer_hash_extended.
 func (x *CBuffer) HashExtended(seed uint64) (uint64, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.CbufferHashExtended(functions.CbufferFromPointer(x.Pointer()), seed)
 	if _err != nil {
 		return 0, _err
@@ -177,6 +194,7 @@ func (x *CBuffer) HashExtended(seed uint64) (uint64, error) {
 
 // MemSize is MEOS cbuffer_mem_size.
 func (x *CBuffer) MemSize() (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.CbufferMemSize(functions.CbufferFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -186,6 +204,7 @@ func (x *CBuffer) MemSize() (int, error) {
 
 // Point is MEOS cbuffer_point.
 func (x *CBuffer) Point() (*Geo, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.CbufferPoint(functions.CbufferFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -195,6 +214,7 @@ func (x *CBuffer) Point() (*Geo, error) {
 
 // Radius is MEOS cbuffer_radius.
 func (x *CBuffer) Radius() (float64, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.CbufferRadius(functions.CbufferFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -204,6 +224,7 @@ func (x *CBuffer) Radius() (float64, error) {
 
 // Round is MEOS cbuffer_round.
 func (x *CBuffer) Round(maxdd int) (*CBuffer, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.CbufferRound(functions.CbufferFromPointer(x.Pointer()), maxdd)
 	if _err != nil {
 		return nil, _err
@@ -213,6 +234,7 @@ func (x *CBuffer) Round(maxdd int) (*CBuffer, error) {
 
 // SetSRID is MEOS cbuffer_set_srid.
 func (x *CBuffer) SetSRID(srid int32) (*CBuffer, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.CbufferSetSRID(functions.CbufferFromPointer(x.Pointer()), srid)
 	if _err != nil {
 		return nil, _err
@@ -222,6 +244,7 @@ func (x *CBuffer) SetSRID(srid int32) (*CBuffer, error) {
 
 // SRID is MEOS cbuffer_srid.
 func (x *CBuffer) SRID() (int32, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.CbufferSRID(functions.CbufferFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -231,6 +254,7 @@ func (x *CBuffer) SRID() (int32, error) {
 
 // Transform is MEOS cbuffer_transform.
 func (x *CBuffer) Transform(srid int32) (*CBuffer, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.CbufferTransform(functions.CbufferFromPointer(x.Pointer()), srid)
 	if _err != nil {
 		return nil, _err
@@ -240,6 +264,7 @@ func (x *CBuffer) Transform(srid int32) (*CBuffer, error) {
 
 // TransformPipeline is MEOS cbuffer_transform_pipeline.
 func (x *CBuffer) TransformPipeline(pipelinestr string, srid int32, is_forward bool) (*CBuffer, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.CbufferTransformPipeline(functions.CbufferFromPointer(x.Pointer()), pipelinestr, srid, is_forward)
 	if _err != nil {
 		return nil, _err
@@ -249,6 +274,8 @@ func (x *CBuffer) TransformPipeline(pipelinestr string, srid int32, is_forward b
 
 // TstzspanToStbox is MEOS cbuffer_tstzspan_to_stbox.
 func (x *CBuffer) TstzspanToStbox(s *Span) (*STBox, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.CbufferTstzspanToSTBOX(functions.CbufferFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -258,6 +285,7 @@ func (x *CBuffer) TstzspanToStbox(s *Span) (*STBox, error) {
 
 // TimestamptzToStbox is MEOS cbuffer_timestamptz_to_stbox.
 func (x *CBuffer) TimestamptzToStbox(t int64) (*STBox, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.CbufferTimestamptzToSTBOX(functions.CbufferFromPointer(x.Pointer()), t)
 	if _err != nil {
 		return nil, _err
@@ -267,6 +295,8 @@ func (x *CBuffer) TimestamptzToStbox(t int64) (*STBox, error) {
 
 // Cmp is MEOS cbuffer_cmp.
 func (x *CBuffer) Cmp(cb2 *CBuffer) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(cb2)
 	_r0, _err := functions.CbufferCmp(functions.CbufferFromPointer(x.Pointer()), functions.CbufferFromPointer(cb2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -276,6 +306,8 @@ func (x *CBuffer) Cmp(cb2 *CBuffer) (int, error) {
 
 // Eq is MEOS cbuffer_eq.
 func (x *CBuffer) Eq(cb2 *CBuffer) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(cb2)
 	_r0, _err := functions.CbufferEq(functions.CbufferFromPointer(x.Pointer()), functions.CbufferFromPointer(cb2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -285,6 +317,8 @@ func (x *CBuffer) Eq(cb2 *CBuffer) (bool, error) {
 
 // Ge is MEOS cbuffer_ge.
 func (x *CBuffer) Ge(cb2 *CBuffer) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(cb2)
 	_r0, _err := functions.CbufferGe(functions.CbufferFromPointer(x.Pointer()), functions.CbufferFromPointer(cb2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -294,6 +328,8 @@ func (x *CBuffer) Ge(cb2 *CBuffer) (bool, error) {
 
 // Gt is MEOS cbuffer_gt.
 func (x *CBuffer) Gt(cb2 *CBuffer) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(cb2)
 	_r0, _err := functions.CbufferGt(functions.CbufferFromPointer(x.Pointer()), functions.CbufferFromPointer(cb2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -303,6 +339,8 @@ func (x *CBuffer) Gt(cb2 *CBuffer) (bool, error) {
 
 // Le is MEOS cbuffer_le.
 func (x *CBuffer) Le(cb2 *CBuffer) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(cb2)
 	_r0, _err := functions.CbufferLe(functions.CbufferFromPointer(x.Pointer()), functions.CbufferFromPointer(cb2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -312,6 +350,8 @@ func (x *CBuffer) Le(cb2 *CBuffer) (bool, error) {
 
 // Lt is MEOS cbuffer_lt.
 func (x *CBuffer) Lt(cb2 *CBuffer) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(cb2)
 	_r0, _err := functions.CbufferLt(functions.CbufferFromPointer(x.Pointer()), functions.CbufferFromPointer(cb2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -321,6 +361,8 @@ func (x *CBuffer) Lt(cb2 *CBuffer) (bool, error) {
 
 // Ne is MEOS cbuffer_ne.
 func (x *CBuffer) Ne(cb2 *CBuffer) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(cb2)
 	_r0, _err := functions.CbufferNe(functions.CbufferFromPointer(x.Pointer()), functions.CbufferFromPointer(cb2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -330,6 +372,7 @@ func (x *CBuffer) Ne(cb2 *CBuffer) (bool, error) {
 
 // ToSet is MEOS cbuffer_to_set.
 func (x *CBuffer) ToSet() (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.CbufferToSet(functions.CbufferFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -363,6 +406,8 @@ func (x *CBuffer) String() string {
 
 // op_acontains_cbuffer_tcbuffer is MEOS acontains_cbuffer_tcbuffer.
 func (x *CBuffer) op_acontains_cbuffer_tcbuffer(temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.AcontainsCbufferTcbuffer(functions.CbufferFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -377,6 +422,8 @@ func (x *CBuffer) AContains(temp *Temporal) (int, error) {
 
 // op_acovers_cbuffer_tcbuffer is MEOS acovers_cbuffer_tcbuffer.
 func (x *CBuffer) op_acovers_cbuffer_tcbuffer(temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.AcoversCbufferTcbuffer(functions.CbufferFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -391,6 +438,8 @@ func (x *CBuffer) ACovers(temp *Temporal) (int, error) {
 
 // op_adisjoint_cbuffer_tcbuffer is MEOS adisjoint_cbuffer_tcbuffer.
 func (x *CBuffer) op_adisjoint_cbuffer_tcbuffer(temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.AdisjointCbufferTcbuffer(functions.CbufferFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -405,6 +454,8 @@ func (x *CBuffer) ADisjoint(temp *Temporal) (int, error) {
 
 // op_adwithin_cbuffer_tcbuffer is MEOS adwithin_cbuffer_tcbuffer.
 func (x *CBuffer) op_adwithin_cbuffer_tcbuffer(temp *Temporal, dist float64) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.AdwithinCbufferTcbuffer(functions.CbufferFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()), dist)
 	if _err != nil {
 		return 0, _err
@@ -419,6 +470,8 @@ func (x *CBuffer) ADwithin(temp *Temporal, dist float64) (int, error) {
 
 // op_aintersects_cbuffer_tcbuffer is MEOS aintersects_cbuffer_tcbuffer.
 func (x *CBuffer) op_aintersects_cbuffer_tcbuffer(temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.AintersectsCbufferTcbuffer(functions.CbufferFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -433,6 +486,8 @@ func (x *CBuffer) AIntersects(temp *Temporal) (int, error) {
 
 // op_atouches_cbuffer_tcbuffer is MEOS atouches_cbuffer_tcbuffer.
 func (x *CBuffer) op_atouches_cbuffer_tcbuffer(temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.AtouchesCbufferTcbuffer(functions.CbufferFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -447,6 +502,8 @@ func (x *CBuffer) ATouches(temp *Temporal) (int, error) {
 
 // op_always_eq_cbuffer_tcbuffer is MEOS always_eq_cbuffer_tcbuffer.
 func (x *CBuffer) op_always_eq_cbuffer_tcbuffer(temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.AlwaysEqCbufferTcbuffer(functions.CbufferFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -461,6 +518,8 @@ func (x *CBuffer) AlwaysEq(temp *Temporal) (int, error) {
 
 // op_always_ne_cbuffer_tcbuffer is MEOS always_ne_cbuffer_tcbuffer.
 func (x *CBuffer) op_always_ne_cbuffer_tcbuffer(temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.AlwaysNeCbufferTcbuffer(functions.CbufferFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -475,6 +534,8 @@ func (x *CBuffer) AlwaysNe(temp *Temporal) (int, error) {
 
 // op_contained_cbuffer_set is MEOS contained_cbuffer_set.
 func (x *CBuffer) op_contained_cbuffer_set(s *Set) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.ContainedCbufferSet(functions.CbufferFromPointer(x.Pointer()), functions.SetFromPointer(s.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -489,6 +550,8 @@ func (x *CBuffer) Contained(s *Set) (bool, error) {
 
 // op_contains_cbuffer_cbuffer is MEOS contains_cbuffer_cbuffer.
 func (x *CBuffer) op_contains_cbuffer_cbuffer(cb2 *CBuffer) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(cb2)
 	_r0, _err := functions.ContainsCbufferCbuffer(functions.CbufferFromPointer(x.Pointer()), functions.CbufferFromPointer(cb2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -503,6 +566,8 @@ func (x *CBuffer) Contains(cb2 *CBuffer) (int, error) {
 
 // op_covers_cbuffer_cbuffer is MEOS covers_cbuffer_cbuffer.
 func (x *CBuffer) op_covers_cbuffer_cbuffer(cb2 *CBuffer) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(cb2)
 	_r0, _err := functions.CoversCbufferCbuffer(functions.CbufferFromPointer(x.Pointer()), functions.CbufferFromPointer(cb2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -517,6 +582,8 @@ func (x *CBuffer) Covers(cb2 *CBuffer) (int, error) {
 
 // op_disjoint_cbuffer_cbuffer is MEOS disjoint_cbuffer_cbuffer.
 func (x *CBuffer) op_disjoint_cbuffer_cbuffer(cb2 *CBuffer) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(cb2)
 	_r0, _err := functions.DisjointCbufferCbuffer(functions.CbufferFromPointer(x.Pointer()), functions.CbufferFromPointer(cb2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -531,6 +598,8 @@ func (x *CBuffer) Disjoint(cb2 *CBuffer) (int, error) {
 
 // op_distance_cbuffer_cbuffer is MEOS distance_cbuffer_cbuffer.
 func (x *CBuffer) op_distance_cbuffer_cbuffer(cb2 *CBuffer) (float64, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(cb2)
 	_r0, _err := functions.DistanceCbufferCbuffer(functions.CbufferFromPointer(x.Pointer()), functions.CbufferFromPointer(cb2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -540,6 +609,8 @@ func (x *CBuffer) op_distance_cbuffer_cbuffer(cb2 *CBuffer) (float64, error) {
 
 // op_distance_cbuffer_geo is MEOS distance_cbuffer_geo.
 func (x *CBuffer) op_distance_cbuffer_geo(gs *Geo) (float64, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.DistanceCbufferGeo(functions.CbufferFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -549,6 +620,8 @@ func (x *CBuffer) op_distance_cbuffer_geo(gs *Geo) (float64, error) {
 
 // op_distance_cbuffer_stbox is MEOS distance_cbuffer_stbox.
 func (x *CBuffer) op_distance_cbuffer_stbox(box *STBox) (float64, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box)
 	_r0, _err := functions.DistanceCbufferSTBOX(functions.CbufferFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -571,6 +644,8 @@ func (x *CBuffer) Distance(other any) (float64, error) {
 
 // op_dwithin_cbuffer_cbuffer is MEOS dwithin_cbuffer_cbuffer.
 func (x *CBuffer) op_dwithin_cbuffer_cbuffer(cb2 *CBuffer, dist float64) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(cb2)
 	_r0, _err := functions.DwithinCbufferCbuffer(functions.CbufferFromPointer(x.Pointer()), functions.CbufferFromPointer(cb2.Pointer()), dist)
 	if _err != nil {
 		return 0, _err
@@ -585,6 +660,8 @@ func (x *CBuffer) Dwithin(cb2 *CBuffer, dist float64) (int, error) {
 
 // op_econtains_cbuffer_tcbuffer is MEOS econtains_cbuffer_tcbuffer.
 func (x *CBuffer) op_econtains_cbuffer_tcbuffer(temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.EcontainsCbufferTcbuffer(functions.CbufferFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -599,6 +676,8 @@ func (x *CBuffer) EContains(temp *Temporal) (int, error) {
 
 // op_ecovers_cbuffer_tcbuffer is MEOS ecovers_cbuffer_tcbuffer.
 func (x *CBuffer) op_ecovers_cbuffer_tcbuffer(temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.EcoversCbufferTcbuffer(functions.CbufferFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -613,6 +692,8 @@ func (x *CBuffer) ECovers(temp *Temporal) (int, error) {
 
 // op_edisjoint_cbuffer_tcbuffer is MEOS edisjoint_cbuffer_tcbuffer.
 func (x *CBuffer) op_edisjoint_cbuffer_tcbuffer(temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.EdisjointCbufferTcbuffer(functions.CbufferFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -627,6 +708,8 @@ func (x *CBuffer) EDisjoint(temp *Temporal) (int, error) {
 
 // op_edwithin_cbuffer_tcbuffer is MEOS edwithin_cbuffer_tcbuffer.
 func (x *CBuffer) op_edwithin_cbuffer_tcbuffer(temp *Temporal, dist float64) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.EdwithinCbufferTcbuffer(functions.CbufferFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()), dist)
 	if _err != nil {
 		return 0, _err
@@ -641,6 +724,8 @@ func (x *CBuffer) EDwithin(temp *Temporal, dist float64) (int, error) {
 
 // op_eintersects_cbuffer_tcbuffer is MEOS eintersects_cbuffer_tcbuffer.
 func (x *CBuffer) op_eintersects_cbuffer_tcbuffer(temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.EintersectsCbufferTcbuffer(functions.CbufferFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -655,6 +740,8 @@ func (x *CBuffer) EIntersects(temp *Temporal) (int, error) {
 
 // op_etouches_cbuffer_tcbuffer is MEOS etouches_cbuffer_tcbuffer.
 func (x *CBuffer) op_etouches_cbuffer_tcbuffer(temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.EtouchesCbufferTcbuffer(functions.CbufferFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -669,6 +756,8 @@ func (x *CBuffer) ETouches(temp *Temporal) (int, error) {
 
 // op_ever_eq_cbuffer_tcbuffer is MEOS ever_eq_cbuffer_tcbuffer.
 func (x *CBuffer) op_ever_eq_cbuffer_tcbuffer(temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.EverEqCbufferTcbuffer(functions.CbufferFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -683,6 +772,8 @@ func (x *CBuffer) EverEq(temp *Temporal) (int, error) {
 
 // op_ever_ne_cbuffer_tcbuffer is MEOS ever_ne_cbuffer_tcbuffer.
 func (x *CBuffer) op_ever_ne_cbuffer_tcbuffer(temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.EverNeCbufferTcbuffer(functions.CbufferFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -697,6 +788,8 @@ func (x *CBuffer) EverNe(temp *Temporal) (int, error) {
 
 // op_intersection_cbuffer_set is MEOS intersection_cbuffer_set.
 func (x *CBuffer) op_intersection_cbuffer_set(s *Set) (*Set, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.IntersectionCbufferSet(functions.CbufferFromPointer(x.Pointer()), functions.SetFromPointer(s.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -711,6 +804,8 @@ func (x *CBuffer) Intersection(s *Set) (*Set, error) {
 
 // op_intersects_cbuffer_cbuffer is MEOS intersects_cbuffer_cbuffer.
 func (x *CBuffer) op_intersects_cbuffer_cbuffer(cb2 *CBuffer) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(cb2)
 	_r0, _err := functions.IntersectsCbufferCbuffer(functions.CbufferFromPointer(x.Pointer()), functions.CbufferFromPointer(cb2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -725,6 +820,8 @@ func (x *CBuffer) Intersects(cb2 *CBuffer) (int, error) {
 
 // op_minus_cbuffer_set is MEOS minus_cbuffer_set.
 func (x *CBuffer) op_minus_cbuffer_set(s *Set) (*Set, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.MinusCbufferSet(functions.CbufferFromPointer(x.Pointer()), functions.SetFromPointer(s.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -739,6 +836,8 @@ func (x *CBuffer) Minus(s *Set) (*Set, error) {
 
 // op_nad_cbuffer_stbox is MEOS nad_cbuffer_stbox.
 func (x *CBuffer) op_nad_cbuffer_stbox(box *STBox) (float64, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box)
 	_r0, _err := functions.NadCbufferSTBOX(functions.CbufferFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -753,6 +852,8 @@ func (x *CBuffer) Nad(box *STBox) (float64, error) {
 
 // op_tcontains_cbuffer_tcbuffer is MEOS tcontains_cbuffer_tcbuffer.
 func (x *CBuffer) op_tcontains_cbuffer_tcbuffer(temp *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.TcontainsCbufferTcbuffer(functions.CbufferFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -767,6 +868,8 @@ func (x *CBuffer) TContains(temp *Temporal) (*Temporal, error) {
 
 // op_tcovers_cbuffer_tcbuffer is MEOS tcovers_cbuffer_tcbuffer.
 func (x *CBuffer) op_tcovers_cbuffer_tcbuffer(temp *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.TcoversCbufferTcbuffer(functions.CbufferFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -781,6 +884,8 @@ func (x *CBuffer) TCovers(temp *Temporal) (*Temporal, error) {
 
 // op_tdisjoint_cbuffer_tcbuffer is MEOS tdisjoint_cbuffer_tcbuffer.
 func (x *CBuffer) op_tdisjoint_cbuffer_tcbuffer(temp *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.TdisjointCbufferTcbuffer(functions.CbufferFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -795,6 +900,8 @@ func (x *CBuffer) TDisjoint(temp *Temporal) (*Temporal, error) {
 
 // op_tdwithin_cbuffer_tcbuffer is MEOS tdwithin_cbuffer_tcbuffer.
 func (x *CBuffer) op_tdwithin_cbuffer_tcbuffer(temp *Temporal, dist float64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.TdwithinCbufferTcbuffer(functions.CbufferFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()), dist)
 	if _err != nil {
 		return nil, _err
@@ -809,6 +916,8 @@ func (x *CBuffer) TDwithin(temp *Temporal, dist float64) (*Temporal, error) {
 
 // op_tintersects_cbuffer_tcbuffer is MEOS tintersects_cbuffer_tcbuffer.
 func (x *CBuffer) op_tintersects_cbuffer_tcbuffer(temp *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.TintersectsCbufferTcbuffer(functions.CbufferFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -823,6 +932,8 @@ func (x *CBuffer) TIntersects(temp *Temporal) (*Temporal, error) {
 
 // op_ttouches_cbuffer_tcbuffer is MEOS ttouches_cbuffer_tcbuffer.
 func (x *CBuffer) op_ttouches_cbuffer_tcbuffer(temp *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.TtouchesCbufferTcbuffer(functions.CbufferFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -837,6 +948,8 @@ func (x *CBuffer) TTouches(temp *Temporal) (*Temporal, error) {
 
 // op_teq_cbuffer_tcbuffer is MEOS teq_cbuffer_tcbuffer.
 func (x *CBuffer) op_teq_cbuffer_tcbuffer(temp *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.TeqCbufferTcbuffer(functions.CbufferFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -851,6 +964,8 @@ func (x *CBuffer) Teq(temp *Temporal) (*Temporal, error) {
 
 // op_tne_cbuffer_tcbuffer is MEOS tne_cbuffer_tcbuffer.
 func (x *CBuffer) op_tne_cbuffer_tcbuffer(temp *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.TneCbufferTcbuffer(functions.CbufferFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -865,6 +980,8 @@ func (x *CBuffer) Tne(temp *Temporal) (*Temporal, error) {
 
 // op_touches_cbuffer_cbuffer is MEOS touches_cbuffer_cbuffer.
 func (x *CBuffer) op_touches_cbuffer_cbuffer(cb2 *CBuffer) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(cb2)
 	_r0, _err := functions.TouchesCbufferCbuffer(functions.CbufferFromPointer(x.Pointer()), functions.CbufferFromPointer(cb2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -879,6 +996,8 @@ func (x *CBuffer) Touches(cb2 *CBuffer) (int, error) {
 
 // op_union_cbuffer_set is MEOS union_cbuffer_set.
 func (x *CBuffer) op_union_cbuffer_set(s *Set) (*Set, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.UnionCbufferSet(functions.CbufferFromPointer(x.Pointer()), functions.SetFromPointer(s.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -893,6 +1012,7 @@ func (x *CBuffer) Union(s *Set) (*Set, error) {
 
 // CBufferSetUnionAgg is the aggregate setUnionAgg: MEOS cbuffer_union_transfn over the values, then set_union_finalfn.
 func CBufferSetUnionAgg(values []*CBuffer) (*Set, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.Set{}
 	for _, _v := range values {
 		_s, _err := functions.CbufferUnionTransfn(_state, functions.CbufferFromPointer(_v.Pointer()))

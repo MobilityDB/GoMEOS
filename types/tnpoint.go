@@ -5,6 +5,8 @@ package types
 import (
 	"fmt"
 
+	"runtime"
+
 	"unsafe"
 
 	"github.com/MobilityDB/GoMEOS/functions"
@@ -16,12 +18,14 @@ type TNPoint struct {
 
 // TNPointFromPointer wraps a MEOS pointer, answering nil for nil so an
 // absent MEOS result stays absent rather than becoming a live handle.
+// The value answered owns p and releases it (#own): p is a value MEOS
+// allocated and nothing else frees.
 func TNPointFromPointer(p unsafe.Pointer) *TNPoint {
 	if p == nil {
 		return nil
 	}
 	v := &TNPoint{}
-	v.ptr = p
+	v.own(p, functions.Free)
 	return v
 }
 
@@ -45,6 +49,8 @@ func TNPointFromMFJSON(mfjson string) (*Temporal, error) {
 
 // TNPointFromBaseTemp is MEOS tnpoint_from_base_temp.
 func TNPointFromBaseTemp(np *NPoint, temp *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(np)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.TnpointFromBaseTemp(functions.NpointFromPointer(np.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -54,6 +60,7 @@ func TNPointFromBaseTemp(np *NPoint, temp *Temporal) (*Temporal, error) {
 
 // ToTgeompoint is MEOS tnpoint_to_tgeompoint.
 func (x *TNPoint) ToTgeompoint() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TnpointToTgeompoint(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -63,6 +70,7 @@ func (x *TNPoint) ToTgeompoint() (*Temporal, error) {
 
 // ToTgeogpoint is MEOS tnpoint_to_tgeogpoint.
 func (x *TNPoint) ToTgeogpoint() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TnpointToTgeogpoint(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -72,6 +80,7 @@ func (x *TNPoint) ToTgeogpoint() (*Temporal, error) {
 
 // CumulativeLength is MEOS tnpoint_cumulative_length.
 func (x *TNPoint) CumulativeLength() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TnpointCumulativeLength(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -81,6 +90,7 @@ func (x *TNPoint) CumulativeLength() (*Temporal, error) {
 
 // EndValue is MEOS tnpoint_end_value.
 func (x *TNPoint) EndValue() (*NPoint, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TnpointEndValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -90,6 +100,7 @@ func (x *TNPoint) EndValue() (*NPoint, error) {
 
 // Length is MEOS tnpoint_length.
 func (x *TNPoint) Length() (float64, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TnpointLength(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -99,6 +110,7 @@ func (x *TNPoint) Length() (float64, error) {
 
 // Positions is MEOS tnpoint_positions.
 func (x *TNPoint) Positions() ([]*NSegment, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TnpointPositions(functions.TemporalFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
@@ -114,6 +126,7 @@ func (x *TNPoint) Positions() ([]*NSegment, error) {
 
 // Route is MEOS tnpoint_route.
 func (x *TNPoint) Route() (int64, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TnpointRoute(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -123,6 +136,7 @@ func (x *TNPoint) Route() (int64, error) {
 
 // Routes is MEOS tnpoint_routes.
 func (x *TNPoint) Routes() (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TnpointRoutes(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -132,6 +146,7 @@ func (x *TNPoint) Routes() (*Set, error) {
 
 // Speed is MEOS tnpoint_speed.
 func (x *TNPoint) Speed() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TnpointSpeed(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -141,6 +156,7 @@ func (x *TNPoint) Speed() (*Temporal, error) {
 
 // StartValue is MEOS tnpoint_start_value.
 func (x *TNPoint) StartValue() (*NPoint, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TnpointStartValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -150,6 +166,7 @@ func (x *TNPoint) StartValue() (*NPoint, error) {
 
 // Trajectory is MEOS tnpoint_trajectory.
 func (x *TNPoint) Trajectory() (*Geo, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TnpointTrajectory(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -159,6 +176,7 @@ func (x *TNPoint) Trajectory() (*Geo, error) {
 
 // Value is MEOS tnpoint_value.
 func (x *TNPoint) Value() (*NPoint, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TnpointValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -168,6 +186,7 @@ func (x *TNPoint) Value() (*NPoint, error) {
 
 // ValueAtTimestamptz is MEOS tnpoint_value_at_timestamptz.
 func (x *TNPoint) ValueAtTimestamptz(t int64, strict bool) (*NPoint, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TnpointValueAtTimestamptz(functions.TemporalFromPointer(x.Pointer()), t, strict)
 	if _err != nil {
 		return nil, false, _err
@@ -180,6 +199,7 @@ func (x *TNPoint) ValueAtTimestamptz(t int64, strict bool) (*NPoint, bool, error
 
 // ValueN is MEOS tnpoint_value_n.
 func (x *TNPoint) ValueN(n int) (*NPoint, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TnpointValueN(functions.TemporalFromPointer(x.Pointer()), n)
 	if _err != nil {
 		return nil, false, _err
@@ -192,6 +212,7 @@ func (x *TNPoint) ValueN(n int) (*NPoint, bool, error) {
 
 // Values is MEOS tnpoint_values.
 func (x *TNPoint) Values() ([]*NPoint, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TnpointValues(functions.TemporalFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
@@ -207,6 +228,7 @@ func (x *TNPoint) Values() ([]*NPoint, error) {
 
 // Unnest is MEOS tnpoint_unnest.
 func (x *TNPoint) Unnest(values unsafe.Pointer) ([]*SpanSet, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TnpointUnnest(functions.TemporalFromPointer(x.Pointer()), values, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -222,6 +244,7 @@ func (x *TNPoint) Unnest(values unsafe.Pointer) ([]*SpanSet, error) {
 
 // TwCentroid is MEOS tnpoint_twcentroid.
 func (x *TNPoint) TwCentroid() (*Geo, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TnpointTwcentroid(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -231,6 +254,8 @@ func (x *TNPoint) TwCentroid() (*Geo, error) {
 
 // AtGeom is MEOS tnpoint_at_geom.
 func (x *TNPoint) AtGeom(gs *Geo) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.TnpointAtGeom(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -240,6 +265,8 @@ func (x *TNPoint) AtGeom(gs *Geo) (*Temporal, error) {
 
 // AtNpoint is MEOS tnpoint_at_npoint.
 func (x *TNPoint) AtNpoint(np *NPoint) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(np)
 	_r0, _err := functions.TnpointAtNpoint(functions.TemporalFromPointer(x.Pointer()), functions.NpointFromPointer(np.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -249,6 +276,8 @@ func (x *TNPoint) AtNpoint(np *NPoint) (*Temporal, error) {
 
 // AtNpointset is MEOS tnpoint_at_npointset.
 func (x *TNPoint) AtNpointset(s *Set) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.TnpointAtNpointset(functions.TemporalFromPointer(x.Pointer()), functions.SetFromPointer(s.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -258,6 +287,8 @@ func (x *TNPoint) AtNpointset(s *Set) (*Temporal, error) {
 
 // AtStbox is MEOS tnpoint_at_stbox.
 func (x *TNPoint) AtStbox(box *STBox, border_inc bool) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box)
 	_r0, _err := functions.TnpointAtSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()), border_inc)
 	if _err != nil {
 		return nil, _err
@@ -267,6 +298,8 @@ func (x *TNPoint) AtStbox(box *STBox, border_inc bool) (*Temporal, error) {
 
 // MinusGeom is MEOS tnpoint_minus_geom.
 func (x *TNPoint) MinusGeom(gs *Geo) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.TnpointMinusGeom(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -276,6 +309,8 @@ func (x *TNPoint) MinusGeom(gs *Geo) (*Temporal, error) {
 
 // MinusNpoint is MEOS tnpoint_minus_npoint.
 func (x *TNPoint) MinusNpoint(np *NPoint) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(np)
 	_r0, _err := functions.TnpointMinusNpoint(functions.TemporalFromPointer(x.Pointer()), functions.NpointFromPointer(np.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -285,6 +320,8 @@ func (x *TNPoint) MinusNpoint(np *NPoint) (*Temporal, error) {
 
 // MinusNpointset is MEOS tnpoint_minus_npointset.
 func (x *TNPoint) MinusNpointset(s *Set) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.TnpointMinusNpointset(functions.TemporalFromPointer(x.Pointer()), functions.SetFromPointer(s.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -294,6 +331,8 @@ func (x *TNPoint) MinusNpointset(s *Set) (*Temporal, error) {
 
 // MinusStbox is MEOS tnpoint_minus_stbox.
 func (x *TNPoint) MinusStbox(box *STBox, border_inc bool) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box)
 	_r0, _err := functions.TnpointMinusSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()), border_inc)
 	if _err != nil {
 		return nil, _err
@@ -307,7 +346,7 @@ func TNPointFromEWKB(wkb []byte) (*TNPoint, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return TNPointFromPointer(r.Pointer()), nil
+	return Cast[TNPoint](r), nil
 }
 
 // TNPointFromEWKT is the portable fromEWKT of MEOS tnpoint_in.
@@ -321,7 +360,7 @@ func TNPointFromHexEWKB(hexwkb string) (*TNPoint, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return TNPointFromPointer(r.Pointer()), nil
+	return Cast[TNPoint](r), nil
 }
 
 // TNPointFromHexWKB is the portable fromHexWKB of MEOS temporal_from_hexwkb.
@@ -330,7 +369,7 @@ func TNPointFromHexWKB(hexwkb string) (*TNPoint, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return TNPointFromPointer(r.Pointer()), nil
+	return Cast[TNPoint](r), nil
 }
 
 // TNPointFromWKB is the portable fromWKB of MEOS temporal_from_wkb.
@@ -339,7 +378,7 @@ func TNPointFromWKB(wkb []byte) (*TNPoint, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return TNPointFromPointer(r.Pointer()), nil
+	return Cast[TNPoint](r), nil
 }
 
 // String is the text MEOS writes this value as, MEOS tspatial_as_text.
@@ -353,6 +392,8 @@ func (x *TNPoint) String() string {
 
 // op_always_eq_tnpoint_npoint is MEOS always_eq_tnpoint_npoint.
 func (x *TNPoint) op_always_eq_tnpoint_npoint(np *NPoint) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(np)
 	_r0, _err := functions.AlwaysEqTnpointNpoint(functions.TemporalFromPointer(x.Pointer()), functions.NpointFromPointer(np.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -362,6 +403,8 @@ func (x *TNPoint) op_always_eq_tnpoint_npoint(np *NPoint) (int, error) {
 
 // op_always_eq_tnpoint_tnpoint is MEOS always_eq_tnpoint_tnpoint.
 func (x *TNPoint) op_always_eq_tnpoint_tnpoint(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.AlwaysEqTnpointTnpoint(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -382,6 +425,8 @@ func (x *TNPoint) AlwaysEq(other any) (int, error) {
 
 // op_always_ne_tnpoint_npoint is MEOS always_ne_tnpoint_npoint.
 func (x *TNPoint) op_always_ne_tnpoint_npoint(np *NPoint) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(np)
 	_r0, _err := functions.AlwaysNeTnpointNpoint(functions.TemporalFromPointer(x.Pointer()), functions.NpointFromPointer(np.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -391,6 +436,8 @@ func (x *TNPoint) op_always_ne_tnpoint_npoint(np *NPoint) (int, error) {
 
 // op_always_ne_tnpoint_tnpoint is MEOS always_ne_tnpoint_tnpoint.
 func (x *TNPoint) op_always_ne_tnpoint_tnpoint(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.AlwaysNeTnpointTnpoint(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -411,6 +458,8 @@ func (x *TNPoint) AlwaysNe(other any) (int, error) {
 
 // op_always_overlaps_tnpoint_stbox is MEOS always_overlaps_tnpoint_stbox.
 func (x *TNPoint) op_always_overlaps_tnpoint_stbox(box *STBox) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box)
 	_r0, _err := functions.AlwaysOverlapsTnpointSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -420,6 +469,8 @@ func (x *TNPoint) op_always_overlaps_tnpoint_stbox(box *STBox) (int, error) {
 
 // op_always_overlaps_tnpoint_tnpoint is MEOS always_overlaps_tnpoint_tnpoint.
 func (x *TNPoint) op_always_overlaps_tnpoint_tnpoint(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.AlwaysOverlapsTnpointTnpoint(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -440,6 +491,8 @@ func (x *TNPoint) AlwaysOverlaps(other any) (int, error) {
 
 // op_contained_rid_tnpoint_bigintset is MEOS contained_rid_tnpoint_bigintset.
 func (x *TNPoint) op_contained_rid_tnpoint_bigintset(s *Set) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.ContainedRidTnpointBigintset(functions.TemporalFromPointer(x.Pointer()), functions.SetFromPointer(s.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -449,6 +502,8 @@ func (x *TNPoint) op_contained_rid_tnpoint_bigintset(s *Set) (bool, error) {
 
 // op_contained_rid_tnpoint_tnpoint is MEOS contained_rid_tnpoint_tnpoint.
 func (x *TNPoint) op_contained_rid_tnpoint_tnpoint(temp2 *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.ContainedRidTnpointTnpoint(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -469,6 +524,7 @@ func (x *TNPoint) ContainedRid(other any) (bool, error) {
 
 // op_contains_rid_tnpoint_bigint is MEOS contains_rid_tnpoint_bigint.
 func (x *TNPoint) op_contains_rid_tnpoint_bigint(rid int64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.ContainsRidTnpointBigint(functions.TemporalFromPointer(x.Pointer()), rid)
 	if _err != nil {
 		return false, _err
@@ -478,6 +534,8 @@ func (x *TNPoint) op_contains_rid_tnpoint_bigint(rid int64) (bool, error) {
 
 // op_contains_rid_tnpoint_bigintset is MEOS contains_rid_tnpoint_bigintset.
 func (x *TNPoint) op_contains_rid_tnpoint_bigintset(s *Set) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.ContainsRidTnpointBigintset(functions.TemporalFromPointer(x.Pointer()), functions.SetFromPointer(s.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -487,6 +545,8 @@ func (x *TNPoint) op_contains_rid_tnpoint_bigintset(s *Set) (bool, error) {
 
 // op_contains_rid_tnpoint_npoint is MEOS contains_rid_tnpoint_npoint.
 func (x *TNPoint) op_contains_rid_tnpoint_npoint(np *NPoint) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(np)
 	_r0, _err := functions.ContainsRidTnpointNpoint(functions.TemporalFromPointer(x.Pointer()), functions.NpointFromPointer(np.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -496,6 +556,8 @@ func (x *TNPoint) op_contains_rid_tnpoint_npoint(np *NPoint) (bool, error) {
 
 // op_contains_rid_tnpoint_tnpoint is MEOS contains_rid_tnpoint_tnpoint.
 func (x *TNPoint) op_contains_rid_tnpoint_tnpoint(temp2 *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.ContainsRidTnpointTnpoint(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -520,6 +582,8 @@ func (x *TNPoint) ContainsRid(other any) (bool, error) {
 
 // op_ever_eq_tnpoint_npoint is MEOS ever_eq_tnpoint_npoint.
 func (x *TNPoint) op_ever_eq_tnpoint_npoint(np *NPoint) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(np)
 	_r0, _err := functions.EverEqTnpointNpoint(functions.TemporalFromPointer(x.Pointer()), functions.NpointFromPointer(np.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -529,6 +593,8 @@ func (x *TNPoint) op_ever_eq_tnpoint_npoint(np *NPoint) (int, error) {
 
 // op_ever_eq_tnpoint_tnpoint is MEOS ever_eq_tnpoint_tnpoint.
 func (x *TNPoint) op_ever_eq_tnpoint_tnpoint(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.EverEqTnpointTnpoint(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -549,6 +615,8 @@ func (x *TNPoint) EverEq(other any) (int, error) {
 
 // op_ever_ne_tnpoint_npoint is MEOS ever_ne_tnpoint_npoint.
 func (x *TNPoint) op_ever_ne_tnpoint_npoint(np *NPoint) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(np)
 	_r0, _err := functions.EverNeTnpointNpoint(functions.TemporalFromPointer(x.Pointer()), functions.NpointFromPointer(np.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -558,6 +626,8 @@ func (x *TNPoint) op_ever_ne_tnpoint_npoint(np *NPoint) (int, error) {
 
 // op_ever_ne_tnpoint_tnpoint is MEOS ever_ne_tnpoint_tnpoint.
 func (x *TNPoint) op_ever_ne_tnpoint_tnpoint(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.EverNeTnpointTnpoint(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -578,6 +648,8 @@ func (x *TNPoint) EverNe(other any) (int, error) {
 
 // op_ever_overlaps_tnpoint_stbox is MEOS ever_overlaps_tnpoint_stbox.
 func (x *TNPoint) op_ever_overlaps_tnpoint_stbox(box *STBox) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box)
 	_r0, _err := functions.EverOverlapsTnpointSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -587,6 +659,8 @@ func (x *TNPoint) op_ever_overlaps_tnpoint_stbox(box *STBox) (int, error) {
 
 // op_ever_overlaps_tnpoint_tnpoint is MEOS ever_overlaps_tnpoint_tnpoint.
 func (x *TNPoint) op_ever_overlaps_tnpoint_tnpoint(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.EverOverlapsTnpointTnpoint(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -607,6 +681,8 @@ func (x *TNPoint) EverOverlaps(other any) (int, error) {
 
 // op_nad_tnpoint_geo is MEOS nad_tnpoint_geo.
 func (x *TNPoint) op_nad_tnpoint_geo(gs *Geo) (float64, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.NadTnpointGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -616,6 +692,8 @@ func (x *TNPoint) op_nad_tnpoint_geo(gs *Geo) (float64, error) {
 
 // op_nad_tnpoint_npoint is MEOS nad_tnpoint_npoint.
 func (x *TNPoint) op_nad_tnpoint_npoint(np *NPoint) (float64, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(np)
 	_r0, _err := functions.NadTnpointNpoint(functions.TemporalFromPointer(x.Pointer()), functions.NpointFromPointer(np.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -625,6 +703,8 @@ func (x *TNPoint) op_nad_tnpoint_npoint(np *NPoint) (float64, error) {
 
 // op_nad_tnpoint_stbox is MEOS nad_tnpoint_stbox.
 func (x *TNPoint) op_nad_tnpoint_stbox(box *STBox) (float64, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box)
 	_r0, _err := functions.NadTnpointSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -634,6 +714,8 @@ func (x *TNPoint) op_nad_tnpoint_stbox(box *STBox) (float64, error) {
 
 // op_nad_tnpoint_tnpoint is MEOS nad_tnpoint_tnpoint.
 func (x *TNPoint) op_nad_tnpoint_tnpoint(temp2 *Temporal) (float64, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.NadTnpointTnpoint(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -658,6 +740,8 @@ func (x *TNPoint) Nad(other any) (float64, error) {
 
 // op_nai_tnpoint_geo is MEOS nai_tnpoint_geo.
 func (x *TNPoint) op_nai_tnpoint_geo(gs *Geo) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.NaiTnpointGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -667,6 +751,8 @@ func (x *TNPoint) op_nai_tnpoint_geo(gs *Geo) (*Temporal, error) {
 
 // op_nai_tnpoint_npoint is MEOS nai_tnpoint_npoint.
 func (x *TNPoint) op_nai_tnpoint_npoint(np *NPoint) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(np)
 	_r0, _err := functions.NaiTnpointNpoint(functions.TemporalFromPointer(x.Pointer()), functions.NpointFromPointer(np.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -676,6 +762,8 @@ func (x *TNPoint) op_nai_tnpoint_npoint(np *NPoint) (*Temporal, error) {
 
 // op_nai_tnpoint_tnpoint is MEOS nai_tnpoint_tnpoint.
 func (x *TNPoint) op_nai_tnpoint_tnpoint(temp2 *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.NaiTnpointTnpoint(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -698,6 +786,8 @@ func (x *TNPoint) Nai(other any) (*Temporal, error) {
 
 // op_overlaps_rid_tnpoint_bigintset is MEOS overlaps_rid_tnpoint_bigintset.
 func (x *TNPoint) op_overlaps_rid_tnpoint_bigintset(s *Set) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.OverlapsRidTnpointBigintset(functions.TemporalFromPointer(x.Pointer()), functions.SetFromPointer(s.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -707,6 +797,8 @@ func (x *TNPoint) op_overlaps_rid_tnpoint_bigintset(s *Set) (bool, error) {
 
 // op_overlaps_rid_tnpoint_tnpoint is MEOS overlaps_rid_tnpoint_tnpoint.
 func (x *TNPoint) op_overlaps_rid_tnpoint_tnpoint(temp2 *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.OverlapsRidTnpointTnpoint(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -727,6 +819,7 @@ func (x *TNPoint) OverlapsRid(other any) (bool, error) {
 
 // op_contained_rid_bigint_tnpoint is MEOS contained_rid_bigint_tnpoint.
 func (x *TNPoint) op_contained_rid_bigint_tnpoint(rid int64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.ContainedRidBigintTnpoint(rid, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -741,6 +834,7 @@ func (x *TNPoint) RcontainedRid(rid int64) (bool, error) {
 
 // op_same_rid_bigint_tnpoint is MEOS same_rid_bigint_tnpoint.
 func (x *TNPoint) op_same_rid_bigint_tnpoint(rid int64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.SameRidBigintTnpoint(rid, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -755,6 +849,7 @@ func (x *TNPoint) RsameRid(rid int64) (bool, error) {
 
 // op_same_rid_tnpoint_bigint is MEOS same_rid_tnpoint_bigint.
 func (x *TNPoint) op_same_rid_tnpoint_bigint(rid int64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.SameRidTnpointBigint(functions.TemporalFromPointer(x.Pointer()), rid)
 	if _err != nil {
 		return false, _err
@@ -764,6 +859,8 @@ func (x *TNPoint) op_same_rid_tnpoint_bigint(rid int64) (bool, error) {
 
 // op_same_rid_tnpoint_bigintset is MEOS same_rid_tnpoint_bigintset.
 func (x *TNPoint) op_same_rid_tnpoint_bigintset(s *Set) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.SameRidTnpointBigintset(functions.TemporalFromPointer(x.Pointer()), functions.SetFromPointer(s.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -773,6 +870,8 @@ func (x *TNPoint) op_same_rid_tnpoint_bigintset(s *Set) (bool, error) {
 
 // op_same_rid_tnpoint_npoint is MEOS same_rid_tnpoint_npoint.
 func (x *TNPoint) op_same_rid_tnpoint_npoint(np *NPoint) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(np)
 	_r0, _err := functions.SameRidTnpointNpoint(functions.TemporalFromPointer(x.Pointer()), functions.NpointFromPointer(np.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -782,6 +881,8 @@ func (x *TNPoint) op_same_rid_tnpoint_npoint(np *NPoint) (bool, error) {
 
 // op_same_rid_tnpoint_tnpoint is MEOS same_rid_tnpoint_tnpoint.
 func (x *TNPoint) op_same_rid_tnpoint_tnpoint(temp2 *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.SameRidTnpointTnpoint(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -806,6 +907,8 @@ func (x *TNPoint) SameRid(other any) (bool, error) {
 
 // op_shortestline_tnpoint_geo is MEOS shortestline_tnpoint_geo.
 func (x *TNPoint) op_shortestline_tnpoint_geo(gs *Geo) (*Geo, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.ShortestlineTnpointGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -815,6 +918,8 @@ func (x *TNPoint) op_shortestline_tnpoint_geo(gs *Geo) (*Geo, error) {
 
 // op_shortestline_tnpoint_npoint is MEOS shortestline_tnpoint_npoint.
 func (x *TNPoint) op_shortestline_tnpoint_npoint(np *NPoint) (*Geo, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(np)
 	_r0, _err := functions.ShortestlineTnpointNpoint(functions.TemporalFromPointer(x.Pointer()), functions.NpointFromPointer(np.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -824,6 +929,8 @@ func (x *TNPoint) op_shortestline_tnpoint_npoint(np *NPoint) (*Geo, error) {
 
 // op_shortestline_tnpoint_tnpoint is MEOS shortestline_tnpoint_tnpoint.
 func (x *TNPoint) op_shortestline_tnpoint_tnpoint(temp2 *Temporal) (*Geo, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.ShortestlineTnpointTnpoint(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -846,6 +953,8 @@ func (x *TNPoint) ShortestLine(other any) (*Geo, error) {
 
 // op_tdistance_tnpoint_npoint is MEOS tdistance_tnpoint_npoint.
 func (x *TNPoint) op_tdistance_tnpoint_npoint(np *NPoint) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(np)
 	_r0, _err := functions.TdistanceTnpointNpoint(functions.TemporalFromPointer(x.Pointer()), functions.NpointFromPointer(np.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -855,6 +964,8 @@ func (x *TNPoint) op_tdistance_tnpoint_npoint(np *NPoint) (*Temporal, error) {
 
 // op_tdistance_tnpoint_geo is MEOS tdistance_tnpoint_geo.
 func (x *TNPoint) op_tdistance_tnpoint_geo(gs *Geo) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.TdistanceTnpointGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -864,6 +975,8 @@ func (x *TNPoint) op_tdistance_tnpoint_geo(gs *Geo) (*Temporal, error) {
 
 // op_tdistance_tnpoint_tnpoint is MEOS tdistance_tnpoint_tnpoint.
 func (x *TNPoint) op_tdistance_tnpoint_tnpoint(temp2 *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.TdistanceTnpointTnpoint(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -886,6 +999,8 @@ func (x *TNPoint) TDistance(other any) (*Temporal, error) {
 
 // op_teq_tnpoint_npoint is MEOS teq_tnpoint_npoint.
 func (x *TNPoint) op_teq_tnpoint_npoint(np *NPoint) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(np)
 	_r0, _err := functions.TeqTnpointNpoint(functions.TemporalFromPointer(x.Pointer()), functions.NpointFromPointer(np.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -906,6 +1021,8 @@ func (x *TNPoint) Teq(other any) (*Temporal, error) {
 
 // op_tne_tnpoint_npoint is MEOS tne_tnpoint_npoint.
 func (x *TNPoint) op_tne_tnpoint_npoint(np *NPoint) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(np)
 	_r0, _err := functions.TneTnpointNpoint(functions.TemporalFromPointer(x.Pointer()), functions.NpointFromPointer(np.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -926,6 +1043,7 @@ func (x *TNPoint) Tne(other any) (*Temporal, error) {
 
 // TNPointTCount is the aggregate tCount: MEOS temporal_tcount_transfn over the values, then temporal_tagg_finalfn.
 func TNPointTCount(values []*TNPoint) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TemporalTcountTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
@@ -943,6 +1061,8 @@ func TNPointTCount(values []*TNPoint) (*Temporal, error) {
 
 // TNPointWCount is the aggregate wCount: MEOS temporal_wcount_transfn over the values, then temporal_tagg_finalfn.
 func TNPointWCount(values []*TNPoint, interv *functions.Interval) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
+	defer runtime.KeepAlive(interv)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TemporalWcountTransfn(_state, functions.TemporalFromPointer(_v.Pointer()), interv)
@@ -960,6 +1080,7 @@ func TNPointWCount(values []*TNPoint, interv *functions.Interval) (*Temporal, er
 
 // TNPointTCentroid is the aggregate tCentroid: MEOS tnpoint_tcentroid_transfn over the values, then tpoint_tcentroid_finalfn.
 func TNPointTCentroid(values []*TNPoint) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TnpointTcentroidTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
@@ -977,6 +1098,7 @@ func TNPointTCentroid(values []*TNPoint) (*Temporal, error) {
 
 // TNPointMergeAgg is the aggregate mergeAgg: MEOS temporal_merge_transfn over the values, then temporal_tagg_finalfn.
 func TNPointMergeAgg(values []*TNPoint) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TemporalMergeTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
@@ -994,6 +1116,8 @@ func TNPointMergeAgg(values []*TNPoint) (*Temporal, error) {
 
 // TNPointAppendInstantAgg is the aggregate appendInstantAgg: MEOS temporal_app_tinst_transfn over the values, then temporal_append_finalfn.
 func TNPointAppendInstantAgg(values []*TNPoint, interp string, maxdist float64, maxt *functions.Interval) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
+	defer runtime.KeepAlive(maxt)
 	_state := &functions.Temporal{}
 	_e_interp, _err := functions.InterptypeFromString(interp)
 	if _err != nil {
@@ -1015,6 +1139,7 @@ func TNPointAppendInstantAgg(values []*TNPoint, interp string, maxdist float64, 
 
 // TNPointAppendSequenceAgg is the aggregate appendSequenceAgg: MEOS temporal_app_tseq_transfn over the values, then temporal_append_finalfn.
 func TNPointAppendSequenceAgg(values []*TNPoint) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.Temporal{}
 	for _, _v := range values {
 		_s, _err := functions.TemporalAppTseqTransfn(_state, functions.TSequenceFromPointer(_v.Pointer()))

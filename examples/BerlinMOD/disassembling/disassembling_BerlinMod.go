@@ -117,7 +117,7 @@ func main() {
 		insts, _ := trips[i].Trip.Instants()
 		for _, inst := range insts {
 			dateStr := trips[i].Day.Format("2006-01-02")
-			traj, _ := types.TGeomPointFromPointer(inst.Pointer()).Trajectory(false)
+			traj, _ := types.Cast[types.TGeomPoint](inst).Trajectory(false)
 			geomStr, _ := traj.AsEWKT(6)
 			t, _ := inst.StartTimestamptz()
 			timeStr, _ := functions.TimestamptzOut(t)

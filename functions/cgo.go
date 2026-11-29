@@ -71,6 +71,14 @@ func TakeBytes(p unsafe.Pointer, n uint64) []byte {
 	return C.GoBytes(p, C.int(n))
 }
 
+// Free releases a value MEOS allocated with the C allocator's free, the call
+// #TakeBytes defers on the buffer it copies: the object layer's handle calls it
+// when the value it owns is released or collected, for a class whose object
+// model states no release of its own.
+func Free(p unsafe.Pointer) {
+	C.free(p)
+}
+
 // takeString copies the string a MEOS writer answered at p into Go memory for the
 // size MEOS states through its size_t * out-parameter, the terminator included, as
 // #TakeBytes copies a buffer for its length. A nil string, for which MEOS wrote no

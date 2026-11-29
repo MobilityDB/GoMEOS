@@ -487,7 +487,25 @@ class Generator:
         # The enumerations taken as their text (#enum_text_of): each is read
         # through its from-string function at the top of the body.
         enum_reads: list[tuple[str, str, str]] = []
+        # A member taking a value of a class MEOS may change in place (a
+        # non-const pointer, temporal_append_tinstant's temp) consumes that value
+        # when one of its flags says so (expand): MEOS frees it or answers it
+        # again, which a handle owning it would then free a second time (#own).
+        # The object model binds such a flag to the value the SQL function binds
+        # it to (`shape.boundArgs`, expand false), so MEOS never consumes a value
+        # a handle owns; the flat layer keeps the flag.
+        mutable = any(
+            not p["cType"].lstrip().startswith("const")
+            and self.class_of_pointer("unsafe.Pointer", p.get("canonical") or p["cType"])
+            for p in f.get("params", []))
+        bound = {codegen._go_param_name(n): v
+                 for n, v in (shape.get("boundArgs") or {}).items()
+                 if mutable and v in ("true", "false")
+                 and any(q["name"] == n and q["cType"] == "bool" for q in f.get("params", []))}
         for pname, ptype in params:
+            if pname in bound:
+                args.append(bound[pname])
+                continue
             if pname == length_out:
                 prelude.append("\tvar _size uint64")
                 args.append("unsafe.Pointer(&_size)")
@@ -698,6 +716,80 @@ class Generator:
         (#take_portable_names)."""
         return self.role_named(entry) and self.portable_format(entry["function"]) is None
 
+    # The members that release a value of their class, the release of a handle
+    # (#release_of): MEOS frees an R-tree with rtree_free, closes a cursor with
+    # rtree_nn_cursor_close and destroys an array with meos_array_destroy. No
+    # binding states a release yet, so this reads the object model as #plumbing
+    # reads a member by its role (#ROLE_NAMES).
+    RELEASE_NAMES = ("free", "close", "destroy")
+
+    def release_entry(self, cls: str) -> dict | None:
+        """The member of the class or of its nearest ancestor stating one that
+        releases its value: one of #RELEASE_NAMES taking the value alone and
+        answering nothing, read as #role_named reads a member's role."""
+        for c in [cls, *self.m.ancestors(cls)]:
+            for entry in (self.m.om["classes"].get(c) or {}).get("methods", []):
+                f = self.m.functions.get(entry["function"]) or {}
+                if (entry["ooName"] in self.RELEASE_NAMES and len(f.get("params") or []) == 1
+                        and (f.get("returnType") or {}).get("c", "").strip() == "void"):
+                    return entry
+        return None
+
+    def release_of(self, cls: str) -> str:
+        """The Go function a handle of the class releases its value with: the
+        flat wrapper of its #release_entry, its receiver converted as #map_param
+        converts a handle, else the C allocator's free MEOS allocates every other
+        value with (functions.Free)."""
+        entry = self.release_entry(cls)
+        sig = codegen.SIGNATURES.get(entry["function"]) if entry else None
+        if sig is None:
+            return "functions.Free"
+        ptype = sig.params[0][1]
+        handle = self.handle_of.get(self.struct_of.get(ptype, ""))
+        arg = f"functions.{handle}FromPointer(p)" if handle else "p"
+        return f"func(p unsafe.Pointer) {{ _ = functions.{sig.go_name}({arg}) }}"
+
+    def consumes(self, entry: dict) -> bool:
+        """Whether the member's function frees a value it is handed, which MEOS
+        names with the suffix _free (tinstant_make_free frees its instants,
+        tinstant_to_tsequence_free its instant), other than a class's own
+        release (#release_entry). A value of this layer is its handle's to
+        release, so such a member stays in the flat layer, as #plumbing leaves a
+        member there: freed by MEOS and again by its handle, the value would be
+        freed twice."""
+        return (entry["function"].endswith("_free")
+                and entry["ooName"] not in self.RELEASE_NAMES)
+
+    _HEAD = re.compile(r"^func (?:\((\w+) (\*?)\w+\) )?\w+\((.*)\) .*\{$")
+
+    def keep_alive(self, code: str) -> str:
+        """The method with each value it hands MEOS kept alive until it returns.
+
+        A handle releases its value once the collector finds the handle
+        unreachable (#own), and a handle is unreachable as soon as its last use
+        is past: once a method has read `x.Pointer()`, the collector may run the
+        finalizer of x while MEOS still reads the value. So the receiver and every
+        parameter holding a handle -- a pointer, a slice of them, or an `any` an
+        operator dispatches on -- is kept alive by a deferred runtime.KeepAlive,
+        as the runtime package documents for a finalizer guarding a resource a
+        call still uses."""
+        lines = code.split("\n")
+        at = next((i for i, l in enumerate(lines) if l.startswith("func ")), None)
+        if at is None or ".Pointer()" not in code:
+            return code
+        m = self._HEAD.match(lines[at])
+        if m is None:
+            return code
+        kept = [m.group(1)] if m.group(1) and m.group(2) == "*" else []
+        for param in filter(None, (q.strip() for q in m.group(3).split(","))):
+            name, _, ptype = param.partition(" ")
+            if ptype.startswith(("*", "[]*")) or ptype == "any":
+                kept.append(name)
+        if not kept:
+            return code
+        lines[at + 1:at + 1] = [f"\tdefer runtime.KeepAlive({k})" for k in kept]
+        return "\n".join(lines)
+
     def take_portable_names(self, cls: str, methods: list, own: list,
                             entries: list, functions: dict) -> None:
         """Emit each method the object model calls by its role (#role_named)
@@ -805,7 +897,7 @@ class Generator:
                     result = f"(*{cls}, error)"
                     body = (f"\tr, err := {call}({', '.join(target.args)})\n"
                             f"\tif err != nil || r == nil {{\n\t\treturn nil, err\n\t}}\n"
-                            f"\treturn {cls}FromPointer(r.Pointer()), nil")
+                            f"\treturn Cast[{cls}](r), nil")
                 head = (f"func ({self.receiver(cls)}) {name}({', '.join(target.decl)}) {result}"
                         if verb == "As" else
                         f"func {name}({', '.join(target.decl)}) {result}")
@@ -1111,8 +1203,22 @@ class Generator:
         parent = self.m.parent.get(cls)
 
         methods, seen, own, entries = [], set(), [], []
+        release = self.release_entry(cls)
         for entry in spec["methods"]:
             if entry.get("ooExclude") or self.plumbing(entry):
+                continue
+            if self.consumes(entry):
+                self.deferred[cls].append(
+                    f"{entry['ooName']}: {entry['function']} frees a value it is handed")
+                continue
+            if entry is release:
+                # The release a handle calls (#release_of): called by the user, it
+                # releases the value through the handle, which then does not free
+                # it a second time.
+                name = pascal(entry["ooName"])
+                methods.append(f"// {name} is MEOS {entry['function']}: it releases the value now,\n"
+                               f"// as Free does.\nfunc (x *{cls}) {name}() error {{\n"
+                               f"\tx.handle.Free()\n\treturn nil\n}}\n")
                 continue
             code = self.method_for(cls, entry)
             if code is None:
@@ -1133,7 +1239,8 @@ class Generator:
         for entry in (self.m.om["classes"].get(subtype) or {}).get("methods", []) if subtype else []:
             f = self.m.functions.get(entry["function"]) or {}
             first = ((f.get("params") or [{}])[0].get("canonical") or "").replace("const ", "")
-            if entry.get("ooExclude") or self.plumbing(entry) or first.strip() != f"{subtype} *":
+            if (entry.get("ooExclude") or self.plumbing(entry) or self.consumes(entry)
+                    or first.strip() != f"{subtype} *"):
                 continue
             code = self.method_for(cls, entry)
             if code is None or code.split("\n")[1] in seen:
@@ -1154,11 +1261,17 @@ class Generator:
         methods += self.operator_methods(cls, methods)
         methods += self.aggregate_methods(cls)
 
+        methods = [self.keep_alive(m) for m in methods]
         byvalue = cls in self.byvalue
-        uses_functions = byvalue or any("functions." in m for m in methods)
+        # A handle class names its release in FromPointer (#release_of), which is
+        # the flat layer's, so every class file imports it.
+        uses_functions = True
         imports = [] if byvalue and not any("unsafe." in m for m in methods) else ['\t"unsafe"']
         if any("fmt.Errorf(" in m for m in methods):
             imports.insert(0, '\t"fmt"')
+        if any("runtime.KeepAlive(" in m for m in methods):
+            imports.insert(len(imports) - 1 if imports and imports[-1] == '\t"unsafe"' else len(imports),
+                           '\t"runtime"')
         if uses_functions:
             imports.append(f'\t"{FUNCTIONS_IMPORT}"')
 
@@ -1181,9 +1294,11 @@ class Generator:
             out.append(
                 f"// {cls}FromPointer wraps a MEOS pointer, answering nil for nil so an\n"
                 f"// absent MEOS result stays absent rather than becoming a live handle.\n"
+                f"// The value answered owns p and releases it (#own): p is a value MEOS\n"
+                f"// allocated and nothing else frees.\n"
                 f"func {cls}FromPointer(p unsafe.Pointer) *{cls} {{\n"
                 f"\tif p == nil {{\n\t\treturn nil\n\t}}\n"
-                f"\tv := &{cls}{{}}\n\tv.ptr = p\n\treturn v\n}}\n")
+                f"\tv := &{cls}{{}}\n\tv.own(p, {self.release_of(cls)})\n\treturn v\n}}\n")
         out.extend(methods)
         return "\n".join(out)
 
@@ -1191,17 +1306,50 @@ class Generator:
         return (
             f"package {PACKAGE}\n\n"
             "// Code generated by tools/objectgen.py from meos-idl.json. DO NOT EDIT.\n\n"
-            'import "unsafe"\n\n'
+            'import (\n\t"runtime"\n\t"sync/atomic"\n\t"unsafe"\n)\n\n'
             "// handle is the MEOS value every class in this package stands for.\n"
             "//\n"
             "// cgo types are package-scoped, so the *C.Temporal the functions package\n"
             "// holds and one declared here would be DIFFERENT Go types. The untyped\n"
             "// pointer is the only currency the two packages share, which is why each\n"
             "// class carries one and hands it across at every call.\n"
-            "type handle struct {\n\tptr unsafe.Pointer\n}\n\n"
+            "//\n"
+            "// The value is OWNED by an owner the handle refers to: MEOS allocates every\n"
+            "// value it answers and the Go collector cannot see that memory, so the\n"
+            "// owner releases it, when Free is called or, failing that, when no value\n"
+            "// of any class refers to the owner any more. Values of several classes may\n"
+            "// share one owner (#Cast), and the value is released once.\n"
+            "type handle struct {\n\to *owner\n}\n\n"
+            "// owner holds a MEOS value and the release its class states (#own).\n"
+            "type owner struct {\n\tptr     unsafe.Pointer\n\trelease func(unsafe.Pointer)\n}\n\n"
             "// Pointer answers the MEOS value this handle stands for, or nil.\n"
             "func (h *handle) Pointer() unsafe.Pointer {\n"
-            "\tif h == nil {\n\t\treturn nil\n\t}\n\treturn h.ptr\n}\n")
+            "\tif h == nil || h.o == nil {\n\t\treturn nil\n\t}\n\treturn h.o.ptr\n}\n\n"
+            "// own makes a new owner of p, released by release once nothing refers to\n"
+            "// it: p is a value MEOS allocated and nothing else frees.\n"
+            "func (h *handle) own(p unsafe.Pointer, release func(unsafe.Pointer)) {\n"
+            "\th.o = &owner{ptr: p, release: release}\n"
+            "\truntime.SetFinalizer(h.o, (*owner).free)\n}\n\n"
+            "func (o *owner) free() {\n"
+            "\tif o.ptr != nil {\n\t\to.release(o.ptr)\n\t\to.ptr = nil\n\t\tfreed.Add(1)\n\t}\n}\n\n"
+            "// Free releases the MEOS value now rather than when nothing refers to it;\n"
+            "// every value sharing it (#Cast) is unusable afterwards. A second call does\n"
+            "// nothing.\n"
+            "func (h *handle) Free() {\n"
+            "\tif h == nil || h.o == nil {\n\t\treturn\n\t}\n"
+            "\truntime.SetFinalizer(h.o, nil)\n\th.o.free()\n}\n\n"
+            "func (h *handle) base() *handle { return h }\n\n"
+            "// value is a value of any class of this package.\n"
+            "type value interface {\n\tPointer() unsafe.Pointer\n\tbase() *handle\n}\n\n"
+            "// Cast answers v as a value of the class T, sharing v's MEOS value rather\n"
+            "// than owning it a second time, as FromPointer would: a TFloat read as a\n"
+            "// Temporal is the same value, released once. A nil v answers nil. Cast\n"
+            "// does not check that the value is of the class T.\n"
+            "func Cast[T any, P interface {\n\t*T\n\tvalue\n}](v value) P {\n"
+            "\tif v == nil || v.Pointer() == nil {\n\t\treturn nil\n\t}\n"
+            "\tp := P(new(T))\n\tp.base().o = v.base().o\n\treturn p\n}\n\n"
+            "// freed counts the values released, which the package's tests read.\n"
+            "var freed atomic.Uint64\n")
 
 
 def main() -> int:

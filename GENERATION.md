@@ -41,6 +41,20 @@ This document states the rule every MobilityDB binding follows, as MobilityDB's
    `python3 tools/objectgen.py --report` names each function the object model assigns a class and
    the object layer leaves out, with its reason.
 
+## Who releases a value
+
+MEOS allocates every value it answers, and the Go collector cannot see that memory, so the object
+layer owns it. `XFromPointer` makes a new owner of the pointer it is given, which then releases it
+once no value refers to it, through the release the class states in the object model (`rtree_free`
+for an `RTree`, `rtree_nn_cursor_close` for a cursor, `meos_array_destroy` for a `MeosArray`) or
+the C allocator's `free` (`functions.Free`) otherwise. `Free()` releases it at once; each method
+keeps the values it hands MEOS alive until MEOS returns (`runtime.KeepAlive`). A value read as
+another class shares its owner through `Cast[T](v)`, never a second `FromPointer` of the same
+pointer, which would release it twice. A member that lets MEOS free a value it is handed stays in
+the flat layer (the `*_free` functions), and the flag that lets MEOS consume a value
+(`temporal_append_tinstant`'s `expand`) is bound to the value the SQL function binds it to
+(`shape.boundArgs`).
+
 ## What is open
 
 - Rule 3: the flat layer declares each C prototype from its catalog signature, so a cgo preamble

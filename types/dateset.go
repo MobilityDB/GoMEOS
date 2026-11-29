@@ -5,6 +5,8 @@ package types
 import (
 	"fmt"
 
+	"runtime"
+
 	"unsafe"
 
 	"github.com/MobilityDB/GoMEOS/functions"
@@ -16,12 +18,14 @@ type DateSet struct {
 
 // DateSetFromPointer wraps a MEOS pointer, answering nil for nil so an
 // absent MEOS result stays absent rather than becoming a live handle.
+// The value answered owns p and releases it (#own): p is a value MEOS
+// allocated and nothing else frees.
 func DateSetFromPointer(p unsafe.Pointer) *DateSet {
 	if p == nil {
 		return nil
 	}
 	v := &DateSet{}
-	v.ptr = p
+	v.own(p, functions.Free)
 	return v
 }
 
@@ -45,6 +49,7 @@ func DateSetMake(values unsafe.Pointer, count int) (*Set, error) {
 
 // Origins is MEOS dateset_origins.
 func (x *DateSet) Origins(zone string) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.DatesetOrigins(functions.SetFromPointer(x.Pointer()), zone)
 	if _err != nil {
 		return nil, _err
@@ -54,6 +59,7 @@ func (x *DateSet) Origins(zone string) (*Set, error) {
 
 // ToTstzset is MEOS dateset_to_tstzset.
 func (x *DateSet) ToTstzset() (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.DatesetToTstzset(functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -63,6 +69,7 @@ func (x *DateSet) ToTstzset() (*Set, error) {
 
 // EndValue is MEOS dateset_end_value.
 func (x *DateSet) EndValue() (int32, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.DatesetEndValue(functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -72,6 +79,7 @@ func (x *DateSet) EndValue() (int32, error) {
 
 // StartValue is MEOS dateset_start_value.
 func (x *DateSet) StartValue() (int32, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.DatesetStartValue(functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -81,6 +89,7 @@ func (x *DateSet) StartValue() (int32, error) {
 
 // ValueN is MEOS dateset_value_n.
 func (x *DateSet) ValueN(n int) (int32, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.DatesetValueN(functions.SetFromPointer(x.Pointer()), n)
 	if _err != nil {
 		return 0, false, _err
@@ -93,6 +102,7 @@ func (x *DateSet) ValueN(n int) (int32, bool, error) {
 
 // Values is MEOS dateset_values.
 func (x *DateSet) Values() ([]int32, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.DatesetValues(functions.SetFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
@@ -104,6 +114,7 @@ func (x *DateSet) Values() ([]int32, error) {
 
 // Scale is MEOS dateset_scale.
 func (x *DateSet) Scale(width int) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.DatesetScale(functions.SetFromPointer(x.Pointer()), width)
 	if _err != nil {
 		return nil, _err
@@ -113,6 +124,7 @@ func (x *DateSet) Scale(width int) (*Set, error) {
 
 // ShiftScale is MEOS dateset_shift_scale.
 func (x *DateSet) ShiftScale(shift int, width int) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.DatesetShiftScale(functions.SetFromPointer(x.Pointer()), shift, width)
 	if _err != nil {
 		return nil, _err
@@ -122,6 +134,7 @@ func (x *DateSet) ShiftScale(shift int, width int) (*Set, error) {
 
 // Shift is MEOS dateset_shift.
 func (x *DateSet) Shift(shift int) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.DatesetShift(functions.SetFromPointer(x.Pointer()), shift)
 	if _err != nil {
 		return nil, _err
@@ -144,7 +157,7 @@ func DateSetFromHexWKB(hexwkb string) (*DateSet, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return DateSetFromPointer(r.Pointer()), nil
+	return Cast[DateSet](r), nil
 }
 
 // DateSetFromWKB is the portable fromWKB of MEOS set_from_wkb.
@@ -153,7 +166,7 @@ func DateSetFromWKB(wkb []byte) (*DateSet, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return DateSetFromPointer(r.Pointer()), nil
+	return Cast[DateSet](r), nil
 }
 
 // String is the text MEOS writes this value as, MEOS set_out.
@@ -167,6 +180,7 @@ func (x *DateSet) String() string {
 
 // DateSetOverafter is MEOS overafter_date_set.
 func DateSetOverafter(d int32, s *Set) (bool, error) {
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.OverafterDateSet(d, functions.SetFromPointer(s.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -176,6 +190,7 @@ func DateSetOverafter(d int32, s *Set) (bool, error) {
 
 // DateSetOverbefore is MEOS overbefore_date_set.
 func DateSetOverbefore(d int32, s *Set) (bool, error) {
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.OverbeforeDateSet(d, functions.SetFromPointer(s.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -185,6 +200,7 @@ func DateSetOverbefore(d int32, s *Set) (bool, error) {
 
 // DateSetMinus is MEOS minus_date_set.
 func DateSetMinus(d int32, s *Set) (*Set, error) {
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.MinusDateSet(d, functions.SetFromPointer(s.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -194,6 +210,7 @@ func DateSetMinus(d int32, s *Set) (*Set, error) {
 
 // op_after_set_date is MEOS after_set_date.
 func (x *DateSet) op_after_set_date(d int32) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AfterSetDate(functions.SetFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return false, _err
@@ -208,6 +225,7 @@ func (x *DateSet) After(d int32) (bool, error) {
 
 // op_before_set_date is MEOS before_set_date.
 func (x *DateSet) op_before_set_date(d int32) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.BeforeSetDate(functions.SetFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return false, _err
@@ -222,6 +240,7 @@ func (x *DateSet) Before(d int32) (bool, error) {
 
 // op_contains_set_date is MEOS contains_set_date.
 func (x *DateSet) op_contains_set_date(d int32) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.ContainsSetDate(functions.SetFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return false, _err
@@ -242,6 +261,8 @@ func (x *DateSet) Contains(other any) (bool, error) {
 
 // op_distance_dateset_dateset is MEOS distance_dateset_dateset.
 func (x *DateSet) op_distance_dateset_dateset(s2 *Set) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s2)
 	_r0, _err := functions.DistanceDatesetDateset(functions.SetFromPointer(x.Pointer()), functions.SetFromPointer(s2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -251,6 +272,7 @@ func (x *DateSet) op_distance_dateset_dateset(s2 *Set) (int, error) {
 
 // op_distance_set_date is MEOS distance_set_date.
 func (x *DateSet) op_distance_set_date(d int32) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.DistanceSetDate(functions.SetFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return 0, _err
@@ -271,6 +293,7 @@ func (x *DateSet) Distance(other any) (int, error) {
 
 // op_intersection_set_date is MEOS intersection_set_date.
 func (x *DateSet) op_intersection_set_date(d int32) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.IntersectionSetDate(functions.SetFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return nil, _err
@@ -291,6 +314,7 @@ func (x *DateSet) Intersection(other any) (*Set, error) {
 
 // op_minus_set_date is MEOS minus_set_date.
 func (x *DateSet) op_minus_set_date(d int32) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.MinusSetDate(functions.SetFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return nil, _err
@@ -311,6 +335,7 @@ func (x *DateSet) Minus(other any) (*Set, error) {
 
 // op_overafter_set_date is MEOS overafter_set_date.
 func (x *DateSet) op_overafter_set_date(d int32) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.OverafterSetDate(functions.SetFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return false, _err
@@ -325,6 +350,7 @@ func (x *DateSet) Overafter(d int32) (bool, error) {
 
 // op_overbefore_set_date is MEOS overbefore_set_date.
 func (x *DateSet) op_overbefore_set_date(d int32) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.OverbeforeSetDate(functions.SetFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return false, _err
@@ -339,6 +365,7 @@ func (x *DateSet) Overbefore(d int32) (bool, error) {
 
 // op_after_date_set is MEOS after_date_set.
 func (x *DateSet) op_after_date_set(d int32) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AfterDateSet(d, functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -353,6 +380,7 @@ func (x *DateSet) Rafter(d int32) (bool, error) {
 
 // op_before_date_set is MEOS before_date_set.
 func (x *DateSet) op_before_date_set(d int32) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.BeforeDateSet(d, functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -367,6 +395,7 @@ func (x *DateSet) Rbefore(d int32) (bool, error) {
 
 // op_contained_date_set is MEOS contained_date_set.
 func (x *DateSet) op_contained_date_set(d int32) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.ContainedDateSet(d, functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -381,6 +410,7 @@ func (x *DateSet) Rcontained(d int32) (bool, error) {
 
 // op_intersection_date_set is MEOS intersection_date_set.
 func (x *DateSet) op_intersection_date_set(d int32) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.IntersectionDateSet(d, functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -395,6 +425,7 @@ func (x *DateSet) Rintersection(d int32) (*Set, error) {
 
 // op_minus_date_set is MEOS minus_date_set.
 func (x *DateSet) op_minus_date_set(d int32) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.MinusDateSet(d, functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -409,6 +440,7 @@ func (x *DateSet) Rminus(d int32) (*Set, error) {
 
 // op_overafter_date_set is MEOS overafter_date_set.
 func (x *DateSet) op_overafter_date_set(d int32) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.OverafterDateSet(d, functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -423,6 +455,7 @@ func (x *DateSet) Roverafter(d int32) (bool, error) {
 
 // op_overbefore_date_set is MEOS overbefore_date_set.
 func (x *DateSet) op_overbefore_date_set(d int32) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.OverbeforeDateSet(d, functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -437,6 +470,7 @@ func (x *DateSet) Roverbefore(d int32) (bool, error) {
 
 // op_union_date_set is MEOS union_date_set.
 func (x *DateSet) op_union_date_set(d int32) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.UnionDateSet(d, functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -451,6 +485,7 @@ func (x *DateSet) Runion(d int32) (*Set, error) {
 
 // op_union_set_date is MEOS union_set_date.
 func (x *DateSet) op_union_set_date(d int32) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.UnionSetDate(functions.SetFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return nil, _err

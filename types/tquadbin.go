@@ -5,6 +5,8 @@ package types
 import (
 	"fmt"
 
+	"runtime"
+
 	"unsafe"
 
 	"github.com/MobilityDB/GoMEOS/functions"
@@ -16,12 +18,14 @@ type TQuadbin struct {
 
 // TQuadbinFromPointer wraps a MEOS pointer, answering nil for nil so an
 // absent MEOS result stays absent rather than becoming a live handle.
+// The value answered owns p and releases it (#own): p is a value MEOS
+// allocated and nothing else frees.
 func TQuadbinFromPointer(p unsafe.Pointer) *TQuadbin {
 	if p == nil {
 		return nil
 	}
 	v := &TQuadbin{}
-	v.ptr = p
+	v.own(p, functions.Free)
 	return v
 }
 
@@ -45,6 +49,7 @@ func TQuadbinFromMFJSON(mfjson string) (*Temporal, error) {
 
 // TQuadbinFromBaseTemp is MEOS tquadbin_from_base_temp.
 func TQuadbinFromBaseTemp(value Quadbin, temp *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.TquadbinFromBaseTemp(functions.Quadbin(value), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -54,6 +59,7 @@ func TQuadbinFromBaseTemp(value Quadbin, temp *Temporal) (*Temporal, error) {
 
 // StartValue is MEOS tquadbin_start_value.
 func (x *TQuadbin) StartValue() (Quadbin, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TquadbinStartValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -63,6 +69,7 @@ func (x *TQuadbin) StartValue() (Quadbin, error) {
 
 // EndValue is MEOS tquadbin_end_value.
 func (x *TQuadbin) EndValue() (Quadbin, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TquadbinEndValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -72,6 +79,7 @@ func (x *TQuadbin) EndValue() (Quadbin, error) {
 
 // Value is MEOS tquadbin_value.
 func (x *TQuadbin) Value() (Quadbin, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TquadbinValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -81,6 +89,7 @@ func (x *TQuadbin) Value() (Quadbin, error) {
 
 // ValueN is MEOS tquadbin_value_n.
 func (x *TQuadbin) ValueN(n int) (Quadbin, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TquadbinValueN(functions.TemporalFromPointer(x.Pointer()), n)
 	if _err != nil {
 		return 0, false, _err
@@ -93,6 +102,7 @@ func (x *TQuadbin) ValueN(n int) (Quadbin, bool, error) {
 
 // Values is MEOS tquadbin_values.
 func (x *TQuadbin) Values() ([]uint64, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TquadbinValues(functions.TemporalFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
@@ -104,6 +114,7 @@ func (x *TQuadbin) Values() ([]uint64, error) {
 
 // Unnest is MEOS tquadbin_unnest.
 func (x *TQuadbin) Unnest(values unsafe.Pointer) ([]*SpanSet, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TquadbinUnnest(functions.TemporalFromPointer(x.Pointer()), values, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -119,6 +130,7 @@ func (x *TQuadbin) Unnest(values unsafe.Pointer) ([]*SpanSet, error) {
 
 // ValueAtTimestamptz is MEOS tquadbin_value_at_timestamptz.
 func (x *TQuadbin) ValueAtTimestamptz(t int64, strict bool) (Quadbin, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TquadbinValueAtTimestamptz(functions.TemporalFromPointer(x.Pointer()), t, strict)
 	if _err != nil {
 		return 0, false, _err
@@ -131,6 +143,7 @@ func (x *TQuadbin) ValueAtTimestamptz(t int64, strict bool) (Quadbin, bool, erro
 
 // ToTbigint is MEOS tquadbin_to_tbigint.
 func (x *TQuadbin) ToTbigint() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TquadbinToTbigint(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -140,6 +153,7 @@ func (x *TQuadbin) ToTbigint() (*Temporal, error) {
 
 // ToTgeogpoint is MEOS tquadbin_to_tgeogpoint.
 func (x *TQuadbin) ToTgeogpoint() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TquadbinToTgeogpoint(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -149,6 +163,7 @@ func (x *TQuadbin) ToTgeogpoint() (*Temporal, error) {
 
 // AtValue is MEOS tquadbin_at_value.
 func (x *TQuadbin) AtValue(cell Quadbin) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TquadbinAtValue(functions.TemporalFromPointer(x.Pointer()), functions.Quadbin(cell))
 	if _err != nil {
 		return nil, _err
@@ -158,6 +173,7 @@ func (x *TQuadbin) AtValue(cell Quadbin) (*Temporal, error) {
 
 // MinusValue is MEOS tquadbin_minus_value.
 func (x *TQuadbin) MinusValue(cell Quadbin) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TquadbinMinusValue(functions.TemporalFromPointer(x.Pointer()), functions.Quadbin(cell))
 	if _err != nil {
 		return nil, _err
@@ -167,6 +183,7 @@ func (x *TQuadbin) MinusValue(cell Quadbin) (*Temporal, error) {
 
 // CellToQuadkey is MEOS tquadbin_cell_to_quadkey.
 func (x *TQuadbin) CellToQuadkey() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TquadbinCellToQuadkey(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -176,6 +193,8 @@ func (x *TQuadbin) CellToQuadkey() (*Temporal, error) {
 
 // GridDistance is MEOS tquadbin_grid_distance.
 func (x *TQuadbin) GridDistance(dest *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(dest)
 	_r0, _err := functions.TquadbinGridDistance(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(dest.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -189,7 +208,7 @@ func TQuadbinFromEWKB(wkb []byte) (*TQuadbin, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return TQuadbinFromPointer(r.Pointer()), nil
+	return Cast[TQuadbin](r), nil
 }
 
 // TQuadbinFromEWKT is the portable fromEWKT of MEOS tquadbin_in.
@@ -203,7 +222,7 @@ func TQuadbinFromHexEWKB(hexwkb string) (*TQuadbin, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return TQuadbinFromPointer(r.Pointer()), nil
+	return Cast[TQuadbin](r), nil
 }
 
 // TQuadbinFromHexWKB is the portable fromHexWKB of MEOS temporal_from_hexwkb.
@@ -212,7 +231,7 @@ func TQuadbinFromHexWKB(hexwkb string) (*TQuadbin, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return TQuadbinFromPointer(r.Pointer()), nil
+	return Cast[TQuadbin](r), nil
 }
 
 // TQuadbinFromWKB is the portable fromWKB of MEOS temporal_from_wkb.
@@ -221,7 +240,7 @@ func TQuadbinFromWKB(wkb []byte) (*TQuadbin, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return TQuadbinFromPointer(r.Pointer()), nil
+	return Cast[TQuadbin](r), nil
 }
 
 // String is the text MEOS writes this value as, MEOS temporal_out.
@@ -235,6 +254,7 @@ func (x *TQuadbin) String() string {
 
 // TQuadbinEverEq is MEOS ever_eq_quadbin_tquadbin.
 func TQuadbinEverEq(cell Quadbin, temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.EverEqQuadbinTquadbin(functions.Quadbin(cell), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -244,6 +264,7 @@ func TQuadbinEverEq(cell Quadbin, temp *Temporal) (int, error) {
 
 // TQuadbinEverNe is MEOS ever_ne_quadbin_tquadbin.
 func TQuadbinEverNe(cell Quadbin, temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.EverNeQuadbinTquadbin(functions.Quadbin(cell), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -253,6 +274,7 @@ func TQuadbinEverNe(cell Quadbin, temp *Temporal) (int, error) {
 
 // TQuadbinAlwaysEq is MEOS always_eq_quadbin_tquadbin.
 func TQuadbinAlwaysEq(cell Quadbin, temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.AlwaysEqQuadbinTquadbin(functions.Quadbin(cell), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -262,6 +284,7 @@ func TQuadbinAlwaysEq(cell Quadbin, temp *Temporal) (int, error) {
 
 // TQuadbinAlwaysNe is MEOS always_ne_quadbin_tquadbin.
 func TQuadbinAlwaysNe(cell Quadbin, temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.AlwaysNeQuadbinTquadbin(functions.Quadbin(cell), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -271,6 +294,7 @@ func TQuadbinAlwaysNe(cell Quadbin, temp *Temporal) (int, error) {
 
 // op_always_eq_tquadbin_quadbin is MEOS always_eq_tquadbin_quadbin.
 func (x *TQuadbin) op_always_eq_tquadbin_quadbin(cell Quadbin) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysEqTquadbinQuadbin(functions.TemporalFromPointer(x.Pointer()), functions.Quadbin(cell))
 	if _err != nil {
 		return 0, _err
@@ -280,6 +304,8 @@ func (x *TQuadbin) op_always_eq_tquadbin_quadbin(cell Quadbin) (int, error) {
 
 // op_always_eq_tquadbin_tquadbin is MEOS always_eq_tquadbin_tquadbin.
 func (x *TQuadbin) op_always_eq_tquadbin_tquadbin(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.AlwaysEqTquadbinTquadbin(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -300,6 +326,7 @@ func (x *TQuadbin) AlwaysEq(other any) (int, error) {
 
 // op_always_ne_tquadbin_quadbin is MEOS always_ne_tquadbin_quadbin.
 func (x *TQuadbin) op_always_ne_tquadbin_quadbin(cell Quadbin) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysNeTquadbinQuadbin(functions.TemporalFromPointer(x.Pointer()), functions.Quadbin(cell))
 	if _err != nil {
 		return 0, _err
@@ -309,6 +336,8 @@ func (x *TQuadbin) op_always_ne_tquadbin_quadbin(cell Quadbin) (int, error) {
 
 // op_always_ne_tquadbin_tquadbin is MEOS always_ne_tquadbin_tquadbin.
 func (x *TQuadbin) op_always_ne_tquadbin_tquadbin(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.AlwaysNeTquadbinTquadbin(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -329,6 +358,8 @@ func (x *TQuadbin) AlwaysNe(other any) (int, error) {
 
 // op_always_overlaps_tcellindex_stbox is MEOS always_overlaps_tcellindex_stbox.
 func (x *TQuadbin) op_always_overlaps_tcellindex_stbox(box *STBox) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box)
 	_r0, _err := functions.AlwaysOverlapsTcellindexSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -349,6 +380,8 @@ func (x *TQuadbin) AlwaysOverlaps(other any) (int, error) {
 
 // op_ever_eq_tquadbin_quadbinset is MEOS ever_eq_tquadbin_quadbinset.
 func (x *TQuadbin) op_ever_eq_tquadbin_quadbinset(cells *Set) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(cells)
 	_r0, _err := functions.EverEqTquadbinQuadbinset(functions.TemporalFromPointer(x.Pointer()), functions.SetFromPointer(cells.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -358,6 +391,7 @@ func (x *TQuadbin) op_ever_eq_tquadbin_quadbinset(cells *Set) (int, error) {
 
 // op_ever_eq_tquadbin_quadbin is MEOS ever_eq_tquadbin_quadbin.
 func (x *TQuadbin) op_ever_eq_tquadbin_quadbin(cell Quadbin) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverEqTquadbinQuadbin(functions.TemporalFromPointer(x.Pointer()), functions.Quadbin(cell))
 	if _err != nil {
 		return 0, _err
@@ -367,6 +401,8 @@ func (x *TQuadbin) op_ever_eq_tquadbin_quadbin(cell Quadbin) (int, error) {
 
 // op_ever_eq_tquadbin_tquadbin is MEOS ever_eq_tquadbin_tquadbin.
 func (x *TQuadbin) op_ever_eq_tquadbin_tquadbin(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.EverEqTquadbinTquadbin(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -389,6 +425,7 @@ func (x *TQuadbin) EverEq(other any) (int, error) {
 
 // op_ever_ne_tquadbin_quadbin is MEOS ever_ne_tquadbin_quadbin.
 func (x *TQuadbin) op_ever_ne_tquadbin_quadbin(cell Quadbin) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverNeTquadbinQuadbin(functions.TemporalFromPointer(x.Pointer()), functions.Quadbin(cell))
 	if _err != nil {
 		return 0, _err
@@ -398,6 +435,8 @@ func (x *TQuadbin) op_ever_ne_tquadbin_quadbin(cell Quadbin) (int, error) {
 
 // op_ever_ne_tquadbin_tquadbin is MEOS ever_ne_tquadbin_tquadbin.
 func (x *TQuadbin) op_ever_ne_tquadbin_tquadbin(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.EverNeTquadbinTquadbin(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -418,6 +457,8 @@ func (x *TQuadbin) EverNe(other any) (int, error) {
 
 // op_ever_overlaps_tcellindex_stbox is MEOS ever_overlaps_tcellindex_stbox.
 func (x *TQuadbin) op_ever_overlaps_tcellindex_stbox(box *STBox) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box)
 	_r0, _err := functions.EverOverlapsTcellindexSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -438,6 +479,7 @@ func (x *TQuadbin) EverOverlaps(other any) (int, error) {
 
 // op_always_eq_quadbin_tquadbin is MEOS always_eq_quadbin_tquadbin.
 func (x *TQuadbin) op_always_eq_quadbin_tquadbin(cell Quadbin) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysEqQuadbinTquadbin(functions.Quadbin(cell), functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -452,6 +494,7 @@ func (x *TQuadbin) RalwaysEq(cell Quadbin) (int, error) {
 
 // op_always_ne_quadbin_tquadbin is MEOS always_ne_quadbin_tquadbin.
 func (x *TQuadbin) op_always_ne_quadbin_tquadbin(cell Quadbin) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysNeQuadbinTquadbin(functions.Quadbin(cell), functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -466,6 +509,7 @@ func (x *TQuadbin) RalwaysNe(cell Quadbin) (int, error) {
 
 // op_ever_eq_quadbin_tquadbin is MEOS ever_eq_quadbin_tquadbin.
 func (x *TQuadbin) op_ever_eq_quadbin_tquadbin(cell Quadbin) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverEqQuadbinTquadbin(functions.Quadbin(cell), functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -480,6 +524,7 @@ func (x *TQuadbin) ReverEq(cell Quadbin) (int, error) {
 
 // op_ever_ne_quadbin_tquadbin is MEOS ever_ne_quadbin_tquadbin.
 func (x *TQuadbin) op_ever_ne_quadbin_tquadbin(cell Quadbin) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverNeQuadbinTquadbin(functions.Quadbin(cell), functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -494,6 +539,7 @@ func (x *TQuadbin) ReverNe(cell Quadbin) (int, error) {
 
 // op_teq_quadbin_tquadbin is MEOS teq_quadbin_tquadbin.
 func (x *TQuadbin) op_teq_quadbin_tquadbin(cell Quadbin) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TeqQuadbinTquadbin(functions.Quadbin(cell), functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -508,6 +554,7 @@ func (x *TQuadbin) Rteq(cell Quadbin) (*Temporal, error) {
 
 // op_tne_quadbin_tquadbin is MEOS tne_quadbin_tquadbin.
 func (x *TQuadbin) op_tne_quadbin_tquadbin(cell Quadbin) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TneQuadbinTquadbin(functions.Quadbin(cell), functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -522,6 +569,7 @@ func (x *TQuadbin) Rtne(cell Quadbin) (*Temporal, error) {
 
 // op_teq_tquadbin_quadbin is MEOS teq_tquadbin_quadbin.
 func (x *TQuadbin) op_teq_tquadbin_quadbin(cell Quadbin) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TeqTquadbinQuadbin(functions.TemporalFromPointer(x.Pointer()), functions.Quadbin(cell))
 	if _err != nil {
 		return nil, _err
@@ -531,6 +579,8 @@ func (x *TQuadbin) op_teq_tquadbin_quadbin(cell Quadbin) (*Temporal, error) {
 
 // op_teq_tquadbin_tquadbin is MEOS teq_tquadbin_tquadbin.
 func (x *TQuadbin) op_teq_tquadbin_tquadbin(temp2 *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.TeqTquadbinTquadbin(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -551,6 +601,7 @@ func (x *TQuadbin) Teq(other any) (*Temporal, error) {
 
 // op_tne_tquadbin_quadbin is MEOS tne_tquadbin_quadbin.
 func (x *TQuadbin) op_tne_tquadbin_quadbin(cell Quadbin) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TneTquadbinQuadbin(functions.TemporalFromPointer(x.Pointer()), functions.Quadbin(cell))
 	if _err != nil {
 		return nil, _err
@@ -560,6 +611,8 @@ func (x *TQuadbin) op_tne_tquadbin_quadbin(cell Quadbin) (*Temporal, error) {
 
 // op_tne_tquadbin_tquadbin is MEOS tne_tquadbin_tquadbin.
 func (x *TQuadbin) op_tne_tquadbin_tquadbin(temp2 *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.TneTquadbinTquadbin(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -580,6 +633,7 @@ func (x *TQuadbin) Tne(other any) (*Temporal, error) {
 
 // TQuadbinTCount is the aggregate tCount: MEOS temporal_tcount_transfn over the values, then temporal_tagg_finalfn.
 func TQuadbinTCount(values []*TQuadbin) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TemporalTcountTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
@@ -597,6 +651,8 @@ func TQuadbinTCount(values []*TQuadbin) (*Temporal, error) {
 
 // TQuadbinWCount is the aggregate wCount: MEOS temporal_wcount_transfn over the values, then temporal_tagg_finalfn.
 func TQuadbinWCount(values []*TQuadbin, interv *functions.Interval) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
+	defer runtime.KeepAlive(interv)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TemporalWcountTransfn(_state, functions.TemporalFromPointer(_v.Pointer()), interv)
@@ -614,6 +670,7 @@ func TQuadbinWCount(values []*TQuadbin, interv *functions.Interval) (*Temporal, 
 
 // TQuadbinMergeAgg is the aggregate mergeAgg: MEOS temporal_merge_transfn over the values, then temporal_tagg_finalfn.
 func TQuadbinMergeAgg(values []*TQuadbin) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TemporalMergeTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
@@ -631,6 +688,8 @@ func TQuadbinMergeAgg(values []*TQuadbin) (*Temporal, error) {
 
 // TQuadbinAppendInstantAgg is the aggregate appendInstantAgg: MEOS temporal_app_tinst_transfn over the values, then temporal_append_finalfn.
 func TQuadbinAppendInstantAgg(values []*TQuadbin, interp string, maxdist float64, maxt *functions.Interval) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
+	defer runtime.KeepAlive(maxt)
 	_state := &functions.Temporal{}
 	_e_interp, _err := functions.InterptypeFromString(interp)
 	if _err != nil {
@@ -652,6 +711,7 @@ func TQuadbinAppendInstantAgg(values []*TQuadbin, interp string, maxdist float64
 
 // TQuadbinAppendSequenceAgg is the aggregate appendSequenceAgg: MEOS temporal_app_tseq_transfn over the values, then temporal_append_finalfn.
 func TQuadbinAppendSequenceAgg(values []*TQuadbin) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.Temporal{}
 	for _, _v := range values {
 		_s, _err := functions.TemporalAppTseqTransfn(_state, functions.TSequenceFromPointer(_v.Pointer()))

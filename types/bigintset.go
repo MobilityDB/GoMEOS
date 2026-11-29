@@ -5,6 +5,8 @@ package types
 import (
 	"fmt"
 
+	"runtime"
+
 	"unsafe"
 
 	"github.com/MobilityDB/GoMEOS/functions"
@@ -16,12 +18,14 @@ type BigIntSet struct {
 
 // BigIntSetFromPointer wraps a MEOS pointer, answering nil for nil so an
 // absent MEOS result stays absent rather than becoming a live handle.
+// The value answered owns p and releases it (#own): p is a value MEOS
+// allocated and nothing else frees.
 func BigIntSetFromPointer(p unsafe.Pointer) *BigIntSet {
 	if p == nil {
 		return nil
 	}
 	v := &BigIntSet{}
-	v.ptr = p
+	v.own(p, functions.Free)
 	return v
 }
 
@@ -45,6 +49,7 @@ func BigIntSetMake(values unsafe.Pointer, count int) (*Set, error) {
 
 // EndValue is MEOS bigintset_end_value.
 func (x *BigIntSet) EndValue() (int64, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.BigintsetEndValue(functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -54,6 +59,7 @@ func (x *BigIntSet) EndValue() (int64, error) {
 
 // StartValue is MEOS bigintset_start_value.
 func (x *BigIntSet) StartValue() (int64, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.BigintsetStartValue(functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -63,6 +69,7 @@ func (x *BigIntSet) StartValue() (int64, error) {
 
 // ValueN is MEOS bigintset_value_n.
 func (x *BigIntSet) ValueN(n int) (int64, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.BigintsetValueN(functions.SetFromPointer(x.Pointer()), n)
 	if _err != nil {
 		return 0, false, _err
@@ -75,6 +82,7 @@ func (x *BigIntSet) ValueN(n int) (int64, bool, error) {
 
 // Values is MEOS bigintset_values.
 func (x *BigIntSet) Values() ([]int64, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.BigintsetValues(functions.SetFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
@@ -86,6 +94,7 @@ func (x *BigIntSet) Values() ([]int64, error) {
 
 // Scale is MEOS bigintset_scale.
 func (x *BigIntSet) Scale(width int64) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.BigintsetScale(functions.SetFromPointer(x.Pointer()), width)
 	if _err != nil {
 		return nil, _err
@@ -95,6 +104,7 @@ func (x *BigIntSet) Scale(width int64) (*Set, error) {
 
 // ShiftScale is MEOS bigintset_shift_scale.
 func (x *BigIntSet) ShiftScale(shift int64, width int64) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.BigintsetShiftScale(functions.SetFromPointer(x.Pointer()), shift, width)
 	if _err != nil {
 		return nil, _err
@@ -104,6 +114,7 @@ func (x *BigIntSet) ShiftScale(shift int64, width int64) (*Set, error) {
 
 // Shift is MEOS bigintset_shift.
 func (x *BigIntSet) Shift(shift int64) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.BigintsetShift(functions.SetFromPointer(x.Pointer()), shift)
 	if _err != nil {
 		return nil, _err
@@ -126,7 +137,7 @@ func BigIntSetFromHexWKB(hexwkb string) (*BigIntSet, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return BigIntSetFromPointer(r.Pointer()), nil
+	return Cast[BigIntSet](r), nil
 }
 
 // BigIntSetFromWKB is the portable fromWKB of MEOS set_from_wkb.
@@ -135,7 +146,7 @@ func BigIntSetFromWKB(wkb []byte) (*BigIntSet, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return BigIntSetFromPointer(r.Pointer()), nil
+	return Cast[BigIntSet](r), nil
 }
 
 // String is the text MEOS writes this value as, MEOS set_out.
@@ -149,6 +160,7 @@ func (x *BigIntSet) String() string {
 
 // BigIntSetOverleft is MEOS overleft_bigint_set.
 func BigIntSetOverleft(i int64, s *Set) (bool, error) {
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.OverleftBigintSet(i, functions.SetFromPointer(s.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -158,6 +170,7 @@ func BigIntSetOverleft(i int64, s *Set) (bool, error) {
 
 // BigIntSetOverright is MEOS overright_bigint_set.
 func BigIntSetOverright(i int64, s *Set) (bool, error) {
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.OverrightBigintSet(i, functions.SetFromPointer(s.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -167,6 +180,7 @@ func BigIntSetOverright(i int64, s *Set) (bool, error) {
 
 // BigIntSetMinus is MEOS minus_bigint_set.
 func BigIntSetMinus(i int64, s *Set) (*Set, error) {
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.MinusBigintSet(i, functions.SetFromPointer(s.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -176,6 +190,8 @@ func BigIntSetMinus(i int64, s *Set) (*Set, error) {
 
 // op_contained_rid_bigintset_tnpoint is MEOS contained_rid_bigintset_tnpoint.
 func (x *BigIntSet) op_contained_rid_bigintset_tnpoint(temp *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.ContainedRidBigintsetTnpoint(functions.SetFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -190,6 +206,7 @@ func (x *BigIntSet) ContainedRid(temp *Temporal) (bool, error) {
 
 // op_contains_set_bigint is MEOS contains_set_bigint.
 func (x *BigIntSet) op_contains_set_bigint(i int64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.ContainsSetBigint(functions.SetFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return false, _err
@@ -210,6 +227,8 @@ func (x *BigIntSet) Contains(other any) (bool, error) {
 
 // op_contains_rid_bigintset_tnpoint is MEOS contains_rid_bigintset_tnpoint.
 func (x *BigIntSet) op_contains_rid_bigintset_tnpoint(temp *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.ContainsRidBigintsetTnpoint(functions.SetFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -224,6 +243,8 @@ func (x *BigIntSet) ContainsRid(temp *Temporal) (bool, error) {
 
 // op_distance_bigintset_bigintset is MEOS distance_bigintset_bigintset.
 func (x *BigIntSet) op_distance_bigintset_bigintset(s2 *Set) (int64, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s2)
 	_r0, _err := functions.DistanceBigintsetBigintset(functions.SetFromPointer(x.Pointer()), functions.SetFromPointer(s2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -233,6 +254,7 @@ func (x *BigIntSet) op_distance_bigintset_bigintset(s2 *Set) (int64, error) {
 
 // op_distance_set_bigint is MEOS distance_set_bigint.
 func (x *BigIntSet) op_distance_set_bigint(i int64) (int64, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.DistanceSetBigint(functions.SetFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return 0, _err
@@ -253,6 +275,7 @@ func (x *BigIntSet) Distance(other any) (int64, error) {
 
 // op_intersection_set_bigint is MEOS intersection_set_bigint.
 func (x *BigIntSet) op_intersection_set_bigint(i int64) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.IntersectionSetBigint(functions.SetFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return nil, _err
@@ -273,6 +296,7 @@ func (x *BigIntSet) Intersection(other any) (*Set, error) {
 
 // op_left_set_bigint is MEOS left_set_bigint.
 func (x *BigIntSet) op_left_set_bigint(i int64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.LeftSetBigint(functions.SetFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return false, _err
@@ -293,6 +317,7 @@ func (x *BigIntSet) Left(other any) (bool, error) {
 
 // op_minus_set_bigint is MEOS minus_set_bigint.
 func (x *BigIntSet) op_minus_set_bigint(i int64) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.MinusSetBigint(functions.SetFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return nil, _err
@@ -313,6 +338,8 @@ func (x *BigIntSet) Minus(other any) (*Set, error) {
 
 // op_overlaps_rid_bigintset_tnpoint is MEOS overlaps_rid_bigintset_tnpoint.
 func (x *BigIntSet) op_overlaps_rid_bigintset_tnpoint(temp *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.OverlapsRidBigintsetTnpoint(functions.SetFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -327,6 +354,7 @@ func (x *BigIntSet) OverlapsRid(temp *Temporal) (bool, error) {
 
 // op_overleft_set_bigint is MEOS overleft_set_bigint.
 func (x *BigIntSet) op_overleft_set_bigint(i int64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.OverleftSetBigint(functions.SetFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return false, _err
@@ -347,6 +375,7 @@ func (x *BigIntSet) Overleft(other any) (bool, error) {
 
 // op_overright_set_bigint is MEOS overright_set_bigint.
 func (x *BigIntSet) op_overright_set_bigint(i int64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.OverrightSetBigint(functions.SetFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return false, _err
@@ -367,6 +396,7 @@ func (x *BigIntSet) Overright(other any) (bool, error) {
 
 // op_contained_bigint_set is MEOS contained_bigint_set.
 func (x *BigIntSet) op_contained_bigint_set(i int64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.ContainedBigintSet(i, functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -381,6 +411,7 @@ func (x *BigIntSet) Rcontained(i int64) (bool, error) {
 
 // op_right_set_bigint is MEOS right_set_bigint.
 func (x *BigIntSet) op_right_set_bigint(i int64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.RightSetBigint(functions.SetFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return false, _err
@@ -401,6 +432,7 @@ func (x *BigIntSet) Right(other any) (bool, error) {
 
 // op_intersection_bigint_set is MEOS intersection_bigint_set.
 func (x *BigIntSet) op_intersection_bigint_set(i int64) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.IntersectionBigintSet(i, functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -415,6 +447,7 @@ func (x *BigIntSet) Rintersection(i int64) (*Set, error) {
 
 // op_left_bigint_set is MEOS left_bigint_set.
 func (x *BigIntSet) op_left_bigint_set(i int64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.LeftBigintSet(i, functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -429,6 +462,7 @@ func (x *BigIntSet) Rleft(i int64) (bool, error) {
 
 // op_minus_bigint_set is MEOS minus_bigint_set.
 func (x *BigIntSet) op_minus_bigint_set(i int64) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.MinusBigintSet(i, functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -443,6 +477,7 @@ func (x *BigIntSet) Rminus(i int64) (*Set, error) {
 
 // op_overleft_bigint_set is MEOS overleft_bigint_set.
 func (x *BigIntSet) op_overleft_bigint_set(i int64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.OverleftBigintSet(i, functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -457,6 +492,7 @@ func (x *BigIntSet) Roverleft(i int64) (bool, error) {
 
 // op_overright_bigint_set is MEOS overright_bigint_set.
 func (x *BigIntSet) op_overright_bigint_set(i int64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.OverrightBigintSet(i, functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -471,6 +507,7 @@ func (x *BigIntSet) Roverright(i int64) (bool, error) {
 
 // op_right_bigint_set is MEOS right_bigint_set.
 func (x *BigIntSet) op_right_bigint_set(i int64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.RightBigintSet(i, functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -485,6 +522,7 @@ func (x *BigIntSet) Rright(i int64) (bool, error) {
 
 // op_union_bigint_set is MEOS union_bigint_set.
 func (x *BigIntSet) op_union_bigint_set(i int64) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.UnionBigintSet(i, functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -499,6 +537,8 @@ func (x *BigIntSet) Runion(i int64) (*Set, error) {
 
 // op_same_rid_bigintset_tnpoint is MEOS same_rid_bigintset_tnpoint.
 func (x *BigIntSet) op_same_rid_bigintset_tnpoint(temp *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.SameRidBigintsetTnpoint(functions.SetFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -513,6 +553,7 @@ func (x *BigIntSet) SameRid(temp *Temporal) (bool, error) {
 
 // op_union_set_bigint is MEOS union_set_bigint.
 func (x *BigIntSet) op_union_set_bigint(i int64) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.UnionSetBigint(functions.SetFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return nil, _err

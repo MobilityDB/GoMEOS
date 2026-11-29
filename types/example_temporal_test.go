@@ -98,7 +98,7 @@ func ExampleTBoxMake_nil() {
 func ExampleTemporal_AppendTinstant_nil() {
 	seq, _ := types.TFloatFromText("[1@2022-10-01, 2@2022-10-02]")
 	inst, _ := types.TFloatFromText("5@2022-10-03")
-	appended, _ := seq.AppendTinstant(&inst.Temporal, "linear", 0, nil, false)
+	appended, _ := seq.AppendTinstant(&inst.Temporal, "linear", 0, nil)
 	n, _ := appended.NumInstants()
 	fmt.Println(n)
 	// Output:
@@ -110,7 +110,7 @@ func ExampleTemporal_AppendTinstant_nil() {
 // instant is its start.
 func ExampleTFloatInst_Timestamptz() {
 	t, _ := types.TFloatFromText("1.5@2020-01-01")
-	inst := types.TFloatInstFromPointer(t.Pointer())
+	inst := types.Cast[types.TFloatInst](t)
 	ts, _ := inst.Timestamptz()
 	start, _ := t.StartTimestamptz()
 	fmt.Println(ts == start)

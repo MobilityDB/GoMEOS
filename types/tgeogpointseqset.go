@@ -4,6 +4,8 @@ package types
 
 import (
 	"unsafe"
+
+	"github.com/MobilityDB/GoMEOS/functions"
 )
 
 type TGeogPointSeqSet struct {
@@ -12,11 +14,13 @@ type TGeogPointSeqSet struct {
 
 // TGeogPointSeqSetFromPointer wraps a MEOS pointer, answering nil for nil so an
 // absent MEOS result stays absent rather than becoming a live handle.
+// The value answered owns p and releases it (#own): p is a value MEOS
+// allocated and nothing else frees.
 func TGeogPointSeqSetFromPointer(p unsafe.Pointer) *TGeogPointSeqSet {
 	if p == nil {
 		return nil
 	}
 	v := &TGeogPointSeqSet{}
-	v.ptr = p
+	v.own(p, functions.Free)
 	return v
 }

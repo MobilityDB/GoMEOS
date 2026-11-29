@@ -5,6 +5,8 @@ package types
 import (
 	"fmt"
 
+	"runtime"
+
 	"unsafe"
 
 	"github.com/MobilityDB/GoMEOS/functions"
@@ -16,12 +18,14 @@ type TCBuffer struct {
 
 // TCBufferFromPointer wraps a MEOS pointer, answering nil for nil so an
 // absent MEOS result stays absent rather than becoming a live handle.
+// The value answered owns p and releases it (#own): p is a value MEOS
+// allocated and nothing else frees.
 func TCBufferFromPointer(p unsafe.Pointer) *TCBuffer {
 	if p == nil {
 		return nil
 	}
 	v := &TCBuffer{}
-	v.ptr = p
+	v.own(p, functions.Free)
 	return v
 }
 
@@ -45,6 +49,8 @@ func TCBufferFromMFJSON(mfjson string) (*Temporal, error) {
 
 // Make is MEOS tcbuffer_make.
 func (x *TCBuffer) Make(tfloat *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(tfloat)
 	_r0, _err := functions.TcbufferMake(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(tfloat.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -54,6 +60,8 @@ func (x *TCBuffer) Make(tfloat *Temporal) (*Temporal, error) {
 
 // TCBufferFromBaseTemp is MEOS tcbuffer_from_base_temp.
 func TCBufferFromBaseTemp(cb *CBuffer, temp *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(cb)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.TcbufferFromBaseTemp(functions.CbufferFromPointer(cb.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -63,6 +71,7 @@ func TCBufferFromBaseTemp(cb *CBuffer, temp *Temporal) (*Temporal, error) {
 
 // EndValue is MEOS tcbuffer_end_value.
 func (x *TCBuffer) EndValue() (*CBuffer, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TcbufferEndValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -72,6 +81,7 @@ func (x *TCBuffer) EndValue() (*CBuffer, error) {
 
 // Points is MEOS tcbuffer_points.
 func (x *TCBuffer) Points() (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TcbufferPoints(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -81,6 +91,7 @@ func (x *TCBuffer) Points() (*Set, error) {
 
 // Radius is MEOS tcbuffer_radius.
 func (x *TCBuffer) Radius() (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TcbufferRadius(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -90,6 +101,7 @@ func (x *TCBuffer) Radius() (*Set, error) {
 
 // SpaceTimeVolume is MEOS tcbuffer_space_time_volume.
 func (x *TCBuffer) SpaceTimeVolume() (float64, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TcbufferSpaceTimeVolume(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -99,6 +111,7 @@ func (x *TCBuffer) SpaceTimeVolume() (float64, error) {
 
 // TraversedArea is MEOS tcbuffer_traversed_area.
 func (x *TCBuffer) TraversedArea(unary_union bool) (*Geo, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TcbufferTraversedArea(functions.TemporalFromPointer(x.Pointer()), unary_union)
 	if _err != nil {
 		return nil, _err
@@ -108,6 +121,7 @@ func (x *TCBuffer) TraversedArea(unary_union bool) (*Geo, error) {
 
 // ConvexHull is MEOS tcbuffer_convex_hull.
 func (x *TCBuffer) ConvexHull() (*Geo, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TcbufferConvexHull(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -117,6 +131,7 @@ func (x *TCBuffer) ConvexHull() (*Geo, error) {
 
 // StartValue is MEOS tcbuffer_start_value.
 func (x *TCBuffer) StartValue() (*CBuffer, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TcbufferStartValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -126,6 +141,7 @@ func (x *TCBuffer) StartValue() (*CBuffer, error) {
 
 // Value is MEOS tcbuffer_value.
 func (x *TCBuffer) Value() (*CBuffer, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TcbufferValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -135,6 +151,7 @@ func (x *TCBuffer) Value() (*CBuffer, error) {
 
 // ValueAtTimestamptz is MEOS tcbuffer_value_at_timestamptz.
 func (x *TCBuffer) ValueAtTimestamptz(t int64, strict bool) (*CBuffer, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TcbufferValueAtTimestamptz(functions.TemporalFromPointer(x.Pointer()), t, strict)
 	if _err != nil {
 		return nil, false, _err
@@ -147,6 +164,7 @@ func (x *TCBuffer) ValueAtTimestamptz(t int64, strict bool) (*CBuffer, bool, err
 
 // ValueN is MEOS tcbuffer_value_n.
 func (x *TCBuffer) ValueN(n int) (*CBuffer, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TcbufferValueN(functions.TemporalFromPointer(x.Pointer()), n)
 	if _err != nil {
 		return nil, false, _err
@@ -159,6 +177,7 @@ func (x *TCBuffer) ValueN(n int) (*CBuffer, bool, error) {
 
 // Values is MEOS tcbuffer_values.
 func (x *TCBuffer) Values() ([]*CBuffer, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TcbufferValues(functions.TemporalFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
@@ -174,6 +193,7 @@ func (x *TCBuffer) Values() ([]*CBuffer, error) {
 
 // Unnest is MEOS tcbuffer_unnest.
 func (x *TCBuffer) Unnest(values unsafe.Pointer) ([]*SpanSet, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TcbufferUnnest(functions.TemporalFromPointer(x.Pointer()), values, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -189,6 +209,7 @@ func (x *TCBuffer) Unnest(values unsafe.Pointer) ([]*SpanSet, error) {
 
 // ToTfloat is MEOS tcbuffer_to_tfloat.
 func (x *TCBuffer) ToTfloat() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TcbufferToTfloat(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -198,6 +219,7 @@ func (x *TCBuffer) ToTfloat() (*Temporal, error) {
 
 // ToTgeompoint is MEOS tcbuffer_to_tgeompoint.
 func (x *TCBuffer) ToTgeompoint() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TcbufferToTgeompoint(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -207,6 +229,7 @@ func (x *TCBuffer) ToTgeompoint() (*Temporal, error) {
 
 // ToTgeogpoint is MEOS tcbuffer_to_tgeogpoint.
 func (x *TCBuffer) ToTgeogpoint() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TcbufferToTgeogpoint(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -216,6 +239,7 @@ func (x *TCBuffer) ToTgeogpoint() (*Temporal, error) {
 
 // Expand is MEOS tcbuffer_expand.
 func (x *TCBuffer) Expand(dist float64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TcbufferExpand(functions.TemporalFromPointer(x.Pointer()), dist)
 	if _err != nil {
 		return nil, _err
@@ -225,6 +249,7 @@ func (x *TCBuffer) Expand(dist float64) (*Temporal, error) {
 
 // Rotate is MEOS tcbuffer_rotate.
 func (x *TCBuffer) Rotate(angle float64, x0 float64, y0 float64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TcbufferRotate(functions.TemporalFromPointer(x.Pointer()), angle, x0, y0)
 	if _err != nil {
 		return nil, _err
@@ -234,6 +259,7 @@ func (x *TCBuffer) Rotate(angle float64, x0 float64, y0 float64) (*Temporal, err
 
 // RotateZ is MEOS tcbuffer_rotate_z.
 func (x *TCBuffer) RotateZ(angle float64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TcbufferRotateZ(functions.TemporalFromPointer(x.Pointer()), angle)
 	if _err != nil {
 		return nil, _err
@@ -243,6 +269,7 @@ func (x *TCBuffer) RotateZ(angle float64) (*Temporal, error) {
 
 // Translate is MEOS tcbuffer_translate.
 func (x *TCBuffer) Translate(deltax float64, deltay float64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TcbufferTranslate(functions.TemporalFromPointer(x.Pointer()), deltax, deltay)
 	if _err != nil {
 		return nil, _err
@@ -252,6 +279,8 @@ func (x *TCBuffer) Translate(deltax float64, deltay float64) (*Temporal, error) 
 
 // AtCbuffer is MEOS tcbuffer_at_cbuffer.
 func (x *TCBuffer) AtCbuffer(cb *CBuffer) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(cb)
 	_r0, _err := functions.TcbufferAtCbuffer(functions.TemporalFromPointer(x.Pointer()), functions.CbufferFromPointer(cb.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -261,6 +290,8 @@ func (x *TCBuffer) AtCbuffer(cb *CBuffer) (*Temporal, error) {
 
 // AtGeom is MEOS tcbuffer_at_geom.
 func (x *TCBuffer) AtGeom(gs *Geo) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.TcbufferAtGeom(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -270,6 +301,8 @@ func (x *TCBuffer) AtGeom(gs *Geo) (*Temporal, error) {
 
 // AtStbox is MEOS tcbuffer_at_stbox.
 func (x *TCBuffer) AtStbox(box *STBox, border_inc bool) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box)
 	_r0, _err := functions.TcbufferAtSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()), border_inc)
 	if _err != nil {
 		return nil, _err
@@ -279,6 +312,8 @@ func (x *TCBuffer) AtStbox(box *STBox, border_inc bool) (*Temporal, error) {
 
 // MinusCbuffer is MEOS tcbuffer_minus_cbuffer.
 func (x *TCBuffer) MinusCbuffer(cb *CBuffer) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(cb)
 	_r0, _err := functions.TcbufferMinusCbuffer(functions.TemporalFromPointer(x.Pointer()), functions.CbufferFromPointer(cb.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -288,6 +323,8 @@ func (x *TCBuffer) MinusCbuffer(cb *CBuffer) (*Temporal, error) {
 
 // MinusGeom is MEOS tcbuffer_minus_geom.
 func (x *TCBuffer) MinusGeom(gs *Geo) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.TcbufferMinusGeom(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -297,6 +334,8 @@ func (x *TCBuffer) MinusGeom(gs *Geo) (*Temporal, error) {
 
 // MinusStbox is MEOS tcbuffer_minus_stbox.
 func (x *TCBuffer) MinusStbox(box *STBox, border_inc bool) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box)
 	_r0, _err := functions.TcbufferMinusSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()), border_inc)
 	if _err != nil {
 		return nil, _err
@@ -310,7 +349,7 @@ func TCBufferFromEWKB(wkb []byte) (*TCBuffer, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return TCBufferFromPointer(r.Pointer()), nil
+	return Cast[TCBuffer](r), nil
 }
 
 // TCBufferFromEWKT is the portable fromEWKT of MEOS tcbuffer_in.
@@ -324,7 +363,7 @@ func TCBufferFromHexEWKB(hexwkb string) (*TCBuffer, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return TCBufferFromPointer(r.Pointer()), nil
+	return Cast[TCBuffer](r), nil
 }
 
 // TCBufferFromHexWKB is the portable fromHexWKB of MEOS temporal_from_hexwkb.
@@ -333,7 +372,7 @@ func TCBufferFromHexWKB(hexwkb string) (*TCBuffer, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return TCBufferFromPointer(r.Pointer()), nil
+	return Cast[TCBuffer](r), nil
 }
 
 // TCBufferFromWKB is the portable fromWKB of MEOS temporal_from_wkb.
@@ -342,7 +381,7 @@ func TCBufferFromWKB(wkb []byte) (*TCBuffer, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return TCBufferFromPointer(r.Pointer()), nil
+	return Cast[TCBuffer](r), nil
 }
 
 // String is the text MEOS writes this value as, MEOS tspatial_as_text.
@@ -356,6 +395,8 @@ func (x *TCBuffer) String() string {
 
 // op_acontains_tcbuffer_cbuffer is MEOS acontains_tcbuffer_cbuffer.
 func (x *TCBuffer) op_acontains_tcbuffer_cbuffer(cb *CBuffer) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(cb)
 	_r0, _err := functions.AcontainsTcbufferCbuffer(functions.TemporalFromPointer(x.Pointer()), functions.CbufferFromPointer(cb.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -365,6 +406,8 @@ func (x *TCBuffer) op_acontains_tcbuffer_cbuffer(cb *CBuffer) (int, error) {
 
 // op_acontains_tcbuffer_geo is MEOS acontains_tcbuffer_geo.
 func (x *TCBuffer) op_acontains_tcbuffer_geo(gs *Geo) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.AcontainsTcbufferGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -374,6 +417,8 @@ func (x *TCBuffer) op_acontains_tcbuffer_geo(gs *Geo) (int, error) {
 
 // op_acontains_tcbuffer_tcbuffer is MEOS acontains_tcbuffer_tcbuffer.
 func (x *TCBuffer) op_acontains_tcbuffer_tcbuffer(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.AcontainsTcbufferTcbuffer(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -396,6 +441,8 @@ func (x *TCBuffer) AContains(other any) (int, error) {
 
 // op_acovers_tcbuffer_cbuffer is MEOS acovers_tcbuffer_cbuffer.
 func (x *TCBuffer) op_acovers_tcbuffer_cbuffer(cb *CBuffer) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(cb)
 	_r0, _err := functions.AcoversTcbufferCbuffer(functions.TemporalFromPointer(x.Pointer()), functions.CbufferFromPointer(cb.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -405,6 +452,8 @@ func (x *TCBuffer) op_acovers_tcbuffer_cbuffer(cb *CBuffer) (int, error) {
 
 // op_acovers_tcbuffer_geo is MEOS acovers_tcbuffer_geo.
 func (x *TCBuffer) op_acovers_tcbuffer_geo(gs *Geo) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.AcoversTcbufferGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -414,6 +463,8 @@ func (x *TCBuffer) op_acovers_tcbuffer_geo(gs *Geo) (int, error) {
 
 // op_acovers_tcbuffer_tcbuffer is MEOS acovers_tcbuffer_tcbuffer.
 func (x *TCBuffer) op_acovers_tcbuffer_tcbuffer(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.AcoversTcbufferTcbuffer(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -436,6 +487,8 @@ func (x *TCBuffer) ACovers(other any) (int, error) {
 
 // op_adisjoint_tcbuffer_geo is MEOS adisjoint_tcbuffer_geo.
 func (x *TCBuffer) op_adisjoint_tcbuffer_geo(gs *Geo) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.AdisjointTcbufferGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -445,6 +498,8 @@ func (x *TCBuffer) op_adisjoint_tcbuffer_geo(gs *Geo) (int, error) {
 
 // op_adisjoint_tcbuffer_cbuffer is MEOS adisjoint_tcbuffer_cbuffer.
 func (x *TCBuffer) op_adisjoint_tcbuffer_cbuffer(cb *CBuffer) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(cb)
 	_r0, _err := functions.AdisjointTcbufferCbuffer(functions.TemporalFromPointer(x.Pointer()), functions.CbufferFromPointer(cb.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -454,6 +509,8 @@ func (x *TCBuffer) op_adisjoint_tcbuffer_cbuffer(cb *CBuffer) (int, error) {
 
 // op_adisjoint_tcbuffer_tcbuffer is MEOS adisjoint_tcbuffer_tcbuffer.
 func (x *TCBuffer) op_adisjoint_tcbuffer_tcbuffer(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.AdisjointTcbufferTcbuffer(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -476,6 +533,8 @@ func (x *TCBuffer) ADisjoint(other any) (int, error) {
 
 // op_aintersects_tcbuffer_geo is MEOS aintersects_tcbuffer_geo.
 func (x *TCBuffer) op_aintersects_tcbuffer_geo(gs *Geo) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.AintersectsTcbufferGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -485,6 +544,8 @@ func (x *TCBuffer) op_aintersects_tcbuffer_geo(gs *Geo) (int, error) {
 
 // op_aintersects_tcbuffer_cbuffer is MEOS aintersects_tcbuffer_cbuffer.
 func (x *TCBuffer) op_aintersects_tcbuffer_cbuffer(cb *CBuffer) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(cb)
 	_r0, _err := functions.AintersectsTcbufferCbuffer(functions.TemporalFromPointer(x.Pointer()), functions.CbufferFromPointer(cb.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -494,6 +555,8 @@ func (x *TCBuffer) op_aintersects_tcbuffer_cbuffer(cb *CBuffer) (int, error) {
 
 // op_aintersects_tcbuffer_tcbuffer is MEOS aintersects_tcbuffer_tcbuffer.
 func (x *TCBuffer) op_aintersects_tcbuffer_tcbuffer(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.AintersectsTcbufferTcbuffer(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -516,6 +579,8 @@ func (x *TCBuffer) AIntersects(other any) (int, error) {
 
 // op_atouches_tcbuffer_geo is MEOS atouches_tcbuffer_geo.
 func (x *TCBuffer) op_atouches_tcbuffer_geo(gs *Geo) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.AtouchesTcbufferGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -525,6 +590,8 @@ func (x *TCBuffer) op_atouches_tcbuffer_geo(gs *Geo) (int, error) {
 
 // op_atouches_tcbuffer_cbuffer is MEOS atouches_tcbuffer_cbuffer.
 func (x *TCBuffer) op_atouches_tcbuffer_cbuffer(cb *CBuffer) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(cb)
 	_r0, _err := functions.AtouchesTcbufferCbuffer(functions.TemporalFromPointer(x.Pointer()), functions.CbufferFromPointer(cb.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -534,6 +601,8 @@ func (x *TCBuffer) op_atouches_tcbuffer_cbuffer(cb *CBuffer) (int, error) {
 
 // op_atouches_tcbuffer_tcbuffer is MEOS atouches_tcbuffer_tcbuffer.
 func (x *TCBuffer) op_atouches_tcbuffer_tcbuffer(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.AtouchesTcbufferTcbuffer(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -556,6 +625,8 @@ func (x *TCBuffer) ATouches(other any) (int, error) {
 
 // op_always_eq_tcbuffer_cbuffer is MEOS always_eq_tcbuffer_cbuffer.
 func (x *TCBuffer) op_always_eq_tcbuffer_cbuffer(cb *CBuffer) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(cb)
 	_r0, _err := functions.AlwaysEqTcbufferCbuffer(functions.TemporalFromPointer(x.Pointer()), functions.CbufferFromPointer(cb.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -565,6 +636,8 @@ func (x *TCBuffer) op_always_eq_tcbuffer_cbuffer(cb *CBuffer) (int, error) {
 
 // op_always_eq_tcbuffer_tcbuffer is MEOS always_eq_tcbuffer_tcbuffer.
 func (x *TCBuffer) op_always_eq_tcbuffer_tcbuffer(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.AlwaysEqTcbufferTcbuffer(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -585,6 +658,8 @@ func (x *TCBuffer) AlwaysEq(other any) (int, error) {
 
 // op_always_ne_tcbuffer_cbuffer is MEOS always_ne_tcbuffer_cbuffer.
 func (x *TCBuffer) op_always_ne_tcbuffer_cbuffer(cb *CBuffer) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(cb)
 	_r0, _err := functions.AlwaysNeTcbufferCbuffer(functions.TemporalFromPointer(x.Pointer()), functions.CbufferFromPointer(cb.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -594,6 +669,8 @@ func (x *TCBuffer) op_always_ne_tcbuffer_cbuffer(cb *CBuffer) (int, error) {
 
 // op_always_ne_tcbuffer_tcbuffer is MEOS always_ne_tcbuffer_tcbuffer.
 func (x *TCBuffer) op_always_ne_tcbuffer_tcbuffer(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.AlwaysNeTcbufferTcbuffer(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -614,6 +691,8 @@ func (x *TCBuffer) AlwaysNe(other any) (int, error) {
 
 // op_always_overlaps_tcbuffer_stbox is MEOS always_overlaps_tcbuffer_stbox.
 func (x *TCBuffer) op_always_overlaps_tcbuffer_stbox(box *STBox) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box)
 	_r0, _err := functions.AlwaysOverlapsTcbufferSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -623,6 +702,8 @@ func (x *TCBuffer) op_always_overlaps_tcbuffer_stbox(box *STBox) (int, error) {
 
 // op_always_overlaps_tcbuffer_tcbuffer is MEOS always_overlaps_tcbuffer_tcbuffer.
 func (x *TCBuffer) op_always_overlaps_tcbuffer_tcbuffer(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.AlwaysOverlapsTcbufferTcbuffer(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -643,6 +724,8 @@ func (x *TCBuffer) AlwaysOverlaps(other any) (int, error) {
 
 // op_econtains_tcbuffer_cbuffer is MEOS econtains_tcbuffer_cbuffer.
 func (x *TCBuffer) op_econtains_tcbuffer_cbuffer(cb *CBuffer) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(cb)
 	_r0, _err := functions.EcontainsTcbufferCbuffer(functions.TemporalFromPointer(x.Pointer()), functions.CbufferFromPointer(cb.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -652,6 +735,8 @@ func (x *TCBuffer) op_econtains_tcbuffer_cbuffer(cb *CBuffer) (int, error) {
 
 // op_econtains_tcbuffer_geo is MEOS econtains_tcbuffer_geo.
 func (x *TCBuffer) op_econtains_tcbuffer_geo(gs *Geo) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.EcontainsTcbufferGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -661,6 +746,8 @@ func (x *TCBuffer) op_econtains_tcbuffer_geo(gs *Geo) (int, error) {
 
 // op_econtains_tcbuffer_tcbuffer is MEOS econtains_tcbuffer_tcbuffer.
 func (x *TCBuffer) op_econtains_tcbuffer_tcbuffer(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.EcontainsTcbufferTcbuffer(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -683,6 +770,8 @@ func (x *TCBuffer) EContains(other any) (int, error) {
 
 // op_ecovers_tcbuffer_cbuffer is MEOS ecovers_tcbuffer_cbuffer.
 func (x *TCBuffer) op_ecovers_tcbuffer_cbuffer(cb *CBuffer) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(cb)
 	_r0, _err := functions.EcoversTcbufferCbuffer(functions.TemporalFromPointer(x.Pointer()), functions.CbufferFromPointer(cb.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -692,6 +781,8 @@ func (x *TCBuffer) op_ecovers_tcbuffer_cbuffer(cb *CBuffer) (int, error) {
 
 // op_ecovers_tcbuffer_geo is MEOS ecovers_tcbuffer_geo.
 func (x *TCBuffer) op_ecovers_tcbuffer_geo(gs *Geo) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.EcoversTcbufferGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -701,6 +792,8 @@ func (x *TCBuffer) op_ecovers_tcbuffer_geo(gs *Geo) (int, error) {
 
 // op_ecovers_tcbuffer_tcbuffer is MEOS ecovers_tcbuffer_tcbuffer.
 func (x *TCBuffer) op_ecovers_tcbuffer_tcbuffer(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.EcoversTcbufferTcbuffer(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -723,6 +816,8 @@ func (x *TCBuffer) ECovers(other any) (int, error) {
 
 // op_edisjoint_tcbuffer_geo is MEOS edisjoint_tcbuffer_geo.
 func (x *TCBuffer) op_edisjoint_tcbuffer_geo(gs *Geo) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.EdisjointTcbufferGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -732,6 +827,8 @@ func (x *TCBuffer) op_edisjoint_tcbuffer_geo(gs *Geo) (int, error) {
 
 // op_edisjoint_tcbuffer_cbuffer is MEOS edisjoint_tcbuffer_cbuffer.
 func (x *TCBuffer) op_edisjoint_tcbuffer_cbuffer(cb *CBuffer) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(cb)
 	_r0, _err := functions.EdisjointTcbufferCbuffer(functions.TemporalFromPointer(x.Pointer()), functions.CbufferFromPointer(cb.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -741,6 +838,8 @@ func (x *TCBuffer) op_edisjoint_tcbuffer_cbuffer(cb *CBuffer) (int, error) {
 
 // op_edisjoint_tcbuffer_tcbuffer is MEOS edisjoint_tcbuffer_tcbuffer.
 func (x *TCBuffer) op_edisjoint_tcbuffer_tcbuffer(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.EdisjointTcbufferTcbuffer(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -763,6 +862,8 @@ func (x *TCBuffer) EDisjoint(other any) (int, error) {
 
 // op_eintersects_tcbuffer_geo is MEOS eintersects_tcbuffer_geo.
 func (x *TCBuffer) op_eintersects_tcbuffer_geo(gs *Geo) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.EintersectsTcbufferGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -772,6 +873,8 @@ func (x *TCBuffer) op_eintersects_tcbuffer_geo(gs *Geo) (int, error) {
 
 // op_eintersects_tcbuffer_cbuffer is MEOS eintersects_tcbuffer_cbuffer.
 func (x *TCBuffer) op_eintersects_tcbuffer_cbuffer(cb *CBuffer) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(cb)
 	_r0, _err := functions.EintersectsTcbufferCbuffer(functions.TemporalFromPointer(x.Pointer()), functions.CbufferFromPointer(cb.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -781,6 +884,8 @@ func (x *TCBuffer) op_eintersects_tcbuffer_cbuffer(cb *CBuffer) (int, error) {
 
 // op_eintersects_tcbuffer_tcbuffer is MEOS eintersects_tcbuffer_tcbuffer.
 func (x *TCBuffer) op_eintersects_tcbuffer_tcbuffer(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.EintersectsTcbufferTcbuffer(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -803,6 +908,8 @@ func (x *TCBuffer) EIntersects(other any) (int, error) {
 
 // op_etouches_tcbuffer_geo is MEOS etouches_tcbuffer_geo.
 func (x *TCBuffer) op_etouches_tcbuffer_geo(gs *Geo) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.EtouchesTcbufferGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -812,6 +919,8 @@ func (x *TCBuffer) op_etouches_tcbuffer_geo(gs *Geo) (int, error) {
 
 // op_etouches_tcbuffer_cbuffer is MEOS etouches_tcbuffer_cbuffer.
 func (x *TCBuffer) op_etouches_tcbuffer_cbuffer(cb *CBuffer) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(cb)
 	_r0, _err := functions.EtouchesTcbufferCbuffer(functions.TemporalFromPointer(x.Pointer()), functions.CbufferFromPointer(cb.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -821,6 +930,8 @@ func (x *TCBuffer) op_etouches_tcbuffer_cbuffer(cb *CBuffer) (int, error) {
 
 // op_etouches_tcbuffer_tcbuffer is MEOS etouches_tcbuffer_tcbuffer.
 func (x *TCBuffer) op_etouches_tcbuffer_tcbuffer(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.EtouchesTcbufferTcbuffer(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -843,6 +954,8 @@ func (x *TCBuffer) ETouches(other any) (int, error) {
 
 // op_ever_eq_tcbuffer_cbuffer is MEOS ever_eq_tcbuffer_cbuffer.
 func (x *TCBuffer) op_ever_eq_tcbuffer_cbuffer(cb *CBuffer) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(cb)
 	_r0, _err := functions.EverEqTcbufferCbuffer(functions.TemporalFromPointer(x.Pointer()), functions.CbufferFromPointer(cb.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -852,6 +965,8 @@ func (x *TCBuffer) op_ever_eq_tcbuffer_cbuffer(cb *CBuffer) (int, error) {
 
 // op_ever_eq_tcbuffer_tcbuffer is MEOS ever_eq_tcbuffer_tcbuffer.
 func (x *TCBuffer) op_ever_eq_tcbuffer_tcbuffer(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.EverEqTcbufferTcbuffer(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -872,6 +987,8 @@ func (x *TCBuffer) EverEq(other any) (int, error) {
 
 // op_ever_ne_tcbuffer_cbuffer is MEOS ever_ne_tcbuffer_cbuffer.
 func (x *TCBuffer) op_ever_ne_tcbuffer_cbuffer(cb *CBuffer) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(cb)
 	_r0, _err := functions.EverNeTcbufferCbuffer(functions.TemporalFromPointer(x.Pointer()), functions.CbufferFromPointer(cb.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -881,6 +998,8 @@ func (x *TCBuffer) op_ever_ne_tcbuffer_cbuffer(cb *CBuffer) (int, error) {
 
 // op_ever_ne_tcbuffer_tcbuffer is MEOS ever_ne_tcbuffer_tcbuffer.
 func (x *TCBuffer) op_ever_ne_tcbuffer_tcbuffer(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.EverNeTcbufferTcbuffer(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -901,6 +1020,8 @@ func (x *TCBuffer) EverNe(other any) (int, error) {
 
 // op_ever_overlaps_tcbuffer_stbox is MEOS ever_overlaps_tcbuffer_stbox.
 func (x *TCBuffer) op_ever_overlaps_tcbuffer_stbox(box *STBox) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box)
 	_r0, _err := functions.EverOverlapsTcbufferSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -910,6 +1031,8 @@ func (x *TCBuffer) op_ever_overlaps_tcbuffer_stbox(box *STBox) (int, error) {
 
 // op_ever_overlaps_tcbuffer_tcbuffer is MEOS ever_overlaps_tcbuffer_tcbuffer.
 func (x *TCBuffer) op_ever_overlaps_tcbuffer_tcbuffer(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.EverOverlapsTcbufferTcbuffer(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -930,6 +1053,8 @@ func (x *TCBuffer) EverOverlaps(other any) (int, error) {
 
 // op_mindistance_tcbuffer_tcbuffer is MEOS mindistance_tcbuffer_tcbuffer.
 func (x *TCBuffer) op_mindistance_tcbuffer_tcbuffer(temp2 *Temporal, threshold float64) (float64, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.MindistanceTcbufferTcbuffer(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()), threshold)
 	if _err != nil {
 		return 0, _err
@@ -944,6 +1069,8 @@ func (x *TCBuffer) Mindistance(temp2 *Temporal, threshold float64) (float64, err
 
 // op_nad_tcbuffer_cbuffer is MEOS nad_tcbuffer_cbuffer.
 func (x *TCBuffer) op_nad_tcbuffer_cbuffer(cb *CBuffer) (float64, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(cb)
 	_r0, _err := functions.NadTcbufferCbuffer(functions.TemporalFromPointer(x.Pointer()), functions.CbufferFromPointer(cb.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -953,6 +1080,8 @@ func (x *TCBuffer) op_nad_tcbuffer_cbuffer(cb *CBuffer) (float64, error) {
 
 // op_nad_tcbuffer_geo is MEOS nad_tcbuffer_geo.
 func (x *TCBuffer) op_nad_tcbuffer_geo(gs *Geo) (float64, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.NadTcbufferGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -962,6 +1091,8 @@ func (x *TCBuffer) op_nad_tcbuffer_geo(gs *Geo) (float64, error) {
 
 // op_nad_tcbuffer_stbox is MEOS nad_tcbuffer_stbox.
 func (x *TCBuffer) op_nad_tcbuffer_stbox(box *STBox) (float64, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box)
 	_r0, _err := functions.NadTcbufferSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -971,6 +1102,8 @@ func (x *TCBuffer) op_nad_tcbuffer_stbox(box *STBox) (float64, error) {
 
 // op_nad_tcbuffer_tcbuffer is MEOS nad_tcbuffer_tcbuffer.
 func (x *TCBuffer) op_nad_tcbuffer_tcbuffer(temp2 *Temporal) (float64, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.NadTcbufferTcbuffer(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -995,6 +1128,8 @@ func (x *TCBuffer) Nad(other any) (float64, error) {
 
 // op_nai_tcbuffer_cbuffer is MEOS nai_tcbuffer_cbuffer.
 func (x *TCBuffer) op_nai_tcbuffer_cbuffer(cb *CBuffer) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(cb)
 	_r0, _err := functions.NaiTcbufferCbuffer(functions.TemporalFromPointer(x.Pointer()), functions.CbufferFromPointer(cb.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -1004,6 +1139,8 @@ func (x *TCBuffer) op_nai_tcbuffer_cbuffer(cb *CBuffer) (*Temporal, error) {
 
 // op_nai_tcbuffer_geo is MEOS nai_tcbuffer_geo.
 func (x *TCBuffer) op_nai_tcbuffer_geo(gs *Geo) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.NaiTcbufferGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -1013,6 +1150,8 @@ func (x *TCBuffer) op_nai_tcbuffer_geo(gs *Geo) (*Temporal, error) {
 
 // op_nai_tcbuffer_tcbuffer is MEOS nai_tcbuffer_tcbuffer.
 func (x *TCBuffer) op_nai_tcbuffer_tcbuffer(temp2 *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.NaiTcbufferTcbuffer(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -1035,6 +1174,8 @@ func (x *TCBuffer) Nai(other any) (*Temporal, error) {
 
 // op_shortestline_tcbuffer_cbuffer is MEOS shortestline_tcbuffer_cbuffer.
 func (x *TCBuffer) op_shortestline_tcbuffer_cbuffer(cb *CBuffer) (*Geo, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(cb)
 	_r0, _err := functions.ShortestlineTcbufferCbuffer(functions.TemporalFromPointer(x.Pointer()), functions.CbufferFromPointer(cb.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -1044,6 +1185,8 @@ func (x *TCBuffer) op_shortestline_tcbuffer_cbuffer(cb *CBuffer) (*Geo, error) {
 
 // op_shortestline_tcbuffer_geo is MEOS shortestline_tcbuffer_geo.
 func (x *TCBuffer) op_shortestline_tcbuffer_geo(gs *Geo) (*Geo, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.ShortestlineTcbufferGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -1053,6 +1196,8 @@ func (x *TCBuffer) op_shortestline_tcbuffer_geo(gs *Geo) (*Geo, error) {
 
 // op_shortestline_tcbuffer_tcbuffer is MEOS shortestline_tcbuffer_tcbuffer.
 func (x *TCBuffer) op_shortestline_tcbuffer_tcbuffer(temp2 *Temporal) (*Geo, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.ShortestlineTcbufferTcbuffer(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -1075,6 +1220,8 @@ func (x *TCBuffer) ShortestLine(other any) (*Geo, error) {
 
 // op_tcontains_tcbuffer_geo is MEOS tcontains_tcbuffer_geo.
 func (x *TCBuffer) op_tcontains_tcbuffer_geo(gs *Geo) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.TcontainsTcbufferGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -1084,6 +1231,8 @@ func (x *TCBuffer) op_tcontains_tcbuffer_geo(gs *Geo) (*Temporal, error) {
 
 // op_tcontains_tcbuffer_cbuffer is MEOS tcontains_tcbuffer_cbuffer.
 func (x *TCBuffer) op_tcontains_tcbuffer_cbuffer(cb *CBuffer) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(cb)
 	_r0, _err := functions.TcontainsTcbufferCbuffer(functions.TemporalFromPointer(x.Pointer()), functions.CbufferFromPointer(cb.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -1093,6 +1242,8 @@ func (x *TCBuffer) op_tcontains_tcbuffer_cbuffer(cb *CBuffer) (*Temporal, error)
 
 // op_tcontains_tcbuffer_tcbuffer is MEOS tcontains_tcbuffer_tcbuffer.
 func (x *TCBuffer) op_tcontains_tcbuffer_tcbuffer(temp2 *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.TcontainsTcbufferTcbuffer(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -1115,6 +1266,8 @@ func (x *TCBuffer) TContains(other any) (*Temporal, error) {
 
 // op_tcovers_tcbuffer_geo is MEOS tcovers_tcbuffer_geo.
 func (x *TCBuffer) op_tcovers_tcbuffer_geo(gs *Geo) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.TcoversTcbufferGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -1124,6 +1277,8 @@ func (x *TCBuffer) op_tcovers_tcbuffer_geo(gs *Geo) (*Temporal, error) {
 
 // op_tcovers_tcbuffer_cbuffer is MEOS tcovers_tcbuffer_cbuffer.
 func (x *TCBuffer) op_tcovers_tcbuffer_cbuffer(cb *CBuffer) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(cb)
 	_r0, _err := functions.TcoversTcbufferCbuffer(functions.TemporalFromPointer(x.Pointer()), functions.CbufferFromPointer(cb.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -1133,6 +1288,8 @@ func (x *TCBuffer) op_tcovers_tcbuffer_cbuffer(cb *CBuffer) (*Temporal, error) {
 
 // op_tcovers_tcbuffer_tcbuffer is MEOS tcovers_tcbuffer_tcbuffer.
 func (x *TCBuffer) op_tcovers_tcbuffer_tcbuffer(temp2 *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.TcoversTcbufferTcbuffer(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -1155,6 +1312,8 @@ func (x *TCBuffer) TCovers(other any) (*Temporal, error) {
 
 // op_tdisjoint_tcbuffer_geo is MEOS tdisjoint_tcbuffer_geo.
 func (x *TCBuffer) op_tdisjoint_tcbuffer_geo(gs *Geo) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.TdisjointTcbufferGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -1164,6 +1323,8 @@ func (x *TCBuffer) op_tdisjoint_tcbuffer_geo(gs *Geo) (*Temporal, error) {
 
 // op_tdisjoint_tcbuffer_cbuffer is MEOS tdisjoint_tcbuffer_cbuffer.
 func (x *TCBuffer) op_tdisjoint_tcbuffer_cbuffer(cb *CBuffer) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(cb)
 	_r0, _err := functions.TdisjointTcbufferCbuffer(functions.TemporalFromPointer(x.Pointer()), functions.CbufferFromPointer(cb.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -1173,6 +1334,8 @@ func (x *TCBuffer) op_tdisjoint_tcbuffer_cbuffer(cb *CBuffer) (*Temporal, error)
 
 // op_tdisjoint_tcbuffer_tcbuffer is MEOS tdisjoint_tcbuffer_tcbuffer.
 func (x *TCBuffer) op_tdisjoint_tcbuffer_tcbuffer(temp2 *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.TdisjointTcbufferTcbuffer(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -1195,6 +1358,8 @@ func (x *TCBuffer) TDisjoint(other any) (*Temporal, error) {
 
 // op_tdistance_tcbuffer_cbuffer is MEOS tdistance_tcbuffer_cbuffer.
 func (x *TCBuffer) op_tdistance_tcbuffer_cbuffer(cb *CBuffer) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(cb)
 	_r0, _err := functions.TdistanceTcbufferCbuffer(functions.TemporalFromPointer(x.Pointer()), functions.CbufferFromPointer(cb.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -1204,6 +1369,8 @@ func (x *TCBuffer) op_tdistance_tcbuffer_cbuffer(cb *CBuffer) (*Temporal, error)
 
 // op_tdistance_tcbuffer_geo is MEOS tdistance_tcbuffer_geo.
 func (x *TCBuffer) op_tdistance_tcbuffer_geo(gs *Geo) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.TdistanceTcbufferGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -1213,6 +1380,8 @@ func (x *TCBuffer) op_tdistance_tcbuffer_geo(gs *Geo) (*Temporal, error) {
 
 // op_tdistance_tcbuffer_tcbuffer is MEOS tdistance_tcbuffer_tcbuffer.
 func (x *TCBuffer) op_tdistance_tcbuffer_tcbuffer(temp2 *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.TdistanceTcbufferTcbuffer(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -1235,6 +1404,8 @@ func (x *TCBuffer) TDistance(other any) (*Temporal, error) {
 
 // op_tintersects_tcbuffer_geo is MEOS tintersects_tcbuffer_geo.
 func (x *TCBuffer) op_tintersects_tcbuffer_geo(gs *Geo) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.TintersectsTcbufferGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -1244,6 +1415,8 @@ func (x *TCBuffer) op_tintersects_tcbuffer_geo(gs *Geo) (*Temporal, error) {
 
 // op_tintersects_tcbuffer_cbuffer is MEOS tintersects_tcbuffer_cbuffer.
 func (x *TCBuffer) op_tintersects_tcbuffer_cbuffer(cb *CBuffer) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(cb)
 	_r0, _err := functions.TintersectsTcbufferCbuffer(functions.TemporalFromPointer(x.Pointer()), functions.CbufferFromPointer(cb.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -1253,6 +1426,8 @@ func (x *TCBuffer) op_tintersects_tcbuffer_cbuffer(cb *CBuffer) (*Temporal, erro
 
 // op_tintersects_tcbuffer_tcbuffer is MEOS tintersects_tcbuffer_tcbuffer.
 func (x *TCBuffer) op_tintersects_tcbuffer_tcbuffer(temp2 *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.TintersectsTcbufferTcbuffer(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -1275,6 +1450,8 @@ func (x *TCBuffer) TIntersects(other any) (*Temporal, error) {
 
 // op_ttouches_tcbuffer_geo is MEOS ttouches_tcbuffer_geo.
 func (x *TCBuffer) op_ttouches_tcbuffer_geo(gs *Geo) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.TtouchesTcbufferGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -1284,6 +1461,8 @@ func (x *TCBuffer) op_ttouches_tcbuffer_geo(gs *Geo) (*Temporal, error) {
 
 // op_ttouches_tcbuffer_cbuffer is MEOS ttouches_tcbuffer_cbuffer.
 func (x *TCBuffer) op_ttouches_tcbuffer_cbuffer(cb *CBuffer) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(cb)
 	_r0, _err := functions.TtouchesTcbufferCbuffer(functions.TemporalFromPointer(x.Pointer()), functions.CbufferFromPointer(cb.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -1293,6 +1472,8 @@ func (x *TCBuffer) op_ttouches_tcbuffer_cbuffer(cb *CBuffer) (*Temporal, error) 
 
 // op_ttouches_tcbuffer_tcbuffer is MEOS ttouches_tcbuffer_tcbuffer.
 func (x *TCBuffer) op_ttouches_tcbuffer_tcbuffer(temp2 *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.TtouchesTcbufferTcbuffer(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -1315,6 +1496,8 @@ func (x *TCBuffer) TTouches(other any) (*Temporal, error) {
 
 // op_teq_tcbuffer_cbuffer is MEOS teq_tcbuffer_cbuffer.
 func (x *TCBuffer) op_teq_tcbuffer_cbuffer(cb *CBuffer) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(cb)
 	_r0, _err := functions.TeqTcbufferCbuffer(functions.TemporalFromPointer(x.Pointer()), functions.CbufferFromPointer(cb.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -1335,6 +1518,8 @@ func (x *TCBuffer) Teq(other any) (*Temporal, error) {
 
 // op_tne_tcbuffer_cbuffer is MEOS tne_tcbuffer_cbuffer.
 func (x *TCBuffer) op_tne_tcbuffer_cbuffer(cb *CBuffer) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(cb)
 	_r0, _err := functions.TneTcbufferCbuffer(functions.TemporalFromPointer(x.Pointer()), functions.CbufferFromPointer(cb.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -1355,6 +1540,7 @@ func (x *TCBuffer) Tne(other any) (*Temporal, error) {
 
 // TCBufferTCount is the aggregate tCount: MEOS temporal_tcount_transfn over the values, then temporal_tagg_finalfn.
 func TCBufferTCount(values []*TCBuffer) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TemporalTcountTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
@@ -1372,6 +1558,8 @@ func TCBufferTCount(values []*TCBuffer) (*Temporal, error) {
 
 // TCBufferWCount is the aggregate wCount: MEOS temporal_wcount_transfn over the values, then temporal_tagg_finalfn.
 func TCBufferWCount(values []*TCBuffer, interv *functions.Interval) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
+	defer runtime.KeepAlive(interv)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TemporalWcountTransfn(_state, functions.TemporalFromPointer(_v.Pointer()), interv)
@@ -1389,6 +1577,7 @@ func TCBufferWCount(values []*TCBuffer, interv *functions.Interval) (*Temporal, 
 
 // TCBufferMergeAgg is the aggregate mergeAgg: MEOS temporal_merge_transfn over the values, then temporal_tagg_finalfn.
 func TCBufferMergeAgg(values []*TCBuffer) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TemporalMergeTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
@@ -1406,6 +1595,8 @@ func TCBufferMergeAgg(values []*TCBuffer) (*Temporal, error) {
 
 // TCBufferAppendInstantAgg is the aggregate appendInstantAgg: MEOS temporal_app_tinst_transfn over the values, then temporal_append_finalfn.
 func TCBufferAppendInstantAgg(values []*TCBuffer, interp string, maxdist float64, maxt *functions.Interval) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
+	defer runtime.KeepAlive(maxt)
 	_state := &functions.Temporal{}
 	_e_interp, _err := functions.InterptypeFromString(interp)
 	if _err != nil {
@@ -1427,6 +1618,7 @@ func TCBufferAppendInstantAgg(values []*TCBuffer, interp string, maxdist float64
 
 // TCBufferAppendSequenceAgg is the aggregate appendSequenceAgg: MEOS temporal_app_tseq_transfn over the values, then temporal_append_finalfn.
 func TCBufferAppendSequenceAgg(values []*TCBuffer) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.Temporal{}
 	for _, _v := range values {
 		_s, _err := functions.TemporalAppTseqTransfn(_state, functions.TSequenceFromPointer(_v.Pointer()))

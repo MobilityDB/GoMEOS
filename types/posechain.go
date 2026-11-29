@@ -5,6 +5,8 @@ package types
 import (
 	"fmt"
 
+	"runtime"
+
 	"unsafe"
 
 	"github.com/MobilityDB/GoMEOS/functions"
@@ -16,12 +18,14 @@ type PoseChain struct {
 
 // PoseChainFromPointer wraps a MEOS pointer, answering nil for nil so an
 // absent MEOS result stays absent rather than becoming a live handle.
+// The value answered owns p and releases it (#own): p is a value MEOS
+// allocated and nothing else frees.
 func PoseChainFromPointer(p unsafe.Pointer) *PoseChain {
 	if p == nil {
 		return nil
 	}
 	v := &PoseChain{}
-	v.ptr = p
+	v.own(p, functions.Free)
 	return v
 }
 
@@ -36,6 +40,7 @@ func PoseChainFromText(str string) (*PoseChain, error) {
 
 // AsText is MEOS posechain_as_text.
 func (x *PoseChain) AsText(maxdd int) (string, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.PosechainAsText(x.Pointer(), maxdd)
 	if _err != nil {
 		return "", _err
@@ -45,6 +50,7 @@ func (x *PoseChain) AsText(maxdd int) (string, error) {
 
 // AsEWKB is MEOS posechain_as_ewkb.
 func (x *PoseChain) AsEWKB(variant uint8) ([]byte, error) {
+	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.PosechainAsEWKB(x.Pointer(), variant, unsafe.Pointer(&_size))
 	if _err != nil {
@@ -55,6 +61,7 @@ func (x *PoseChain) AsEWKB(variant uint8) ([]byte, error) {
 
 // AsEWKT is MEOS posechain_as_ewkt.
 func (x *PoseChain) AsEWKT(maxdd int) (string, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.PosechainAsEWKT(x.Pointer(), maxdd)
 	if _err != nil {
 		return "", _err
@@ -64,6 +71,7 @@ func (x *PoseChain) AsEWKT(maxdd int) (string, error) {
 
 // AsWKB is MEOS posechain_as_wkb.
 func (x *PoseChain) AsWKB(variant uint8) ([]byte, error) {
+	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.PosechainAsWKB(x.Pointer(), variant, unsafe.Pointer(&_size))
 	if _err != nil {
@@ -74,6 +82,7 @@ func (x *PoseChain) AsWKB(variant uint8) ([]byte, error) {
 
 // AsHexEWKB is MEOS posechain_as_hexewkb.
 func (x *PoseChain) AsHexEWKB(variant uint8) (string, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.PosechainAsHexewkb(x.Pointer(), variant)
 	if _err != nil {
 		return "", _err
@@ -83,6 +92,7 @@ func (x *PoseChain) AsHexEWKB(variant uint8) (string, error) {
 
 // AsHexWKB is MEOS posechain_as_hexwkb.
 func (x *PoseChain) AsHexWKB(variant uint8) (string, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.PosechainAsHexwkb(x.Pointer(), variant)
 	if _err != nil {
 		return "", _err
@@ -114,6 +124,7 @@ func PoseChainFromHexWKB(hexwkb string) (*PoseChain, error) {
 
 // PoseChainMake is MEOS posechain_make.
 func PoseChainMake(poses []*Pose) (*PoseChain, error) {
+	defer runtime.KeepAlive(poses)
 	_ptrs_poses := make([]unsafe.Pointer, len(poses))
 	for _i, _v := range poses {
 		_ptrs_poses[_i] = _v.Pointer()
@@ -131,6 +142,7 @@ func PoseChainMake(poses []*Pose) (*PoseChain, error) {
 
 // Copy is MEOS posechain_copy.
 func (x *PoseChain) Copy() (*PoseChain, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.PosechainCopy(x.Pointer())
 	if _err != nil {
 		return nil, _err
@@ -140,6 +152,8 @@ func (x *PoseChain) Copy() (*PoseChain, error) {
 
 // Append is MEOS posechain_append.
 func (x *PoseChain) Append(pose *Pose) (*PoseChain, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(pose)
 	_r0, _err := functions.PosechainAppend(x.Pointer(), functions.PoseFromPointer(pose.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -149,6 +163,7 @@ func (x *PoseChain) Append(pose *Pose) (*PoseChain, error) {
 
 // ToPose is MEOS posechain_to_pose.
 func (x *PoseChain) ToPose() (*Pose, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.PosechainToPose(x.Pointer())
 	if _err != nil {
 		return nil, _err
@@ -158,6 +173,7 @@ func (x *PoseChain) ToPose() (*Pose, error) {
 
 // PrefixPose is MEOS posechain_prefix_pose.
 func (x *PoseChain) PrefixPose(n int) (*Pose, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.PosechainPrefixPose(x.Pointer(), n)
 	if _err != nil {
 		return nil, _err
@@ -167,6 +183,7 @@ func (x *PoseChain) PrefixPose(n int) (*Pose, error) {
 
 // ToPoint is MEOS posechain_to_point.
 func (x *PoseChain) ToPoint() (*Geo, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.PosechainToPoint(x.Pointer())
 	if _err != nil {
 		return nil, _err
@@ -176,6 +193,7 @@ func (x *PoseChain) ToPoint() (*Geo, error) {
 
 // ToGeog is MEOS posechain_to_geog.
 func (x *PoseChain) ToGeog() (*Geo, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.PosechainToGeog(x.Pointer())
 	if _err != nil {
 		return nil, _err
@@ -185,6 +203,7 @@ func (x *PoseChain) ToGeog() (*Geo, error) {
 
 // ToStbox is MEOS posechain_to_stbox.
 func (x *PoseChain) ToStbox() (*STBox, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.PosechainToSTBOX(x.Pointer())
 	if _err != nil {
 		return nil, _err
@@ -194,6 +213,7 @@ func (x *PoseChain) ToStbox() (*STBox, error) {
 
 // TimestamptzToStbox is MEOS posechain_timestamptz_to_stbox.
 func (x *PoseChain) TimestamptzToStbox(t int64) (*STBox, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.PosechainTimestamptzToSTBOX(x.Pointer(), t)
 	if _err != nil {
 		return nil, _err
@@ -203,6 +223,8 @@ func (x *PoseChain) TimestamptzToStbox(t int64) (*STBox, error) {
 
 // TstzspanToStbox is MEOS posechain_tstzspan_to_stbox.
 func (x *PoseChain) TstzspanToStbox(s *Span) (*STBox, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.PosechainTstzspanToSTBOX(x.Pointer(), functions.SpanFromPointer(s.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -212,6 +234,7 @@ func (x *PoseChain) TstzspanToStbox(s *Span) (*STBox, error) {
 
 // NumPoses is MEOS posechain_num_poses.
 func (x *PoseChain) NumPoses() (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.PosechainNumPoses(x.Pointer())
 	if _err != nil {
 		return 0, _err
@@ -221,6 +244,7 @@ func (x *PoseChain) NumPoses() (int, error) {
 
 // StartPose is MEOS posechain_start_pose.
 func (x *PoseChain) StartPose() (*Pose, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.PosechainStartPose(x.Pointer())
 	if _err != nil {
 		return nil, _err
@@ -230,6 +254,7 @@ func (x *PoseChain) StartPose() (*Pose, error) {
 
 // EndPose is MEOS posechain_end_pose.
 func (x *PoseChain) EndPose() (*Pose, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.PosechainEndPose(x.Pointer())
 	if _err != nil {
 		return nil, _err
@@ -239,6 +264,7 @@ func (x *PoseChain) EndPose() (*Pose, error) {
 
 // PoseN is MEOS posechain_pose_n.
 func (x *PoseChain) PoseN(n int) (*Pose, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.PosechainPoseN(x.Pointer(), n)
 	if _err != nil {
 		return nil, _err
@@ -248,6 +274,7 @@ func (x *PoseChain) PoseN(n int) (*Pose, error) {
 
 // Poses is MEOS posechain_poses.
 func (x *PoseChain) Poses() ([]*Pose, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.PosechainPoses(x.Pointer(), unsafe.Pointer(&_count))
 	if _err != nil {
@@ -263,6 +290,7 @@ func (x *PoseChain) Poses() ([]*Pose, error) {
 
 // Hash is MEOS posechain_hash.
 func (x *PoseChain) Hash() (uint32, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.PosechainHash(x.Pointer())
 	if _err != nil {
 		return 0, _err
@@ -272,6 +300,7 @@ func (x *PoseChain) Hash() (uint32, error) {
 
 // HashExtended is MEOS posechain_hash_extended.
 func (x *PoseChain) HashExtended(seed uint64) (uint64, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.PosechainHashExtended(x.Pointer(), seed)
 	if _err != nil {
 		return 0, _err
@@ -281,6 +310,7 @@ func (x *PoseChain) HashExtended(seed uint64) (uint64, error) {
 
 // MemSize is MEOS posechain_mem_size.
 func (x *PoseChain) MemSize() (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.PosechainMemSize(x.Pointer())
 	if _err != nil {
 		return 0, _err
@@ -290,6 +320,7 @@ func (x *PoseChain) MemSize() (int, error) {
 
 // Round is MEOS posechain_round.
 func (x *PoseChain) Round(maxdd int) (*PoseChain, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.PosechainRound(x.Pointer(), maxdd)
 	if _err != nil {
 		return nil, _err
@@ -299,6 +330,7 @@ func (x *PoseChain) Round(maxdd int) (*PoseChain, error) {
 
 // SRID is MEOS posechain_srid.
 func (x *PoseChain) SRID() (int32, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.PosechainSRID(x.Pointer())
 	if _err != nil {
 		return 0, _err
@@ -308,6 +340,7 @@ func (x *PoseChain) SRID() (int32, error) {
 
 // SetSRID is MEOS posechain_set_srid.
 func (x *PoseChain) SetSRID(srid int32) (*PoseChain, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.PosechainSetSRID(x.Pointer(), srid)
 	if _err != nil {
 		return nil, _err
@@ -317,6 +350,7 @@ func (x *PoseChain) SetSRID(srid int32) (*PoseChain, error) {
 
 // Transform is MEOS posechain_transform.
 func (x *PoseChain) Transform(srid_to int32) (*PoseChain, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.PosechainTransform(x.Pointer(), srid_to)
 	if _err != nil {
 		return nil, _err
@@ -326,6 +360,7 @@ func (x *PoseChain) Transform(srid_to int32) (*PoseChain, error) {
 
 // TransformPipeline is MEOS posechain_transform_pipeline.
 func (x *PoseChain) TransformPipeline(pipelinestr string, srid int32, is_forward bool) (*PoseChain, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.PosechainTransformPipeline(x.Pointer(), pipelinestr, srid, is_forward)
 	if _err != nil {
 		return nil, _err
@@ -335,6 +370,8 @@ func (x *PoseChain) TransformPipeline(pipelinestr string, srid int32, is_forward
 
 // Eq is MEOS posechain_eq.
 func (x *PoseChain) Eq(pc2 *PoseChain) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(pc2)
 	_r0, _err := functions.PosechainEq(x.Pointer(), pc2.Pointer())
 	if _err != nil {
 		return false, _err
@@ -344,6 +381,8 @@ func (x *PoseChain) Eq(pc2 *PoseChain) (bool, error) {
 
 // Ne is MEOS posechain_ne.
 func (x *PoseChain) Ne(pc2 *PoseChain) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(pc2)
 	_r0, _err := functions.PosechainNe(x.Pointer(), pc2.Pointer())
 	if _err != nil {
 		return false, _err
@@ -353,6 +392,8 @@ func (x *PoseChain) Ne(pc2 *PoseChain) (bool, error) {
 
 // Cmp is MEOS posechain_cmp.
 func (x *PoseChain) Cmp(pc2 *PoseChain) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(pc2)
 	_r0, _err := functions.PosechainCmp(x.Pointer(), pc2.Pointer())
 	if _err != nil {
 		return 0, _err
@@ -362,6 +403,8 @@ func (x *PoseChain) Cmp(pc2 *PoseChain) (int, error) {
 
 // Lt is MEOS posechain_lt.
 func (x *PoseChain) Lt(pc2 *PoseChain) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(pc2)
 	_r0, _err := functions.PosechainLt(x.Pointer(), pc2.Pointer())
 	if _err != nil {
 		return false, _err
@@ -371,6 +414,8 @@ func (x *PoseChain) Lt(pc2 *PoseChain) (bool, error) {
 
 // Le is MEOS posechain_le.
 func (x *PoseChain) Le(pc2 *PoseChain) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(pc2)
 	_r0, _err := functions.PosechainLe(x.Pointer(), pc2.Pointer())
 	if _err != nil {
 		return false, _err
@@ -380,6 +425,8 @@ func (x *PoseChain) Le(pc2 *PoseChain) (bool, error) {
 
 // Gt is MEOS posechain_gt.
 func (x *PoseChain) Gt(pc2 *PoseChain) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(pc2)
 	_r0, _err := functions.PosechainGt(x.Pointer(), pc2.Pointer())
 	if _err != nil {
 		return false, _err
@@ -389,6 +436,8 @@ func (x *PoseChain) Gt(pc2 *PoseChain) (bool, error) {
 
 // Ge is MEOS posechain_ge.
 func (x *PoseChain) Ge(pc2 *PoseChain) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(pc2)
 	_r0, _err := functions.PosechainGe(x.Pointer(), pc2.Pointer())
 	if _err != nil {
 		return false, _err
@@ -398,6 +447,7 @@ func (x *PoseChain) Ge(pc2 *PoseChain) (bool, error) {
 
 // ToSet is MEOS posechain_to_set.
 func (x *PoseChain) ToSet() (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.PosechainToSet(x.Pointer())
 	if _err != nil {
 		return nil, _err
@@ -431,6 +481,8 @@ func (x *PoseChain) String() string {
 
 // op_always_eq_posechain_tposechain is MEOS always_eq_posechain_tposechain.
 func (x *PoseChain) op_always_eq_posechain_tposechain(temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.AlwaysEqPosechainTposechain(x.Pointer(), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -445,6 +497,8 @@ func (x *PoseChain) AlwaysEq(temp *Temporal) (int, error) {
 
 // op_always_ne_posechain_tposechain is MEOS always_ne_posechain_tposechain.
 func (x *PoseChain) op_always_ne_posechain_tposechain(temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.AlwaysNePosechainTposechain(x.Pointer(), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -459,6 +513,8 @@ func (x *PoseChain) AlwaysNe(temp *Temporal) (int, error) {
 
 // op_contained_posechain_set is MEOS contained_posechain_set.
 func (x *PoseChain) op_contained_posechain_set(s *Set) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.ContainedPosechainSet(x.Pointer(), functions.SetFromPointer(s.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -473,6 +529,8 @@ func (x *PoseChain) Contained(s *Set) (bool, error) {
 
 // op_distance_posechain_geo is MEOS distance_posechain_geo.
 func (x *PoseChain) op_distance_posechain_geo(gs *Geo) (float64, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.DistancePosechainGeo(x.Pointer(), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -482,6 +540,8 @@ func (x *PoseChain) op_distance_posechain_geo(gs *Geo) (float64, error) {
 
 // op_distance_posechain_posechain is MEOS distance_posechain_posechain.
 func (x *PoseChain) op_distance_posechain_posechain(pc2 *PoseChain) (float64, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(pc2)
 	_r0, _err := functions.DistancePosechainPosechain(x.Pointer(), pc2.Pointer())
 	if _err != nil {
 		return 0, _err
@@ -491,6 +551,8 @@ func (x *PoseChain) op_distance_posechain_posechain(pc2 *PoseChain) (float64, er
 
 // op_distance_posechain_stbox is MEOS distance_posechain_stbox.
 func (x *PoseChain) op_distance_posechain_stbox(box *STBox) (float64, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box)
 	_r0, _err := functions.DistancePosechainSTBOX(x.Pointer(), functions.STBoxFromPointer(box.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -513,6 +575,8 @@ func (x *PoseChain) Distance(other any) (float64, error) {
 
 // op_ever_eq_posechain_tposechain is MEOS ever_eq_posechain_tposechain.
 func (x *PoseChain) op_ever_eq_posechain_tposechain(temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.EverEqPosechainTposechain(x.Pointer(), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -527,6 +591,8 @@ func (x *PoseChain) EverEq(temp *Temporal) (int, error) {
 
 // op_ever_ne_posechain_tposechain is MEOS ever_ne_posechain_tposechain.
 func (x *PoseChain) op_ever_ne_posechain_tposechain(temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.EverNePosechainTposechain(x.Pointer(), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -541,6 +607,8 @@ func (x *PoseChain) EverNe(temp *Temporal) (int, error) {
 
 // op_intersection_posechain_set is MEOS intersection_posechain_set.
 func (x *PoseChain) op_intersection_posechain_set(s *Set) (*Set, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.IntersectionPosechainSet(x.Pointer(), functions.SetFromPointer(s.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -555,6 +623,8 @@ func (x *PoseChain) Intersection(s *Set) (*Set, error) {
 
 // op_minus_posechain_set is MEOS minus_posechain_set.
 func (x *PoseChain) op_minus_posechain_set(s *Set) (*Set, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.MinusPosechainSet(x.Pointer(), functions.SetFromPointer(s.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -569,6 +639,8 @@ func (x *PoseChain) Minus(s *Set) (*Set, error) {
 
 // op_teq_posechain_tposechain is MEOS teq_posechain_tposechain.
 func (x *PoseChain) op_teq_posechain_tposechain(temp *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.TeqPosechainTposechain(x.Pointer(), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -583,6 +655,8 @@ func (x *PoseChain) Teq(temp *Temporal) (*Temporal, error) {
 
 // op_tne_posechain_tposechain is MEOS tne_posechain_tposechain.
 func (x *PoseChain) op_tne_posechain_tposechain(temp *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.TnePosechainTposechain(x.Pointer(), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -597,6 +671,8 @@ func (x *PoseChain) Tne(temp *Temporal) (*Temporal, error) {
 
 // op_union_posechain_set is MEOS union_posechain_set.
 func (x *PoseChain) op_union_posechain_set(s *Set) (*Set, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.UnionPosechainSet(x.Pointer(), functions.SetFromPointer(s.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -611,6 +687,7 @@ func (x *PoseChain) Union(s *Set) (*Set, error) {
 
 // PoseChainSetUnionAgg is the aggregate setUnionAgg: MEOS posechain_union_transfn over the values, then set_union_finalfn.
 func PoseChainSetUnionAgg(values []*PoseChain) (*Set, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.Set{}
 	for _, _v := range values {
 		_s, _err := functions.PosechainUnionTransfn(_state, _v.Pointer())

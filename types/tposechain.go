@@ -5,6 +5,8 @@ package types
 import (
 	"fmt"
 
+	"runtime"
+
 	"unsafe"
 
 	"github.com/MobilityDB/GoMEOS/functions"
@@ -16,12 +18,14 @@ type TPoseChain struct {
 
 // TPoseChainFromPointer wraps a MEOS pointer, answering nil for nil so an
 // absent MEOS result stays absent rather than becoming a live handle.
+// The value answered owns p and releases it (#own): p is a value MEOS
+// allocated and nothing else frees.
 func TPoseChainFromPointer(p unsafe.Pointer) *TPoseChain {
 	if p == nil {
 		return nil
 	}
 	v := &TPoseChain{}
-	v.ptr = p
+	v.own(p, functions.Free)
 	return v
 }
 
@@ -36,6 +40,7 @@ func TPoseChainFromGeoPose(json string) (*Temporal, error) {
 
 // AsGeoPose is MEOS tposechain_as_geopose.
 func (x *TPoseChain) AsGeoPose(precision int) (string, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TposechainAsGeopose(functions.TemporalFromPointer(x.Pointer()), precision)
 	if _err != nil {
 		return "", _err
@@ -63,6 +68,8 @@ func TPoseChainFromMFJSON(mfjson string) (*Temporal, error) {
 
 // TPoseChainFromBaseTemp is MEOS tposechain_from_base_temp.
 func TPoseChainFromBaseTemp(pc *PoseChain, temp *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(pc)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.TposechainFromBaseTemp(pc.Pointer(), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -72,6 +79,7 @@ func TPoseChainFromBaseTemp(pc *PoseChain, temp *Temporal) (*Temporal, error) {
 
 // ToTpose is MEOS tposechain_to_tpose.
 func (x *TPoseChain) ToTpose() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TposechainToTpose(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -81,6 +89,7 @@ func (x *TPoseChain) ToTpose() (*Temporal, error) {
 
 // ToTgeompoint is MEOS tposechain_to_tgeompoint.
 func (x *TPoseChain) ToTgeompoint() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TposechainToTgeompoint(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -90,6 +99,7 @@ func (x *TPoseChain) ToTgeompoint() (*Temporal, error) {
 
 // ToTgeogpoint is MEOS tposechain_to_tgeogpoint.
 func (x *TPoseChain) ToTgeogpoint() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TposechainToTgeogpoint(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -99,6 +109,7 @@ func (x *TPoseChain) ToTgeogpoint() (*Temporal, error) {
 
 // EndValue is MEOS tposechain_end_value.
 func (x *TPoseChain) EndValue() (*PoseChain, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TposechainEndValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -108,6 +119,7 @@ func (x *TPoseChain) EndValue() (*PoseChain, error) {
 
 // NumPoses is MEOS tposechain_num_poses.
 func (x *TPoseChain) NumPoses() (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TposechainNumPoses(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -117,6 +129,7 @@ func (x *TPoseChain) NumPoses() (int, error) {
 
 // StartValue is MEOS tposechain_start_value.
 func (x *TPoseChain) StartValue() (*PoseChain, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TposechainStartValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -126,6 +139,7 @@ func (x *TPoseChain) StartValue() (*PoseChain, error) {
 
 // Value is MEOS tposechain_value.
 func (x *TPoseChain) Value() (*PoseChain, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TposechainValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -135,6 +149,7 @@ func (x *TPoseChain) Value() (*PoseChain, error) {
 
 // Values is MEOS tposechain_values.
 func (x *TPoseChain) Values() ([]*PoseChain, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TposechainValues(functions.TemporalFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
@@ -150,6 +165,7 @@ func (x *TPoseChain) Values() ([]*PoseChain, error) {
 
 // Unnest is MEOS tposechain_unnest.
 func (x *TPoseChain) Unnest(values unsafe.Pointer) ([]*SpanSet, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TposechainUnnest(functions.TemporalFromPointer(x.Pointer()), values, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -165,6 +181,7 @@ func (x *TPoseChain) Unnest(values unsafe.Pointer) ([]*SpanSet, error) {
 
 // Rotate is MEOS tposechain_rotate.
 func (x *TPoseChain) Rotate(angle float64, x0 float64, y0 float64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TposechainRotate(functions.TemporalFromPointer(x.Pointer()), angle, x0, y0)
 	if _err != nil {
 		return nil, _err
@@ -174,6 +191,7 @@ func (x *TPoseChain) Rotate(angle float64, x0 float64, y0 float64) (*Temporal, e
 
 // RotateX is MEOS tposechain_rotate_x.
 func (x *TPoseChain) RotateX(angle float64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TposechainRotateX(functions.TemporalFromPointer(x.Pointer()), angle)
 	if _err != nil {
 		return nil, _err
@@ -183,6 +201,7 @@ func (x *TPoseChain) RotateX(angle float64) (*Temporal, error) {
 
 // RotateY is MEOS tposechain_rotate_y.
 func (x *TPoseChain) RotateY(angle float64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TposechainRotateY(functions.TemporalFromPointer(x.Pointer()), angle)
 	if _err != nil {
 		return nil, _err
@@ -192,6 +211,7 @@ func (x *TPoseChain) RotateY(angle float64) (*Temporal, error) {
 
 // RotateZ is MEOS tposechain_rotate_z.
 func (x *TPoseChain) RotateZ(angle float64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TposechainRotateZ(functions.TemporalFromPointer(x.Pointer()), angle)
 	if _err != nil {
 		return nil, _err
@@ -201,6 +221,7 @@ func (x *TPoseChain) RotateZ(angle float64) (*Temporal, error) {
 
 // Translate is MEOS tposechain_translate.
 func (x *TPoseChain) Translate(deltax float64, deltay float64, deltaz float64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TposechainTranslate(functions.TemporalFromPointer(x.Pointer()), deltax, deltay, deltaz)
 	if _err != nil {
 		return nil, _err
@@ -210,6 +231,8 @@ func (x *TPoseChain) Translate(deltax float64, deltay float64, deltaz float64) (
 
 // AtStbox is MEOS tposechain_at_stbox.
 func (x *TPoseChain) AtStbox(box *STBox, border_inc bool) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box)
 	_r0, _err := functions.TposechainAtSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()), border_inc)
 	if _err != nil {
 		return nil, _err
@@ -219,6 +242,8 @@ func (x *TPoseChain) AtStbox(box *STBox, border_inc bool) (*Temporal, error) {
 
 // AtValue is MEOS tposechain_at_value.
 func (x *TPoseChain) AtValue(pc *PoseChain) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(pc)
 	_r0, _err := functions.TposechainAtValue(functions.TemporalFromPointer(x.Pointer()), pc.Pointer())
 	if _err != nil {
 		return nil, _err
@@ -228,6 +253,8 @@ func (x *TPoseChain) AtValue(pc *PoseChain) (*Temporal, error) {
 
 // MinusStbox is MEOS tposechain_minus_stbox.
 func (x *TPoseChain) MinusStbox(box *STBox, border_inc bool) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box)
 	_r0, _err := functions.TposechainMinusSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()), border_inc)
 	if _err != nil {
 		return nil, _err
@@ -237,6 +264,8 @@ func (x *TPoseChain) MinusStbox(box *STBox, border_inc bool) (*Temporal, error) 
 
 // MinusValue is MEOS tposechain_minus_value.
 func (x *TPoseChain) MinusValue(pc *PoseChain) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(pc)
 	_r0, _err := functions.TposechainMinusValue(functions.TemporalFromPointer(x.Pointer()), pc.Pointer())
 	if _err != nil {
 		return nil, _err
@@ -250,7 +279,7 @@ func TPoseChainFromEWKB(wkb []byte) (*TPoseChain, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return TPoseChainFromPointer(r.Pointer()), nil
+	return Cast[TPoseChain](r), nil
 }
 
 // TPoseChainFromEWKT is the portable fromEWKT of MEOS tposechain_in.
@@ -264,7 +293,7 @@ func TPoseChainFromHexEWKB(hexwkb string) (*TPoseChain, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return TPoseChainFromPointer(r.Pointer()), nil
+	return Cast[TPoseChain](r), nil
 }
 
 // TPoseChainFromHexWKB is the portable fromHexWKB of MEOS temporal_from_hexwkb.
@@ -273,7 +302,7 @@ func TPoseChainFromHexWKB(hexwkb string) (*TPoseChain, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return TPoseChainFromPointer(r.Pointer()), nil
+	return Cast[TPoseChain](r), nil
 }
 
 // TPoseChainFromWKB is the portable fromWKB of MEOS temporal_from_wkb.
@@ -282,7 +311,7 @@ func TPoseChainFromWKB(wkb []byte) (*TPoseChain, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return TPoseChainFromPointer(r.Pointer()), nil
+	return Cast[TPoseChain](r), nil
 }
 
 // String is the text MEOS writes this value as, MEOS tspatial_as_text.
@@ -296,6 +325,8 @@ func (x *TPoseChain) String() string {
 
 // op_always_eq_tposechain_posechain is MEOS always_eq_tposechain_posechain.
 func (x *TPoseChain) op_always_eq_tposechain_posechain(posechain *PoseChain) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(posechain)
 	_r0, _err := functions.AlwaysEqTposechainPosechain(functions.TemporalFromPointer(x.Pointer()), posechain.Pointer())
 	if _err != nil {
 		return 0, _err
@@ -305,6 +336,8 @@ func (x *TPoseChain) op_always_eq_tposechain_posechain(posechain *PoseChain) (in
 
 // op_always_eq_tposechain_tposechain is MEOS always_eq_tposechain_tposechain.
 func (x *TPoseChain) op_always_eq_tposechain_tposechain(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.AlwaysEqTposechainTposechain(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -325,6 +358,8 @@ func (x *TPoseChain) AlwaysEq(other any) (int, error) {
 
 // op_always_ne_tposechain_posechain is MEOS always_ne_tposechain_posechain.
 func (x *TPoseChain) op_always_ne_tposechain_posechain(posechain *PoseChain) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(posechain)
 	_r0, _err := functions.AlwaysNeTposechainPosechain(functions.TemporalFromPointer(x.Pointer()), posechain.Pointer())
 	if _err != nil {
 		return 0, _err
@@ -334,6 +369,8 @@ func (x *TPoseChain) op_always_ne_tposechain_posechain(posechain *PoseChain) (in
 
 // op_always_ne_tposechain_tposechain is MEOS always_ne_tposechain_tposechain.
 func (x *TPoseChain) op_always_ne_tposechain_tposechain(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.AlwaysNeTposechainTposechain(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -354,6 +391,8 @@ func (x *TPoseChain) AlwaysNe(other any) (int, error) {
 
 // op_always_overlaps_tposechain_stbox is MEOS always_overlaps_tposechain_stbox.
 func (x *TPoseChain) op_always_overlaps_tposechain_stbox(box *STBox) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box)
 	_r0, _err := functions.AlwaysOverlapsTposechainSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -374,6 +413,8 @@ func (x *TPoseChain) AlwaysOverlaps(other any) (int, error) {
 
 // op_ever_eq_tposechain_posechain is MEOS ever_eq_tposechain_posechain.
 func (x *TPoseChain) op_ever_eq_tposechain_posechain(posechain *PoseChain) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(posechain)
 	_r0, _err := functions.EverEqTposechainPosechain(functions.TemporalFromPointer(x.Pointer()), posechain.Pointer())
 	if _err != nil {
 		return 0, _err
@@ -383,6 +424,8 @@ func (x *TPoseChain) op_ever_eq_tposechain_posechain(posechain *PoseChain) (int,
 
 // op_ever_eq_tposechain_tposechain is MEOS ever_eq_tposechain_tposechain.
 func (x *TPoseChain) op_ever_eq_tposechain_tposechain(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.EverEqTposechainTposechain(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -403,6 +446,8 @@ func (x *TPoseChain) EverEq(other any) (int, error) {
 
 // op_ever_ne_tposechain_posechain is MEOS ever_ne_tposechain_posechain.
 func (x *TPoseChain) op_ever_ne_tposechain_posechain(posechain *PoseChain) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(posechain)
 	_r0, _err := functions.EverNeTposechainPosechain(functions.TemporalFromPointer(x.Pointer()), posechain.Pointer())
 	if _err != nil {
 		return 0, _err
@@ -412,6 +457,8 @@ func (x *TPoseChain) op_ever_ne_tposechain_posechain(posechain *PoseChain) (int,
 
 // op_ever_ne_tposechain_tposechain is MEOS ever_ne_tposechain_tposechain.
 func (x *TPoseChain) op_ever_ne_tposechain_tposechain(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.EverNeTposechainTposechain(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -432,6 +479,8 @@ func (x *TPoseChain) EverNe(other any) (int, error) {
 
 // op_ever_overlaps_tposechain_stbox is MEOS ever_overlaps_tposechain_stbox.
 func (x *TPoseChain) op_ever_overlaps_tposechain_stbox(box *STBox) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box)
 	_r0, _err := functions.EverOverlapsTposechainSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -452,6 +501,8 @@ func (x *TPoseChain) EverOverlaps(other any) (int, error) {
 
 // op_nad_tposechain_geo is MEOS nad_tposechain_geo.
 func (x *TPoseChain) op_nad_tposechain_geo(gs *Geo) (float64, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.NadTposechainGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -461,6 +512,8 @@ func (x *TPoseChain) op_nad_tposechain_geo(gs *Geo) (float64, error) {
 
 // op_nad_tposechain_posechain is MEOS nad_tposechain_posechain.
 func (x *TPoseChain) op_nad_tposechain_posechain(pc *PoseChain) (float64, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(pc)
 	_r0, _err := functions.NadTposechainPosechain(functions.TemporalFromPointer(x.Pointer()), pc.Pointer())
 	if _err != nil {
 		return 0, _err
@@ -470,6 +523,8 @@ func (x *TPoseChain) op_nad_tposechain_posechain(pc *PoseChain) (float64, error)
 
 // op_nad_tposechain_stbox is MEOS nad_tposechain_stbox.
 func (x *TPoseChain) op_nad_tposechain_stbox(box *STBox) (float64, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box)
 	_r0, _err := functions.NadTposechainSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -479,6 +534,8 @@ func (x *TPoseChain) op_nad_tposechain_stbox(box *STBox) (float64, error) {
 
 // op_nad_tposechain_tposechain is MEOS nad_tposechain_tposechain.
 func (x *TPoseChain) op_nad_tposechain_tposechain(temp2 *Temporal) (float64, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.NadTposechainTposechain(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -503,6 +560,8 @@ func (x *TPoseChain) Nad(other any) (float64, error) {
 
 // op_nai_tposechain_geo is MEOS nai_tposechain_geo.
 func (x *TPoseChain) op_nai_tposechain_geo(gs *Geo) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.NaiTposechainGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -512,6 +571,8 @@ func (x *TPoseChain) op_nai_tposechain_geo(gs *Geo) (*Temporal, error) {
 
 // op_nai_tposechain_posechain is MEOS nai_tposechain_posechain.
 func (x *TPoseChain) op_nai_tposechain_posechain(pc *PoseChain) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(pc)
 	_r0, _err := functions.NaiTposechainPosechain(functions.TemporalFromPointer(x.Pointer()), pc.Pointer())
 	if _err != nil {
 		return nil, _err
@@ -521,6 +582,8 @@ func (x *TPoseChain) op_nai_tposechain_posechain(pc *PoseChain) (*Temporal, erro
 
 // op_nai_tposechain_tposechain is MEOS nai_tposechain_tposechain.
 func (x *TPoseChain) op_nai_tposechain_tposechain(temp2 *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.NaiTposechainTposechain(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -543,6 +606,8 @@ func (x *TPoseChain) Nai(other any) (*Temporal, error) {
 
 // op_shortestline_tposechain_geo is MEOS shortestline_tposechain_geo.
 func (x *TPoseChain) op_shortestline_tposechain_geo(gs *Geo) (*Geo, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.ShortestlineTposechainGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -552,6 +617,8 @@ func (x *TPoseChain) op_shortestline_tposechain_geo(gs *Geo) (*Geo, error) {
 
 // op_shortestline_tposechain_posechain is MEOS shortestline_tposechain_posechain.
 func (x *TPoseChain) op_shortestline_tposechain_posechain(pc *PoseChain) (*Geo, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(pc)
 	_r0, _err := functions.ShortestlineTposechainPosechain(functions.TemporalFromPointer(x.Pointer()), pc.Pointer())
 	if _err != nil {
 		return nil, _err
@@ -561,6 +628,8 @@ func (x *TPoseChain) op_shortestline_tposechain_posechain(pc *PoseChain) (*Geo, 
 
 // op_shortestline_tposechain_tposechain is MEOS shortestline_tposechain_tposechain.
 func (x *TPoseChain) op_shortestline_tposechain_tposechain(temp2 *Temporal) (*Geo, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.ShortestlineTposechainTposechain(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -583,6 +652,8 @@ func (x *TPoseChain) ShortestLine(other any) (*Geo, error) {
 
 // op_tdistance_tposechain_geo is MEOS tdistance_tposechain_geo.
 func (x *TPoseChain) op_tdistance_tposechain_geo(gs *Geo) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.TdistanceTposechainGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -592,6 +663,8 @@ func (x *TPoseChain) op_tdistance_tposechain_geo(gs *Geo) (*Temporal, error) {
 
 // op_tdistance_tposechain_posechain is MEOS tdistance_tposechain_posechain.
 func (x *TPoseChain) op_tdistance_tposechain_posechain(pc *PoseChain) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(pc)
 	_r0, _err := functions.TdistanceTposechainPosechain(functions.TemporalFromPointer(x.Pointer()), pc.Pointer())
 	if _err != nil {
 		return nil, _err
@@ -601,6 +674,8 @@ func (x *TPoseChain) op_tdistance_tposechain_posechain(pc *PoseChain) (*Temporal
 
 // op_tdistance_tposechain_tposechain is MEOS tdistance_tposechain_tposechain.
 func (x *TPoseChain) op_tdistance_tposechain_tposechain(temp2 *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.TdistanceTposechainTposechain(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -623,6 +698,8 @@ func (x *TPoseChain) TDistance(other any) (*Temporal, error) {
 
 // op_teq_tposechain_posechain is MEOS teq_tposechain_posechain.
 func (x *TPoseChain) op_teq_tposechain_posechain(posechain *PoseChain) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(posechain)
 	_r0, _err := functions.TeqTposechainPosechain(functions.TemporalFromPointer(x.Pointer()), posechain.Pointer())
 	if _err != nil {
 		return nil, _err
@@ -643,6 +720,8 @@ func (x *TPoseChain) Teq(other any) (*Temporal, error) {
 
 // op_tne_tposechain_posechain is MEOS tne_tposechain_posechain.
 func (x *TPoseChain) op_tne_tposechain_posechain(posechain *PoseChain) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(posechain)
 	_r0, _err := functions.TneTposechainPosechain(functions.TemporalFromPointer(x.Pointer()), posechain.Pointer())
 	if _err != nil {
 		return nil, _err
@@ -663,6 +742,7 @@ func (x *TPoseChain) Tne(other any) (*Temporal, error) {
 
 // TPoseChainTCount is the aggregate tCount: MEOS temporal_tcount_transfn over the values, then temporal_tagg_finalfn.
 func TPoseChainTCount(values []*TPoseChain) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TemporalTcountTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
@@ -680,6 +760,8 @@ func TPoseChainTCount(values []*TPoseChain) (*Temporal, error) {
 
 // TPoseChainWCount is the aggregate wCount: MEOS temporal_wcount_transfn over the values, then temporal_tagg_finalfn.
 func TPoseChainWCount(values []*TPoseChain, interv *functions.Interval) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
+	defer runtime.KeepAlive(interv)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TemporalWcountTransfn(_state, functions.TemporalFromPointer(_v.Pointer()), interv)
@@ -697,6 +779,7 @@ func TPoseChainWCount(values []*TPoseChain, interv *functions.Interval) (*Tempor
 
 // TPoseChainMergeAgg is the aggregate mergeAgg: MEOS temporal_merge_transfn over the values, then temporal_tagg_finalfn.
 func TPoseChainMergeAgg(values []*TPoseChain) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TemporalMergeTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
@@ -714,6 +797,8 @@ func TPoseChainMergeAgg(values []*TPoseChain) (*Temporal, error) {
 
 // TPoseChainAppendInstantAgg is the aggregate appendInstantAgg: MEOS temporal_app_tinst_transfn over the values, then temporal_append_finalfn.
 func TPoseChainAppendInstantAgg(values []*TPoseChain, interp string, maxdist float64, maxt *functions.Interval) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
+	defer runtime.KeepAlive(maxt)
 	_state := &functions.Temporal{}
 	_e_interp, _err := functions.InterptypeFromString(interp)
 	if _err != nil {
@@ -735,6 +820,7 @@ func TPoseChainAppendInstantAgg(values []*TPoseChain, interp string, maxdist flo
 
 // TPoseChainAppendSequenceAgg is the aggregate appendSequenceAgg: MEOS temporal_app_tseq_transfn over the values, then temporal_append_finalfn.
 func TPoseChainAppendSequenceAgg(values []*TPoseChain) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.Temporal{}
 	for _, _v := range values {
 		_s, _err := functions.TemporalAppTseqTransfn(_state, functions.TSequenceFromPointer(_v.Pointer()))

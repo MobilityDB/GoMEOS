@@ -5,6 +5,8 @@ package types
 import (
 	"fmt"
 
+	"runtime"
+
 	"unsafe"
 
 	"github.com/MobilityDB/GoMEOS/functions"
@@ -16,12 +18,14 @@ type TextSet struct {
 
 // TextSetFromPointer wraps a MEOS pointer, answering nil for nil so an
 // absent MEOS result stays absent rather than becoming a live handle.
+// The value answered owns p and releases it (#own): p is a value MEOS
+// allocated and nothing else frees.
 func TextSetFromPointer(p unsafe.Pointer) *TextSet {
 	if p == nil {
 		return nil
 	}
 	v := &TextSet{}
-	v.ptr = p
+	v.own(p, functions.Free)
 	return v
 }
 
@@ -36,6 +40,7 @@ func TextSetFromText(str string) (*TextSet, error) {
 
 // TextSetMake is MEOS textset_make.
 func TextSetMake(values []*Text) (*Set, error) {
+	defer runtime.KeepAlive(values)
 	_ptrs_values := make([]unsafe.Pointer, len(values))
 	for _i, _v := range values {
 		_ptrs_values[_i] = _v.Pointer()
@@ -53,6 +58,7 @@ func TextSetMake(values []*Text) (*Set, error) {
 
 // EndValue is MEOS textset_end_value.
 func (x *TextSet) EndValue() (string, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TextsetEndValue(functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return "", _err
@@ -62,6 +68,7 @@ func (x *TextSet) EndValue() (string, error) {
 
 // StartValue is MEOS textset_start_value.
 func (x *TextSet) StartValue() (string, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TextsetStartValue(functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return "", _err
@@ -71,6 +78,7 @@ func (x *TextSet) StartValue() (string, error) {
 
 // ValueN is MEOS textset_value_n.
 func (x *TextSet) ValueN(n int) (string, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TextsetValueN(functions.SetFromPointer(x.Pointer()), n)
 	if _err != nil {
 		return "", false, _err
@@ -83,6 +91,7 @@ func (x *TextSet) ValueN(n int) (string, bool, error) {
 
 // Values is MEOS textset_values.
 func (x *TextSet) Values() ([]*Text, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TextsetValues(functions.SetFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
@@ -98,6 +107,7 @@ func (x *TextSet) Values() ([]*Text, error) {
 
 // Initcap is MEOS textset_initcap.
 func (x *TextSet) Initcap() (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TextsetInitcap(functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -107,6 +117,7 @@ func (x *TextSet) Initcap() (*Set, error) {
 
 // Lower is MEOS textset_lower.
 func (x *TextSet) Lower() (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TextsetLower(functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -116,6 +127,7 @@ func (x *TextSet) Lower() (*Set, error) {
 
 // Upper is MEOS textset_upper.
 func (x *TextSet) Upper() (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TextsetUpper(functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -125,6 +137,7 @@ func (x *TextSet) Upper() (*Set, error) {
 
 // ToJsonbset is MEOS textset_to_jsonbset.
 func (x *TextSet) ToJsonbset() (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TextsetToJsonbset(functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -138,7 +151,7 @@ func TextSetFromHexWKB(hexwkb string) (*TextSet, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return TextSetFromPointer(r.Pointer()), nil
+	return Cast[TextSet](r), nil
 }
 
 // TextSetFromWKB is the portable fromWKB of MEOS set_from_wkb.
@@ -147,7 +160,7 @@ func TextSetFromWKB(wkb []byte) (*TextSet, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return TextSetFromPointer(r.Pointer()), nil
+	return Cast[TextSet](r), nil
 }
 
 // String is the text MEOS writes this value as, MEOS set_out.
@@ -161,6 +174,7 @@ func (x *TextSet) String() string {
 
 // op_contains_set_text is MEOS contains_set_text.
 func (x *TextSet) op_contains_set_text(t string) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.ContainsSetText(functions.SetFromPointer(x.Pointer()), t)
 	if _err != nil {
 		return false, _err
@@ -181,6 +195,7 @@ func (x *TextSet) Contains(other any) (bool, error) {
 
 // op_intersection_set_text is MEOS intersection_set_text.
 func (x *TextSet) op_intersection_set_text(txt string) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.IntersectionSetText(functions.SetFromPointer(x.Pointer()), txt)
 	if _err != nil {
 		return nil, _err
@@ -201,6 +216,7 @@ func (x *TextSet) Intersection(other any) (*Set, error) {
 
 // op_left_set_text is MEOS left_set_text.
 func (x *TextSet) op_left_set_text(txt string) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.LeftSetText(functions.SetFromPointer(x.Pointer()), txt)
 	if _err != nil {
 		return false, _err
@@ -221,6 +237,7 @@ func (x *TextSet) Left(other any) (bool, error) {
 
 // op_minus_set_text is MEOS minus_set_text.
 func (x *TextSet) op_minus_set_text(txt string) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.MinusSetText(functions.SetFromPointer(x.Pointer()), txt)
 	if _err != nil {
 		return nil, _err
@@ -241,6 +258,7 @@ func (x *TextSet) Minus(other any) (*Set, error) {
 
 // op_overleft_set_text is MEOS overleft_set_text.
 func (x *TextSet) op_overleft_set_text(txt string) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.OverleftSetText(functions.SetFromPointer(x.Pointer()), txt)
 	if _err != nil {
 		return false, _err
@@ -261,6 +279,7 @@ func (x *TextSet) Overleft(other any) (bool, error) {
 
 // op_overright_set_text is MEOS overright_set_text.
 func (x *TextSet) op_overright_set_text(txt string) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.OverrightSetText(functions.SetFromPointer(x.Pointer()), txt)
 	if _err != nil {
 		return false, _err
@@ -281,6 +300,7 @@ func (x *TextSet) Overright(other any) (bool, error) {
 
 // op_right_set_text is MEOS right_set_text.
 func (x *TextSet) op_right_set_text(txt string) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.RightSetText(functions.SetFromPointer(x.Pointer()), txt)
 	if _err != nil {
 		return false, _err
@@ -301,6 +321,7 @@ func (x *TextSet) Right(other any) (bool, error) {
 
 // op_textcat_textset_text is MEOS textcat_textset_text.
 func (x *TextSet) op_textcat_textset_text(txt string) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TextcatTextsetText(functions.SetFromPointer(x.Pointer()), txt)
 	if _err != nil {
 		return nil, _err
@@ -315,6 +336,7 @@ func (x *TextSet) Textcat(txt string) (*Set, error) {
 
 // op_union_set_text is MEOS union_set_text.
 func (x *TextSet) op_union_set_text(txt string) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.UnionSetText(functions.SetFromPointer(x.Pointer()), txt)
 	if _err != nil {
 		return nil, _err
