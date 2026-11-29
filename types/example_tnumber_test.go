@@ -80,9 +80,9 @@ func ExampleTNumber_Integral() {
 	// 0 <nil>
 }
 
-func ExampleTNumber_Twavg() {
+func ExampleTNumber_TwAvg() {
 	seq, _ := types.TFloatFromText(tfloatSeq)
-	fmt.Println(seq.Twavg())
+	fmt.Println(seq.TwAvg())
 	// Output:
 	// 2.3000000000000003 <nil>
 }

@@ -112,8 +112,8 @@ func PoseFromText(str string) (*Pose, error) {
 	return PoseFromPointer(_r0.Pointer()), nil
 }
 
-// PoseFromGeopose is MEOS pose_from_geopose.
-func PoseFromGeopose(json string) (*Pose, error) {
+// PoseFromGeoPose is MEOS pose_from_geopose.
+func PoseFromGeoPose(json string) (*Pose, error) {
 	_r0, _err := functions.PoseFromGeopose(json)
 	if _err != nil {
 		return nil, _err
@@ -121,8 +121,8 @@ func PoseFromGeopose(json string) (*Pose, error) {
 	return PoseFromPointer(_r0.Pointer()), nil
 }
 
-// AsGeopose is MEOS pose_as_geopose.
-func (x *Pose) AsGeopose(conformance int, precision int) (string, error) {
+// AsGeoPose is MEOS pose_as_geopose.
+func (x *Pose) AsGeoPose(conformance int, precision int) (string, error) {
 	_r0, _err := functions.PoseAsGeopose(functions.PoseFromPointer(x.Pointer()), conformance, precision)
 	if _err != nil {
 		return "", _err

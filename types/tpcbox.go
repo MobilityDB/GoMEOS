@@ -130,8 +130,8 @@ func (x *TPCBox) Copy() (*TPCBox, error) {
 	return TPCBoxFromPointer(_r0.Pointer()), nil
 }
 
-// Hasx is MEOS tpcbox_hasx.
-func (x *TPCBox) Hasx() (bool, error) {
+// HasX is MEOS tpcbox_hasx.
+func (x *TPCBox) HasX() (bool, error) {
 	_r0, _err := functions.TpcboxHasx(functions.TPCBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -139,8 +139,8 @@ func (x *TPCBox) Hasx() (bool, error) {
 	return _r0, nil
 }
 
-// Hasz is MEOS tpcbox_hasz.
-func (x *TPCBox) Hasz() (bool, error) {
+// HasZ is MEOS tpcbox_hasz.
+func (x *TPCBox) HasZ() (bool, error) {
 	_r0, _err := functions.TpcboxHasz(functions.TPCBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -148,8 +148,8 @@ func (x *TPCBox) Hasz() (bool, error) {
 	return _r0, nil
 }
 
-// Hast is MEOS tpcbox_hast.
-func (x *TPCBox) Hast() (bool, error) {
+// HasT is MEOS tpcbox_hast.
+func (x *TPCBox) HasT() (bool, error) {
 	_r0, _err := functions.TpcboxHast(functions.TPCBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -166,8 +166,8 @@ func (x *TPCBox) Geodetic() (bool, error) {
 	return _r0, nil
 }
 
-// Xmin is MEOS tpcbox_xmin.
-func (x *TPCBox) Xmin() (float64, bool, error) {
+// XMin is MEOS tpcbox_xmin.
+func (x *TPCBox) XMin() (float64, bool, error) {
 	_found, _value, _err := functions.TpcboxXmin(functions.TPCBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, false, _err
@@ -178,8 +178,8 @@ func (x *TPCBox) Xmin() (float64, bool, error) {
 	return _value, true, nil
 }
 
-// Xmax is MEOS tpcbox_xmax.
-func (x *TPCBox) Xmax() (float64, bool, error) {
+// XMax is MEOS tpcbox_xmax.
+func (x *TPCBox) XMax() (float64, bool, error) {
 	_found, _value, _err := functions.TpcboxXmax(functions.TPCBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, false, _err
@@ -190,8 +190,8 @@ func (x *TPCBox) Xmax() (float64, bool, error) {
 	return _value, true, nil
 }
 
-// Ymin is MEOS tpcbox_ymin.
-func (x *TPCBox) Ymin() (float64, bool, error) {
+// YMin is MEOS tpcbox_ymin.
+func (x *TPCBox) YMin() (float64, bool, error) {
 	_found, _value, _err := functions.TpcboxYmin(functions.TPCBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, false, _err
@@ -202,8 +202,8 @@ func (x *TPCBox) Ymin() (float64, bool, error) {
 	return _value, true, nil
 }
 
-// Ymax is MEOS tpcbox_ymax.
-func (x *TPCBox) Ymax() (float64, bool, error) {
+// YMax is MEOS tpcbox_ymax.
+func (x *TPCBox) YMax() (float64, bool, error) {
 	_found, _value, _err := functions.TpcboxYmax(functions.TPCBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, false, _err
@@ -214,8 +214,8 @@ func (x *TPCBox) Ymax() (float64, bool, error) {
 	return _value, true, nil
 }
 
-// Zmin is MEOS tpcbox_zmin.
-func (x *TPCBox) Zmin() (float64, bool, error) {
+// ZMin is MEOS tpcbox_zmin.
+func (x *TPCBox) ZMin() (float64, bool, error) {
 	_found, _value, _err := functions.TpcboxZmin(functions.TPCBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, false, _err
@@ -226,8 +226,8 @@ func (x *TPCBox) Zmin() (float64, bool, error) {
 	return _value, true, nil
 }
 
-// Zmax is MEOS tpcbox_zmax.
-func (x *TPCBox) Zmax() (float64, bool, error) {
+// ZMax is MEOS tpcbox_zmax.
+func (x *TPCBox) ZMax() (float64, bool, error) {
 	_found, _value, _err := functions.TpcboxZmax(functions.TPCBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, false, _err
@@ -238,8 +238,8 @@ func (x *TPCBox) Zmax() (float64, bool, error) {
 	return _value, true, nil
 }
 
-// Tmin is MEOS tpcbox_tmin.
-func (x *TPCBox) Tmin() (int64, bool, error) {
+// TMin is MEOS tpcbox_tmin.
+func (x *TPCBox) TMin() (int64, bool, error) {
 	_found, _value, _err := functions.TpcboxTmin(functions.TPCBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, false, _err
@@ -250,8 +250,8 @@ func (x *TPCBox) Tmin() (int64, bool, error) {
 	return _value, true, nil
 }
 
-// TminInc is MEOS tpcbox_tmin_inc.
-func (x *TPCBox) TminInc() (bool, bool, error) {
+// TMinInc is MEOS tpcbox_tmin_inc.
+func (x *TPCBox) TMinInc() (bool, bool, error) {
 	_found, _value, _err := functions.TpcboxTminInc(functions.TPCBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, false, _err
@@ -262,8 +262,8 @@ func (x *TPCBox) TminInc() (bool, bool, error) {
 	return _value, true, nil
 }
 
-// Tmax is MEOS tpcbox_tmax.
-func (x *TPCBox) Tmax() (int64, bool, error) {
+// TMax is MEOS tpcbox_tmax.
+func (x *TPCBox) TMax() (int64, bool, error) {
 	_found, _value, _err := functions.TpcboxTmax(functions.TPCBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, false, _err
@@ -274,8 +274,8 @@ func (x *TPCBox) Tmax() (int64, bool, error) {
 	return _value, true, nil
 }
 
-// TmaxInc is MEOS tpcbox_tmax_inc.
-func (x *TPCBox) TmaxInc() (bool, bool, error) {
+// TMaxInc is MEOS tpcbox_tmax_inc.
+func (x *TPCBox) TMaxInc() (bool, bool, error) {
 	_found, _value, _err := functions.TpcboxTmaxInc(functions.TPCBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, false, _err

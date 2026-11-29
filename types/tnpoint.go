@@ -220,8 +220,8 @@ func (x *TNPoint) Unnest(values unsafe.Pointer) ([]*SpanSet, error) {
 	return _out, nil
 }
 
-// Twcentroid is MEOS tnpoint_twcentroid.
-func (x *TNPoint) Twcentroid() (*Geo, error) {
+// TwCentroid is MEOS tnpoint_twcentroid.
+func (x *TNPoint) TwCentroid() (*Geo, error) {
 	_r0, _err := functions.TnpointTwcentroid(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -831,8 +831,8 @@ func (x *TNPoint) op_shortestline_tnpoint_tnpoint(temp2 *Temporal) (*Geo, error)
 	return GeoFromPointer(_r0.Pointer()), nil
 }
 
-// Shortestline is the operator shortestline of TNPoint: it calls the MEOS function whose second operand has the type of other.
-func (x *TNPoint) Shortestline(other any) (*Geo, error) {
+// ShortestLine is the operator shortestLine of TNPoint: it calls the MEOS function whose second operand has the type of other.
+func (x *TNPoint) ShortestLine(other any) (*Geo, error) {
 	switch v := other.(type) {
 	case *Geo:
 		return x.op_shortestline_tnpoint_geo(v)
@@ -841,7 +841,7 @@ func (x *TNPoint) Shortestline(other any) (*Geo, error) {
 	case *Temporal:
 		return x.op_shortestline_tnpoint_tnpoint(v)
 	}
-	return nil, fmt.Errorf("Shortestline of TNPoint takes no %T", other)
+	return nil, fmt.Errorf("ShortestLine of TNPoint takes no %T", other)
 }
 
 // op_tdistance_tnpoint_npoint is MEOS tdistance_tnpoint_npoint.
@@ -871,8 +871,8 @@ func (x *TNPoint) op_tdistance_tnpoint_tnpoint(temp2 *Temporal) (*Temporal, erro
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// Tdistance is the operator tdistance of TNPoint: it calls the MEOS function whose second operand has the type of other.
-func (x *TNPoint) Tdistance(other any) (*Temporal, error) {
+// TDistance is the operator tDistance of TNPoint: it calls the MEOS function whose second operand has the type of other.
+func (x *TNPoint) TDistance(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *Geo:
 		return x.op_tdistance_tnpoint_geo(v)
@@ -881,7 +881,7 @@ func (x *TNPoint) Tdistance(other any) (*Temporal, error) {
 	case *Temporal:
 		return x.op_tdistance_tnpoint_tnpoint(v)
 	}
-	return nil, fmt.Errorf("Tdistance of TNPoint takes no %T", other)
+	return nil, fmt.Errorf("TDistance of TNPoint takes no %T", other)
 }
 
 // op_teq_tnpoint_npoint is MEOS teq_tnpoint_npoint.

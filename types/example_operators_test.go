@@ -73,7 +73,7 @@ func Example_rasterMapAlgebra() {
 	fmt.Println(bytes.Equal(pixels(plus), pixels(band(empty, 8.5))), err)
 	twice, err := r.Add(r)
 	fmt.Println(bytes.Equal(pixels(twice), pixels(band(empty, 14))), err)
-	from, err := r.Rsub(10)
+	from, err := r.RSub(10)
 	fmt.Println(bytes.Equal(pixels(from), pixels(band(empty, 3))), err)
 	fmt.Println(bytes.Equal(pixels(from), pixels(band(empty, -3))))
 	_, err = r.Add("1.5")

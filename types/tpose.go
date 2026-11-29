@@ -25,8 +25,8 @@ func TPoseFromPointer(p unsafe.Pointer) *TPose {
 	return v
 }
 
-// TPoseFromGeopose is MEOS tpose_from_geopose.
-func TPoseFromGeopose(json string) (*Temporal, error) {
+// TPoseFromGeoPose is MEOS tpose_from_geopose.
+func TPoseFromGeoPose(json string) (*Temporal, error) {
 	_r0, _err := functions.TposeFromGeopose(json)
 	if _err != nil {
 		return nil, _err
@@ -34,8 +34,8 @@ func TPoseFromGeopose(json string) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// AsGeopose is MEOS tpose_as_geopose.
-func (x *TPose) AsGeopose(conformance int, precision int) (string, error) {
+// AsGeoPose is MEOS tpose_as_geopose.
+func (x *TPose) AsGeoPose(conformance int, precision int) (string, error) {
 	_r0, _err := functions.TposeAsGeopose(functions.TemporalFromPointer(x.Pointer()), conformance, precision)
 	if _err != nil {
 		return "", _err
@@ -43,8 +43,8 @@ func (x *TPose) AsGeopose(conformance int, precision int) (string, error) {
 	return _r0, nil
 }
 
-// AsGeoposeStreamHeader is MEOS tpose_as_geopose_stream_header.
-func (x *TPose) AsGeoposeStreamHeader(precision int) (string, error) {
+// AsGeoPoseStreamHeader is MEOS tpose_as_geopose_stream_header.
+func (x *TPose) AsGeoPoseStreamHeader(precision int) (string, error) {
 	_r0, _err := functions.TposeAsGeoposeStreamHeader(functions.TemporalFromPointer(x.Pointer()), precision)
 	if _err != nil {
 		return "", _err
@@ -52,8 +52,8 @@ func (x *TPose) AsGeoposeStreamHeader(precision int) (string, error) {
 	return _r0, nil
 }
 
-// AsGeoposeStreamElement is MEOS tpose_as_geopose_stream_element.
-func (x *TPose) AsGeoposeStreamElement(inst *Temporal, precision int) (string, error) {
+// AsGeoPoseStreamElement is MEOS tpose_as_geopose_stream_element.
+func (x *TPose) AsGeoPoseStreamElement(inst *Temporal, precision int) (string, error) {
 	_r0, _err := functions.TposeAsGeoposeStreamElement(functions.TemporalFromPointer(x.Pointer()), functions.TInstantFromPointer(inst.Pointer()), precision)
 	if _err != nil {
 		return "", _err
@@ -61,8 +61,8 @@ func (x *TPose) AsGeoposeStreamElement(inst *Temporal, precision int) (string, e
 	return _r0, nil
 }
 
-// AsGeoposeStream is MEOS tpose_as_geopose_stream.
-func (x *TPose) AsGeoposeStream(precision int) (string, error) {
+// AsGeoPoseStream is MEOS tpose_as_geopose_stream.
+func (x *TPose) AsGeoPoseStream(precision int) (string, error) {
 	_r0, _err := functions.TposeAsGeoposeStream(functions.TemporalFromPointer(x.Pointer()), precision)
 	if _err != nil {
 		return "", _err
@@ -133,8 +133,8 @@ func (x *TPose) RotateY(angle float64) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// Force2d is MEOS tpose_force2d.
-func (x *TPose) Force2d() (*Temporal, error) {
+// Force2D is MEOS tpose_force2d.
+func (x *TPose) Force2D() (*Temporal, error) {
 	_r0, _err := functions.TposeForce2d(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -781,8 +781,8 @@ func (x *TPose) op_shortestline_tpose_tpose(temp2 *Temporal) (*Geo, error) {
 	return GeoFromPointer(_r0.Pointer()), nil
 }
 
-// Shortestline is the operator shortestline of TPose: it calls the MEOS function whose second operand has the type of other.
-func (x *TPose) Shortestline(other any) (*Geo, error) {
+// ShortestLine is the operator shortestLine of TPose: it calls the MEOS function whose second operand has the type of other.
+func (x *TPose) ShortestLine(other any) (*Geo, error) {
 	switch v := other.(type) {
 	case *Geo:
 		return x.op_shortestline_tpose_geo(v)
@@ -791,7 +791,7 @@ func (x *TPose) Shortestline(other any) (*Geo, error) {
 	case *Temporal:
 		return x.op_shortestline_tpose_tpose(v)
 	}
-	return nil, fmt.Errorf("Shortestline of TPose takes no %T", other)
+	return nil, fmt.Errorf("ShortestLine of TPose takes no %T", other)
 }
 
 // op_tdistance_tpose_pose is MEOS tdistance_tpose_pose.
@@ -821,8 +821,8 @@ func (x *TPose) op_tdistance_tpose_tpose(temp2 *Temporal) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// Tdistance is the operator tdistance of TPose: it calls the MEOS function whose second operand has the type of other.
-func (x *TPose) Tdistance(other any) (*Temporal, error) {
+// TDistance is the operator tDistance of TPose: it calls the MEOS function whose second operand has the type of other.
+func (x *TPose) TDistance(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *Geo:
 		return x.op_tdistance_tpose_geo(v)
@@ -831,7 +831,7 @@ func (x *TPose) Tdistance(other any) (*Temporal, error) {
 	case *Temporal:
 		return x.op_tdistance_tpose_tpose(v)
 	}
-	return nil, fmt.Errorf("Tdistance of TPose takes no %T", other)
+	return nil, fmt.Errorf("TDistance of TPose takes no %T", other)
 }
 
 // op_teq_tpose_pose is MEOS teq_tpose_pose.

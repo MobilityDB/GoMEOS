@@ -92,8 +92,8 @@ func PcschemaCompression(pcid uint32) (string, error) {
 	return _r0, nil
 }
 
-// PcschemaNdims is MEOS meos_pc_schema_ndims.
-func PcschemaNdims(pcid uint32) (int32, error) {
+// PcschemaNDims is MEOS meos_pc_schema_ndims.
+func PcschemaNDims(pcid uint32) (int32, error) {
 	_r0, _err := functions.MeosPcSchemaNdims(pcid)
 	if _err != nil {
 		return 0, _err

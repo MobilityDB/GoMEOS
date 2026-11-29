@@ -986,8 +986,8 @@ func (x *Temporal) Tsample(duration *functions.Interval, torigin int64, interp f
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// DyntimewarpDistance is MEOS temporal_dyntimewarp_distance.
-func (x *Temporal) DyntimewarpDistance(temp2 *Temporal, spheroid bool) (float64, error) {
+// DynTimeWarpDistance is MEOS temporal_dyntimewarp_distance.
+func (x *Temporal) DynTimeWarpDistance(temp2 *Temporal, spheroid bool) (float64, error) {
 	_r0, _err := functions.TemporalDyntimewarpDistance(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()), spheroid)
 	if _err != nil {
 		return 0, _err
@@ -995,8 +995,8 @@ func (x *Temporal) DyntimewarpDistance(temp2 *Temporal, spheroid bool) (float64,
 	return _r0, nil
 }
 
-// DyntimewarpPath is MEOS temporal_dyntimewarp_path.
-func (x *Temporal) DyntimewarpPath(temp2 *Temporal, spheroid bool, count unsafe.Pointer) (*functions.Match, error) {
+// DynTimeWarpPath is MEOS temporal_dyntimewarp_path.
+func (x *Temporal) DynTimeWarpPath(temp2 *Temporal, spheroid bool, count unsafe.Pointer) (*functions.Match, error) {
 	_r0, _err := functions.TemporalDyntimewarpPath(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()), spheroid, count)
 	if _err != nil {
 		return nil, _err

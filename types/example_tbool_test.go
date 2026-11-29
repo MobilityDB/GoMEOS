@@ -71,17 +71,17 @@ func ExampleTBool_Tne() {
 	// {f@2022-10-01 00:00:00+00, f@2022-10-02 00:00:00+00, f@2022-10-03 00:00:00+00}
 }
 
-func ExampleTBool_Tand() {
+func ExampleTBool_TAnd() {
 	seq, _ := types.TBoolFromText("{TRUE@2022-10-01, TRUE@2022-10-02,TRUE@2022-10-03}")
-	res, _ := seq.Tand(true)
+	res, _ := seq.TAnd(true)
 	fmt.Println(text(res.AsText(15)))
 	// Output:
 	// {t@2022-10-01 00:00:00+00, t@2022-10-02 00:00:00+00, t@2022-10-03 00:00:00+00}
 }
 
-func ExampleTBool_Tnot() {
+func ExampleTBool_TNot() {
 	seq, _ := types.TBoolFromText("{TRUE@2022-10-01, TRUE@2022-10-02,TRUE@2022-10-03}")
-	res, _ := seq.Tnot()
+	res, _ := seq.TNot()
 	fmt.Println(text(res.AsText(15)))
 	// Output:
 	// {f@2022-10-01 00:00:00+00, f@2022-10-02 00:00:00+00, f@2022-10-03 00:00:00+00}

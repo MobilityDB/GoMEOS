@@ -197,7 +197,7 @@ func main() {
 		sog, _ := types.TSequenceMake(trips[i].SOG_instants, true, true, functions.Interpolation_LINEAR, true)
 		trips[i].SOG = types.TFloatFromPointer(sog.Pointer())
 		n, _ = trips[i].SOG.NumInstants()
-		avg, _ := trips[i].SOG.Twavg()
+		avg, _ := trips[i].SOG.TwAvg()
 		fmt.Printf("  SOG -> Number of instants: %d, Time-weighted average %f\n", n, avg)
 	}
 
