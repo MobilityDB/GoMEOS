@@ -177,8 +177,8 @@ func (x *TPoint) Trajectory(unary_union bool) (*Geo, error) {
 	return GeoFromPointer(_r0.Pointer()), nil
 }
 
-// Twcentroid is MEOS tpoint_twcentroid.
-func (x *TPoint) Twcentroid() (*Geo, error) {
+// TwCentroid is MEOS tpoint_twcentroid.
+func (x *TPoint) TwCentroid() (*Geo, error) {
 	_r0, _err := functions.TpointTwcentroid(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err

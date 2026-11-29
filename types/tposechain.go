@@ -25,8 +25,8 @@ func TPoseChainFromPointer(p unsafe.Pointer) *TPoseChain {
 	return v
 }
 
-// TPoseChainFromGeopose is MEOS tposechain_from_geopose.
-func TPoseChainFromGeopose(json string) (*Temporal, error) {
+// TPoseChainFromGeoPose is MEOS tposechain_from_geopose.
+func TPoseChainFromGeoPose(json string) (*Temporal, error) {
 	_r0, _err := functions.TposechainFromGeopose(json)
 	if _err != nil {
 		return nil, _err
@@ -34,8 +34,8 @@ func TPoseChainFromGeopose(json string) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// AsGeopose is MEOS tposechain_as_geopose.
-func (x *TPoseChain) AsGeopose(precision int) (string, error) {
+// AsGeoPose is MEOS tposechain_as_geopose.
+func (x *TPoseChain) AsGeoPose(precision int) (string, error) {
 	_r0, _err := functions.TposechainAsGeopose(functions.TemporalFromPointer(x.Pointer()), precision)
 	if _err != nil {
 		return "", _err
@@ -568,8 +568,8 @@ func (x *TPoseChain) op_shortestline_tposechain_tposechain(temp2 *Temporal) (*Ge
 	return GeoFromPointer(_r0.Pointer()), nil
 }
 
-// Shortestline is the operator shortestline of TPoseChain: it calls the MEOS function whose second operand has the type of other.
-func (x *TPoseChain) Shortestline(other any) (*Geo, error) {
+// ShortestLine is the operator shortestLine of TPoseChain: it calls the MEOS function whose second operand has the type of other.
+func (x *TPoseChain) ShortestLine(other any) (*Geo, error) {
 	switch v := other.(type) {
 	case *Geo:
 		return x.op_shortestline_tposechain_geo(v)
@@ -578,7 +578,7 @@ func (x *TPoseChain) Shortestline(other any) (*Geo, error) {
 	case *Temporal:
 		return x.op_shortestline_tposechain_tposechain(v)
 	}
-	return nil, fmt.Errorf("Shortestline of TPoseChain takes no %T", other)
+	return nil, fmt.Errorf("ShortestLine of TPoseChain takes no %T", other)
 }
 
 // op_tdistance_tposechain_geo is MEOS tdistance_tposechain_geo.
@@ -608,8 +608,8 @@ func (x *TPoseChain) op_tdistance_tposechain_tposechain(temp2 *Temporal) (*Tempo
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// Tdistance is the operator tdistance of TPoseChain: it calls the MEOS function whose second operand has the type of other.
-func (x *TPoseChain) Tdistance(other any) (*Temporal, error) {
+// TDistance is the operator tDistance of TPoseChain: it calls the MEOS function whose second operand has the type of other.
+func (x *TPoseChain) TDistance(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *Geo:
 		return x.op_tdistance_tposechain_geo(v)
@@ -618,7 +618,7 @@ func (x *TPoseChain) Tdistance(other any) (*Temporal, error) {
 	case *Temporal:
 		return x.op_tdistance_tposechain_tposechain(v)
 	}
-	return nil, fmt.Errorf("Tdistance of TPoseChain takes no %T", other)
+	return nil, fmt.Errorf("TDistance of TPoseChain takes no %T", other)
 }
 
 // op_teq_tposechain_posechain is MEOS teq_tposechain_posechain.

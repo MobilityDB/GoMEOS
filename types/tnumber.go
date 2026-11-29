@@ -63,8 +63,8 @@ func (x *TNumber) Integral() (float64, error) {
 	return _r0, nil
 }
 
-// Twavg is MEOS tnumber_twavg.
-func (x *TNumber) Twavg() (float64, error) {
+// TwAvg is MEOS tnumber_twavg.
+func (x *TNumber) TwAvg() (float64, error) {
 	_r0, _err := functions.TnumberTwavg(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -850,7 +850,7 @@ func (x *TNumber) op_tdistance_tnumber_tnumber(temp2 *Temporal) (*Temporal, erro
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// Tdistance is the operator tdistance of TNumber, MEOS tdistance_tnumber_tnumber.
-func (x *TNumber) Tdistance(temp2 *Temporal) (*Temporal, error) {
+// TDistance is the operator tDistance of TNumber, MEOS tdistance_tnumber_tnumber.
+func (x *TNumber) TDistance(temp2 *Temporal) (*Temporal, error) {
 	return x.op_tdistance_tnumber_tnumber(temp2)
 }

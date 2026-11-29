@@ -201,8 +201,8 @@ func (x *TGeomPoint) op_atouches_tpoint_geo(gs *Geo) (int, error) {
 	return _r0, nil
 }
 
-// Atouches is the operator atouches of TGeomPoint, MEOS atouches_tpoint_geo.
-func (x *TGeomPoint) Atouches(gs *Geo) (int, error) {
+// ATouches is the operator aTouches of TGeomPoint, MEOS atouches_tpoint_geo.
+func (x *TGeomPoint) ATouches(gs *Geo) (int, error) {
 	return x.op_atouches_tpoint_geo(gs)
 }
 
@@ -235,8 +235,8 @@ func (x *TGeomPoint) op_etouches_tpoint_geo(gs *Geo) (int, error) {
 	return _r0, nil
 }
 
-// Etouches is the operator etouches of TGeomPoint, MEOS etouches_tpoint_geo.
-func (x *TGeomPoint) Etouches(gs *Geo) (int, error) {
+// ETouches is the operator eTouches of TGeomPoint, MEOS etouches_tpoint_geo.
+func (x *TGeomPoint) ETouches(gs *Geo) (int, error) {
 	return x.op_etouches_tpoint_geo(gs)
 }
 

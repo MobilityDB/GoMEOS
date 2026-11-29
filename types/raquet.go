@@ -73,8 +73,8 @@ func (x *RaQuet) AsHexWKB(variant uint8) (string, error) {
 	return _r0, nil
 }
 
-// AsCoveragejson is MEOS raquet_as_coveragejson.
-func (x *RaQuet) AsCoveragejson() (string, error) {
+// AsCoverageJSON is MEOS raquet_as_coveragejson.
+func (x *RaQuet) AsCoverageJSON() (string, error) {
 	_r0, _err := functions.RaquetAsCoveragejson(x.Pointer())
 	if _err != nil {
 		return "", _err
@@ -175,8 +175,8 @@ func (x *RaQuet) BandPixelType() (string, error) {
 	return _r0, nil
 }
 
-// BandHasNodataValue is MEOS raquet_band_has_nodata_value.
-func (x *RaQuet) BandHasNodataValue() (bool, error) {
+// BandHasNoDataValue is MEOS raquet_band_has_nodata_value.
+func (x *RaQuet) BandHasNoDataValue() (bool, error) {
 	_r0, _err := functions.RaquetBandHasNodataValue(x.Pointer())
 	if _err != nil {
 		return false, _err
@@ -184,8 +184,8 @@ func (x *RaQuet) BandHasNodataValue() (bool, error) {
 	return _r0, nil
 }
 
-// BandNodataValue is MEOS raquet_band_nodata_value.
-func (x *RaQuet) BandNodataValue() (float64, bool, error) {
+// BandNoDataValue is MEOS raquet_band_nodata_value.
+func (x *RaQuet) BandNoDataValue() (float64, bool, error) {
 	_found, _value, _err := functions.RaquetBandNodataValue(x.Pointer())
 	if _err != nil {
 		return 0, false, _err

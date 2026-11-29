@@ -427,13 +427,13 @@ func (x *Geometry) op_adisjoint_geo_tcbuffer(temp *Temporal) (int, error) {
 	return _r0, nil
 }
 
-// Adisjoint is the operator adisjoint of Geometry: it calls the MEOS function whose second operand has the type of other.
-func (x *Geometry) Adisjoint(other any) (int, error) {
+// ADisjoint is the operator aDisjoint of Geometry: it calls the MEOS function whose second operand has the type of other.
+func (x *Geometry) ADisjoint(other any) (int, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_adisjoint_geo_tcbuffer(v)
 	}
-	return 0, fmt.Errorf("Adisjoint of Geometry takes no %T", other)
+	return 0, fmt.Errorf("ADisjoint of Geometry takes no %T", other)
 }
 
 // op_aintersects_geo_tcbuffer is MEOS aintersects_geo_tcbuffer.
@@ -445,13 +445,13 @@ func (x *Geometry) op_aintersects_geo_tcbuffer(temp *Temporal) (int, error) {
 	return _r0, nil
 }
 
-// Aintersects is the operator aintersects of Geometry: it calls the MEOS function whose second operand has the type of other.
-func (x *Geometry) Aintersects(other any) (int, error) {
+// AIntersects is the operator aIntersects of Geometry: it calls the MEOS function whose second operand has the type of other.
+func (x *Geometry) AIntersects(other any) (int, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_aintersects_geo_tcbuffer(v)
 	}
-	return 0, fmt.Errorf("Aintersects of Geometry takes no %T", other)
+	return 0, fmt.Errorf("AIntersects of Geometry takes no %T", other)
 }
 
 // op_always_eq_geo_trgeometry is MEOS always_eq_geo_trgeometry.
@@ -499,13 +499,13 @@ func (x *Geometry) op_edisjoint_geo_tcbuffer(temp *Temporal) (int, error) {
 	return _r0, nil
 }
 
-// Edisjoint is the operator edisjoint of Geometry: it calls the MEOS function whose second operand has the type of other.
-func (x *Geometry) Edisjoint(other any) (int, error) {
+// EDisjoint is the operator eDisjoint of Geometry: it calls the MEOS function whose second operand has the type of other.
+func (x *Geometry) EDisjoint(other any) (int, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_edisjoint_geo_tcbuffer(v)
 	}
-	return 0, fmt.Errorf("Edisjoint of Geometry takes no %T", other)
+	return 0, fmt.Errorf("EDisjoint of Geometry takes no %T", other)
 }
 
 // op_eintersects_geo_tcbuffer is MEOS eintersects_geo_tcbuffer.
@@ -517,13 +517,13 @@ func (x *Geometry) op_eintersects_geo_tcbuffer(temp *Temporal) (int, error) {
 	return _r0, nil
 }
 
-// Eintersects is the operator eintersects of Geometry: it calls the MEOS function whose second operand has the type of other.
-func (x *Geometry) Eintersects(other any) (int, error) {
+// EIntersects is the operator eIntersects of Geometry: it calls the MEOS function whose second operand has the type of other.
+func (x *Geometry) EIntersects(other any) (int, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_eintersects_geo_tcbuffer(v)
 	}
-	return 0, fmt.Errorf("Eintersects of Geometry takes no %T", other)
+	return 0, fmt.Errorf("EIntersects of Geometry takes no %T", other)
 }
 
 // op_ever_eq_geo_trgeometry is MEOS ever_eq_geo_trgeometry.

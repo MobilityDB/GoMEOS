@@ -546,8 +546,8 @@ func (x *Geo) Distance(gs2 *Geo, spheroid bool) (float64, error) {
 	return _r0, nil
 }
 
-// Shortestline is MEOS geo_shortestline.
-func (x *Geo) Shortestline(gs2 *Geo, spheroid bool) (*Geo, error) {
+// ShortestLine is MEOS geo_shortestline.
+func (x *Geo) ShortestLine(gs2 *Geo, spheroid bool) (*Geo, error) {
 	_r0, _err := functions.GeoShortestline(functions.GeomFromPointer(x.Pointer()), functions.GeomFromPointer(gs2.Pointer()), spheroid)
 	if _err != nil {
 		return nil, _err
@@ -609,8 +609,8 @@ func (x *Geo) ToStbox() (*STBox, error) {
 	return STBoxFromPointer(_r0.Pointer()), nil
 }
 
-// GeoClusterKmeans is MEOS geo_cluster_kmeans.
-func GeoClusterKmeans(geoms []*Geo, k uint32) ([]int, error) {
+// GeoClusterKMeans is MEOS geo_cluster_kmeans.
+func GeoClusterKMeans(geoms []*Geo, k uint32) ([]int, error) {
 	_ptrs_geoms := make([]unsafe.Pointer, len(geoms))
 	for _i, _v := range geoms {
 		_ptrs_geoms[_i] = _v.Pointer()
@@ -628,8 +628,8 @@ func GeoClusterKmeans(geoms []*Geo, k uint32) ([]int, error) {
 	return _elems, nil
 }
 
-// GeoClusterDbscan is MEOS geo_cluster_dbscan.
-func GeoClusterDbscan(geoms []*Geo, tolerance float64, minpoints int) ([]uint32, error) {
+// GeoClusterDBSCAN is MEOS geo_cluster_dbscan.
+func GeoClusterDBSCAN(geoms []*Geo, tolerance float64, minpoints int) ([]uint32, error) {
 	_ptrs_geoms := make([]unsafe.Pointer, len(geoms))
 	for _i, _v := range geoms {
 		_ptrs_geoms[_i] = _v.Pointer()
@@ -765,8 +765,8 @@ func (x *Geo) op_adisjoint_geo_tgeo(temp *Temporal) (int, error) {
 	return _r0, nil
 }
 
-// Adisjoint is the operator adisjoint of Geo, MEOS adisjoint_geo_tgeo.
-func (x *Geo) Adisjoint(temp *Temporal) (int, error) {
+// ADisjoint is the operator aDisjoint of Geo, MEOS adisjoint_geo_tgeo.
+func (x *Geo) ADisjoint(temp *Temporal) (int, error) {
 	return x.op_adisjoint_geo_tgeo(temp)
 }
 
@@ -779,8 +779,8 @@ func (x *Geo) op_adwithin_geo_tgeo(temp *Temporal, dist float64, spheroid bool) 
 	return _r0, nil
 }
 
-// Adwithin is the operator adwithin of Geo, MEOS adwithin_geo_tgeo.
-func (x *Geo) Adwithin(temp *Temporal, dist float64, spheroid bool) (int, error) {
+// ADwithin is the operator aDwithin of Geo, MEOS adwithin_geo_tgeo.
+func (x *Geo) ADwithin(temp *Temporal, dist float64, spheroid bool) (int, error) {
 	return x.op_adwithin_geo_tgeo(temp, dist, spheroid)
 }
 
@@ -793,8 +793,8 @@ func (x *Geo) op_aintersects_geo_tgeo(temp *Temporal) (int, error) {
 	return _r0, nil
 }
 
-// Aintersects is the operator aintersects of Geo, MEOS aintersects_geo_tgeo.
-func (x *Geo) Aintersects(temp *Temporal) (int, error) {
+// AIntersects is the operator aIntersects of Geo, MEOS aintersects_geo_tgeo.
+func (x *Geo) AIntersects(temp *Temporal) (int, error) {
 	return x.op_aintersects_geo_tgeo(temp)
 }
 
@@ -849,8 +849,8 @@ func (x *Geo) op_edisjoint_geo_tgeo(temp *Temporal) (int, error) {
 	return _r0, nil
 }
 
-// Edisjoint is the operator edisjoint of Geo, MEOS edisjoint_geo_tgeo.
-func (x *Geo) Edisjoint(temp *Temporal) (int, error) {
+// EDisjoint is the operator eDisjoint of Geo, MEOS edisjoint_geo_tgeo.
+func (x *Geo) EDisjoint(temp *Temporal) (int, error) {
 	return x.op_edisjoint_geo_tgeo(temp)
 }
 
@@ -863,8 +863,8 @@ func (x *Geo) op_edwithin_geo_tgeo(temp *Temporal, dist float64, spheroid bool) 
 	return _r0, nil
 }
 
-// Edwithin is the operator edwithin of Geo, MEOS edwithin_geo_tgeo.
-func (x *Geo) Edwithin(temp *Temporal, dist float64, spheroid bool) (int, error) {
+// EDwithin is the operator eDwithin of Geo, MEOS edwithin_geo_tgeo.
+func (x *Geo) EDwithin(temp *Temporal, dist float64, spheroid bool) (int, error) {
 	return x.op_edwithin_geo_tgeo(temp, dist, spheroid)
 }
 
@@ -877,8 +877,8 @@ func (x *Geo) op_eintersects_geo_tgeo(temp *Temporal) (int, error) {
 	return _r0, nil
 }
 
-// Eintersects is the operator eintersects of Geo, MEOS eintersects_geo_tgeo.
-func (x *Geo) Eintersects(temp *Temporal) (int, error) {
+// EIntersects is the operator eIntersects of Geo, MEOS eintersects_geo_tgeo.
+func (x *Geo) EIntersects(temp *Temporal) (int, error) {
 	return x.op_eintersects_geo_tgeo(temp)
 }
 
@@ -947,8 +947,8 @@ func (x *Geo) op_tdisjoint_geo_tgeo(temp *Temporal) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// Tdisjoint is the operator tdisjoint of Geo, MEOS tdisjoint_geo_tgeo.
-func (x *Geo) Tdisjoint(temp *Temporal) (*Temporal, error) {
+// TDisjoint is the operator tDisjoint of Geo, MEOS tdisjoint_geo_tgeo.
+func (x *Geo) TDisjoint(temp *Temporal) (*Temporal, error) {
 	return x.op_tdisjoint_geo_tgeo(temp)
 }
 
@@ -961,9 +961,23 @@ func (x *Geo) op_tdwithin_geo_tgeo(temp *Temporal, dist float64, spheroid bool) 
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// Tdwithin is the operator tdwithin of Geo, MEOS tdwithin_geo_tgeo.
-func (x *Geo) Tdwithin(temp *Temporal, dist float64, spheroid bool) (*Temporal, error) {
+// TDwithin is the operator tDwithin of Geo, MEOS tdwithin_geo_tgeo.
+func (x *Geo) TDwithin(temp *Temporal, dist float64, spheroid bool) (*Temporal, error) {
 	return x.op_tdwithin_geo_tgeo(temp, dist, spheroid)
+}
+
+// op_tintersects_geo_tgeo is MEOS tintersects_geo_tgeo.
+func (x *Geo) op_tintersects_geo_tgeo(temp *Temporal) (*Temporal, error) {
+	_r0, _err := functions.TintersectsGeoTgeo(functions.GeomFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// TIntersects is the operator tIntersects of Geo, MEOS tintersects_geo_tgeo.
+func (x *Geo) TIntersects(temp *Temporal) (*Temporal, error) {
+	return x.op_tintersects_geo_tgeo(temp)
 }
 
 // op_teq_geo_tgeo is MEOS teq_geo_tgeo.
@@ -978,20 +992,6 @@ func (x *Geo) op_teq_geo_tgeo(temp *Temporal) (*Temporal, error) {
 // Teq is the operator teq of Geo, MEOS teq_geo_tgeo.
 func (x *Geo) Teq(temp *Temporal) (*Temporal, error) {
 	return x.op_teq_geo_tgeo(temp)
-}
-
-// op_tintersects_geo_tgeo is MEOS tintersects_geo_tgeo.
-func (x *Geo) op_tintersects_geo_tgeo(temp *Temporal) (*Temporal, error) {
-	_r0, _err := functions.TintersectsGeoTgeo(functions.GeomFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return TemporalFromPointer(_r0.Pointer()), nil
-}
-
-// Tintersects is the operator tintersects of Geo, MEOS tintersects_geo_tgeo.
-func (x *Geo) Tintersects(temp *Temporal) (*Temporal, error) {
-	return x.op_tintersects_geo_tgeo(temp)
 }
 
 // op_tne_geo_tgeo is MEOS tne_geo_tgeo.

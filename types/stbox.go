@@ -211,8 +211,8 @@ func (x *STBox) HashExtended(seed uint64) (uint64, error) {
 	return _r0, nil
 }
 
-// Hast is MEOS stbox_hast.
-func (x *STBox) Hast() (bool, error) {
+// HasT is MEOS stbox_hast.
+func (x *STBox) HasT() (bool, error) {
 	_r0, _err := functions.STBOXHast(functions.STBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -220,8 +220,8 @@ func (x *STBox) Hast() (bool, error) {
 	return _r0, nil
 }
 
-// Hasx is MEOS stbox_hasx.
-func (x *STBox) Hasx() (bool, error) {
+// HasX is MEOS stbox_hasx.
+func (x *STBox) HasX() (bool, error) {
 	_r0, _err := functions.STBOXHasx(functions.STBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -229,8 +229,8 @@ func (x *STBox) Hasx() (bool, error) {
 	return _r0, nil
 }
 
-// Hasz is MEOS stbox_hasz.
-func (x *STBox) Hasz() (bool, error) {
+// HasZ is MEOS stbox_hasz.
+func (x *STBox) HasZ() (bool, error) {
 	_r0, _err := functions.STBOXHasz(functions.STBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -238,8 +238,8 @@ func (x *STBox) Hasz() (bool, error) {
 	return _r0, nil
 }
 
-// Isgeodetic is MEOS stbox_isgeodetic.
-func (x *STBox) Isgeodetic() (bool, error) {
+// IsGeodetic is MEOS stbox_isgeodetic.
+func (x *STBox) IsGeodetic() (bool, error) {
 	_r0, _err := functions.STBOXIsgeodetic(functions.STBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -256,8 +256,8 @@ func (x *STBox) Perimeter(spheroid bool) (float64, error) {
 	return _r0, nil
 }
 
-// Tmax is MEOS stbox_tmax.
-func (x *STBox) Tmax() (int64, bool, error) {
+// TMax is MEOS stbox_tmax.
+func (x *STBox) TMax() (int64, bool, error) {
 	_found, _value, _err := functions.STBOXTmax(functions.STBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, false, _err
@@ -268,8 +268,8 @@ func (x *STBox) Tmax() (int64, bool, error) {
 	return _value, true, nil
 }
 
-// TmaxInc is MEOS stbox_tmax_inc.
-func (x *STBox) TmaxInc() (bool, bool, error) {
+// TMaxInc is MEOS stbox_tmax_inc.
+func (x *STBox) TMaxInc() (bool, bool, error) {
 	_found, _value, _err := functions.STBOXTmaxInc(functions.STBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, false, _err
@@ -280,8 +280,8 @@ func (x *STBox) TmaxInc() (bool, bool, error) {
 	return _value, true, nil
 }
 
-// Tmin is MEOS stbox_tmin.
-func (x *STBox) Tmin() (int64, bool, error) {
+// TMin is MEOS stbox_tmin.
+func (x *STBox) TMin() (int64, bool, error) {
 	_found, _value, _err := functions.STBOXTmin(functions.STBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, false, _err
@@ -292,8 +292,8 @@ func (x *STBox) Tmin() (int64, bool, error) {
 	return _value, true, nil
 }
 
-// TminInc is MEOS stbox_tmin_inc.
-func (x *STBox) TminInc() (bool, bool, error) {
+// TMinInc is MEOS stbox_tmin_inc.
+func (x *STBox) TMinInc() (bool, bool, error) {
 	_found, _value, _err := functions.STBOXTminInc(functions.STBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, false, _err
@@ -313,8 +313,8 @@ func (x *STBox) Volume() (float64, error) {
 	return _r0, nil
 }
 
-// Xmax is MEOS stbox_xmax.
-func (x *STBox) Xmax() (float64, bool, error) {
+// XMax is MEOS stbox_xmax.
+func (x *STBox) XMax() (float64, bool, error) {
 	_found, _value, _err := functions.STBOXXmax(functions.STBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, false, _err
@@ -325,8 +325,8 @@ func (x *STBox) Xmax() (float64, bool, error) {
 	return _value, true, nil
 }
 
-// Xmin is MEOS stbox_xmin.
-func (x *STBox) Xmin() (float64, bool, error) {
+// XMin is MEOS stbox_xmin.
+func (x *STBox) XMin() (float64, bool, error) {
 	_found, _value, _err := functions.STBOXXmin(functions.STBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, false, _err
@@ -337,8 +337,8 @@ func (x *STBox) Xmin() (float64, bool, error) {
 	return _value, true, nil
 }
 
-// Ymax is MEOS stbox_ymax.
-func (x *STBox) Ymax() (float64, bool, error) {
+// YMax is MEOS stbox_ymax.
+func (x *STBox) YMax() (float64, bool, error) {
 	_found, _value, _err := functions.STBOXYmax(functions.STBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, false, _err
@@ -349,8 +349,8 @@ func (x *STBox) Ymax() (float64, bool, error) {
 	return _value, true, nil
 }
 
-// Ymin is MEOS stbox_ymin.
-func (x *STBox) Ymin() (float64, bool, error) {
+// YMin is MEOS stbox_ymin.
+func (x *STBox) YMin() (float64, bool, error) {
 	_found, _value, _err := functions.STBOXYmin(functions.STBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, false, _err
@@ -361,8 +361,8 @@ func (x *STBox) Ymin() (float64, bool, error) {
 	return _value, true, nil
 }
 
-// Zmax is MEOS stbox_zmax.
-func (x *STBox) Zmax() (float64, bool, error) {
+// ZMax is MEOS stbox_zmax.
+func (x *STBox) ZMax() (float64, bool, error) {
 	_found, _value, _err := functions.STBOXZmax(functions.STBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, false, _err
@@ -373,8 +373,8 @@ func (x *STBox) Zmax() (float64, bool, error) {
 	return _value, true, nil
 }
 
-// Zmin is MEOS stbox_zmin.
-func (x *STBox) Zmin() (float64, bool, error) {
+// ZMin is MEOS stbox_zmin.
+func (x *STBox) ZMin() (float64, bool, error) {
 	_found, _value, _err := functions.STBOXZmin(functions.STBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, false, _err

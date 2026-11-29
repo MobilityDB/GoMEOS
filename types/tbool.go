@@ -402,15 +402,58 @@ func (x *TBool) op_tand_tbool_tbool(temp2 *Temporal) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// Tand is the operator tand of TBool: it calls the MEOS function whose second operand has the type of other.
-func (x *TBool) Tand(other any) (*Temporal, error) {
+// TAnd is the operator tAnd of TBool: it calls the MEOS function whose second operand has the type of other.
+func (x *TBool) TAnd(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_tand_tbool_tbool(v)
 	case bool:
 		return x.op_tand_tbool_bool(v)
 	}
-	return nil, fmt.Errorf("Tand of TBool takes no %T", other)
+	return nil, fmt.Errorf("TAnd of TBool takes no %T", other)
+}
+
+// op_tnot_tbool is MEOS tnot_tbool.
+func (x *TBool) op_tnot_tbool() (*Temporal, error) {
+	_r0, _err := functions.TnotTbool(functions.TemporalFromPointer(x.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// TNot is the operator tNot of TBool, MEOS tnot_tbool.
+func (x *TBool) TNot() (*Temporal, error) {
+	return x.op_tnot_tbool()
+}
+
+// op_tor_tbool_bool is MEOS tor_tbool_bool.
+func (x *TBool) op_tor_tbool_bool(b bool) (*Temporal, error) {
+	_r0, _err := functions.TorTboolBool(functions.TemporalFromPointer(x.Pointer()), b)
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// op_tor_tbool_tbool is MEOS tor_tbool_tbool.
+func (x *TBool) op_tor_tbool_tbool(temp2 *Temporal) (*Temporal, error) {
+	_r0, _err := functions.TorTboolTbool(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// TOr is the operator tOr of TBool: it calls the MEOS function whose second operand has the type of other.
+func (x *TBool) TOr(other any) (*Temporal, error) {
+	switch v := other.(type) {
+	case *Temporal:
+		return x.op_tor_tbool_tbool(v)
+	case bool:
+		return x.op_tor_tbool_bool(v)
+	}
+	return nil, fmt.Errorf("TOr of TBool takes no %T", other)
 }
 
 // op_teq_tbool_bool is MEOS teq_tbool_bool.
@@ -451,49 +494,6 @@ func (x *TBool) Tne(other any) (*Temporal, error) {
 		return x.op_tne_tbool_bool(v)
 	}
 	return nil, fmt.Errorf("Tne of TBool takes no %T", other)
-}
-
-// op_tnot_tbool is MEOS tnot_tbool.
-func (x *TBool) op_tnot_tbool() (*Temporal, error) {
-	_r0, _err := functions.TnotTbool(functions.TemporalFromPointer(x.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return TemporalFromPointer(_r0.Pointer()), nil
-}
-
-// Tnot is the operator tnot of TBool, MEOS tnot_tbool.
-func (x *TBool) Tnot() (*Temporal, error) {
-	return x.op_tnot_tbool()
-}
-
-// op_tor_tbool_bool is MEOS tor_tbool_bool.
-func (x *TBool) op_tor_tbool_bool(b bool) (*Temporal, error) {
-	_r0, _err := functions.TorTboolBool(functions.TemporalFromPointer(x.Pointer()), b)
-	if _err != nil {
-		return nil, _err
-	}
-	return TemporalFromPointer(_r0.Pointer()), nil
-}
-
-// op_tor_tbool_tbool is MEOS tor_tbool_tbool.
-func (x *TBool) op_tor_tbool_tbool(temp2 *Temporal) (*Temporal, error) {
-	_r0, _err := functions.TorTboolTbool(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return TemporalFromPointer(_r0.Pointer()), nil
-}
-
-// Tor is the operator tor of TBool: it calls the MEOS function whose second operand has the type of other.
-func (x *TBool) Tor(other any) (*Temporal, error) {
-	switch v := other.(type) {
-	case *Temporal:
-		return x.op_tor_tbool_tbool(v)
-	case bool:
-		return x.op_tor_tbool_bool(v)
-	}
-	return nil, fmt.Errorf("Tor of TBool takes no %T", other)
 }
 
 // TBoolTCount is the aggregate tCount: MEOS temporal_tcount_transfn over the values, then temporal_tagg_finalfn.

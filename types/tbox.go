@@ -156,8 +156,8 @@ func (x *TBox) HashExtended(seed uint64) (uint64, error) {
 	return _r0, nil
 }
 
-// Hast is MEOS tbox_hast.
-func (x *TBox) Hast() (bool, error) {
+// HasT is MEOS tbox_hast.
+func (x *TBox) HasT() (bool, error) {
 	_r0, _err := functions.TBOXHast(functions.TBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -165,8 +165,8 @@ func (x *TBox) Hast() (bool, error) {
 	return _r0, nil
 }
 
-// Hasx is MEOS tbox_hasx.
-func (x *TBox) Hasx() (bool, error) {
+// HasX is MEOS tbox_hasx.
+func (x *TBox) HasX() (bool, error) {
 	_r0, _err := functions.TBOXHasx(functions.TBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -174,8 +174,8 @@ func (x *TBox) Hasx() (bool, error) {
 	return _r0, nil
 }
 
-// Tmax is MEOS tbox_tmax.
-func (x *TBox) Tmax() (int64, bool, error) {
+// TMax is MEOS tbox_tmax.
+func (x *TBox) TMax() (int64, bool, error) {
 	_found, _value, _err := functions.TBOXTmax(functions.TBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, false, _err
@@ -186,8 +186,8 @@ func (x *TBox) Tmax() (int64, bool, error) {
 	return _value, true, nil
 }
 
-// TmaxInc is MEOS tbox_tmax_inc.
-func (x *TBox) TmaxInc() (bool, bool, error) {
+// TMaxInc is MEOS tbox_tmax_inc.
+func (x *TBox) TMaxInc() (bool, bool, error) {
 	_found, _value, _err := functions.TBOXTmaxInc(functions.TBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, false, _err
@@ -198,8 +198,8 @@ func (x *TBox) TmaxInc() (bool, bool, error) {
 	return _value, true, nil
 }
 
-// Tmin is MEOS tbox_tmin.
-func (x *TBox) Tmin() (int64, bool, error) {
+// TMin is MEOS tbox_tmin.
+func (x *TBox) TMin() (int64, bool, error) {
 	_found, _value, _err := functions.TBOXTmin(functions.TBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, false, _err
@@ -210,8 +210,8 @@ func (x *TBox) Tmin() (int64, bool, error) {
 	return _value, true, nil
 }
 
-// TminInc is MEOS tbox_tmin_inc.
-func (x *TBox) TminInc() (bool, bool, error) {
+// TMinInc is MEOS tbox_tmin_inc.
+func (x *TBox) TMinInc() (bool, bool, error) {
 	_found, _value, _err := functions.TBOXTminInc(functions.TBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, false, _err
@@ -222,8 +222,8 @@ func (x *TBox) TminInc() (bool, bool, error) {
 	return _value, true, nil
 }
 
-// Xmax is MEOS tbox_xmax.
-func (x *TBox) Xmax() (float64, bool, error) {
+// XMax is MEOS tbox_xmax.
+func (x *TBox) XMax() (float64, bool, error) {
 	_found, _value, _err := functions.TBOXXmax(functions.TBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, false, _err
@@ -234,8 +234,8 @@ func (x *TBox) Xmax() (float64, bool, error) {
 	return _value, true, nil
 }
 
-// XmaxInc is MEOS tbox_xmax_inc.
-func (x *TBox) XmaxInc() (bool, bool, error) {
+// XMaxInc is MEOS tbox_xmax_inc.
+func (x *TBox) XMaxInc() (bool, bool, error) {
 	_found, _value, _err := functions.TBOXXmaxInc(functions.TBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, false, _err
@@ -246,8 +246,8 @@ func (x *TBox) XmaxInc() (bool, bool, error) {
 	return _value, true, nil
 }
 
-// Xmin is MEOS tbox_xmin.
-func (x *TBox) Xmin() (float64, bool, error) {
+// XMin is MEOS tbox_xmin.
+func (x *TBox) XMin() (float64, bool, error) {
 	_found, _value, _err := functions.TBOXXmin(functions.TBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, false, _err
@@ -258,8 +258,8 @@ func (x *TBox) Xmin() (float64, bool, error) {
 	return _value, true, nil
 }
 
-// XminInc is MEOS tbox_xmin_inc.
-func (x *TBox) XminInc() (bool, bool, error) {
+// XMinInc is MEOS tbox_xmin_inc.
+func (x *TBox) XMinInc() (bool, bool, error) {
 	_found, _value, _err := functions.TBOXXminInc(functions.TBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, false, _err

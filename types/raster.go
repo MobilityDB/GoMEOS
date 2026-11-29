@@ -38,8 +38,8 @@ func RasterFromWKB(wkb []byte) (*Raster, error) {
 	return RasterFromPointer(_r0), nil
 }
 
-// AsCoveragejson is MEOS raster_as_coveragejson.
-func (x *Raster) AsCoveragejson() (string, error) {
+// AsCoverageJSON is MEOS raster_as_coveragejson.
+func (x *Raster) AsCoverageJSON() (string, error) {
 	_r0, _err := functions.RasterAsCoveragejson(x.Pointer())
 	if _err != nil {
 		return "", _err
@@ -65,8 +65,8 @@ func (x *Raster) AsGdal(format string, options []*Text, srid int32) ([]byte, err
 	return functions.TakeBytes(_r0, _size), nil
 }
 
-// AsTiff is MEOS raster_as_tiff.
-func (x *Raster) AsTiff(options []*Text, srid int32) ([]byte, error) {
+// AsTIFF is MEOS raster_as_tiff.
+func (x *Raster) AsTIFF(options []*Text, srid int32) ([]byte, error) {
 	_ptrs_options := make([]unsafe.Pointer, len(options))
 	for _i, _v := range options {
 		_ptrs_options[_i] = _v.Pointer()
@@ -83,8 +83,8 @@ func (x *Raster) AsTiff(options []*Text, srid int32) ([]byte, error) {
 	return functions.TakeBytes(_r0, _size), nil
 }
 
-// AsPng is MEOS raster_as_png.
-func (x *Raster) AsPng(options []*Text) ([]byte, error) {
+// AsPNG is MEOS raster_as_png.
+func (x *Raster) AsPNG(options []*Text) ([]byte, error) {
 	_ptrs_options := make([]unsafe.Pointer, len(options))
 	for _i, _v := range options {
 		_ptrs_options[_i] = _v.Pointer()
@@ -101,8 +101,8 @@ func (x *Raster) AsPng(options []*Text) ([]byte, error) {
 	return functions.TakeBytes(_r0, _size), nil
 }
 
-// AsJpeg is MEOS raster_as_jpeg.
-func (x *Raster) AsJpeg(options []*Text) ([]byte, error) {
+// AsJPEG is MEOS raster_as_jpeg.
+func (x *Raster) AsJPEG(options []*Text) ([]byte, error) {
 	_ptrs_options := make([]unsafe.Pointer, len(options))
 	for _i, _v := range options {
 		_ptrs_options[_i] = _v.Pointer()
@@ -317,8 +317,8 @@ func (x *Raster) BandPixelType(band int) (string, error) {
 	return _r0, nil
 }
 
-// BandHasNodataValue is MEOS raster_band_has_nodata_value.
-func (x *Raster) BandHasNodataValue(band int) (bool, error) {
+// BandHasNoDataValue is MEOS raster_band_has_nodata_value.
+func (x *Raster) BandHasNoDataValue(band int) (bool, error) {
 	_r0, _err := functions.RasterBandHasNodataValue(x.Pointer(), band)
 	if _err != nil {
 		return false, _err
@@ -326,8 +326,8 @@ func (x *Raster) BandHasNodataValue(band int) (bool, error) {
 	return _r0, nil
 }
 
-// BandNodataValue is MEOS raster_band_nodata_value.
-func (x *Raster) BandNodataValue(band int) (float64, bool, error) {
+// BandNoDataValue is MEOS raster_band_nodata_value.
+func (x *Raster) BandNoDataValue(band int) (float64, bool, error) {
 	_found, _value, _err := functions.RasterBandNodataValue(x.Pointer(), band)
 	if _err != nil {
 		return 0, false, _err
@@ -1038,8 +1038,8 @@ func (x *Raster) op_add_float_raster(d float64) (*Raster, error) {
 	return RasterFromPointer(_r0), nil
 }
 
-// Radd is the operator radd of Raster, MEOS add_float_raster.
-func (x *Raster) Radd(d float64) (*Raster, error) {
+// RAdd is the operator rAdd of Raster, MEOS add_float_raster.
+func (x *Raster) RAdd(d float64) (*Raster, error) {
 	return x.op_add_float_raster(d)
 }
 
@@ -1052,8 +1052,8 @@ func (x *Raster) op_div_float_raster(d float64) (*Raster, error) {
 	return RasterFromPointer(_r0), nil
 }
 
-// Rdiv is the operator rdiv of Raster, MEOS div_float_raster.
-func (x *Raster) Rdiv(d float64) (*Raster, error) {
+// RDiv is the operator rDiv of Raster, MEOS div_float_raster.
+func (x *Raster) RDiv(d float64) (*Raster, error) {
 	return x.op_div_float_raster(d)
 }
 
@@ -1066,8 +1066,8 @@ func (x *Raster) op_mul_float_raster(d float64) (*Raster, error) {
 	return RasterFromPointer(_r0), nil
 }
 
-// Rmul is the operator rmul of Raster, MEOS mul_float_raster.
-func (x *Raster) Rmul(d float64) (*Raster, error) {
+// RMul is the operator rMul of Raster, MEOS mul_float_raster.
+func (x *Raster) RMul(d float64) (*Raster, error) {
 	return x.op_mul_float_raster(d)
 }
 
@@ -1080,8 +1080,8 @@ func (x *Raster) op_sub_float_raster(d float64) (*Raster, error) {
 	return RasterFromPointer(_r0), nil
 }
 
-// Rsub is the operator rsub of Raster, MEOS sub_float_raster.
-func (x *Raster) Rsub(d float64) (*Raster, error) {
+// RSub is the operator rSub of Raster, MEOS sub_float_raster.
+func (x *Raster) RSub(d float64) (*Raster, error) {
 	return x.op_sub_float_raster(d)
 }
 

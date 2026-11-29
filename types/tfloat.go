@@ -390,8 +390,8 @@ func (x *TFloat) ValueTimeSplit(vsize float64, duration *functions.Interval, vor
 	return _out, nil
 }
 
-// AsCoveragejson is MEOS tfloat_as_coveragejson.
-func (x *TFloat) AsCoveragejson(traj *Temporal) (string, error) {
+// AsCoverageJSON is MEOS tfloat_as_coveragejson.
+func (x *TFloat) AsCoverageJSON(traj *Temporal) (string, error) {
 	_r0, _err := functions.TfloatAsCoveragejson(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(traj.Pointer()))
 	if _err != nil {
 		return "", _err
@@ -1114,15 +1114,15 @@ func (x *TFloat) op_tdistance_tfloat_float(d float64) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// Tdistance is the operator tdistance of TFloat: it calls the MEOS function whose second operand has the type of other.
-func (x *TFloat) Tdistance(other any) (*Temporal, error) {
+// TDistance is the operator tDistance of TFloat: it calls the MEOS function whose second operand has the type of other.
+func (x *TFloat) TDistance(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_tdistance_tnumber_tnumber(v)
 	case float64:
 		return x.op_tdistance_tfloat_float(v)
 	}
-	return nil, fmt.Errorf("Tdistance of TFloat takes no %T", other)
+	return nil, fmt.Errorf("TDistance of TFloat takes no %T", other)
 }
 
 // op_teq_tfloat_float is MEOS teq_tfloat_float.

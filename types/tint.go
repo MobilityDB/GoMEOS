@@ -1015,15 +1015,15 @@ func (x *TInt) op_tdistance_tint_int(i int) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// Tdistance is the operator tdistance of TInt: it calls the MEOS function whose second operand has the type of other.
-func (x *TInt) Tdistance(other any) (*Temporal, error) {
+// TDistance is the operator tDistance of TInt: it calls the MEOS function whose second operand has the type of other.
+func (x *TInt) TDistance(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_tdistance_tnumber_tnumber(v)
 	case int:
 		return x.op_tdistance_tint_int(v)
 	}
-	return nil, fmt.Errorf("Tdistance of TInt takes no %T", other)
+	return nil, fmt.Errorf("TDistance of TInt takes no %T", other)
 }
 
 // op_teq_tint_int is MEOS teq_tint_int.
