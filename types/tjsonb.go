@@ -113,21 +113,33 @@ func (x *TJsonb) ValueN(n int) (*Jsonb, bool, error) {
 }
 
 // Values is MEOS tjsonb_values.
-func (x *TJsonb) Values(count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.TjsonbValues(functions.TemporalFromPointer(x.Pointer()), count)
+func (x *TJsonb) Values() ([]*Jsonb, error) {
+	var _count int32
+	_r0, _err := functions.TjsonbValues(functions.TemporalFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakePointerArray(_r0, _count)
+	_out := make([]*Jsonb, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = JsonbFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // Unnest is MEOS tjsonb_unnest.
-func (x *TJsonb) Unnest(values unsafe.Pointer, count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.TjsonbUnnest(functions.TemporalFromPointer(x.Pointer()), values, count)
+func (x *TJsonb) Unnest(values unsafe.Pointer) ([]*SpanSet, error) {
+	var _count int32
+	_r0, _err := functions.TjsonbUnnest(functions.TemporalFromPointer(x.Pointer()), values, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakePointerArray(_r0, _count)
+	_out := make([]*SpanSet, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = SpanSetFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // ArrayElement is MEOS tjsonb_array_element.

@@ -124,21 +124,33 @@ func (x *TGeo) ValueN(n int) (*Geo, bool, error) {
 }
 
 // Values is MEOS tgeo_values.
-func (x *TGeo) Values(count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.TgeoValues(functions.TemporalFromPointer(x.Pointer()), count)
+func (x *TGeo) Values() ([]*Geo, error) {
+	var _count int32
+	_r0, _err := functions.TgeoValues(functions.TemporalFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakePointerArray(_r0, _count)
+	_out := make([]*Geo, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = GeoFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // Unnest is MEOS tgeo_unnest.
-func (x *TGeo) Unnest(values unsafe.Pointer, count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.TgeoUnnest(functions.TemporalFromPointer(x.Pointer()), values, count)
+func (x *TGeo) Unnest(values unsafe.Pointer) ([]*SpanSet, error) {
+	var _count int32
+	_r0, _err := functions.TgeoUnnest(functions.TemporalFromPointer(x.Pointer()), values, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakePointerArray(_r0, _count)
+	_out := make([]*SpanSet, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = SpanSetFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // Affine is MEOS tgeo_affine.
@@ -313,102 +325,168 @@ func (x *TGeo) MinusValue(gs *Geo) (*Temporal, error) {
 }
 
 // Stboxes is MEOS tgeo_stboxes.
-func (x *TGeo) Stboxes(count unsafe.Pointer) (*STBox, error) {
-	_r0, _err := functions.TgeoStboxes(functions.TemporalFromPointer(x.Pointer()), count)
+func (x *TGeo) Stboxes() ([]*STBox, error) {
+	var _count int32
+	_r0, _err := functions.TgeoStboxes(functions.TemporalFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return STBoxFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeSTBoxArray(_r0.Pointer(), _count)
+	_out := make([]*STBox, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = STBoxFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // SpaceBoxes is MEOS tgeo_space_boxes.
-func (x *TGeo) SpaceBoxes(xsize float64, ysize float64, zsize float64, sorigin *Geo, bitmatrix bool, border_inc bool, count unsafe.Pointer) (*STBox, error) {
-	_r0, _err := functions.TgeoSpaceBoxes(functions.TemporalFromPointer(x.Pointer()), xsize, ysize, zsize, functions.GeomFromPointer(sorigin.Pointer()), bitmatrix, border_inc, count)
+func (x *TGeo) SpaceBoxes(xsize float64, ysize float64, zsize float64, sorigin *Geo, bitmatrix bool, border_inc bool) ([]*STBox, error) {
+	var _count int32
+	_r0, _err := functions.TgeoSpaceBoxes(functions.TemporalFromPointer(x.Pointer()), xsize, ysize, zsize, functions.GeomFromPointer(sorigin.Pointer()), bitmatrix, border_inc, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return STBoxFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeSTBoxArray(_r0.Pointer(), _count)
+	_out := make([]*STBox, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = STBoxFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // TimeBoxes is MEOS tgeo_time_boxes.
-func (x *TGeo) TimeBoxes(duration *functions.Interval, torigin int64, bitmatrix bool, border_inc bool, count unsafe.Pointer) (*STBox, error) {
-	_r0, _err := functions.TgeoTimeBoxes(functions.TemporalFromPointer(x.Pointer()), duration, torigin, bitmatrix, border_inc, count)
+func (x *TGeo) TimeBoxes(duration *functions.Interval, torigin int64, bitmatrix bool, border_inc bool) ([]*STBox, error) {
+	var _count int32
+	_r0, _err := functions.TgeoTimeBoxes(functions.TemporalFromPointer(x.Pointer()), duration, torigin, bitmatrix, border_inc, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return STBoxFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeSTBoxArray(_r0.Pointer(), _count)
+	_out := make([]*STBox, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = STBoxFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // SpaceTimeBoxes is MEOS tgeo_space_time_boxes.
-func (x *TGeo) SpaceTimeBoxes(xsize float64, ysize float64, zsize float64, duration *functions.Interval, sorigin *Geo, torigin int64, bitmatrix bool, border_inc bool, count unsafe.Pointer) (*STBox, error) {
-	_r0, _err := functions.TgeoSpaceTimeBoxes(functions.TemporalFromPointer(x.Pointer()), xsize, ysize, zsize, duration, functions.GeomFromPointer(sorigin.Pointer()), torigin, bitmatrix, border_inc, count)
+func (x *TGeo) SpaceTimeBoxes(xsize float64, ysize float64, zsize float64, duration *functions.Interval, sorigin *Geo, torigin int64, bitmatrix bool, border_inc bool) ([]*STBox, error) {
+	var _count int32
+	_r0, _err := functions.TgeoSpaceTimeBoxes(functions.TemporalFromPointer(x.Pointer()), xsize, ysize, zsize, duration, functions.GeomFromPointer(sorigin.Pointer()), torigin, bitmatrix, border_inc, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return STBoxFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeSTBoxArray(_r0.Pointer(), _count)
+	_out := make([]*STBox, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = STBoxFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // MergeEachNStboxes is MEOS tgeo_merge_each_n_stboxes.
-func (x *TGeo) MergeEachNStboxes(elem_count int, count unsafe.Pointer) (*STBox, error) {
-	_r0, _err := functions.TgeoMergeEachNStboxes(functions.TemporalFromPointer(x.Pointer()), elem_count, count)
+func (x *TGeo) MergeEachNStboxes(elem_count int) ([]*STBox, error) {
+	var _count int32
+	_r0, _err := functions.TgeoMergeEachNStboxes(functions.TemporalFromPointer(x.Pointer()), elem_count, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return STBoxFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeSTBoxArray(_r0.Pointer(), _count)
+	_out := make([]*STBox, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = STBoxFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // MergeNStboxes is MEOS tgeo_merge_n_stboxes.
-func (x *TGeo) MergeNStboxes(box_count int, count unsafe.Pointer) (*STBox, error) {
-	_r0, _err := functions.TgeoMergeNStboxes(functions.TemporalFromPointer(x.Pointer()), box_count, count)
+func (x *TGeo) MergeNStboxes(box_count int) ([]*STBox, error) {
+	var _count int32
+	_r0, _err := functions.TgeoMergeNStboxes(functions.TemporalFromPointer(x.Pointer()), box_count, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return STBoxFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeSTBoxArray(_r0.Pointer(), _count)
+	_out := make([]*STBox, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = STBoxFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // MergeQueryStboxes is MEOS tgeo_merge_query_stboxes.
-func (x *TGeo) MergeQueryStboxes(query *STBox, count unsafe.Pointer) (*STBox, error) {
-	_r0, _err := functions.TgeoMergeQueryStboxes(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(query.Pointer()), count)
+func (x *TGeo) MergeQueryStboxes(query *STBox) ([]*STBox, error) {
+	var _count int32
+	_r0, _err := functions.TgeoMergeQueryStboxes(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(query.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return STBoxFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeSTBoxArray(_r0.Pointer(), _count)
+	_out := make([]*STBox, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = STBoxFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // SplitEachNStboxes is MEOS tgeo_split_each_n_stboxes.
-func (x *TGeo) SplitEachNStboxes(elem_count int, count unsafe.Pointer) (*STBox, error) {
-	_r0, _err := functions.TgeoSplitEachNStboxes(functions.TemporalFromPointer(x.Pointer()), elem_count, count)
+func (x *TGeo) SplitEachNStboxes(elem_count int) ([]*STBox, error) {
+	var _count int32
+	_r0, _err := functions.TgeoSplitEachNStboxes(functions.TemporalFromPointer(x.Pointer()), elem_count, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return STBoxFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeSTBoxArray(_r0.Pointer(), _count)
+	_out := make([]*STBox, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = STBoxFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // SplitNStboxes is MEOS tgeo_split_n_stboxes.
-func (x *TGeo) SplitNStboxes(box_count int, count unsafe.Pointer) (*STBox, error) {
-	_r0, _err := functions.TgeoSplitNStboxes(functions.TemporalFromPointer(x.Pointer()), box_count, count)
+func (x *TGeo) SplitNStboxes(box_count int) ([]*STBox, error) {
+	var _count int32
+	_r0, _err := functions.TgeoSplitNStboxes(functions.TemporalFromPointer(x.Pointer()), box_count, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return STBoxFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeSTBoxArray(_r0.Pointer(), _count)
+	_out := make([]*STBox, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = STBoxFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // SpaceSplit is MEOS tgeo_space_split.
-func (x *TGeo) SpaceSplit(xsize float64, ysize float64, zsize float64, sorigin *Geo, bitmatrix bool, border_inc bool, space_bins unsafe.Pointer, count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.TgeoSpaceSplit(functions.TemporalFromPointer(x.Pointer()), xsize, ysize, zsize, functions.GeomFromPointer(sorigin.Pointer()), bitmatrix, border_inc, space_bins, count)
+func (x *TGeo) SpaceSplit(xsize float64, ysize float64, zsize float64, sorigin *Geo, bitmatrix bool, border_inc bool, space_bins unsafe.Pointer) ([]*Temporal, error) {
+	var _count int32
+	_r0, _err := functions.TgeoSpaceSplit(functions.TemporalFromPointer(x.Pointer()), xsize, ysize, zsize, functions.GeomFromPointer(sorigin.Pointer()), bitmatrix, border_inc, space_bins, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakePointerArray(_r0, _count)
+	_out := make([]*Temporal, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = TemporalFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // SpaceTimeSplit is MEOS tgeo_space_time_split.
-func (x *TGeo) SpaceTimeSplit(xsize float64, ysize float64, zsize float64, duration *functions.Interval, sorigin *Geo, torigin int64, bitmatrix bool, border_inc bool, space_bins unsafe.Pointer, time_bins unsafe.Pointer, count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.TgeoSpaceTimeSplit(functions.TemporalFromPointer(x.Pointer()), xsize, ysize, zsize, duration, functions.GeomFromPointer(sorigin.Pointer()), torigin, bitmatrix, border_inc, space_bins, time_bins, count)
+func (x *TGeo) SpaceTimeSplit(xsize float64, ysize float64, zsize float64, duration *functions.Interval, sorigin *Geo, torigin int64, bitmatrix bool, border_inc bool, space_bins unsafe.Pointer, time_bins unsafe.Pointer) ([]*Temporal, error) {
+	var _count int32
+	_r0, _err := functions.TgeoSpaceTimeSplit(functions.TemporalFromPointer(x.Pointer()), xsize, ysize, zsize, duration, functions.GeomFromPointer(sorigin.Pointer()), torigin, bitmatrix, border_inc, space_bins, time_bins, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakePointerArray(_r0, _count)
+	_out := make([]*Temporal, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = TemporalFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // op_adisjoint_tgeo_geo is MEOS adisjoint_tgeo_geo.

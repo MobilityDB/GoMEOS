@@ -74,12 +74,18 @@ func (x *PCPatchSet) ValueN(n int) (*PCPatch, bool, error) {
 }
 
 // Values is MEOS pcpatchset_values.
-func (x *PCPatchSet) Values(count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.PcpatchsetValues(functions.SetFromPointer(x.Pointer()), count)
+func (x *PCPatchSet) Values() ([]*PCPatch, error) {
+	var _count int32
+	_r0, _err := functions.PcpatchsetValues(functions.SetFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakePointerArray(_r0, _count)
+	_out := make([]*PCPatch, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = PCPatchFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // PCPatchSetFromEWKB is the portable fromEWKB of MEOS set_from_wkb.

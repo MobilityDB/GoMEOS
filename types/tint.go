@@ -140,21 +140,29 @@ func (x *TInt) ValueN(n int) (int, bool, error) {
 }
 
 // Values is MEOS tint_values.
-func (x *TInt) Values(count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.TintValues(functions.TemporalFromPointer(x.Pointer()), count)
+func (x *TInt) Values() ([]int, error) {
+	var _count int32
+	_r0, _err := functions.TintValues(functions.TemporalFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakeIntArray(_r0, _count)
+	return _elems, nil
 }
 
 // Unnest is MEOS tint_unnest.
-func (x *TInt) Unnest(values unsafe.Pointer, count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.TintUnnest(functions.TemporalFromPointer(x.Pointer()), values, count)
+func (x *TInt) Unnest(values unsafe.Pointer) ([]*SpanSet, error) {
+	var _count int32
+	_r0, _err := functions.TintUnnest(functions.TemporalFromPointer(x.Pointer()), values, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakePointerArray(_r0, _count)
+	_out := make([]*SpanSet, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = SpanSetFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // ScaleValue is MEOS tint_scale_value.
@@ -203,57 +211,93 @@ func (x *TInt) MinusValue(i int) (*Temporal, error) {
 }
 
 // TimeBoxes is MEOS tint_time_boxes.
-func (x *TInt) TimeBoxes(duration *functions.Interval, torigin int64, border_inc bool, count unsafe.Pointer) (*TBox, error) {
-	_r0, _err := functions.TintTimeBoxes(functions.TemporalFromPointer(x.Pointer()), duration, torigin, border_inc, count)
+func (x *TInt) TimeBoxes(duration *functions.Interval, torigin int64, border_inc bool) ([]*TBox, error) {
+	var _count int32
+	_r0, _err := functions.TintTimeBoxes(functions.TemporalFromPointer(x.Pointer()), duration, torigin, border_inc, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return TBoxFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeTBoxArray(_r0.Pointer(), _count)
+	_out := make([]*TBox, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = TBoxFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // ValueBins is MEOS tint_value_bins.
-func (x *TInt) ValueBins(vsize int, vorigin int, border_inc bool, count unsafe.Pointer) (*Span, error) {
-	_r0, _err := functions.TintValueBins(functions.TemporalFromPointer(x.Pointer()), vsize, vorigin, border_inc, count)
+func (x *TInt) ValueBins(vsize int, vorigin int, border_inc bool) ([]*Span, error) {
+	var _count int32
+	_r0, _err := functions.TintValueBins(functions.TemporalFromPointer(x.Pointer()), vsize, vorigin, border_inc, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return SpanFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeSpanArray(_r0.Pointer(), _count)
+	_out := make([]*Span, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = SpanFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // ValueBoxes is MEOS tint_value_boxes.
-func (x *TInt) ValueBoxes(vsize int, vorigin int, border_inc bool, count unsafe.Pointer) (*TBox, error) {
-	_r0, _err := functions.TintValueBoxes(functions.TemporalFromPointer(x.Pointer()), vsize, vorigin, border_inc, count)
+func (x *TInt) ValueBoxes(vsize int, vorigin int, border_inc bool) ([]*TBox, error) {
+	var _count int32
+	_r0, _err := functions.TintValueBoxes(functions.TemporalFromPointer(x.Pointer()), vsize, vorigin, border_inc, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return TBoxFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeTBoxArray(_r0.Pointer(), _count)
+	_out := make([]*TBox, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = TBoxFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // ValueSplit is MEOS tint_value_split.
-func (x *TInt) ValueSplit(vsize int, vorigin int, border_inc bool, bins unsafe.Pointer, count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.TintValueSplit(functions.TemporalFromPointer(x.Pointer()), vsize, vorigin, border_inc, bins, count)
+func (x *TInt) ValueSplit(vsize int, vorigin int, border_inc bool, bins unsafe.Pointer) ([]*Temporal, error) {
+	var _count int32
+	_r0, _err := functions.TintValueSplit(functions.TemporalFromPointer(x.Pointer()), vsize, vorigin, border_inc, bins, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakePointerArray(_r0, _count)
+	_out := make([]*Temporal, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = TemporalFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // ValueTimeBoxes is MEOS tint_value_time_boxes.
-func (x *TInt) ValueTimeBoxes(vsize int, duration *functions.Interval, vorigin int, torigin int64, border_inc bool, count unsafe.Pointer) (*TBox, error) {
-	_r0, _err := functions.TintValueTimeBoxes(functions.TemporalFromPointer(x.Pointer()), vsize, duration, vorigin, torigin, border_inc, count)
+func (x *TInt) ValueTimeBoxes(vsize int, duration *functions.Interval, vorigin int, torigin int64, border_inc bool) ([]*TBox, error) {
+	var _count int32
+	_r0, _err := functions.TintValueTimeBoxes(functions.TemporalFromPointer(x.Pointer()), vsize, duration, vorigin, torigin, border_inc, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return TBoxFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeTBoxArray(_r0.Pointer(), _count)
+	_out := make([]*TBox, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = TBoxFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // ValueTimeSplit is MEOS tint_value_time_split.
-func (x *TInt) ValueTimeSplit(vsize int, duration *functions.Interval, vorigin int, torigin int64, border_inc bool, value_bins unsafe.Pointer, time_bins unsafe.Pointer, count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.TintValueTimeSplit(functions.TemporalFromPointer(x.Pointer()), vsize, duration, vorigin, torigin, border_inc, value_bins, time_bins, count)
+func (x *TInt) ValueTimeSplit(vsize int, duration *functions.Interval, vorigin int, torigin int64, border_inc bool, value_bins unsafe.Pointer, time_bins unsafe.Pointer) ([]*Temporal, error) {
+	var _count int32
+	_r0, _err := functions.TintValueTimeSplit(functions.TemporalFromPointer(x.Pointer()), vsize, duration, vorigin, torigin, border_inc, value_bins, time_bins, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakePointerArray(_r0, _count)
+	_out := make([]*Temporal, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = TemporalFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // TIntFromHexWKB is the portable fromHexWKB of MEOS temporal_from_hexwkb.

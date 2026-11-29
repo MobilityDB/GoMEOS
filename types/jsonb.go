@@ -159,21 +159,33 @@ func (x *Jsonb) ArrayElementText(element int) (string, error) {
 }
 
 // ArrayElements is MEOS jsonb_array_elements.
-func (x *Jsonb) ArrayElements(count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.JsonbArrayElements(functions.JsonbFromPointer(x.Pointer()), count)
+func (x *Jsonb) ArrayElements() ([]*Jsonb, error) {
+	var _count int32
+	_r0, _err := functions.JsonbArrayElements(functions.JsonbFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakePointerArray(_r0, _count)
+	_out := make([]*Jsonb, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = JsonbFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // ArrayElementsText is MEOS jsonb_array_elements_text.
-func (x *Jsonb) ArrayElementsText(count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.JsonbArrayElementsText(functions.JsonbFromPointer(x.Pointer()), count)
+func (x *Jsonb) ArrayElementsText() ([]*Text, error) {
+	var _count int32
+	_r0, _err := functions.JsonbArrayElementsText(functions.JsonbFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakePointerArray(_r0, _count)
+	_out := make([]*Text, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = TextFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // ArrayLength is MEOS jsonb_array_length.
@@ -204,21 +216,33 @@ func (x *Jsonb) Contains(jb2 *Jsonb) (bool, error) {
 }
 
 // Each is MEOS jsonb_each.
-func (x *Jsonb) Each(values unsafe.Pointer, count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.JsonbEach(functions.JsonbFromPointer(x.Pointer()), values, count)
+func (x *Jsonb) Each(values unsafe.Pointer) ([]*Text, error) {
+	var _count int32
+	_r0, _err := functions.JsonbEach(functions.JsonbFromPointer(x.Pointer()), values, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakePointerArray(_r0, _count)
+	_out := make([]*Text, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = TextFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // EachText is MEOS jsonb_each_text.
-func (x *Jsonb) EachText(values unsafe.Pointer, count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.JsonbEachText(functions.JsonbFromPointer(x.Pointer()), values, count)
+func (x *Jsonb) EachText(values unsafe.Pointer) ([]*Text, error) {
+	var _count int32
+	_r0, _err := functions.JsonbEachText(functions.JsonbFromPointer(x.Pointer()), values, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakePointerArray(_r0, _count)
+	_out := make([]*Text, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = TextFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // Exists is MEOS jsonb_exists.
@@ -303,12 +327,18 @@ func (x *Jsonb) ObjectFieldText(key string) (string, error) {
 }
 
 // ObjectKeys is MEOS jsonb_object_keys.
-func (x *Jsonb) ObjectKeys(count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.JsonbObjectKeys(functions.JsonbFromPointer(x.Pointer()), count)
+func (x *Jsonb) ObjectKeys() ([]*Text, error) {
+	var _count int32
+	_r0, _err := functions.JsonbObjectKeys(functions.JsonbFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakePointerArray(_r0, _count)
+	_out := make([]*Text, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = TextFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // Concat is MEOS jsonb_concat.
@@ -483,12 +513,18 @@ func (x *Jsonb) PathMatch(jp *JsonPath, vars *Jsonb, silent bool, tz bool) (int,
 }
 
 // PathQueryAll is MEOS jsonb_path_query_all.
-func (x *Jsonb) PathQueryAll(jp *JsonPath, vars *Jsonb, silent bool, tz bool, count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.JsonbPathQueryAll(functions.JsonbFromPointer(x.Pointer()), functions.JsonPathFromPointer(jp.Pointer()), functions.JsonbFromPointer(vars.Pointer()), silent, tz, count)
+func (x *Jsonb) PathQueryAll(jp *JsonPath, vars *Jsonb, silent bool, tz bool) ([]*Jsonb, error) {
+	var _count int32
+	_r0, _err := functions.JsonbPathQueryAll(functions.JsonbFromPointer(x.Pointer()), functions.JsonPathFromPointer(jp.Pointer()), functions.JsonbFromPointer(vars.Pointer()), silent, tz, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakePointerArray(_r0, _count)
+	_out := make([]*Jsonb, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = JsonbFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // PathQueryArray is MEOS jsonb_path_query_array.

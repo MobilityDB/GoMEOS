@@ -408,12 +408,18 @@ func (x *Geo) GeoN(n int) (*Geo, error) {
 }
 
 // Pointarr is MEOS geo_pointarr.
-func (x *Geo) Pointarr(count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.GeoPointarr(functions.GeomFromPointer(x.Pointer()), count)
+func (x *Geo) Pointarr() ([]*Geo, error) {
+	var _count int32
+	_r0, _err := functions.GeoPointarr(functions.GeomFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakePointerArray(_r0, _count)
+	_out := make([]*Geo, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = GeoFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // Points is MEOS geo_points.
@@ -426,57 +432,93 @@ func (x *Geo) Points() (*Geo, error) {
 }
 
 // Stboxes is MEOS geo_stboxes.
-func (x *Geo) Stboxes(count unsafe.Pointer) (*STBox, error) {
-	_r0, _err := functions.GeoStboxes(functions.GeomFromPointer(x.Pointer()), count)
+func (x *Geo) Stboxes() ([]*STBox, error) {
+	var _count int32
+	_r0, _err := functions.GeoStboxes(functions.GeomFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return STBoxFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeSTBoxArray(_r0.Pointer(), _count)
+	_out := make([]*STBox, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = STBoxFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // MergeEachNStboxes is MEOS geo_merge_each_n_stboxes.
-func (x *Geo) MergeEachNStboxes(elem_count int, count unsafe.Pointer) (*STBox, error) {
-	_r0, _err := functions.GeoMergeEachNStboxes(functions.GeomFromPointer(x.Pointer()), elem_count, count)
+func (x *Geo) MergeEachNStboxes(elem_count int) ([]*STBox, error) {
+	var _count int32
+	_r0, _err := functions.GeoMergeEachNStboxes(functions.GeomFromPointer(x.Pointer()), elem_count, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return STBoxFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeSTBoxArray(_r0.Pointer(), _count)
+	_out := make([]*STBox, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = STBoxFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // MergeNStboxes is MEOS geo_merge_n_stboxes.
-func (x *Geo) MergeNStboxes(box_count int, count unsafe.Pointer) (*STBox, error) {
-	_r0, _err := functions.GeoMergeNStboxes(functions.GeomFromPointer(x.Pointer()), box_count, count)
+func (x *Geo) MergeNStboxes(box_count int) ([]*STBox, error) {
+	var _count int32
+	_r0, _err := functions.GeoMergeNStboxes(functions.GeomFromPointer(x.Pointer()), box_count, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return STBoxFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeSTBoxArray(_r0.Pointer(), _count)
+	_out := make([]*STBox, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = STBoxFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // MergeQueryStboxes is MEOS geo_merge_query_stboxes.
-func (x *Geo) MergeQueryStboxes(query *STBox, count unsafe.Pointer) (*STBox, error) {
-	_r0, _err := functions.GeoMergeQueryStboxes(functions.GeomFromPointer(x.Pointer()), functions.STBoxFromPointer(query.Pointer()), count)
+func (x *Geo) MergeQueryStboxes(query *STBox) ([]*STBox, error) {
+	var _count int32
+	_r0, _err := functions.GeoMergeQueryStboxes(functions.GeomFromPointer(x.Pointer()), functions.STBoxFromPointer(query.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return STBoxFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeSTBoxArray(_r0.Pointer(), _count)
+	_out := make([]*STBox, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = STBoxFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // SplitEachNStboxes is MEOS geo_split_each_n_stboxes.
-func (x *Geo) SplitEachNStboxes(elem_count int, count unsafe.Pointer) (*STBox, error) {
-	_r0, _err := functions.GeoSplitEachNStboxes(functions.GeomFromPointer(x.Pointer()), elem_count, count)
+func (x *Geo) SplitEachNStboxes(elem_count int) ([]*STBox, error) {
+	var _count int32
+	_r0, _err := functions.GeoSplitEachNStboxes(functions.GeomFromPointer(x.Pointer()), elem_count, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return STBoxFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeSTBoxArray(_r0.Pointer(), _count)
+	_out := make([]*STBox, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = STBoxFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // SplitNStboxes is MEOS geo_split_n_stboxes.
-func (x *Geo) SplitNStboxes(box_count int, count unsafe.Pointer) (*STBox, error) {
-	_r0, _err := functions.GeoSplitNStboxes(functions.GeomFromPointer(x.Pointer()), box_count, count)
+func (x *Geo) SplitNStboxes(box_count int) ([]*STBox, error) {
+	var _count int32
+	_r0, _err := functions.GeoSplitNStboxes(functions.GeomFromPointer(x.Pointer()), box_count, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return STBoxFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeSTBoxArray(_r0.Pointer(), _count)
+	_out := make([]*STBox, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = STBoxFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // Distance is MEOS geo_distance.
@@ -552,39 +594,55 @@ func (x *Geo) ToStbox() (*STBox, error) {
 }
 
 // GeoClusterKmeans is MEOS geo_cluster_kmeans.
-func GeoClusterKmeans(geoms unsafe.Pointer, ngeoms uint32, k uint32, count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.GeoClusterKmeans(geoms, ngeoms, k, count)
+func GeoClusterKmeans(geoms unsafe.Pointer, ngeoms uint32, k uint32) ([]int, error) {
+	var _count int32
+	_r0, _err := functions.GeoClusterKmeans(geoms, ngeoms, k, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakeIntArray(_r0, _count)
+	return _elems, nil
 }
 
 // GeoClusterDbscan is MEOS geo_cluster_dbscan.
-func GeoClusterDbscan(geoms unsafe.Pointer, ngeoms uint32, tolerance float64, minpoints int, count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.GeoClusterDbscan(geoms, ngeoms, tolerance, minpoints, count)
+func GeoClusterDbscan(geoms unsafe.Pointer, ngeoms uint32, tolerance float64, minpoints int) ([]uint32, error) {
+	var _count int32
+	_r0, _err := functions.GeoClusterDbscan(geoms, ngeoms, tolerance, minpoints, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakeUint32TArray(_r0, _count)
+	return _elems, nil
 }
 
 // GeoClusterIntersecting is MEOS geo_cluster_intersecting.
-func GeoClusterIntersecting(geoms unsafe.Pointer, ngeoms uint32, count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.GeoClusterIntersecting(geoms, ngeoms, count)
+func GeoClusterIntersecting(geoms unsafe.Pointer, ngeoms uint32) ([]*Geo, error) {
+	var _count int32
+	_r0, _err := functions.GeoClusterIntersecting(geoms, ngeoms, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakePointerArray(_r0, _count)
+	_out := make([]*Geo, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = GeoFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // GeoClusterWithin is MEOS geo_cluster_within.
-func GeoClusterWithin(geoms unsafe.Pointer, ngeoms uint32, tolerance float64, count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.GeoClusterWithin(geoms, ngeoms, tolerance, count)
+func GeoClusterWithin(geoms unsafe.Pointer, ngeoms uint32, tolerance float64) ([]*Geo, error) {
+	var _count int32
+	_r0, _err := functions.GeoClusterWithin(geoms, ngeoms, tolerance, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakePointerArray(_r0, _count)
+	_out := make([]*Geo, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = GeoFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // ToH3indexCell is MEOS geo_to_h3index_cell.

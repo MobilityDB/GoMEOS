@@ -239,12 +239,18 @@ func (x *PoseChain) PoseN(n int) (*Pose, error) {
 }
 
 // Poses is MEOS posechain_poses.
-func (x *PoseChain) Poses(count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.PosechainPoses(x.Pointer(), count)
+func (x *PoseChain) Poses() ([]*Pose, error) {
+	var _count int32
+	_r0, _err := functions.PosechainPoses(x.Pointer(), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakePointerArray(_r0, _count)
+	_out := make([]*Pose, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = PoseFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // Hash is MEOS posechain_hash.

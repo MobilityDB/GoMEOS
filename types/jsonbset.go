@@ -83,12 +83,18 @@ func (x *JsonbSet) ValueN(n int) (*Jsonb, bool, error) {
 }
 
 // Values is MEOS jsonbset_values.
-func (x *JsonbSet) Values(count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.JsonbsetValues(functions.SetFromPointer(x.Pointer()), count)
+func (x *JsonbSet) Values() ([]*Jsonb, error) {
+	var _count int32
+	_r0, _err := functions.JsonbsetValues(functions.SetFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakePointerArray(_r0, _count)
+	_out := make([]*Jsonb, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = JsonbFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // ArrayLength is MEOS jsonbset_array_length.
@@ -164,21 +170,25 @@ func (x *JsonbSet) DeleteArray(keys unsafe.Pointer, count int) (*Set, error) {
 }
 
 // Exists is MEOS jsonbset_exists.
-func (x *JsonbSet) Exists(key string, count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.JsonbsetExists(functions.SetFromPointer(x.Pointer()), key, count)
+func (x *JsonbSet) Exists(key string) ([]bool, error) {
+	var _count int32
+	_r0, _err := functions.JsonbsetExists(functions.SetFromPointer(x.Pointer()), key, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakeBoolArray(_r0, _count)
+	return _elems, nil
 }
 
 // ExistsArray is MEOS jsonbset_exists_array.
-func (x *JsonbSet) ExistsArray(keys unsafe.Pointer, count int, any bool, rescount unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.JsonbsetExistsArray(functions.SetFromPointer(x.Pointer()), keys, count, any, rescount)
+func (x *JsonbSet) ExistsArray(keys unsafe.Pointer, count int, any bool) ([]bool, error) {
+	var _count int32
+	_r0, _err := functions.JsonbsetExistsArray(functions.SetFromPointer(x.Pointer()), keys, count, any, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakeBoolArray(_r0, _count)
+	return _elems, nil
 }
 
 // JsonbsetSet is MEOS jsonbset_set.
@@ -299,21 +309,25 @@ func (x *JsonbSet) Insert(path_elems unsafe.Pointer, path_len int, newjb *Jsonb,
 }
 
 // PathExists is MEOS jsonbset_path_exists.
-func (x *JsonbSet) PathExists(jp *JsonPath, vars *Jsonb, silent bool, tz bool, count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.JsonbsetPathExists(functions.SetFromPointer(x.Pointer()), functions.JsonPathFromPointer(jp.Pointer()), functions.JsonbFromPointer(vars.Pointer()), silent, tz, count)
+func (x *JsonbSet) PathExists(jp *JsonPath, vars *Jsonb, silent bool, tz bool) ([]bool, error) {
+	var _count int32
+	_r0, _err := functions.JsonbsetPathExists(functions.SetFromPointer(x.Pointer()), functions.JsonPathFromPointer(jp.Pointer()), functions.JsonbFromPointer(vars.Pointer()), silent, tz, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakeBoolArray(_r0, _count)
+	return _elems, nil
 }
 
 // PathMatch is MEOS jsonbset_path_match.
-func (x *JsonbSet) PathMatch(jp *JsonPath, vars *Jsonb, silent bool, tz bool, count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.JsonbsetPathMatch(functions.SetFromPointer(x.Pointer()), functions.JsonPathFromPointer(jp.Pointer()), functions.JsonbFromPointer(vars.Pointer()), silent, tz, count)
+func (x *JsonbSet) PathMatch(jp *JsonPath, vars *Jsonb, silent bool, tz bool) ([]bool, error) {
+	var _count int32
+	_r0, _err := functions.JsonbsetPathMatch(functions.SetFromPointer(x.Pointer()), functions.JsonPathFromPointer(jp.Pointer()), functions.JsonbFromPointer(vars.Pointer()), silent, tz, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakeBoolArray(_r0, _count)
+	return _elems, nil
 }
 
 // PathQueryArray is MEOS jsonbset_path_query_array.

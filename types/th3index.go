@@ -92,21 +92,29 @@ func (x *TH3Index) ValueN(n int) (H3Index, bool, error) {
 }
 
 // Values is MEOS th3index_values.
-func (x *TH3Index) Values(count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.Th3indexValues(functions.TemporalFromPointer(x.Pointer()), count)
+func (x *TH3Index) Values() ([]uint64, error) {
+	var _count int32
+	_r0, _err := functions.Th3indexValues(functions.TemporalFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakeUint64TArray(_r0, _count)
+	return _elems, nil
 }
 
 // Unnest is MEOS th3index_unnest.
-func (x *TH3Index) Unnest(values unsafe.Pointer, count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.Th3indexUnnest(functions.TemporalFromPointer(x.Pointer()), values, count)
+func (x *TH3Index) Unnest(values unsafe.Pointer) ([]*SpanSet, error) {
+	var _count int32
+	_r0, _err := functions.Th3indexUnnest(functions.TemporalFromPointer(x.Pointer()), values, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakePointerArray(_r0, _count)
+	_out := make([]*SpanSet, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = SpanSetFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // ValueAtTimestamptz is MEOS th3index_value_at_timestamptz.

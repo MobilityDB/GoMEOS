@@ -219,57 +219,93 @@ func (x *Set) Sortkey() ([]byte, error) {
 }
 
 // Spans is MEOS set_spans.
-func (x *Set) Spans(count unsafe.Pointer) (*Span, error) {
-	_r0, _err := functions.SetSpans(functions.SetFromPointer(x.Pointer()), count)
+func (x *Set) Spans() ([]*Span, error) {
+	var _count int32
+	_r0, _err := functions.SetSpans(functions.SetFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return SpanFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeSpanArray(_r0.Pointer(), _count)
+	_out := make([]*Span, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = SpanFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // MergeEachNSpans is MEOS set_merge_each_n_spans.
-func (x *Set) MergeEachNSpans(elems_per_span int, count unsafe.Pointer) (*Span, error) {
-	_r0, _err := functions.SetMergeEachNSpans(functions.SetFromPointer(x.Pointer()), elems_per_span, count)
+func (x *Set) MergeEachNSpans(elems_per_span int) ([]*Span, error) {
+	var _count int32
+	_r0, _err := functions.SetMergeEachNSpans(functions.SetFromPointer(x.Pointer()), elems_per_span, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return SpanFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeSpanArray(_r0.Pointer(), _count)
+	_out := make([]*Span, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = SpanFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // MergeNSpans is MEOS set_merge_n_spans.
-func (x *Set) MergeNSpans(span_count int, count unsafe.Pointer) (*Span, error) {
-	_r0, _err := functions.SetMergeNSpans(functions.SetFromPointer(x.Pointer()), span_count, count)
+func (x *Set) MergeNSpans(span_count int) ([]*Span, error) {
+	var _count int32
+	_r0, _err := functions.SetMergeNSpans(functions.SetFromPointer(x.Pointer()), span_count, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return SpanFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeSpanArray(_r0.Pointer(), _count)
+	_out := make([]*Span, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = SpanFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // MergeQuerySpans is MEOS set_merge_query_spans.
-func (x *Set) MergeQuerySpans(query *Span, count unsafe.Pointer) (*Span, error) {
-	_r0, _err := functions.SetMergeQuerySpans(functions.SetFromPointer(x.Pointer()), functions.SpanFromPointer(query.Pointer()), count)
+func (x *Set) MergeQuerySpans(query *Span) ([]*Span, error) {
+	var _count int32
+	_r0, _err := functions.SetMergeQuerySpans(functions.SetFromPointer(x.Pointer()), functions.SpanFromPointer(query.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return SpanFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeSpanArray(_r0.Pointer(), _count)
+	_out := make([]*Span, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = SpanFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // SplitEachNSpans is MEOS set_split_each_n_spans.
-func (x *Set) SplitEachNSpans(elems_per_span int, count unsafe.Pointer) (*Span, error) {
-	_r0, _err := functions.SetSplitEachNSpans(functions.SetFromPointer(x.Pointer()), elems_per_span, count)
+func (x *Set) SplitEachNSpans(elems_per_span int) ([]*Span, error) {
+	var _count int32
+	_r0, _err := functions.SetSplitEachNSpans(functions.SetFromPointer(x.Pointer()), elems_per_span, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return SpanFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeSpanArray(_r0.Pointer(), _count)
+	_out := make([]*Span, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = SpanFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // SplitNSpans is MEOS set_split_n_spans.
-func (x *Set) SplitNSpans(span_count int, count unsafe.Pointer) (*Span, error) {
-	_r0, _err := functions.SetSplitNSpans(functions.SetFromPointer(x.Pointer()), span_count, count)
+func (x *Set) SplitNSpans(span_count int) ([]*Span, error) {
+	var _count int32
+	_r0, _err := functions.SetSplitNSpans(functions.SetFromPointer(x.Pointer()), span_count, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return SpanFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeSpanArray(_r0.Pointer(), _count)
+	_out := make([]*Span, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = SpanFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // ToTbox is MEOS set_to_tbox.

@@ -101,12 +101,14 @@ func (x *S2CellSet) ValueN(n int) (S2Cell, bool, error) {
 }
 
 // Values is MEOS s2cellset_values.
-func (x *S2CellSet) Values(count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.S2cellsetValues(functions.SetFromPointer(x.Pointer()), count)
+func (x *S2CellSet) Values() ([]uint64, error) {
+	var _count int32
+	_r0, _err := functions.S2cellsetValues(functions.SetFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakeUint64TArray(_r0, _count)
+	return _elems, nil
 }
 
 // S2CellSetFromEWKB is the portable fromEWKB of MEOS set_from_wkb.

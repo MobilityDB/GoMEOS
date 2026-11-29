@@ -137,12 +137,18 @@ func (x *PCPatch) PointN(n int) (*PCPoint, error) {
 }
 
 // Points is MEOS pcpatch_points.
-func (x *PCPatch) Points(count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.PcpatchPoints(functions.PcpatchFromPointer(x.Pointer()), count)
+func (x *PCPatch) Points() ([]*PCPoint, error) {
+	var _count int32
+	_r0, _err := functions.PcpatchPoints(functions.PcpatchFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakePointerArray(_r0, _count)
+	_out := make([]*PCPoint, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = PCPointFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // Hash is MEOS pcpatch_hash.

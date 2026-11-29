@@ -98,12 +98,18 @@ func (x *TNPoint) Length() (float64, error) {
 }
 
 // Positions is MEOS tnpoint_positions.
-func (x *TNPoint) Positions(count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.TnpointPositions(functions.TemporalFromPointer(x.Pointer()), count)
+func (x *TNPoint) Positions() ([]*NSegment, error) {
+	var _count int32
+	_r0, _err := functions.TnpointPositions(functions.TemporalFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakePointerArray(_r0, _count)
+	_out := make([]*NSegment, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = NSegmentFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // Route is MEOS tnpoint_route.
@@ -185,21 +191,33 @@ func (x *TNPoint) ValueN(n int) (*NPoint, bool, error) {
 }
 
 // Values is MEOS tnpoint_values.
-func (x *TNPoint) Values(count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.TnpointValues(functions.TemporalFromPointer(x.Pointer()), count)
+func (x *TNPoint) Values() ([]*NPoint, error) {
+	var _count int32
+	_r0, _err := functions.TnpointValues(functions.TemporalFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakePointerArray(_r0, _count)
+	_out := make([]*NPoint, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = NPointFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // Unnest is MEOS tnpoint_unnest.
-func (x *TNPoint) Unnest(values unsafe.Pointer, count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.TnpointUnnest(functions.TemporalFromPointer(x.Pointer()), values, count)
+func (x *TNPoint) Unnest(values unsafe.Pointer) ([]*SpanSet, error) {
+	var _count int32
+	_r0, _err := functions.TnpointUnnest(functions.TemporalFromPointer(x.Pointer()), values, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakePointerArray(_r0, _count)
+	_out := make([]*SpanSet, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = SpanSetFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // Twcentroid is MEOS tnpoint_twcentroid.

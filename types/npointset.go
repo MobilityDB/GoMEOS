@@ -83,12 +83,18 @@ func (x *NPointSet) ValueN(n int) (*NPoint, bool, error) {
 }
 
 // Values is MEOS npointset_values.
-func (x *NPointSet) Values(count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.NpointsetValues(functions.SetFromPointer(x.Pointer()), count)
+func (x *NPointSet) Values() ([]*NPoint, error) {
+	var _count int32
+	_r0, _err := functions.NpointsetValues(functions.SetFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakePointerArray(_r0, _count)
+	_out := make([]*NPoint, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = NPointFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // NPointSetFromEWKB is the portable fromEWKB of MEOS set_from_wkb.

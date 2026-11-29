@@ -71,12 +71,18 @@ func (x *TGeomPoint) ToTh3index(resolution int32, border_inc bool) (*Temporal, e
 }
 
 // H3indexSplit is MEOS tgeompoint_h3index_split.
-func (x *TGeomPoint) H3indexSplit(resolution int32, border_inc bool, cells unsafe.Pointer, count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.TgeompointH3indexSplit(functions.TemporalFromPointer(x.Pointer()), resolution, border_inc, cells, count)
+func (x *TGeomPoint) H3indexSplit(resolution int32, border_inc bool, cells unsafe.Pointer) ([]*Temporal, error) {
+	var _count int32
+	_r0, _err := functions.TgeompointH3indexSplit(functions.TemporalFromPointer(x.Pointer()), resolution, border_inc, cells, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakePointerArray(_r0, _count)
+	_out := make([]*Temporal, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = TemporalFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // ToTnpoint is MEOS tgeompoint_to_tnpoint.
@@ -98,12 +104,18 @@ func (x *TGeomPoint) ToTquadbin(resolution int32, border_inc bool) (*Temporal, e
 }
 
 // QuadbinSplit is MEOS tgeompoint_quadbin_split.
-func (x *TGeomPoint) QuadbinSplit(resolution int32, border_inc bool, cells unsafe.Pointer, count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.TgeompointQuadbinSplit(functions.TemporalFromPointer(x.Pointer()), resolution, border_inc, cells, count)
+func (x *TGeomPoint) QuadbinSplit(resolution int32, border_inc bool, cells unsafe.Pointer) ([]*Temporal, error) {
+	var _count int32
+	_r0, _err := functions.TgeompointQuadbinSplit(functions.TemporalFromPointer(x.Pointer()), resolution, border_inc, cells, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakePointerArray(_r0, _count)
+	_out := make([]*Temporal, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = TemporalFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // ToTs2cell is MEOS tgeompoint_to_ts2cell.
@@ -116,12 +128,18 @@ func (x *TGeomPoint) ToTs2cell(level int32, border_inc bool) (*Temporal, error) 
 }
 
 // S2cellSplit is MEOS tgeompoint_s2cell_split.
-func (x *TGeomPoint) S2cellSplit(level int32, border_inc bool, cells unsafe.Pointer, count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.TgeompointS2cellSplit(functions.TemporalFromPointer(x.Pointer()), level, border_inc, cells, count)
+func (x *TGeomPoint) S2cellSplit(level int32, border_inc bool, cells unsafe.Pointer) ([]*Temporal, error) {
+	var _count int32
+	_r0, _err := functions.TgeompointS2cellSplit(functions.TemporalFromPointer(x.Pointer()), level, border_inc, cells, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakePointerArray(_r0, _count)
+	_out := make([]*Temporal, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = TemporalFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // TGeomPointFromEWKB is the portable fromEWKB of MEOS temporal_from_wkb.

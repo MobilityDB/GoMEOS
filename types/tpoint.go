@@ -131,12 +131,14 @@ func (x *TPoint) GetZ() (*Temporal, error) {
 }
 
 // Coords is MEOS tpoint_coords.
-func (x *TPoint) Coords(ycoords unsafe.Pointer, zcoords unsafe.Pointer, times unsafe.Pointer, count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.TpointCoords(functions.TemporalFromPointer(x.Pointer()), ycoords, zcoords, times, count)
+func (x *TPoint) Coords(ycoords unsafe.Pointer, zcoords unsafe.Pointer, times unsafe.Pointer) ([]float64, error) {
+	var _count int32
+	_r0, _err := functions.TpointCoords(functions.TemporalFromPointer(x.Pointer()), ycoords, zcoords, times, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakeDoubleArray(_r0, _count)
+	return _elems, nil
 }
 
 // IsSimple is MEOS tpoint_is_simple.
@@ -185,12 +187,18 @@ func (x *TPoint) Twcentroid() (*Geo, error) {
 }
 
 // MakeSimple is MEOS tpoint_make_simple.
-func (x *TPoint) MakeSimple(count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.TpointMakeSimple(functions.TemporalFromPointer(x.Pointer()), count)
+func (x *TPoint) MakeSimple() ([]*Temporal, error) {
+	var _count int32
+	_r0, _err := functions.TpointMakeSimple(functions.TemporalFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakePointerArray(_r0, _count)
+	_out := make([]*Temporal, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = TemporalFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // AtElevation is MEOS tpoint_at_elevation.

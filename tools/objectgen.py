@@ -413,6 +413,34 @@ class Generator:
             if (a.get("element") or {}).get("c") == "uint8_t"
             and (a.get("lengthFrom") or {}).get("kind") == "param"}
         length_of = {length: arr for arr, length in byte_inputs.items()}
+        # An array MEOS answers with its length written through an `int *`
+        # out-parameter, as the shape's `arrayReturn` states it (#array_element of
+        # tools/codegen.py), travels as a Go slice, as a byte buffer does: the
+        # out-parameter leaves the signature, and the flat layer's copy helper
+        # (#array_takers) reads the array. A scalar element is converted as a scalar
+        # result is (#map_return); a pointer element, or a structure element the
+        # helper copies out, is wrapped in the class of its C type
+        # (#class_of_pointer). An array of pointers or structures no class wraps
+        # stays the flat layer's pointer.
+        array_count = array_take = None
+        element = codegen.array_element(f)
+        # The flat layer answers the array as an opaque pointer, or, for an array of a
+        # structure it declares a handle for, as that handle (`*functions.STBox`)
+        if element is not None and len(sig.returns) == 1 and (
+                sig.returns[0] == "unsafe.Pointer" or self.class_of_handle(sig.returns[0])):
+            base, stars = codegen._strip_qualifiers(element)
+            taker = codegen.ARRAY_TAKERS.get("*" if stars == 1 else base)
+            mapped = None
+            if taker is not None and taker[2] in ("pointer", "struct"):
+                held = self.class_of_pointer(
+                    "unsafe.Pointer", element if taker[2] == "pointer" else f"{base} *")
+                mapped = (f"*{held}", f"{held}FromPointer(_e)") if held else None
+            elif taker is not None:
+                mapped = self.map_return(taker[1], "_e")
+            if mapped is not None:
+                array_count = codegen._go_param_name(shape["arrayReturn"]["lengthFrom"]["name"])
+                array_take = (taker[0], taker[1], mapped,
+                              "_r0" if sig.returns[0] == "unsafe.Pointer" else "_r0.Pointer()")
         prelude = []
 
         args, decl = [], []
@@ -420,6 +448,10 @@ class Generator:
             if pname == length_out:
                 prelude.append("\tvar _size uint64")
                 args.append("unsafe.Pointer(&_size)")
+                continue
+            if pname == array_count:
+                prelude.append("\tvar _count int32")
+                args.append("unsafe.Pointer(&_count)")
                 continue
             if pname in byte_inputs:
                 local = f"_p_{pname}"
@@ -477,6 +509,18 @@ class Generator:
 
         if not sig.returns:
             body.append(f"\treturn {call}")
+        elif array_take is not None:
+            taker, taken, (gotype, expr), array = array_take
+            rets = [f"[]{gotype}"]
+            body.append(f"\t_r0, _err := {call}")
+            body.append("\tif _err != nil {\n\t\treturn nil, _err\n\t}")
+            body.append(f"\t_elems := functions.{taker}({array}, _count)")
+            if expr == "_e" and gotype == taken:
+                body.append("\treturn _elems, nil")
+            else:
+                body.append(f"\t_out := make([]{gotype}, len(_elems))")
+                body.append(f"\tfor _i, _e := range _elems {{\n\t\t_out[_i] = {expr}\n\t}}")
+                body.append("\treturn _out, nil")
         elif answers_bytes:
             rets = ["[]byte"]
             body.append(f"\t_r0, _err := {call}")

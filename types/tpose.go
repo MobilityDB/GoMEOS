@@ -338,21 +338,33 @@ func (x *TPose) ValueN(n int) (*Pose, bool, error) {
 }
 
 // Values is MEOS tpose_values.
-func (x *TPose) Values(count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.TposeValues(functions.TemporalFromPointer(x.Pointer()), count)
+func (x *TPose) Values() ([]*Pose, error) {
+	var _count int32
+	_r0, _err := functions.TposeValues(functions.TemporalFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakePointerArray(_r0, _count)
+	_out := make([]*Pose, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = PoseFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // Unnest is MEOS tpose_unnest.
-func (x *TPose) Unnest(values unsafe.Pointer, count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.TposeUnnest(functions.TemporalFromPointer(x.Pointer()), values, count)
+func (x *TPose) Unnest(values unsafe.Pointer) ([]*SpanSet, error) {
+	var _count int32
+	_r0, _err := functions.TposeUnnest(functions.TemporalFromPointer(x.Pointer()), values, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakePointerArray(_r0, _count)
+	_out := make([]*SpanSet, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = SpanSetFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // AtElevation is MEOS tpose_at_elevation.

@@ -74,12 +74,18 @@ func (x *GeoSet) ValueN(n int) (*Geo, bool, error) {
 }
 
 // Values is MEOS geoset_values.
-func (x *GeoSet) Values(count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.GeosetValues(functions.SetFromPointer(x.Pointer()), count)
+func (x *GeoSet) Values() ([]*Geo, error) {
+	var _count int32
+	_r0, _err := functions.GeosetValues(functions.SetFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakePointerArray(_r0, _count)
+	_out := make([]*Geo, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = GeoFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // op_contains_set_geo is MEOS contains_set_geo.
