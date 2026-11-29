@@ -114,6 +114,11 @@ class Model:
         self.idl = idl
         self.om = idl["objectModel"]
         self.functions = {f["name"]: f for f in idl["functions"]}
+        # The text pair of each enumeration the catalog gives one (`enums[].text`:
+        # `interptype_name` and `interptype_from_string` for interpType), as
+        # #enum_text of MEOS.NET's tools/objectgen.py reads it.
+        self.enum_text: dict[str, dict] = {
+            e["name"]: e["text"] for e in idl.get("enums", []) if e.get("name") and e.get("text")}
         self.parent: dict[str, str | None] = {}
         self.ctype: dict[str, str] = {}
         self.meostype: dict[str, str] = {}      # class -> the MeosType it stands for
@@ -319,6 +324,23 @@ class Generator:
             return None
         return self.m.class_for_ctype(base[:-1].strip())
 
+    def enum_text_of(self, ctype: str | None) -> str | None:
+        """The Go name of the from-string function of an enumeration slot whose
+        text pair the catalog states and the flat layer emits, or None, as
+        #enum_text of MEOS.NET's tools/objectgen.py reads it: such a slot takes
+        its value as the SQL functions do, as text ('linear'), read by MEOS's own
+        function, and the binding names no value on its own. A pair the flat layer
+        lacks leaves the slot the Go enum."""
+        if not ctype:
+            return None
+        text = self.m.enum_text.get(ctype.replace("const ", "").strip())
+        if not text:
+            return None
+        reader = codegen.SIGNATURES.get(text["fromString"])
+        if reader is None or codegen.SIGNATURES.get(text["name"]) is None:
+            return None
+        return reader.go_name
+
     def map_param(self, go_type: str, name: str, ctype: str | None = None) -> tuple[str, str] | None:
         """``(go type in this layer, the expression handed to the wrapper)``;
         `ctype` is the slot's catalog C type (#class_of_pointer)."""
@@ -456,6 +478,9 @@ class Generator:
         prelude = []
 
         args, decl = [], []
+        # The enumerations taken as their text (#enum_text_of): each is read
+        # through its from-string function at the top of the body.
+        enum_reads: list[tuple[str, str, str]] = []
         for pname, ptype in params:
             if pname == length_out:
                 prelude.append("\tvar _size uint64")
@@ -486,6 +511,13 @@ class Generator:
                 continue
             if pname in length_of:
                 args.append(f"{self.qualify(ptype)}(len({ident(length_of[pname])}))")
+                continue
+            reader = self.enum_text_of(c_of.get(pname))
+            if reader:
+                local = f"_e_{pname}"
+                decl.append(f"{ident(pname)} string")
+                args.append(local)
+                enum_reads.append((local, reader, ident(pname)))
                 continue
             mapped = self.map_param(ptype, ident(pname), c_of.get(pname))
             if mapped is None:
@@ -576,6 +608,13 @@ class Generator:
             body.append(f"\treturn {', '.join(outs)}, nil")
 
         result = f"({', '.join(rets + ['error'])})" if rets else "error"
+        # An enumeration taken as text is read before the call; a text MEOS does
+        # not name fails the method as any MEOS error does.
+        failed = (f"return {', '.join(zero(r) for r in rets)}, _err" if rets else "return _err")
+        body[len(prelude):len(prelude)] = [
+            f"\t{local}, _err := functions.{reader}({name})\n"
+            f"\tif _err != nil {{\n\t\t{failed}\n\t}}"
+            for local, reader, name in enum_reads]
         head = (f"func ({self.receiver(cls)}) {name}({', '.join(decl)}) {result} {{"
                 if recv is not None else
                 f"func {name}({', '.join(decl)}) {result} {{")
@@ -977,7 +1016,15 @@ class Generator:
                     for p in f.get("params", [])}
             item = self.map_param(tsig.params[1][1], "_v", c_of.get(tsig.params[1][0]))
             decl, args, ok = [], ["_state", item[1] if item else ""], item is not None
+            enum_reads: list[tuple[str, str, str]] = []
             for pname, ptype in tsig.params[2:]:
+                # An enumeration taken as its text (#enum_text_of), as a method takes it.
+                reader = self.enum_text_of(c_of.get(pname))
+                if reader:
+                    decl.append(f"{ident(pname)} string")
+                    args.append(f"_e_{pname}")
+                    enum_reads.append((f"_e_{pname}", reader, ident(pname)))
+                    continue
                 mapped = self.map_param(ptype, ident(pname), c_of.get(pname))
                 if mapped is None:
                     ok = False
@@ -1005,6 +1052,9 @@ class Generator:
                      else f"\t_state := &{self.qualify(state)[1:]}{{}}")
             body = [
                 begin,
+                *[f"\t{local}, _err := functions.{reader}({arg})\n"
+                  f"\tif _err != nil {{\n\t\treturn {zero(gotype)}, _err\n\t}}"
+                  for local, reader, arg in enum_reads],
                 "\tfor _, _v := range values {",
                 f"\t\t_s, _err := functions.{tsig.go_name}({', '.join(args)})",
                 f"\t\tif _err != nil {{\n\t\t\treturn {zero(gotype)}, _err\n\t\t}}",

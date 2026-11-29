@@ -993,10 +993,14 @@ func TNPointMergeAgg(values []*TNPoint) (*Temporal, error) {
 }
 
 // TNPointAppendInstantAgg is the aggregate appendInstantAgg: MEOS temporal_app_tinst_transfn over the values, then temporal_append_finalfn.
-func TNPointAppendInstantAgg(values []*TNPoint, interp functions.Interpolation, maxdist float64, maxt *functions.Interval) (*Temporal, error) {
+func TNPointAppendInstantAgg(values []*TNPoint, interp string, maxdist float64, maxt *functions.Interval) (*Temporal, error) {
 	_state := &functions.Temporal{}
+	_e_interp, _err := functions.InterptypeFromString(interp)
+	if _err != nil {
+		return nil, _err
+	}
 	for _, _v := range values {
-		_s, _err := functions.TemporalAppTinstTransfn(_state, functions.TInstantFromPointer(_v.Pointer()), interp, maxdist, maxt)
+		_s, _err := functions.TemporalAppTinstTransfn(_state, functions.TInstantFromPointer(_v.Pointer()), _e_interp, maxdist, maxt)
 		if _err != nil {
 			return nil, _err
 		}

@@ -24,8 +24,12 @@ func SPTreeFromPointer(p unsafe.Pointer) *SPTree {
 }
 
 // SPTreeCreateIntspan is MEOS sptree_create_intspan.
-func SPTreeCreateIntspan(kind functions.SPTreeKind) (*SPTree, error) {
-	_r0, _err := functions.SptreeCreateIntspan(kind)
+func SPTreeCreateIntspan(kind string) (*SPTree, error) {
+	_e_kind, _err := functions.SptreekindFromString(kind)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.SptreeCreateIntspan(_e_kind)
 	if _err != nil {
 		return nil, _err
 	}
@@ -33,8 +37,12 @@ func SPTreeCreateIntspan(kind functions.SPTreeKind) (*SPTree, error) {
 }
 
 // SPTreeCreateBigintspan is MEOS sptree_create_bigintspan.
-func SPTreeCreateBigintspan(kind functions.SPTreeKind) (*SPTree, error) {
-	_r0, _err := functions.SptreeCreateBigintspan(kind)
+func SPTreeCreateBigintspan(kind string) (*SPTree, error) {
+	_e_kind, _err := functions.SptreekindFromString(kind)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.SptreeCreateBigintspan(_e_kind)
 	if _err != nil {
 		return nil, _err
 	}
@@ -42,8 +50,12 @@ func SPTreeCreateBigintspan(kind functions.SPTreeKind) (*SPTree, error) {
 }
 
 // SPTreeCreateFloatspan is MEOS sptree_create_floatspan.
-func SPTreeCreateFloatspan(kind functions.SPTreeKind) (*SPTree, error) {
-	_r0, _err := functions.SptreeCreateFloatspan(kind)
+func SPTreeCreateFloatspan(kind string) (*SPTree, error) {
+	_e_kind, _err := functions.SptreekindFromString(kind)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.SptreeCreateFloatspan(_e_kind)
 	if _err != nil {
 		return nil, _err
 	}
@@ -51,8 +63,12 @@ func SPTreeCreateFloatspan(kind functions.SPTreeKind) (*SPTree, error) {
 }
 
 // SPTreeCreateDatespan is MEOS sptree_create_datespan.
-func SPTreeCreateDatespan(kind functions.SPTreeKind) (*SPTree, error) {
-	_r0, _err := functions.SptreeCreateDatespan(kind)
+func SPTreeCreateDatespan(kind string) (*SPTree, error) {
+	_e_kind, _err := functions.SptreekindFromString(kind)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.SptreeCreateDatespan(_e_kind)
 	if _err != nil {
 		return nil, _err
 	}
@@ -60,8 +76,12 @@ func SPTreeCreateDatespan(kind functions.SPTreeKind) (*SPTree, error) {
 }
 
 // SPTreeCreateTstzspan is MEOS sptree_create_tstzspan.
-func SPTreeCreateTstzspan(kind functions.SPTreeKind) (*SPTree, error) {
-	_r0, _err := functions.SptreeCreateTstzspan(kind)
+func SPTreeCreateTstzspan(kind string) (*SPTree, error) {
+	_e_kind, _err := functions.SptreekindFromString(kind)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.SptreeCreateTstzspan(_e_kind)
 	if _err != nil {
 		return nil, _err
 	}
@@ -69,8 +89,12 @@ func SPTreeCreateTstzspan(kind functions.SPTreeKind) (*SPTree, error) {
 }
 
 // SPTreeCreateTbox is MEOS sptree_create_tbox.
-func SPTreeCreateTbox(kind functions.SPTreeKind) (*SPTree, error) {
-	_r0, _err := functions.SptreeCreateTBOX(kind)
+func SPTreeCreateTbox(kind string) (*SPTree, error) {
+	_e_kind, _err := functions.SptreekindFromString(kind)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.SptreeCreateTBOX(_e_kind)
 	if _err != nil {
 		return nil, _err
 	}
@@ -78,8 +102,12 @@ func SPTreeCreateTbox(kind functions.SPTreeKind) (*SPTree, error) {
 }
 
 // SPTreeCreateStbox is MEOS sptree_create_stbox.
-func SPTreeCreateStbox(kind functions.SPTreeKind) (*SPTree, error) {
-	_r0, _err := functions.SptreeCreateSTBOX(kind)
+func SPTreeCreateStbox(kind string) (*SPTree, error) {
+	_e_kind, _err := functions.SptreekindFromString(kind)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.SptreeCreateSTBOX(_e_kind)
 	if _err != nil {
 		return nil, _err
 	}
@@ -155,8 +183,12 @@ func (x *SPTree) InsertTemporalSplit(temp *Temporal, id int64, maxboxes int) (bo
 }
 
 // Search is MEOS sptree_search.
-func (x *SPTree) Search(op functions.IndexSearchOp, query unsafe.Pointer) (int, *MeosArray, error) {
-	_r0, _r1, _err := functions.SptreeSearch(x.Pointer(), op, query)
+func (x *SPTree) Search(op string, query unsafe.Pointer) (int, *MeosArray, error) {
+	_e_op, _err := functions.IndexsearchopFromString(op)
+	if _err != nil {
+		return 0, nil, _err
+	}
+	_r0, _r1, _err := functions.SptreeSearch(x.Pointer(), _e_op, query)
 	if _err != nil {
 		return 0, nil, _err
 	}
@@ -164,8 +196,12 @@ func (x *SPTree) Search(op functions.IndexSearchOp, query unsafe.Pointer) (int, 
 }
 
 // Join is MEOS sptree_join.
-func (x *SPTree) Join(sptree2 *SPTree, op functions.IndexSearchOp) (int, *MeosArray, error) {
-	_r0, _r1, _err := functions.SptreeJoin(x.Pointer(), sptree2.Pointer(), op)
+func (x *SPTree) Join(sptree2 *SPTree, op string) (int, *MeosArray, error) {
+	_e_op, _err := functions.IndexsearchopFromString(op)
+	if _err != nil {
+		return 0, nil, _err
+	}
+	_r0, _r1, _err := functions.SptreeJoin(x.Pointer(), sptree2.Pointer(), _e_op)
 	if _err != nil {
 		return 0, nil, _err
 	}
@@ -173,8 +209,12 @@ func (x *SPTree) Join(sptree2 *SPTree, op functions.IndexSearchOp) (int, *MeosAr
 }
 
 // SearchTemporal is MEOS sptree_search_temporal.
-func (x *SPTree) SearchTemporal(op functions.IndexSearchOp, temp *Temporal) (int, *MeosArray, error) {
-	_r0, _r1, _err := functions.SptreeSearchTemporal(x.Pointer(), op, functions.TemporalFromPointer(temp.Pointer()))
+func (x *SPTree) SearchTemporal(op string, temp *Temporal) (int, *MeosArray, error) {
+	_e_op, _err := functions.IndexsearchopFromString(op)
+	if _err != nil {
+		return 0, nil, _err
+	}
+	_r0, _r1, _err := functions.SptreeSearchTemporal(x.Pointer(), _e_op, functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, nil, _err
 	}
@@ -182,8 +222,12 @@ func (x *SPTree) SearchTemporal(op functions.IndexSearchOp, temp *Temporal) (int
 }
 
 // SearchTemporalDedup is MEOS sptree_search_temporal_dedup.
-func (x *SPTree) SearchTemporalDedup(op functions.IndexSearchOp, temp *Temporal, maxboxes int) (int, *MeosArray, error) {
-	_r0, _r1, _err := functions.SptreeSearchTemporalDedup(x.Pointer(), op, functions.TemporalFromPointer(temp.Pointer()), maxboxes)
+func (x *SPTree) SearchTemporalDedup(op string, temp *Temporal, maxboxes int) (int, *MeosArray, error) {
+	_e_op, _err := functions.IndexsearchopFromString(op)
+	if _err != nil {
+		return 0, nil, _err
+	}
+	_r0, _r1, _err := functions.SptreeSearchTemporalDedup(x.Pointer(), _e_op, functions.TemporalFromPointer(temp.Pointer()), maxboxes)
 	if _err != nil {
 		return 0, nil, _err
 	}
@@ -191,8 +235,12 @@ func (x *SPTree) SearchTemporalDedup(op functions.IndexSearchOp, temp *Temporal,
 }
 
 // SPTreeCreateTpcbox is MEOS sptree_create_tpcbox.
-func SPTreeCreateTpcbox(kind functions.SPTreeKind) (*SPTree, error) {
-	_r0, _err := functions.SptreeCreateTpcbox(kind)
+func SPTreeCreateTpcbox(kind string) (*SPTree, error) {
+	_e_kind, _err := functions.SptreekindFromString(kind)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.SptreeCreateTpcbox(_e_kind)
 	if _err != nil {
 		return nil, _err
 	}

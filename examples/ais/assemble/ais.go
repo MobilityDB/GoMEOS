@@ -189,12 +189,12 @@ func main() {
 		}
 	}
 	for i := 0; i < numships; i++ {
-		seq, _ := types.TSequenceMake(trips[i].trip_instants, true, true, functions.Interpolation_LINEAR, true)
+		seq, _ := types.TSequenceMake(trips[i].trip_instants, true, true, "linear", true)
 		trips[i].trip = types.TGeogPointFromPointer(seq.Pointer())
 		n, _ := trips[i].trip.NumInstants()
 		d, _ := trips[i].trip.Length(true)
 		fmt.Printf("  Trip -> Number of instants: %d, Distance travelled %f\n", n, d)
-		sog, _ := types.TSequenceMake(trips[i].SOG_instants, true, true, functions.Interpolation_LINEAR, true)
+		sog, _ := types.TSequenceMake(trips[i].SOG_instants, true, true, "linear", true)
 		trips[i].SOG = types.TFloatFromPointer(sog.Pointer())
 		n, _ = trips[i].SOG.NumInstants()
 		avg, _ := trips[i].SOG.TwAvg()

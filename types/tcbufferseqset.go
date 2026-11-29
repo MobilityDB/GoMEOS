@@ -24,8 +24,12 @@ func TCBufferSeqSetFromPointer(p unsafe.Pointer) *TCBufferSeqSet {
 }
 
 // TCBufferSeqSetFromBaseTstzspanset is MEOS tcbufferseqset_from_base_tstzspanset.
-func TCBufferSeqSetFromBaseTstzspanset(cb *CBuffer, ss *SpanSet, interp functions.Interpolation) (*Temporal, error) {
-	_r0, _err := functions.TcbufferseqsetFromBaseTstzspanset(functions.CbufferFromPointer(cb.Pointer()), functions.SpanSetFromPointer(ss.Pointer()), interp)
+func TCBufferSeqSetFromBaseTstzspanset(cb *CBuffer, ss *SpanSet, interp string) (*Temporal, error) {
+	_e_interp, _err := functions.InterptypeFromString(interp)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TcbufferseqsetFromBaseTstzspanset(functions.CbufferFromPointer(cb.Pointer()), functions.SpanSetFromPointer(ss.Pointer()), _e_interp)
 	if _err != nil {
 		return nil, _err
 	}

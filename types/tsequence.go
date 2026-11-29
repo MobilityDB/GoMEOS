@@ -24,7 +24,7 @@ func TSequenceFromPointer(p unsafe.Pointer) *TSequence {
 }
 
 // TSequenceMake is MEOS tsequence_make.
-func TSequenceMake(instants []*Temporal, lower_inc bool, upper_inc bool, interp functions.Interpolation, normalize bool) (*Temporal, error) {
+func TSequenceMake(instants []*Temporal, lower_inc bool, upper_inc bool, interp string, normalize bool) (*Temporal, error) {
 	_ptrs_instants := make([]unsafe.Pointer, len(instants))
 	for _i, _v := range instants {
 		_ptrs_instants[_i] = _v.Pointer()
@@ -33,7 +33,11 @@ func TSequenceMake(instants []*Temporal, lower_inc bool, upper_inc bool, interp 
 	if len(_ptrs_instants) > 0 {
 		_p_instants = unsafe.Pointer(&_ptrs_instants[0])
 	}
-	_r0, _err := functions.TsequenceMake(_p_instants, int(len(instants)), lower_inc, upper_inc, interp, normalize)
+	_e_interp, _err := functions.InterptypeFromString(interp)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TsequenceMake(_p_instants, int(len(instants)), lower_inc, upper_inc, _e_interp, normalize)
 	if _err != nil {
 		return nil, _err
 	}

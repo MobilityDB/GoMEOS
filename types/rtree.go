@@ -155,8 +155,12 @@ func (x *RTree) InsertTemporalSplit(temp *Temporal, id int64, maxboxes int) (boo
 }
 
 // Search is MEOS rtree_search.
-func (x *RTree) Search(op functions.IndexSearchOp, query unsafe.Pointer) (int, *MeosArray, error) {
-	_r0, _r1, _err := functions.RtreeSearch(functions.RTreeFromPointer(x.Pointer()), op, query)
+func (x *RTree) Search(op string, query unsafe.Pointer) (int, *MeosArray, error) {
+	_e_op, _err := functions.IndexsearchopFromString(op)
+	if _err != nil {
+		return 0, nil, _err
+	}
+	_r0, _r1, _err := functions.RtreeSearch(functions.RTreeFromPointer(x.Pointer()), _e_op, query)
 	if _err != nil {
 		return 0, nil, _err
 	}
@@ -164,8 +168,12 @@ func (x *RTree) Search(op functions.IndexSearchOp, query unsafe.Pointer) (int, *
 }
 
 // Join is MEOS rtree_join.
-func (x *RTree) Join(rtree2 *RTree, op functions.IndexSearchOp) (int, *MeosArray, error) {
-	_r0, _r1, _err := functions.RtreeJoin(functions.RTreeFromPointer(x.Pointer()), functions.RTreeFromPointer(rtree2.Pointer()), op)
+func (x *RTree) Join(rtree2 *RTree, op string) (int, *MeosArray, error) {
+	_e_op, _err := functions.IndexsearchopFromString(op)
+	if _err != nil {
+		return 0, nil, _err
+	}
+	_r0, _r1, _err := functions.RtreeJoin(functions.RTreeFromPointer(x.Pointer()), functions.RTreeFromPointer(rtree2.Pointer()), _e_op)
 	if _err != nil {
 		return 0, nil, _err
 	}
@@ -173,8 +181,12 @@ func (x *RTree) Join(rtree2 *RTree, op functions.IndexSearchOp) (int, *MeosArray
 }
 
 // SearchTemporal is MEOS rtree_search_temporal.
-func (x *RTree) SearchTemporal(op functions.IndexSearchOp, temp *Temporal) (int, *MeosArray, error) {
-	_r0, _r1, _err := functions.RtreeSearchTemporal(functions.RTreeFromPointer(x.Pointer()), op, functions.TemporalFromPointer(temp.Pointer()))
+func (x *RTree) SearchTemporal(op string, temp *Temporal) (int, *MeosArray, error) {
+	_e_op, _err := functions.IndexsearchopFromString(op)
+	if _err != nil {
+		return 0, nil, _err
+	}
+	_r0, _r1, _err := functions.RtreeSearchTemporal(functions.RTreeFromPointer(x.Pointer()), _e_op, functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, nil, _err
 	}
@@ -182,8 +194,12 @@ func (x *RTree) SearchTemporal(op functions.IndexSearchOp, temp *Temporal) (int,
 }
 
 // SearchTemporalDedup is MEOS rtree_search_temporal_dedup.
-func (x *RTree) SearchTemporalDedup(op functions.IndexSearchOp, temp *Temporal, maxboxes int) (int, *MeosArray, error) {
-	_r0, _r1, _err := functions.RtreeSearchTemporalDedup(functions.RTreeFromPointer(x.Pointer()), op, functions.TemporalFromPointer(temp.Pointer()), maxboxes)
+func (x *RTree) SearchTemporalDedup(op string, temp *Temporal, maxboxes int) (int, *MeosArray, error) {
+	_e_op, _err := functions.IndexsearchopFromString(op)
+	if _err != nil {
+		return 0, nil, _err
+	}
+	_r0, _r1, _err := functions.RtreeSearchTemporalDedup(functions.RTreeFromPointer(x.Pointer()), _e_op, functions.TemporalFromPointer(temp.Pointer()), maxboxes)
 	if _err != nil {
 		return 0, nil, _err
 	}

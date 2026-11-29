@@ -456,8 +456,12 @@ func (x *Temporal) ScaleTime(duration *functions.Interval) (*Temporal, error) {
 }
 
 // SetInterp is MEOS temporal_set_interp.
-func (x *Temporal) SetInterp(interp functions.Interpolation) (*Temporal, error) {
-	_r0, _err := functions.TemporalSetInterp(functions.TemporalFromPointer(x.Pointer()), interp)
+func (x *Temporal) SetInterp(interp string) (*Temporal, error) {
+	_e_interp, _err := functions.InterptypeFromString(interp)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TemporalSetInterp(functions.TemporalFromPointer(x.Pointer()), _e_interp)
 	if _err != nil {
 		return nil, _err
 	}
@@ -492,8 +496,12 @@ func (x *Temporal) AsTinstant() (*Temporal, error) {
 }
 
 // AsTsequence is MEOS temporal_as_tsequence.
-func (x *Temporal) AsTsequence(interp functions.Interpolation) (*Temporal, error) {
-	_r0, _err := functions.TemporalAsTsequence(functions.TemporalFromPointer(x.Pointer()), interp)
+func (x *Temporal) AsTsequence(interp string) (*Temporal, error) {
+	_e_interp, _err := functions.InterptypeFromString(interp)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TemporalAsTsequence(functions.TemporalFromPointer(x.Pointer()), _e_interp)
 	if _err != nil {
 		return nil, _err
 	}
@@ -501,8 +509,12 @@ func (x *Temporal) AsTsequence(interp functions.Interpolation) (*Temporal, error
 }
 
 // AsTsequenceset is MEOS temporal_as_tsequenceset.
-func (x *Temporal) AsTsequenceset(interp functions.Interpolation) (*Temporal, error) {
-	_r0, _err := functions.TemporalAsTsequenceset(functions.TemporalFromPointer(x.Pointer()), interp)
+func (x *Temporal) AsTsequenceset(interp string) (*Temporal, error) {
+	_e_interp, _err := functions.InterptypeFromString(interp)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TemporalAsTsequenceset(functions.TemporalFromPointer(x.Pointer()), _e_interp)
 	if _err != nil {
 		return nil, _err
 	}
@@ -510,8 +522,12 @@ func (x *Temporal) AsTsequenceset(interp functions.Interpolation) (*Temporal, er
 }
 
 // AppendTinstant is MEOS temporal_append_tinstant.
-func (x *Temporal) AppendTinstant(inst *Temporal, interp functions.Interpolation, maxdist float64, maxt *functions.Interval, expand bool) (*Temporal, error) {
-	_r0, _err := functions.TemporalAppendTinstant(functions.TemporalFromPointer(x.Pointer()), functions.TInstantFromPointer(inst.Pointer()), interp, maxdist, maxt, expand)
+func (x *Temporal) AppendTinstant(inst *Temporal, interp string, maxdist float64, maxt *functions.Interval, expand bool) (*Temporal, error) {
+	_e_interp, _err := functions.InterptypeFromString(interp)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TemporalAppendTinstant(functions.TemporalFromPointer(x.Pointer()), functions.TInstantFromPointer(inst.Pointer()), _e_interp, maxdist, maxt, expand)
 	if _err != nil {
 		return nil, _err
 	}
@@ -978,8 +994,12 @@ func (x *Temporal) Tprecision(duration *functions.Interval, torigin int64) (*Tem
 }
 
 // Tsample is MEOS temporal_tsample.
-func (x *Temporal) Tsample(duration *functions.Interval, torigin int64, interp functions.Interpolation) (*Temporal, error) {
-	_r0, _err := functions.TemporalTsample(functions.TemporalFromPointer(x.Pointer()), duration, torigin, interp)
+func (x *Temporal) Tsample(duration *functions.Interval, torigin int64, interp string) (*Temporal, error) {
+	_e_interp, _err := functions.InterptypeFromString(interp)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TemporalTsample(functions.TemporalFromPointer(x.Pointer()), duration, torigin, _e_interp)
 	if _err != nil {
 		return nil, _err
 	}

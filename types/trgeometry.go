@@ -521,8 +521,12 @@ func (x *TRGeometry) AsTinstant() (*Temporal, error) {
 }
 
 // AsTsequence is MEOS trgeometry_as_tsequence.
-func (x *TRGeometry) AsTsequence(interp functions.Interpolation) (*Temporal, error) {
-	_r0, _err := functions.TrgeometryAsTsequence(functions.TemporalFromPointer(x.Pointer()), interp)
+func (x *TRGeometry) AsTsequence(interp string) (*Temporal, error) {
+	_e_interp, _err := functions.InterptypeFromString(interp)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TrgeometryAsTsequence(functions.TemporalFromPointer(x.Pointer()), _e_interp)
 	if _err != nil {
 		return nil, _err
 	}
@@ -530,8 +534,12 @@ func (x *TRGeometry) AsTsequence(interp functions.Interpolation) (*Temporal, err
 }
 
 // AsTsequenceset is MEOS trgeometry_as_tsequenceset.
-func (x *TRGeometry) AsTsequenceset(interp functions.Interpolation) (*Temporal, error) {
-	_r0, _err := functions.TrgeometryAsTsequenceset(functions.TemporalFromPointer(x.Pointer()), interp)
+func (x *TRGeometry) AsTsequenceset(interp string) (*Temporal, error) {
+	_e_interp, _err := functions.InterptypeFromString(interp)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TrgeometryAsTsequenceset(functions.TemporalFromPointer(x.Pointer()), _e_interp)
 	if _err != nil {
 		return nil, _err
 	}
@@ -1120,10 +1128,14 @@ func TRGeometryMergeAgg(values []*TRGeometry) (*Temporal, error) {
 }
 
 // TRGeometryAppendInstantAgg is the aggregate appendInstantAgg: MEOS temporal_app_tinst_transfn over the values, then temporal_append_finalfn.
-func TRGeometryAppendInstantAgg(values []*TRGeometry, interp functions.Interpolation, maxdist float64, maxt *functions.Interval) (*Temporal, error) {
+func TRGeometryAppendInstantAgg(values []*TRGeometry, interp string, maxdist float64, maxt *functions.Interval) (*Temporal, error) {
 	_state := &functions.Temporal{}
+	_e_interp, _err := functions.InterptypeFromString(interp)
+	if _err != nil {
+		return nil, _err
+	}
 	for _, _v := range values {
-		_s, _err := functions.TemporalAppTinstTransfn(_state, functions.TInstantFromPointer(_v.Pointer()), interp, maxdist, maxt)
+		_s, _err := functions.TemporalAppTinstTransfn(_state, functions.TInstantFromPointer(_v.Pointer()), _e_interp, maxdist, maxt)
 		if _err != nil {
 			return nil, _err
 		}

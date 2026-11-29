@@ -24,8 +24,12 @@ func TNPointSeqSetFromPointer(p unsafe.Pointer) *TNPointSeqSet {
 }
 
 // TNPointSeqSetFromBaseTstzspanset is MEOS tnpointseqset_from_base_tstzspanset.
-func TNPointSeqSetFromBaseTstzspanset(np *NPoint, ss *SpanSet, interp functions.Interpolation) (*Temporal, error) {
-	_r0, _err := functions.TnpointseqsetFromBaseTstzspanset(functions.NpointFromPointer(np.Pointer()), functions.SpanSetFromPointer(ss.Pointer()), interp)
+func TNPointSeqSetFromBaseTstzspanset(np *NPoint, ss *SpanSet, interp string) (*Temporal, error) {
+	_e_interp, _err := functions.InterptypeFromString(interp)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TnpointseqsetFromBaseTstzspanset(functions.NpointFromPointer(np.Pointer()), functions.SpanSetFromPointer(ss.Pointer()), _e_interp)
 	if _err != nil {
 		return nil, _err
 	}

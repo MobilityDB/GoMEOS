@@ -24,8 +24,12 @@ func TFloatSeqSetFromPointer(p unsafe.Pointer) *TFloatSeqSet {
 }
 
 // TFloatSeqSetFromBaseTstzspanset is MEOS tfloatseqset_from_base_tstzspanset.
-func TFloatSeqSetFromBaseTstzspanset(d float64, ss *SpanSet, interp functions.Interpolation) (*Temporal, error) {
-	_r0, _err := functions.TfloatseqsetFromBaseTstzspanset(d, functions.SpanSetFromPointer(ss.Pointer()), interp)
+func TFloatSeqSetFromBaseTstzspanset(d float64, ss *SpanSet, interp string) (*Temporal, error) {
+	_e_interp, _err := functions.InterptypeFromString(interp)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TfloatseqsetFromBaseTstzspanset(d, functions.SpanSetFromPointer(ss.Pointer()), _e_interp)
 	if _err != nil {
 		return nil, _err
 	}
