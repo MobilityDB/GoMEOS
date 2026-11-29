@@ -4,6 +4,8 @@ package types
 
 import (
 	"unsafe"
+
+	"github.com/MobilityDB/GoMEOS/functions"
 )
 
 type TGeogPointInst struct {
@@ -19,4 +21,13 @@ func TGeogPointInstFromPointer(p unsafe.Pointer) *TGeogPointInst {
 	v := &TGeogPointInst{}
 	v.ptr = p
 	return v
+}
+
+// Timestamptz is MEOS tinstant_timestamptz.
+func (x *TGeogPointInst) Timestamptz() (int64, error) {
+	_r0, _err := functions.TinstantTimestamptz(functions.TInstantFromPointer(x.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
 }
