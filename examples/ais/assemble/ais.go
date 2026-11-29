@@ -183,19 +183,19 @@ func main() {
 		for j, trip_instant := range trip.trip_instants {
 			writer.Write([]string{
 				strconv.FormatInt(trip.MMSI, 10),
-				text(types.TGeogPointFromPointer(trip_instant.Pointer()).AsText(5)),
+				text(types.Cast[types.TGeogPoint](trip_instant).AsText(5)),
 				text(trip.SOG_instants[j].AsText(5)),
 			})
 		}
 	}
 	for i := 0; i < numships; i++ {
 		seq, _ := types.TSequenceMake(trips[i].trip_instants, true, true, "linear", true)
-		trips[i].trip = types.TGeogPointFromPointer(seq.Pointer())
+		trips[i].trip = types.Cast[types.TGeogPoint](seq)
 		n, _ := trips[i].trip.NumInstants()
 		d, _ := trips[i].trip.Length(true)
 		fmt.Printf("  Trip -> Number of instants: %d, Distance travelled %f\n", n, d)
 		sog, _ := types.TSequenceMake(trips[i].SOG_instants, true, true, "linear", true)
-		trips[i].SOG = types.TFloatFromPointer(sog.Pointer())
+		trips[i].SOG = types.Cast[types.TFloat](sog)
 		n, _ = trips[i].SOG.NumInstants()
 		avg, _ := trips[i].SOG.TwAvg()
 		fmt.Printf("  SOG -> Number of instants: %d, Time-weighted average %f\n", n, avg)

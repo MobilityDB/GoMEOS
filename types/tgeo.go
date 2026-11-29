@@ -5,6 +5,8 @@ package types
 import (
 	"fmt"
 
+	"runtime"
+
 	"unsafe"
 
 	"github.com/MobilityDB/GoMEOS/functions"
@@ -18,17 +20,21 @@ type TGeo struct {
 
 // TGeoFromPointer wraps a MEOS pointer, answering nil for nil so an
 // absent MEOS result stays absent rather than becoming a live handle.
+// The value answered owns p and releases it (#own): p is a value MEOS
+// allocated and nothing else frees.
 func TGeoFromPointer(p unsafe.Pointer) *TGeo {
 	if p == nil {
 		return nil
 	}
 	v := &TGeo{}
-	v.ptr = p
+	v.own(p, functions.Free)
 	return v
 }
 
 // TGeoFromBaseTemp is MEOS tgeo_from_base_temp.
 func TGeoFromBaseTemp(gs *Geo, temp *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(gs)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.TgeoFromBaseTemp(functions.GeomFromPointer(gs.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -38,6 +44,7 @@ func TGeoFromBaseTemp(gs *Geo, temp *Temporal) (*Temporal, error) {
 
 // Centroid is MEOS tgeo_centroid.
 func (x *TGeo) Centroid(spheroid bool) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TgeoCentroid(functions.TemporalFromPointer(x.Pointer()), spheroid)
 	if _err != nil {
 		return nil, _err
@@ -47,6 +54,7 @@ func (x *TGeo) Centroid(spheroid bool) (*Temporal, error) {
 
 // ConvexHull is MEOS tgeo_convex_hull.
 func (x *TGeo) ConvexHull() (*Geo, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TgeoConvexHull(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -56,6 +64,7 @@ func (x *TGeo) ConvexHull() (*Geo, error) {
 
 // EndValue is MEOS tgeo_end_value.
 func (x *TGeo) EndValue() (*Geo, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TgeoEndValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -65,6 +74,7 @@ func (x *TGeo) EndValue() (*Geo, error) {
 
 // SpaceTimeVolume is MEOS tgeo_space_time_volume.
 func (x *TGeo) SpaceTimeVolume(spheroid bool) (float64, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TgeoSpaceTimeVolume(functions.TemporalFromPointer(x.Pointer()), spheroid)
 	if _err != nil {
 		return 0, _err
@@ -74,6 +84,7 @@ func (x *TGeo) SpaceTimeVolume(spheroid bool) (float64, error) {
 
 // StartValue is MEOS tgeo_start_value.
 func (x *TGeo) StartValue() (*Geo, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TgeoStartValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -83,6 +94,7 @@ func (x *TGeo) StartValue() (*Geo, error) {
 
 // TraversedArea is MEOS tgeo_traversed_area.
 func (x *TGeo) TraversedArea(unary_union bool) (*Geo, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TgeoTraversedArea(functions.TemporalFromPointer(x.Pointer()), unary_union)
 	if _err != nil {
 		return nil, _err
@@ -92,6 +104,7 @@ func (x *TGeo) TraversedArea(unary_union bool) (*Geo, error) {
 
 // Value is MEOS tgeo_value.
 func (x *TGeo) Value() (*Geo, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TgeoValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -101,6 +114,7 @@ func (x *TGeo) Value() (*Geo, error) {
 
 // ValueAtTimestamptz is MEOS tgeo_value_at_timestamptz.
 func (x *TGeo) ValueAtTimestamptz(t int64, strict bool) (*Geo, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TgeoValueAtTimestamptz(functions.TemporalFromPointer(x.Pointer()), t, strict)
 	if _err != nil {
 		return nil, false, _err
@@ -113,6 +127,7 @@ func (x *TGeo) ValueAtTimestamptz(t int64, strict bool) (*Geo, bool, error) {
 
 // ValueN is MEOS tgeo_value_n.
 func (x *TGeo) ValueN(n int) (*Geo, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TgeoValueN(functions.TemporalFromPointer(x.Pointer()), n)
 	if _err != nil {
 		return nil, false, _err
@@ -125,6 +140,7 @@ func (x *TGeo) ValueN(n int) (*Geo, bool, error) {
 
 // Values is MEOS tgeo_values.
 func (x *TGeo) Values() ([]*Geo, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TgeoValues(functions.TemporalFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
@@ -140,6 +156,7 @@ func (x *TGeo) Values() ([]*Geo, error) {
 
 // Unnest is MEOS tgeo_unnest.
 func (x *TGeo) Unnest(values unsafe.Pointer) ([]*SpanSet, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TgeoUnnest(functions.TemporalFromPointer(x.Pointer()), values, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -155,6 +172,7 @@ func (x *TGeo) Unnest(values unsafe.Pointer) ([]*SpanSet, error) {
 
 // Affine is MEOS tgeo_affine.
 func (x *TGeo) Affine(a float64, b float64, c float64, d float64, e float64, f float64, g float64, h float64, i float64, xoff float64, yoff float64, zoff float64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TgeoAffine(functions.TemporalFromPointer(x.Pointer()), a, b, c, d, e, f, g, h, i, xoff, yoff, zoff)
 	if _err != nil {
 		return nil, _err
@@ -164,6 +182,7 @@ func (x *TGeo) Affine(a float64, b float64, c float64, d float64, e float64, f f
 
 // Force2D is MEOS tgeo_force2d.
 func (x *TGeo) Force2D() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TgeoForce2d(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -173,6 +192,7 @@ func (x *TGeo) Force2D() (*Temporal, error) {
 
 // Force3D is MEOS tgeo_force3d.
 func (x *TGeo) Force3D(zvalue float64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TgeoForce3d(functions.TemporalFromPointer(x.Pointer()), zvalue)
 	if _err != nil {
 		return nil, _err
@@ -182,6 +202,7 @@ func (x *TGeo) Force3D(zvalue float64) (*Temporal, error) {
 
 // Rotate is MEOS tgeo_rotate.
 func (x *TGeo) Rotate(angle float64, x0 float64, y0 float64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TgeoRotate(functions.TemporalFromPointer(x.Pointer()), angle, x0, y0)
 	if _err != nil {
 		return nil, _err
@@ -191,6 +212,8 @@ func (x *TGeo) Rotate(angle float64, x0 float64, y0 float64) (*Temporal, error) 
 
 // RotateGeo is MEOS tgeo_rotate_geo.
 func (x *TGeo) RotateGeo(angle float64, origin *Geo) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(origin)
 	_r0, _err := functions.TgeoRotateGeo(functions.TemporalFromPointer(x.Pointer()), angle, functions.GeomFromPointer(origin.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -200,6 +223,7 @@ func (x *TGeo) RotateGeo(angle float64, origin *Geo) (*Temporal, error) {
 
 // RotateX is MEOS tgeo_rotate_x.
 func (x *TGeo) RotateX(angle float64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TgeoRotateX(functions.TemporalFromPointer(x.Pointer()), angle)
 	if _err != nil {
 		return nil, _err
@@ -209,6 +233,7 @@ func (x *TGeo) RotateX(angle float64) (*Temporal, error) {
 
 // RotateY is MEOS tgeo_rotate_y.
 func (x *TGeo) RotateY(angle float64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TgeoRotateY(functions.TemporalFromPointer(x.Pointer()), angle)
 	if _err != nil {
 		return nil, _err
@@ -218,6 +243,7 @@ func (x *TGeo) RotateY(angle float64) (*Temporal, error) {
 
 // RotateZ is MEOS tgeo_rotate_z.
 func (x *TGeo) RotateZ(angle float64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TgeoRotateZ(functions.TemporalFromPointer(x.Pointer()), angle)
 	if _err != nil {
 		return nil, _err
@@ -227,6 +253,7 @@ func (x *TGeo) RotateZ(angle float64) (*Temporal, error) {
 
 // Scale is MEOS tgeo_scale.
 func (x *TGeo) Scale(xfactor float64, yfactor float64, zfactor float64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TgeoScale(functions.TemporalFromPointer(x.Pointer()), xfactor, yfactor, zfactor)
 	if _err != nil {
 		return nil, _err
@@ -236,6 +263,8 @@ func (x *TGeo) Scale(xfactor float64, yfactor float64, zfactor float64) (*Tempor
 
 // ScaleGeo is MEOS tgeo_scale_geo.
 func (x *TGeo) ScaleGeo(scale *Geo) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(scale)
 	_r0, _err := functions.TgeoScaleGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(scale.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -245,6 +274,9 @@ func (x *TGeo) ScaleGeo(scale *Geo) (*Temporal, error) {
 
 // ScaleGeoOrigin is MEOS tgeo_scale_geo_origin.
 func (x *TGeo) ScaleGeoOrigin(scale *Geo, sorigin *Geo) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(scale)
+	defer runtime.KeepAlive(sorigin)
 	_r0, _err := functions.TgeoScaleGeoOrigin(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(scale.Pointer()), functions.GeomFromPointer(sorigin.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -254,6 +286,7 @@ func (x *TGeo) ScaleGeoOrigin(scale *Geo, sorigin *Geo) (*Temporal, error) {
 
 // Translate is MEOS tgeo_translate.
 func (x *TGeo) Translate(deltax float64, deltay float64, deltaz float64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TgeoTranslate(functions.TemporalFromPointer(x.Pointer()), deltax, deltay, deltaz)
 	if _err != nil {
 		return nil, _err
@@ -263,6 +296,7 @@ func (x *TGeo) Translate(deltax float64, deltay float64, deltaz float64) (*Tempo
 
 // Transscale is MEOS tgeo_transscale.
 func (x *TGeo) Transscale(deltax float64, deltay float64, xfactor float64, yfactor float64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TgeoTransscale(functions.TemporalFromPointer(x.Pointer()), deltax, deltay, xfactor, yfactor)
 	if _err != nil {
 		return nil, _err
@@ -272,6 +306,8 @@ func (x *TGeo) Transscale(deltax float64, deltay float64, xfactor float64, yfact
 
 // AtGeom is MEOS tgeo_at_geom.
 func (x *TGeo) AtGeom(gs *Geo) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.TgeoAtGeom(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -281,6 +317,8 @@ func (x *TGeo) AtGeom(gs *Geo) (*Temporal, error) {
 
 // AtStbox is MEOS tgeo_at_stbox.
 func (x *TGeo) AtStbox(box *STBox, border_inc bool) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box)
 	_r0, _err := functions.TgeoAtSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()), border_inc)
 	if _err != nil {
 		return nil, _err
@@ -290,6 +328,8 @@ func (x *TGeo) AtStbox(box *STBox, border_inc bool) (*Temporal, error) {
 
 // AtValue is MEOS tgeo_at_value.
 func (x *TGeo) AtValue(gs *Geo) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.TgeoAtValue(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -299,6 +339,8 @@ func (x *TGeo) AtValue(gs *Geo) (*Temporal, error) {
 
 // MinusGeom is MEOS tgeo_minus_geom.
 func (x *TGeo) MinusGeom(gs *Geo) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.TgeoMinusGeom(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -308,6 +350,8 @@ func (x *TGeo) MinusGeom(gs *Geo) (*Temporal, error) {
 
 // MinusStbox is MEOS tgeo_minus_stbox.
 func (x *TGeo) MinusStbox(box *STBox, border_inc bool) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box)
 	_r0, _err := functions.TgeoMinusSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()), border_inc)
 	if _err != nil {
 		return nil, _err
@@ -317,6 +361,8 @@ func (x *TGeo) MinusStbox(box *STBox, border_inc bool) (*Temporal, error) {
 
 // MinusValue is MEOS tgeo_minus_value.
 func (x *TGeo) MinusValue(gs *Geo) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.TgeoMinusValue(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -326,6 +372,7 @@ func (x *TGeo) MinusValue(gs *Geo) (*Temporal, error) {
 
 // Stboxes is MEOS tgeo_stboxes.
 func (x *TGeo) Stboxes() ([]*STBox, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TgeoStboxes(functions.TemporalFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
@@ -341,6 +388,8 @@ func (x *TGeo) Stboxes() ([]*STBox, error) {
 
 // SpaceBoxes is MEOS tgeo_space_boxes.
 func (x *TGeo) SpaceBoxes(xsize float64, ysize float64, zsize float64, sorigin *Geo, bitmatrix bool, border_inc bool) ([]*STBox, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(sorigin)
 	var _count int32
 	_r0, _err := functions.TgeoSpaceBoxes(functions.TemporalFromPointer(x.Pointer()), xsize, ysize, zsize, functions.GeomFromPointer(sorigin.Pointer()), bitmatrix, border_inc, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -356,6 +405,8 @@ func (x *TGeo) SpaceBoxes(xsize float64, ysize float64, zsize float64, sorigin *
 
 // TimeBoxes is MEOS tgeo_time_boxes.
 func (x *TGeo) TimeBoxes(duration *functions.Interval, torigin int64, bitmatrix bool, border_inc bool) ([]*STBox, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(duration)
 	var _count int32
 	_r0, _err := functions.TgeoTimeBoxes(functions.TemporalFromPointer(x.Pointer()), duration, torigin, bitmatrix, border_inc, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -371,6 +422,9 @@ func (x *TGeo) TimeBoxes(duration *functions.Interval, torigin int64, bitmatrix 
 
 // SpaceTimeBoxes is MEOS tgeo_space_time_boxes.
 func (x *TGeo) SpaceTimeBoxes(xsize float64, ysize float64, zsize float64, duration *functions.Interval, sorigin *Geo, torigin int64, bitmatrix bool, border_inc bool) ([]*STBox, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(duration)
+	defer runtime.KeepAlive(sorigin)
 	var _count int32
 	_r0, _err := functions.TgeoSpaceTimeBoxes(functions.TemporalFromPointer(x.Pointer()), xsize, ysize, zsize, duration, functions.GeomFromPointer(sorigin.Pointer()), torigin, bitmatrix, border_inc, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -386,6 +440,7 @@ func (x *TGeo) SpaceTimeBoxes(xsize float64, ysize float64, zsize float64, durat
 
 // MergeEachNStboxes is MEOS tgeo_merge_each_n_stboxes.
 func (x *TGeo) MergeEachNStboxes(elem_count int) ([]*STBox, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TgeoMergeEachNStboxes(functions.TemporalFromPointer(x.Pointer()), elem_count, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -401,6 +456,7 @@ func (x *TGeo) MergeEachNStboxes(elem_count int) ([]*STBox, error) {
 
 // MergeNStboxes is MEOS tgeo_merge_n_stboxes.
 func (x *TGeo) MergeNStboxes(box_count int) ([]*STBox, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TgeoMergeNStboxes(functions.TemporalFromPointer(x.Pointer()), box_count, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -416,6 +472,8 @@ func (x *TGeo) MergeNStboxes(box_count int) ([]*STBox, error) {
 
 // MergeQueryStboxes is MEOS tgeo_merge_query_stboxes.
 func (x *TGeo) MergeQueryStboxes(query *STBox) ([]*STBox, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(query)
 	var _count int32
 	_r0, _err := functions.TgeoMergeQueryStboxes(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(query.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
@@ -431,6 +489,7 @@ func (x *TGeo) MergeQueryStboxes(query *STBox) ([]*STBox, error) {
 
 // SplitEachNStboxes is MEOS tgeo_split_each_n_stboxes.
 func (x *TGeo) SplitEachNStboxes(elem_count int) ([]*STBox, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TgeoSplitEachNStboxes(functions.TemporalFromPointer(x.Pointer()), elem_count, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -446,6 +505,7 @@ func (x *TGeo) SplitEachNStboxes(elem_count int) ([]*STBox, error) {
 
 // SplitNStboxes is MEOS tgeo_split_n_stboxes.
 func (x *TGeo) SplitNStboxes(box_count int) ([]*STBox, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TgeoSplitNStboxes(functions.TemporalFromPointer(x.Pointer()), box_count, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -461,6 +521,8 @@ func (x *TGeo) SplitNStboxes(box_count int) ([]*STBox, error) {
 
 // SpaceSplit is MEOS tgeo_space_split.
 func (x *TGeo) SpaceSplit(xsize float64, ysize float64, zsize float64, sorigin *Geo, bitmatrix bool, border_inc bool, space_bins unsafe.Pointer) ([]*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(sorigin)
 	var _count int32
 	_r0, _err := functions.TgeoSpaceSplit(functions.TemporalFromPointer(x.Pointer()), xsize, ysize, zsize, functions.GeomFromPointer(sorigin.Pointer()), bitmatrix, border_inc, space_bins, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -476,6 +538,9 @@ func (x *TGeo) SpaceSplit(xsize float64, ysize float64, zsize float64, sorigin *
 
 // SpaceTimeSplit is MEOS tgeo_space_time_split.
 func (x *TGeo) SpaceTimeSplit(xsize float64, ysize float64, zsize float64, duration *functions.Interval, sorigin *Geo, torigin int64, bitmatrix bool, border_inc bool, space_bins unsafe.Pointer, time_bins unsafe.Pointer) ([]*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(duration)
+	defer runtime.KeepAlive(sorigin)
 	var _count int32
 	_r0, _err := functions.TgeoSpaceTimeSplit(functions.TemporalFromPointer(x.Pointer()), xsize, ysize, zsize, duration, functions.GeomFromPointer(sorigin.Pointer()), torigin, bitmatrix, border_inc, space_bins, time_bins, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -491,6 +556,8 @@ func (x *TGeo) SpaceTimeSplit(xsize float64, ysize float64, zsize float64, durat
 
 // op_adisjoint_tgeo_geo is MEOS adisjoint_tgeo_geo.
 func (x *TGeo) op_adisjoint_tgeo_geo(gs *Geo) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.AdisjointTgeoGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -500,6 +567,8 @@ func (x *TGeo) op_adisjoint_tgeo_geo(gs *Geo) (int, error) {
 
 // op_adisjoint_tgeo_tgeo is MEOS adisjoint_tgeo_tgeo.
 func (x *TGeo) op_adisjoint_tgeo_tgeo(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.AdisjointTgeoTgeo(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -520,6 +589,8 @@ func (x *TGeo) ADisjoint(other any) (int, error) {
 
 // op_aintersects_tgeo_geo is MEOS aintersects_tgeo_geo.
 func (x *TGeo) op_aintersects_tgeo_geo(gs *Geo) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.AintersectsTgeoGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -529,6 +600,8 @@ func (x *TGeo) op_aintersects_tgeo_geo(gs *Geo) (int, error) {
 
 // op_aintersects_tgeo_tgeo is MEOS aintersects_tgeo_tgeo.
 func (x *TGeo) op_aintersects_tgeo_tgeo(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.AintersectsTgeoTgeo(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -549,6 +622,8 @@ func (x *TGeo) AIntersects(other any) (int, error) {
 
 // op_always_eq_tgeo_geo is MEOS always_eq_tgeo_geo.
 func (x *TGeo) op_always_eq_tgeo_geo(gs *Geo) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.AlwaysEqTgeoGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -558,6 +633,8 @@ func (x *TGeo) op_always_eq_tgeo_geo(gs *Geo) (int, error) {
 
 // op_always_eq_tgeo_tgeo is MEOS always_eq_tgeo_tgeo.
 func (x *TGeo) op_always_eq_tgeo_tgeo(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.AlwaysEqTgeoTgeo(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -578,6 +655,8 @@ func (x *TGeo) AlwaysEq(other any) (int, error) {
 
 // op_always_ne_tgeo_geo is MEOS always_ne_tgeo_geo.
 func (x *TGeo) op_always_ne_tgeo_geo(gs *Geo) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.AlwaysNeTgeoGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -587,6 +666,8 @@ func (x *TGeo) op_always_ne_tgeo_geo(gs *Geo) (int, error) {
 
 // op_always_ne_tgeo_tgeo is MEOS always_ne_tgeo_tgeo.
 func (x *TGeo) op_always_ne_tgeo_tgeo(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.AlwaysNeTgeoTgeo(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -607,6 +688,8 @@ func (x *TGeo) AlwaysNe(other any) (int, error) {
 
 // op_always_overlaps_tgeo_stbox is MEOS always_overlaps_tgeo_stbox.
 func (x *TGeo) op_always_overlaps_tgeo_stbox(box *STBox) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box)
 	_r0, _err := functions.AlwaysOverlapsTgeoSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -616,6 +699,8 @@ func (x *TGeo) op_always_overlaps_tgeo_stbox(box *STBox) (int, error) {
 
 // op_always_overlaps_tgeo_tgeo is MEOS always_overlaps_tgeo_tgeo.
 func (x *TGeo) op_always_overlaps_tgeo_tgeo(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.AlwaysOverlapsTgeoTgeo(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -636,6 +721,8 @@ func (x *TGeo) AlwaysOverlaps(other any) (int, error) {
 
 // op_edisjoint_tgeo_geo is MEOS edisjoint_tgeo_geo.
 func (x *TGeo) op_edisjoint_tgeo_geo(gs *Geo) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.EdisjointTgeoGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -645,6 +732,8 @@ func (x *TGeo) op_edisjoint_tgeo_geo(gs *Geo) (int, error) {
 
 // op_edisjoint_tgeo_tgeo is MEOS edisjoint_tgeo_tgeo.
 func (x *TGeo) op_edisjoint_tgeo_tgeo(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.EdisjointTgeoTgeo(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -665,6 +754,8 @@ func (x *TGeo) EDisjoint(other any) (int, error) {
 
 // op_eintersects_tgeo_geo is MEOS eintersects_tgeo_geo.
 func (x *TGeo) op_eintersects_tgeo_geo(gs *Geo) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.EintersectsTgeoGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -674,6 +765,8 @@ func (x *TGeo) op_eintersects_tgeo_geo(gs *Geo) (int, error) {
 
 // op_eintersects_tgeo_tgeo is MEOS eintersects_tgeo_tgeo.
 func (x *TGeo) op_eintersects_tgeo_tgeo(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.EintersectsTgeoTgeo(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -694,6 +787,8 @@ func (x *TGeo) EIntersects(other any) (int, error) {
 
 // op_ever_eq_tgeo_geo is MEOS ever_eq_tgeo_geo.
 func (x *TGeo) op_ever_eq_tgeo_geo(gs *Geo) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.EverEqTgeoGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -703,6 +798,8 @@ func (x *TGeo) op_ever_eq_tgeo_geo(gs *Geo) (int, error) {
 
 // op_ever_eq_tgeo_tgeo is MEOS ever_eq_tgeo_tgeo.
 func (x *TGeo) op_ever_eq_tgeo_tgeo(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.EverEqTgeoTgeo(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -723,6 +820,8 @@ func (x *TGeo) EverEq(other any) (int, error) {
 
 // op_ever_ne_tgeo_geo is MEOS ever_ne_tgeo_geo.
 func (x *TGeo) op_ever_ne_tgeo_geo(gs *Geo) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.EverNeTgeoGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -732,6 +831,8 @@ func (x *TGeo) op_ever_ne_tgeo_geo(gs *Geo) (int, error) {
 
 // op_ever_ne_tgeo_tgeo is MEOS ever_ne_tgeo_tgeo.
 func (x *TGeo) op_ever_ne_tgeo_tgeo(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.EverNeTgeoTgeo(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -752,6 +853,8 @@ func (x *TGeo) EverNe(other any) (int, error) {
 
 // op_ever_overlaps_tgeo_stbox is MEOS ever_overlaps_tgeo_stbox.
 func (x *TGeo) op_ever_overlaps_tgeo_stbox(box *STBox) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box)
 	_r0, _err := functions.EverOverlapsTgeoSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -761,6 +864,8 @@ func (x *TGeo) op_ever_overlaps_tgeo_stbox(box *STBox) (int, error) {
 
 // op_ever_overlaps_tgeo_tgeo is MEOS ever_overlaps_tgeo_tgeo.
 func (x *TGeo) op_ever_overlaps_tgeo_tgeo(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.EverOverlapsTgeoTgeo(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -781,6 +886,8 @@ func (x *TGeo) EverOverlaps(other any) (int, error) {
 
 // op_tdisjoint_tgeo_geo is MEOS tdisjoint_tgeo_geo.
 func (x *TGeo) op_tdisjoint_tgeo_geo(gs *Geo) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.TdisjointTgeoGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -790,6 +897,8 @@ func (x *TGeo) op_tdisjoint_tgeo_geo(gs *Geo) (*Temporal, error) {
 
 // op_tdisjoint_tgeo_tgeo is MEOS tdisjoint_tgeo_tgeo.
 func (x *TGeo) op_tdisjoint_tgeo_tgeo(temp2 *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.TdisjointTgeoTgeo(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -810,6 +919,8 @@ func (x *TGeo) TDisjoint(other any) (*Temporal, error) {
 
 // op_tintersects_tgeo_geo is MEOS tintersects_tgeo_geo.
 func (x *TGeo) op_tintersects_tgeo_geo(gs *Geo) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.TintersectsTgeoGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -819,6 +930,8 @@ func (x *TGeo) op_tintersects_tgeo_geo(gs *Geo) (*Temporal, error) {
 
 // op_tintersects_tgeo_tgeo is MEOS tintersects_tgeo_tgeo.
 func (x *TGeo) op_tintersects_tgeo_tgeo(temp2 *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.TintersectsTgeoTgeo(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -839,6 +952,8 @@ func (x *TGeo) TIntersects(other any) (*Temporal, error) {
 
 // op_ttouches_tgeo_geo is MEOS ttouches_tgeo_geo.
 func (x *TGeo) op_ttouches_tgeo_geo(gs *Geo) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.TtouchesTgeoGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -853,6 +968,8 @@ func (x *TGeo) TTouches(gs *Geo) (*Temporal, error) {
 
 // op_teq_tgeo_geo is MEOS teq_tgeo_geo.
 func (x *TGeo) op_teq_tgeo_geo(gs *Geo) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.TeqTgeoGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -873,6 +990,8 @@ func (x *TGeo) Teq(other any) (*Temporal, error) {
 
 // op_tne_tgeo_geo is MEOS tne_tgeo_geo.
 func (x *TGeo) op_tne_tgeo_geo(gs *Geo) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.TneTgeoGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
 		return nil, _err

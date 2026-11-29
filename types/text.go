@@ -14,12 +14,14 @@ type Text struct {
 
 // TextFromPointer wraps a MEOS pointer, answering nil for nil so an
 // absent MEOS result stays absent rather than becoming a live handle.
+// The value answered owns p and releases it (#own): p is a value MEOS
+// allocated and nothing else frees.
 func TextFromPointer(p unsafe.Pointer) *Text {
 	if p == nil {
 		return nil
 	}
 	v := &Text{}
-	v.ptr = p
+	v.own(p, functions.Free)
 	return v
 }
 

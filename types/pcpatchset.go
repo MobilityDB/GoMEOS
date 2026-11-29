@@ -5,6 +5,8 @@ package types
 import (
 	"fmt"
 
+	"runtime"
+
 	"unsafe"
 
 	"github.com/MobilityDB/GoMEOS/functions"
@@ -16,12 +18,14 @@ type PCPatchSet struct {
 
 // PCPatchSetFromPointer wraps a MEOS pointer, answering nil for nil so an
 // absent MEOS result stays absent rather than becoming a live handle.
+// The value answered owns p and releases it (#own): p is a value MEOS
+// allocated and nothing else frees.
 func PCPatchSetFromPointer(p unsafe.Pointer) *PCPatchSet {
 	if p == nil {
 		return nil
 	}
 	v := &PCPatchSet{}
-	v.ptr = p
+	v.own(p, functions.Free)
 	return v
 }
 
@@ -36,6 +40,7 @@ func PCPatchSetFromText(str string) (*PCPatchSet, error) {
 
 // PCPatchSetMake is MEOS pcpatchset_make.
 func PCPatchSetMake(values []*PCPatch) (*Set, error) {
+	defer runtime.KeepAlive(values)
 	_ptrs_values := make([]unsafe.Pointer, len(values))
 	for _i, _v := range values {
 		_ptrs_values[_i] = _v.Pointer()
@@ -53,6 +58,7 @@ func PCPatchSetMake(values []*PCPatch) (*Set, error) {
 
 // StartValue is MEOS pcpatchset_start_value.
 func (x *PCPatchSet) StartValue() (*PCPatch, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.PcpatchsetStartValue(functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -62,6 +68,7 @@ func (x *PCPatchSet) StartValue() (*PCPatch, error) {
 
 // EndValue is MEOS pcpatchset_end_value.
 func (x *PCPatchSet) EndValue() (*PCPatch, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.PcpatchsetEndValue(functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -71,6 +78,7 @@ func (x *PCPatchSet) EndValue() (*PCPatch, error) {
 
 // ValueN is MEOS pcpatchset_value_n.
 func (x *PCPatchSet) ValueN(n int) (*PCPatch, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.PcpatchsetValueN(functions.SetFromPointer(x.Pointer()), n)
 	if _err != nil {
 		return nil, false, _err
@@ -83,6 +91,7 @@ func (x *PCPatchSet) ValueN(n int) (*PCPatch, bool, error) {
 
 // Values is MEOS pcpatchset_values.
 func (x *PCPatchSet) Values() ([]*PCPatch, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.PcpatchsetValues(functions.SetFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
@@ -102,7 +111,7 @@ func PCPatchSetFromEWKB(wkb []byte) (*PCPatchSet, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return PCPatchSetFromPointer(r.Pointer()), nil
+	return Cast[PCPatchSet](r), nil
 }
 
 // PCPatchSetFromEWKT is the portable fromEWKT of MEOS pcpatchset_in.
@@ -116,7 +125,7 @@ func PCPatchSetFromHexEWKB(hexwkb string) (*PCPatchSet, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return PCPatchSetFromPointer(r.Pointer()), nil
+	return Cast[PCPatchSet](r), nil
 }
 
 // PCPatchSetFromHexWKB is the portable fromHexWKB of MEOS set_from_hexwkb.
@@ -125,7 +134,7 @@ func PCPatchSetFromHexWKB(hexwkb string) (*PCPatchSet, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return PCPatchSetFromPointer(r.Pointer()), nil
+	return Cast[PCPatchSet](r), nil
 }
 
 // PCPatchSetFromWKB is the portable fromWKB of MEOS set_from_wkb.
@@ -134,7 +143,7 @@ func PCPatchSetFromWKB(wkb []byte) (*PCPatchSet, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return PCPatchSetFromPointer(r.Pointer()), nil
+	return Cast[PCPatchSet](r), nil
 }
 
 // String is the text MEOS writes this value as, MEOS spatialset_as_text.
@@ -148,6 +157,8 @@ func (x *PCPatchSet) String() string {
 
 // op_contains_set_pcpatch is MEOS contains_set_pcpatch.
 func (x *PCPatchSet) op_contains_set_pcpatch(pa *PCPatch) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(pa)
 	_r0, _err := functions.ContainsSetPcpatch(functions.SetFromPointer(x.Pointer()), functions.PcpatchFromPointer(pa.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -168,6 +179,8 @@ func (x *PCPatchSet) Contains(other any) (bool, error) {
 
 // op_intersection_set_pcpatch is MEOS intersection_set_pcpatch.
 func (x *PCPatchSet) op_intersection_set_pcpatch(pa *PCPatch) (*Set, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(pa)
 	_r0, _err := functions.IntersectionSetPcpatch(functions.SetFromPointer(x.Pointer()), functions.PcpatchFromPointer(pa.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -188,6 +201,8 @@ func (x *PCPatchSet) Intersection(other any) (*Set, error) {
 
 // op_minus_set_pcpatch is MEOS minus_set_pcpatch.
 func (x *PCPatchSet) op_minus_set_pcpatch(pa *PCPatch) (*Set, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(pa)
 	_r0, _err := functions.MinusSetPcpatch(functions.SetFromPointer(x.Pointer()), functions.PcpatchFromPointer(pa.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -208,6 +223,8 @@ func (x *PCPatchSet) Minus(other any) (*Set, error) {
 
 // op_union_set_pcpatch is MEOS union_set_pcpatch.
 func (x *PCPatchSet) op_union_set_pcpatch(pa *PCPatch) (*Set, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(pa)
 	_r0, _err := functions.UnionSetPcpatch(functions.SetFromPointer(x.Pointer()), functions.PcpatchFromPointer(pa.Pointer()))
 	if _err != nil {
 		return nil, _err

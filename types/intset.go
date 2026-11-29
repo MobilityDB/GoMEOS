@@ -5,6 +5,8 @@ package types
 import (
 	"fmt"
 
+	"runtime"
+
 	"unsafe"
 
 	"github.com/MobilityDB/GoMEOS/functions"
@@ -16,12 +18,14 @@ type IntSet struct {
 
 // IntSetFromPointer wraps a MEOS pointer, answering nil for nil so an
 // absent MEOS result stays absent rather than becoming a live handle.
+// The value answered owns p and releases it (#own): p is a value MEOS
+// allocated and nothing else frees.
 func IntSetFromPointer(p unsafe.Pointer) *IntSet {
 	if p == nil {
 		return nil
 	}
 	v := &IntSet{}
-	v.ptr = p
+	v.own(p, functions.Free)
 	return v
 }
 
@@ -45,6 +49,7 @@ func IntSetMake(values unsafe.Pointer, count int) (*Set, error) {
 
 // ToFloatset is MEOS intset_to_floatset.
 func (x *IntSet) ToFloatset() (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.IntsetToFloatset(functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -54,6 +59,7 @@ func (x *IntSet) ToFloatset() (*Set, error) {
 
 // EndValue is MEOS intset_end_value.
 func (x *IntSet) EndValue() (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.IntsetEndValue(functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -63,6 +69,7 @@ func (x *IntSet) EndValue() (int, error) {
 
 // StartValue is MEOS intset_start_value.
 func (x *IntSet) StartValue() (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.IntsetStartValue(functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -72,6 +79,7 @@ func (x *IntSet) StartValue() (int, error) {
 
 // ValueN is MEOS intset_value_n.
 func (x *IntSet) ValueN(n int) (int, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.IntsetValueN(functions.SetFromPointer(x.Pointer()), n)
 	if _err != nil {
 		return 0, false, _err
@@ -84,6 +92,7 @@ func (x *IntSet) ValueN(n int) (int, bool, error) {
 
 // Values is MEOS intset_values.
 func (x *IntSet) Values() ([]int, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.IntsetValues(functions.SetFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
@@ -95,6 +104,7 @@ func (x *IntSet) Values() ([]int, error) {
 
 // Scale is MEOS intset_scale.
 func (x *IntSet) Scale(width int) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.IntsetScale(functions.SetFromPointer(x.Pointer()), width)
 	if _err != nil {
 		return nil, _err
@@ -104,6 +114,7 @@ func (x *IntSet) Scale(width int) (*Set, error) {
 
 // ShiftScale is MEOS intset_shift_scale.
 func (x *IntSet) ShiftScale(shift int, width int) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.IntsetShiftScale(functions.SetFromPointer(x.Pointer()), shift, width)
 	if _err != nil {
 		return nil, _err
@@ -113,6 +124,7 @@ func (x *IntSet) ShiftScale(shift int, width int) (*Set, error) {
 
 // Shift is MEOS intset_shift.
 func (x *IntSet) Shift(shift int) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.IntsetShift(functions.SetFromPointer(x.Pointer()), shift)
 	if _err != nil {
 		return nil, _err
@@ -135,7 +147,7 @@ func IntSetFromHexWKB(hexwkb string) (*IntSet, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return IntSetFromPointer(r.Pointer()), nil
+	return Cast[IntSet](r), nil
 }
 
 // IntSetFromWKB is the portable fromWKB of MEOS set_from_wkb.
@@ -144,7 +156,7 @@ func IntSetFromWKB(wkb []byte) (*IntSet, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return IntSetFromPointer(r.Pointer()), nil
+	return Cast[IntSet](r), nil
 }
 
 // String is the text MEOS writes this value as, MEOS set_out.
@@ -158,6 +170,7 @@ func (x *IntSet) String() string {
 
 // IntSetOverleft is MEOS overleft_int_set.
 func IntSetOverleft(i int, s *Set) (bool, error) {
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.OverleftIntSet(i, functions.SetFromPointer(s.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -167,6 +180,7 @@ func IntSetOverleft(i int, s *Set) (bool, error) {
 
 // IntSetOverright is MEOS overright_int_set.
 func IntSetOverright(i int, s *Set) (bool, error) {
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.OverrightIntSet(i, functions.SetFromPointer(s.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -176,6 +190,7 @@ func IntSetOverright(i int, s *Set) (bool, error) {
 
 // IntSetMinus is MEOS minus_int_set.
 func IntSetMinus(i int, s *Set) (*Set, error) {
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.MinusIntSet(i, functions.SetFromPointer(s.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -185,6 +200,7 @@ func IntSetMinus(i int, s *Set) (*Set, error) {
 
 // op_contains_set_int is MEOS contains_set_int.
 func (x *IntSet) op_contains_set_int(i int) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.ContainsSetInt(functions.SetFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return false, _err
@@ -205,6 +221,8 @@ func (x *IntSet) Contains(other any) (bool, error) {
 
 // op_distance_intset_intset is MEOS distance_intset_intset.
 func (x *IntSet) op_distance_intset_intset(s2 *Set) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s2)
 	_r0, _err := functions.DistanceIntsetIntset(functions.SetFromPointer(x.Pointer()), functions.SetFromPointer(s2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -214,6 +232,7 @@ func (x *IntSet) op_distance_intset_intset(s2 *Set) (int, error) {
 
 // op_distance_set_int is MEOS distance_set_int.
 func (x *IntSet) op_distance_set_int(i int) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.DistanceSetInt(functions.SetFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return 0, _err
@@ -234,6 +253,7 @@ func (x *IntSet) Distance(other any) (int, error) {
 
 // op_intersection_set_int is MEOS intersection_set_int.
 func (x *IntSet) op_intersection_set_int(i int) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.IntersectionSetInt(functions.SetFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return nil, _err
@@ -254,6 +274,7 @@ func (x *IntSet) Intersection(other any) (*Set, error) {
 
 // op_left_set_int is MEOS left_set_int.
 func (x *IntSet) op_left_set_int(i int) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.LeftSetInt(functions.SetFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return false, _err
@@ -274,6 +295,7 @@ func (x *IntSet) Left(other any) (bool, error) {
 
 // op_minus_set_int is MEOS minus_set_int.
 func (x *IntSet) op_minus_set_int(i int) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.MinusSetInt(functions.SetFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return nil, _err
@@ -294,6 +316,7 @@ func (x *IntSet) Minus(other any) (*Set, error) {
 
 // op_overleft_set_int is MEOS overleft_set_int.
 func (x *IntSet) op_overleft_set_int(i int) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.OverleftSetInt(functions.SetFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return false, _err
@@ -314,6 +337,7 @@ func (x *IntSet) Overleft(other any) (bool, error) {
 
 // op_overright_set_int is MEOS overright_set_int.
 func (x *IntSet) op_overright_set_int(i int) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.OverrightSetInt(functions.SetFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return false, _err
@@ -334,6 +358,7 @@ func (x *IntSet) Overright(other any) (bool, error) {
 
 // op_contained_int_set is MEOS contained_int_set.
 func (x *IntSet) op_contained_int_set(i int) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.ContainedIntSet(i, functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -348,6 +373,7 @@ func (x *IntSet) Rcontained(i int) (bool, error) {
 
 // op_right_set_int is MEOS right_set_int.
 func (x *IntSet) op_right_set_int(i int) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.RightSetInt(functions.SetFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return false, _err
@@ -368,6 +394,7 @@ func (x *IntSet) Right(other any) (bool, error) {
 
 // op_intersection_int_set is MEOS intersection_int_set.
 func (x *IntSet) op_intersection_int_set(i int) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.IntersectionIntSet(i, functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -382,6 +409,7 @@ func (x *IntSet) Rintersection(i int) (*Set, error) {
 
 // op_left_int_set is MEOS left_int_set.
 func (x *IntSet) op_left_int_set(i int) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.LeftIntSet(i, functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -396,6 +424,7 @@ func (x *IntSet) Rleft(i int) (bool, error) {
 
 // op_minus_int_set is MEOS minus_int_set.
 func (x *IntSet) op_minus_int_set(i int) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.MinusIntSet(i, functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -410,6 +439,7 @@ func (x *IntSet) Rminus(i int) (*Set, error) {
 
 // op_overleft_int_set is MEOS overleft_int_set.
 func (x *IntSet) op_overleft_int_set(i int) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.OverleftIntSet(i, functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -424,6 +454,7 @@ func (x *IntSet) Roverleft(i int) (bool, error) {
 
 // op_overright_int_set is MEOS overright_int_set.
 func (x *IntSet) op_overright_int_set(i int) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.OverrightIntSet(i, functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -438,6 +469,7 @@ func (x *IntSet) Roverright(i int) (bool, error) {
 
 // op_right_int_set is MEOS right_int_set.
 func (x *IntSet) op_right_int_set(i int) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.RightIntSet(i, functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -452,6 +484,7 @@ func (x *IntSet) Rright(i int) (bool, error) {
 
 // op_union_int_set is MEOS union_int_set.
 func (x *IntSet) op_union_int_set(i int) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.UnionIntSet(i, functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -466,6 +499,7 @@ func (x *IntSet) Runion(i int) (*Set, error) {
 
 // op_union_set_int is MEOS union_set_int.
 func (x *IntSet) op_union_set_int(i int) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.UnionSetInt(functions.SetFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return nil, _err

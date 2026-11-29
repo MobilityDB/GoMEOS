@@ -5,6 +5,8 @@ package types
 import (
 	"fmt"
 
+	"runtime"
+
 	"unsafe"
 
 	"github.com/MobilityDB/GoMEOS/functions"
@@ -16,12 +18,14 @@ type NPointSet struct {
 
 // NPointSetFromPointer wraps a MEOS pointer, answering nil for nil so an
 // absent MEOS result stays absent rather than becoming a live handle.
+// The value answered owns p and releases it (#own): p is a value MEOS
+// allocated and nothing else frees.
 func NPointSetFromPointer(p unsafe.Pointer) *NPointSet {
 	if p == nil {
 		return nil
 	}
 	v := &NPointSet{}
-	v.ptr = p
+	v.own(p, functions.Free)
 	return v
 }
 
@@ -36,6 +40,7 @@ func NPointSetFromText(str string) (*NPointSet, error) {
 
 // NPointSetMake is MEOS npointset_make.
 func NPointSetMake(values *NPoint, count int) (*Set, error) {
+	defer runtime.KeepAlive(values)
 	_r0, _err := functions.NpointsetMake(functions.NpointFromPointer(values.Pointer()), count)
 	if _err != nil {
 		return nil, _err
@@ -45,6 +50,7 @@ func NPointSetMake(values *NPoint, count int) (*Set, error) {
 
 // EndValue is MEOS npointset_end_value.
 func (x *NPointSet) EndValue() (*NPoint, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.NpointsetEndValue(functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -54,6 +60,7 @@ func (x *NPointSet) EndValue() (*NPoint, error) {
 
 // Routes is MEOS npointset_routes.
 func (x *NPointSet) Routes() (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.NpointsetRoutes(functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -63,6 +70,7 @@ func (x *NPointSet) Routes() (*Set, error) {
 
 // StartValue is MEOS npointset_start_value.
 func (x *NPointSet) StartValue() (*NPoint, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.NpointsetStartValue(functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -72,6 +80,7 @@ func (x *NPointSet) StartValue() (*NPoint, error) {
 
 // ValueN is MEOS npointset_value_n.
 func (x *NPointSet) ValueN(n int) (*NPoint, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.NpointsetValueN(functions.SetFromPointer(x.Pointer()), n)
 	if _err != nil {
 		return nil, false, _err
@@ -84,6 +93,7 @@ func (x *NPointSet) ValueN(n int) (*NPoint, bool, error) {
 
 // Values is MEOS npointset_values.
 func (x *NPointSet) Values() ([]*NPoint, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.NpointsetValues(functions.SetFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
@@ -103,7 +113,7 @@ func NPointSetFromEWKB(wkb []byte) (*NPointSet, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return NPointSetFromPointer(r.Pointer()), nil
+	return Cast[NPointSet](r), nil
 }
 
 // NPointSetFromEWKT is the portable fromEWKT of MEOS npointset_in.
@@ -117,7 +127,7 @@ func NPointSetFromHexEWKB(hexwkb string) (*NPointSet, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return NPointSetFromPointer(r.Pointer()), nil
+	return Cast[NPointSet](r), nil
 }
 
 // NPointSetFromHexWKB is the portable fromHexWKB of MEOS set_from_hexwkb.
@@ -126,7 +136,7 @@ func NPointSetFromHexWKB(hexwkb string) (*NPointSet, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return NPointSetFromPointer(r.Pointer()), nil
+	return Cast[NPointSet](r), nil
 }
 
 // NPointSetFromWKB is the portable fromWKB of MEOS set_from_wkb.
@@ -135,7 +145,7 @@ func NPointSetFromWKB(wkb []byte) (*NPointSet, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return NPointSetFromPointer(r.Pointer()), nil
+	return Cast[NPointSet](r), nil
 }
 
 // String is the text MEOS writes this value as, MEOS spatialset_as_text.
@@ -149,6 +159,8 @@ func (x *NPointSet) String() string {
 
 // op_contains_set_npoint is MEOS contains_set_npoint.
 func (x *NPointSet) op_contains_set_npoint(np *NPoint) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(np)
 	_r0, _err := functions.ContainsSetNpoint(functions.SetFromPointer(x.Pointer()), functions.NpointFromPointer(np.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -169,6 +181,8 @@ func (x *NPointSet) Contains(other any) (bool, error) {
 
 // op_distance_npointset_npointset is MEOS distance_npointset_npointset.
 func (x *NPointSet) op_distance_npointset_npointset(s2 *Set) (float64, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s2)
 	_r0, _err := functions.DistanceNpointsetNpointset(functions.SetFromPointer(x.Pointer()), functions.SetFromPointer(s2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -183,6 +197,8 @@ func (x *NPointSet) Distance(s2 *Set) (float64, error) {
 
 // op_intersection_set_npoint is MEOS intersection_set_npoint.
 func (x *NPointSet) op_intersection_set_npoint(np *NPoint) (*Set, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(np)
 	_r0, _err := functions.IntersectionSetNpoint(functions.SetFromPointer(x.Pointer()), functions.NpointFromPointer(np.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -203,6 +219,8 @@ func (x *NPointSet) Intersection(other any) (*Set, error) {
 
 // op_minus_set_npoint is MEOS minus_set_npoint.
 func (x *NPointSet) op_minus_set_npoint(np *NPoint) (*Set, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(np)
 	_r0, _err := functions.MinusSetNpoint(functions.SetFromPointer(x.Pointer()), functions.NpointFromPointer(np.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -223,6 +241,8 @@ func (x *NPointSet) Minus(other any) (*Set, error) {
 
 // op_union_set_npoint is MEOS union_set_npoint.
 func (x *NPointSet) op_union_set_npoint(np *NPoint) (*Set, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(np)
 	_r0, _err := functions.UnionSetNpoint(functions.SetFromPointer(x.Pointer()), functions.NpointFromPointer(np.Pointer()))
 	if _err != nil {
 		return nil, _err

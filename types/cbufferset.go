@@ -5,6 +5,8 @@ package types
 import (
 	"fmt"
 
+	"runtime"
+
 	"unsafe"
 
 	"github.com/MobilityDB/GoMEOS/functions"
@@ -16,12 +18,14 @@ type CBufferSet struct {
 
 // CBufferSetFromPointer wraps a MEOS pointer, answering nil for nil so an
 // absent MEOS result stays absent rather than becoming a live handle.
+// The value answered owns p and releases it (#own): p is a value MEOS
+// allocated and nothing else frees.
 func CBufferSetFromPointer(p unsafe.Pointer) *CBufferSet {
 	if p == nil {
 		return nil
 	}
 	v := &CBufferSet{}
-	v.ptr = p
+	v.own(p, functions.Free)
 	return v
 }
 
@@ -36,6 +40,7 @@ func CBufferSetFromText(str string) (*CBufferSet, error) {
 
 // CBufferSetMake is MEOS cbufferset_make.
 func CBufferSetMake(values *CBuffer, count int) (*Set, error) {
+	defer runtime.KeepAlive(values)
 	_r0, _err := functions.CbuffersetMake(functions.CbufferFromPointer(values.Pointer()), count)
 	if _err != nil {
 		return nil, _err
@@ -45,6 +50,7 @@ func CBufferSetMake(values *CBuffer, count int) (*Set, error) {
 
 // EndValue is MEOS cbufferset_end_value.
 func (x *CBufferSet) EndValue() (*CBuffer, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.CbuffersetEndValue(functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -54,6 +60,7 @@ func (x *CBufferSet) EndValue() (*CBuffer, error) {
 
 // StartValue is MEOS cbufferset_start_value.
 func (x *CBufferSet) StartValue() (*CBuffer, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.CbuffersetStartValue(functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -63,6 +70,7 @@ func (x *CBufferSet) StartValue() (*CBuffer, error) {
 
 // ValueN is MEOS cbufferset_value_n.
 func (x *CBufferSet) ValueN(n int) (*CBuffer, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.CbuffersetValueN(functions.SetFromPointer(x.Pointer()), n)
 	if _err != nil {
 		return nil, false, _err
@@ -75,6 +83,7 @@ func (x *CBufferSet) ValueN(n int) (*CBuffer, bool, error) {
 
 // Values is MEOS cbufferset_values.
 func (x *CBufferSet) Values() ([]*CBuffer, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.CbuffersetValues(functions.SetFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
@@ -94,7 +103,7 @@ func CBufferSetFromEWKB(wkb []byte) (*CBufferSet, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return CBufferSetFromPointer(r.Pointer()), nil
+	return Cast[CBufferSet](r), nil
 }
 
 // CBufferSetFromEWKT is the portable fromEWKT of MEOS cbufferset_in.
@@ -108,7 +117,7 @@ func CBufferSetFromHexEWKB(hexwkb string) (*CBufferSet, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return CBufferSetFromPointer(r.Pointer()), nil
+	return Cast[CBufferSet](r), nil
 }
 
 // CBufferSetFromHexWKB is the portable fromHexWKB of MEOS set_from_hexwkb.
@@ -117,7 +126,7 @@ func CBufferSetFromHexWKB(hexwkb string) (*CBufferSet, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return CBufferSetFromPointer(r.Pointer()), nil
+	return Cast[CBufferSet](r), nil
 }
 
 // CBufferSetFromWKB is the portable fromWKB of MEOS set_from_wkb.
@@ -126,7 +135,7 @@ func CBufferSetFromWKB(wkb []byte) (*CBufferSet, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return CBufferSetFromPointer(r.Pointer()), nil
+	return Cast[CBufferSet](r), nil
 }
 
 // String is the text MEOS writes this value as, MEOS spatialset_as_text.
@@ -140,6 +149,8 @@ func (x *CBufferSet) String() string {
 
 // op_contains_set_cbuffer is MEOS contains_set_cbuffer.
 func (x *CBufferSet) op_contains_set_cbuffer(cb *CBuffer) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(cb)
 	_r0, _err := functions.ContainsSetCbuffer(functions.SetFromPointer(x.Pointer()), functions.CbufferFromPointer(cb.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -160,6 +171,8 @@ func (x *CBufferSet) Contains(other any) (bool, error) {
 
 // op_distance_cbufferset_cbufferset is MEOS distance_cbufferset_cbufferset.
 func (x *CBufferSet) op_distance_cbufferset_cbufferset(s2 *Set) (float64, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s2)
 	_r0, _err := functions.DistanceCbuffersetCbufferset(functions.SetFromPointer(x.Pointer()), functions.SetFromPointer(s2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -174,6 +187,8 @@ func (x *CBufferSet) Distance(s2 *Set) (float64, error) {
 
 // op_intersection_set_cbuffer is MEOS intersection_set_cbuffer.
 func (x *CBufferSet) op_intersection_set_cbuffer(cb *CBuffer) (*Set, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(cb)
 	_r0, _err := functions.IntersectionSetCbuffer(functions.SetFromPointer(x.Pointer()), functions.CbufferFromPointer(cb.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -194,6 +209,8 @@ func (x *CBufferSet) Intersection(other any) (*Set, error) {
 
 // op_minus_set_cbuffer is MEOS minus_set_cbuffer.
 func (x *CBufferSet) op_minus_set_cbuffer(cb *CBuffer) (*Set, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(cb)
 	_r0, _err := functions.MinusSetCbuffer(functions.SetFromPointer(x.Pointer()), functions.CbufferFromPointer(cb.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -214,6 +231,8 @@ func (x *CBufferSet) Minus(other any) (*Set, error) {
 
 // op_union_set_cbuffer is MEOS union_set_cbuffer.
 func (x *CBufferSet) op_union_set_cbuffer(cb *CBuffer) (*Set, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(cb)
 	_r0, _err := functions.UnionSetCbuffer(functions.SetFromPointer(x.Pointer()), functions.CbufferFromPointer(cb.Pointer()))
 	if _err != nil {
 		return nil, _err

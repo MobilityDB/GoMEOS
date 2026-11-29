@@ -5,6 +5,8 @@ package types
 import (
 	"fmt"
 
+	"runtime"
+
 	"unsafe"
 
 	"github.com/MobilityDB/GoMEOS/functions"
@@ -16,12 +18,14 @@ type TText struct {
 
 // TTextFromPointer wraps a MEOS pointer, answering nil for nil so an
 // absent MEOS result stays absent rather than becoming a live handle.
+// The value answered owns p and releases it (#own): p is a value MEOS
+// allocated and nothing else frees.
 func TTextFromPointer(p unsafe.Pointer) *TText {
 	if p == nil {
 		return nil
 	}
 	v := &TText{}
-	v.ptr = p
+	v.own(p, functions.Free)
 	return v
 }
 
@@ -45,6 +49,7 @@ func TTextFromText(str string) (*TText, error) {
 
 // TTextFromBaseTemp is MEOS ttext_from_base_temp.
 func TTextFromBaseTemp(txt string, temp *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.TtextFromBaseTemp(txt, functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -54,6 +59,7 @@ func TTextFromBaseTemp(txt string, temp *Temporal) (*Temporal, error) {
 
 // EndValue is MEOS ttext_end_value.
 func (x *TText) EndValue() (string, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TtextEndValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return "", _err
@@ -63,6 +69,7 @@ func (x *TText) EndValue() (string, error) {
 
 // MaxValue is MEOS ttext_max_value.
 func (x *TText) MaxValue() (string, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TtextMaxValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return "", _err
@@ -72,6 +79,7 @@ func (x *TText) MaxValue() (string, error) {
 
 // MinValue is MEOS ttext_min_value.
 func (x *TText) MinValue() (string, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TtextMinValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return "", _err
@@ -81,6 +89,7 @@ func (x *TText) MinValue() (string, error) {
 
 // StartValue is MEOS ttext_start_value.
 func (x *TText) StartValue() (string, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TtextStartValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return "", _err
@@ -90,6 +99,7 @@ func (x *TText) StartValue() (string, error) {
 
 // Value is MEOS ttext_value.
 func (x *TText) Value() (string, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TtextValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return "", _err
@@ -99,6 +109,7 @@ func (x *TText) Value() (string, error) {
 
 // ValueAtTimestamptz is MEOS ttext_value_at_timestamptz.
 func (x *TText) ValueAtTimestamptz(t int64, strict bool) (string, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TtextValueAtTimestamptz(functions.TemporalFromPointer(x.Pointer()), t, strict)
 	if _err != nil {
 		return "", false, _err
@@ -111,6 +122,7 @@ func (x *TText) ValueAtTimestamptz(t int64, strict bool) (string, bool, error) {
 
 // ValueN is MEOS ttext_value_n.
 func (x *TText) ValueN(n int) (string, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TtextValueN(functions.TemporalFromPointer(x.Pointer()), n)
 	if _err != nil {
 		return "", false, _err
@@ -123,6 +135,7 @@ func (x *TText) ValueN(n int) (string, bool, error) {
 
 // Values is MEOS ttext_values.
 func (x *TText) Values() ([]*Text, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TtextValues(functions.TemporalFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
@@ -138,6 +151,7 @@ func (x *TText) Values() ([]*Text, error) {
 
 // Unnest is MEOS ttext_unnest.
 func (x *TText) Unnest(values unsafe.Pointer) ([]*SpanSet, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TtextUnnest(functions.TemporalFromPointer(x.Pointer()), values, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -153,6 +167,7 @@ func (x *TText) Unnest(values unsafe.Pointer) ([]*SpanSet, error) {
 
 // AtValue is MEOS ttext_at_value.
 func (x *TText) AtValue(txt string) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TtextAtValue(functions.TemporalFromPointer(x.Pointer()), txt)
 	if _err != nil {
 		return nil, _err
@@ -162,6 +177,7 @@ func (x *TText) AtValue(txt string) (*Temporal, error) {
 
 // MinusValue is MEOS ttext_minus_value.
 func (x *TText) MinusValue(txt string) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TtextMinusValue(functions.TemporalFromPointer(x.Pointer()), txt)
 	if _err != nil {
 		return nil, _err
@@ -171,6 +187,7 @@ func (x *TText) MinusValue(txt string) (*Temporal, error) {
 
 // Initcap is MEOS ttext_initcap.
 func (x *TText) Initcap() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TtextInitcap(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -180,6 +197,7 @@ func (x *TText) Initcap() (*Temporal, error) {
 
 // Upper is MEOS ttext_upper.
 func (x *TText) Upper() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TtextUpper(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -189,6 +207,7 @@ func (x *TText) Upper() (*Temporal, error) {
 
 // Lower is MEOS ttext_lower.
 func (x *TText) Lower() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TtextLower(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -198,6 +217,7 @@ func (x *TText) Lower() (*Temporal, error) {
 
 // ToTjsonb is MEOS ttext_to_tjsonb.
 func (x *TText) ToTjsonb() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TtextToTjsonb(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -211,7 +231,7 @@ func TTextFromHexWKB(hexwkb string) (*TText, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return TTextFromPointer(r.Pointer()), nil
+	return Cast[TText](r), nil
 }
 
 // TTextFromWKB is the portable fromWKB of MEOS temporal_from_wkb.
@@ -220,7 +240,7 @@ func TTextFromWKB(wkb []byte) (*TText, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return TTextFromPointer(r.Pointer()), nil
+	return Cast[TText](r), nil
 }
 
 // String is the text MEOS writes this value as, MEOS temporal_out.
@@ -234,6 +254,7 @@ func (x *TText) String() string {
 
 // op_always_eq_ttext_text is MEOS always_eq_ttext_text.
 func (x *TText) op_always_eq_ttext_text(txt string) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysEqTtextText(functions.TemporalFromPointer(x.Pointer()), txt)
 	if _err != nil {
 		return 0, _err
@@ -254,6 +275,7 @@ func (x *TText) AlwaysEq(other any) (int, error) {
 
 // op_always_ge_ttext_text is MEOS always_ge_ttext_text.
 func (x *TText) op_always_ge_ttext_text(txt string) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysGeTtextText(functions.TemporalFromPointer(x.Pointer()), txt)
 	if _err != nil {
 		return 0, _err
@@ -274,6 +296,7 @@ func (x *TText) AlwaysGe(other any) (int, error) {
 
 // op_always_gt_ttext_text is MEOS always_gt_ttext_text.
 func (x *TText) op_always_gt_ttext_text(txt string) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysGtTtextText(functions.TemporalFromPointer(x.Pointer()), txt)
 	if _err != nil {
 		return 0, _err
@@ -294,6 +317,7 @@ func (x *TText) AlwaysGt(other any) (int, error) {
 
 // op_always_le_ttext_text is MEOS always_le_ttext_text.
 func (x *TText) op_always_le_ttext_text(txt string) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysLeTtextText(functions.TemporalFromPointer(x.Pointer()), txt)
 	if _err != nil {
 		return 0, _err
@@ -314,6 +338,7 @@ func (x *TText) AlwaysLe(other any) (int, error) {
 
 // op_always_lt_ttext_text is MEOS always_lt_ttext_text.
 func (x *TText) op_always_lt_ttext_text(txt string) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysLtTtextText(functions.TemporalFromPointer(x.Pointer()), txt)
 	if _err != nil {
 		return 0, _err
@@ -334,6 +359,7 @@ func (x *TText) AlwaysLt(other any) (int, error) {
 
 // op_always_ne_ttext_text is MEOS always_ne_ttext_text.
 func (x *TText) op_always_ne_ttext_text(txt string) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysNeTtextText(functions.TemporalFromPointer(x.Pointer()), txt)
 	if _err != nil {
 		return 0, _err
@@ -354,6 +380,7 @@ func (x *TText) AlwaysNe(other any) (int, error) {
 
 // op_ever_eq_ttext_text is MEOS ever_eq_ttext_text.
 func (x *TText) op_ever_eq_ttext_text(txt string) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverEqTtextText(functions.TemporalFromPointer(x.Pointer()), txt)
 	if _err != nil {
 		return 0, _err
@@ -374,6 +401,7 @@ func (x *TText) EverEq(other any) (int, error) {
 
 // op_ever_ge_ttext_text is MEOS ever_ge_ttext_text.
 func (x *TText) op_ever_ge_ttext_text(txt string) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverGeTtextText(functions.TemporalFromPointer(x.Pointer()), txt)
 	if _err != nil {
 		return 0, _err
@@ -394,6 +422,7 @@ func (x *TText) EverGe(other any) (int, error) {
 
 // op_ever_gt_ttext_text is MEOS ever_gt_ttext_text.
 func (x *TText) op_ever_gt_ttext_text(txt string) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverGtTtextText(functions.TemporalFromPointer(x.Pointer()), txt)
 	if _err != nil {
 		return 0, _err
@@ -414,6 +443,7 @@ func (x *TText) EverGt(other any) (int, error) {
 
 // op_ever_le_ttext_text is MEOS ever_le_ttext_text.
 func (x *TText) op_ever_le_ttext_text(txt string) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverLeTtextText(functions.TemporalFromPointer(x.Pointer()), txt)
 	if _err != nil {
 		return 0, _err
@@ -434,6 +464,7 @@ func (x *TText) EverLe(other any) (int, error) {
 
 // op_ever_lt_ttext_text is MEOS ever_lt_ttext_text.
 func (x *TText) op_ever_lt_ttext_text(txt string) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverLtTtextText(functions.TemporalFromPointer(x.Pointer()), txt)
 	if _err != nil {
 		return 0, _err
@@ -454,6 +485,7 @@ func (x *TText) EverLt(other any) (int, error) {
 
 // op_ever_ne_ttext_text is MEOS ever_ne_ttext_text.
 func (x *TText) op_ever_ne_ttext_text(txt string) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverNeTtextText(functions.TemporalFromPointer(x.Pointer()), txt)
 	if _err != nil {
 		return 0, _err
@@ -474,6 +506,7 @@ func (x *TText) EverNe(other any) (int, error) {
 
 // op_teq_ttext_text is MEOS teq_ttext_text.
 func (x *TText) op_teq_ttext_text(txt string) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TeqTtextText(functions.TemporalFromPointer(x.Pointer()), txt)
 	if _err != nil {
 		return nil, _err
@@ -494,6 +527,7 @@ func (x *TText) Teq(other any) (*Temporal, error) {
 
 // op_textcat_ttext_text is MEOS textcat_ttext_text.
 func (x *TText) op_textcat_ttext_text(txt string) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TextcatTtextText(functions.TemporalFromPointer(x.Pointer()), txt)
 	if _err != nil {
 		return nil, _err
@@ -503,6 +537,8 @@ func (x *TText) op_textcat_ttext_text(txt string) (*Temporal, error) {
 
 // op_textcat_ttext_ttext is MEOS textcat_ttext_ttext.
 func (x *TText) op_textcat_ttext_ttext(temp2 *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.TextcatTtextTtext(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -523,6 +559,7 @@ func (x *TText) Textcat(other any) (*Temporal, error) {
 
 // op_tge_ttext_text is MEOS tge_ttext_text.
 func (x *TText) op_tge_ttext_text(txt string) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TgeTtextText(functions.TemporalFromPointer(x.Pointer()), txt)
 	if _err != nil {
 		return nil, _err
@@ -543,6 +580,7 @@ func (x *TText) Tge(other any) (*Temporal, error) {
 
 // op_tgt_ttext_text is MEOS tgt_ttext_text.
 func (x *TText) op_tgt_ttext_text(txt string) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TgtTtextText(functions.TemporalFromPointer(x.Pointer()), txt)
 	if _err != nil {
 		return nil, _err
@@ -563,6 +601,7 @@ func (x *TText) Tgt(other any) (*Temporal, error) {
 
 // op_tle_ttext_text is MEOS tle_ttext_text.
 func (x *TText) op_tle_ttext_text(txt string) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TleTtextText(functions.TemporalFromPointer(x.Pointer()), txt)
 	if _err != nil {
 		return nil, _err
@@ -583,6 +622,7 @@ func (x *TText) Tle(other any) (*Temporal, error) {
 
 // op_tlt_ttext_text is MEOS tlt_ttext_text.
 func (x *TText) op_tlt_ttext_text(txt string) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TltTtextText(functions.TemporalFromPointer(x.Pointer()), txt)
 	if _err != nil {
 		return nil, _err
@@ -603,6 +643,7 @@ func (x *TText) Tlt(other any) (*Temporal, error) {
 
 // op_tne_ttext_text is MEOS tne_ttext_text.
 func (x *TText) op_tne_ttext_text(txt string) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TneTtextText(functions.TemporalFromPointer(x.Pointer()), txt)
 	if _err != nil {
 		return nil, _err
@@ -623,6 +664,7 @@ func (x *TText) Tne(other any) (*Temporal, error) {
 
 // TTextTCount is the aggregate tCount: MEOS temporal_tcount_transfn over the values, then temporal_tagg_finalfn.
 func TTextTCount(values []*TText) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TemporalTcountTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
@@ -640,6 +682,7 @@ func TTextTCount(values []*TText) (*Temporal, error) {
 
 // TTextTMinAgg is the aggregate tMinAgg: MEOS ttext_tmin_transfn over the values, then temporal_tagg_finalfn.
 func TTextTMinAgg(values []*TText) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TtextTminTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
@@ -657,6 +700,7 @@ func TTextTMinAgg(values []*TText) (*Temporal, error) {
 
 // TTextTMaxAgg is the aggregate tMaxAgg: MEOS ttext_tmax_transfn over the values, then temporal_tagg_finalfn.
 func TTextTMaxAgg(values []*TText) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TtextTmaxTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
@@ -674,6 +718,7 @@ func TTextTMaxAgg(values []*TText) (*Temporal, error) {
 
 // TTextMergeAgg is the aggregate mergeAgg: MEOS temporal_merge_transfn over the values, then temporal_tagg_finalfn.
 func TTextMergeAgg(values []*TText) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TemporalMergeTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
@@ -691,6 +736,8 @@ func TTextMergeAgg(values []*TText) (*Temporal, error) {
 
 // TTextAppendInstantAgg is the aggregate appendInstantAgg: MEOS temporal_app_tinst_transfn over the values, then temporal_append_finalfn.
 func TTextAppendInstantAgg(values []*TText, interp string, maxdist float64, maxt *functions.Interval) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
+	defer runtime.KeepAlive(maxt)
 	_state := &functions.Temporal{}
 	_e_interp, _err := functions.InterptypeFromString(interp)
 	if _err != nil {
@@ -712,6 +759,7 @@ func TTextAppendInstantAgg(values []*TText, interp string, maxdist float64, maxt
 
 // TTextAppendSequenceAgg is the aggregate appendSequenceAgg: MEOS temporal_app_tseq_transfn over the values, then temporal_append_finalfn.
 func TTextAppendSequenceAgg(values []*TText) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.Temporal{}
 	for _, _v := range values {
 		_s, _err := functions.TemporalAppTseqTransfn(_state, functions.TSequenceFromPointer(_v.Pointer()))

@@ -5,6 +5,8 @@ package types
 import (
 	"fmt"
 
+	"runtime"
+
 	"unsafe"
 
 	"github.com/MobilityDB/GoMEOS/functions"
@@ -16,17 +18,20 @@ type QuadbinSet struct {
 
 // QuadbinSetFromPointer wraps a MEOS pointer, answering nil for nil so an
 // absent MEOS result stays absent rather than becoming a live handle.
+// The value answered owns p and releases it (#own): p is a value MEOS
+// allocated and nothing else frees.
 func QuadbinSetFromPointer(p unsafe.Pointer) *QuadbinSet {
 	if p == nil {
 		return nil
 	}
 	v := &QuadbinSet{}
-	v.ptr = p
+	v.own(p, functions.Free)
 	return v
 }
 
 // GridDisk is MEOS quadbinset_grid_disk.
 func (x *QuadbinSet) GridDisk(k int) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.QuadbinsetGridDisk(functions.SetFromPointer(x.Pointer()), k)
 	if _err != nil {
 		return nil, _err
@@ -36,6 +41,7 @@ func (x *QuadbinSet) GridDisk(k int) (*Set, error) {
 
 // CompactCells is MEOS quadbinset_compact_cells.
 func (x *QuadbinSet) CompactCells() (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.QuadbinsetCompactCells(functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -45,6 +51,7 @@ func (x *QuadbinSet) CompactCells() (*Set, error) {
 
 // UncompactCells is MEOS quadbinset_uncompact_cells.
 func (x *QuadbinSet) UncompactCells(resolution int) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.QuadbinsetUncompactCells(functions.SetFromPointer(x.Pointer()), resolution)
 	if _err != nil {
 		return nil, _err
@@ -54,6 +61,7 @@ func (x *QuadbinSet) UncompactCells(resolution int) (*Set, error) {
 
 // CoverCells is MEOS quadbinset_cover_cells.
 func (x *QuadbinSet) CoverCells(resolution int) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.QuadbinsetCoverCells(functions.SetFromPointer(x.Pointer()), resolution)
 	if _err != nil {
 		return nil, _err
@@ -81,6 +89,7 @@ func QuadbinSetMake(values unsafe.Pointer, count int) (*Set, error) {
 
 // EndValue is MEOS quadbinset_end_value.
 func (x *QuadbinSet) EndValue() (Quadbin, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.QuadbinsetEndValue(functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -90,6 +99,7 @@ func (x *QuadbinSet) EndValue() (Quadbin, error) {
 
 // StartValue is MEOS quadbinset_start_value.
 func (x *QuadbinSet) StartValue() (Quadbin, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.QuadbinsetStartValue(functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -99,6 +109,7 @@ func (x *QuadbinSet) StartValue() (Quadbin, error) {
 
 // ValueN is MEOS quadbinset_value_n.
 func (x *QuadbinSet) ValueN(n int) (Quadbin, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.QuadbinsetValueN(functions.SetFromPointer(x.Pointer()), n)
 	if _err != nil {
 		return 0, false, _err
@@ -111,6 +122,7 @@ func (x *QuadbinSet) ValueN(n int) (Quadbin, bool, error) {
 
 // Values is MEOS quadbinset_values.
 func (x *QuadbinSet) Values() ([]uint64, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.QuadbinsetValues(functions.SetFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
@@ -126,7 +138,7 @@ func QuadbinSetFromEWKB(wkb []byte) (*QuadbinSet, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return QuadbinSetFromPointer(r.Pointer()), nil
+	return Cast[QuadbinSet](r), nil
 }
 
 // QuadbinSetFromEWKT is the portable fromEWKT of MEOS quadbinset_in.
@@ -140,7 +152,7 @@ func QuadbinSetFromHexEWKB(hexwkb string) (*QuadbinSet, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return QuadbinSetFromPointer(r.Pointer()), nil
+	return Cast[QuadbinSet](r), nil
 }
 
 // QuadbinSetFromHexWKB is the portable fromHexWKB of MEOS set_from_hexwkb.
@@ -149,7 +161,7 @@ func QuadbinSetFromHexWKB(hexwkb string) (*QuadbinSet, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return QuadbinSetFromPointer(r.Pointer()), nil
+	return Cast[QuadbinSet](r), nil
 }
 
 // QuadbinSetFromWKB is the portable fromWKB of MEOS set_from_wkb.
@@ -158,7 +170,7 @@ func QuadbinSetFromWKB(wkb []byte) (*QuadbinSet, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return QuadbinSetFromPointer(r.Pointer()), nil
+	return Cast[QuadbinSet](r), nil
 }
 
 // String is the text MEOS writes this value as, MEOS set_out.
@@ -172,6 +184,7 @@ func (x *QuadbinSet) String() string {
 
 // QuadbinSetMinus is MEOS minus_quadbin_set.
 func QuadbinSetMinus(cell Quadbin, s *Set) (*Set, error) {
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.MinusQuadbinSet(functions.Quadbin(cell), functions.SetFromPointer(s.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -181,6 +194,7 @@ func QuadbinSetMinus(cell Quadbin, s *Set) (*Set, error) {
 
 // op_contains_set_quadbin is MEOS contains_set_quadbin.
 func (x *QuadbinSet) op_contains_set_quadbin(cell Quadbin) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.ContainsSetQuadbin(functions.SetFromPointer(x.Pointer()), functions.Quadbin(cell))
 	if _err != nil {
 		return false, _err
@@ -201,6 +215,8 @@ func (x *QuadbinSet) Contains(other any) (bool, error) {
 
 // op_ever_eq_quadbinset_tquadbin is MEOS ever_eq_quadbinset_tquadbin.
 func (x *QuadbinSet) op_ever_eq_quadbinset_tquadbin(tqb *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(tqb)
 	_r0, _err := functions.EverEqQuadbinsetTquadbin(functions.SetFromPointer(x.Pointer()), functions.TemporalFromPointer(tqb.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -215,6 +231,7 @@ func (x *QuadbinSet) EverEq(tqb *Temporal) (int, error) {
 
 // op_intersection_set_quadbin is MEOS intersection_set_quadbin.
 func (x *QuadbinSet) op_intersection_set_quadbin(cell Quadbin) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.IntersectionSetQuadbin(functions.SetFromPointer(x.Pointer()), functions.Quadbin(cell))
 	if _err != nil {
 		return nil, _err
@@ -235,6 +252,7 @@ func (x *QuadbinSet) Intersection(other any) (*Set, error) {
 
 // op_minus_set_quadbin is MEOS minus_set_quadbin.
 func (x *QuadbinSet) op_minus_set_quadbin(cell Quadbin) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.MinusSetQuadbin(functions.SetFromPointer(x.Pointer()), functions.Quadbin(cell))
 	if _err != nil {
 		return nil, _err
@@ -255,6 +273,7 @@ func (x *QuadbinSet) Minus(other any) (*Set, error) {
 
 // op_contained_quadbin_set is MEOS contained_quadbin_set.
 func (x *QuadbinSet) op_contained_quadbin_set(cell Quadbin) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.ContainedQuadbinSet(functions.Quadbin(cell), functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -269,6 +288,7 @@ func (x *QuadbinSet) Rcontained(cell Quadbin) (bool, error) {
 
 // op_intersection_quadbin_set is MEOS intersection_quadbin_set.
 func (x *QuadbinSet) op_intersection_quadbin_set(cell Quadbin) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.IntersectionQuadbinSet(functions.Quadbin(cell), functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -283,6 +303,7 @@ func (x *QuadbinSet) Rintersection(cell Quadbin) (*Set, error) {
 
 // op_minus_quadbin_set is MEOS minus_quadbin_set.
 func (x *QuadbinSet) op_minus_quadbin_set(cell Quadbin) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.MinusQuadbinSet(functions.Quadbin(cell), functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -297,6 +318,7 @@ func (x *QuadbinSet) Rminus(cell Quadbin) (*Set, error) {
 
 // op_union_quadbin_set is MEOS union_quadbin_set.
 func (x *QuadbinSet) op_union_quadbin_set(cell Quadbin) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.UnionQuadbinSet(functions.Quadbin(cell), functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -311,6 +333,7 @@ func (x *QuadbinSet) Runion(cell Quadbin) (*Set, error) {
 
 // op_union_set_quadbin is MEOS union_set_quadbin.
 func (x *QuadbinSet) op_union_set_quadbin(cell Quadbin) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.UnionSetQuadbin(functions.SetFromPointer(x.Pointer()), functions.Quadbin(cell))
 	if _err != nil {
 		return nil, _err

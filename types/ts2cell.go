@@ -5,6 +5,8 @@ package types
 import (
 	"fmt"
 
+	"runtime"
+
 	"unsafe"
 
 	"github.com/MobilityDB/GoMEOS/functions"
@@ -16,12 +18,14 @@ type TS2Cell struct {
 
 // TS2CellFromPointer wraps a MEOS pointer, answering nil for nil so an
 // absent MEOS result stays absent rather than becoming a live handle.
+// The value answered owns p and releases it (#own): p is a value MEOS
+// allocated and nothing else frees.
 func TS2CellFromPointer(p unsafe.Pointer) *TS2Cell {
 	if p == nil {
 		return nil
 	}
 	v := &TS2Cell{}
-	v.ptr = p
+	v.own(p, functions.Free)
 	return v
 }
 
@@ -45,6 +49,7 @@ func TS2CellFromMFJSON(mfjson string) (*Temporal, error) {
 
 // TS2CellFromBaseTemp is MEOS ts2cell_from_base_temp.
 func TS2CellFromBaseTemp(value S2Cell, temp *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.Ts2cellFromBaseTemp(functions.S2CellId(value), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -54,6 +59,7 @@ func TS2CellFromBaseTemp(value S2Cell, temp *Temporal) (*Temporal, error) {
 
 // StartValue is MEOS ts2cell_start_value.
 func (x *TS2Cell) StartValue() (S2Cell, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.Ts2cellStartValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -63,6 +69,7 @@ func (x *TS2Cell) StartValue() (S2Cell, error) {
 
 // EndValue is MEOS ts2cell_end_value.
 func (x *TS2Cell) EndValue() (S2Cell, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.Ts2cellEndValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -72,6 +79,7 @@ func (x *TS2Cell) EndValue() (S2Cell, error) {
 
 // Value is MEOS ts2cell_value.
 func (x *TS2Cell) Value() (S2Cell, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.Ts2cellValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -81,6 +89,7 @@ func (x *TS2Cell) Value() (S2Cell, error) {
 
 // ValueN is MEOS ts2cell_value_n.
 func (x *TS2Cell) ValueN(n int) (S2Cell, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.Ts2cellValueN(functions.TemporalFromPointer(x.Pointer()), n)
 	if _err != nil {
 		return 0, false, _err
@@ -93,6 +102,7 @@ func (x *TS2Cell) ValueN(n int) (S2Cell, bool, error) {
 
 // Values is MEOS ts2cell_values.
 func (x *TS2Cell) Values() ([]uint64, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.Ts2cellValues(functions.TemporalFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
@@ -104,6 +114,7 @@ func (x *TS2Cell) Values() ([]uint64, error) {
 
 // Unnest is MEOS ts2cell_unnest.
 func (x *TS2Cell) Unnest(values unsafe.Pointer) ([]*SpanSet, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.Ts2cellUnnest(functions.TemporalFromPointer(x.Pointer()), values, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -119,6 +130,7 @@ func (x *TS2Cell) Unnest(values unsafe.Pointer) ([]*SpanSet, error) {
 
 // ValueAtTimestamptz is MEOS ts2cell_value_at_timestamptz.
 func (x *TS2Cell) ValueAtTimestamptz(t int64, strict bool) (S2Cell, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.Ts2cellValueAtTimestamptz(functions.TemporalFromPointer(x.Pointer()), t, strict)
 	if _err != nil {
 		return 0, false, _err
@@ -131,6 +143,7 @@ func (x *TS2Cell) ValueAtTimestamptz(t int64, strict bool) (S2Cell, bool, error)
 
 // ToTbigint is MEOS ts2cell_to_tbigint.
 func (x *TS2Cell) ToTbigint() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.Ts2cellToTbigint(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -140,6 +153,7 @@ func (x *TS2Cell) ToTbigint() (*Temporal, error) {
 
 // ToTgeompoint is MEOS ts2cell_to_tgeompoint.
 func (x *TS2Cell) ToTgeompoint() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.Ts2cellToTgeompoint(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -149,6 +163,7 @@ func (x *TS2Cell) ToTgeompoint() (*Temporal, error) {
 
 // AtValue is MEOS ts2cell_at_value.
 func (x *TS2Cell) AtValue(cell S2Cell) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.Ts2cellAtValue(functions.TemporalFromPointer(x.Pointer()), functions.S2CellId(cell))
 	if _err != nil {
 		return nil, _err
@@ -158,6 +173,7 @@ func (x *TS2Cell) AtValue(cell S2Cell) (*Temporal, error) {
 
 // MinusValue is MEOS ts2cell_minus_value.
 func (x *TS2Cell) MinusValue(cell S2Cell) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.Ts2cellMinusValue(functions.TemporalFromPointer(x.Pointer()), functions.S2CellId(cell))
 	if _err != nil {
 		return nil, _err
@@ -167,6 +183,7 @@ func (x *TS2Cell) MinusValue(cell S2Cell) (*Temporal, error) {
 
 // CellToToken is MEOS ts2cell_cell_to_token.
 func (x *TS2Cell) CellToToken() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.Ts2cellCellToToken(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -176,6 +193,8 @@ func (x *TS2Cell) CellToToken() (*Temporal, error) {
 
 // GridDistance is MEOS ts2cell_grid_distance.
 func (x *TS2Cell) GridDistance(dest *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(dest)
 	_r0, _err := functions.Ts2cellGridDistance(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(dest.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -189,7 +208,7 @@ func TS2CellFromEWKB(wkb []byte) (*TS2Cell, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return TS2CellFromPointer(r.Pointer()), nil
+	return Cast[TS2Cell](r), nil
 }
 
 // TS2CellFromEWKT is the portable fromEWKT of MEOS ts2cell_in.
@@ -203,7 +222,7 @@ func TS2CellFromHexEWKB(hexwkb string) (*TS2Cell, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return TS2CellFromPointer(r.Pointer()), nil
+	return Cast[TS2Cell](r), nil
 }
 
 // TS2CellFromHexWKB is the portable fromHexWKB of MEOS temporal_from_hexwkb.
@@ -212,7 +231,7 @@ func TS2CellFromHexWKB(hexwkb string) (*TS2Cell, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return TS2CellFromPointer(r.Pointer()), nil
+	return Cast[TS2Cell](r), nil
 }
 
 // TS2CellFromWKB is the portable fromWKB of MEOS temporal_from_wkb.
@@ -221,7 +240,7 @@ func TS2CellFromWKB(wkb []byte) (*TS2Cell, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return TS2CellFromPointer(r.Pointer()), nil
+	return Cast[TS2Cell](r), nil
 }
 
 // String is the text MEOS writes this value as, MEOS temporal_out.
@@ -235,6 +254,7 @@ func (x *TS2Cell) String() string {
 
 // TS2CellEverEq is MEOS ever_eq_s2cell_ts2cell.
 func TS2CellEverEq(cell S2Cell, temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.EverEqS2cellTs2cell(functions.S2CellId(cell), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -244,6 +264,7 @@ func TS2CellEverEq(cell S2Cell, temp *Temporal) (int, error) {
 
 // TS2CellEverNe is MEOS ever_ne_s2cell_ts2cell.
 func TS2CellEverNe(cell S2Cell, temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.EverNeS2cellTs2cell(functions.S2CellId(cell), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -253,6 +274,7 @@ func TS2CellEverNe(cell S2Cell, temp *Temporal) (int, error) {
 
 // TS2CellAlwaysEq is MEOS always_eq_s2cell_ts2cell.
 func TS2CellAlwaysEq(cell S2Cell, temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.AlwaysEqS2cellTs2cell(functions.S2CellId(cell), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -262,6 +284,7 @@ func TS2CellAlwaysEq(cell S2Cell, temp *Temporal) (int, error) {
 
 // TS2CellAlwaysNe is MEOS always_ne_s2cell_ts2cell.
 func TS2CellAlwaysNe(cell S2Cell, temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.AlwaysNeS2cellTs2cell(functions.S2CellId(cell), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -271,6 +294,7 @@ func TS2CellAlwaysNe(cell S2Cell, temp *Temporal) (int, error) {
 
 // op_always_eq_ts2cell_s2cell is MEOS always_eq_ts2cell_s2cell.
 func (x *TS2Cell) op_always_eq_ts2cell_s2cell(cell S2Cell) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysEqTs2cellS2cell(functions.TemporalFromPointer(x.Pointer()), functions.S2CellId(cell))
 	if _err != nil {
 		return 0, _err
@@ -280,6 +304,8 @@ func (x *TS2Cell) op_always_eq_ts2cell_s2cell(cell S2Cell) (int, error) {
 
 // op_always_eq_ts2cell_ts2cell is MEOS always_eq_ts2cell_ts2cell.
 func (x *TS2Cell) op_always_eq_ts2cell_ts2cell(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.AlwaysEqTs2cellTs2cell(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -300,6 +326,7 @@ func (x *TS2Cell) AlwaysEq(other any) (int, error) {
 
 // op_always_ne_ts2cell_s2cell is MEOS always_ne_ts2cell_s2cell.
 func (x *TS2Cell) op_always_ne_ts2cell_s2cell(cell S2Cell) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysNeTs2cellS2cell(functions.TemporalFromPointer(x.Pointer()), functions.S2CellId(cell))
 	if _err != nil {
 		return 0, _err
@@ -309,6 +336,8 @@ func (x *TS2Cell) op_always_ne_ts2cell_s2cell(cell S2Cell) (int, error) {
 
 // op_always_ne_ts2cell_ts2cell is MEOS always_ne_ts2cell_ts2cell.
 func (x *TS2Cell) op_always_ne_ts2cell_ts2cell(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.AlwaysNeTs2cellTs2cell(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -329,6 +358,8 @@ func (x *TS2Cell) AlwaysNe(other any) (int, error) {
 
 // op_ever_eq_ts2cell_s2cellset is MEOS ever_eq_ts2cell_s2cellset.
 func (x *TS2Cell) op_ever_eq_ts2cell_s2cellset(cells *Set) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(cells)
 	_r0, _err := functions.EverEqTs2cellS2cellset(functions.TemporalFromPointer(x.Pointer()), functions.SetFromPointer(cells.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -338,6 +369,7 @@ func (x *TS2Cell) op_ever_eq_ts2cell_s2cellset(cells *Set) (int, error) {
 
 // op_ever_eq_ts2cell_s2cell is MEOS ever_eq_ts2cell_s2cell.
 func (x *TS2Cell) op_ever_eq_ts2cell_s2cell(cell S2Cell) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverEqTs2cellS2cell(functions.TemporalFromPointer(x.Pointer()), functions.S2CellId(cell))
 	if _err != nil {
 		return 0, _err
@@ -347,6 +379,8 @@ func (x *TS2Cell) op_ever_eq_ts2cell_s2cell(cell S2Cell) (int, error) {
 
 // op_ever_eq_ts2cell_ts2cell is MEOS ever_eq_ts2cell_ts2cell.
 func (x *TS2Cell) op_ever_eq_ts2cell_ts2cell(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.EverEqTs2cellTs2cell(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -369,6 +403,7 @@ func (x *TS2Cell) EverEq(other any) (int, error) {
 
 // op_ever_ne_ts2cell_s2cell is MEOS ever_ne_ts2cell_s2cell.
 func (x *TS2Cell) op_ever_ne_ts2cell_s2cell(cell S2Cell) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverNeTs2cellS2cell(functions.TemporalFromPointer(x.Pointer()), functions.S2CellId(cell))
 	if _err != nil {
 		return 0, _err
@@ -378,6 +413,8 @@ func (x *TS2Cell) op_ever_ne_ts2cell_s2cell(cell S2Cell) (int, error) {
 
 // op_ever_ne_ts2cell_ts2cell is MEOS ever_ne_ts2cell_ts2cell.
 func (x *TS2Cell) op_ever_ne_ts2cell_ts2cell(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.EverNeTs2cellTs2cell(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -398,6 +435,7 @@ func (x *TS2Cell) EverNe(other any) (int, error) {
 
 // op_always_eq_s2cell_ts2cell is MEOS always_eq_s2cell_ts2cell.
 func (x *TS2Cell) op_always_eq_s2cell_ts2cell(cell S2Cell) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysEqS2cellTs2cell(functions.S2CellId(cell), functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -412,6 +450,7 @@ func (x *TS2Cell) RalwaysEq(cell S2Cell) (int, error) {
 
 // op_always_ne_s2cell_ts2cell is MEOS always_ne_s2cell_ts2cell.
 func (x *TS2Cell) op_always_ne_s2cell_ts2cell(cell S2Cell) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysNeS2cellTs2cell(functions.S2CellId(cell), functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -426,6 +465,7 @@ func (x *TS2Cell) RalwaysNe(cell S2Cell) (int, error) {
 
 // op_ever_eq_s2cell_ts2cell is MEOS ever_eq_s2cell_ts2cell.
 func (x *TS2Cell) op_ever_eq_s2cell_ts2cell(cell S2Cell) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverEqS2cellTs2cell(functions.S2CellId(cell), functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -440,6 +480,7 @@ func (x *TS2Cell) ReverEq(cell S2Cell) (int, error) {
 
 // op_ever_ne_s2cell_ts2cell is MEOS ever_ne_s2cell_ts2cell.
 func (x *TS2Cell) op_ever_ne_s2cell_ts2cell(cell S2Cell) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverNeS2cellTs2cell(functions.S2CellId(cell), functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -454,6 +495,7 @@ func (x *TS2Cell) ReverNe(cell S2Cell) (int, error) {
 
 // op_teq_s2cell_ts2cell is MEOS teq_s2cell_ts2cell.
 func (x *TS2Cell) op_teq_s2cell_ts2cell(cell S2Cell) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TeqS2cellTs2cell(functions.S2CellId(cell), functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -468,6 +510,7 @@ func (x *TS2Cell) Rteq(cell S2Cell) (*Temporal, error) {
 
 // op_tne_s2cell_ts2cell is MEOS tne_s2cell_ts2cell.
 func (x *TS2Cell) op_tne_s2cell_ts2cell(cell S2Cell) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TneS2cellTs2cell(functions.S2CellId(cell), functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -482,6 +525,7 @@ func (x *TS2Cell) Rtne(cell S2Cell) (*Temporal, error) {
 
 // op_teq_ts2cell_s2cell is MEOS teq_ts2cell_s2cell.
 func (x *TS2Cell) op_teq_ts2cell_s2cell(cell S2Cell) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TeqTs2cellS2cell(functions.TemporalFromPointer(x.Pointer()), functions.S2CellId(cell))
 	if _err != nil {
 		return nil, _err
@@ -491,6 +535,8 @@ func (x *TS2Cell) op_teq_ts2cell_s2cell(cell S2Cell) (*Temporal, error) {
 
 // op_teq_ts2cell_ts2cell is MEOS teq_ts2cell_ts2cell.
 func (x *TS2Cell) op_teq_ts2cell_ts2cell(temp2 *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.TeqTs2cellTs2cell(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -511,6 +557,7 @@ func (x *TS2Cell) Teq(other any) (*Temporal, error) {
 
 // op_tne_ts2cell_s2cell is MEOS tne_ts2cell_s2cell.
 func (x *TS2Cell) op_tne_ts2cell_s2cell(cell S2Cell) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TneTs2cellS2cell(functions.TemporalFromPointer(x.Pointer()), functions.S2CellId(cell))
 	if _err != nil {
 		return nil, _err
@@ -520,6 +567,8 @@ func (x *TS2Cell) op_tne_ts2cell_s2cell(cell S2Cell) (*Temporal, error) {
 
 // op_tne_ts2cell_ts2cell is MEOS tne_ts2cell_ts2cell.
 func (x *TS2Cell) op_tne_ts2cell_ts2cell(temp2 *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.TneTs2cellTs2cell(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -540,6 +589,7 @@ func (x *TS2Cell) Tne(other any) (*Temporal, error) {
 
 // TS2CellTCount is the aggregate tCount: MEOS temporal_tcount_transfn over the values, then temporal_tagg_finalfn.
 func TS2CellTCount(values []*TS2Cell) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TemporalTcountTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
@@ -557,6 +607,8 @@ func TS2CellTCount(values []*TS2Cell) (*Temporal, error) {
 
 // TS2CellWCount is the aggregate wCount: MEOS temporal_wcount_transfn over the values, then temporal_tagg_finalfn.
 func TS2CellWCount(values []*TS2Cell, interv *functions.Interval) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
+	defer runtime.KeepAlive(interv)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TemporalWcountTransfn(_state, functions.TemporalFromPointer(_v.Pointer()), interv)
@@ -574,6 +626,7 @@ func TS2CellWCount(values []*TS2Cell, interv *functions.Interval) (*Temporal, er
 
 // TS2CellMergeAgg is the aggregate mergeAgg: MEOS temporal_merge_transfn over the values, then temporal_tagg_finalfn.
 func TS2CellMergeAgg(values []*TS2Cell) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TemporalMergeTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
@@ -591,6 +644,8 @@ func TS2CellMergeAgg(values []*TS2Cell) (*Temporal, error) {
 
 // TS2CellAppendInstantAgg is the aggregate appendInstantAgg: MEOS temporal_app_tinst_transfn over the values, then temporal_append_finalfn.
 func TS2CellAppendInstantAgg(values []*TS2Cell, interp string, maxdist float64, maxt *functions.Interval) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
+	defer runtime.KeepAlive(maxt)
 	_state := &functions.Temporal{}
 	_e_interp, _err := functions.InterptypeFromString(interp)
 	if _err != nil {
@@ -612,6 +667,7 @@ func TS2CellAppendInstantAgg(values []*TS2Cell, interp string, maxdist float64, 
 
 // TS2CellAppendSequenceAgg is the aggregate appendSequenceAgg: MEOS temporal_app_tseq_transfn over the values, then temporal_append_finalfn.
 func TS2CellAppendSequenceAgg(values []*TS2Cell) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.Temporal{}
 	for _, _v := range values {
 		_s, _err := functions.TemporalAppTseqTransfn(_state, functions.TSequenceFromPointer(_v.Pointer()))

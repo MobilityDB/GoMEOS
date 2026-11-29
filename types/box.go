@@ -4,6 +4,8 @@ package types
 
 import (
 	"unsafe"
+
+	"github.com/MobilityDB/GoMEOS/functions"
 )
 
 type Box struct {
@@ -12,11 +14,13 @@ type Box struct {
 
 // BoxFromPointer wraps a MEOS pointer, answering nil for nil so an
 // absent MEOS result stays absent rather than becoming a live handle.
+// The value answered owns p and releases it (#own): p is a value MEOS
+// allocated and nothing else frees.
 func BoxFromPointer(p unsafe.Pointer) *Box {
 	if p == nil {
 		return nil
 	}
 	v := &Box{}
-	v.ptr = p
+	v.own(p, functions.Free)
 	return v
 }

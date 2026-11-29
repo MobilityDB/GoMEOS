@@ -5,6 +5,8 @@ package types
 import (
 	"fmt"
 
+	"runtime"
+
 	"unsafe"
 
 	"github.com/MobilityDB/GoMEOS/functions"
@@ -16,12 +18,14 @@ type FloatSet struct {
 
 // FloatSetFromPointer wraps a MEOS pointer, answering nil for nil so an
 // absent MEOS result stays absent rather than becoming a live handle.
+// The value answered owns p and releases it (#own): p is a value MEOS
+// allocated and nothing else frees.
 func FloatSetFromPointer(p unsafe.Pointer) *FloatSet {
 	if p == nil {
 		return nil
 	}
 	v := &FloatSet{}
-	v.ptr = p
+	v.own(p, functions.Free)
 	return v
 }
 
@@ -45,6 +49,7 @@ func FloatSetMake(values unsafe.Pointer, count int) (*Set, error) {
 
 // ToIntset is MEOS floatset_to_intset.
 func (x *FloatSet) ToIntset() (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.FloatsetToIntset(functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -54,6 +59,7 @@ func (x *FloatSet) ToIntset() (*Set, error) {
 
 // EndValue is MEOS floatset_end_value.
 func (x *FloatSet) EndValue() (float64, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.FloatsetEndValue(functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -63,6 +69,7 @@ func (x *FloatSet) EndValue() (float64, error) {
 
 // StartValue is MEOS floatset_start_value.
 func (x *FloatSet) StartValue() (float64, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.FloatsetStartValue(functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -72,6 +79,7 @@ func (x *FloatSet) StartValue() (float64, error) {
 
 // ValueN is MEOS floatset_value_n.
 func (x *FloatSet) ValueN(n int) (float64, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.FloatsetValueN(functions.SetFromPointer(x.Pointer()), n)
 	if _err != nil {
 		return 0, false, _err
@@ -84,6 +92,7 @@ func (x *FloatSet) ValueN(n int) (float64, bool, error) {
 
 // Values is MEOS floatset_values.
 func (x *FloatSet) Values() ([]float64, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.FloatsetValues(functions.SetFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
@@ -95,6 +104,7 @@ func (x *FloatSet) Values() ([]float64, error) {
 
 // Ceil is MEOS floatset_ceil.
 func (x *FloatSet) Ceil() (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.FloatsetCeil(functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -104,6 +114,7 @@ func (x *FloatSet) Ceil() (*Set, error) {
 
 // Degrees is MEOS floatset_degrees.
 func (x *FloatSet) Degrees(normalize bool) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.FloatsetDegrees(functions.SetFromPointer(x.Pointer()), normalize)
 	if _err != nil {
 		return nil, _err
@@ -113,6 +124,7 @@ func (x *FloatSet) Degrees(normalize bool) (*Set, error) {
 
 // Floor is MEOS floatset_floor.
 func (x *FloatSet) Floor() (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.FloatsetFloor(functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -122,6 +134,7 @@ func (x *FloatSet) Floor() (*Set, error) {
 
 // Radians is MEOS floatset_radians.
 func (x *FloatSet) Radians() (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.FloatsetRadians(functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -131,6 +144,7 @@ func (x *FloatSet) Radians() (*Set, error) {
 
 // Scale is MEOS floatset_scale.
 func (x *FloatSet) Scale(width float64) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.FloatsetScale(functions.SetFromPointer(x.Pointer()), width)
 	if _err != nil {
 		return nil, _err
@@ -140,6 +154,7 @@ func (x *FloatSet) Scale(width float64) (*Set, error) {
 
 // ShiftScale is MEOS floatset_shift_scale.
 func (x *FloatSet) ShiftScale(shift float64, width float64) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.FloatsetShiftScale(functions.SetFromPointer(x.Pointer()), shift, width)
 	if _err != nil {
 		return nil, _err
@@ -149,6 +164,7 @@ func (x *FloatSet) ShiftScale(shift float64, width float64) (*Set, error) {
 
 // Shift is MEOS floatset_shift.
 func (x *FloatSet) Shift(shift float64) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.FloatsetShift(functions.SetFromPointer(x.Pointer()), shift)
 	if _err != nil {
 		return nil, _err
@@ -171,7 +187,7 @@ func FloatSetFromHexWKB(hexwkb string) (*FloatSet, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return FloatSetFromPointer(r.Pointer()), nil
+	return Cast[FloatSet](r), nil
 }
 
 // FloatSetFromWKB is the portable fromWKB of MEOS set_from_wkb.
@@ -180,7 +196,7 @@ func FloatSetFromWKB(wkb []byte) (*FloatSet, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return FloatSetFromPointer(r.Pointer()), nil
+	return Cast[FloatSet](r), nil
 }
 
 // String is the text MEOS writes this value as, MEOS set_out.
@@ -194,6 +210,7 @@ func (x *FloatSet) String() string {
 
 // FloatSetOverleft is MEOS overleft_float_set.
 func FloatSetOverleft(d float64, s *Set) (bool, error) {
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.OverleftFloatSet(d, functions.SetFromPointer(s.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -203,6 +220,7 @@ func FloatSetOverleft(d float64, s *Set) (bool, error) {
 
 // FloatSetOverright is MEOS overright_float_set.
 func FloatSetOverright(d float64, s *Set) (bool, error) {
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.OverrightFloatSet(d, functions.SetFromPointer(s.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -212,6 +230,7 @@ func FloatSetOverright(d float64, s *Set) (bool, error) {
 
 // FloatSetMinus is MEOS minus_float_set.
 func FloatSetMinus(d float64, s *Set) (*Set, error) {
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.MinusFloatSet(d, functions.SetFromPointer(s.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -221,6 +240,7 @@ func FloatSetMinus(d float64, s *Set) (*Set, error) {
 
 // op_contains_set_float is MEOS contains_set_float.
 func (x *FloatSet) op_contains_set_float(d float64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.ContainsSetFloat(functions.SetFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return false, _err
@@ -241,6 +261,8 @@ func (x *FloatSet) Contains(other any) (bool, error) {
 
 // op_distance_floatset_floatset is MEOS distance_floatset_floatset.
 func (x *FloatSet) op_distance_floatset_floatset(s2 *Set) (float64, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s2)
 	_r0, _err := functions.DistanceFloatsetFloatset(functions.SetFromPointer(x.Pointer()), functions.SetFromPointer(s2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -250,6 +272,7 @@ func (x *FloatSet) op_distance_floatset_floatset(s2 *Set) (float64, error) {
 
 // op_distance_set_float is MEOS distance_set_float.
 func (x *FloatSet) op_distance_set_float(d float64) (float64, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.DistanceSetFloat(functions.SetFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return 0, _err
@@ -270,6 +293,7 @@ func (x *FloatSet) Distance(other any) (float64, error) {
 
 // op_intersection_set_float is MEOS intersection_set_float.
 func (x *FloatSet) op_intersection_set_float(d float64) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.IntersectionSetFloat(functions.SetFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return nil, _err
@@ -290,6 +314,7 @@ func (x *FloatSet) Intersection(other any) (*Set, error) {
 
 // op_left_set_float is MEOS left_set_float.
 func (x *FloatSet) op_left_set_float(d float64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.LeftSetFloat(functions.SetFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return false, _err
@@ -310,6 +335,7 @@ func (x *FloatSet) Left(other any) (bool, error) {
 
 // op_minus_set_float is MEOS minus_set_float.
 func (x *FloatSet) op_minus_set_float(d float64) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.MinusSetFloat(functions.SetFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return nil, _err
@@ -330,6 +356,7 @@ func (x *FloatSet) Minus(other any) (*Set, error) {
 
 // op_overleft_set_float is MEOS overleft_set_float.
 func (x *FloatSet) op_overleft_set_float(d float64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.OverleftSetFloat(functions.SetFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return false, _err
@@ -350,6 +377,7 @@ func (x *FloatSet) Overleft(other any) (bool, error) {
 
 // op_overright_set_float is MEOS overright_set_float.
 func (x *FloatSet) op_overright_set_float(d float64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.OverrightSetFloat(functions.SetFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return false, _err
@@ -370,6 +398,7 @@ func (x *FloatSet) Overright(other any) (bool, error) {
 
 // op_contained_float_set is MEOS contained_float_set.
 func (x *FloatSet) op_contained_float_set(d float64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.ContainedFloatSet(d, functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -384,6 +413,7 @@ func (x *FloatSet) Rcontained(d float64) (bool, error) {
 
 // op_right_set_float is MEOS right_set_float.
 func (x *FloatSet) op_right_set_float(d float64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.RightSetFloat(functions.SetFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return false, _err
@@ -404,6 +434,7 @@ func (x *FloatSet) Right(other any) (bool, error) {
 
 // op_intersection_float_set is MEOS intersection_float_set.
 func (x *FloatSet) op_intersection_float_set(d float64) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.IntersectionFloatSet(d, functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -418,6 +449,7 @@ func (x *FloatSet) Rintersection(d float64) (*Set, error) {
 
 // op_left_float_set is MEOS left_float_set.
 func (x *FloatSet) op_left_float_set(d float64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.LeftFloatSet(d, functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -432,6 +464,7 @@ func (x *FloatSet) Rleft(d float64) (bool, error) {
 
 // op_minus_float_set is MEOS minus_float_set.
 func (x *FloatSet) op_minus_float_set(d float64) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.MinusFloatSet(d, functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -446,6 +479,7 @@ func (x *FloatSet) Rminus(d float64) (*Set, error) {
 
 // op_overleft_float_set is MEOS overleft_float_set.
 func (x *FloatSet) op_overleft_float_set(d float64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.OverleftFloatSet(d, functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -460,6 +494,7 @@ func (x *FloatSet) Roverleft(d float64) (bool, error) {
 
 // op_overright_float_set is MEOS overright_float_set.
 func (x *FloatSet) op_overright_float_set(d float64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.OverrightFloatSet(d, functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -474,6 +509,7 @@ func (x *FloatSet) Roverright(d float64) (bool, error) {
 
 // op_right_float_set is MEOS right_float_set.
 func (x *FloatSet) op_right_float_set(d float64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.RightFloatSet(d, functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -488,6 +524,7 @@ func (x *FloatSet) Rright(d float64) (bool, error) {
 
 // op_union_float_set is MEOS union_float_set.
 func (x *FloatSet) op_union_float_set(d float64) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.UnionFloatSet(d, functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -502,6 +539,7 @@ func (x *FloatSet) Runion(d float64) (*Set, error) {
 
 // op_union_set_float is MEOS union_set_float.
 func (x *FloatSet) op_union_set_float(d float64) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.UnionSetFloat(functions.SetFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return nil, _err

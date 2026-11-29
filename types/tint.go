@@ -5,6 +5,8 @@ package types
 import (
 	"fmt"
 
+	"runtime"
+
 	"unsafe"
 
 	"github.com/MobilityDB/GoMEOS/functions"
@@ -16,12 +18,14 @@ type TInt struct {
 
 // TIntFromPointer wraps a MEOS pointer, answering nil for nil so an
 // absent MEOS result stays absent rather than becoming a live handle.
+// The value answered owns p and releases it (#own): p is a value MEOS
+// allocated and nothing else frees.
 func TIntFromPointer(p unsafe.Pointer) *TInt {
 	if p == nil {
 		return nil
 	}
 	v := &TInt{}
-	v.ptr = p
+	v.own(p, functions.Free)
 	return v
 }
 
@@ -45,6 +49,7 @@ func TIntFromText(str string) (*TInt, error) {
 
 // TIntFromBaseTemp is MEOS tint_from_base_temp.
 func TIntFromBaseTemp(i int, temp *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.TintFromBaseTemp(i, functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -54,6 +59,7 @@ func TIntFromBaseTemp(i int, temp *Temporal) (*Temporal, error) {
 
 // ToTfloat is MEOS tint_to_tfloat.
 func (x *TInt) ToTfloat() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TintToTfloat(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -63,6 +69,7 @@ func (x *TInt) ToTfloat() (*Temporal, error) {
 
 // ToTbigint is MEOS tint_to_tbigint.
 func (x *TInt) ToTbigint() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TintToTbigint(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -72,6 +79,7 @@ func (x *TInt) ToTbigint() (*Temporal, error) {
 
 // EndValue is MEOS tint_end_value.
 func (x *TInt) EndValue() (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TintEndValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -81,6 +89,7 @@ func (x *TInt) EndValue() (int, error) {
 
 // MaxValue is MEOS tint_max_value.
 func (x *TInt) MaxValue() (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TintMaxValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -90,6 +99,7 @@ func (x *TInt) MaxValue() (int, error) {
 
 // MinValue is MEOS tint_min_value.
 func (x *TInt) MinValue() (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TintMinValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -99,6 +109,7 @@ func (x *TInt) MinValue() (int, error) {
 
 // StartValue is MEOS tint_start_value.
 func (x *TInt) StartValue() (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TintStartValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -108,6 +119,7 @@ func (x *TInt) StartValue() (int, error) {
 
 // Value is MEOS tint_value.
 func (x *TInt) Value() (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TintValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -117,6 +129,7 @@ func (x *TInt) Value() (int, error) {
 
 // ValueAtTimestamptz is MEOS tint_value_at_timestamptz.
 func (x *TInt) ValueAtTimestamptz(t int64, strict bool) (int, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TintValueAtTimestamptz(functions.TemporalFromPointer(x.Pointer()), t, strict)
 	if _err != nil {
 		return 0, false, _err
@@ -129,6 +142,7 @@ func (x *TInt) ValueAtTimestamptz(t int64, strict bool) (int, bool, error) {
 
 // ValueN is MEOS tint_value_n.
 func (x *TInt) ValueN(n int) (int, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TintValueN(functions.TemporalFromPointer(x.Pointer()), n)
 	if _err != nil {
 		return 0, false, _err
@@ -141,6 +155,7 @@ func (x *TInt) ValueN(n int) (int, bool, error) {
 
 // Values is MEOS tint_values.
 func (x *TInt) Values() ([]int, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TintValues(functions.TemporalFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
@@ -152,6 +167,7 @@ func (x *TInt) Values() ([]int, error) {
 
 // Unnest is MEOS tint_unnest.
 func (x *TInt) Unnest(values unsafe.Pointer) ([]*SpanSet, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TintUnnest(functions.TemporalFromPointer(x.Pointer()), values, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -167,6 +183,7 @@ func (x *TInt) Unnest(values unsafe.Pointer) ([]*SpanSet, error) {
 
 // ScaleValue is MEOS tint_scale_value.
 func (x *TInt) ScaleValue(width int) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TintScaleValue(functions.TemporalFromPointer(x.Pointer()), width)
 	if _err != nil {
 		return nil, _err
@@ -176,6 +193,7 @@ func (x *TInt) ScaleValue(width int) (*Temporal, error) {
 
 // ShiftScaleValue is MEOS tint_shift_scale_value.
 func (x *TInt) ShiftScaleValue(shift int, width int) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TintShiftScaleValue(functions.TemporalFromPointer(x.Pointer()), shift, width)
 	if _err != nil {
 		return nil, _err
@@ -185,6 +203,7 @@ func (x *TInt) ShiftScaleValue(shift int, width int) (*Temporal, error) {
 
 // ShiftValue is MEOS tint_shift_value.
 func (x *TInt) ShiftValue(shift int) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TintShiftValue(functions.TemporalFromPointer(x.Pointer()), shift)
 	if _err != nil {
 		return nil, _err
@@ -194,6 +213,7 @@ func (x *TInt) ShiftValue(shift int) (*Temporal, error) {
 
 // AtValue is MEOS tint_at_value.
 func (x *TInt) AtValue(i int) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TintAtValue(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return nil, _err
@@ -203,6 +223,7 @@ func (x *TInt) AtValue(i int) (*Temporal, error) {
 
 // MinusValue is MEOS tint_minus_value.
 func (x *TInt) MinusValue(i int) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TintMinusValue(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return nil, _err
@@ -212,6 +233,8 @@ func (x *TInt) MinusValue(i int) (*Temporal, error) {
 
 // TimeBoxes is MEOS tint_time_boxes.
 func (x *TInt) TimeBoxes(duration *functions.Interval, torigin int64, border_inc bool) ([]*TBox, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(duration)
 	var _count int32
 	_r0, _err := functions.TintTimeBoxes(functions.TemporalFromPointer(x.Pointer()), duration, torigin, border_inc, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -227,6 +250,7 @@ func (x *TInt) TimeBoxes(duration *functions.Interval, torigin int64, border_inc
 
 // ValueBins is MEOS tint_value_bins.
 func (x *TInt) ValueBins(vsize int, vorigin int, border_inc bool) ([]*Span, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TintValueBins(functions.TemporalFromPointer(x.Pointer()), vsize, vorigin, border_inc, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -242,6 +266,7 @@ func (x *TInt) ValueBins(vsize int, vorigin int, border_inc bool) ([]*Span, erro
 
 // ValueBoxes is MEOS tint_value_boxes.
 func (x *TInt) ValueBoxes(vsize int, vorigin int, border_inc bool) ([]*TBox, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TintValueBoxes(functions.TemporalFromPointer(x.Pointer()), vsize, vorigin, border_inc, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -257,6 +282,7 @@ func (x *TInt) ValueBoxes(vsize int, vorigin int, border_inc bool) ([]*TBox, err
 
 // ValueSplit is MEOS tint_value_split.
 func (x *TInt) ValueSplit(vsize int, vorigin int, border_inc bool, bins unsafe.Pointer) ([]*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TintValueSplit(functions.TemporalFromPointer(x.Pointer()), vsize, vorigin, border_inc, bins, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -272,6 +298,8 @@ func (x *TInt) ValueSplit(vsize int, vorigin int, border_inc bool, bins unsafe.P
 
 // ValueTimeBoxes is MEOS tint_value_time_boxes.
 func (x *TInt) ValueTimeBoxes(vsize int, duration *functions.Interval, vorigin int, torigin int64, border_inc bool) ([]*TBox, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(duration)
 	var _count int32
 	_r0, _err := functions.TintValueTimeBoxes(functions.TemporalFromPointer(x.Pointer()), vsize, duration, vorigin, torigin, border_inc, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -287,6 +315,8 @@ func (x *TInt) ValueTimeBoxes(vsize int, duration *functions.Interval, vorigin i
 
 // ValueTimeSplit is MEOS tint_value_time_split.
 func (x *TInt) ValueTimeSplit(vsize int, duration *functions.Interval, vorigin int, torigin int64, border_inc bool, value_bins unsafe.Pointer, time_bins unsafe.Pointer) ([]*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(duration)
 	var _count int32
 	_r0, _err := functions.TintValueTimeSplit(functions.TemporalFromPointer(x.Pointer()), vsize, duration, vorigin, torigin, border_inc, value_bins, time_bins, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -306,7 +336,7 @@ func TIntFromHexWKB(hexwkb string) (*TInt, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return TIntFromPointer(r.Pointer()), nil
+	return Cast[TInt](r), nil
 }
 
 // TIntFromWKB is the portable fromWKB of MEOS temporal_from_wkb.
@@ -315,7 +345,7 @@ func TIntFromWKB(wkb []byte) (*TInt, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return TIntFromPointer(r.Pointer()), nil
+	return Cast[TInt](r), nil
 }
 
 // String is the text MEOS writes this value as, MEOS temporal_out.
@@ -329,6 +359,7 @@ func (x *TInt) String() string {
 
 // TIntAlwaysEq is MEOS always_eq_int_tint.
 func TIntAlwaysEq(i int, temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.AlwaysEqIntTint(i, functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -338,6 +369,7 @@ func TIntAlwaysEq(i int, temp *Temporal) (int, error) {
 
 // TIntAlwaysGe is MEOS always_ge_int_tint.
 func TIntAlwaysGe(i int, temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.AlwaysGeIntTint(i, functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -347,6 +379,7 @@ func TIntAlwaysGe(i int, temp *Temporal) (int, error) {
 
 // TIntAlwaysGt is MEOS always_gt_int_tint.
 func TIntAlwaysGt(i int, temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.AlwaysGtIntTint(i, functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -356,6 +389,7 @@ func TIntAlwaysGt(i int, temp *Temporal) (int, error) {
 
 // TIntAlwaysLe is MEOS always_le_int_tint.
 func TIntAlwaysLe(i int, temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.AlwaysLeIntTint(i, functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -365,6 +399,7 @@ func TIntAlwaysLe(i int, temp *Temporal) (int, error) {
 
 // TIntAlwaysLt is MEOS always_lt_int_tint.
 func TIntAlwaysLt(i int, temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.AlwaysLtIntTint(i, functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -374,6 +409,7 @@ func TIntAlwaysLt(i int, temp *Temporal) (int, error) {
 
 // TIntAlwaysNe is MEOS always_ne_int_tint.
 func TIntAlwaysNe(i int, temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.AlwaysNeIntTint(i, functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -383,6 +419,7 @@ func TIntAlwaysNe(i int, temp *Temporal) (int, error) {
 
 // TIntEverEq is MEOS ever_eq_int_tint.
 func TIntEverEq(i int, temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.EverEqIntTint(i, functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -392,6 +429,7 @@ func TIntEverEq(i int, temp *Temporal) (int, error) {
 
 // TIntEverGe is MEOS ever_ge_int_tint.
 func TIntEverGe(i int, temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.EverGeIntTint(i, functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -401,6 +439,7 @@ func TIntEverGe(i int, temp *Temporal) (int, error) {
 
 // TIntEverGt is MEOS ever_gt_int_tint.
 func TIntEverGt(i int, temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.EverGtIntTint(i, functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -410,6 +449,7 @@ func TIntEverGt(i int, temp *Temporal) (int, error) {
 
 // TIntEverLe is MEOS ever_le_int_tint.
 func TIntEverLe(i int, temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.EverLeIntTint(i, functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -419,6 +459,7 @@ func TIntEverLe(i int, temp *Temporal) (int, error) {
 
 // TIntEverLt is MEOS ever_lt_int_tint.
 func TIntEverLt(i int, temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.EverLtIntTint(i, functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -428,6 +469,7 @@ func TIntEverLt(i int, temp *Temporal) (int, error) {
 
 // TIntEverNe is MEOS ever_ne_int_tint.
 func TIntEverNe(i int, temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.EverNeIntTint(i, functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -437,6 +479,7 @@ func TIntEverNe(i int, temp *Temporal) (int, error) {
 
 // TIntDiv is MEOS div_int_tint.
 func TIntDiv(i int, tnumber *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(tnumber)
 	_r0, _err := functions.DivIntTint(i, functions.TemporalFromPointer(tnumber.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -446,6 +489,7 @@ func TIntDiv(i int, tnumber *Temporal) (*Temporal, error) {
 
 // TIntSub is MEOS sub_int_tint.
 func TIntSub(i int, tnumber *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(tnumber)
 	_r0, _err := functions.SubIntTint(i, functions.TemporalFromPointer(tnumber.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -455,6 +499,7 @@ func TIntSub(i int, tnumber *Temporal) (*Temporal, error) {
 
 // op_add_tint_int is MEOS add_tint_int.
 func (x *TInt) op_add_tint_int(i int) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AddTintInt(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return nil, _err
@@ -475,6 +520,7 @@ func (x *TInt) Add(other any) (*Temporal, error) {
 
 // op_always_eq_tint_int is MEOS always_eq_tint_int.
 func (x *TInt) op_always_eq_tint_int(i int) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysEqTintInt(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return 0, _err
@@ -495,6 +541,7 @@ func (x *TInt) AlwaysEq(other any) (int, error) {
 
 // op_always_ge_tint_int is MEOS always_ge_tint_int.
 func (x *TInt) op_always_ge_tint_int(i int) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysGeTintInt(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return 0, _err
@@ -515,6 +562,7 @@ func (x *TInt) AlwaysGe(other any) (int, error) {
 
 // op_always_gt_tint_int is MEOS always_gt_tint_int.
 func (x *TInt) op_always_gt_tint_int(i int) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysGtTintInt(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return 0, _err
@@ -535,6 +583,7 @@ func (x *TInt) AlwaysGt(other any) (int, error) {
 
 // op_always_le_tint_int is MEOS always_le_tint_int.
 func (x *TInt) op_always_le_tint_int(i int) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysLeTintInt(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return 0, _err
@@ -555,6 +604,7 @@ func (x *TInt) AlwaysLe(other any) (int, error) {
 
 // op_always_lt_tint_int is MEOS always_lt_tint_int.
 func (x *TInt) op_always_lt_tint_int(i int) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysLtTintInt(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return 0, _err
@@ -575,6 +625,7 @@ func (x *TInt) AlwaysLt(other any) (int, error) {
 
 // op_always_ne_tint_int is MEOS always_ne_tint_int.
 func (x *TInt) op_always_ne_tint_int(i int) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysNeTintInt(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return 0, _err
@@ -595,6 +646,7 @@ func (x *TInt) AlwaysNe(other any) (int, error) {
 
 // op_div_tint_int is MEOS div_tint_int.
 func (x *TInt) op_div_tint_int(i int) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.DivTintInt(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return nil, _err
@@ -615,6 +667,7 @@ func (x *TInt) Div(other any) (*Temporal, error) {
 
 // op_ever_eq_tint_int is MEOS ever_eq_tint_int.
 func (x *TInt) op_ever_eq_tint_int(i int) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverEqTintInt(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return 0, _err
@@ -635,6 +688,7 @@ func (x *TInt) EverEq(other any) (int, error) {
 
 // op_ever_ge_tint_int is MEOS ever_ge_tint_int.
 func (x *TInt) op_ever_ge_tint_int(i int) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverGeTintInt(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return 0, _err
@@ -655,6 +709,7 @@ func (x *TInt) EverGe(other any) (int, error) {
 
 // op_ever_gt_tint_int is MEOS ever_gt_tint_int.
 func (x *TInt) op_ever_gt_tint_int(i int) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverGtTintInt(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return 0, _err
@@ -675,6 +730,7 @@ func (x *TInt) EverGt(other any) (int, error) {
 
 // op_ever_le_tint_int is MEOS ever_le_tint_int.
 func (x *TInt) op_ever_le_tint_int(i int) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverLeTintInt(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return 0, _err
@@ -695,6 +751,7 @@ func (x *TInt) EverLe(other any) (int, error) {
 
 // op_ever_lt_tint_int is MEOS ever_lt_tint_int.
 func (x *TInt) op_ever_lt_tint_int(i int) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverLtTintInt(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return 0, _err
@@ -715,6 +772,7 @@ func (x *TInt) EverLt(other any) (int, error) {
 
 // op_ever_ne_tint_int is MEOS ever_ne_tint_int.
 func (x *TInt) op_ever_ne_tint_int(i int) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverNeTintInt(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return 0, _err
@@ -735,6 +793,7 @@ func (x *TInt) EverNe(other any) (int, error) {
 
 // op_mul_tint_int is MEOS mul_tint_int.
 func (x *TInt) op_mul_tint_int(i int) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.MulTintInt(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return nil, _err
@@ -755,6 +814,7 @@ func (x *TInt) Mul(other any) (*Temporal, error) {
 
 // op_nad_tint_int is MEOS nad_tint_int.
 func (x *TInt) op_nad_tint_int(i int) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.NadTintInt(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return 0, _err
@@ -764,6 +824,8 @@ func (x *TInt) op_nad_tint_int(i int) (int, error) {
 
 // op_nad_tint_intspan is MEOS nad_tint_intspan.
 func (x *TInt) op_nad_tint_intspan(s *Span) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.NadTintIntspan(functions.TemporalFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -773,6 +835,8 @@ func (x *TInt) op_nad_tint_intspan(s *Span) (int, error) {
 
 // op_nad_tint_tbox is MEOS nad_tint_tbox.
 func (x *TInt) op_nad_tint_tbox(box *TBox) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box)
 	_r0, _err := functions.NadTintTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(box.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -782,6 +846,8 @@ func (x *TInt) op_nad_tint_tbox(box *TBox) (int, error) {
 
 // op_nad_tint_tint is MEOS nad_tint_tint.
 func (x *TInt) op_nad_tint_tint(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.NadTintTint(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -806,6 +872,7 @@ func (x *TInt) Nad(other any) (int, error) {
 
 // op_add_int_tint is MEOS add_int_tint.
 func (x *TInt) op_add_int_tint(i int) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AddIntTint(i, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -820,6 +887,7 @@ func (x *TInt) Radd(i int) (*Temporal, error) {
 
 // op_always_eq_int_tint is MEOS always_eq_int_tint.
 func (x *TInt) op_always_eq_int_tint(i int) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysEqIntTint(i, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -834,6 +902,7 @@ func (x *TInt) RalwaysEq(i int) (int, error) {
 
 // op_always_ge_int_tint is MEOS always_ge_int_tint.
 func (x *TInt) op_always_ge_int_tint(i int) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysGeIntTint(i, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -848,6 +917,7 @@ func (x *TInt) RalwaysGe(i int) (int, error) {
 
 // op_always_gt_int_tint is MEOS always_gt_int_tint.
 func (x *TInt) op_always_gt_int_tint(i int) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysGtIntTint(i, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -862,6 +932,7 @@ func (x *TInt) RalwaysGt(i int) (int, error) {
 
 // op_always_le_int_tint is MEOS always_le_int_tint.
 func (x *TInt) op_always_le_int_tint(i int) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysLeIntTint(i, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -876,6 +947,7 @@ func (x *TInt) RalwaysLe(i int) (int, error) {
 
 // op_always_lt_int_tint is MEOS always_lt_int_tint.
 func (x *TInt) op_always_lt_int_tint(i int) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysLtIntTint(i, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -890,6 +962,7 @@ func (x *TInt) RalwaysLt(i int) (int, error) {
 
 // op_always_ne_int_tint is MEOS always_ne_int_tint.
 func (x *TInt) op_always_ne_int_tint(i int) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysNeIntTint(i, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -904,6 +977,7 @@ func (x *TInt) RalwaysNe(i int) (int, error) {
 
 // op_div_int_tint is MEOS div_int_tint.
 func (x *TInt) op_div_int_tint(i int) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.DivIntTint(i, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -918,6 +992,7 @@ func (x *TInt) Rdiv(i int) (*Temporal, error) {
 
 // op_ever_eq_int_tint is MEOS ever_eq_int_tint.
 func (x *TInt) op_ever_eq_int_tint(i int) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverEqIntTint(i, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -932,6 +1007,7 @@ func (x *TInt) ReverEq(i int) (int, error) {
 
 // op_ever_ge_int_tint is MEOS ever_ge_int_tint.
 func (x *TInt) op_ever_ge_int_tint(i int) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverGeIntTint(i, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -946,6 +1022,7 @@ func (x *TInt) ReverGe(i int) (int, error) {
 
 // op_ever_gt_int_tint is MEOS ever_gt_int_tint.
 func (x *TInt) op_ever_gt_int_tint(i int) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverGtIntTint(i, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -960,6 +1037,7 @@ func (x *TInt) ReverGt(i int) (int, error) {
 
 // op_ever_le_int_tint is MEOS ever_le_int_tint.
 func (x *TInt) op_ever_le_int_tint(i int) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverLeIntTint(i, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -974,6 +1052,7 @@ func (x *TInt) ReverLe(i int) (int, error) {
 
 // op_ever_lt_int_tint is MEOS ever_lt_int_tint.
 func (x *TInt) op_ever_lt_int_tint(i int) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverLtIntTint(i, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -988,6 +1067,7 @@ func (x *TInt) ReverLt(i int) (int, error) {
 
 // op_ever_ne_int_tint is MEOS ever_ne_int_tint.
 func (x *TInt) op_ever_ne_int_tint(i int) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverNeIntTint(i, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -1002,6 +1082,7 @@ func (x *TInt) ReverNe(i int) (int, error) {
 
 // op_mul_int_tint is MEOS mul_int_tint.
 func (x *TInt) op_mul_int_tint(i int) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.MulIntTint(i, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -1016,6 +1097,7 @@ func (x *TInt) Rmul(i int) (*Temporal, error) {
 
 // op_sub_int_tint is MEOS sub_int_tint.
 func (x *TInt) op_sub_int_tint(i int) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.SubIntTint(i, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -1030,6 +1112,7 @@ func (x *TInt) Rsub(i int) (*Temporal, error) {
 
 // op_teq_int_tint is MEOS teq_int_tint.
 func (x *TInt) op_teq_int_tint(i int) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TeqIntTint(i, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -1044,6 +1127,7 @@ func (x *TInt) Rteq(i int) (*Temporal, error) {
 
 // op_tge_int_tint is MEOS tge_int_tint.
 func (x *TInt) op_tge_int_tint(i int) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TgeIntTint(i, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -1058,6 +1142,7 @@ func (x *TInt) Rtge(i int) (*Temporal, error) {
 
 // op_tgt_int_tint is MEOS tgt_int_tint.
 func (x *TInt) op_tgt_int_tint(i int) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TgtIntTint(i, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -1072,6 +1157,7 @@ func (x *TInt) Rtgt(i int) (*Temporal, error) {
 
 // op_tle_int_tint is MEOS tle_int_tint.
 func (x *TInt) op_tle_int_tint(i int) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TleIntTint(i, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -1086,6 +1172,7 @@ func (x *TInt) Rtle(i int) (*Temporal, error) {
 
 // op_tlt_int_tint is MEOS tlt_int_tint.
 func (x *TInt) op_tlt_int_tint(i int) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TltIntTint(i, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -1100,6 +1187,7 @@ func (x *TInt) Rtlt(i int) (*Temporal, error) {
 
 // op_tne_int_tint is MEOS tne_int_tint.
 func (x *TInt) op_tne_int_tint(i int) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TneIntTint(i, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -1114,6 +1202,7 @@ func (x *TInt) Rtne(i int) (*Temporal, error) {
 
 // op_sub_tint_int is MEOS sub_tint_int.
 func (x *TInt) op_sub_tint_int(i int) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.SubTintInt(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return nil, _err
@@ -1134,6 +1223,7 @@ func (x *TInt) Sub(other any) (*Temporal, error) {
 
 // op_tdistance_tint_int is MEOS tdistance_tint_int.
 func (x *TInt) op_tdistance_tint_int(i int) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TdistanceTintInt(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return nil, _err
@@ -1154,6 +1244,7 @@ func (x *TInt) TDistance(other any) (*Temporal, error) {
 
 // op_teq_tint_int is MEOS teq_tint_int.
 func (x *TInt) op_teq_tint_int(i int) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TeqTintInt(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return nil, _err
@@ -1174,6 +1265,7 @@ func (x *TInt) Teq(other any) (*Temporal, error) {
 
 // op_tge_tint_int is MEOS tge_tint_int.
 func (x *TInt) op_tge_tint_int(i int) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TgeTintInt(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return nil, _err
@@ -1194,6 +1286,7 @@ func (x *TInt) Tge(other any) (*Temporal, error) {
 
 // op_tgt_tint_int is MEOS tgt_tint_int.
 func (x *TInt) op_tgt_tint_int(i int) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TgtTintInt(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return nil, _err
@@ -1214,6 +1307,7 @@ func (x *TInt) Tgt(other any) (*Temporal, error) {
 
 // op_tle_tint_int is MEOS tle_tint_int.
 func (x *TInt) op_tle_tint_int(i int) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TleTintInt(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return nil, _err
@@ -1234,6 +1328,7 @@ func (x *TInt) Tle(other any) (*Temporal, error) {
 
 // op_tlt_tint_int is MEOS tlt_tint_int.
 func (x *TInt) op_tlt_tint_int(i int) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TltTintInt(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return nil, _err
@@ -1254,6 +1349,7 @@ func (x *TInt) Tlt(other any) (*Temporal, error) {
 
 // op_tne_tint_int is MEOS tne_tint_int.
 func (x *TInt) op_tne_tint_int(i int) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TneTintInt(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return nil, _err
@@ -1274,6 +1370,7 @@ func (x *TInt) Tne(other any) (*Temporal, error) {
 
 // TIntTCount is the aggregate tCount: MEOS temporal_tcount_transfn over the values, then temporal_tagg_finalfn.
 func TIntTCount(values []*TInt) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TemporalTcountTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
@@ -1291,6 +1388,7 @@ func TIntTCount(values []*TInt) (*Temporal, error) {
 
 // TIntTMinAgg is the aggregate tMinAgg: MEOS tint_tmin_transfn over the values, then temporal_tagg_finalfn.
 func TIntTMinAgg(values []*TInt) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TintTminTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
@@ -1308,6 +1406,7 @@ func TIntTMinAgg(values []*TInt) (*Temporal, error) {
 
 // TIntTMaxAgg is the aggregate tMaxAgg: MEOS tint_tmax_transfn over the values, then temporal_tagg_finalfn.
 func TIntTMaxAgg(values []*TInt) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TintTmaxTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
@@ -1325,6 +1424,7 @@ func TIntTMaxAgg(values []*TInt) (*Temporal, error) {
 
 // TIntTSum is the aggregate tSum: MEOS tint_tsum_transfn over the values, then temporal_tagg_finalfn.
 func TIntTSum(values []*TInt) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TintTsumTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
@@ -1342,6 +1442,7 @@ func TIntTSum(values []*TInt) (*Temporal, error) {
 
 // TIntTAvg is the aggregate tAvg: MEOS tnumber_tavg_transfn over the values, then tnumber_tavg_finalfn.
 func TIntTAvg(values []*TInt) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TnumberTavgTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
@@ -1359,6 +1460,7 @@ func TIntTAvg(values []*TInt) (*Temporal, error) {
 
 // TIntMergeAgg is the aggregate mergeAgg: MEOS temporal_merge_transfn over the values, then temporal_tagg_finalfn.
 func TIntMergeAgg(values []*TInt) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TemporalMergeTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
@@ -1376,6 +1478,8 @@ func TIntMergeAgg(values []*TInt) (*Temporal, error) {
 
 // TIntAppendInstantAgg is the aggregate appendInstantAgg: MEOS temporal_app_tinst_transfn over the values, then temporal_append_finalfn.
 func TIntAppendInstantAgg(values []*TInt, interp string, maxdist float64, maxt *functions.Interval) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
+	defer runtime.KeepAlive(maxt)
 	_state := &functions.Temporal{}
 	_e_interp, _err := functions.InterptypeFromString(interp)
 	if _err != nil {
@@ -1397,6 +1501,7 @@ func TIntAppendInstantAgg(values []*TInt, interp string, maxdist float64, maxt *
 
 // TIntAppendSequenceAgg is the aggregate appendSequenceAgg: MEOS temporal_app_tseq_transfn over the values, then temporal_append_finalfn.
 func TIntAppendSequenceAgg(values []*TInt) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.Temporal{}
 	for _, _v := range values {
 		_s, _err := functions.TemporalAppTseqTransfn(_state, functions.TSequenceFromPointer(_v.Pointer()))
@@ -1414,6 +1519,8 @@ func TIntAppendSequenceAgg(values []*TInt) (*Temporal, error) {
 
 // TIntWMin is the aggregate wMin: MEOS tint_wmin_transfn over the values, then temporal_tagg_finalfn.
 func TIntWMin(values []*TInt, interv *functions.Interval) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
+	defer runtime.KeepAlive(interv)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TintWminTransfn(_state, functions.TemporalFromPointer(_v.Pointer()), interv)
@@ -1431,6 +1538,8 @@ func TIntWMin(values []*TInt, interv *functions.Interval) (*Temporal, error) {
 
 // TIntWMax is the aggregate wMax: MEOS tint_wmax_transfn over the values, then temporal_tagg_finalfn.
 func TIntWMax(values []*TInt, interv *functions.Interval) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
+	defer runtime.KeepAlive(interv)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TintWmaxTransfn(_state, functions.TemporalFromPointer(_v.Pointer()), interv)
@@ -1448,6 +1557,8 @@ func TIntWMax(values []*TInt, interv *functions.Interval) (*Temporal, error) {
 
 // TIntWSum is the aggregate wSum: MEOS tint_wsum_transfn over the values, then temporal_tagg_finalfn.
 func TIntWSum(values []*TInt, interv *functions.Interval) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
+	defer runtime.KeepAlive(interv)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TintWsumTransfn(_state, functions.TemporalFromPointer(_v.Pointer()), interv)
@@ -1465,6 +1576,8 @@ func TIntWSum(values []*TInt, interv *functions.Interval) (*Temporal, error) {
 
 // TIntWCount is the aggregate wCount: MEOS temporal_wcount_transfn over the values, then temporal_tagg_finalfn.
 func TIntWCount(values []*TInt, interv *functions.Interval) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
+	defer runtime.KeepAlive(interv)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TemporalWcountTransfn(_state, functions.TemporalFromPointer(_v.Pointer()), interv)
@@ -1482,6 +1595,8 @@ func TIntWCount(values []*TInt, interv *functions.Interval) (*Temporal, error) {
 
 // TIntWAvgAgg is the aggregate wAvgAgg: MEOS tnumber_wavg_transfn over the values, then tnumber_tavg_finalfn.
 func TIntWAvgAgg(values []*TInt, interv *functions.Interval) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
+	defer runtime.KeepAlive(interv)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TnumberWavgTransfn(_state, functions.TemporalFromPointer(_v.Pointer()), interv)

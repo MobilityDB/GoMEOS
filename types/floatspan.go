@@ -5,6 +5,8 @@ package types
 import (
 	"fmt"
 
+	"runtime"
+
 	"unsafe"
 
 	"github.com/MobilityDB/GoMEOS/functions"
@@ -16,17 +18,20 @@ type FloatSpan struct {
 
 // FloatSpanFromPointer wraps a MEOS pointer, answering nil for nil so an
 // absent MEOS result stays absent rather than becoming a live handle.
+// The value answered owns p and releases it (#own): p is a value MEOS
+// allocated and nothing else frees.
 func FloatSpanFromPointer(p unsafe.Pointer) *FloatSpan {
 	if p == nil {
 		return nil
 	}
 	v := &FloatSpan{}
-	v.ptr = p
+	v.own(p, functions.Free)
 	return v
 }
 
 // Expand is MEOS floatspan_expand.
 func (x *FloatSpan) Expand(value float64) (*Span, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.FloatspanExpand(functions.SpanFromPointer(x.Pointer()), value)
 	if _err != nil {
 		return nil, _err
@@ -54,6 +59,7 @@ func FloatSpanMake(lower float64, upper float64, lower_inc bool, upper_inc bool)
 
 // ToIntspan is MEOS floatspan_to_intspan.
 func (x *FloatSpan) ToIntspan() (*Span, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.FloatspanToIntspan(functions.SpanFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -63,6 +69,7 @@ func (x *FloatSpan) ToIntspan() (*Span, error) {
 
 // ToBigintspan is MEOS floatspan_to_bigintspan.
 func (x *FloatSpan) ToBigintspan() (*Span, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.FloatspanToBigintspan(functions.SpanFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -72,6 +79,7 @@ func (x *FloatSpan) ToBigintspan() (*Span, error) {
 
 // Lower is MEOS floatspan_lower.
 func (x *FloatSpan) Lower() (float64, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.FloatspanLower(functions.SpanFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -81,6 +89,7 @@ func (x *FloatSpan) Lower() (float64, error) {
 
 // Upper is MEOS floatspan_upper.
 func (x *FloatSpan) Upper() (float64, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.FloatspanUpper(functions.SpanFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -90,6 +99,7 @@ func (x *FloatSpan) Upper() (float64, error) {
 
 // Width is MEOS floatspan_width.
 func (x *FloatSpan) Width() (float64, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.FloatspanWidth(functions.SpanFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -99,6 +109,7 @@ func (x *FloatSpan) Width() (float64, error) {
 
 // Ceil is MEOS floatspan_ceil.
 func (x *FloatSpan) Ceil() (*Span, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.FloatspanCeil(functions.SpanFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -108,6 +119,7 @@ func (x *FloatSpan) Ceil() (*Span, error) {
 
 // Degrees is MEOS floatspan_degrees.
 func (x *FloatSpan) Degrees(normalize bool) (*Span, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.FloatspanDegrees(functions.SpanFromPointer(x.Pointer()), normalize)
 	if _err != nil {
 		return nil, _err
@@ -117,6 +129,7 @@ func (x *FloatSpan) Degrees(normalize bool) (*Span, error) {
 
 // Floor is MEOS floatspan_floor.
 func (x *FloatSpan) Floor() (*Span, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.FloatspanFloor(functions.SpanFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -126,6 +139,7 @@ func (x *FloatSpan) Floor() (*Span, error) {
 
 // Radians is MEOS floatspan_radians.
 func (x *FloatSpan) Radians() (*Span, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.FloatspanRadians(functions.SpanFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -135,6 +149,7 @@ func (x *FloatSpan) Radians() (*Span, error) {
 
 // Round is MEOS floatspan_round.
 func (x *FloatSpan) Round(maxdd int) (*Span, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.FloatspanRound(functions.SpanFromPointer(x.Pointer()), maxdd)
 	if _err != nil {
 		return nil, _err
@@ -144,6 +159,7 @@ func (x *FloatSpan) Round(maxdd int) (*Span, error) {
 
 // Scale is MEOS floatspan_scale.
 func (x *FloatSpan) Scale(width float64) (*Span, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.FloatspanScale(functions.SpanFromPointer(x.Pointer()), width)
 	if _err != nil {
 		return nil, _err
@@ -153,6 +169,7 @@ func (x *FloatSpan) Scale(width float64) (*Span, error) {
 
 // ShiftScale is MEOS floatspan_shift_scale.
 func (x *FloatSpan) ShiftScale(shift float64, width float64) (*Span, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.FloatspanShiftScale(functions.SpanFromPointer(x.Pointer()), shift, width)
 	if _err != nil {
 		return nil, _err
@@ -162,6 +179,7 @@ func (x *FloatSpan) ShiftScale(shift float64, width float64) (*Span, error) {
 
 // Shift is MEOS floatspan_shift.
 func (x *FloatSpan) Shift(shift float64) (*Span, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.FloatspanShift(functions.SpanFromPointer(x.Pointer()), shift)
 	if _err != nil {
 		return nil, _err
@@ -171,6 +189,7 @@ func (x *FloatSpan) Shift(shift float64) (*Span, error) {
 
 // Bins is MEOS floatspan_bins.
 func (x *FloatSpan) Bins(vsize float64, vorigin float64, border_inc bool) ([]*Span, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.FloatspanBins(functions.SpanFromPointer(x.Pointer()), vsize, vorigin, border_inc, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -208,7 +227,7 @@ func FloatSpanFromHexWKB(hexwkb string) (*FloatSpan, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return FloatSpanFromPointer(r.Pointer()), nil
+	return Cast[FloatSpan](r), nil
 }
 
 // FloatSpanFromWKB is the portable fromWKB of MEOS span_from_wkb.
@@ -217,11 +236,12 @@ func FloatSpanFromWKB(wkb []byte) (*FloatSpan, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return FloatSpanFromPointer(r.Pointer()), nil
+	return Cast[FloatSpan](r), nil
 }
 
 // FloatSpanOverleft is MEOS overleft_float_span.
 func FloatSpanOverleft(d float64, s *Span) (bool, error) {
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.OverleftFloatSpan(d, functions.SpanFromPointer(s.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -231,6 +251,7 @@ func FloatSpanOverleft(d float64, s *Span) (bool, error) {
 
 // FloatSpanOverright is MEOS overright_float_span.
 func FloatSpanOverright(d float64, s *Span) (bool, error) {
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.OverrightFloatSpan(d, functions.SpanFromPointer(s.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -240,6 +261,7 @@ func FloatSpanOverright(d float64, s *Span) (bool, error) {
 
 // op_adjacent_span_float is MEOS adjacent_span_float.
 func (x *FloatSpan) op_adjacent_span_float(d float64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AdjacentSpanFloat(functions.SpanFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return false, _err
@@ -262,6 +284,7 @@ func (x *FloatSpan) Adjacent(other any) (bool, error) {
 
 // op_contains_span_float is MEOS contains_span_float.
 func (x *FloatSpan) op_contains_span_float(d float64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.ContainsSpanFloat(functions.SpanFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return false, _err
@@ -284,6 +307,8 @@ func (x *FloatSpan) Contains(other any) (bool, error) {
 
 // op_distance_floatspan_floatspan is MEOS distance_floatspan_floatspan.
 func (x *FloatSpan) op_distance_floatspan_floatspan(s2 *Span) (float64, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s2)
 	_r0, _err := functions.DistanceFloatspanFloatspan(functions.SpanFromPointer(x.Pointer()), functions.SpanFromPointer(s2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -293,6 +318,7 @@ func (x *FloatSpan) op_distance_floatspan_floatspan(s2 *Span) (float64, error) {
 
 // op_distance_span_float is MEOS distance_span_float.
 func (x *FloatSpan) op_distance_span_float(d float64) (float64, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.DistanceSpanFloat(functions.SpanFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return 0, _err
@@ -313,6 +339,7 @@ func (x *FloatSpan) Distance(other any) (float64, error) {
 
 // op_intersection_span_float is MEOS intersection_span_float.
 func (x *FloatSpan) op_intersection_span_float(d float64) (*Span, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.IntersectionSpanFloat(functions.SpanFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return nil, _err
@@ -327,6 +354,7 @@ func (x *FloatSpan) Intersection(d float64) (*Span, error) {
 
 // op_left_span_float is MEOS left_span_float.
 func (x *FloatSpan) op_left_span_float(d float64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.LeftSpanFloat(functions.SpanFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return false, _err
@@ -349,6 +377,7 @@ func (x *FloatSpan) Left(other any) (bool, error) {
 
 // op_minus_span_float is MEOS minus_span_float.
 func (x *FloatSpan) op_minus_span_float(d float64) (*SpanSet, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.MinusSpanFloat(functions.SpanFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return nil, _err
@@ -371,6 +400,8 @@ func (x *FloatSpan) Minus(other any) (*SpanSet, error) {
 
 // op_nad_floatspan_tbox is MEOS nad_floatspan_tbox.
 func (x *FloatSpan) op_nad_floatspan_tbox(box *TBox) (float64, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box)
 	_r0, _err := functions.NadFloatspanTBOX(functions.SpanFromPointer(x.Pointer()), functions.TBoxFromPointer(box.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -385,6 +416,7 @@ func (x *FloatSpan) Nad(box *TBox) (float64, error) {
 
 // op_overleft_span_float is MEOS overleft_span_float.
 func (x *FloatSpan) op_overleft_span_float(d float64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.OverleftSpanFloat(functions.SpanFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return false, _err
@@ -407,6 +439,7 @@ func (x *FloatSpan) Overleft(other any) (bool, error) {
 
 // op_overright_span_float is MEOS overright_span_float.
 func (x *FloatSpan) op_overright_span_float(d float64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.OverrightSpanFloat(functions.SpanFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return false, _err
@@ -429,6 +462,7 @@ func (x *FloatSpan) Overright(other any) (bool, error) {
 
 // op_adjacent_float_span is MEOS adjacent_float_span.
 func (x *FloatSpan) op_adjacent_float_span(d float64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AdjacentFloatSpan(d, functions.SpanFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -443,6 +477,7 @@ func (x *FloatSpan) Radjacent(d float64) (bool, error) {
 
 // op_contained_float_span is MEOS contained_float_span.
 func (x *FloatSpan) op_contained_float_span(d float64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.ContainedFloatSpan(d, functions.SpanFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -457,6 +492,7 @@ func (x *FloatSpan) Rcontained(d float64) (bool, error) {
 
 // op_right_span_float is MEOS right_span_float.
 func (x *FloatSpan) op_right_span_float(d float64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.RightSpanFloat(functions.SpanFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return false, _err
@@ -479,6 +515,7 @@ func (x *FloatSpan) Right(other any) (bool, error) {
 
 // op_intersection_float_span is MEOS intersection_float_span.
 func (x *FloatSpan) op_intersection_float_span(d float64) (*Span, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.IntersectionFloatSpan(d, functions.SpanFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -493,6 +530,7 @@ func (x *FloatSpan) Rintersection(d float64) (*Span, error) {
 
 // op_left_float_span is MEOS left_float_span.
 func (x *FloatSpan) op_left_float_span(d float64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.LeftFloatSpan(d, functions.SpanFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -507,6 +545,7 @@ func (x *FloatSpan) Rleft(d float64) (bool, error) {
 
 // op_minus_float_span is MEOS minus_float_span.
 func (x *FloatSpan) op_minus_float_span(d float64) (*SpanSet, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.MinusFloatSpan(d, functions.SpanFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -521,6 +560,7 @@ func (x *FloatSpan) Rminus(d float64) (*SpanSet, error) {
 
 // op_overleft_float_span is MEOS overleft_float_span.
 func (x *FloatSpan) op_overleft_float_span(d float64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.OverleftFloatSpan(d, functions.SpanFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -535,6 +575,7 @@ func (x *FloatSpan) Roverleft(d float64) (bool, error) {
 
 // op_overright_float_span is MEOS overright_float_span.
 func (x *FloatSpan) op_overright_float_span(d float64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.OverrightFloatSpan(d, functions.SpanFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -549,6 +590,7 @@ func (x *FloatSpan) Roverright(d float64) (bool, error) {
 
 // op_right_float_span is MEOS right_float_span.
 func (x *FloatSpan) op_right_float_span(d float64) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.RightFloatSpan(d, functions.SpanFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -563,6 +605,7 @@ func (x *FloatSpan) Rright(d float64) (bool, error) {
 
 // op_union_float_span is MEOS union_float_span.
 func (x *FloatSpan) op_union_float_span(d float64) (*SpanSet, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.UnionFloatSpan(d, functions.SpanFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -577,6 +620,7 @@ func (x *FloatSpan) Runion(d float64) (*SpanSet, error) {
 
 // op_union_span_float is MEOS union_span_float.
 func (x *FloatSpan) op_union_span_float(d float64) (*SpanSet, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.UnionSpanFloat(functions.SpanFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return nil, _err

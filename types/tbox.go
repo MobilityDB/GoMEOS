@@ -5,6 +5,8 @@ package types
 import (
 	"fmt"
 
+	"runtime"
+
 	"unsafe"
 
 	"github.com/MobilityDB/GoMEOS/functions"
@@ -16,17 +18,20 @@ type TBox struct {
 
 // TBoxFromPointer wraps a MEOS pointer, answering nil for nil so an
 // absent MEOS result stays absent rather than becoming a live handle.
+// The value answered owns p and releases it (#own): p is a value MEOS
+// allocated and nothing else frees.
 func TBoxFromPointer(p unsafe.Pointer) *TBox {
 	if p == nil {
 		return nil
 	}
 	v := &TBox{}
-	v.ptr = p
+	v.own(p, functions.Free)
 	return v
 }
 
 // AsHexWKB is MEOS tbox_as_hexwkb.
 func (x *TBox) AsHexWKB(variant uint8) (string, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TBOXAsHexwkb(functions.TBoxFromPointer(x.Pointer()), variant)
 	if _err != nil {
 		return "", _err
@@ -36,6 +41,7 @@ func (x *TBox) AsHexWKB(variant uint8) (string, error) {
 
 // AsWKB is MEOS tbox_as_wkb.
 func (x *TBox) AsWKB(variant uint8) ([]byte, error) {
+	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.TBOXAsWKB(functions.TBoxFromPointer(x.Pointer()), variant, unsafe.Pointer(&_size))
 	if _err != nil {
@@ -77,6 +83,7 @@ func TBoxFromText(str string) (*TBox, error) {
 
 // AsText is the portable asText of MEOS tbox_out.
 func (x *TBox) AsText(maxdd int) (string, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TBOXOut(functions.TBoxFromPointer(x.Pointer()), maxdd)
 	if _err != nil {
 		return "", _err
@@ -86,6 +93,7 @@ func (x *TBox) AsText(maxdd int) (string, error) {
 
 // Copy is MEOS tbox_copy.
 func (x *TBox) Copy() (*TBox, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TBOXCopy(functions.TBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -95,6 +103,8 @@ func (x *TBox) Copy() (*TBox, error) {
 
 // TBoxMake is MEOS tbox_make.
 func TBoxMake(s *Span, p *Span) (*TBox, error) {
+	defer runtime.KeepAlive(s)
+	defer runtime.KeepAlive(p)
 	var _p_s unsafe.Pointer
 	if s != nil {
 		_p_s = s.Pointer()
@@ -112,6 +122,7 @@ func TBoxMake(s *Span, p *Span) (*TBox, error) {
 
 // ToIntspan is MEOS tbox_to_intspan.
 func (x *TBox) ToIntspan() (*Span, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TBOXToIntspan(functions.TBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -121,6 +132,7 @@ func (x *TBox) ToIntspan() (*Span, error) {
 
 // ToBigintspan is MEOS tbox_to_bigintspan.
 func (x *TBox) ToBigintspan() (*Span, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TBOXToBigintspan(functions.TBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -130,6 +142,7 @@ func (x *TBox) ToBigintspan() (*Span, error) {
 
 // ToFloatspan is MEOS tbox_to_floatspan.
 func (x *TBox) ToFloatspan() (*Span, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TBOXToFloatspan(functions.TBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -139,6 +152,7 @@ func (x *TBox) ToFloatspan() (*Span, error) {
 
 // ToTstzspan is MEOS tbox_to_tstzspan.
 func (x *TBox) ToTstzspan() (*Span, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TBOXToTstzspan(functions.TBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -148,6 +162,7 @@ func (x *TBox) ToTstzspan() (*Span, error) {
 
 // Hash is MEOS tbox_hash.
 func (x *TBox) Hash() (uint32, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TBOXHash(functions.TBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -157,6 +172,7 @@ func (x *TBox) Hash() (uint32, error) {
 
 // HashExtended is MEOS tbox_hash_extended.
 func (x *TBox) HashExtended(seed uint64) (uint64, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TBOXHashExtended(functions.TBoxFromPointer(x.Pointer()), seed)
 	if _err != nil {
 		return 0, _err
@@ -166,6 +182,7 @@ func (x *TBox) HashExtended(seed uint64) (uint64, error) {
 
 // HasT is MEOS tbox_hast.
 func (x *TBox) HasT() (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TBOXHast(functions.TBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -175,6 +192,7 @@ func (x *TBox) HasT() (bool, error) {
 
 // HasX is MEOS tbox_hasx.
 func (x *TBox) HasX() (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TBOXHasx(functions.TBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -184,6 +202,7 @@ func (x *TBox) HasX() (bool, error) {
 
 // TMax is MEOS tbox_tmax.
 func (x *TBox) TMax() (int64, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TBOXTmax(functions.TBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, false, _err
@@ -196,6 +215,7 @@ func (x *TBox) TMax() (int64, bool, error) {
 
 // TMaxInc is MEOS tbox_tmax_inc.
 func (x *TBox) TMaxInc() (bool, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TBOXTmaxInc(functions.TBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, false, _err
@@ -208,6 +228,7 @@ func (x *TBox) TMaxInc() (bool, bool, error) {
 
 // TMin is MEOS tbox_tmin.
 func (x *TBox) TMin() (int64, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TBOXTmin(functions.TBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, false, _err
@@ -220,6 +241,7 @@ func (x *TBox) TMin() (int64, bool, error) {
 
 // TMinInc is MEOS tbox_tmin_inc.
 func (x *TBox) TMinInc() (bool, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TBOXTminInc(functions.TBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, false, _err
@@ -232,6 +254,7 @@ func (x *TBox) TMinInc() (bool, bool, error) {
 
 // XMax is MEOS tbox_xmax.
 func (x *TBox) XMax() (float64, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TBOXXmax(functions.TBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, false, _err
@@ -244,6 +267,7 @@ func (x *TBox) XMax() (float64, bool, error) {
 
 // XMaxInc is MEOS tbox_xmax_inc.
 func (x *TBox) XMaxInc() (bool, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TBOXXmaxInc(functions.TBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, false, _err
@@ -256,6 +280,7 @@ func (x *TBox) XMaxInc() (bool, bool, error) {
 
 // XMin is MEOS tbox_xmin.
 func (x *TBox) XMin() (float64, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TBOXXmin(functions.TBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, false, _err
@@ -268,6 +293,7 @@ func (x *TBox) XMin() (float64, bool, error) {
 
 // XMinInc is MEOS tbox_xmin_inc.
 func (x *TBox) XMinInc() (bool, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TBOXXminInc(functions.TBoxFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, false, _err
@@ -280,6 +306,7 @@ func (x *TBox) XMinInc() (bool, bool, error) {
 
 // ExpandFloat is MEOS tfloatbox_expand.
 func (x *TBox) ExpandFloat(d float64) (*TBox, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TfloatboxExpand(functions.TBoxFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return nil, _err
@@ -289,6 +316,7 @@ func (x *TBox) ExpandFloat(d float64) (*TBox, error) {
 
 // ExpandInt is MEOS tintbox_expand.
 func (x *TBox) ExpandInt(i int) (*TBox, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TintboxExpand(functions.TBoxFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return nil, _err
@@ -298,6 +326,8 @@ func (x *TBox) ExpandInt(i int) (*TBox, error) {
 
 // ExpandTime is MEOS tbox_expand_time.
 func (x *TBox) ExpandTime(interv *functions.Interval) (*TBox, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(interv)
 	_r0, _err := functions.TBOXExpandTime(functions.TBoxFromPointer(x.Pointer()), interv)
 	if _err != nil {
 		return nil, _err
@@ -307,6 +337,7 @@ func (x *TBox) ExpandTime(interv *functions.Interval) (*TBox, error) {
 
 // Round is MEOS tbox_round.
 func (x *TBox) Round(maxdd int) (*TBox, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TBOXRound(functions.TBoxFromPointer(x.Pointer()), maxdd)
 	if _err != nil {
 		return nil, _err
@@ -316,6 +347,7 @@ func (x *TBox) Round(maxdd int) (*TBox, error) {
 
 // ScaleValueFloat is MEOS tfloatbox_scale_value.
 func (x *TBox) ScaleValueFloat(width float64) (*TBox, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TfloatboxScaleValue(functions.TBoxFromPointer(x.Pointer()), width)
 	if _err != nil {
 		return nil, _err
@@ -325,6 +357,7 @@ func (x *TBox) ScaleValueFloat(width float64) (*TBox, error) {
 
 // ShiftScaleValueFloat is MEOS tfloatbox_shift_scale_value.
 func (x *TBox) ShiftScaleValueFloat(shift float64, width float64) (*TBox, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TfloatboxShiftScaleValue(functions.TBoxFromPointer(x.Pointer()), shift, width)
 	if _err != nil {
 		return nil, _err
@@ -334,6 +367,7 @@ func (x *TBox) ShiftScaleValueFloat(shift float64, width float64) (*TBox, error)
 
 // ShiftValueFloat is MEOS tfloatbox_shift_value.
 func (x *TBox) ShiftValueFloat(shift float64) (*TBox, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TfloatboxShiftValue(functions.TBoxFromPointer(x.Pointer()), shift)
 	if _err != nil {
 		return nil, _err
@@ -343,6 +377,7 @@ func (x *TBox) ShiftValueFloat(shift float64) (*TBox, error) {
 
 // ScaleValueInt is MEOS tintbox_scale_value.
 func (x *TBox) ScaleValueInt(width int) (*TBox, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TintboxScaleValue(functions.TBoxFromPointer(x.Pointer()), width)
 	if _err != nil {
 		return nil, _err
@@ -352,6 +387,7 @@ func (x *TBox) ScaleValueInt(width int) (*TBox, error) {
 
 // ShiftScaleValueInt is MEOS tintbox_shift_scale_value.
 func (x *TBox) ShiftScaleValueInt(shift int, width int) (*TBox, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TintboxShiftScaleValue(functions.TBoxFromPointer(x.Pointer()), shift, width)
 	if _err != nil {
 		return nil, _err
@@ -361,6 +397,7 @@ func (x *TBox) ShiftScaleValueInt(shift int, width int) (*TBox, error) {
 
 // ShiftValueInt is MEOS tintbox_shift_value.
 func (x *TBox) ShiftValueInt(shift int) (*TBox, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TintboxShiftValue(functions.TBoxFromPointer(x.Pointer()), shift)
 	if _err != nil {
 		return nil, _err
@@ -370,6 +407,8 @@ func (x *TBox) ShiftValueInt(shift int) (*TBox, error) {
 
 // ScaleTime is MEOS tbox_scale_time.
 func (x *TBox) ScaleTime(duration *functions.Interval) (*TBox, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(duration)
 	_r0, _err := functions.TBOXScaleTime(functions.TBoxFromPointer(x.Pointer()), duration)
 	if _err != nil {
 		return nil, _err
@@ -379,6 +418,9 @@ func (x *TBox) ScaleTime(duration *functions.Interval) (*TBox, error) {
 
 // ShiftScaleTime is MEOS tbox_shift_scale_time.
 func (x *TBox) ShiftScaleTime(shift *functions.Interval, duration *functions.Interval) (*TBox, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(shift)
+	defer runtime.KeepAlive(duration)
 	_r0, _err := functions.TBOXShiftScaleTime(functions.TBoxFromPointer(x.Pointer()), shift, duration)
 	if _err != nil {
 		return nil, _err
@@ -388,6 +430,8 @@ func (x *TBox) ShiftScaleTime(shift *functions.Interval, duration *functions.Int
 
 // ShiftTime is MEOS tbox_shift_time.
 func (x *TBox) ShiftTime(shift *functions.Interval) (*TBox, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(shift)
 	_r0, _err := functions.TBOXShiftTime(functions.TBoxFromPointer(x.Pointer()), shift)
 	if _err != nil {
 		return nil, _err
@@ -397,6 +441,7 @@ func (x *TBox) ShiftTime(shift *functions.Interval) (*TBox, error) {
 
 // ExpandBigint is MEOS tbigintbox_expand.
 func (x *TBox) ExpandBigint(i int64) (*TBox, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TbigintboxExpand(functions.TBoxFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return nil, _err
@@ -406,6 +451,7 @@ func (x *TBox) ExpandBigint(i int64) (*TBox, error) {
 
 // ScaleValueBigint is MEOS tbigintbox_scale_value.
 func (x *TBox) ScaleValueBigint(width int64) (*TBox, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TbigintboxScaleValue(functions.TBoxFromPointer(x.Pointer()), width)
 	if _err != nil {
 		return nil, _err
@@ -415,6 +461,7 @@ func (x *TBox) ScaleValueBigint(width int64) (*TBox, error) {
 
 // ShiftScaleValueBigint is MEOS tbigintbox_shift_scale_value.
 func (x *TBox) ShiftScaleValueBigint(shift int64, width int64) (*TBox, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TbigintboxShiftScaleValue(functions.TBoxFromPointer(x.Pointer()), shift, width)
 	if _err != nil {
 		return nil, _err
@@ -424,6 +471,7 @@ func (x *TBox) ShiftScaleValueBigint(shift int64, width int64) (*TBox, error) {
 
 // ShiftValueBigint is MEOS tbigintbox_shift_value.
 func (x *TBox) ShiftValueBigint(shift int64) (*TBox, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TbigintboxShiftValue(functions.TBoxFromPointer(x.Pointer()), shift)
 	if _err != nil {
 		return nil, _err
@@ -433,6 +481,8 @@ func (x *TBox) ShiftValueBigint(shift int64) (*TBox, error) {
 
 // Cmp is MEOS tbox_cmp.
 func (x *TBox) Cmp(box2 *TBox) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box2)
 	_r0, _err := functions.TBOXCmp(functions.TBoxFromPointer(x.Pointer()), functions.TBoxFromPointer(box2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -442,6 +492,8 @@ func (x *TBox) Cmp(box2 *TBox) (int, error) {
 
 // Eq is MEOS tbox_eq.
 func (x *TBox) Eq(box2 *TBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box2)
 	_r0, _err := functions.TBOXEq(functions.TBoxFromPointer(x.Pointer()), functions.TBoxFromPointer(box2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -451,6 +503,8 @@ func (x *TBox) Eq(box2 *TBox) (bool, error) {
 
 // Ge is MEOS tbox_ge.
 func (x *TBox) Ge(box2 *TBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box2)
 	_r0, _err := functions.TBOXGe(functions.TBoxFromPointer(x.Pointer()), functions.TBoxFromPointer(box2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -460,6 +514,8 @@ func (x *TBox) Ge(box2 *TBox) (bool, error) {
 
 // Gt is MEOS tbox_gt.
 func (x *TBox) Gt(box2 *TBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box2)
 	_r0, _err := functions.TBOXGt(functions.TBoxFromPointer(x.Pointer()), functions.TBoxFromPointer(box2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -469,6 +525,8 @@ func (x *TBox) Gt(box2 *TBox) (bool, error) {
 
 // Le is MEOS tbox_le.
 func (x *TBox) Le(box2 *TBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box2)
 	_r0, _err := functions.TBOXLe(functions.TBoxFromPointer(x.Pointer()), functions.TBoxFromPointer(box2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -478,6 +536,8 @@ func (x *TBox) Le(box2 *TBox) (bool, error) {
 
 // Lt is MEOS tbox_lt.
 func (x *TBox) Lt(box2 *TBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box2)
 	_r0, _err := functions.TBOXLt(functions.TBoxFromPointer(x.Pointer()), functions.TBoxFromPointer(box2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -487,6 +547,8 @@ func (x *TBox) Lt(box2 *TBox) (bool, error) {
 
 // Ne is MEOS tbox_ne.
 func (x *TBox) Ne(box2 *TBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box2)
 	_r0, _err := functions.TBOXNe(functions.TBoxFromPointer(x.Pointer()), functions.TBoxFromPointer(box2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -496,6 +558,7 @@ func (x *TBox) Ne(box2 *TBox) (bool, error) {
 
 // Sortkey is MEOS tbox_sortkey.
 func (x *TBox) Sortkey() ([]byte, error) {
+	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.TBOXSortkey(functions.TBoxFromPointer(x.Pointer()), unsafe.Pointer(&_size))
 	if _err != nil {
@@ -506,6 +569,8 @@ func (x *TBox) Sortkey() ([]byte, error) {
 
 // TimeTilesBigint is MEOS tbigintbox_time_tiles.
 func (x *TBox) TimeTilesBigint(duration *functions.Interval, torigin int64, border_inc bool) ([]*TBox, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(duration)
 	var _count int32
 	_r0, _err := functions.TbigintboxTimeTiles(functions.TBoxFromPointer(x.Pointer()), duration, torigin, border_inc, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -521,6 +586,7 @@ func (x *TBox) TimeTilesBigint(duration *functions.Interval, torigin int64, bord
 
 // ValueTilesBigint is MEOS tbigintbox_value_tiles.
 func (x *TBox) ValueTilesBigint(vsize int64, vorigin int64, border_inc bool) ([]*TBox, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TbigintboxValueTiles(functions.TBoxFromPointer(x.Pointer()), vsize, vorigin, border_inc, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -536,6 +602,8 @@ func (x *TBox) ValueTilesBigint(vsize int64, vorigin int64, border_inc bool) ([]
 
 // ValueTimeTilesBigint is MEOS tbigintbox_value_time_tiles.
 func (x *TBox) ValueTimeTilesBigint(vsize int64, duration *functions.Interval, vorigin int64, torigin int64, border_inc bool) ([]*TBox, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(duration)
 	var _count int32
 	_r0, _err := functions.TbigintboxValueTimeTiles(functions.TBoxFromPointer(x.Pointer()), vsize, duration, vorigin, torigin, border_inc, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -551,6 +619,7 @@ func (x *TBox) ValueTimeTilesBigint(vsize int64, duration *functions.Interval, v
 
 // TBoxGetTimeTile is MEOS tbox_get_time_tile.
 func TBoxGetTimeTile(t int64, duration *functions.Interval, torigin int64) (*TBox, error) {
+	defer runtime.KeepAlive(duration)
 	_r0, _err := functions.TBOXGetTimeTile(t, duration, torigin)
 	if _err != nil {
 		return nil, _err
@@ -569,6 +638,7 @@ func TBoxGetValueTile(value float64, vsize float64, vorigin float64) (*TBox, err
 
 // TBoxGetValueTimeTile is MEOS tbox_get_value_time_tile.
 func TBoxGetValueTimeTile(value float64, t int64, vsize float64, duration *functions.Interval, vorigin float64, torigin int64) (*TBox, error) {
+	defer runtime.KeepAlive(duration)
 	_r0, _err := functions.TBOXGetValueTimeTile(value, t, vsize, duration, vorigin, torigin)
 	if _err != nil {
 		return nil, _err
@@ -578,6 +648,8 @@ func TBoxGetValueTimeTile(value float64, t int64, vsize float64, duration *funct
 
 // TimeTiles is MEOS tbox_time_tiles.
 func (x *TBox) TimeTiles(duration *functions.Interval, torigin int64, border_inc bool) ([]*TBox, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(duration)
 	var _count int32
 	_r0, _err := functions.TBOXTimeTiles(functions.TBoxFromPointer(x.Pointer()), duration, torigin, border_inc, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -593,6 +665,8 @@ func (x *TBox) TimeTiles(duration *functions.Interval, torigin int64, border_inc
 
 // TimeTilesFloat is MEOS tfloatbox_time_tiles.
 func (x *TBox) TimeTilesFloat(duration *functions.Interval, torigin int64, border_inc bool) ([]*TBox, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(duration)
 	var _count int32
 	_r0, _err := functions.TfloatboxTimeTiles(functions.TBoxFromPointer(x.Pointer()), duration, torigin, border_inc, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -608,6 +682,7 @@ func (x *TBox) TimeTilesFloat(duration *functions.Interval, torigin int64, borde
 
 // ValueTilesFloat is MEOS tfloatbox_value_tiles.
 func (x *TBox) ValueTilesFloat(vsize float64, vorigin float64, border_inc bool) ([]*TBox, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TfloatboxValueTiles(functions.TBoxFromPointer(x.Pointer()), vsize, vorigin, border_inc, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -623,6 +698,8 @@ func (x *TBox) ValueTilesFloat(vsize float64, vorigin float64, border_inc bool) 
 
 // ValueTimeTilesFloat is MEOS tfloatbox_value_time_tiles.
 func (x *TBox) ValueTimeTilesFloat(vsize float64, duration *functions.Interval, vorigin float64, torigin int64, border_inc bool) ([]*TBox, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(duration)
 	var _count int32
 	_r0, _err := functions.TfloatboxValueTimeTiles(functions.TBoxFromPointer(x.Pointer()), vsize, duration, vorigin, torigin, border_inc, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -638,6 +715,8 @@ func (x *TBox) ValueTimeTilesFloat(vsize float64, duration *functions.Interval, 
 
 // TimeTilesInt is MEOS tintbox_time_tiles.
 func (x *TBox) TimeTilesInt(duration *functions.Interval, torigin int64, border_inc bool) ([]*TBox, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(duration)
 	var _count int32
 	_r0, _err := functions.TintboxTimeTiles(functions.TBoxFromPointer(x.Pointer()), duration, torigin, border_inc, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -653,6 +732,7 @@ func (x *TBox) TimeTilesInt(duration *functions.Interval, torigin int64, border_
 
 // ValueTilesInt is MEOS tintbox_value_tiles.
 func (x *TBox) ValueTilesInt(vsize int, vorigin int, border_inc bool) ([]*TBox, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TintboxValueTiles(functions.TBoxFromPointer(x.Pointer()), vsize, vorigin, border_inc, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -668,6 +748,8 @@ func (x *TBox) ValueTilesInt(vsize int, vorigin int, border_inc bool) ([]*TBox, 
 
 // ValueTimeTilesInt is MEOS tintbox_value_time_tiles.
 func (x *TBox) ValueTimeTilesInt(vsize int, duration *functions.Interval, vorigin int, torigin int64, border_inc bool) ([]*TBox, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(duration)
 	var _count int32
 	_r0, _err := functions.TintboxValueTimeTiles(functions.TBoxFromPointer(x.Pointer()), vsize, duration, vorigin, torigin, border_inc, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -692,6 +774,7 @@ func TBoxFromFloatTimestamptz(d float64, t int64) (*TBox, error) {
 
 // TBoxFromFloatTstzspan is MEOS float_tstzspan_to_tbox.
 func TBoxFromFloatTstzspan(d float64, s *Span) (*TBox, error) {
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.FloatTstzspanToTBOX(d, functions.SpanFromPointer(s.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -719,6 +802,7 @@ func TBoxFromBigintTimestamptz(i int64, t int64) (*TBox, error) {
 
 // TBoxFromIntTstzspan is MEOS int_tstzspan_to_tbox.
 func TBoxFromIntTstzspan(i int, s *Span) (*TBox, error) {
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.IntTstzspanToTBOX(i, functions.SpanFromPointer(s.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -728,6 +812,7 @@ func TBoxFromIntTstzspan(i int, s *Span) (*TBox, error) {
 
 // TBoxFromBigintTstzspan is MEOS bigint_tstzspan_to_tbox.
 func TBoxFromBigintTstzspan(i int64, s *Span) (*TBox, error) {
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.BigintTstzspanToTBOX(i, functions.SpanFromPointer(s.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -737,6 +822,8 @@ func TBoxFromBigintTstzspan(i int64, s *Span) (*TBox, error) {
 
 // TBoxFromNumspanTstzspan is MEOS numspan_tstzspan_to_tbox.
 func TBoxFromNumspanTstzspan(s *Span, p *Span) (*TBox, error) {
+	defer runtime.KeepAlive(s)
+	defer runtime.KeepAlive(p)
 	_r0, _err := functions.NumspanTstzspanToTBOX(functions.SpanFromPointer(s.Pointer()), functions.SpanFromPointer(p.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -746,6 +833,7 @@ func TBoxFromNumspanTstzspan(s *Span, p *Span) (*TBox, error) {
 
 // TBoxFromNumspanTimestamptz is MEOS numspan_timestamptz_to_tbox.
 func TBoxFromNumspanTimestamptz(span *Span, t int64) (*TBox, error) {
+	defer runtime.KeepAlive(span)
 	_r0, _err := functions.NumspanTimestamptzToTBOX(functions.SpanFromPointer(span.Pointer()), t)
 	if _err != nil {
 		return nil, _err
@@ -800,6 +888,8 @@ func (x *TBox) String() string {
 
 // op_after_tbox_tbox is MEOS after_tbox_tbox.
 func (x *TBox) op_after_tbox_tbox(box2 *TBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box2)
 	_r0, _err := functions.AfterTBOXTBOX(functions.TBoxFromPointer(x.Pointer()), functions.TBoxFromPointer(box2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -809,6 +899,8 @@ func (x *TBox) op_after_tbox_tbox(box2 *TBox) (bool, error) {
 
 // op_after_tbox_tstzspan is MEOS after_tbox_tstzspan.
 func (x *TBox) op_after_tbox_tstzspan(s *Span) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.AfterTBOXTstzspan(functions.TBoxFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -818,6 +910,8 @@ func (x *TBox) op_after_tbox_tstzspan(s *Span) (bool, error) {
 
 // op_after_tbox_tnumber is MEOS after_tbox_tnumber.
 func (x *TBox) op_after_tbox_tnumber(temp *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.AfterTBOXTnumber(functions.TBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -840,6 +934,8 @@ func (x *TBox) After(other any) (bool, error) {
 
 // op_always_overlaps_tbox_tnumber is MEOS always_overlaps_tbox_tnumber.
 func (x *TBox) op_always_overlaps_tbox_tnumber(temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.AlwaysOverlapsTBOXTnumber(functions.TBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -854,6 +950,8 @@ func (x *TBox) AlwaysOverlaps(temp *Temporal) (int, error) {
 
 // op_before_tbox_tbox is MEOS before_tbox_tbox.
 func (x *TBox) op_before_tbox_tbox(box2 *TBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box2)
 	_r0, _err := functions.BeforeTBOXTBOX(functions.TBoxFromPointer(x.Pointer()), functions.TBoxFromPointer(box2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -863,6 +961,8 @@ func (x *TBox) op_before_tbox_tbox(box2 *TBox) (bool, error) {
 
 // op_before_tbox_tstzspan is MEOS before_tbox_tstzspan.
 func (x *TBox) op_before_tbox_tstzspan(s *Span) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.BeforeTBOXTstzspan(functions.TBoxFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -872,6 +972,8 @@ func (x *TBox) op_before_tbox_tstzspan(s *Span) (bool, error) {
 
 // op_before_tbox_tnumber is MEOS before_tbox_tnumber.
 func (x *TBox) op_before_tbox_tnumber(temp *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.BeforeTBOXTnumber(functions.TBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -894,6 +996,8 @@ func (x *TBox) Before(other any) (bool, error) {
 
 // op_ever_overlaps_tbox_tnumber is MEOS ever_overlaps_tbox_tnumber.
 func (x *TBox) op_ever_overlaps_tbox_tnumber(temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.EverOverlapsTBOXTnumber(functions.TBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -908,6 +1012,8 @@ func (x *TBox) EverOverlaps(temp *Temporal) (int, error) {
 
 // op_intersection_tbox_tbox is MEOS intersection_tbox_tbox.
 func (x *TBox) op_intersection_tbox_tbox(box2 *TBox) (*TBox, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box2)
 	_r0, _err := functions.IntersectionTBOXTBOX(functions.TBoxFromPointer(x.Pointer()), functions.TBoxFromPointer(box2.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -922,6 +1028,8 @@ func (x *TBox) Intersection(box2 *TBox) (*TBox, error) {
 
 // op_left_tbox_tbox is MEOS left_tbox_tbox.
 func (x *TBox) op_left_tbox_tbox(box2 *TBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box2)
 	_r0, _err := functions.LeftTBOXTBOX(functions.TBoxFromPointer(x.Pointer()), functions.TBoxFromPointer(box2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -931,6 +1039,8 @@ func (x *TBox) op_left_tbox_tbox(box2 *TBox) (bool, error) {
 
 // op_left_tbox_numspan is MEOS left_tbox_numspan.
 func (x *TBox) op_left_tbox_numspan(s *Span) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.LeftTBOXNumspan(functions.TBoxFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -940,6 +1050,8 @@ func (x *TBox) op_left_tbox_numspan(s *Span) (bool, error) {
 
 // op_left_tbox_tnumber is MEOS left_tbox_tnumber.
 func (x *TBox) op_left_tbox_tnumber(temp *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.LeftTBOXTnumber(functions.TBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -962,6 +1074,8 @@ func (x *TBox) Left(other any) (bool, error) {
 
 // op_nad_tbox_tbox is MEOS nad_tbox_tbox.
 func (x *TBox) op_nad_tbox_tbox(box2 *TBox) (float64, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box2)
 	_r0, _err := functions.NadTBOXTBOX(functions.TBoxFromPointer(x.Pointer()), functions.TBoxFromPointer(box2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -976,6 +1090,8 @@ func (x *TBox) Nad(box2 *TBox) (float64, error) {
 
 // op_overafter_tbox_tbox is MEOS overafter_tbox_tbox.
 func (x *TBox) op_overafter_tbox_tbox(box2 *TBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box2)
 	_r0, _err := functions.OverafterTBOXTBOX(functions.TBoxFromPointer(x.Pointer()), functions.TBoxFromPointer(box2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -985,6 +1101,8 @@ func (x *TBox) op_overafter_tbox_tbox(box2 *TBox) (bool, error) {
 
 // op_overafter_tbox_tstzspan is MEOS overafter_tbox_tstzspan.
 func (x *TBox) op_overafter_tbox_tstzspan(s *Span) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.OverafterTBOXTstzspan(functions.TBoxFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -994,6 +1112,8 @@ func (x *TBox) op_overafter_tbox_tstzspan(s *Span) (bool, error) {
 
 // op_overafter_tbox_tnumber is MEOS overafter_tbox_tnumber.
 func (x *TBox) op_overafter_tbox_tnumber(temp *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.OverafterTBOXTnumber(functions.TBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -1016,6 +1136,8 @@ func (x *TBox) Overafter(other any) (bool, error) {
 
 // op_overbefore_tbox_tbox is MEOS overbefore_tbox_tbox.
 func (x *TBox) op_overbefore_tbox_tbox(box2 *TBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box2)
 	_r0, _err := functions.OverbeforeTBOXTBOX(functions.TBoxFromPointer(x.Pointer()), functions.TBoxFromPointer(box2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -1025,6 +1147,8 @@ func (x *TBox) op_overbefore_tbox_tbox(box2 *TBox) (bool, error) {
 
 // op_overbefore_tbox_tstzspan is MEOS overbefore_tbox_tstzspan.
 func (x *TBox) op_overbefore_tbox_tstzspan(s *Span) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.OverbeforeTBOXTstzspan(functions.TBoxFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -1034,6 +1158,8 @@ func (x *TBox) op_overbefore_tbox_tstzspan(s *Span) (bool, error) {
 
 // op_overbefore_tbox_tnumber is MEOS overbefore_tbox_tnumber.
 func (x *TBox) op_overbefore_tbox_tnumber(temp *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.OverbeforeTBOXTnumber(functions.TBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -1056,6 +1182,8 @@ func (x *TBox) Overbefore(other any) (bool, error) {
 
 // op_overleft_tbox_tbox is MEOS overleft_tbox_tbox.
 func (x *TBox) op_overleft_tbox_tbox(box2 *TBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box2)
 	_r0, _err := functions.OverleftTBOXTBOX(functions.TBoxFromPointer(x.Pointer()), functions.TBoxFromPointer(box2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -1065,6 +1193,8 @@ func (x *TBox) op_overleft_tbox_tbox(box2 *TBox) (bool, error) {
 
 // op_overleft_tbox_numspan is MEOS overleft_tbox_numspan.
 func (x *TBox) op_overleft_tbox_numspan(s *Span) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.OverleftTBOXNumspan(functions.TBoxFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -1074,6 +1204,8 @@ func (x *TBox) op_overleft_tbox_numspan(s *Span) (bool, error) {
 
 // op_overleft_tbox_tnumber is MEOS overleft_tbox_tnumber.
 func (x *TBox) op_overleft_tbox_tnumber(temp *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.OverleftTBOXTnumber(functions.TBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -1096,6 +1228,8 @@ func (x *TBox) Overleft(other any) (bool, error) {
 
 // op_overright_tbox_tbox is MEOS overright_tbox_tbox.
 func (x *TBox) op_overright_tbox_tbox(box2 *TBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box2)
 	_r0, _err := functions.OverrightTBOXTBOX(functions.TBoxFromPointer(x.Pointer()), functions.TBoxFromPointer(box2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -1105,6 +1239,8 @@ func (x *TBox) op_overright_tbox_tbox(box2 *TBox) (bool, error) {
 
 // op_overright_tbox_numspan is MEOS overright_tbox_numspan.
 func (x *TBox) op_overright_tbox_numspan(s *Span) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.OverrightTBOXNumspan(functions.TBoxFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -1114,6 +1250,8 @@ func (x *TBox) op_overright_tbox_numspan(s *Span) (bool, error) {
 
 // op_overright_tbox_tnumber is MEOS overright_tbox_tnumber.
 func (x *TBox) op_overright_tbox_tnumber(temp *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.OverrightTBOXTnumber(functions.TBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -1136,6 +1274,8 @@ func (x *TBox) Overright(other any) (bool, error) {
 
 // op_right_tbox_tbox is MEOS right_tbox_tbox.
 func (x *TBox) op_right_tbox_tbox(box2 *TBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box2)
 	_r0, _err := functions.RightTBOXTBOX(functions.TBoxFromPointer(x.Pointer()), functions.TBoxFromPointer(box2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -1145,6 +1285,8 @@ func (x *TBox) op_right_tbox_tbox(box2 *TBox) (bool, error) {
 
 // op_right_tbox_numspan is MEOS right_tbox_numspan.
 func (x *TBox) op_right_tbox_numspan(s *Span) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.RightTBOXNumspan(functions.TBoxFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -1154,6 +1296,8 @@ func (x *TBox) op_right_tbox_numspan(s *Span) (bool, error) {
 
 // op_right_tbox_tnumber is MEOS right_tbox_tnumber.
 func (x *TBox) op_right_tbox_tnumber(temp *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.RightTBOXTnumber(functions.TBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -1176,6 +1320,8 @@ func (x *TBox) Right(other any) (bool, error) {
 
 // op_union_tbox_tbox is MEOS union_tbox_tbox.
 func (x *TBox) op_union_tbox_tbox(box2 *TBox, strict bool) (*TBox, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box2)
 	_r0, _err := functions.UnionTBOXTBOX(functions.TBoxFromPointer(x.Pointer()), functions.TBoxFromPointer(box2.Pointer()), strict)
 	if _err != nil {
 		return nil, _err

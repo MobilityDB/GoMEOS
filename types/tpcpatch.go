@@ -5,6 +5,8 @@ package types
 import (
 	"fmt"
 
+	"runtime"
+
 	"unsafe"
 
 	"github.com/MobilityDB/GoMEOS/functions"
@@ -16,12 +18,14 @@ type TPCPatch struct {
 
 // TPCPatchFromPointer wraps a MEOS pointer, answering nil for nil so an
 // absent MEOS result stays absent rather than becoming a live handle.
+// The value answered owns p and releases it (#own): p is a value MEOS
+// allocated and nothing else frees.
 func TPCPatchFromPointer(p unsafe.Pointer) *TPCPatch {
 	if p == nil {
 		return nil
 	}
 	v := &TPCPatch{}
-	v.ptr = p
+	v.own(p, functions.Free)
 	return v
 }
 
@@ -45,6 +49,7 @@ func TPCPatchFromMFJSON(mfjson string) (*Temporal, error) {
 
 // ToTgeometry is MEOS tpcpatch_to_tgeometry.
 func (x *TPCPatch) ToTgeometry() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TpcpatchToTgeometry(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -54,6 +59,7 @@ func (x *TPCPatch) ToTgeometry() (*Temporal, error) {
 
 // ToTgeography is MEOS tpcpatch_to_tgeography.
 func (x *TPCPatch) ToTgeography() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TpcpatchToTgeography(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -63,6 +69,8 @@ func (x *TPCPatch) ToTgeography() (*Temporal, error) {
 
 // TPCPatchFromBaseTemp is MEOS tpcpatch_from_base_temp.
 func TPCPatchFromBaseTemp(pa *PCPatch, temp *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(pa)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.TpcpatchFromBaseTemp(functions.PcpatchFromPointer(pa.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -72,6 +80,7 @@ func TPCPatchFromBaseTemp(pa *PCPatch, temp *Temporal) (*Temporal, error) {
 
 // StartValue is MEOS tpcpatch_start_value.
 func (x *TPCPatch) StartValue() (*PCPatch, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TpcpatchStartValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -81,6 +90,7 @@ func (x *TPCPatch) StartValue() (*PCPatch, error) {
 
 // EndValue is MEOS tpcpatch_end_value.
 func (x *TPCPatch) EndValue() (*PCPatch, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TpcpatchEndValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -90,6 +100,7 @@ func (x *TPCPatch) EndValue() (*PCPatch, error) {
 
 // Value is MEOS tpcpatch_value.
 func (x *TPCPatch) Value() (*PCPatch, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TpcpatchValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -99,6 +110,7 @@ func (x *TPCPatch) Value() (*PCPatch, error) {
 
 // ValueN is MEOS tpcpatch_value_n.
 func (x *TPCPatch) ValueN(n int) (*PCPatch, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TpcpatchValueN(functions.TemporalFromPointer(x.Pointer()), n)
 	if _err != nil {
 		return nil, false, _err
@@ -111,6 +123,7 @@ func (x *TPCPatch) ValueN(n int) (*PCPatch, bool, error) {
 
 // Values is MEOS tpcpatch_values.
 func (x *TPCPatch) Values() ([]*PCPatch, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TpcpatchValues(functions.TemporalFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
@@ -126,6 +139,7 @@ func (x *TPCPatch) Values() ([]*PCPatch, error) {
 
 // Unnest is MEOS tpcpatch_unnest.
 func (x *TPCPatch) Unnest(values unsafe.Pointer) ([]*SpanSet, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TpcpatchUnnest(functions.TemporalFromPointer(x.Pointer()), values, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -141,6 +155,7 @@ func (x *TPCPatch) Unnest(values unsafe.Pointer) ([]*SpanSet, error) {
 
 // ValueAtTimestamptz is MEOS tpcpatch_value_at_timestamptz.
 func (x *TPCPatch) ValueAtTimestamptz(t int64, strict bool) (*PCPatch, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TpcpatchValueAtTimestamptz(functions.TemporalFromPointer(x.Pointer()), t, strict)
 	if _err != nil {
 		return nil, false, _err
@@ -153,6 +168,8 @@ func (x *TPCPatch) ValueAtTimestamptz(t int64, strict bool) (*PCPatch, bool, err
 
 // AtValue is MEOS tpcpatch_at_value.
 func (x *TPCPatch) AtValue(pa *PCPatch) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(pa)
 	_r0, _err := functions.TpcpatchAtValue(functions.TemporalFromPointer(x.Pointer()), functions.PcpatchFromPointer(pa.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -162,6 +179,8 @@ func (x *TPCPatch) AtValue(pa *PCPatch) (*Temporal, error) {
 
 // MinusValue is MEOS tpcpatch_minus_value.
 func (x *TPCPatch) MinusValue(pa *PCPatch) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(pa)
 	_r0, _err := functions.TpcpatchMinusValue(functions.TemporalFromPointer(x.Pointer()), functions.PcpatchFromPointer(pa.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -171,6 +190,8 @@ func (x *TPCPatch) MinusValue(pa *PCPatch) (*Temporal, error) {
 
 // AtTpcbox is MEOS tpcpatch_at_tpcbox.
 func (x *TPCPatch) AtTpcbox(box *TPCBox, border_inc bool) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box)
 	_r0, _err := functions.TpcpatchAtTpcbox(functions.TemporalFromPointer(x.Pointer()), functions.TPCBoxFromPointer(box.Pointer()), border_inc)
 	if _err != nil {
 		return nil, _err
@@ -180,6 +201,8 @@ func (x *TPCPatch) AtTpcbox(box *TPCBox, border_inc bool) (*Temporal, error) {
 
 // MinusTpcbox is MEOS tpcpatch_minus_tpcbox.
 func (x *TPCPatch) MinusTpcbox(box *TPCBox, border_inc bool) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box)
 	_r0, _err := functions.TpcpatchMinusTpcbox(functions.TemporalFromPointer(x.Pointer()), functions.TPCBoxFromPointer(box.Pointer()), border_inc)
 	if _err != nil {
 		return nil, _err
@@ -189,6 +212,8 @@ func (x *TPCPatch) MinusTpcbox(box *TPCBox, border_inc bool) (*Temporal, error) 
 
 // AtTpcboxFine is MEOS tpcpatch_at_tpcbox_fine.
 func (x *TPCPatch) AtTpcboxFine(box *TPCBox, border_inc bool) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box)
 	_r0, _err := functions.TpcpatchAtTpcboxFine(functions.TemporalFromPointer(x.Pointer()), functions.TPCBoxFromPointer(box.Pointer()), border_inc)
 	if _err != nil {
 		return nil, _err
@@ -198,6 +223,8 @@ func (x *TPCPatch) AtTpcboxFine(box *TPCBox, border_inc bool) (*Temporal, error)
 
 // MinusTpcboxFine is MEOS tpcpatch_minus_tpcbox_fine.
 func (x *TPCPatch) MinusTpcboxFine(box *TPCBox, border_inc bool) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box)
 	_r0, _err := functions.TpcpatchMinusTpcboxFine(functions.TemporalFromPointer(x.Pointer()), functions.TPCBoxFromPointer(box.Pointer()), border_inc)
 	if _err != nil {
 		return nil, _err
@@ -207,6 +234,7 @@ func (x *TPCPatch) MinusTpcboxFine(box *TPCBox, border_inc bool) (*Temporal, err
 
 // Pcid is MEOS tpcpatch_pcid.
 func (x *TPCPatch) Pcid() (uint32, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TpcpatchPcid(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -216,6 +244,7 @@ func (x *TPCPatch) Pcid() (uint32, error) {
 
 // StartNpoints is MEOS tpcpatch_start_npoints.
 func (x *TPCPatch) StartNpoints() (uint32, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TpcpatchStartNpoints(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -225,6 +254,7 @@ func (x *TPCPatch) StartNpoints() (uint32, error) {
 
 // EndNpoints is MEOS tpcpatch_end_npoints.
 func (x *TPCPatch) EndNpoints() (uint32, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TpcpatchEndNpoints(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -234,6 +264,7 @@ func (x *TPCPatch) EndNpoints() (uint32, error) {
 
 // Npoints is MEOS tpcpatch_npoints.
 func (x *TPCPatch) Npoints() (int64, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TpcpatchNpoints(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -243,6 +274,8 @@ func (x *TPCPatch) Npoints() (int64, error) {
 
 // Swath is MEOS tpcpatch_swath.
 func (x *TPCPatch) Swath(maxt *functions.Interval) (*Geo, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(maxt)
 	_r0, _err := functions.TpcpatchSwath(functions.TemporalFromPointer(x.Pointer()), maxt)
 	if _err != nil {
 		return nil, _err
@@ -256,7 +289,7 @@ func TPCPatchFromEWKB(wkb []byte) (*TPCPatch, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return TPCPatchFromPointer(r.Pointer()), nil
+	return Cast[TPCPatch](r), nil
 }
 
 // TPCPatchFromEWKT is the portable fromEWKT of MEOS tpcpatch_in.
@@ -270,7 +303,7 @@ func TPCPatchFromHexEWKB(hexwkb string) (*TPCPatch, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return TPCPatchFromPointer(r.Pointer()), nil
+	return Cast[TPCPatch](r), nil
 }
 
 // TPCPatchFromHexWKB is the portable fromHexWKB of MEOS temporal_from_hexwkb.
@@ -279,7 +312,7 @@ func TPCPatchFromHexWKB(hexwkb string) (*TPCPatch, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return TPCPatchFromPointer(r.Pointer()), nil
+	return Cast[TPCPatch](r), nil
 }
 
 // TPCPatchFromWKB is the portable fromWKB of MEOS temporal_from_wkb.
@@ -288,7 +321,7 @@ func TPCPatchFromWKB(wkb []byte) (*TPCPatch, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return TPCPatchFromPointer(r.Pointer()), nil
+	return Cast[TPCPatch](r), nil
 }
 
 // String is the text MEOS writes this value as, MEOS temporal_out.
@@ -302,6 +335,8 @@ func (x *TPCPatch) String() string {
 
 // op_always_eq_tpcpatch_pcpatch is MEOS always_eq_tpcpatch_pcpatch.
 func (x *TPCPatch) op_always_eq_tpcpatch_pcpatch(pa *PCPatch) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(pa)
 	_r0, _err := functions.AlwaysEqTpcpatchPcpatch(functions.TemporalFromPointer(x.Pointer()), functions.PcpatchFromPointer(pa.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -311,6 +346,8 @@ func (x *TPCPatch) op_always_eq_tpcpatch_pcpatch(pa *PCPatch) (int, error) {
 
 // op_always_eq_tpcpatch_tpcpatch is MEOS always_eq_tpcpatch_tpcpatch.
 func (x *TPCPatch) op_always_eq_tpcpatch_tpcpatch(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.AlwaysEqTpcpatchTpcpatch(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -331,6 +368,8 @@ func (x *TPCPatch) AlwaysEq(other any) (int, error) {
 
 // op_always_ne_tpcpatch_pcpatch is MEOS always_ne_tpcpatch_pcpatch.
 func (x *TPCPatch) op_always_ne_tpcpatch_pcpatch(pa *PCPatch) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(pa)
 	_r0, _err := functions.AlwaysNeTpcpatchPcpatch(functions.TemporalFromPointer(x.Pointer()), functions.PcpatchFromPointer(pa.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -340,6 +379,8 @@ func (x *TPCPatch) op_always_ne_tpcpatch_pcpatch(pa *PCPatch) (int, error) {
 
 // op_always_ne_tpcpatch_tpcpatch is MEOS always_ne_tpcpatch_tpcpatch.
 func (x *TPCPatch) op_always_ne_tpcpatch_tpcpatch(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.AlwaysNeTpcpatchTpcpatch(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -360,6 +401,8 @@ func (x *TPCPatch) AlwaysNe(other any) (int, error) {
 
 // op_always_overlaps_tpcpatch_tpcbox is MEOS always_overlaps_tpcpatch_tpcbox.
 func (x *TPCPatch) op_always_overlaps_tpcpatch_tpcbox(box *TPCBox) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box)
 	_r0, _err := functions.AlwaysOverlapsTpcpatchTpcbox(functions.TemporalFromPointer(x.Pointer()), functions.TPCBoxFromPointer(box.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -380,6 +423,8 @@ func (x *TPCPatch) AlwaysOverlaps(other any) (int, error) {
 
 // op_ever_eq_tpcpatch_pcpatch is MEOS ever_eq_tpcpatch_pcpatch.
 func (x *TPCPatch) op_ever_eq_tpcpatch_pcpatch(pa *PCPatch) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(pa)
 	_r0, _err := functions.EverEqTpcpatchPcpatch(functions.TemporalFromPointer(x.Pointer()), functions.PcpatchFromPointer(pa.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -389,6 +434,8 @@ func (x *TPCPatch) op_ever_eq_tpcpatch_pcpatch(pa *PCPatch) (int, error) {
 
 // op_ever_eq_tpcpatch_tpcpatch is MEOS ever_eq_tpcpatch_tpcpatch.
 func (x *TPCPatch) op_ever_eq_tpcpatch_tpcpatch(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.EverEqTpcpatchTpcpatch(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -409,6 +456,8 @@ func (x *TPCPatch) EverEq(other any) (int, error) {
 
 // op_ever_ne_tpcpatch_pcpatch is MEOS ever_ne_tpcpatch_pcpatch.
 func (x *TPCPatch) op_ever_ne_tpcpatch_pcpatch(pa *PCPatch) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(pa)
 	_r0, _err := functions.EverNeTpcpatchPcpatch(functions.TemporalFromPointer(x.Pointer()), functions.PcpatchFromPointer(pa.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -418,6 +467,8 @@ func (x *TPCPatch) op_ever_ne_tpcpatch_pcpatch(pa *PCPatch) (int, error) {
 
 // op_ever_ne_tpcpatch_tpcpatch is MEOS ever_ne_tpcpatch_tpcpatch.
 func (x *TPCPatch) op_ever_ne_tpcpatch_tpcpatch(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.EverNeTpcpatchTpcpatch(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -438,6 +489,8 @@ func (x *TPCPatch) EverNe(other any) (int, error) {
 
 // op_ever_overlaps_tpcpatch_tpcbox is MEOS ever_overlaps_tpcpatch_tpcbox.
 func (x *TPCPatch) op_ever_overlaps_tpcpatch_tpcbox(box *TPCBox) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box)
 	_r0, _err := functions.EverOverlapsTpcpatchTpcbox(functions.TemporalFromPointer(x.Pointer()), functions.TPCBoxFromPointer(box.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -458,6 +511,8 @@ func (x *TPCPatch) EverOverlaps(other any) (int, error) {
 
 // op_teq_tpcpatch_pcpatch is MEOS teq_tpcpatch_pcpatch.
 func (x *TPCPatch) op_teq_tpcpatch_pcpatch(pa *PCPatch) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(pa)
 	_r0, _err := functions.TeqTpcpatchPcpatch(functions.TemporalFromPointer(x.Pointer()), functions.PcpatchFromPointer(pa.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -478,6 +533,8 @@ func (x *TPCPatch) Teq(other any) (*Temporal, error) {
 
 // op_tne_tpcpatch_pcpatch is MEOS tne_tpcpatch_pcpatch.
 func (x *TPCPatch) op_tne_tpcpatch_pcpatch(pa *PCPatch) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(pa)
 	_r0, _err := functions.TneTpcpatchPcpatch(functions.TemporalFromPointer(x.Pointer()), functions.PcpatchFromPointer(pa.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -498,6 +555,7 @@ func (x *TPCPatch) Tne(other any) (*Temporal, error) {
 
 // TPCPatchTCount is the aggregate tCount: MEOS temporal_tcount_transfn over the values, then temporal_tagg_finalfn.
 func TPCPatchTCount(values []*TPCPatch) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TemporalTcountTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
@@ -515,6 +573,7 @@ func TPCPatchTCount(values []*TPCPatch) (*Temporal, error) {
 
 // TPCPatchTnpoints is the aggregate tnpoints: MEOS tpcpatch_tnpoints_transfn over the values, then temporal_tagg_finalfn.
 func TPCPatchTnpoints(values []*TPCPatch) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TpcpatchTnpointsTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
@@ -532,6 +591,7 @@ func TPCPatchTnpoints(values []*TPCPatch) (*Temporal, error) {
 
 // TPCPatchTdensity is the aggregate tdensity: MEOS tpcpatch_tdensity_transfn over the values, then temporal_tagg_finalfn.
 func TPCPatchTdensity(values []*TPCPatch) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TpcpatchTdensityTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
@@ -549,6 +609,8 @@ func TPCPatchTdensity(values []*TPCPatch) (*Temporal, error) {
 
 // TPCPatchWCount is the aggregate wCount: MEOS temporal_wcount_transfn over the values, then temporal_tagg_finalfn.
 func TPCPatchWCount(values []*TPCPatch, interv *functions.Interval) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
+	defer runtime.KeepAlive(interv)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TemporalWcountTransfn(_state, functions.TemporalFromPointer(_v.Pointer()), interv)
@@ -566,6 +628,7 @@ func TPCPatchWCount(values []*TPCPatch, interv *functions.Interval) (*Temporal, 
 
 // TPCPatchMergeAgg is the aggregate mergeAgg: MEOS temporal_merge_transfn over the values, then temporal_tagg_finalfn.
 func TPCPatchMergeAgg(values []*TPCPatch) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TemporalMergeTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
@@ -583,6 +646,8 @@ func TPCPatchMergeAgg(values []*TPCPatch) (*Temporal, error) {
 
 // TPCPatchAppendInstantAgg is the aggregate appendInstantAgg: MEOS temporal_app_tinst_transfn over the values, then temporal_append_finalfn.
 func TPCPatchAppendInstantAgg(values []*TPCPatch, interp string, maxdist float64, maxt *functions.Interval) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
+	defer runtime.KeepAlive(maxt)
 	_state := &functions.Temporal{}
 	_e_interp, _err := functions.InterptypeFromString(interp)
 	if _err != nil {
@@ -604,6 +669,7 @@ func TPCPatchAppendInstantAgg(values []*TPCPatch, interp string, maxdist float64
 
 // TPCPatchAppendSequenceAgg is the aggregate appendSequenceAgg: MEOS temporal_app_tseq_transfn over the values, then temporal_append_finalfn.
 func TPCPatchAppendSequenceAgg(values []*TPCPatch) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.Temporal{}
 	for _, _v := range values {
 		_s, _err := functions.TemporalAppTseqTransfn(_state, functions.TSequenceFromPointer(_v.Pointer()))

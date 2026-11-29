@@ -5,6 +5,8 @@ package types
 import (
 	"fmt"
 
+	"runtime"
+
 	"unsafe"
 
 	"github.com/MobilityDB/GoMEOS/functions"
@@ -16,17 +18,20 @@ type SpanSet struct {
 
 // SpanSetFromPointer wraps a MEOS pointer, answering nil for nil so an
 // absent MEOS result stays absent rather than becoming a live handle.
+// The value answered owns p and releases it (#own): p is a value MEOS
+// allocated and nothing else frees.
 func SpanSetFromPointer(p unsafe.Pointer) *SpanSet {
 	if p == nil {
 		return nil
 	}
 	v := &SpanSet{}
-	v.ptr = p
+	v.own(p, functions.Free)
 	return v
 }
 
 // AsHexWKB is MEOS spanset_as_hexwkb.
 func (x *SpanSet) AsHexWKB(variant uint8) (string, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.SpansetAsHexwkb(functions.SpanSetFromPointer(x.Pointer()), variant)
 	if _err != nil {
 		return "", _err
@@ -36,6 +41,7 @@ func (x *SpanSet) AsHexWKB(variant uint8) (string, error) {
 
 // AsWKB is MEOS spanset_as_wkb.
 func (x *SpanSet) AsWKB(variant uint8) ([]byte, error) {
+	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.SpansetAsWKB(functions.SpanSetFromPointer(x.Pointer()), variant, unsafe.Pointer(&_size))
 	if _err != nil {
@@ -68,6 +74,7 @@ func SpanSetFromWKB(wkb []byte) (*SpanSet, error) {
 
 // AsText is the portable asText of MEOS spanset_out.
 func (x *SpanSet) AsText(maxdd int) (string, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.SpansetOut(functions.SpanSetFromPointer(x.Pointer()), maxdd)
 	if _err != nil {
 		return "", _err
@@ -77,6 +84,7 @@ func (x *SpanSet) AsText(maxdd int) (string, error) {
 
 // Copy is MEOS spanset_copy.
 func (x *SpanSet) Copy() (*SpanSet, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.SpansetCopy(functions.SpanSetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -86,6 +94,7 @@ func (x *SpanSet) Copy() (*SpanSet, error) {
 
 // SpanSetMake is MEOS spanset_make.
 func SpanSetMake(spans *Span, count int) (*SpanSet, error) {
+	defer runtime.KeepAlive(spans)
 	_r0, _err := functions.SpansetMake(functions.SpanFromPointer(spans.Pointer()), count)
 	if _err != nil {
 		return nil, _err
@@ -95,6 +104,7 @@ func SpanSetMake(spans *Span, count int) (*SpanSet, error) {
 
 // EndSpan is MEOS spanset_end_span.
 func (x *SpanSet) EndSpan() (*Span, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.SpansetEndSpan(functions.SpanSetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -104,6 +114,7 @@ func (x *SpanSet) EndSpan() (*Span, error) {
 
 // Hash is MEOS spanset_hash.
 func (x *SpanSet) Hash() (uint32, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.SpansetHash(functions.SpanSetFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -113,6 +124,7 @@ func (x *SpanSet) Hash() (uint32, error) {
 
 // HashExtended is MEOS spanset_hash_extended.
 func (x *SpanSet) HashExtended(seed uint64) (uint64, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.SpansetHashExtended(functions.SpanSetFromPointer(x.Pointer()), seed)
 	if _err != nil {
 		return 0, _err
@@ -122,6 +134,7 @@ func (x *SpanSet) HashExtended(seed uint64) (uint64, error) {
 
 // LowerInc is MEOS spanset_lower_inc.
 func (x *SpanSet) LowerInc() (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.SpansetLowerInc(functions.SpanSetFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -131,6 +144,7 @@ func (x *SpanSet) LowerInc() (bool, error) {
 
 // MemSize is MEOS spanset_mem_size.
 func (x *SpanSet) MemSize() (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.SpansetMemSize(functions.SpanSetFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -140,6 +154,7 @@ func (x *SpanSet) MemSize() (int, error) {
 
 // NumSpans is MEOS spanset_num_spans.
 func (x *SpanSet) NumSpans() (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.SpansetNumSpans(functions.SpanSetFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -149,6 +164,7 @@ func (x *SpanSet) NumSpans() (int, error) {
 
 // Span is MEOS spanset_span.
 func (x *SpanSet) Span() (*Span, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.SpansetSpan(functions.SpanSetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -158,6 +174,7 @@ func (x *SpanSet) Span() (*Span, error) {
 
 // SpanN is MEOS spanset_span_n.
 func (x *SpanSet) SpanN(i int) (*Span, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.SpansetSpanN(functions.SpanSetFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return nil, _err
@@ -167,6 +184,7 @@ func (x *SpanSet) SpanN(i int) (*Span, error) {
 
 // Spanarr is MEOS spanset_spanarr.
 func (x *SpanSet) Spanarr() ([]*Span, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.SpansetSpanarr(functions.SpanSetFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
@@ -182,6 +200,7 @@ func (x *SpanSet) Spanarr() ([]*Span, error) {
 
 // StartSpan is MEOS spanset_start_span.
 func (x *SpanSet) StartSpan() (*Span, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.SpansetStartSpan(functions.SpanSetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -191,6 +210,7 @@ func (x *SpanSet) StartSpan() (*Span, error) {
 
 // UpperInc is MEOS spanset_upper_inc.
 func (x *SpanSet) UpperInc() (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.SpansetUpperInc(functions.SpanSetFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -200,6 +220,8 @@ func (x *SpanSet) UpperInc() (bool, error) {
 
 // Cmp is MEOS spanset_cmp.
 func (x *SpanSet) Cmp(ss2 *SpanSet) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(ss2)
 	_r0, _err := functions.SpansetCmp(functions.SpanSetFromPointer(x.Pointer()), functions.SpanSetFromPointer(ss2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -209,6 +231,8 @@ func (x *SpanSet) Cmp(ss2 *SpanSet) (int, error) {
 
 // Eq is MEOS spanset_eq.
 func (x *SpanSet) Eq(ss2 *SpanSet) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(ss2)
 	_r0, _err := functions.SpansetEq(functions.SpanSetFromPointer(x.Pointer()), functions.SpanSetFromPointer(ss2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -218,6 +242,8 @@ func (x *SpanSet) Eq(ss2 *SpanSet) (bool, error) {
 
 // Ge is MEOS spanset_ge.
 func (x *SpanSet) Ge(ss2 *SpanSet) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(ss2)
 	_r0, _err := functions.SpansetGe(functions.SpanSetFromPointer(x.Pointer()), functions.SpanSetFromPointer(ss2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -227,6 +253,8 @@ func (x *SpanSet) Ge(ss2 *SpanSet) (bool, error) {
 
 // Gt is MEOS spanset_gt.
 func (x *SpanSet) Gt(ss2 *SpanSet) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(ss2)
 	_r0, _err := functions.SpansetGt(functions.SpanSetFromPointer(x.Pointer()), functions.SpanSetFromPointer(ss2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -236,6 +264,8 @@ func (x *SpanSet) Gt(ss2 *SpanSet) (bool, error) {
 
 // Le is MEOS spanset_le.
 func (x *SpanSet) Le(ss2 *SpanSet) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(ss2)
 	_r0, _err := functions.SpansetLe(functions.SpanSetFromPointer(x.Pointer()), functions.SpanSetFromPointer(ss2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -245,6 +275,8 @@ func (x *SpanSet) Le(ss2 *SpanSet) (bool, error) {
 
 // Lt is MEOS spanset_lt.
 func (x *SpanSet) Lt(ss2 *SpanSet) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(ss2)
 	_r0, _err := functions.SpansetLt(functions.SpanSetFromPointer(x.Pointer()), functions.SpanSetFromPointer(ss2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -254,6 +286,8 @@ func (x *SpanSet) Lt(ss2 *SpanSet) (bool, error) {
 
 // Ne is MEOS spanset_ne.
 func (x *SpanSet) Ne(ss2 *SpanSet) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(ss2)
 	_r0, _err := functions.SpansetNe(functions.SpanSetFromPointer(x.Pointer()), functions.SpanSetFromPointer(ss2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -263,6 +297,7 @@ func (x *SpanSet) Ne(ss2 *SpanSet) (bool, error) {
 
 // Sortkey is MEOS spanset_sortkey.
 func (x *SpanSet) Sortkey() ([]byte, error) {
+	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.SpansetSortkey(functions.SpanSetFromPointer(x.Pointer()), unsafe.Pointer(&_size))
 	if _err != nil {
@@ -273,6 +308,7 @@ func (x *SpanSet) Sortkey() ([]byte, error) {
 
 // Spans is MEOS spanset_spans.
 func (x *SpanSet) Spans() ([]*Span, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.SpansetSpans(functions.SpanSetFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
@@ -288,6 +324,7 @@ func (x *SpanSet) Spans() ([]*Span, error) {
 
 // MergeEachNSpans is MEOS spanset_merge_each_n_spans.
 func (x *SpanSet) MergeEachNSpans(elems_per_span int) ([]*Span, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.SpansetMergeEachNSpans(functions.SpanSetFromPointer(x.Pointer()), elems_per_span, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -303,6 +340,7 @@ func (x *SpanSet) MergeEachNSpans(elems_per_span int) ([]*Span, error) {
 
 // MergeNSpans is MEOS spanset_merge_n_spans.
 func (x *SpanSet) MergeNSpans(span_count int) ([]*Span, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.SpansetMergeNSpans(functions.SpanSetFromPointer(x.Pointer()), span_count, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -318,6 +356,8 @@ func (x *SpanSet) MergeNSpans(span_count int) ([]*Span, error) {
 
 // MergeQuerySpans is MEOS spanset_merge_query_spans.
 func (x *SpanSet) MergeQuerySpans(query *Span) ([]*Span, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(query)
 	var _count int32
 	_r0, _err := functions.SpansetMergeQuerySpans(functions.SpanSetFromPointer(x.Pointer()), functions.SpanFromPointer(query.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
@@ -333,6 +373,7 @@ func (x *SpanSet) MergeQuerySpans(query *Span) ([]*Span, error) {
 
 // SplitEachNSpans is MEOS spanset_split_each_n_spans.
 func (x *SpanSet) SplitEachNSpans(elems_per_span int) ([]*Span, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.SpansetSplitEachNSpans(functions.SpanSetFromPointer(x.Pointer()), elems_per_span, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -348,6 +389,7 @@ func (x *SpanSet) SplitEachNSpans(elems_per_span int) ([]*Span, error) {
 
 // SplitNSpans is MEOS spanset_split_n_spans.
 func (x *SpanSet) SplitNSpans(span_count int) ([]*Span, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.SpansetSplitNSpans(functions.SpanSetFromPointer(x.Pointer()), span_count, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -363,6 +405,7 @@ func (x *SpanSet) SplitNSpans(span_count int) ([]*Span, error) {
 
 // ToTbox is MEOS spanset_to_tbox.
 func (x *SpanSet) ToTbox() (*TBox, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.SpansetToTBOX(functions.SpanSetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -381,6 +424,8 @@ func (x *SpanSet) String() string {
 
 // op_adjacent_spanset_span is MEOS adjacent_spanset_span.
 func (x *SpanSet) op_adjacent_spanset_span(s *Span) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.AdjacentSpansetSpan(functions.SpanSetFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -390,6 +435,8 @@ func (x *SpanSet) op_adjacent_spanset_span(s *Span) (bool, error) {
 
 // op_adjacent_spanset_spanset is MEOS adjacent_spanset_spanset.
 func (x *SpanSet) op_adjacent_spanset_spanset(ss2 *SpanSet) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(ss2)
 	_r0, _err := functions.AdjacentSpansetSpanset(functions.SpanSetFromPointer(x.Pointer()), functions.SpanSetFromPointer(ss2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -410,6 +457,8 @@ func (x *SpanSet) Adjacent(other any) (bool, error) {
 
 // op_contained_spanset_span is MEOS contained_spanset_span.
 func (x *SpanSet) op_contained_spanset_span(s *Span) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.ContainedSpansetSpan(functions.SpanSetFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -419,6 +468,8 @@ func (x *SpanSet) op_contained_spanset_span(s *Span) (bool, error) {
 
 // op_contained_spanset_spanset is MEOS contained_spanset_spanset.
 func (x *SpanSet) op_contained_spanset_spanset(ss2 *SpanSet) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(ss2)
 	_r0, _err := functions.ContainedSpansetSpanset(functions.SpanSetFromPointer(x.Pointer()), functions.SpanSetFromPointer(ss2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -439,6 +490,8 @@ func (x *SpanSet) Contained(other any) (bool, error) {
 
 // op_contains_spanset_span is MEOS contains_spanset_span.
 func (x *SpanSet) op_contains_spanset_span(s *Span) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.ContainsSpansetSpan(functions.SpanSetFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -448,6 +501,8 @@ func (x *SpanSet) op_contains_spanset_span(s *Span) (bool, error) {
 
 // op_contains_spanset_spanset is MEOS contains_spanset_spanset.
 func (x *SpanSet) op_contains_spanset_spanset(ss2 *SpanSet) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(ss2)
 	_r0, _err := functions.ContainsSpansetSpanset(functions.SpanSetFromPointer(x.Pointer()), functions.SpanSetFromPointer(ss2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -468,6 +523,8 @@ func (x *SpanSet) Contains(other any) (bool, error) {
 
 // op_intersection_spanset_span is MEOS intersection_spanset_span.
 func (x *SpanSet) op_intersection_spanset_span(s *Span) (*SpanSet, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.IntersectionSpansetSpan(functions.SpanSetFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -477,6 +534,8 @@ func (x *SpanSet) op_intersection_spanset_span(s *Span) (*SpanSet, error) {
 
 // op_intersection_spanset_spanset is MEOS intersection_spanset_spanset.
 func (x *SpanSet) op_intersection_spanset_spanset(ss2 *SpanSet) (*SpanSet, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(ss2)
 	_r0, _err := functions.IntersectionSpansetSpanset(functions.SpanSetFromPointer(x.Pointer()), functions.SpanSetFromPointer(ss2.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -497,6 +556,8 @@ func (x *SpanSet) Intersection(other any) (*SpanSet, error) {
 
 // op_left_spanset_span is MEOS left_spanset_span.
 func (x *SpanSet) op_left_spanset_span(s *Span) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.LeftSpansetSpan(functions.SpanSetFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -506,6 +567,8 @@ func (x *SpanSet) op_left_spanset_span(s *Span) (bool, error) {
 
 // op_left_spanset_spanset is MEOS left_spanset_spanset.
 func (x *SpanSet) op_left_spanset_spanset(ss2 *SpanSet) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(ss2)
 	_r0, _err := functions.LeftSpansetSpanset(functions.SpanSetFromPointer(x.Pointer()), functions.SpanSetFromPointer(ss2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -526,6 +589,8 @@ func (x *SpanSet) Left(other any) (bool, error) {
 
 // op_minus_spanset_span is MEOS minus_spanset_span.
 func (x *SpanSet) op_minus_spanset_span(s *Span) (*SpanSet, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.MinusSpansetSpan(functions.SpanSetFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -535,6 +600,8 @@ func (x *SpanSet) op_minus_spanset_span(s *Span) (*SpanSet, error) {
 
 // op_minus_spanset_spanset is MEOS minus_spanset_spanset.
 func (x *SpanSet) op_minus_spanset_spanset(ss2 *SpanSet) (*SpanSet, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(ss2)
 	_r0, _err := functions.MinusSpansetSpanset(functions.SpanSetFromPointer(x.Pointer()), functions.SpanSetFromPointer(ss2.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -555,6 +622,8 @@ func (x *SpanSet) Minus(other any) (*SpanSet, error) {
 
 // op_overlaps_spanset_span is MEOS overlaps_spanset_span.
 func (x *SpanSet) op_overlaps_spanset_span(s *Span) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.OverlapsSpansetSpan(functions.SpanSetFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -564,6 +633,8 @@ func (x *SpanSet) op_overlaps_spanset_span(s *Span) (bool, error) {
 
 // op_overlaps_spanset_spanset is MEOS overlaps_spanset_spanset.
 func (x *SpanSet) op_overlaps_spanset_spanset(ss2 *SpanSet) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(ss2)
 	_r0, _err := functions.OverlapsSpansetSpanset(functions.SpanSetFromPointer(x.Pointer()), functions.SpanSetFromPointer(ss2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -584,6 +655,8 @@ func (x *SpanSet) Overlaps(other any) (bool, error) {
 
 // op_overleft_spanset_span is MEOS overleft_spanset_span.
 func (x *SpanSet) op_overleft_spanset_span(s *Span) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.OverleftSpansetSpan(functions.SpanSetFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -593,6 +666,8 @@ func (x *SpanSet) op_overleft_spanset_span(s *Span) (bool, error) {
 
 // op_overleft_spanset_spanset is MEOS overleft_spanset_spanset.
 func (x *SpanSet) op_overleft_spanset_spanset(ss2 *SpanSet) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(ss2)
 	_r0, _err := functions.OverleftSpansetSpanset(functions.SpanSetFromPointer(x.Pointer()), functions.SpanSetFromPointer(ss2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -613,6 +688,8 @@ func (x *SpanSet) Overleft(other any) (bool, error) {
 
 // op_overright_spanset_span is MEOS overright_spanset_span.
 func (x *SpanSet) op_overright_spanset_span(s *Span) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.OverrightSpansetSpan(functions.SpanSetFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -622,6 +699,8 @@ func (x *SpanSet) op_overright_spanset_span(s *Span) (bool, error) {
 
 // op_overright_spanset_spanset is MEOS overright_spanset_spanset.
 func (x *SpanSet) op_overright_spanset_spanset(ss2 *SpanSet) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(ss2)
 	_r0, _err := functions.OverrightSpansetSpanset(functions.SpanSetFromPointer(x.Pointer()), functions.SpanSetFromPointer(ss2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -642,6 +721,8 @@ func (x *SpanSet) Overright(other any) (bool, error) {
 
 // op_right_spanset_span is MEOS right_spanset_span.
 func (x *SpanSet) op_right_spanset_span(s *Span) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.RightSpansetSpan(functions.SpanSetFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -651,6 +732,8 @@ func (x *SpanSet) op_right_spanset_span(s *Span) (bool, error) {
 
 // op_right_spanset_spanset is MEOS right_spanset_spanset.
 func (x *SpanSet) op_right_spanset_spanset(ss2 *SpanSet) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(ss2)
 	_r0, _err := functions.RightSpansetSpanset(functions.SpanSetFromPointer(x.Pointer()), functions.SpanSetFromPointer(ss2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -671,6 +754,8 @@ func (x *SpanSet) Right(other any) (bool, error) {
 
 // op_union_spanset_span is MEOS union_spanset_span.
 func (x *SpanSet) op_union_spanset_span(s *Span) (*SpanSet, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.UnionSpansetSpan(functions.SpanSetFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -680,6 +765,8 @@ func (x *SpanSet) op_union_spanset_span(s *Span) (*SpanSet, error) {
 
 // op_union_spanset_spanset is MEOS union_spanset_spanset.
 func (x *SpanSet) op_union_spanset_spanset(ss2 *SpanSet) (*SpanSet, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(ss2)
 	_r0, _err := functions.UnionSpansetSpanset(functions.SpanSetFromPointer(x.Pointer()), functions.SpanSetFromPointer(ss2.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -700,6 +787,7 @@ func (x *SpanSet) Union(other any) (*SpanSet, error) {
 
 // SpanSetSpansetUnionAgg is the aggregate spansetUnionAgg: MEOS spanset_union_transfn over the values, then spanset_union_finalfn.
 func SpanSetSpansetUnionAgg(values []*SpanSet) (*SpanSet, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.SpanSet{}
 	for _, _v := range values {
 		_s, _err := functions.SpansetUnionTransfn(_state, functions.SpanSetFromPointer(_v.Pointer()))
@@ -717,6 +805,7 @@ func SpanSetSpansetUnionAgg(values []*SpanSet) (*SpanSet, error) {
 
 // SpanSetTCount is the aggregate tCount: MEOS tstzspanset_tcount_transfn over the values, then temporal_tagg_finalfn.
 func SpanSetTCount(values []*SpanSet) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TstzspansetTcountTransfn(_state, functions.SpanSetFromPointer(_v.Pointer()))

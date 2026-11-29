@@ -40,10 +40,10 @@ func Example_tfloatAddReachesItsAncestor() {
 	plusWant, _ := types.TFloatFromText("[2.5@2024-01-01, 3.5@2024-01-02]")
 	sumWant, _ := types.TFloatFromText("[11@2024-01-01, 22@2024-01-02]")
 	plus, err := temp.Add(1.5)
-	fmt.Println(types.TFloatFromPointer(plus.Pointer()).String() == plusWant.String(), err)
+	fmt.Println(types.Cast[types.TFloat](plus).String() == plusWant.String(), err)
 	sum, err := temp.Add(&other.Temporal)
-	fmt.Println(types.TFloatFromPointer(sum.Pointer()).String() == sumWant.String(), err)
-	fmt.Println(types.TFloatFromPointer(sum.Pointer()).String() == plusWant.String())
+	fmt.Println(types.Cast[types.TFloat](sum).String() == sumWant.String(), err)
+	fmt.Println(types.Cast[types.TFloat](sum).String() == plusWant.String())
 	_, err = temp.Add(1)
 	fmt.Println(err)
 	// Output:

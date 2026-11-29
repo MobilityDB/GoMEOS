@@ -5,6 +5,8 @@ package types
 import (
 	"fmt"
 
+	"runtime"
+
 	"unsafe"
 
 	"github.com/MobilityDB/GoMEOS/functions"
@@ -16,12 +18,14 @@ type H3IndexSet struct {
 
 // H3IndexSetFromPointer wraps a MEOS pointer, answering nil for nil so an
 // absent MEOS result stays absent rather than becoming a live handle.
+// The value answered owns p and releases it (#own): p is a value MEOS
+// allocated and nothing else frees.
 func H3IndexSetFromPointer(p unsafe.Pointer) *H3IndexSet {
 	if p == nil {
 		return nil
 	}
 	v := &H3IndexSet{}
-	v.ptr = p
+	v.own(p, functions.Free)
 	return v
 }
 
@@ -45,6 +49,7 @@ func H3IndexSetMake(values unsafe.Pointer, count int) (*Set, error) {
 
 // EndValue is MEOS h3indexset_end_value.
 func (x *H3IndexSet) EndValue() (H3Index, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.H3indexsetEndValue(functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -54,6 +59,7 @@ func (x *H3IndexSet) EndValue() (H3Index, error) {
 
 // StartValue is MEOS h3indexset_start_value.
 func (x *H3IndexSet) StartValue() (H3Index, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.H3indexsetStartValue(functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -63,6 +69,7 @@ func (x *H3IndexSet) StartValue() (H3Index, error) {
 
 // ValueN is MEOS h3indexset_value_n.
 func (x *H3IndexSet) ValueN(n int) (H3Index, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.H3indexsetValueN(functions.SetFromPointer(x.Pointer()), n)
 	if _err != nil {
 		return 0, false, _err
@@ -75,6 +82,7 @@ func (x *H3IndexSet) ValueN(n int) (H3Index, bool, error) {
 
 // Values is MEOS h3indexset_values.
 func (x *H3IndexSet) Values() ([]uint64, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.H3indexsetValues(functions.SetFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
@@ -86,6 +94,7 @@ func (x *H3IndexSet) Values() ([]uint64, error) {
 
 // GridDisk is MEOS h3indexset_grid_disk.
 func (x *H3IndexSet) GridDisk(k int) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.H3indexsetGridDisk(functions.SetFromPointer(x.Pointer()), k)
 	if _err != nil {
 		return nil, _err
@@ -95,6 +104,7 @@ func (x *H3IndexSet) GridDisk(k int) (*Set, error) {
 
 // CoverCells is MEOS h3indexset_cover_cells.
 func (x *H3IndexSet) CoverCells(resolution int32) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.H3indexsetCoverCells(functions.SetFromPointer(x.Pointer()), resolution)
 	if _err != nil {
 		return nil, _err
@@ -108,7 +118,7 @@ func H3IndexSetFromEWKB(wkb []byte) (*H3IndexSet, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return H3IndexSetFromPointer(r.Pointer()), nil
+	return Cast[H3IndexSet](r), nil
 }
 
 // H3IndexSetFromEWKT is the portable fromEWKT of MEOS h3indexset_in.
@@ -122,7 +132,7 @@ func H3IndexSetFromHexEWKB(hexwkb string) (*H3IndexSet, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return H3IndexSetFromPointer(r.Pointer()), nil
+	return Cast[H3IndexSet](r), nil
 }
 
 // H3IndexSetFromHexWKB is the portable fromHexWKB of MEOS set_from_hexwkb.
@@ -131,7 +141,7 @@ func H3IndexSetFromHexWKB(hexwkb string) (*H3IndexSet, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return H3IndexSetFromPointer(r.Pointer()), nil
+	return Cast[H3IndexSet](r), nil
 }
 
 // H3IndexSetFromWKB is the portable fromWKB of MEOS set_from_wkb.
@@ -140,7 +150,7 @@ func H3IndexSetFromWKB(wkb []byte) (*H3IndexSet, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return H3IndexSetFromPointer(r.Pointer()), nil
+	return Cast[H3IndexSet](r), nil
 }
 
 // String is the text MEOS writes this value as, MEOS set_out.
@@ -154,6 +164,7 @@ func (x *H3IndexSet) String() string {
 
 // H3IndexSetMinus is MEOS minus_h3index_set.
 func H3IndexSetMinus(cell H3Index, s *Set) (*Set, error) {
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.MinusH3indexSet(functions.H3Index(cell), functions.SetFromPointer(s.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -163,6 +174,7 @@ func H3IndexSetMinus(cell H3Index, s *Set) (*Set, error) {
 
 // op_contains_set_h3index is MEOS contains_set_h3index.
 func (x *H3IndexSet) op_contains_set_h3index(cell H3Index) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.ContainsSetH3index(functions.SetFromPointer(x.Pointer()), functions.H3Index(cell))
 	if _err != nil {
 		return false, _err
@@ -183,6 +195,8 @@ func (x *H3IndexSet) Contains(other any) (bool, error) {
 
 // op_ever_eq_h3indexset_th3index is MEOS ever_eq_h3indexset_th3index.
 func (x *H3IndexSet) op_ever_eq_h3indexset_th3index(th3idx *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(th3idx)
 	_r0, _err := functions.EverEqH3indexsetTh3index(functions.SetFromPointer(x.Pointer()), functions.TemporalFromPointer(th3idx.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -197,6 +211,7 @@ func (x *H3IndexSet) EverEq(th3idx *Temporal) (int, error) {
 
 // op_intersection_set_h3index is MEOS intersection_set_h3index.
 func (x *H3IndexSet) op_intersection_set_h3index(cell H3Index) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.IntersectionSetH3index(functions.SetFromPointer(x.Pointer()), functions.H3Index(cell))
 	if _err != nil {
 		return nil, _err
@@ -217,6 +232,7 @@ func (x *H3IndexSet) Intersection(other any) (*Set, error) {
 
 // op_minus_set_h3index is MEOS minus_set_h3index.
 func (x *H3IndexSet) op_minus_set_h3index(cell H3Index) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.MinusSetH3index(functions.SetFromPointer(x.Pointer()), functions.H3Index(cell))
 	if _err != nil {
 		return nil, _err
@@ -237,6 +253,7 @@ func (x *H3IndexSet) Minus(other any) (*Set, error) {
 
 // op_contained_h3index_set is MEOS contained_h3index_set.
 func (x *H3IndexSet) op_contained_h3index_set(cell H3Index) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.ContainedH3indexSet(functions.H3Index(cell), functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -251,6 +268,7 @@ func (x *H3IndexSet) Rcontained(cell H3Index) (bool, error) {
 
 // op_intersection_h3index_set is MEOS intersection_h3index_set.
 func (x *H3IndexSet) op_intersection_h3index_set(cell H3Index) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.IntersectionH3indexSet(functions.H3Index(cell), functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -265,6 +283,7 @@ func (x *H3IndexSet) Rintersection(cell H3Index) (*Set, error) {
 
 // op_minus_h3index_set is MEOS minus_h3index_set.
 func (x *H3IndexSet) op_minus_h3index_set(cell H3Index) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.MinusH3indexSet(functions.H3Index(cell), functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -279,6 +298,7 @@ func (x *H3IndexSet) Rminus(cell H3Index) (*Set, error) {
 
 // op_union_h3index_set is MEOS union_h3index_set.
 func (x *H3IndexSet) op_union_h3index_set(cell H3Index) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.UnionH3indexSet(functions.H3Index(cell), functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -293,6 +313,7 @@ func (x *H3IndexSet) Runion(cell H3Index) (*Set, error) {
 
 // op_union_set_h3index is MEOS union_set_h3index.
 func (x *H3IndexSet) op_union_set_h3index(cell H3Index) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.UnionSetH3index(functions.SetFromPointer(x.Pointer()), functions.H3Index(cell))
 	if _err != nil {
 		return nil, _err

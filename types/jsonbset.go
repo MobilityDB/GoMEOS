@@ -5,6 +5,8 @@ package types
 import (
 	"fmt"
 
+	"runtime"
+
 	"unsafe"
 
 	"github.com/MobilityDB/GoMEOS/functions"
@@ -16,12 +18,14 @@ type JsonbSet struct {
 
 // JsonbSetFromPointer wraps a MEOS pointer, answering nil for nil so an
 // absent MEOS result stays absent rather than becoming a live handle.
+// The value answered owns p and releases it (#own): p is a value MEOS
+// allocated and nothing else frees.
 func JsonbSetFromPointer(p unsafe.Pointer) *JsonbSet {
 	if p == nil {
 		return nil
 	}
 	v := &JsonbSet{}
-	v.ptr = p
+	v.own(p, functions.Free)
 	return v
 }
 
@@ -36,6 +40,7 @@ func JsonbSetFromText(str string) (*JsonbSet, error) {
 
 // JsonbSetMake is MEOS jsonbset_make.
 func JsonbSetMake(values []*Jsonb) (*Set, error) {
+	defer runtime.KeepAlive(values)
 	_ptrs_values := make([]unsafe.Pointer, len(values))
 	for _i, _v := range values {
 		_ptrs_values[_i] = _v.Pointer()
@@ -53,6 +58,7 @@ func JsonbSetMake(values []*Jsonb) (*Set, error) {
 
 // ToTextset is MEOS jsonbset_to_textset.
 func (x *JsonbSet) ToTextset() (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.JsonbsetToTextset(functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -62,6 +68,7 @@ func (x *JsonbSet) ToTextset() (*Set, error) {
 
 // EndValue is MEOS jsonbset_end_value.
 func (x *JsonbSet) EndValue() (*Jsonb, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.JsonbsetEndValue(functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -71,6 +78,7 @@ func (x *JsonbSet) EndValue() (*Jsonb, error) {
 
 // StartValue is MEOS jsonbset_start_value.
 func (x *JsonbSet) StartValue() (*Jsonb, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.JsonbsetStartValue(functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -80,6 +88,7 @@ func (x *JsonbSet) StartValue() (*Jsonb, error) {
 
 // ValueN is MEOS jsonbset_value_n.
 func (x *JsonbSet) ValueN(n int) (*Jsonb, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.JsonbsetValueN(functions.SetFromPointer(x.Pointer()), n)
 	if _err != nil {
 		return nil, false, _err
@@ -92,6 +101,7 @@ func (x *JsonbSet) ValueN(n int) (*Jsonb, bool, error) {
 
 // Values is MEOS jsonbset_values.
 func (x *JsonbSet) Values() ([]*Jsonb, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.JsonbsetValues(functions.SetFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
@@ -107,6 +117,7 @@ func (x *JsonbSet) Values() ([]*Jsonb, error) {
 
 // ArrayLength is MEOS jsonbset_array_length.
 func (x *JsonbSet) ArrayLength() (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.JsonbsetArrayLength(functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -116,6 +127,7 @@ func (x *JsonbSet) ArrayLength() (*Set, error) {
 
 // ObjectField is MEOS jsonbset_object_field.
 func (x *JsonbSet) ObjectField(key string, null_handle string) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_e_null_handle, _err := functions.NullhandletypeFromString(null_handle)
 	if _err != nil {
 		return nil, _err
@@ -129,6 +141,7 @@ func (x *JsonbSet) ObjectField(key string, null_handle string) (*Set, error) {
 
 // ObjectFieldText is MEOS jsonbset_object_field_text.
 func (x *JsonbSet) ObjectFieldText(key string, null_handle string) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_e_null_handle, _err := functions.NullhandletypeFromString(null_handle)
 	if _err != nil {
 		return nil, _err
@@ -142,6 +155,7 @@ func (x *JsonbSet) ObjectFieldText(key string, null_handle string) (*Set, error)
 
 // ArrayElement is MEOS jsonbset_array_element.
 func (x *JsonbSet) ArrayElement(idx int, null_handle string) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_e_null_handle, _err := functions.NullhandletypeFromString(null_handle)
 	if _err != nil {
 		return nil, _err
@@ -155,6 +169,7 @@ func (x *JsonbSet) ArrayElement(idx int, null_handle string) (*Set, error) {
 
 // ArrayElementText is MEOS jsonbset_array_element_text.
 func (x *JsonbSet) ArrayElementText(idx int, null_handle string) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_e_null_handle, _err := functions.NullhandletypeFromString(null_handle)
 	if _err != nil {
 		return nil, _err
@@ -168,6 +183,7 @@ func (x *JsonbSet) ArrayElementText(idx int, null_handle string) (*Set, error) {
 
 // DeleteIndex is MEOS jsonbset_delete_index.
 func (x *JsonbSet) DeleteIndex(idx int) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.JsonbsetDeleteIndex(functions.SetFromPointer(x.Pointer()), idx)
 	if _err != nil {
 		return nil, _err
@@ -177,6 +193,7 @@ func (x *JsonbSet) DeleteIndex(idx int) (*Set, error) {
 
 // Delete is MEOS jsonbset_delete.
 func (x *JsonbSet) Delete(key string) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.JsonbsetDelete(functions.SetFromPointer(x.Pointer()), key)
 	if _err != nil {
 		return nil, _err
@@ -186,6 +203,8 @@ func (x *JsonbSet) Delete(key string) (*Set, error) {
 
 // DeleteArray is MEOS jsonbset_delete_array.
 func (x *JsonbSet) DeleteArray(keys []*Text) (*Set, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(keys)
 	_ptrs_keys := make([]unsafe.Pointer, len(keys))
 	for _i, _v := range keys {
 		_ptrs_keys[_i] = _v.Pointer()
@@ -203,6 +222,7 @@ func (x *JsonbSet) DeleteArray(keys []*Text) (*Set, error) {
 
 // Exists is MEOS jsonbset_exists.
 func (x *JsonbSet) Exists(key string) ([]bool, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.JsonbsetExists(functions.SetFromPointer(x.Pointer()), key, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -214,6 +234,8 @@ func (x *JsonbSet) Exists(key string) ([]bool, error) {
 
 // ExistsArray is MEOS jsonbset_exists_array.
 func (x *JsonbSet) ExistsArray(keys []*Text, any bool) ([]bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(keys)
 	_ptrs_keys := make([]unsafe.Pointer, len(keys))
 	for _i, _v := range keys {
 		_ptrs_keys[_i] = _v.Pointer()
@@ -233,6 +255,9 @@ func (x *JsonbSet) ExistsArray(keys []*Text, any bool) ([]bool, error) {
 
 // JsonbsetSet is MEOS jsonbset_set.
 func (x *JsonbSet) JsonbsetSet(keys []*Text, newjb *Jsonb, create bool) (*Set, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(keys)
+	defer runtime.KeepAlive(newjb)
 	_ptrs_keys := make([]unsafe.Pointer, len(keys))
 	for _i, _v := range keys {
 		_ptrs_keys[_i] = _v.Pointer()
@@ -250,6 +275,9 @@ func (x *JsonbSet) JsonbsetSet(keys []*Text, newjb *Jsonb, create bool) (*Set, e
 
 // SetLax is MEOS jsonbset_set_lax.
 func (x *JsonbSet) SetLax(keys []*Text, newjb *Jsonb, create bool, null_handle string) (*Set, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(keys)
+	defer runtime.KeepAlive(newjb)
 	_ptrs_keys := make([]unsafe.Pointer, len(keys))
 	for _i, _v := range keys {
 		_ptrs_keys[_i] = _v.Pointer()
@@ -271,6 +299,7 @@ func (x *JsonbSet) SetLax(keys []*Text, newjb *Jsonb, create bool, null_handle s
 
 // ToAlphanumset is MEOS jsonbset_to_alphanumset.
 func (x *JsonbSet) ToAlphanumset(key string, settype string, null_handle string) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_e_settype, _err := functions.MeostypeFromString(settype)
 	if _err != nil {
 		return nil, _err
@@ -288,6 +317,7 @@ func (x *JsonbSet) ToAlphanumset(key string, settype string, null_handle string)
 
 // ToIntset is MEOS jsonbset_to_intset.
 func (x *JsonbSet) ToIntset(key string, null_handle string) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_e_null_handle, _err := functions.NullhandletypeFromString(null_handle)
 	if _err != nil {
 		return nil, _err
@@ -301,6 +331,7 @@ func (x *JsonbSet) ToIntset(key string, null_handle string) (*Set, error) {
 
 // ToBigintset is MEOS jsonbset_to_bigintset.
 func (x *JsonbSet) ToBigintset(key string, null_handle string) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_e_null_handle, _err := functions.NullhandletypeFromString(null_handle)
 	if _err != nil {
 		return nil, _err
@@ -314,6 +345,7 @@ func (x *JsonbSet) ToBigintset(key string, null_handle string) (*Set, error) {
 
 // ToFloatset is MEOS jsonbset_to_floatset.
 func (x *JsonbSet) ToFloatset(key string, null_handle string) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_e_null_handle, _err := functions.NullhandletypeFromString(null_handle)
 	if _err != nil {
 		return nil, _err
@@ -327,6 +359,7 @@ func (x *JsonbSet) ToFloatset(key string, null_handle string) (*Set, error) {
 
 // ToTextsetKey is MEOS jsonbset_to_textset_key.
 func (x *JsonbSet) ToTextsetKey(key string, null_handle string) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_e_null_handle, _err := functions.NullhandletypeFromString(null_handle)
 	if _err != nil {
 		return nil, _err
@@ -340,6 +373,7 @@ func (x *JsonbSet) ToTextsetKey(key string, null_handle string) (*Set, error) {
 
 // StripNulls is MEOS jsonbset_strip_nulls.
 func (x *JsonbSet) StripNulls(strip_in_arrays bool) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.JsonbsetStripNulls(functions.SetFromPointer(x.Pointer()), strip_in_arrays)
 	if _err != nil {
 		return nil, _err
@@ -349,6 +383,7 @@ func (x *JsonbSet) StripNulls(strip_in_arrays bool) (*Set, error) {
 
 // Pretty is MEOS jsonbset_pretty.
 func (x *JsonbSet) Pretty() (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.JsonbsetPretty(functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -358,6 +393,8 @@ func (x *JsonbSet) Pretty() (*Set, error) {
 
 // DeletePath is MEOS jsonbset_delete_path.
 func (x *JsonbSet) DeletePath(path_elems []*Text) (*Set, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(path_elems)
 	_ptrs_path_elems := make([]unsafe.Pointer, len(path_elems))
 	for _i, _v := range path_elems {
 		_ptrs_path_elems[_i] = _v.Pointer()
@@ -375,6 +412,8 @@ func (x *JsonbSet) DeletePath(path_elems []*Text) (*Set, error) {
 
 // ExtractPath is MEOS jsonbset_extract_path.
 func (x *JsonbSet) ExtractPath(path_elems []*Text, null_handle string) (*Set, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(path_elems)
 	_ptrs_path_elems := make([]unsafe.Pointer, len(path_elems))
 	for _i, _v := range path_elems {
 		_ptrs_path_elems[_i] = _v.Pointer()
@@ -396,6 +435,8 @@ func (x *JsonbSet) ExtractPath(path_elems []*Text, null_handle string) (*Set, er
 
 // ExtractPathText is MEOS jsonbset_extract_path_text.
 func (x *JsonbSet) ExtractPathText(path_elems []*Text, null_handle string) (*Set, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(path_elems)
 	_ptrs_path_elems := make([]unsafe.Pointer, len(path_elems))
 	for _i, _v := range path_elems {
 		_ptrs_path_elems[_i] = _v.Pointer()
@@ -417,6 +458,9 @@ func (x *JsonbSet) ExtractPathText(path_elems []*Text, null_handle string) (*Set
 
 // Insert is MEOS jsonbset_insert.
 func (x *JsonbSet) Insert(path_elems []*Text, newjb *Jsonb, after bool) (*Set, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(path_elems)
+	defer runtime.KeepAlive(newjb)
 	_ptrs_path_elems := make([]unsafe.Pointer, len(path_elems))
 	for _i, _v := range path_elems {
 		_ptrs_path_elems[_i] = _v.Pointer()
@@ -434,6 +478,9 @@ func (x *JsonbSet) Insert(path_elems []*Text, newjb *Jsonb, after bool) (*Set, e
 
 // PathExists is MEOS jsonbset_path_exists.
 func (x *JsonbSet) PathExists(jp *JsonPath, vars *Jsonb, silent bool, tz bool) ([]bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(jp)
+	defer runtime.KeepAlive(vars)
 	var _count int32
 	_r0, _err := functions.JsonbsetPathExists(functions.SetFromPointer(x.Pointer()), functions.JsonPathFromPointer(jp.Pointer()), functions.JsonbFromPointer(vars.Pointer()), silent, tz, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -445,6 +492,9 @@ func (x *JsonbSet) PathExists(jp *JsonPath, vars *Jsonb, silent bool, tz bool) (
 
 // PathMatch is MEOS jsonbset_path_match.
 func (x *JsonbSet) PathMatch(jp *JsonPath, vars *Jsonb, silent bool, tz bool) ([]bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(jp)
+	defer runtime.KeepAlive(vars)
 	var _count int32
 	_r0, _err := functions.JsonbsetPathMatch(functions.SetFromPointer(x.Pointer()), functions.JsonPathFromPointer(jp.Pointer()), functions.JsonbFromPointer(vars.Pointer()), silent, tz, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -456,6 +506,9 @@ func (x *JsonbSet) PathMatch(jp *JsonPath, vars *Jsonb, silent bool, tz bool) ([
 
 // PathQueryArray is MEOS jsonbset_path_query_array.
 func (x *JsonbSet) PathQueryArray(jp *JsonPath, vars *Jsonb, silent bool, tz bool) (*Set, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(jp)
+	defer runtime.KeepAlive(vars)
 	_r0, _err := functions.JsonbsetPathQueryArray(functions.SetFromPointer(x.Pointer()), functions.JsonPathFromPointer(jp.Pointer()), functions.JsonbFromPointer(vars.Pointer()), silent, tz)
 	if _err != nil {
 		return nil, _err
@@ -465,6 +518,9 @@ func (x *JsonbSet) PathQueryArray(jp *JsonPath, vars *Jsonb, silent bool, tz boo
 
 // PathQueryFirst is MEOS jsonbset_path_query_first.
 func (x *JsonbSet) PathQueryFirst(jp *JsonPath, vars *Jsonb, silent bool, tz bool) (*Set, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(jp)
+	defer runtime.KeepAlive(vars)
 	_r0, _err := functions.JsonbsetPathQueryFirst(functions.SetFromPointer(x.Pointer()), functions.JsonPathFromPointer(jp.Pointer()), functions.JsonbFromPointer(vars.Pointer()), silent, tz)
 	if _err != nil {
 		return nil, _err
@@ -478,7 +534,7 @@ func JsonbSetFromHexWKB(hexwkb string) (*JsonbSet, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return JsonbSetFromPointer(r.Pointer()), nil
+	return Cast[JsonbSet](r), nil
 }
 
 // JsonbSetFromWKB is the portable fromWKB of MEOS set_from_wkb.
@@ -487,7 +543,7 @@ func JsonbSetFromWKB(wkb []byte) (*JsonbSet, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return JsonbSetFromPointer(r.Pointer()), nil
+	return Cast[JsonbSet](r), nil
 }
 
 // String is the text MEOS writes this value as, MEOS set_out.
@@ -501,6 +557,8 @@ func (x *JsonbSet) String() string {
 
 // op_concat_jsonbset_jsonb is MEOS concat_jsonbset_jsonb.
 func (x *JsonbSet) op_concat_jsonbset_jsonb(jb *Jsonb) (*Set, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(jb)
 	_r0, _err := functions.ConcatJsonbsetJsonb(functions.SetFromPointer(x.Pointer()), functions.JsonbFromPointer(jb.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -515,6 +573,8 @@ func (x *JsonbSet) Concat(jb *Jsonb) (*Set, error) {
 
 // op_contains_set_jsonb is MEOS contains_set_jsonb.
 func (x *JsonbSet) op_contains_set_jsonb(jb *Jsonb) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(jb)
 	_r0, _err := functions.ContainsSetJsonb(functions.SetFromPointer(x.Pointer()), functions.JsonbFromPointer(jb.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -535,6 +595,8 @@ func (x *JsonbSet) Contains(other any) (bool, error) {
 
 // op_intersection_set_jsonb is MEOS intersection_set_jsonb.
 func (x *JsonbSet) op_intersection_set_jsonb(jb *Jsonb) (*Set, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(jb)
 	_r0, _err := functions.IntersectionSetJsonb(functions.SetFromPointer(x.Pointer()), functions.JsonbFromPointer(jb.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -555,6 +617,8 @@ func (x *JsonbSet) Intersection(other any) (*Set, error) {
 
 // op_minus_set_jsonb is MEOS minus_set_jsonb.
 func (x *JsonbSet) op_minus_set_jsonb(jb *Jsonb) (*Set, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(jb)
 	_r0, _err := functions.MinusSetJsonb(functions.SetFromPointer(x.Pointer()), functions.JsonbFromPointer(jb.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -575,6 +639,8 @@ func (x *JsonbSet) Minus(other any) (*Set, error) {
 
 // op_union_set_jsonb is MEOS union_set_jsonb.
 func (x *JsonbSet) op_union_set_jsonb(jb *Jsonb) (*Set, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(jb)
 	_r0, _err := functions.UnionSetJsonb(functions.SetFromPointer(x.Pointer()), functions.JsonbFromPointer(jb.Pointer()))
 	if _err != nil {
 		return nil, _err

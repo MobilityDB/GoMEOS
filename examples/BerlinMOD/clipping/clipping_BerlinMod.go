@@ -335,6 +335,6 @@ func main() {
 // spatial reference system (on the spheroid for a geography), or 0 when MEOS
 // answers an error
 func length(t *types.Temporal) float64 {
-	d, _ := types.TGeomPointFromPointer(t.Pointer()).Length(true)
+	d, _ := types.Cast[types.TGeomPoint](t).Length(true)
 	return d
 }

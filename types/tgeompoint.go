@@ -5,6 +5,8 @@ package types
 import (
 	"fmt"
 
+	"runtime"
+
 	"unsafe"
 
 	"github.com/MobilityDB/GoMEOS/functions"
@@ -16,12 +18,14 @@ type TGeomPoint struct {
 
 // TGeomPointFromPointer wraps a MEOS pointer, answering nil for nil so an
 // absent MEOS result stays absent rather than becoming a live handle.
+// The value answered owns p and releases it (#own): p is a value MEOS
+// allocated and nothing else frees.
 func TGeomPointFromPointer(p unsafe.Pointer) *TGeomPoint {
 	if p == nil {
 		return nil
 	}
 	v := &TGeomPoint{}
-	v.ptr = p
+	v.own(p, functions.Free)
 	return v
 }
 
@@ -45,6 +49,7 @@ func TGeomPointFromText(str string) (*TGeomPoint, error) {
 
 // ToTgeogpoint is MEOS tgeompoint_to_tgeogpoint.
 func (x *TGeomPoint) ToTgeogpoint() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TgeompointToTgeogpoint(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -54,6 +59,7 @@ func (x *TGeomPoint) ToTgeogpoint() (*Temporal, error) {
 
 // ToTgeometry is MEOS tgeompoint_to_tgeometry.
 func (x *TGeomPoint) ToTgeometry() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TgeompointToTgeometry(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -63,6 +69,7 @@ func (x *TGeomPoint) ToTgeometry() (*Temporal, error) {
 
 // ToTh3index is MEOS tgeompoint_to_th3index.
 func (x *TGeomPoint) ToTh3index(resolution int32, border_inc bool) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TgeompointToTh3index(functions.TemporalFromPointer(x.Pointer()), resolution, border_inc)
 	if _err != nil {
 		return nil, _err
@@ -72,6 +79,7 @@ func (x *TGeomPoint) ToTh3index(resolution int32, border_inc bool) (*Temporal, e
 
 // H3indexSplit is MEOS tgeompoint_h3index_split.
 func (x *TGeomPoint) H3indexSplit(resolution int32, border_inc bool, cells unsafe.Pointer) ([]*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TgeompointH3indexSplit(functions.TemporalFromPointer(x.Pointer()), resolution, border_inc, cells, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -87,6 +95,7 @@ func (x *TGeomPoint) H3indexSplit(resolution int32, border_inc bool, cells unsaf
 
 // ToTnpoint is MEOS tgeompoint_to_tnpoint.
 func (x *TGeomPoint) ToTnpoint() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TgeompointToTnpoint(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -96,6 +105,7 @@ func (x *TGeomPoint) ToTnpoint() (*Temporal, error) {
 
 // ToTquadbin is MEOS tgeompoint_to_tquadbin.
 func (x *TGeomPoint) ToTquadbin(resolution int32, border_inc bool) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TgeompointToTquadbin(functions.TemporalFromPointer(x.Pointer()), resolution, border_inc)
 	if _err != nil {
 		return nil, _err
@@ -105,6 +115,7 @@ func (x *TGeomPoint) ToTquadbin(resolution int32, border_inc bool) (*Temporal, e
 
 // QuadbinSplit is MEOS tgeompoint_quadbin_split.
 func (x *TGeomPoint) QuadbinSplit(resolution int32, border_inc bool, cells unsafe.Pointer) ([]*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TgeompointQuadbinSplit(functions.TemporalFromPointer(x.Pointer()), resolution, border_inc, cells, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -120,6 +131,7 @@ func (x *TGeomPoint) QuadbinSplit(resolution int32, border_inc bool, cells unsaf
 
 // ToTs2cell is MEOS tgeompoint_to_ts2cell.
 func (x *TGeomPoint) ToTs2cell(level int32, border_inc bool) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TgeompointToTs2cell(functions.TemporalFromPointer(x.Pointer()), level, border_inc)
 	if _err != nil {
 		return nil, _err
@@ -129,6 +141,7 @@ func (x *TGeomPoint) ToTs2cell(level int32, border_inc bool) (*Temporal, error) 
 
 // S2cellSplit is MEOS tgeompoint_s2cell_split.
 func (x *TGeomPoint) S2cellSplit(level int32, border_inc bool, cells unsafe.Pointer) ([]*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TgeompointS2cellSplit(functions.TemporalFromPointer(x.Pointer()), level, border_inc, cells, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -148,7 +161,7 @@ func TGeomPointFromEWKB(wkb []byte) (*TGeomPoint, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return TGeomPointFromPointer(r.Pointer()), nil
+	return Cast[TGeomPoint](r), nil
 }
 
 // TGeomPointFromEWKT is the portable fromEWKT of MEOS tgeompoint_in.
@@ -162,7 +175,7 @@ func TGeomPointFromHexEWKB(hexwkb string) (*TGeomPoint, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return TGeomPointFromPointer(r.Pointer()), nil
+	return Cast[TGeomPoint](r), nil
 }
 
 // TGeomPointFromHexWKB is the portable fromHexWKB of MEOS temporal_from_hexwkb.
@@ -171,7 +184,7 @@ func TGeomPointFromHexWKB(hexwkb string) (*TGeomPoint, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return TGeomPointFromPointer(r.Pointer()), nil
+	return Cast[TGeomPoint](r), nil
 }
 
 // TGeomPointFromWKB is the portable fromWKB of MEOS temporal_from_wkb.
@@ -180,7 +193,7 @@ func TGeomPointFromWKB(wkb []byte) (*TGeomPoint, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return TGeomPointFromPointer(r.Pointer()), nil
+	return Cast[TGeomPoint](r), nil
 }
 
 // String is the text MEOS writes this value as, MEOS tspatial_as_text.
@@ -194,6 +207,8 @@ func (x *TGeomPoint) String() string {
 
 // op_atouches_tpoint_geo is MEOS atouches_tpoint_geo.
 func (x *TGeomPoint) op_atouches_tpoint_geo(gs *Geo) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.AtouchesTpointGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -208,6 +223,8 @@ func (x *TGeomPoint) ATouches(gs *Geo) (int, error) {
 
 // op_bearing_tpoint_tpoint is MEOS bearing_tpoint_tpoint.
 func (x *TGeomPoint) op_bearing_tpoint_tpoint(temp2 *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.BearingTpointTpoint(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -228,6 +245,8 @@ func (x *TGeomPoint) Bearing(other any) (*Temporal, error) {
 
 // op_etouches_tpoint_geo is MEOS etouches_tpoint_geo.
 func (x *TGeomPoint) op_etouches_tpoint_geo(gs *Geo) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.EtouchesTpointGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -242,6 +261,7 @@ func (x *TGeomPoint) ETouches(gs *Geo) (int, error) {
 
 // TGeomPointTCount is the aggregate tCount: MEOS temporal_tcount_transfn over the values, then temporal_tagg_finalfn.
 func TGeomPointTCount(values []*TGeomPoint) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TemporalTcountTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
@@ -259,6 +279,8 @@ func TGeomPointTCount(values []*TGeomPoint) (*Temporal, error) {
 
 // TGeomPointWCount is the aggregate wCount: MEOS temporal_wcount_transfn over the values, then temporal_tagg_finalfn.
 func TGeomPointWCount(values []*TGeomPoint, interv *functions.Interval) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
+	defer runtime.KeepAlive(interv)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TemporalWcountTransfn(_state, functions.TemporalFromPointer(_v.Pointer()), interv)
@@ -276,6 +298,7 @@ func TGeomPointWCount(values []*TGeomPoint, interv *functions.Interval) (*Tempor
 
 // TGeomPointTCentroid is the aggregate tCentroid: MEOS tpoint_tcentroid_transfn over the values, then tpoint_tcentroid_finalfn.
 func TGeomPointTCentroid(values []*TGeomPoint) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TpointTcentroidTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
@@ -293,6 +316,7 @@ func TGeomPointTCentroid(values []*TGeomPoint) (*Temporal, error) {
 
 // TGeomPointMergeAgg is the aggregate mergeAgg: MEOS temporal_merge_transfn over the values, then temporal_tagg_finalfn.
 func TGeomPointMergeAgg(values []*TGeomPoint) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TemporalMergeTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
@@ -310,6 +334,8 @@ func TGeomPointMergeAgg(values []*TGeomPoint) (*Temporal, error) {
 
 // TGeomPointAppendInstantAgg is the aggregate appendInstantAgg: MEOS temporal_app_tinst_transfn over the values, then temporal_append_finalfn.
 func TGeomPointAppendInstantAgg(values []*TGeomPoint, interp string, maxdist float64, maxt *functions.Interval) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
+	defer runtime.KeepAlive(maxt)
 	_state := &functions.Temporal{}
 	_e_interp, _err := functions.InterptypeFromString(interp)
 	if _err != nil {
@@ -331,6 +357,7 @@ func TGeomPointAppendInstantAgg(values []*TGeomPoint, interp string, maxdist flo
 
 // TGeomPointAppendSequenceAgg is the aggregate appendSequenceAgg: MEOS temporal_app_tseq_transfn over the values, then temporal_append_finalfn.
 func TGeomPointAppendSequenceAgg(values []*TGeomPoint) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.Temporal{}
 	for _, _v := range values {
 		_s, _err := functions.TemporalAppTseqTransfn(_state, functions.TSequenceFromPointer(_v.Pointer()))
@@ -348,6 +375,7 @@ func TGeomPointAppendSequenceAgg(values []*TGeomPoint) (*Temporal, error) {
 
 // TGeomPointReachabilityFilterAgg is the aggregate reachabilityFilterAgg: MEOS temporal_reachability_filter_transfn over the values, then temporal_reachability_filter_finalfn.
 func TGeomPointReachabilityFilterAgg(values []*TGeomPoint, maxspeed float64) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	var _state unsafe.Pointer
 	for _, _v := range values {
 		_s, _err := functions.TemporalReachabilityFilterTransfn(_state, functions.TInstantFromPointer(_v.Pointer()), maxspeed)

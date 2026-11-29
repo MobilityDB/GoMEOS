@@ -5,6 +5,8 @@ package types
 import (
 	"fmt"
 
+	"runtime"
+
 	"unsafe"
 
 	"github.com/MobilityDB/GoMEOS/functions"
@@ -16,12 +18,14 @@ type TFloat struct {
 
 // TFloatFromPointer wraps a MEOS pointer, answering nil for nil so an
 // absent MEOS result stays absent rather than becoming a live handle.
+// The value answered owns p and releases it (#own): p is a value MEOS
+// allocated and nothing else frees.
 func TFloatFromPointer(p unsafe.Pointer) *TFloat {
 	if p == nil {
 		return nil
 	}
 	v := &TFloat{}
-	v.ptr = p
+	v.own(p, functions.Free)
 	return v
 }
 
@@ -45,6 +49,7 @@ func TFloatFromText(str string) (*TFloat, error) {
 
 // TFloatFromBaseTemp is MEOS tfloat_from_base_temp.
 func TFloatFromBaseTemp(d float64, temp *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.TfloatFromBaseTemp(d, functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -54,6 +59,7 @@ func TFloatFromBaseTemp(d float64, temp *Temporal) (*Temporal, error) {
 
 // ToTint is MEOS tfloat_to_tint.
 func (x *TFloat) ToTint() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TfloatToTint(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -63,6 +69,7 @@ func (x *TFloat) ToTint() (*Temporal, error) {
 
 // ToTbigint is MEOS tfloat_to_tbigint.
 func (x *TFloat) ToTbigint() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TfloatToTbigint(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -72,6 +79,7 @@ func (x *TFloat) ToTbigint() (*Temporal, error) {
 
 // EndValue is MEOS tfloat_end_value.
 func (x *TFloat) EndValue() (float64, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TfloatEndValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -81,6 +89,7 @@ func (x *TFloat) EndValue() (float64, error) {
 
 // MinValue is MEOS tfloat_min_value.
 func (x *TFloat) MinValue() (float64, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TfloatMinValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -90,6 +99,7 @@ func (x *TFloat) MinValue() (float64, error) {
 
 // MaxValue is MEOS tfloat_max_value.
 func (x *TFloat) MaxValue() (float64, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TfloatMaxValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -99,6 +109,7 @@ func (x *TFloat) MaxValue() (float64, error) {
 
 // StartValue is MEOS tfloat_start_value.
 func (x *TFloat) StartValue() (float64, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TfloatStartValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -108,6 +119,7 @@ func (x *TFloat) StartValue() (float64, error) {
 
 // Value is MEOS tfloat_value.
 func (x *TFloat) Value() (float64, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TfloatValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -117,6 +129,7 @@ func (x *TFloat) Value() (float64, error) {
 
 // ValueAtTimestamptz is MEOS tfloat_value_at_timestamptz.
 func (x *TFloat) ValueAtTimestamptz(t int64, strict bool) (float64, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TfloatValueAtTimestamptz(functions.TemporalFromPointer(x.Pointer()), t, strict)
 	if _err != nil {
 		return 0, false, _err
@@ -129,6 +142,7 @@ func (x *TFloat) ValueAtTimestamptz(t int64, strict bool) (float64, bool, error)
 
 // ValueN is MEOS tfloat_value_n.
 func (x *TFloat) ValueN(n int) (float64, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TfloatValueN(functions.TemporalFromPointer(x.Pointer()), n)
 	if _err != nil {
 		return 0, false, _err
@@ -141,6 +155,7 @@ func (x *TFloat) ValueN(n int) (float64, bool, error) {
 
 // Values is MEOS tfloat_values.
 func (x *TFloat) Values() ([]float64, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TfloatValues(functions.TemporalFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
@@ -152,6 +167,7 @@ func (x *TFloat) Values() ([]float64, error) {
 
 // Unnest is MEOS tfloat_unnest.
 func (x *TFloat) Unnest(values unsafe.Pointer) ([]*SpanSet, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TfloatUnnest(functions.TemporalFromPointer(x.Pointer()), values, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -167,6 +183,7 @@ func (x *TFloat) Unnest(values unsafe.Pointer) ([]*SpanSet, error) {
 
 // Ceil is MEOS tfloat_ceil.
 func (x *TFloat) Ceil() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TfloatCeil(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -176,6 +193,7 @@ func (x *TFloat) Ceil() (*Temporal, error) {
 
 // Degrees is MEOS tfloat_degrees.
 func (x *TFloat) Degrees(normalize bool) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TfloatDegrees(functions.TemporalFromPointer(x.Pointer()), normalize)
 	if _err != nil {
 		return nil, _err
@@ -185,6 +203,7 @@ func (x *TFloat) Degrees(normalize bool) (*Temporal, error) {
 
 // Floor is MEOS tfloat_floor.
 func (x *TFloat) Floor() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TfloatFloor(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -194,6 +213,7 @@ func (x *TFloat) Floor() (*Temporal, error) {
 
 // Radians is MEOS tfloat_radians.
 func (x *TFloat) Radians() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TfloatRadians(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -203,6 +223,7 @@ func (x *TFloat) Radians() (*Temporal, error) {
 
 // ScaleValue is MEOS tfloat_scale_value.
 func (x *TFloat) ScaleValue(width float64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TfloatScaleValue(functions.TemporalFromPointer(x.Pointer()), width)
 	if _err != nil {
 		return nil, _err
@@ -212,6 +233,7 @@ func (x *TFloat) ScaleValue(width float64) (*Temporal, error) {
 
 // ShiftScaleValue is MEOS tfloat_shift_scale_value.
 func (x *TFloat) ShiftScaleValue(shift float64, width float64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TfloatShiftScaleValue(functions.TemporalFromPointer(x.Pointer()), shift, width)
 	if _err != nil {
 		return nil, _err
@@ -221,6 +243,7 @@ func (x *TFloat) ShiftScaleValue(shift float64, width float64) (*Temporal, error
 
 // ShiftValue is MEOS tfloat_shift_value.
 func (x *TFloat) ShiftValue(shift float64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TfloatShiftValue(functions.TemporalFromPointer(x.Pointer()), shift)
 	if _err != nil {
 		return nil, _err
@@ -230,6 +253,7 @@ func (x *TFloat) ShiftValue(shift float64) (*Temporal, error) {
 
 // AtValue is MEOS tfloat_at_value.
 func (x *TFloat) AtValue(d float64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TfloatAtValue(functions.TemporalFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return nil, _err
@@ -239,6 +263,7 @@ func (x *TFloat) AtValue(d float64) (*Temporal, error) {
 
 // MinusValue is MEOS tfloat_minus_value.
 func (x *TFloat) MinusValue(d float64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TfloatMinusValue(functions.TemporalFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return nil, _err
@@ -248,6 +273,7 @@ func (x *TFloat) MinusValue(d float64) (*Temporal, error) {
 
 // Exp is MEOS tfloat_exp.
 func (x *TFloat) Exp() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TfloatExp(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -257,6 +283,7 @@ func (x *TFloat) Exp() (*Temporal, error) {
 
 // Ln is MEOS tfloat_ln.
 func (x *TFloat) Ln() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TfloatLn(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -266,6 +293,7 @@ func (x *TFloat) Ln() (*Temporal, error) {
 
 // Log10 is MEOS tfloat_log10.
 func (x *TFloat) Log10() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TfloatLog10(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -275,6 +303,7 @@ func (x *TFloat) Log10() (*Temporal, error) {
 
 // Sin is MEOS tfloat_sin.
 func (x *TFloat) Sin() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TfloatSin(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -284,6 +313,7 @@ func (x *TFloat) Sin() (*Temporal, error) {
 
 // Cos is MEOS tfloat_cos.
 func (x *TFloat) Cos() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TfloatCos(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -293,6 +323,7 @@ func (x *TFloat) Cos() (*Temporal, error) {
 
 // Tan is MEOS tfloat_tan.
 func (x *TFloat) Tan() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TfloatTan(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -302,6 +333,8 @@ func (x *TFloat) Tan() (*Temporal, error) {
 
 // TimeBoxes is MEOS tfloat_time_boxes.
 func (x *TFloat) TimeBoxes(duration *functions.Interval, torigin int64, border_inc bool) ([]*TBox, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(duration)
 	var _count int32
 	_r0, _err := functions.TfloatTimeBoxes(functions.TemporalFromPointer(x.Pointer()), duration, torigin, border_inc, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -317,6 +350,7 @@ func (x *TFloat) TimeBoxes(duration *functions.Interval, torigin int64, border_i
 
 // ValueBins is MEOS tfloat_value_bins.
 func (x *TFloat) ValueBins(vsize float64, vorigin float64, border_inc bool) ([]*Span, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TfloatValueBins(functions.TemporalFromPointer(x.Pointer()), vsize, vorigin, border_inc, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -332,6 +366,7 @@ func (x *TFloat) ValueBins(vsize float64, vorigin float64, border_inc bool) ([]*
 
 // ValueBoxes is MEOS tfloat_value_boxes.
 func (x *TFloat) ValueBoxes(vsize float64, vorigin float64, border_inc bool) ([]*TBox, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TfloatValueBoxes(functions.TemporalFromPointer(x.Pointer()), vsize, vorigin, border_inc, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -347,6 +382,7 @@ func (x *TFloat) ValueBoxes(vsize float64, vorigin float64, border_inc bool) ([]
 
 // ValueSplit is MEOS tfloat_value_split.
 func (x *TFloat) ValueSplit(vsize float64, vorigin float64, border_inc bool, bins unsafe.Pointer) ([]*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TfloatValueSplit(functions.TemporalFromPointer(x.Pointer()), vsize, vorigin, border_inc, bins, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -362,6 +398,8 @@ func (x *TFloat) ValueSplit(vsize float64, vorigin float64, border_inc bool, bin
 
 // ValueTimeBoxes is MEOS tfloat_value_time_boxes.
 func (x *TFloat) ValueTimeBoxes(vsize float64, duration *functions.Interval, vorigin float64, torigin int64, border_inc bool) ([]*TBox, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(duration)
 	var _count int32
 	_r0, _err := functions.TfloatValueTimeBoxes(functions.TemporalFromPointer(x.Pointer()), vsize, duration, vorigin, torigin, border_inc, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -377,6 +415,8 @@ func (x *TFloat) ValueTimeBoxes(vsize float64, duration *functions.Interval, vor
 
 // ValueTimeSplit is MEOS tfloat_value_time_split.
 func (x *TFloat) ValueTimeSplit(vsize float64, duration *functions.Interval, vorigin float64, torigin int64, border_inc bool, value_bins unsafe.Pointer, time_bins unsafe.Pointer) ([]*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(duration)
 	var _count int32
 	_r0, _err := functions.TfloatValueTimeSplit(functions.TemporalFromPointer(x.Pointer()), vsize, duration, vorigin, torigin, border_inc, value_bins, time_bins, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -392,6 +432,8 @@ func (x *TFloat) ValueTimeSplit(vsize float64, duration *functions.Interval, vor
 
 // AsCoverageJSON is MEOS tfloat_as_coveragejson.
 func (x *TFloat) AsCoverageJSON(traj *Temporal) (string, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(traj)
 	_r0, _err := functions.TfloatAsCoveragejson(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(traj.Pointer()))
 	if _err != nil {
 		return "", _err
@@ -405,7 +447,7 @@ func TFloatFromHexWKB(hexwkb string) (*TFloat, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return TFloatFromPointer(r.Pointer()), nil
+	return Cast[TFloat](r), nil
 }
 
 // TFloatFromWKB is the portable fromWKB of MEOS temporal_from_wkb.
@@ -414,7 +456,7 @@ func TFloatFromWKB(wkb []byte) (*TFloat, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return TFloatFromPointer(r.Pointer()), nil
+	return Cast[TFloat](r), nil
 }
 
 // String is the text MEOS writes this value as, MEOS temporal_out.
@@ -428,6 +470,7 @@ func (x *TFloat) String() string {
 
 // TFloatAlwaysEq is MEOS always_eq_float_tfloat.
 func TFloatAlwaysEq(d float64, temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.AlwaysEqFloatTfloat(d, functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -437,6 +480,7 @@ func TFloatAlwaysEq(d float64, temp *Temporal) (int, error) {
 
 // TFloatAlwaysGe is MEOS always_ge_float_tfloat.
 func TFloatAlwaysGe(d float64, temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.AlwaysGeFloatTfloat(d, functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -446,6 +490,7 @@ func TFloatAlwaysGe(d float64, temp *Temporal) (int, error) {
 
 // TFloatAlwaysGt is MEOS always_gt_float_tfloat.
 func TFloatAlwaysGt(d float64, temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.AlwaysGtFloatTfloat(d, functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -455,6 +500,7 @@ func TFloatAlwaysGt(d float64, temp *Temporal) (int, error) {
 
 // TFloatAlwaysLe is MEOS always_le_float_tfloat.
 func TFloatAlwaysLe(d float64, temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.AlwaysLeFloatTfloat(d, functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -464,6 +510,7 @@ func TFloatAlwaysLe(d float64, temp *Temporal) (int, error) {
 
 // TFloatAlwaysLt is MEOS always_lt_float_tfloat.
 func TFloatAlwaysLt(d float64, temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.AlwaysLtFloatTfloat(d, functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -473,6 +520,7 @@ func TFloatAlwaysLt(d float64, temp *Temporal) (int, error) {
 
 // TFloatAlwaysNe is MEOS always_ne_float_tfloat.
 func TFloatAlwaysNe(d float64, temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.AlwaysNeFloatTfloat(d, functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -482,6 +530,7 @@ func TFloatAlwaysNe(d float64, temp *Temporal) (int, error) {
 
 // TFloatEverEq is MEOS ever_eq_float_tfloat.
 func TFloatEverEq(d float64, temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.EverEqFloatTfloat(d, functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -491,6 +540,7 @@ func TFloatEverEq(d float64, temp *Temporal) (int, error) {
 
 // TFloatEverGe is MEOS ever_ge_float_tfloat.
 func TFloatEverGe(d float64, temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.EverGeFloatTfloat(d, functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -500,6 +550,7 @@ func TFloatEverGe(d float64, temp *Temporal) (int, error) {
 
 // TFloatEverGt is MEOS ever_gt_float_tfloat.
 func TFloatEverGt(d float64, temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.EverGtFloatTfloat(d, functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -509,6 +560,7 @@ func TFloatEverGt(d float64, temp *Temporal) (int, error) {
 
 // TFloatEverLe is MEOS ever_le_float_tfloat.
 func TFloatEverLe(d float64, temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.EverLeFloatTfloat(d, functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -518,6 +570,7 @@ func TFloatEverLe(d float64, temp *Temporal) (int, error) {
 
 // TFloatEverLt is MEOS ever_lt_float_tfloat.
 func TFloatEverLt(d float64, temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.EverLtFloatTfloat(d, functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -527,6 +580,7 @@ func TFloatEverLt(d float64, temp *Temporal) (int, error) {
 
 // TFloatEverNe is MEOS ever_ne_float_tfloat.
 func TFloatEverNe(d float64, temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.EverNeFloatTfloat(d, functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -536,6 +590,7 @@ func TFloatEverNe(d float64, temp *Temporal) (int, error) {
 
 // TFloatDiv is MEOS div_float_tfloat.
 func TFloatDiv(d float64, tnumber *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(tnumber)
 	_r0, _err := functions.DivFloatTfloat(d, functions.TemporalFromPointer(tnumber.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -545,6 +600,7 @@ func TFloatDiv(d float64, tnumber *Temporal) (*Temporal, error) {
 
 // TFloatSub is MEOS sub_float_tfloat.
 func TFloatSub(d float64, tnumber *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(tnumber)
 	_r0, _err := functions.SubFloatTfloat(d, functions.TemporalFromPointer(tnumber.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -554,6 +610,7 @@ func TFloatSub(d float64, tnumber *Temporal) (*Temporal, error) {
 
 // op_add_tfloat_float is MEOS add_tfloat_float.
 func (x *TFloat) op_add_tfloat_float(d float64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AddTfloatFloat(functions.TemporalFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return nil, _err
@@ -574,6 +631,7 @@ func (x *TFloat) Add(other any) (*Temporal, error) {
 
 // op_always_eq_tfloat_float is MEOS always_eq_tfloat_float.
 func (x *TFloat) op_always_eq_tfloat_float(d float64) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysEqTfloatFloat(functions.TemporalFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return 0, _err
@@ -594,6 +652,7 @@ func (x *TFloat) AlwaysEq(other any) (int, error) {
 
 // op_always_ge_tfloat_float is MEOS always_ge_tfloat_float.
 func (x *TFloat) op_always_ge_tfloat_float(d float64) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysGeTfloatFloat(functions.TemporalFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return 0, _err
@@ -614,6 +673,7 @@ func (x *TFloat) AlwaysGe(other any) (int, error) {
 
 // op_always_gt_tfloat_float is MEOS always_gt_tfloat_float.
 func (x *TFloat) op_always_gt_tfloat_float(d float64) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysGtTfloatFloat(functions.TemporalFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return 0, _err
@@ -634,6 +694,7 @@ func (x *TFloat) AlwaysGt(other any) (int, error) {
 
 // op_always_le_tfloat_float is MEOS always_le_tfloat_float.
 func (x *TFloat) op_always_le_tfloat_float(d float64) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysLeTfloatFloat(functions.TemporalFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return 0, _err
@@ -654,6 +715,7 @@ func (x *TFloat) AlwaysLe(other any) (int, error) {
 
 // op_always_lt_tfloat_float is MEOS always_lt_tfloat_float.
 func (x *TFloat) op_always_lt_tfloat_float(d float64) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysLtTfloatFloat(functions.TemporalFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return 0, _err
@@ -674,6 +736,7 @@ func (x *TFloat) AlwaysLt(other any) (int, error) {
 
 // op_always_ne_tfloat_float is MEOS always_ne_tfloat_float.
 func (x *TFloat) op_always_ne_tfloat_float(d float64) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysNeTfloatFloat(functions.TemporalFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return 0, _err
@@ -694,6 +757,7 @@ func (x *TFloat) AlwaysNe(other any) (int, error) {
 
 // op_div_tfloat_float is MEOS div_tfloat_float.
 func (x *TFloat) op_div_tfloat_float(d float64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.DivTfloatFloat(functions.TemporalFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return nil, _err
@@ -714,6 +778,7 @@ func (x *TFloat) Div(other any) (*Temporal, error) {
 
 // op_ever_eq_tfloat_float is MEOS ever_eq_tfloat_float.
 func (x *TFloat) op_ever_eq_tfloat_float(d float64) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverEqTfloatFloat(functions.TemporalFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return 0, _err
@@ -734,6 +799,7 @@ func (x *TFloat) EverEq(other any) (int, error) {
 
 // op_ever_ge_tfloat_float is MEOS ever_ge_tfloat_float.
 func (x *TFloat) op_ever_ge_tfloat_float(d float64) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverGeTfloatFloat(functions.TemporalFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return 0, _err
@@ -754,6 +820,7 @@ func (x *TFloat) EverGe(other any) (int, error) {
 
 // op_ever_gt_tfloat_float is MEOS ever_gt_tfloat_float.
 func (x *TFloat) op_ever_gt_tfloat_float(d float64) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverGtTfloatFloat(functions.TemporalFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return 0, _err
@@ -774,6 +841,7 @@ func (x *TFloat) EverGt(other any) (int, error) {
 
 // op_ever_le_tfloat_float is MEOS ever_le_tfloat_float.
 func (x *TFloat) op_ever_le_tfloat_float(d float64) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverLeTfloatFloat(functions.TemporalFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return 0, _err
@@ -794,6 +862,7 @@ func (x *TFloat) EverLe(other any) (int, error) {
 
 // op_ever_lt_tfloat_float is MEOS ever_lt_tfloat_float.
 func (x *TFloat) op_ever_lt_tfloat_float(d float64) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverLtTfloatFloat(functions.TemporalFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return 0, _err
@@ -814,6 +883,7 @@ func (x *TFloat) EverLt(other any) (int, error) {
 
 // op_ever_ne_tfloat_float is MEOS ever_ne_tfloat_float.
 func (x *TFloat) op_ever_ne_tfloat_float(d float64) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverNeTfloatFloat(functions.TemporalFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return 0, _err
@@ -834,6 +904,7 @@ func (x *TFloat) EverNe(other any) (int, error) {
 
 // op_mul_tfloat_float is MEOS mul_tfloat_float.
 func (x *TFloat) op_mul_tfloat_float(d float64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.MulTfloatFloat(functions.TemporalFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return nil, _err
@@ -854,6 +925,7 @@ func (x *TFloat) Mul(other any) (*Temporal, error) {
 
 // op_nad_tfloat_float is MEOS nad_tfloat_float.
 func (x *TFloat) op_nad_tfloat_float(d float64) (float64, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.NadTfloatFloat(functions.TemporalFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return 0, _err
@@ -863,6 +935,8 @@ func (x *TFloat) op_nad_tfloat_float(d float64) (float64, error) {
 
 // op_nad_tfloat_floatspan is MEOS nad_tfloat_floatspan.
 func (x *TFloat) op_nad_tfloat_floatspan(s *Span) (float64, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.NadTfloatFloatspan(functions.TemporalFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -872,6 +946,8 @@ func (x *TFloat) op_nad_tfloat_floatspan(s *Span) (float64, error) {
 
 // op_nad_tfloat_tfloat is MEOS nad_tfloat_tfloat.
 func (x *TFloat) op_nad_tfloat_tfloat(temp2 *Temporal) (float64, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.NadTfloatTfloat(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -881,6 +957,8 @@ func (x *TFloat) op_nad_tfloat_tfloat(temp2 *Temporal) (float64, error) {
 
 // op_nad_tfloat_tbox is MEOS nad_tfloat_tbox.
 func (x *TFloat) op_nad_tfloat_tbox(box *TBox) (float64, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box)
 	_r0, _err := functions.NadTfloatTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(box.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -905,6 +983,7 @@ func (x *TFloat) Nad(other any) (float64, error) {
 
 // op_add_float_tfloat is MEOS add_float_tfloat.
 func (x *TFloat) op_add_float_tfloat(d float64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AddFloatTfloat(d, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -919,6 +998,7 @@ func (x *TFloat) Radd(d float64) (*Temporal, error) {
 
 // op_always_eq_float_tfloat is MEOS always_eq_float_tfloat.
 func (x *TFloat) op_always_eq_float_tfloat(d float64) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysEqFloatTfloat(d, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -933,6 +1013,7 @@ func (x *TFloat) RalwaysEq(d float64) (int, error) {
 
 // op_always_ge_float_tfloat is MEOS always_ge_float_tfloat.
 func (x *TFloat) op_always_ge_float_tfloat(d float64) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysGeFloatTfloat(d, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -947,6 +1028,7 @@ func (x *TFloat) RalwaysGe(d float64) (int, error) {
 
 // op_always_gt_float_tfloat is MEOS always_gt_float_tfloat.
 func (x *TFloat) op_always_gt_float_tfloat(d float64) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysGtFloatTfloat(d, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -961,6 +1043,7 @@ func (x *TFloat) RalwaysGt(d float64) (int, error) {
 
 // op_always_le_float_tfloat is MEOS always_le_float_tfloat.
 func (x *TFloat) op_always_le_float_tfloat(d float64) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysLeFloatTfloat(d, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -975,6 +1058,7 @@ func (x *TFloat) RalwaysLe(d float64) (int, error) {
 
 // op_always_lt_float_tfloat is MEOS always_lt_float_tfloat.
 func (x *TFloat) op_always_lt_float_tfloat(d float64) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysLtFloatTfloat(d, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -989,6 +1073,7 @@ func (x *TFloat) RalwaysLt(d float64) (int, error) {
 
 // op_always_ne_float_tfloat is MEOS always_ne_float_tfloat.
 func (x *TFloat) op_always_ne_float_tfloat(d float64) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysNeFloatTfloat(d, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -1003,6 +1088,7 @@ func (x *TFloat) RalwaysNe(d float64) (int, error) {
 
 // op_div_float_tfloat is MEOS div_float_tfloat.
 func (x *TFloat) op_div_float_tfloat(d float64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.DivFloatTfloat(d, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -1017,6 +1103,7 @@ func (x *TFloat) Rdiv(d float64) (*Temporal, error) {
 
 // op_ever_eq_float_tfloat is MEOS ever_eq_float_tfloat.
 func (x *TFloat) op_ever_eq_float_tfloat(d float64) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverEqFloatTfloat(d, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -1031,6 +1118,7 @@ func (x *TFloat) ReverEq(d float64) (int, error) {
 
 // op_ever_ge_float_tfloat is MEOS ever_ge_float_tfloat.
 func (x *TFloat) op_ever_ge_float_tfloat(d float64) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverGeFloatTfloat(d, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -1045,6 +1133,7 @@ func (x *TFloat) ReverGe(d float64) (int, error) {
 
 // op_ever_gt_float_tfloat is MEOS ever_gt_float_tfloat.
 func (x *TFloat) op_ever_gt_float_tfloat(d float64) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverGtFloatTfloat(d, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -1059,6 +1148,7 @@ func (x *TFloat) ReverGt(d float64) (int, error) {
 
 // op_ever_le_float_tfloat is MEOS ever_le_float_tfloat.
 func (x *TFloat) op_ever_le_float_tfloat(d float64) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverLeFloatTfloat(d, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -1073,6 +1163,7 @@ func (x *TFloat) ReverLe(d float64) (int, error) {
 
 // op_ever_lt_float_tfloat is MEOS ever_lt_float_tfloat.
 func (x *TFloat) op_ever_lt_float_tfloat(d float64) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverLtFloatTfloat(d, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -1087,6 +1178,7 @@ func (x *TFloat) ReverLt(d float64) (int, error) {
 
 // op_ever_ne_float_tfloat is MEOS ever_ne_float_tfloat.
 func (x *TFloat) op_ever_ne_float_tfloat(d float64) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverNeFloatTfloat(d, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -1101,6 +1193,7 @@ func (x *TFloat) ReverNe(d float64) (int, error) {
 
 // op_mul_float_tfloat is MEOS mul_float_tfloat.
 func (x *TFloat) op_mul_float_tfloat(d float64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.MulFloatTfloat(d, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -1115,6 +1208,7 @@ func (x *TFloat) Rmul(d float64) (*Temporal, error) {
 
 // op_sub_float_tfloat is MEOS sub_float_tfloat.
 func (x *TFloat) op_sub_float_tfloat(d float64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.SubFloatTfloat(d, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -1129,6 +1223,7 @@ func (x *TFloat) Rsub(d float64) (*Temporal, error) {
 
 // op_teq_float_tfloat is MEOS teq_float_tfloat.
 func (x *TFloat) op_teq_float_tfloat(d float64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TeqFloatTfloat(d, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -1143,6 +1238,7 @@ func (x *TFloat) Rteq(d float64) (*Temporal, error) {
 
 // op_tge_float_tfloat is MEOS tge_float_tfloat.
 func (x *TFloat) op_tge_float_tfloat(d float64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TgeFloatTfloat(d, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -1157,6 +1253,7 @@ func (x *TFloat) Rtge(d float64) (*Temporal, error) {
 
 // op_tgt_float_tfloat is MEOS tgt_float_tfloat.
 func (x *TFloat) op_tgt_float_tfloat(d float64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TgtFloatTfloat(d, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -1171,6 +1268,7 @@ func (x *TFloat) Rtgt(d float64) (*Temporal, error) {
 
 // op_tle_float_tfloat is MEOS tle_float_tfloat.
 func (x *TFloat) op_tle_float_tfloat(d float64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TleFloatTfloat(d, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -1185,6 +1283,7 @@ func (x *TFloat) Rtle(d float64) (*Temporal, error) {
 
 // op_tlt_float_tfloat is MEOS tlt_float_tfloat.
 func (x *TFloat) op_tlt_float_tfloat(d float64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TltFloatTfloat(d, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -1199,6 +1298,7 @@ func (x *TFloat) Rtlt(d float64) (*Temporal, error) {
 
 // op_tne_float_tfloat is MEOS tne_float_tfloat.
 func (x *TFloat) op_tne_float_tfloat(d float64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TneFloatTfloat(d, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -1213,6 +1313,7 @@ func (x *TFloat) Rtne(d float64) (*Temporal, error) {
 
 // op_sub_tfloat_float is MEOS sub_tfloat_float.
 func (x *TFloat) op_sub_tfloat_float(d float64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.SubTfloatFloat(functions.TemporalFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return nil, _err
@@ -1233,6 +1334,7 @@ func (x *TFloat) Sub(other any) (*Temporal, error) {
 
 // op_tdistance_tfloat_float is MEOS tdistance_tfloat_float.
 func (x *TFloat) op_tdistance_tfloat_float(d float64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TdistanceTfloatFloat(functions.TemporalFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return nil, _err
@@ -1253,6 +1355,7 @@ func (x *TFloat) TDistance(other any) (*Temporal, error) {
 
 // op_teq_tfloat_float is MEOS teq_tfloat_float.
 func (x *TFloat) op_teq_tfloat_float(d float64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TeqTfloatFloat(functions.TemporalFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return nil, _err
@@ -1273,6 +1376,7 @@ func (x *TFloat) Teq(other any) (*Temporal, error) {
 
 // op_tge_tfloat_float is MEOS tge_tfloat_float.
 func (x *TFloat) op_tge_tfloat_float(d float64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TgeTfloatFloat(functions.TemporalFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return nil, _err
@@ -1293,6 +1397,7 @@ func (x *TFloat) Tge(other any) (*Temporal, error) {
 
 // op_tgt_tfloat_float is MEOS tgt_tfloat_float.
 func (x *TFloat) op_tgt_tfloat_float(d float64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TgtTfloatFloat(functions.TemporalFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return nil, _err
@@ -1313,6 +1418,7 @@ func (x *TFloat) Tgt(other any) (*Temporal, error) {
 
 // op_tle_tfloat_float is MEOS tle_tfloat_float.
 func (x *TFloat) op_tle_tfloat_float(d float64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TleTfloatFloat(functions.TemporalFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return nil, _err
@@ -1333,6 +1439,7 @@ func (x *TFloat) Tle(other any) (*Temporal, error) {
 
 // op_tlt_tfloat_float is MEOS tlt_tfloat_float.
 func (x *TFloat) op_tlt_tfloat_float(d float64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TltTfloatFloat(functions.TemporalFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return nil, _err
@@ -1353,6 +1460,7 @@ func (x *TFloat) Tlt(other any) (*Temporal, error) {
 
 // op_tne_tfloat_float is MEOS tne_tfloat_float.
 func (x *TFloat) op_tne_tfloat_float(d float64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TneTfloatFloat(functions.TemporalFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return nil, _err
@@ -1373,6 +1481,7 @@ func (x *TFloat) Tne(other any) (*Temporal, error) {
 
 // TFloatTCount is the aggregate tCount: MEOS temporal_tcount_transfn over the values, then temporal_tagg_finalfn.
 func TFloatTCount(values []*TFloat) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TemporalTcountTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
@@ -1390,6 +1499,7 @@ func TFloatTCount(values []*TFloat) (*Temporal, error) {
 
 // TFloatTMinAgg is the aggregate tMinAgg: MEOS tfloat_tmin_transfn over the values, then temporal_tagg_finalfn.
 func TFloatTMinAgg(values []*TFloat) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TfloatTminTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
@@ -1407,6 +1517,7 @@ func TFloatTMinAgg(values []*TFloat) (*Temporal, error) {
 
 // TFloatTMaxAgg is the aggregate tMaxAgg: MEOS tfloat_tmax_transfn over the values, then temporal_tagg_finalfn.
 func TFloatTMaxAgg(values []*TFloat) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TfloatTmaxTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
@@ -1424,6 +1535,7 @@ func TFloatTMaxAgg(values []*TFloat) (*Temporal, error) {
 
 // TFloatTSum is the aggregate tSum: MEOS tfloat_tsum_transfn over the values, then temporal_tagg_finalfn.
 func TFloatTSum(values []*TFloat) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TfloatTsumTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
@@ -1441,6 +1553,7 @@ func TFloatTSum(values []*TFloat) (*Temporal, error) {
 
 // TFloatTAvg is the aggregate tAvg: MEOS tnumber_tavg_transfn over the values, then tnumber_tavg_finalfn.
 func TFloatTAvg(values []*TFloat) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TnumberTavgTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
@@ -1458,6 +1571,7 @@ func TFloatTAvg(values []*TFloat) (*Temporal, error) {
 
 // TFloatMergeAgg is the aggregate mergeAgg: MEOS temporal_merge_transfn over the values, then temporal_tagg_finalfn.
 func TFloatMergeAgg(values []*TFloat) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TemporalMergeTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
@@ -1475,6 +1589,8 @@ func TFloatMergeAgg(values []*TFloat) (*Temporal, error) {
 
 // TFloatAppendInstantAgg is the aggregate appendInstantAgg: MEOS temporal_app_tinst_transfn over the values, then temporal_append_finalfn.
 func TFloatAppendInstantAgg(values []*TFloat, interp string, maxdist float64, maxt *functions.Interval) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
+	defer runtime.KeepAlive(maxt)
 	_state := &functions.Temporal{}
 	_e_interp, _err := functions.InterptypeFromString(interp)
 	if _err != nil {
@@ -1496,6 +1612,7 @@ func TFloatAppendInstantAgg(values []*TFloat, interp string, maxdist float64, ma
 
 // TFloatAppendSequenceAgg is the aggregate appendSequenceAgg: MEOS temporal_app_tseq_transfn over the values, then temporal_append_finalfn.
 func TFloatAppendSequenceAgg(values []*TFloat) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.Temporal{}
 	for _, _v := range values {
 		_s, _err := functions.TemporalAppTseqTransfn(_state, functions.TSequenceFromPointer(_v.Pointer()))
@@ -1513,6 +1630,8 @@ func TFloatAppendSequenceAgg(values []*TFloat) (*Temporal, error) {
 
 // TFloatWMin is the aggregate wMin: MEOS tfloat_wmin_transfn over the values, then temporal_tagg_finalfn.
 func TFloatWMin(values []*TFloat, interv *functions.Interval) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
+	defer runtime.KeepAlive(interv)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TfloatWminTransfn(_state, functions.TemporalFromPointer(_v.Pointer()), interv)
@@ -1530,6 +1649,8 @@ func TFloatWMin(values []*TFloat, interv *functions.Interval) (*Temporal, error)
 
 // TFloatWMax is the aggregate wMax: MEOS tfloat_wmax_transfn over the values, then temporal_tagg_finalfn.
 func TFloatWMax(values []*TFloat, interv *functions.Interval) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
+	defer runtime.KeepAlive(interv)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TfloatWmaxTransfn(_state, functions.TemporalFromPointer(_v.Pointer()), interv)
@@ -1547,6 +1668,8 @@ func TFloatWMax(values []*TFloat, interv *functions.Interval) (*Temporal, error)
 
 // TFloatWSum is the aggregate wSum: MEOS tfloat_wsum_transfn over the values, then temporal_tagg_finalfn.
 func TFloatWSum(values []*TFloat, interv *functions.Interval) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
+	defer runtime.KeepAlive(interv)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TfloatWsumTransfn(_state, functions.TemporalFromPointer(_v.Pointer()), interv)
@@ -1564,6 +1687,8 @@ func TFloatWSum(values []*TFloat, interv *functions.Interval) (*Temporal, error)
 
 // TFloatWCount is the aggregate wCount: MEOS temporal_wcount_transfn over the values, then temporal_tagg_finalfn.
 func TFloatWCount(values []*TFloat, interv *functions.Interval) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
+	defer runtime.KeepAlive(interv)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TemporalWcountTransfn(_state, functions.TemporalFromPointer(_v.Pointer()), interv)
@@ -1581,6 +1706,8 @@ func TFloatWCount(values []*TFloat, interv *functions.Interval) (*Temporal, erro
 
 // TFloatWAvgAgg is the aggregate wAvgAgg: MEOS tnumber_wavg_transfn over the values, then tnumber_tavg_finalfn.
 func TFloatWAvgAgg(values []*TFloat, interv *functions.Interval) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
+	defer runtime.KeepAlive(interv)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TnumberWavgTransfn(_state, functions.TemporalFromPointer(_v.Pointer()), interv)
@@ -1598,6 +1725,7 @@ func TFloatWAvgAgg(values []*TFloat, interv *functions.Interval) (*Temporal, err
 
 // TFloatReachabilityFilterAgg is the aggregate reachabilityFilterAgg: MEOS temporal_reachability_filter_transfn over the values, then temporal_reachability_filter_finalfn.
 func TFloatReachabilityFilterAgg(values []*TFloat, maxspeed float64) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	var _state unsafe.Pointer
 	for _, _v := range values {
 		_s, _err := functions.TemporalReachabilityFilterTransfn(_state, functions.TInstantFromPointer(_v.Pointer()), maxspeed)

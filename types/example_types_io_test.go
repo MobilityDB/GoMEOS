@@ -43,10 +43,10 @@ func Example_sequenceAtGeometry() {
 	// restriction MEOS answers as a sequence set. It reads the value as
 	// #ExampleTGeomPointFromText does.
 	temp, _ := types.TGeomPointFromText("[Point(0 0)@2024-12-06, Point(2 0)@2024-12-08]")
-	seq := types.TGeomPointSeqFromPointer(temp.Pointer())
+	seq := types.Cast[types.TGeomPointSeq](temp)
 	box, _ := types.GeometryFromText("Polygon((0 -1,1 -1,1 1,0 1,0 -1))")
 	at, err := seq.AtGeom(&box.Geo)
-	fmt.Println(types.TGeomPointFromPointer(at.Pointer()), err)
+	fmt.Println(types.Cast[types.TGeomPoint](at), err)
 	// Output:
 	// {[POINT(0 0)@2024-12-06 00:00:00+00, POINT(1 0)@2024-12-07 00:00:00+00]} <nil>
 }

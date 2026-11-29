@@ -5,6 +5,8 @@ package types
 import (
 	"fmt"
 
+	"runtime"
+
 	"unsafe"
 
 	"github.com/MobilityDB/GoMEOS/functions"
@@ -16,12 +18,14 @@ type TJsonb struct {
 
 // TJsonbFromPointer wraps a MEOS pointer, answering nil for nil so an
 // absent MEOS result stays absent rather than becoming a live handle.
+// The value answered owns p and releases it (#own): p is a value MEOS
+// allocated and nothing else frees.
 func TJsonbFromPointer(p unsafe.Pointer) *TJsonb {
 	if p == nil {
 		return nil
 	}
 	v := &TJsonb{}
-	v.ptr = p
+	v.own(p, functions.Free)
 	return v
 }
 
@@ -45,6 +49,8 @@ func TJsonbFromText(str string) (*TJsonb, error) {
 
 // TJsonbFromBaseTemp is MEOS tjsonb_from_base_temp.
 func TJsonbFromBaseTemp(jsonb *Jsonb, temp *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(jsonb)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.TjsonbFromBaseTemp(functions.JsonbFromPointer(jsonb.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -54,6 +60,7 @@ func TJsonbFromBaseTemp(jsonb *Jsonb, temp *Temporal) (*Temporal, error) {
 
 // ToTtext is MEOS tjsonb_to_ttext.
 func (x *TJsonb) ToTtext() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TjsonbToTtext(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -63,6 +70,7 @@ func (x *TJsonb) ToTtext() (*Temporal, error) {
 
 // EndValue is MEOS tjsonb_end_value.
 func (x *TJsonb) EndValue() (*Jsonb, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TjsonbEndValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -72,6 +80,7 @@ func (x *TJsonb) EndValue() (*Jsonb, error) {
 
 // StartValue is MEOS tjsonb_start_value.
 func (x *TJsonb) StartValue() (*Jsonb, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TjsonbStartValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -81,6 +90,7 @@ func (x *TJsonb) StartValue() (*Jsonb, error) {
 
 // Value is MEOS tjsonb_value.
 func (x *TJsonb) Value() (*Jsonb, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TjsonbValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -90,6 +100,7 @@ func (x *TJsonb) Value() (*Jsonb, error) {
 
 // ValueAtTimestamptz is MEOS tjsonb_value_at_timestamptz.
 func (x *TJsonb) ValueAtTimestamptz(t int64, strict bool) (*Jsonb, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TjsonbValueAtTimestamptz(functions.TemporalFromPointer(x.Pointer()), t, strict)
 	if _err != nil {
 		return nil, false, _err
@@ -102,6 +113,7 @@ func (x *TJsonb) ValueAtTimestamptz(t int64, strict bool) (*Jsonb, bool, error) 
 
 // ValueN is MEOS tjsonb_value_n.
 func (x *TJsonb) ValueN(n int) (*Jsonb, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TjsonbValueN(functions.TemporalFromPointer(x.Pointer()), n)
 	if _err != nil {
 		return nil, false, _err
@@ -114,6 +126,7 @@ func (x *TJsonb) ValueN(n int) (*Jsonb, bool, error) {
 
 // Values is MEOS tjsonb_values.
 func (x *TJsonb) Values() ([]*Jsonb, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TjsonbValues(functions.TemporalFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
@@ -129,6 +142,7 @@ func (x *TJsonb) Values() ([]*Jsonb, error) {
 
 // Unnest is MEOS tjsonb_unnest.
 func (x *TJsonb) Unnest(values unsafe.Pointer) ([]*SpanSet, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TjsonbUnnest(functions.TemporalFromPointer(x.Pointer()), values, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -144,6 +158,7 @@ func (x *TJsonb) Unnest(values unsafe.Pointer) ([]*SpanSet, error) {
 
 // ArrayElement is MEOS tjsonb_array_element.
 func (x *TJsonb) ArrayElement(idx int, null_handle string) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_e_null_handle, _err := functions.NullhandletypeFromString(null_handle)
 	if _err != nil {
 		return nil, _err
@@ -157,6 +172,7 @@ func (x *TJsonb) ArrayElement(idx int, null_handle string) (*Temporal, error) {
 
 // ArrayElementText is MEOS tjsonb_array_element_text.
 func (x *TJsonb) ArrayElementText(idx int, null_handle string) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_e_null_handle, _err := functions.NullhandletypeFromString(null_handle)
 	if _err != nil {
 		return nil, _err
@@ -170,6 +186,7 @@ func (x *TJsonb) ArrayElementText(idx int, null_handle string) (*Temporal, error
 
 // ArrayLength is MEOS tjsonb_array_length.
 func (x *TJsonb) ArrayLength() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TjsonbArrayLength(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -179,6 +196,7 @@ func (x *TJsonb) ArrayLength() (*Temporal, error) {
 
 // Delete is MEOS tjsonb_delete.
 func (x *TJsonb) Delete(key string) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TjsonbDelete(functions.TemporalFromPointer(x.Pointer()), key)
 	if _err != nil {
 		return nil, _err
@@ -188,6 +206,8 @@ func (x *TJsonb) Delete(key string) (*Temporal, error) {
 
 // DeleteArray is MEOS tjsonb_delete_array.
 func (x *TJsonb) DeleteArray(keys []*Text) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(keys)
 	_ptrs_keys := make([]unsafe.Pointer, len(keys))
 	for _i, _v := range keys {
 		_ptrs_keys[_i] = _v.Pointer()
@@ -205,6 +225,7 @@ func (x *TJsonb) DeleteArray(keys []*Text) (*Temporal, error) {
 
 // DeleteIndex is MEOS tjsonb_delete_index.
 func (x *TJsonb) DeleteIndex(idx int) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TjsonbDeleteIndex(functions.TemporalFromPointer(x.Pointer()), idx)
 	if _err != nil {
 		return nil, _err
@@ -214,6 +235,8 @@ func (x *TJsonb) DeleteIndex(idx int) (*Temporal, error) {
 
 // DeletePath is MEOS tjsonb_delete_path.
 func (x *TJsonb) DeletePath(path_elems []*Text) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(path_elems)
 	_ptrs_path_elems := make([]unsafe.Pointer, len(path_elems))
 	for _i, _v := range path_elems {
 		_ptrs_path_elems[_i] = _v.Pointer()
@@ -231,6 +254,7 @@ func (x *TJsonb) DeletePath(path_elems []*Text) (*Temporal, error) {
 
 // Exists is MEOS tjsonb_exists.
 func (x *TJsonb) Exists(key string) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TjsonbExists(functions.TemporalFromPointer(x.Pointer()), key)
 	if _err != nil {
 		return nil, _err
@@ -240,6 +264,8 @@ func (x *TJsonb) Exists(key string) (*Temporal, error) {
 
 // ExistsAll is MEOS tjsonb_exists_all.
 func (x *TJsonb) ExistsAll(keys []*Text) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(keys)
 	_ptrs_keys := make([]unsafe.Pointer, len(keys))
 	for _i, _v := range keys {
 		_ptrs_keys[_i] = _v.Pointer()
@@ -257,6 +283,8 @@ func (x *TJsonb) ExistsAll(keys []*Text) (*Temporal, error) {
 
 // ExistsAny is MEOS tjsonb_exists_any.
 func (x *TJsonb) ExistsAny(keys []*Text) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(keys)
 	_ptrs_keys := make([]unsafe.Pointer, len(keys))
 	for _i, _v := range keys {
 		_ptrs_keys[_i] = _v.Pointer()
@@ -274,6 +302,8 @@ func (x *TJsonb) ExistsAny(keys []*Text) (*Temporal, error) {
 
 // ExistsArray is MEOS tjsonb_exists_array.
 func (x *TJsonb) ExistsArray(keys []*Text, any bool) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(keys)
 	_ptrs_keys := make([]unsafe.Pointer, len(keys))
 	for _i, _v := range keys {
 		_ptrs_keys[_i] = _v.Pointer()
@@ -291,6 +321,8 @@ func (x *TJsonb) ExistsArray(keys []*Text, any bool) (*Temporal, error) {
 
 // ExtractPath is MEOS tjsonb_extract_path.
 func (x *TJsonb) ExtractPath(path_elems []*Text, null_handle string) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(path_elems)
 	_ptrs_path_elems := make([]unsafe.Pointer, len(path_elems))
 	for _i, _v := range path_elems {
 		_ptrs_path_elems[_i] = _v.Pointer()
@@ -312,6 +344,8 @@ func (x *TJsonb) ExtractPath(path_elems []*Text, null_handle string) (*Temporal,
 
 // ExtractPathText is MEOS tjsonb_extract_path_text.
 func (x *TJsonb) ExtractPathText(path_elems []*Text, null_handle string) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(path_elems)
 	_ptrs_path_elems := make([]unsafe.Pointer, len(path_elems))
 	for _i, _v := range path_elems {
 		_ptrs_path_elems[_i] = _v.Pointer()
@@ -333,6 +367,9 @@ func (x *TJsonb) ExtractPathText(path_elems []*Text, null_handle string) (*Tempo
 
 // Insert is MEOS tjsonb_insert.
 func (x *TJsonb) Insert(keys []*Text, newjb *Jsonb, after bool) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(keys)
+	defer runtime.KeepAlive(newjb)
 	_ptrs_keys := make([]unsafe.Pointer, len(keys))
 	for _i, _v := range keys {
 		_ptrs_keys[_i] = _v.Pointer()
@@ -350,6 +387,7 @@ func (x *TJsonb) Insert(keys []*Text, newjb *Jsonb, after bool) (*Temporal, erro
 
 // ObjectField is MEOS tjsonb_object_field.
 func (x *TJsonb) ObjectField(key string, null_handle string) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_e_null_handle, _err := functions.NullhandletypeFromString(null_handle)
 	if _err != nil {
 		return nil, _err
@@ -363,6 +401,7 @@ func (x *TJsonb) ObjectField(key string, null_handle string) (*Temporal, error) 
 
 // ObjectFieldText is MEOS tjsonb_object_field_text.
 func (x *TJsonb) ObjectFieldText(key string, null_handle string) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_e_null_handle, _err := functions.NullhandletypeFromString(null_handle)
 	if _err != nil {
 		return nil, _err
@@ -376,6 +415,9 @@ func (x *TJsonb) ObjectFieldText(key string, null_handle string) (*Temporal, err
 
 // PathExists is MEOS tjsonb_path_exists.
 func (x *TJsonb) PathExists(jp *JsonPath, vars *Jsonb, silent bool, tz bool) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(jp)
+	defer runtime.KeepAlive(vars)
 	_r0, _err := functions.TjsonbPathExists(functions.TemporalFromPointer(x.Pointer()), functions.JsonPathFromPointer(jp.Pointer()), functions.JsonbFromPointer(vars.Pointer()), silent, tz)
 	if _err != nil {
 		return nil, _err
@@ -385,6 +427,9 @@ func (x *TJsonb) PathExists(jp *JsonPath, vars *Jsonb, silent bool, tz bool) (*T
 
 // PathMatch is MEOS tjsonb_path_match.
 func (x *TJsonb) PathMatch(jp *JsonPath, vars *Jsonb, silent bool, tz bool) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(jp)
+	defer runtime.KeepAlive(vars)
 	_r0, _err := functions.TjsonbPathMatch(functions.TemporalFromPointer(x.Pointer()), functions.JsonPathFromPointer(jp.Pointer()), functions.JsonbFromPointer(vars.Pointer()), silent, tz)
 	if _err != nil {
 		return nil, _err
@@ -394,6 +439,9 @@ func (x *TJsonb) PathMatch(jp *JsonPath, vars *Jsonb, silent bool, tz bool) (*Te
 
 // PathQueryArray is MEOS tjsonb_path_query_array.
 func (x *TJsonb) PathQueryArray(jp *JsonPath, vars *Jsonb, silent bool, tz bool) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(jp)
+	defer runtime.KeepAlive(vars)
 	_r0, _err := functions.TjsonbPathQueryArray(functions.TemporalFromPointer(x.Pointer()), functions.JsonPathFromPointer(jp.Pointer()), functions.JsonbFromPointer(vars.Pointer()), silent, tz)
 	if _err != nil {
 		return nil, _err
@@ -403,6 +451,9 @@ func (x *TJsonb) PathQueryArray(jp *JsonPath, vars *Jsonb, silent bool, tz bool)
 
 // PathQueryFirst is MEOS tjsonb_path_query_first.
 func (x *TJsonb) PathQueryFirst(jp *JsonPath, vars *Jsonb, silent bool, tz bool) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(jp)
+	defer runtime.KeepAlive(vars)
 	_r0, _err := functions.TjsonbPathQueryFirst(functions.TemporalFromPointer(x.Pointer()), functions.JsonPathFromPointer(jp.Pointer()), functions.JsonbFromPointer(vars.Pointer()), silent, tz)
 	if _err != nil {
 		return nil, _err
@@ -412,6 +463,7 @@ func (x *TJsonb) PathQueryFirst(jp *JsonPath, vars *Jsonb, silent bool, tz bool)
 
 // Pretty is MEOS tjsonb_pretty.
 func (x *TJsonb) Pretty() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TjsonbPretty(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -421,6 +473,9 @@ func (x *TJsonb) Pretty() (*Temporal, error) {
 
 // Set is MEOS tjsonb_set.
 func (x *TJsonb) Set(keys []*Text, newjb *Jsonb, create bool) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(keys)
+	defer runtime.KeepAlive(newjb)
 	_ptrs_keys := make([]unsafe.Pointer, len(keys))
 	for _i, _v := range keys {
 		_ptrs_keys[_i] = _v.Pointer()
@@ -438,6 +493,9 @@ func (x *TJsonb) Set(keys []*Text, newjb *Jsonb, create bool) (*Temporal, error)
 
 // SetLax is MEOS tjsonb_set_lax.
 func (x *TJsonb) SetLax(keys []*Text, newjb *Jsonb, create bool, null_handle string) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(keys)
+	defer runtime.KeepAlive(newjb)
 	_ptrs_keys := make([]unsafe.Pointer, len(keys))
 	for _i, _v := range keys {
 		_ptrs_keys[_i] = _v.Pointer()
@@ -459,6 +517,7 @@ func (x *TJsonb) SetLax(keys []*Text, newjb *Jsonb, create bool, null_handle str
 
 // StripNulls is MEOS tjsonb_strip_nulls.
 func (x *TJsonb) StripNulls(strip_in_arrays bool) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TjsonbStripNulls(functions.TemporalFromPointer(x.Pointer()), strip_in_arrays)
 	if _err != nil {
 		return nil, _err
@@ -468,6 +527,7 @@ func (x *TJsonb) StripNulls(strip_in_arrays bool) (*Temporal, error) {
 
 // ToTbigint is MEOS tjsonb_to_tbigint.
 func (x *TJsonb) ToTbigint(key string, null_handle string) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_e_null_handle, _err := functions.NullhandletypeFromString(null_handle)
 	if _err != nil {
 		return nil, _err
@@ -481,6 +541,7 @@ func (x *TJsonb) ToTbigint(key string, null_handle string) (*Temporal, error) {
 
 // ToTbool is MEOS tjsonb_to_tbool.
 func (x *TJsonb) ToTbool(key string, null_handle string) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_e_null_handle, _err := functions.NullhandletypeFromString(null_handle)
 	if _err != nil {
 		return nil, _err
@@ -494,6 +555,7 @@ func (x *TJsonb) ToTbool(key string, null_handle string) (*Temporal, error) {
 
 // ToTfloat is MEOS tjsonb_to_tfloat.
 func (x *TJsonb) ToTfloat(key string, interp string, null_handle string) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_e_interp, _err := functions.InterptypeFromString(interp)
 	if _err != nil {
 		return nil, _err
@@ -511,6 +573,7 @@ func (x *TJsonb) ToTfloat(key string, interp string, null_handle string) (*Tempo
 
 // ToTgeogpoint is MEOS tjsonb_to_tgeogpoint.
 func (x *TJsonb) ToTgeogpoint(key string, interp string, null_handle string) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_e_interp, _err := functions.InterptypeFromString(interp)
 	if _err != nil {
 		return nil, _err
@@ -528,6 +591,7 @@ func (x *TJsonb) ToTgeogpoint(key string, interp string, null_handle string) (*T
 
 // ToTgeography is MEOS tjsonb_to_tgeography.
 func (x *TJsonb) ToTgeography(key string, null_handle string) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_e_null_handle, _err := functions.NullhandletypeFromString(null_handle)
 	if _err != nil {
 		return nil, _err
@@ -541,6 +605,7 @@ func (x *TJsonb) ToTgeography(key string, null_handle string) (*Temporal, error)
 
 // ToTgeometry is MEOS tjsonb_to_tgeometry.
 func (x *TJsonb) ToTgeometry(key string, null_handle string) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_e_null_handle, _err := functions.NullhandletypeFromString(null_handle)
 	if _err != nil {
 		return nil, _err
@@ -554,6 +619,7 @@ func (x *TJsonb) ToTgeometry(key string, null_handle string) (*Temporal, error) 
 
 // ToTgeompoint is MEOS tjsonb_to_tgeompoint.
 func (x *TJsonb) ToTgeompoint(key string, interp string, null_handle string) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_e_interp, _err := functions.InterptypeFromString(interp)
 	if _err != nil {
 		return nil, _err
@@ -571,6 +637,7 @@ func (x *TJsonb) ToTgeompoint(key string, interp string, null_handle string) (*T
 
 // ToTint is MEOS tjsonb_to_tint.
 func (x *TJsonb) ToTint(key string, null_handle string) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_e_null_handle, _err := functions.NullhandletypeFromString(null_handle)
 	if _err != nil {
 		return nil, _err
@@ -584,6 +651,7 @@ func (x *TJsonb) ToTint(key string, null_handle string) (*Temporal, error) {
 
 // ToTtextKey is MEOS tjsonb_to_ttext_key.
 func (x *TJsonb) ToTtextKey(key string, null_handle string) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_e_null_handle, _err := functions.NullhandletypeFromString(null_handle)
 	if _err != nil {
 		return nil, _err
@@ -597,6 +665,8 @@ func (x *TJsonb) ToTtextKey(key string, null_handle string) (*Temporal, error) {
 
 // AtValue is MEOS tjsonb_at_value.
 func (x *TJsonb) AtValue(jsb *Jsonb) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(jsb)
 	_r0, _err := functions.TjsonbAtValue(functions.TemporalFromPointer(x.Pointer()), functions.JsonbFromPointer(jsb.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -606,6 +676,8 @@ func (x *TJsonb) AtValue(jsb *Jsonb) (*Temporal, error) {
 
 // MinusValue is MEOS tjsonb_minus_value.
 func (x *TJsonb) MinusValue(jsb *Jsonb) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(jsb)
 	_r0, _err := functions.TjsonbMinusValue(functions.TemporalFromPointer(x.Pointer()), functions.JsonbFromPointer(jsb.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -619,7 +691,7 @@ func TJsonbFromHexWKB(hexwkb string) (*TJsonb, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return TJsonbFromPointer(r.Pointer()), nil
+	return Cast[TJsonb](r), nil
 }
 
 // TJsonbFromWKB is the portable fromWKB of MEOS temporal_from_wkb.
@@ -628,7 +700,7 @@ func TJsonbFromWKB(wkb []byte) (*TJsonb, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return TJsonbFromPointer(r.Pointer()), nil
+	return Cast[TJsonb](r), nil
 }
 
 // String is the text MEOS writes this value as, MEOS temporal_out.
@@ -642,6 +714,8 @@ func (x *TJsonb) String() string {
 
 // op_always_eq_tjsonb_jsonb is MEOS always_eq_tjsonb_jsonb.
 func (x *TJsonb) op_always_eq_tjsonb_jsonb(jb *Jsonb) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(jb)
 	_r0, _err := functions.AlwaysEqTjsonbJsonb(functions.TemporalFromPointer(x.Pointer()), functions.JsonbFromPointer(jb.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -651,6 +725,8 @@ func (x *TJsonb) op_always_eq_tjsonb_jsonb(jb *Jsonb) (int, error) {
 
 // op_always_eq_tjsonb_tjsonb is MEOS always_eq_tjsonb_tjsonb.
 func (x *TJsonb) op_always_eq_tjsonb_tjsonb(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.AlwaysEqTjsonbTjsonb(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -671,6 +747,8 @@ func (x *TJsonb) AlwaysEq(other any) (int, error) {
 
 // op_always_ne_tjsonb_jsonb is MEOS always_ne_tjsonb_jsonb.
 func (x *TJsonb) op_always_ne_tjsonb_jsonb(jb *Jsonb) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(jb)
 	_r0, _err := functions.AlwaysNeTjsonbJsonb(functions.TemporalFromPointer(x.Pointer()), functions.JsonbFromPointer(jb.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -680,6 +758,8 @@ func (x *TJsonb) op_always_ne_tjsonb_jsonb(jb *Jsonb) (int, error) {
 
 // op_always_ne_tjsonb_tjsonb is MEOS always_ne_tjsonb_tjsonb.
 func (x *TJsonb) op_always_ne_tjsonb_tjsonb(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.AlwaysNeTjsonbTjsonb(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -700,6 +780,8 @@ func (x *TJsonb) AlwaysNe(other any) (int, error) {
 
 // op_concat_tjsonb_jsonb is MEOS concat_tjsonb_jsonb.
 func (x *TJsonb) op_concat_tjsonb_jsonb(jb *Jsonb) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(jb)
 	_r0, _err := functions.ConcatTjsonbJsonb(functions.TemporalFromPointer(x.Pointer()), functions.JsonbFromPointer(jb.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -709,6 +791,8 @@ func (x *TJsonb) op_concat_tjsonb_jsonb(jb *Jsonb) (*Temporal, error) {
 
 // op_concat_tjsonb_tjsonb is MEOS concat_tjsonb_tjsonb.
 func (x *TJsonb) op_concat_tjsonb_tjsonb(temp2 *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.ConcatTjsonbTjsonb(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -729,6 +813,8 @@ func (x *TJsonb) Concat(other any) (*Temporal, error) {
 
 // op_ever_eq_tjsonb_jsonb is MEOS ever_eq_tjsonb_jsonb.
 func (x *TJsonb) op_ever_eq_tjsonb_jsonb(jb *Jsonb) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(jb)
 	_r0, _err := functions.EverEqTjsonbJsonb(functions.TemporalFromPointer(x.Pointer()), functions.JsonbFromPointer(jb.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -738,6 +824,8 @@ func (x *TJsonb) op_ever_eq_tjsonb_jsonb(jb *Jsonb) (int, error) {
 
 // op_ever_eq_tjsonb_tjsonb is MEOS ever_eq_tjsonb_tjsonb.
 func (x *TJsonb) op_ever_eq_tjsonb_tjsonb(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.EverEqTjsonbTjsonb(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -758,6 +846,8 @@ func (x *TJsonb) EverEq(other any) (int, error) {
 
 // op_ever_ne_tjsonb_jsonb is MEOS ever_ne_tjsonb_jsonb.
 func (x *TJsonb) op_ever_ne_tjsonb_jsonb(jb *Jsonb) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(jb)
 	_r0, _err := functions.EverNeTjsonbJsonb(functions.TemporalFromPointer(x.Pointer()), functions.JsonbFromPointer(jb.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -767,6 +857,8 @@ func (x *TJsonb) op_ever_ne_tjsonb_jsonb(jb *Jsonb) (int, error) {
 
 // op_ever_ne_tjsonb_tjsonb is MEOS ever_ne_tjsonb_tjsonb.
 func (x *TJsonb) op_ever_ne_tjsonb_tjsonb(temp2 *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.EverNeTjsonbTjsonb(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -787,6 +879,8 @@ func (x *TJsonb) EverNe(other any) (int, error) {
 
 // op_teq_tjsonb_jsonb is MEOS teq_tjsonb_jsonb.
 func (x *TJsonb) op_teq_tjsonb_jsonb(jb *Jsonb) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(jb)
 	_r0, _err := functions.TeqTjsonbJsonb(functions.TemporalFromPointer(x.Pointer()), functions.JsonbFromPointer(jb.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -807,6 +901,8 @@ func (x *TJsonb) Teq(other any) (*Temporal, error) {
 
 // op_contained_tjsonb_jsonb is MEOS contained_tjsonb_jsonb.
 func (x *TJsonb) op_contained_tjsonb_jsonb(jb *Jsonb) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(jb)
 	_r0, _err := functions.ContainedTjsonbJsonb(functions.TemporalFromPointer(x.Pointer()), functions.JsonbFromPointer(jb.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -816,6 +912,8 @@ func (x *TJsonb) op_contained_tjsonb_jsonb(jb *Jsonb) (*Temporal, error) {
 
 // op_contained_tjsonb_tjsonb is MEOS contained_tjsonb_tjsonb.
 func (x *TJsonb) op_contained_tjsonb_tjsonb(temp2 *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.ContainedTjsonbTjsonb(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -836,6 +934,8 @@ func (x *TJsonb) TjsonbContained(other any) (*Temporal, error) {
 
 // op_contains_tjsonb_jsonb is MEOS contains_tjsonb_jsonb.
 func (x *TJsonb) op_contains_tjsonb_jsonb(jb *Jsonb) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(jb)
 	_r0, _err := functions.ContainsTjsonbJsonb(functions.TemporalFromPointer(x.Pointer()), functions.JsonbFromPointer(jb.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -845,6 +945,8 @@ func (x *TJsonb) op_contains_tjsonb_jsonb(jb *Jsonb) (*Temporal, error) {
 
 // op_contains_tjsonb_tjsonb is MEOS contains_tjsonb_tjsonb.
 func (x *TJsonb) op_contains_tjsonb_tjsonb(temp2 *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.ContainsTjsonbTjsonb(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -865,6 +967,8 @@ func (x *TJsonb) TjsonbContains(other any) (*Temporal, error) {
 
 // op_tne_tjsonb_jsonb is MEOS tne_tjsonb_jsonb.
 func (x *TJsonb) op_tne_tjsonb_jsonb(jb *Jsonb) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(jb)
 	_r0, _err := functions.TneTjsonbJsonb(functions.TemporalFromPointer(x.Pointer()), functions.JsonbFromPointer(jb.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -885,6 +989,7 @@ func (x *TJsonb) Tne(other any) (*Temporal, error) {
 
 // TJsonbTCount is the aggregate tCount: MEOS temporal_tcount_transfn over the values, then temporal_tagg_finalfn.
 func TJsonbTCount(values []*TJsonb) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TemporalTcountTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
@@ -902,6 +1007,8 @@ func TJsonbTCount(values []*TJsonb) (*Temporal, error) {
 
 // TJsonbWCount is the aggregate wCount: MEOS temporal_wcount_transfn over the values, then temporal_tagg_finalfn.
 func TJsonbWCount(values []*TJsonb, interv *functions.Interval) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
+	defer runtime.KeepAlive(interv)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TemporalWcountTransfn(_state, functions.TemporalFromPointer(_v.Pointer()), interv)
@@ -919,6 +1026,7 @@ func TJsonbWCount(values []*TJsonb, interv *functions.Interval) (*Temporal, erro
 
 // TJsonbMergeAgg is the aggregate mergeAgg: MEOS temporal_merge_transfn over the values, then temporal_tagg_finalfn.
 func TJsonbMergeAgg(values []*TJsonb) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TemporalMergeTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
@@ -936,6 +1044,8 @@ func TJsonbMergeAgg(values []*TJsonb) (*Temporal, error) {
 
 // TJsonbAppendInstantAgg is the aggregate appendInstantAgg: MEOS temporal_app_tinst_transfn over the values, then temporal_append_finalfn.
 func TJsonbAppendInstantAgg(values []*TJsonb, interp string, maxdist float64, maxt *functions.Interval) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
+	defer runtime.KeepAlive(maxt)
 	_state := &functions.Temporal{}
 	_e_interp, _err := functions.InterptypeFromString(interp)
 	if _err != nil {
@@ -957,6 +1067,7 @@ func TJsonbAppendInstantAgg(values []*TJsonb, interp string, maxdist float64, ma
 
 // TJsonbAppendSequenceAgg is the aggregate appendSequenceAgg: MEOS temporal_app_tseq_transfn over the values, then temporal_append_finalfn.
 func TJsonbAppendSequenceAgg(values []*TJsonb) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.Temporal{}
 	for _, _v := range values {
 		_s, _err := functions.TemporalAppTseqTransfn(_state, functions.TSequenceFromPointer(_v.Pointer()))

@@ -5,6 +5,8 @@ package types
 import (
 	"fmt"
 
+	"runtime"
+
 	"unsafe"
 
 	"github.com/MobilityDB/GoMEOS/functions"
@@ -16,12 +18,14 @@ type DateSpan struct {
 
 // DateSpanFromPointer wraps a MEOS pointer, answering nil for nil so an
 // absent MEOS result stays absent rather than becoming a live handle.
+// The value answered owns p and releases it (#own): p is a value MEOS
+// allocated and nothing else frees.
 func DateSpanFromPointer(p unsafe.Pointer) *DateSpan {
 	if p == nil {
 		return nil
 	}
 	v := &DateSpan{}
-	v.ptr = p
+	v.own(p, functions.Free)
 	return v
 }
 
@@ -45,6 +49,7 @@ func DateSpanMake(lower int32, upper int32, lower_inc bool, upper_inc bool) (*Sp
 
 // ToTstzspan is MEOS datespan_to_tstzspan.
 func (x *DateSpan) ToTstzspan() (*Span, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.DatespanToTstzspan(functions.SpanFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -54,6 +59,7 @@ func (x *DateSpan) ToTstzspan() (*Span, error) {
 
 // Duration is MEOS datespan_duration.
 func (x *DateSpan) Duration() (*functions.Interval, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.DatespanDuration(functions.SpanFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -63,6 +69,7 @@ func (x *DateSpan) Duration() (*functions.Interval, error) {
 
 // Lower is MEOS datespan_lower.
 func (x *DateSpan) Lower() (int32, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.DatespanLower(functions.SpanFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -72,6 +79,7 @@ func (x *DateSpan) Lower() (int32, error) {
 
 // Upper is MEOS datespan_upper.
 func (x *DateSpan) Upper() (int32, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.DatespanUpper(functions.SpanFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -81,6 +89,7 @@ func (x *DateSpan) Upper() (int32, error) {
 
 // Scale is MEOS datespan_scale.
 func (x *DateSpan) Scale(width int) (*Span, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.DatespanScale(functions.SpanFromPointer(x.Pointer()), width)
 	if _err != nil {
 		return nil, _err
@@ -90,6 +99,7 @@ func (x *DateSpan) Scale(width int) (*Span, error) {
 
 // ShiftScale is MEOS datespan_shift_scale.
 func (x *DateSpan) ShiftScale(shift int, width int) (*Span, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.DatespanShiftScale(functions.SpanFromPointer(x.Pointer()), shift, width)
 	if _err != nil {
 		return nil, _err
@@ -99,6 +109,7 @@ func (x *DateSpan) ShiftScale(shift int, width int) (*Span, error) {
 
 // Shift is MEOS datespan_shift.
 func (x *DateSpan) Shift(shift int) (*Span, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.DatespanShift(functions.SpanFromPointer(x.Pointer()), shift)
 	if _err != nil {
 		return nil, _err
@@ -108,6 +119,8 @@ func (x *DateSpan) Shift(shift int) (*Span, error) {
 
 // Bins is MEOS datespan_bins.
 func (x *DateSpan) Bins(duration *functions.Interval, torigin int32, border_inc bool) ([]*Span, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(duration)
 	var _count int32
 	_r0, _err := functions.DatespanBins(functions.SpanFromPointer(x.Pointer()), duration, torigin, border_inc, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -123,6 +136,7 @@ func (x *DateSpan) Bins(duration *functions.Interval, torigin int32, border_inc 
 
 // DateSpanGetBin is MEOS datespan_get_bin.
 func DateSpanGetBin(d int32, duration *functions.Interval, torigin int32) (*Span, error) {
+	defer runtime.KeepAlive(duration)
 	_r0, _err := functions.DatespanGetBin(d, duration, torigin)
 	if _err != nil {
 		return nil, _err
@@ -145,7 +159,7 @@ func DateSpanFromHexWKB(hexwkb string) (*DateSpan, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return DateSpanFromPointer(r.Pointer()), nil
+	return Cast[DateSpan](r), nil
 }
 
 // DateSpanFromWKB is the portable fromWKB of MEOS span_from_wkb.
@@ -154,11 +168,12 @@ func DateSpanFromWKB(wkb []byte) (*DateSpan, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return DateSpanFromPointer(r.Pointer()), nil
+	return Cast[DateSpan](r), nil
 }
 
 // DateSpanOverafter is MEOS overafter_date_span.
 func DateSpanOverafter(d int32, s *Span) (bool, error) {
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.OverafterDateSpan(d, functions.SpanFromPointer(s.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -168,6 +183,7 @@ func DateSpanOverafter(d int32, s *Span) (bool, error) {
 
 // DateSpanOverbefore is MEOS overbefore_date_span.
 func DateSpanOverbefore(d int32, s *Span) (bool, error) {
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.OverbeforeDateSpan(d, functions.SpanFromPointer(s.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -177,6 +193,7 @@ func DateSpanOverbefore(d int32, s *Span) (bool, error) {
 
 // DateSpanMinus is MEOS minus_date_span.
 func DateSpanMinus(d int32, s *Span) (*SpanSet, error) {
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.MinusDateSpan(d, functions.SpanFromPointer(s.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -186,6 +203,7 @@ func DateSpanMinus(d int32, s *Span) (*SpanSet, error) {
 
 // op_adjacent_span_date is MEOS adjacent_span_date.
 func (x *DateSpan) op_adjacent_span_date(d int32) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AdjacentSpanDate(functions.SpanFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return false, _err
@@ -208,6 +226,7 @@ func (x *DateSpan) Adjacent(other any) (bool, error) {
 
 // op_after_span_date is MEOS after_span_date.
 func (x *DateSpan) op_after_span_date(d int32) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AfterSpanDate(functions.SpanFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return false, _err
@@ -222,6 +241,7 @@ func (x *DateSpan) After(d int32) (bool, error) {
 
 // op_before_span_date is MEOS before_span_date.
 func (x *DateSpan) op_before_span_date(d int32) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.BeforeSpanDate(functions.SpanFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return false, _err
@@ -236,6 +256,7 @@ func (x *DateSpan) Before(d int32) (bool, error) {
 
 // op_contains_span_date is MEOS contains_span_date.
 func (x *DateSpan) op_contains_span_date(d int32) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.ContainsSpanDate(functions.SpanFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return false, _err
@@ -258,6 +279,8 @@ func (x *DateSpan) Contains(other any) (bool, error) {
 
 // op_distance_datespan_datespan is MEOS distance_datespan_datespan.
 func (x *DateSpan) op_distance_datespan_datespan(s2 *Span) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s2)
 	_r0, _err := functions.DistanceDatespanDatespan(functions.SpanFromPointer(x.Pointer()), functions.SpanFromPointer(s2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -267,6 +290,7 @@ func (x *DateSpan) op_distance_datespan_datespan(s2 *Span) (int, error) {
 
 // op_distance_span_date is MEOS distance_span_date.
 func (x *DateSpan) op_distance_span_date(d int32) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.DistanceSpanDate(functions.SpanFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return 0, _err
@@ -287,6 +311,7 @@ func (x *DateSpan) Distance(other any) (int, error) {
 
 // op_intersection_span_date is MEOS intersection_span_date.
 func (x *DateSpan) op_intersection_span_date(d int32) (*Span, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.IntersectionSpanDate(functions.SpanFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return nil, _err
@@ -301,6 +326,7 @@ func (x *DateSpan) Intersection(d int32) (*Span, error) {
 
 // op_minus_span_date is MEOS minus_span_date.
 func (x *DateSpan) op_minus_span_date(d int32) (*SpanSet, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.MinusSpanDate(functions.SpanFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return nil, _err
@@ -323,6 +349,7 @@ func (x *DateSpan) Minus(other any) (*SpanSet, error) {
 
 // op_overafter_span_date is MEOS overafter_span_date.
 func (x *DateSpan) op_overafter_span_date(d int32) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.OverafterSpanDate(functions.SpanFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return false, _err
@@ -337,6 +364,7 @@ func (x *DateSpan) Overafter(d int32) (bool, error) {
 
 // op_overbefore_span_date is MEOS overbefore_span_date.
 func (x *DateSpan) op_overbefore_span_date(d int32) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.OverbeforeSpanDate(functions.SpanFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return false, _err
@@ -351,6 +379,7 @@ func (x *DateSpan) Overbefore(d int32) (bool, error) {
 
 // op_adjacent_date_span is MEOS adjacent_date_span.
 func (x *DateSpan) op_adjacent_date_span(d int32) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AdjacentDateSpan(d, functions.SpanFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -365,6 +394,7 @@ func (x *DateSpan) Radjacent(d int32) (bool, error) {
 
 // op_after_date_span is MEOS after_date_span.
 func (x *DateSpan) op_after_date_span(d int32) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AfterDateSpan(d, functions.SpanFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -379,6 +409,7 @@ func (x *DateSpan) Rafter(d int32) (bool, error) {
 
 // op_before_date_span is MEOS before_date_span.
 func (x *DateSpan) op_before_date_span(d int32) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.BeforeDateSpan(d, functions.SpanFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -393,6 +424,7 @@ func (x *DateSpan) Rbefore(d int32) (bool, error) {
 
 // op_contained_date_span is MEOS contained_date_span.
 func (x *DateSpan) op_contained_date_span(d int32) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.ContainedDateSpan(d, functions.SpanFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -407,6 +439,7 @@ func (x *DateSpan) Rcontained(d int32) (bool, error) {
 
 // op_intersection_date_span is MEOS intersection_date_span.
 func (x *DateSpan) op_intersection_date_span(d int32) (*Span, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.IntersectionDateSpan(d, functions.SpanFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -421,6 +454,7 @@ func (x *DateSpan) Rintersection(d int32) (*Span, error) {
 
 // op_minus_date_span is MEOS minus_date_span.
 func (x *DateSpan) op_minus_date_span(d int32) (*SpanSet, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.MinusDateSpan(d, functions.SpanFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -435,6 +469,7 @@ func (x *DateSpan) Rminus(d int32) (*SpanSet, error) {
 
 // op_overafter_date_span is MEOS overafter_date_span.
 func (x *DateSpan) op_overafter_date_span(d int32) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.OverafterDateSpan(d, functions.SpanFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -449,6 +484,7 @@ func (x *DateSpan) Roverafter(d int32) (bool, error) {
 
 // op_overbefore_date_span is MEOS overbefore_date_span.
 func (x *DateSpan) op_overbefore_date_span(d int32) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.OverbeforeDateSpan(d, functions.SpanFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -463,6 +499,7 @@ func (x *DateSpan) Roverbefore(d int32) (bool, error) {
 
 // op_union_date_span is MEOS union_date_span.
 func (x *DateSpan) op_union_date_span(d int32) (*SpanSet, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.UnionDateSpan(d, functions.SpanFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -477,6 +514,7 @@ func (x *DateSpan) Runion(d int32) (*SpanSet, error) {
 
 // op_union_span_date is MEOS union_span_date.
 func (x *DateSpan) op_union_span_date(d int32) (*SpanSet, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.UnionSpanDate(functions.SpanFromPointer(x.Pointer()), d)
 	if _err != nil {
 		return nil, _err

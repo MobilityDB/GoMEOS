@@ -5,6 +5,8 @@ package types
 import (
 	"fmt"
 
+	"runtime"
+
 	"unsafe"
 
 	"github.com/MobilityDB/GoMEOS/functions"
@@ -16,12 +18,14 @@ type TBigInt struct {
 
 // TBigIntFromPointer wraps a MEOS pointer, answering nil for nil so an
 // absent MEOS result stays absent rather than becoming a live handle.
+// The value answered owns p and releases it (#own): p is a value MEOS
+// allocated and nothing else frees.
 func TBigIntFromPointer(p unsafe.Pointer) *TBigInt {
 	if p == nil {
 		return nil
 	}
 	v := &TBigInt{}
-	v.ptr = p
+	v.own(p, functions.Free)
 	return v
 }
 
@@ -45,6 +49,7 @@ func TBigIntFromText(str string) (*TBigInt, error) {
 
 // TBigIntFromBaseTemp is MEOS tbigint_from_base_temp.
 func TBigIntFromBaseTemp(i int64, temp *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.TbigintFromBaseTemp(i, functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -54,6 +59,7 @@ func TBigIntFromBaseTemp(i int64, temp *Temporal) (*Temporal, error) {
 
 // ToTint is MEOS tbigint_to_tint.
 func (x *TBigInt) ToTint() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TbigintToTint(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -63,6 +69,7 @@ func (x *TBigInt) ToTint() (*Temporal, error) {
 
 // ToTfloat is MEOS tbigint_to_tfloat.
 func (x *TBigInt) ToTfloat() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TbigintToTfloat(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -72,6 +79,7 @@ func (x *TBigInt) ToTfloat() (*Temporal, error) {
 
 // EndValue is MEOS tbigint_end_value.
 func (x *TBigInt) EndValue() (int64, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TbigintEndValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -81,6 +89,7 @@ func (x *TBigInt) EndValue() (int64, error) {
 
 // MaxValue is MEOS tbigint_max_value.
 func (x *TBigInt) MaxValue() (int64, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TbigintMaxValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -90,6 +99,7 @@ func (x *TBigInt) MaxValue() (int64, error) {
 
 // MinValue is MEOS tbigint_min_value.
 func (x *TBigInt) MinValue() (int64, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TbigintMinValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -99,6 +109,7 @@ func (x *TBigInt) MinValue() (int64, error) {
 
 // StartValue is MEOS tbigint_start_value.
 func (x *TBigInt) StartValue() (int64, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TbigintStartValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -108,6 +119,7 @@ func (x *TBigInt) StartValue() (int64, error) {
 
 // Value is MEOS tbigint_value.
 func (x *TBigInt) Value() (int64, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TbigintValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -117,6 +129,7 @@ func (x *TBigInt) Value() (int64, error) {
 
 // ValueAtTimestamptz is MEOS tbigint_value_at_timestamptz.
 func (x *TBigInt) ValueAtTimestamptz(t int64, strict bool) (int64, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TbigintValueAtTimestamptz(functions.TemporalFromPointer(x.Pointer()), t, strict)
 	if _err != nil {
 		return 0, false, _err
@@ -129,6 +142,7 @@ func (x *TBigInt) ValueAtTimestamptz(t int64, strict bool) (int64, bool, error) 
 
 // ValueN is MEOS tbigint_value_n.
 func (x *TBigInt) ValueN(n int64) (int64, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TbigintValueN(functions.TemporalFromPointer(x.Pointer()), n)
 	if _err != nil {
 		return 0, false, _err
@@ -141,6 +155,7 @@ func (x *TBigInt) ValueN(n int64) (int64, bool, error) {
 
 // Values is MEOS tbigint_values.
 func (x *TBigInt) Values() ([]int64, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TbigintValues(functions.TemporalFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
@@ -152,6 +167,7 @@ func (x *TBigInt) Values() ([]int64, error) {
 
 // Unnest is MEOS tbigint_unnest.
 func (x *TBigInt) Unnest(values unsafe.Pointer) ([]*SpanSet, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TbigintUnnest(functions.TemporalFromPointer(x.Pointer()), values, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -167,6 +183,7 @@ func (x *TBigInt) Unnest(values unsafe.Pointer) ([]*SpanSet, error) {
 
 // ScaleValue is MEOS tbigint_scale_value.
 func (x *TBigInt) ScaleValue(width int64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TbigintScaleValue(functions.TemporalFromPointer(x.Pointer()), width)
 	if _err != nil {
 		return nil, _err
@@ -176,6 +193,7 @@ func (x *TBigInt) ScaleValue(width int64) (*Temporal, error) {
 
 // ShiftScaleValue is MEOS tbigint_shift_scale_value.
 func (x *TBigInt) ShiftScaleValue(shift int64, width int64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TbigintShiftScaleValue(functions.TemporalFromPointer(x.Pointer()), shift, width)
 	if _err != nil {
 		return nil, _err
@@ -185,6 +203,7 @@ func (x *TBigInt) ShiftScaleValue(shift int64, width int64) (*Temporal, error) {
 
 // ShiftValue is MEOS tbigint_shift_value.
 func (x *TBigInt) ShiftValue(shift int64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TbigintShiftValue(functions.TemporalFromPointer(x.Pointer()), shift)
 	if _err != nil {
 		return nil, _err
@@ -194,6 +213,7 @@ func (x *TBigInt) ShiftValue(shift int64) (*Temporal, error) {
 
 // AtValue is MEOS tbigint_at_value.
 func (x *TBigInt) AtValue(i int64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TbigintAtValue(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return nil, _err
@@ -203,6 +223,7 @@ func (x *TBigInt) AtValue(i int64) (*Temporal, error) {
 
 // MinusValue is MEOS tbigint_minus_value.
 func (x *TBigInt) MinusValue(i int64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TbigintMinusValue(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return nil, _err
@@ -212,6 +233,8 @@ func (x *TBigInt) MinusValue(i int64) (*Temporal, error) {
 
 // TimeBoxes is MEOS tbigint_time_boxes.
 func (x *TBigInt) TimeBoxes(duration *functions.Interval, torigin int64, border_inc bool) ([]*TBox, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(duration)
 	var _count int32
 	_r0, _err := functions.TbigintTimeBoxes(functions.TemporalFromPointer(x.Pointer()), duration, torigin, border_inc, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -227,6 +250,7 @@ func (x *TBigInt) TimeBoxes(duration *functions.Interval, torigin int64, border_
 
 // ValueBins is MEOS tbigint_value_bins.
 func (x *TBigInt) ValueBins(vsize int64, vorigin int64, border_inc bool) ([]*Span, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TbigintValueBins(functions.TemporalFromPointer(x.Pointer()), vsize, vorigin, border_inc, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -242,6 +266,7 @@ func (x *TBigInt) ValueBins(vsize int64, vorigin int64, border_inc bool) ([]*Spa
 
 // ValueBoxes is MEOS tbigint_value_boxes.
 func (x *TBigInt) ValueBoxes(vsize int64, vorigin int64, border_inc bool) ([]*TBox, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TbigintValueBoxes(functions.TemporalFromPointer(x.Pointer()), vsize, vorigin, border_inc, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -257,6 +282,7 @@ func (x *TBigInt) ValueBoxes(vsize int64, vorigin int64, border_inc bool) ([]*TB
 
 // ValueSplit is MEOS tbigint_value_split.
 func (x *TBigInt) ValueSplit(vsize int64, vorigin int64, border_inc bool, bins unsafe.Pointer) ([]*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TbigintValueSplit(functions.TemporalFromPointer(x.Pointer()), vsize, vorigin, border_inc, bins, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -272,6 +298,8 @@ func (x *TBigInt) ValueSplit(vsize int64, vorigin int64, border_inc bool, bins u
 
 // ValueTimeBoxes is MEOS tbigint_value_time_boxes.
 func (x *TBigInt) ValueTimeBoxes(vsize int64, duration *functions.Interval, vorigin int64, torigin int64, border_inc bool) ([]*TBox, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(duration)
 	var _count int32
 	_r0, _err := functions.TbigintValueTimeBoxes(functions.TemporalFromPointer(x.Pointer()), vsize, duration, vorigin, torigin, border_inc, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -287,6 +315,8 @@ func (x *TBigInt) ValueTimeBoxes(vsize int64, duration *functions.Interval, vori
 
 // ValueTimeSplit is MEOS tbigint_value_time_split.
 func (x *TBigInt) ValueTimeSplit(vsize int64, duration *functions.Interval, vorigin int64, torigin int64, border_inc bool, value_bins unsafe.Pointer, time_bins unsafe.Pointer) ([]*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(duration)
 	var _count int32
 	_r0, _err := functions.TbigintValueTimeSplit(functions.TemporalFromPointer(x.Pointer()), vsize, duration, vorigin, torigin, border_inc, value_bins, time_bins, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -302,6 +332,7 @@ func (x *TBigInt) ValueTimeSplit(vsize int64, duration *functions.Interval, vori
 
 // ToTh3index is MEOS tbigint_to_th3index.
 func (x *TBigInt) ToTh3index() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TbigintToTh3index(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -311,6 +342,7 @@ func (x *TBigInt) ToTh3index() (*Temporal, error) {
 
 // ToTquadbin is MEOS tbigint_to_tquadbin.
 func (x *TBigInt) ToTquadbin() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TbigintToTquadbin(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -320,6 +352,7 @@ func (x *TBigInt) ToTquadbin() (*Temporal, error) {
 
 // ToTs2cell is MEOS tbigint_to_ts2cell.
 func (x *TBigInt) ToTs2cell() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TbigintToTs2cell(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -333,7 +366,7 @@ func TBigIntFromHexWKB(hexwkb string) (*TBigInt, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return TBigIntFromPointer(r.Pointer()), nil
+	return Cast[TBigInt](r), nil
 }
 
 // TBigIntFromWKB is the portable fromWKB of MEOS temporal_from_wkb.
@@ -342,7 +375,7 @@ func TBigIntFromWKB(wkb []byte) (*TBigInt, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return TBigIntFromPointer(r.Pointer()), nil
+	return Cast[TBigInt](r), nil
 }
 
 // String is the text MEOS writes this value as, MEOS temporal_out.
@@ -356,6 +389,7 @@ func (x *TBigInt) String() string {
 
 // TBigIntAlwaysEq is MEOS always_eq_bigint_tbigint.
 func TBigIntAlwaysEq(i int64, temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.AlwaysEqBigintTbigint(i, functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -365,6 +399,7 @@ func TBigIntAlwaysEq(i int64, temp *Temporal) (int, error) {
 
 // TBigIntAlwaysGe is MEOS always_ge_bigint_tbigint.
 func TBigIntAlwaysGe(i int64, temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.AlwaysGeBigintTbigint(i, functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -374,6 +409,7 @@ func TBigIntAlwaysGe(i int64, temp *Temporal) (int, error) {
 
 // TBigIntAlwaysGt is MEOS always_gt_bigint_tbigint.
 func TBigIntAlwaysGt(i int64, temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.AlwaysGtBigintTbigint(i, functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -383,6 +419,7 @@ func TBigIntAlwaysGt(i int64, temp *Temporal) (int, error) {
 
 // TBigIntAlwaysLe is MEOS always_le_bigint_tbigint.
 func TBigIntAlwaysLe(i int64, temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.AlwaysLeBigintTbigint(i, functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -392,6 +429,7 @@ func TBigIntAlwaysLe(i int64, temp *Temporal) (int, error) {
 
 // TBigIntAlwaysLt is MEOS always_lt_bigint_tbigint.
 func TBigIntAlwaysLt(i int64, temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.AlwaysLtBigintTbigint(i, functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -401,6 +439,7 @@ func TBigIntAlwaysLt(i int64, temp *Temporal) (int, error) {
 
 // TBigIntAlwaysNe is MEOS always_ne_bigint_tbigint.
 func TBigIntAlwaysNe(i int64, temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.AlwaysNeBigintTbigint(i, functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -410,6 +449,7 @@ func TBigIntAlwaysNe(i int64, temp *Temporal) (int, error) {
 
 // TBigIntEverEq is MEOS ever_eq_bigint_tbigint.
 func TBigIntEverEq(i int64, temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.EverEqBigintTbigint(i, functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -419,6 +459,7 @@ func TBigIntEverEq(i int64, temp *Temporal) (int, error) {
 
 // TBigIntEverGe is MEOS ever_ge_bigint_tbigint.
 func TBigIntEverGe(i int64, temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.EverGeBigintTbigint(i, functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -428,6 +469,7 @@ func TBigIntEverGe(i int64, temp *Temporal) (int, error) {
 
 // TBigIntEverGt is MEOS ever_gt_bigint_tbigint.
 func TBigIntEverGt(i int64, temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.EverGtBigintTbigint(i, functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -437,6 +479,7 @@ func TBigIntEverGt(i int64, temp *Temporal) (int, error) {
 
 // TBigIntEverLe is MEOS ever_le_bigint_tbigint.
 func TBigIntEverLe(i int64, temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.EverLeBigintTbigint(i, functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -446,6 +489,7 @@ func TBigIntEverLe(i int64, temp *Temporal) (int, error) {
 
 // TBigIntEverLt is MEOS ever_lt_bigint_tbigint.
 func TBigIntEverLt(i int64, temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.EverLtBigintTbigint(i, functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -455,6 +499,7 @@ func TBigIntEverLt(i int64, temp *Temporal) (int, error) {
 
 // TBigIntEverNe is MEOS ever_ne_bigint_tbigint.
 func TBigIntEverNe(i int64, temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.EverNeBigintTbigint(i, functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -464,6 +509,7 @@ func TBigIntEverNe(i int64, temp *Temporal) (int, error) {
 
 // TBigIntDiv is MEOS div_bigint_tbigint.
 func TBigIntDiv(i int64, tnumber *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(tnumber)
 	_r0, _err := functions.DivBigintTbigint(i, functions.TemporalFromPointer(tnumber.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -473,6 +519,7 @@ func TBigIntDiv(i int64, tnumber *Temporal) (*Temporal, error) {
 
 // TBigIntSub is MEOS sub_bigint_tbigint.
 func TBigIntSub(i int64, tnumber *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(tnumber)
 	_r0, _err := functions.SubBigintTbigint(i, functions.TemporalFromPointer(tnumber.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -482,6 +529,7 @@ func TBigIntSub(i int64, tnumber *Temporal) (*Temporal, error) {
 
 // op_add_tbigint_bigint is MEOS add_tbigint_bigint.
 func (x *TBigInt) op_add_tbigint_bigint(i int64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AddTbigintBigint(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return nil, _err
@@ -502,6 +550,7 @@ func (x *TBigInt) Add(other any) (*Temporal, error) {
 
 // op_always_eq_tbigint_bigint is MEOS always_eq_tbigint_bigint.
 func (x *TBigInt) op_always_eq_tbigint_bigint(i int64) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysEqTbigintBigint(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return 0, _err
@@ -522,6 +571,7 @@ func (x *TBigInt) AlwaysEq(other any) (int, error) {
 
 // op_always_ge_tbigint_bigint is MEOS always_ge_tbigint_bigint.
 func (x *TBigInt) op_always_ge_tbigint_bigint(i int64) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysGeTbigintBigint(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return 0, _err
@@ -542,6 +592,7 @@ func (x *TBigInt) AlwaysGe(other any) (int, error) {
 
 // op_always_gt_tbigint_bigint is MEOS always_gt_tbigint_bigint.
 func (x *TBigInt) op_always_gt_tbigint_bigint(i int64) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysGtTbigintBigint(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return 0, _err
@@ -562,6 +613,7 @@ func (x *TBigInt) AlwaysGt(other any) (int, error) {
 
 // op_always_le_tbigint_bigint is MEOS always_le_tbigint_bigint.
 func (x *TBigInt) op_always_le_tbigint_bigint(i int64) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysLeTbigintBigint(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return 0, _err
@@ -582,6 +634,7 @@ func (x *TBigInt) AlwaysLe(other any) (int, error) {
 
 // op_always_lt_tbigint_bigint is MEOS always_lt_tbigint_bigint.
 func (x *TBigInt) op_always_lt_tbigint_bigint(i int64) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysLtTbigintBigint(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return 0, _err
@@ -602,6 +655,7 @@ func (x *TBigInt) AlwaysLt(other any) (int, error) {
 
 // op_always_ne_tbigint_bigint is MEOS always_ne_tbigint_bigint.
 func (x *TBigInt) op_always_ne_tbigint_bigint(i int64) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysNeTbigintBigint(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return 0, _err
@@ -622,6 +676,7 @@ func (x *TBigInt) AlwaysNe(other any) (int, error) {
 
 // op_div_tbigint_bigint is MEOS div_tbigint_bigint.
 func (x *TBigInt) op_div_tbigint_bigint(i int64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.DivTbigintBigint(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return nil, _err
@@ -642,6 +697,7 @@ func (x *TBigInt) Div(other any) (*Temporal, error) {
 
 // op_ever_eq_tbigint_bigint is MEOS ever_eq_tbigint_bigint.
 func (x *TBigInt) op_ever_eq_tbigint_bigint(i int64) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverEqTbigintBigint(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return 0, _err
@@ -662,6 +718,7 @@ func (x *TBigInt) EverEq(other any) (int, error) {
 
 // op_ever_ge_tbigint_bigint is MEOS ever_ge_tbigint_bigint.
 func (x *TBigInt) op_ever_ge_tbigint_bigint(i int64) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverGeTbigintBigint(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return 0, _err
@@ -682,6 +739,7 @@ func (x *TBigInt) EverGe(other any) (int, error) {
 
 // op_ever_gt_tbigint_bigint is MEOS ever_gt_tbigint_bigint.
 func (x *TBigInt) op_ever_gt_tbigint_bigint(i int64) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverGtTbigintBigint(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return 0, _err
@@ -702,6 +760,7 @@ func (x *TBigInt) EverGt(other any) (int, error) {
 
 // op_ever_le_tbigint_bigint is MEOS ever_le_tbigint_bigint.
 func (x *TBigInt) op_ever_le_tbigint_bigint(i int64) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverLeTbigintBigint(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return 0, _err
@@ -722,6 +781,7 @@ func (x *TBigInt) EverLe(other any) (int, error) {
 
 // op_ever_lt_tbigint_bigint is MEOS ever_lt_tbigint_bigint.
 func (x *TBigInt) op_ever_lt_tbigint_bigint(i int64) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverLtTbigintBigint(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return 0, _err
@@ -742,6 +802,7 @@ func (x *TBigInt) EverLt(other any) (int, error) {
 
 // op_ever_ne_tbigint_bigint is MEOS ever_ne_tbigint_bigint.
 func (x *TBigInt) op_ever_ne_tbigint_bigint(i int64) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverNeTbigintBigint(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return 0, _err
@@ -762,6 +823,7 @@ func (x *TBigInt) EverNe(other any) (int, error) {
 
 // op_mul_tbigint_bigint is MEOS mul_tbigint_bigint.
 func (x *TBigInt) op_mul_tbigint_bigint(i int64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.MulTbigintBigint(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return nil, _err
@@ -782,6 +844,7 @@ func (x *TBigInt) Mul(other any) (*Temporal, error) {
 
 // op_nad_tbigint_bigint is MEOS nad_tbigint_bigint.
 func (x *TBigInt) op_nad_tbigint_bigint(i int64) (int64, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.NadTbigintBigint(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return 0, _err
@@ -791,6 +854,8 @@ func (x *TBigInt) op_nad_tbigint_bigint(i int64) (int64, error) {
 
 // op_nad_tbigint_bigintspan is MEOS nad_tbigint_bigintspan.
 func (x *TBigInt) op_nad_tbigint_bigintspan(s *Span) (int64, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.NadTbigintBigintspan(functions.TemporalFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -800,6 +865,8 @@ func (x *TBigInt) op_nad_tbigint_bigintspan(s *Span) (int64, error) {
 
 // op_nad_tbigint_tbox is MEOS nad_tbigint_tbox.
 func (x *TBigInt) op_nad_tbigint_tbox(box *TBox) (int64, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box)
 	_r0, _err := functions.NadTbigintTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(box.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -809,6 +876,8 @@ func (x *TBigInt) op_nad_tbigint_tbox(box *TBox) (int64, error) {
 
 // op_nad_tbigint_tbigint is MEOS nad_tbigint_tbigint.
 func (x *TBigInt) op_nad_tbigint_tbigint(temp2 *Temporal) (int64, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.NadTbigintTbigint(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -833,6 +902,7 @@ func (x *TBigInt) Nad(other any) (int64, error) {
 
 // op_add_bigint_tbigint is MEOS add_bigint_tbigint.
 func (x *TBigInt) op_add_bigint_tbigint(i int64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AddBigintTbigint(i, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -847,6 +917,7 @@ func (x *TBigInt) Radd(i int64) (*Temporal, error) {
 
 // op_always_eq_bigint_tbigint is MEOS always_eq_bigint_tbigint.
 func (x *TBigInt) op_always_eq_bigint_tbigint(i int64) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysEqBigintTbigint(i, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -861,6 +932,7 @@ func (x *TBigInt) RalwaysEq(i int64) (int, error) {
 
 // op_always_ge_bigint_tbigint is MEOS always_ge_bigint_tbigint.
 func (x *TBigInt) op_always_ge_bigint_tbigint(i int64) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysGeBigintTbigint(i, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -875,6 +947,7 @@ func (x *TBigInt) RalwaysGe(i int64) (int, error) {
 
 // op_always_gt_bigint_tbigint is MEOS always_gt_bigint_tbigint.
 func (x *TBigInt) op_always_gt_bigint_tbigint(i int64) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysGtBigintTbigint(i, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -889,6 +962,7 @@ func (x *TBigInt) RalwaysGt(i int64) (int, error) {
 
 // op_always_le_bigint_tbigint is MEOS always_le_bigint_tbigint.
 func (x *TBigInt) op_always_le_bigint_tbigint(i int64) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysLeBigintTbigint(i, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -903,6 +977,7 @@ func (x *TBigInt) RalwaysLe(i int64) (int, error) {
 
 // op_always_lt_bigint_tbigint is MEOS always_lt_bigint_tbigint.
 func (x *TBigInt) op_always_lt_bigint_tbigint(i int64) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysLtBigintTbigint(i, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -917,6 +992,7 @@ func (x *TBigInt) RalwaysLt(i int64) (int, error) {
 
 // op_always_ne_bigint_tbigint is MEOS always_ne_bigint_tbigint.
 func (x *TBigInt) op_always_ne_bigint_tbigint(i int64) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysNeBigintTbigint(i, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -931,6 +1007,7 @@ func (x *TBigInt) RalwaysNe(i int64) (int, error) {
 
 // op_div_bigint_tbigint is MEOS div_bigint_tbigint.
 func (x *TBigInt) op_div_bigint_tbigint(i int64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.DivBigintTbigint(i, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -945,6 +1022,7 @@ func (x *TBigInt) Rdiv(i int64) (*Temporal, error) {
 
 // op_ever_eq_bigint_tbigint is MEOS ever_eq_bigint_tbigint.
 func (x *TBigInt) op_ever_eq_bigint_tbigint(i int64) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverEqBigintTbigint(i, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -959,6 +1037,7 @@ func (x *TBigInt) ReverEq(i int64) (int, error) {
 
 // op_ever_ge_bigint_tbigint is MEOS ever_ge_bigint_tbigint.
 func (x *TBigInt) op_ever_ge_bigint_tbigint(i int64) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverGeBigintTbigint(i, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -973,6 +1052,7 @@ func (x *TBigInt) ReverGe(i int64) (int, error) {
 
 // op_ever_gt_bigint_tbigint is MEOS ever_gt_bigint_tbigint.
 func (x *TBigInt) op_ever_gt_bigint_tbigint(i int64) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverGtBigintTbigint(i, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -987,6 +1067,7 @@ func (x *TBigInt) ReverGt(i int64) (int, error) {
 
 // op_ever_le_bigint_tbigint is MEOS ever_le_bigint_tbigint.
 func (x *TBigInt) op_ever_le_bigint_tbigint(i int64) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverLeBigintTbigint(i, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -1001,6 +1082,7 @@ func (x *TBigInt) ReverLe(i int64) (int, error) {
 
 // op_ever_lt_bigint_tbigint is MEOS ever_lt_bigint_tbigint.
 func (x *TBigInt) op_ever_lt_bigint_tbigint(i int64) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverLtBigintTbigint(i, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -1015,6 +1097,7 @@ func (x *TBigInt) ReverLt(i int64) (int, error) {
 
 // op_ever_ne_bigint_tbigint is MEOS ever_ne_bigint_tbigint.
 func (x *TBigInt) op_ever_ne_bigint_tbigint(i int64) (int, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverNeBigintTbigint(i, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -1029,6 +1112,7 @@ func (x *TBigInt) ReverNe(i int64) (int, error) {
 
 // op_mul_bigint_tbigint is MEOS mul_bigint_tbigint.
 func (x *TBigInt) op_mul_bigint_tbigint(i int64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.MulBigintTbigint(i, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -1043,6 +1127,7 @@ func (x *TBigInt) Rmul(i int64) (*Temporal, error) {
 
 // op_sub_bigint_tbigint is MEOS sub_bigint_tbigint.
 func (x *TBigInt) op_sub_bigint_tbigint(i int64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.SubBigintTbigint(i, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -1057,6 +1142,7 @@ func (x *TBigInt) Rsub(i int64) (*Temporal, error) {
 
 // op_teq_bigint_tbigint is MEOS teq_bigint_tbigint.
 func (x *TBigInt) op_teq_bigint_tbigint(i int64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TeqBigintTbigint(i, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -1071,6 +1157,7 @@ func (x *TBigInt) Rteq(i int64) (*Temporal, error) {
 
 // op_tge_bigint_tbigint is MEOS tge_bigint_tbigint.
 func (x *TBigInt) op_tge_bigint_tbigint(i int64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TgeBigintTbigint(i, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -1085,6 +1172,7 @@ func (x *TBigInt) Rtge(i int64) (*Temporal, error) {
 
 // op_tgt_bigint_tbigint is MEOS tgt_bigint_tbigint.
 func (x *TBigInt) op_tgt_bigint_tbigint(i int64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TgtBigintTbigint(i, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -1099,6 +1187,7 @@ func (x *TBigInt) Rtgt(i int64) (*Temporal, error) {
 
 // op_tle_bigint_tbigint is MEOS tle_bigint_tbigint.
 func (x *TBigInt) op_tle_bigint_tbigint(i int64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TleBigintTbigint(i, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -1113,6 +1202,7 @@ func (x *TBigInt) Rtle(i int64) (*Temporal, error) {
 
 // op_tlt_bigint_tbigint is MEOS tlt_bigint_tbigint.
 func (x *TBigInt) op_tlt_bigint_tbigint(i int64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TltBigintTbigint(i, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -1127,6 +1217,7 @@ func (x *TBigInt) Rtlt(i int64) (*Temporal, error) {
 
 // op_tne_bigint_tbigint is MEOS tne_bigint_tbigint.
 func (x *TBigInt) op_tne_bigint_tbigint(i int64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TneBigintTbigint(i, functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -1141,6 +1232,7 @@ func (x *TBigInt) Rtne(i int64) (*Temporal, error) {
 
 // op_sub_tbigint_bigint is MEOS sub_tbigint_bigint.
 func (x *TBigInt) op_sub_tbigint_bigint(i int64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.SubTbigintBigint(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return nil, _err
@@ -1161,6 +1253,7 @@ func (x *TBigInt) Sub(other any) (*Temporal, error) {
 
 // op_teq_tbigint_bigint is MEOS teq_tbigint_bigint.
 func (x *TBigInt) op_teq_tbigint_bigint(i int64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TeqTbigintBigint(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return nil, _err
@@ -1181,6 +1274,7 @@ func (x *TBigInt) Teq(other any) (*Temporal, error) {
 
 // op_tge_tbigint_bigint is MEOS tge_tbigint_bigint.
 func (x *TBigInt) op_tge_tbigint_bigint(i int64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TgeTbigintBigint(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return nil, _err
@@ -1201,6 +1295,7 @@ func (x *TBigInt) Tge(other any) (*Temporal, error) {
 
 // op_tgt_tbigint_bigint is MEOS tgt_tbigint_bigint.
 func (x *TBigInt) op_tgt_tbigint_bigint(i int64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TgtTbigintBigint(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return nil, _err
@@ -1221,6 +1316,7 @@ func (x *TBigInt) Tgt(other any) (*Temporal, error) {
 
 // op_tle_tbigint_bigint is MEOS tle_tbigint_bigint.
 func (x *TBigInt) op_tle_tbigint_bigint(i int64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TleTbigintBigint(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return nil, _err
@@ -1241,6 +1337,7 @@ func (x *TBigInt) Tle(other any) (*Temporal, error) {
 
 // op_tlt_tbigint_bigint is MEOS tlt_tbigint_bigint.
 func (x *TBigInt) op_tlt_tbigint_bigint(i int64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TltTbigintBigint(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return nil, _err
@@ -1261,6 +1358,7 @@ func (x *TBigInt) Tlt(other any) (*Temporal, error) {
 
 // op_tne_tbigint_bigint is MEOS tne_tbigint_bigint.
 func (x *TBigInt) op_tne_tbigint_bigint(i int64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TneTbigintBigint(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
 		return nil, _err
@@ -1281,6 +1379,7 @@ func (x *TBigInt) Tne(other any) (*Temporal, error) {
 
 // TBigIntTCount is the aggregate tCount: MEOS temporal_tcount_transfn over the values, then temporal_tagg_finalfn.
 func TBigIntTCount(values []*TBigInt) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TemporalTcountTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
@@ -1298,6 +1397,7 @@ func TBigIntTCount(values []*TBigInt) (*Temporal, error) {
 
 // TBigIntTMinAgg is the aggregate tMinAgg: MEOS tbigint_tmin_transfn over the values, then temporal_tagg_finalfn.
 func TBigIntTMinAgg(values []*TBigInt) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TbigintTminTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
@@ -1315,6 +1415,7 @@ func TBigIntTMinAgg(values []*TBigInt) (*Temporal, error) {
 
 // TBigIntTMaxAgg is the aggregate tMaxAgg: MEOS tbigint_tmax_transfn over the values, then temporal_tagg_finalfn.
 func TBigIntTMaxAgg(values []*TBigInt) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TbigintTmaxTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
@@ -1332,6 +1433,7 @@ func TBigIntTMaxAgg(values []*TBigInt) (*Temporal, error) {
 
 // TBigIntTSum is the aggregate tSum: MEOS tbigint_tsum_transfn over the values, then temporal_tagg_finalfn.
 func TBigIntTSum(values []*TBigInt) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TbigintTsumTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
@@ -1349,6 +1451,7 @@ func TBigIntTSum(values []*TBigInt) (*Temporal, error) {
 
 // TBigIntTAvg is the aggregate tAvg: MEOS tnumber_tavg_transfn over the values, then tnumber_tavg_finalfn.
 func TBigIntTAvg(values []*TBigInt) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TnumberTavgTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
@@ -1366,6 +1469,7 @@ func TBigIntTAvg(values []*TBigInt) (*Temporal, error) {
 
 // TBigIntMergeAgg is the aggregate mergeAgg: MEOS temporal_merge_transfn over the values, then temporal_tagg_finalfn.
 func TBigIntMergeAgg(values []*TBigInt) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TemporalMergeTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
@@ -1383,6 +1487,8 @@ func TBigIntMergeAgg(values []*TBigInt) (*Temporal, error) {
 
 // TBigIntAppendInstantAgg is the aggregate appendInstantAgg: MEOS temporal_app_tinst_transfn over the values, then temporal_append_finalfn.
 func TBigIntAppendInstantAgg(values []*TBigInt, interp string, maxdist float64, maxt *functions.Interval) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
+	defer runtime.KeepAlive(maxt)
 	_state := &functions.Temporal{}
 	_e_interp, _err := functions.InterptypeFromString(interp)
 	if _err != nil {
@@ -1404,6 +1510,7 @@ func TBigIntAppendInstantAgg(values []*TBigInt, interp string, maxdist float64, 
 
 // TBigIntAppendSequenceAgg is the aggregate appendSequenceAgg: MEOS temporal_app_tseq_transfn over the values, then temporal_append_finalfn.
 func TBigIntAppendSequenceAgg(values []*TBigInt) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
 	_state := &functions.Temporal{}
 	for _, _v := range values {
 		_s, _err := functions.TemporalAppTseqTransfn(_state, functions.TSequenceFromPointer(_v.Pointer()))
@@ -1421,6 +1528,8 @@ func TBigIntAppendSequenceAgg(values []*TBigInt) (*Temporal, error) {
 
 // TBigIntWMin is the aggregate wMin: MEOS tbigint_wmin_transfn over the values, then temporal_tagg_finalfn.
 func TBigIntWMin(values []*TBigInt, interv *functions.Interval) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
+	defer runtime.KeepAlive(interv)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TbigintWminTransfn(_state, functions.TemporalFromPointer(_v.Pointer()), interv)
@@ -1438,6 +1547,8 @@ func TBigIntWMin(values []*TBigInt, interv *functions.Interval) (*Temporal, erro
 
 // TBigIntWMax is the aggregate wMax: MEOS tbigint_wmax_transfn over the values, then temporal_tagg_finalfn.
 func TBigIntWMax(values []*TBigInt, interv *functions.Interval) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
+	defer runtime.KeepAlive(interv)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TbigintWmaxTransfn(_state, functions.TemporalFromPointer(_v.Pointer()), interv)
@@ -1455,6 +1566,8 @@ func TBigIntWMax(values []*TBigInt, interv *functions.Interval) (*Temporal, erro
 
 // TBigIntWSum is the aggregate wSum: MEOS tbigint_wsum_transfn over the values, then temporal_tagg_finalfn.
 func TBigIntWSum(values []*TBigInt, interv *functions.Interval) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
+	defer runtime.KeepAlive(interv)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TbigintWsumTransfn(_state, functions.TemporalFromPointer(_v.Pointer()), interv)
@@ -1472,6 +1585,8 @@ func TBigIntWSum(values []*TBigInt, interv *functions.Interval) (*Temporal, erro
 
 // TBigIntWCount is the aggregate wCount: MEOS temporal_wcount_transfn over the values, then temporal_tagg_finalfn.
 func TBigIntWCount(values []*TBigInt, interv *functions.Interval) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
+	defer runtime.KeepAlive(interv)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TemporalWcountTransfn(_state, functions.TemporalFromPointer(_v.Pointer()), interv)
@@ -1489,6 +1604,8 @@ func TBigIntWCount(values []*TBigInt, interv *functions.Interval) (*Temporal, er
 
 // TBigIntWAvgAgg is the aggregate wAvgAgg: MEOS tnumber_wavg_transfn over the values, then tnumber_tavg_finalfn.
 func TBigIntWAvgAgg(values []*TBigInt, interv *functions.Interval) (*Temporal, error) {
+	defer runtime.KeepAlive(values)
+	defer runtime.KeepAlive(interv)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
 		_s, _err := functions.TnumberWavgTransfn(_state, functions.TemporalFromPointer(_v.Pointer()), interv)

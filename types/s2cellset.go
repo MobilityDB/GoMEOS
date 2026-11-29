@@ -5,6 +5,8 @@ package types
 import (
 	"fmt"
 
+	"runtime"
+
 	"unsafe"
 
 	"github.com/MobilityDB/GoMEOS/functions"
@@ -16,17 +18,20 @@ type S2CellSet struct {
 
 // S2CellSetFromPointer wraps a MEOS pointer, answering nil for nil so an
 // absent MEOS result stays absent rather than becoming a live handle.
+// The value answered owns p and releases it (#own): p is a value MEOS
+// allocated and nothing else frees.
 func S2CellSetFromPointer(p unsafe.Pointer) *S2CellSet {
 	if p == nil {
 		return nil
 	}
 	v := &S2CellSet{}
-	v.ptr = p
+	v.own(p, functions.Free)
 	return v
 }
 
 // CompactCells is MEOS s2cellset_compact_cells.
 func (x *S2CellSet) CompactCells() (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.S2cellsetCompactCells(functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -36,6 +41,7 @@ func (x *S2CellSet) CompactCells() (*Set, error) {
 
 // UncompactCells is MEOS s2cellset_uncompact_cells.
 func (x *S2CellSet) UncompactCells(resolution int) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.S2cellsetUncompactCells(functions.SetFromPointer(x.Pointer()), resolution)
 	if _err != nil {
 		return nil, _err
@@ -45,6 +51,7 @@ func (x *S2CellSet) UncompactCells(resolution int) (*Set, error) {
 
 // CoverCells is MEOS s2cellset_cover_cells.
 func (x *S2CellSet) CoverCells(resolution int) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.S2cellsetCoverCells(functions.SetFromPointer(x.Pointer()), resolution)
 	if _err != nil {
 		return nil, _err
@@ -72,6 +79,7 @@ func S2CellSetMake(values unsafe.Pointer, count int) (*Set, error) {
 
 // EndValue is MEOS s2cellset_end_value.
 func (x *S2CellSet) EndValue() (S2Cell, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.S2cellsetEndValue(functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -81,6 +89,7 @@ func (x *S2CellSet) EndValue() (S2Cell, error) {
 
 // StartValue is MEOS s2cellset_start_value.
 func (x *S2CellSet) StartValue() (S2Cell, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.S2cellsetStartValue(functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -90,6 +99,7 @@ func (x *S2CellSet) StartValue() (S2Cell, error) {
 
 // ValueN is MEOS s2cellset_value_n.
 func (x *S2CellSet) ValueN(n int) (S2Cell, bool, error) {
+	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.S2cellsetValueN(functions.SetFromPointer(x.Pointer()), n)
 	if _err != nil {
 		return 0, false, _err
@@ -102,6 +112,7 @@ func (x *S2CellSet) ValueN(n int) (S2Cell, bool, error) {
 
 // Values is MEOS s2cellset_values.
 func (x *S2CellSet) Values() ([]uint64, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.S2cellsetValues(functions.SetFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
@@ -117,7 +128,7 @@ func S2CellSetFromEWKB(wkb []byte) (*S2CellSet, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return S2CellSetFromPointer(r.Pointer()), nil
+	return Cast[S2CellSet](r), nil
 }
 
 // S2CellSetFromEWKT is the portable fromEWKT of MEOS s2cellset_in.
@@ -131,7 +142,7 @@ func S2CellSetFromHexEWKB(hexwkb string) (*S2CellSet, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return S2CellSetFromPointer(r.Pointer()), nil
+	return Cast[S2CellSet](r), nil
 }
 
 // S2CellSetFromHexWKB is the portable fromHexWKB of MEOS set_from_hexwkb.
@@ -140,7 +151,7 @@ func S2CellSetFromHexWKB(hexwkb string) (*S2CellSet, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return S2CellSetFromPointer(r.Pointer()), nil
+	return Cast[S2CellSet](r), nil
 }
 
 // S2CellSetFromWKB is the portable fromWKB of MEOS set_from_wkb.
@@ -149,7 +160,7 @@ func S2CellSetFromWKB(wkb []byte) (*S2CellSet, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return S2CellSetFromPointer(r.Pointer()), nil
+	return Cast[S2CellSet](r), nil
 }
 
 // String is the text MEOS writes this value as, MEOS set_out.
@@ -163,6 +174,7 @@ func (x *S2CellSet) String() string {
 
 // S2CellSetMinus is MEOS minus_s2cell_set.
 func S2CellSetMinus(cell S2Cell, s *Set) (*Set, error) {
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.MinusS2cellSet(functions.S2CellId(cell), functions.SetFromPointer(s.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -172,6 +184,7 @@ func S2CellSetMinus(cell S2Cell, s *Set) (*Set, error) {
 
 // op_contains_set_s2cell is MEOS contains_set_s2cell.
 func (x *S2CellSet) op_contains_set_s2cell(cell S2Cell) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.ContainsSetS2cell(functions.SetFromPointer(x.Pointer()), functions.S2CellId(cell))
 	if _err != nil {
 		return false, _err
@@ -192,6 +205,8 @@ func (x *S2CellSet) Contains(other any) (bool, error) {
 
 // op_ever_eq_s2cellset_ts2cell is MEOS ever_eq_s2cellset_ts2cell.
 func (x *S2CellSet) op_ever_eq_s2cellset_ts2cell(temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.EverEqS2cellsetTs2cell(functions.SetFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -206,6 +221,7 @@ func (x *S2CellSet) EverEq(temp *Temporal) (int, error) {
 
 // op_intersection_set_s2cell is MEOS intersection_set_s2cell.
 func (x *S2CellSet) op_intersection_set_s2cell(cell S2Cell) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.IntersectionSetS2cell(functions.SetFromPointer(x.Pointer()), functions.S2CellId(cell))
 	if _err != nil {
 		return nil, _err
@@ -226,6 +242,7 @@ func (x *S2CellSet) Intersection(other any) (*Set, error) {
 
 // op_minus_set_s2cell is MEOS minus_set_s2cell.
 func (x *S2CellSet) op_minus_set_s2cell(cell S2Cell) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.MinusSetS2cell(functions.SetFromPointer(x.Pointer()), functions.S2CellId(cell))
 	if _err != nil {
 		return nil, _err
@@ -246,6 +263,7 @@ func (x *S2CellSet) Minus(other any) (*Set, error) {
 
 // op_contained_s2cell_set is MEOS contained_s2cell_set.
 func (x *S2CellSet) op_contained_s2cell_set(cell S2Cell) (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.ContainedS2cellSet(functions.S2CellId(cell), functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -260,6 +278,7 @@ func (x *S2CellSet) Rcontained(cell S2Cell) (bool, error) {
 
 // op_intersection_s2cell_set is MEOS intersection_s2cell_set.
 func (x *S2CellSet) op_intersection_s2cell_set(cell S2Cell) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.IntersectionS2cellSet(functions.S2CellId(cell), functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -274,6 +293,7 @@ func (x *S2CellSet) Rintersection(cell S2Cell) (*Set, error) {
 
 // op_minus_s2cell_set is MEOS minus_s2cell_set.
 func (x *S2CellSet) op_minus_s2cell_set(cell S2Cell) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.MinusS2cellSet(functions.S2CellId(cell), functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -288,6 +308,7 @@ func (x *S2CellSet) Rminus(cell S2Cell) (*Set, error) {
 
 // op_union_s2cell_set is MEOS union_s2cell_set.
 func (x *S2CellSet) op_union_s2cell_set(cell S2Cell) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.UnionS2cellSet(functions.S2CellId(cell), functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -302,6 +323,7 @@ func (x *S2CellSet) Runion(cell S2Cell) (*Set, error) {
 
 // op_union_set_s2cell is MEOS union_set_s2cell.
 func (x *S2CellSet) op_union_set_s2cell(cell S2Cell) (*Set, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.UnionSetS2cell(functions.SetFromPointer(x.Pointer()), functions.S2CellId(cell))
 	if _err != nil {
 		return nil, _err

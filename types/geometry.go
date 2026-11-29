@@ -5,6 +5,8 @@ package types
 import (
 	"fmt"
 
+	"runtime"
+
 	"unsafe"
 
 	"github.com/MobilityDB/GoMEOS/functions"
@@ -16,12 +18,14 @@ type Geometry struct {
 
 // GeometryFromPointer wraps a MEOS pointer, answering nil for nil so an
 // absent MEOS result stays absent rather than becoming a live handle.
+// The value answered owns p and releases it (#own): p is a value MEOS
+// allocated and nothing else frees.
 func GeometryFromPointer(p unsafe.Pointer) *Geometry {
 	if p == nil {
 		return nil
 	}
 	v := &Geometry{}
-	v.ptr = p
+	v.own(p, functions.Free)
 	return v
 }
 
@@ -45,6 +49,7 @@ func GeometryFromHexEWKB(hexwkb string) (*Geo, error) {
 
 // ToGeog is MEOS geom_to_geog.
 func (x *Geometry) ToGeog() (*Geo, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.GeomToGeog(functions.GeomFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -54,6 +59,8 @@ func (x *Geometry) ToGeog() (*Geo, error) {
 
 // Azimuth is MEOS geom_azimuth.
 func (x *Geometry) Azimuth(gs2 *Geo) (float64, bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs2)
 	_found, _value, _err := functions.GeomAzimuth(functions.GeomFromPointer(x.Pointer()), functions.GeomFromPointer(gs2.Pointer()))
 	if _err != nil {
 		return 0, false, _err
@@ -66,6 +73,7 @@ func (x *Geometry) Azimuth(gs2 *Geo) (float64, bool, error) {
 
 // GeometryArrayUnion is MEOS geom_array_union.
 func GeometryArrayUnion(gsarr []*Geo) (*Geo, error) {
+	defer runtime.KeepAlive(gsarr)
 	_ptrs_gsarr := make([]unsafe.Pointer, len(gsarr))
 	for _i, _v := range gsarr {
 		_ptrs_gsarr[_i] = _v.Pointer()
@@ -83,6 +91,7 @@ func GeometryArrayUnion(gsarr []*Geo) (*Geo, error) {
 
 // Boundary is MEOS geom_boundary.
 func (x *Geometry) Boundary() (*Geo, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.GeomBoundary(functions.GeomFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -92,6 +101,7 @@ func (x *Geometry) Boundary() (*Geo, error) {
 
 // Buffer is MEOS geom_buffer.
 func (x *Geometry) Buffer(size float64, params string) (*Geo, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.GeomBuffer(functions.GeomFromPointer(x.Pointer()), size, params)
 	if _err != nil {
 		return nil, _err
@@ -101,6 +111,7 @@ func (x *Geometry) Buffer(size float64, params string) (*Geo, error) {
 
 // ConvexHull is MEOS geom_convex_hull.
 func (x *Geometry) ConvexHull() (*Geo, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.GeomConvexHull(functions.GeomFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -110,6 +121,8 @@ func (x *Geometry) ConvexHull() (*Geo, error) {
 
 // Difference2d is MEOS geom_difference2d.
 func (x *Geometry) Difference2d(gs2 *Geo) (*Geo, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs2)
 	_r0, _err := functions.GeomDifference2d(functions.GeomFromPointer(x.Pointer()), functions.GeomFromPointer(gs2.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -119,6 +132,7 @@ func (x *Geometry) Difference2d(gs2 *Geo) (*Geo, error) {
 
 // IsSimple is MEOS geom_is_simple.
 func (x *Geometry) IsSimple() (bool, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.GeomIsSimple(functions.GeomFromPointer(x.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -128,6 +142,8 @@ func (x *Geometry) IsSimple() (bool, error) {
 
 // Intersection2d is MEOS geom_intersection2d.
 func (x *Geometry) Intersection2d(gs2 *Geo) (*Geo, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs2)
 	_r0, _err := functions.GeomIntersection2d(functions.GeomFromPointer(x.Pointer()), functions.GeomFromPointer(gs2.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -137,6 +153,8 @@ func (x *Geometry) Intersection2d(gs2 *Geo) (*Geo, error) {
 
 // Intersection2dColl is MEOS geom_intersection2d_coll.
 func (x *Geometry) Intersection2dColl(gs2 *Geo) (*Geo, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs2)
 	_r0, _err := functions.GeomIntersection2dColl(functions.GeomFromPointer(x.Pointer()), functions.GeomFromPointer(gs2.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -146,6 +164,7 @@ func (x *Geometry) Intersection2dColl(gs2 *Geo) (*Geo, error) {
 
 // MinimumBoundingRadius is MEOS geom_minimum_bounding_radius.
 func (x *Geometry) MinimumBoundingRadius(radius unsafe.Pointer) (*Geo, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.GeomMinimumBoundingRadius(functions.GeomFromPointer(x.Pointer()), radius)
 	if _err != nil {
 		return nil, _err
@@ -155,6 +174,7 @@ func (x *Geometry) MinimumBoundingRadius(radius unsafe.Pointer) (*Geo, error) {
 
 // OrientedEnvelope is MEOS geom_oriented_envelope.
 func (x *Geometry) OrientedEnvelope() (*Geo, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.GeomOrientedEnvelope(functions.GeomFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -164,6 +184,8 @@ func (x *Geometry) OrientedEnvelope() (*Geo, error) {
 
 // Shortestline2d is MEOS geom_shortestline2d.
 func (x *Geometry) Shortestline2d(gs2 *Geo) (*Geo, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs2)
 	_r0, _err := functions.GeomShortestline2d(functions.GeomFromPointer(x.Pointer()), functions.GeomFromPointer(gs2.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -173,6 +195,8 @@ func (x *Geometry) Shortestline2d(gs2 *Geo) (*Geo, error) {
 
 // Shortestline3d is MEOS geom_shortestline3d.
 func (x *Geometry) Shortestline3d(gs2 *Geo) (*Geo, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs2)
 	_r0, _err := functions.GeomShortestline3d(functions.GeomFromPointer(x.Pointer()), functions.GeomFromPointer(gs2.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -182,6 +206,8 @@ func (x *Geometry) Shortestline3d(gs2 *Geo) (*Geo, error) {
 
 // Symdifference2d is MEOS geom_symdifference2d.
 func (x *Geometry) Symdifference2d(gs2 *Geo) (*Geo, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs2)
 	_r0, _err := functions.GeomSymdifference2d(functions.GeomFromPointer(x.Pointer()), functions.GeomFromPointer(gs2.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -191,6 +217,7 @@ func (x *Geometry) Symdifference2d(gs2 *Geo) (*Geo, error) {
 
 // UnaryUnion is MEOS geom_unary_union.
 func (x *Geometry) UnaryUnion() (*Geo, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.GeomUnaryUnion(functions.GeomFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -200,6 +227,8 @@ func (x *Geometry) UnaryUnion() (*Geo, error) {
 
 // Union2d is MEOS geom_union2d.
 func (x *Geometry) Union2d(gs2 *Geo) (*Geo, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs2)
 	_r0, _err := functions.GeomUnion2d(functions.GeomFromPointer(x.Pointer()), functions.GeomFromPointer(gs2.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -209,6 +238,8 @@ func (x *Geometry) Union2d(gs2 *Geo) (*Geo, error) {
 
 // Contains is MEOS geom_contains.
 func (x *Geometry) Contains(gs2 *Geo) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs2)
 	_r0, _err := functions.GeomContains(functions.GeomFromPointer(x.Pointer()), functions.GeomFromPointer(gs2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -218,6 +249,8 @@ func (x *Geometry) Contains(gs2 *Geo) (bool, error) {
 
 // Covers is MEOS geom_covers.
 func (x *Geometry) Covers(gs2 *Geo) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs2)
 	_r0, _err := functions.GeomCovers(functions.GeomFromPointer(x.Pointer()), functions.GeomFromPointer(gs2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -227,6 +260,8 @@ func (x *Geometry) Covers(gs2 *Geo) (bool, error) {
 
 // Disjoint is MEOS geom_disjoint.
 func (x *Geometry) Disjoint(gs2 *Geo) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs2)
 	_r0, _err := functions.GeomDisjoint(functions.GeomFromPointer(x.Pointer()), functions.GeomFromPointer(gs2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -236,6 +271,8 @@ func (x *Geometry) Disjoint(gs2 *Geo) (bool, error) {
 
 // Disjoint2d is MEOS geom_disjoint2d.
 func (x *Geometry) Disjoint2d(gs2 *Geo) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs2)
 	_r0, _err := functions.GeomDisjoint2d(functions.GeomFromPointer(x.Pointer()), functions.GeomFromPointer(gs2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -245,6 +282,8 @@ func (x *Geometry) Disjoint2d(gs2 *Geo) (bool, error) {
 
 // Dwithin is MEOS geom_dwithin.
 func (x *Geometry) Dwithin(gs2 *Geo, dist float64) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs2)
 	_r0, _err := functions.GeomDwithin(functions.GeomFromPointer(x.Pointer()), functions.GeomFromPointer(gs2.Pointer()), dist)
 	if _err != nil {
 		return false, _err
@@ -254,6 +293,8 @@ func (x *Geometry) Dwithin(gs2 *Geo, dist float64) (bool, error) {
 
 // Intersects is MEOS geom_intersects.
 func (x *Geometry) Intersects(gs2 *Geo) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs2)
 	_r0, _err := functions.GeomIntersects(functions.GeomFromPointer(x.Pointer()), functions.GeomFromPointer(gs2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -263,6 +304,8 @@ func (x *Geometry) Intersects(gs2 *Geo) (bool, error) {
 
 // Relate is MEOS geom_relate.
 func (x *Geometry) Relate(gs2 *Geo) (string, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs2)
 	_r0, _err := functions.GeomRelate(functions.GeomFromPointer(x.Pointer()), functions.GeomFromPointer(gs2.Pointer()))
 	if _err != nil {
 		return "", _err
@@ -272,6 +315,8 @@ func (x *Geometry) Relate(gs2 *Geo) (string, error) {
 
 // RelatePattern is MEOS geom_relate_pattern.
 func (x *Geometry) RelatePattern(gs2 *Geo, patt string) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs2)
 	_r0, _err := functions.GeomRelatePattern(functions.GeomFromPointer(x.Pointer()), functions.GeomFromPointer(gs2.Pointer()), patt)
 	if _err != nil {
 		return false, _err
@@ -281,6 +326,8 @@ func (x *Geometry) RelatePattern(gs2 *Geo, patt string) (bool, error) {
 
 // Touches is MEOS geom_touches.
 func (x *Geometry) Touches(gs2 *Geo) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs2)
 	_r0, _err := functions.GeomTouches(functions.GeomFromPointer(x.Pointer()), functions.GeomFromPointer(gs2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -290,6 +337,8 @@ func (x *Geometry) Touches(gs2 *Geo) (bool, error) {
 
 // Distance is MEOS geom_distance.
 func (x *Geometry) Distance(gs2 *Geo) (float64, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs2)
 	_r0, _err := functions.GeomDistance(functions.GeomFromPointer(x.Pointer()), functions.GeomFromPointer(gs2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -299,6 +348,8 @@ func (x *Geometry) Distance(gs2 *Geo) (float64, error) {
 
 // Distance2d is MEOS geom_distance2d.
 func (x *Geometry) Distance2d(gs2 *Geo) (float64, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs2)
 	_r0, _err := functions.GeomDistance2d(functions.GeomFromPointer(x.Pointer()), functions.GeomFromPointer(gs2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -308,6 +359,8 @@ func (x *Geometry) Distance2d(gs2 *Geo) (float64, error) {
 
 // MaxDistance is MEOS geom_max_distance.
 func (x *Geometry) MaxDistance(gs2 *Geo) (float64, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs2)
 	_r0, _err := functions.GeomMaxDistance(functions.GeomFromPointer(x.Pointer()), functions.GeomFromPointer(gs2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -317,6 +370,8 @@ func (x *Geometry) MaxDistance(gs2 *Geo) (float64, error) {
 
 // Distance3d is MEOS geom_distance3d.
 func (x *Geometry) Distance3d(gs2 *Geo) (float64, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs2)
 	_r0, _err := functions.GeomDistance3d(functions.GeomFromPointer(x.Pointer()), functions.GeomFromPointer(gs2.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -326,6 +381,7 @@ func (x *Geometry) Distance3d(gs2 *Geo) (float64, error) {
 
 // ToCbuffer is MEOS geom_to_cbuffer.
 func (x *Geometry) ToCbuffer() (*CBuffer, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.GeomToCbuffer(functions.GeomFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -335,6 +391,7 @@ func (x *Geometry) ToCbuffer() (*CBuffer, error) {
 
 // ToNsegment is MEOS geom_to_nsegment.
 func (x *Geometry) ToNsegment() (*NSegment, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.GeomToNsegment(functions.GeomFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -344,6 +401,8 @@ func (x *Geometry) ToNsegment() (*NSegment, error) {
 
 // TposeToTrgeometry is MEOS geometry_tpose_to_trgeometry.
 func (x *Geometry) TposeToTrgeometry(temp *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.GeometryTposeToTrgeometry(functions.GeomFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -353,6 +412,7 @@ func (x *Geometry) TposeToTrgeometry(temp *Temporal) (*Temporal, error) {
 
 // GeometryFromCbufferarr is MEOS cbufferarr_to_geom.
 func GeometryFromCbufferarr(cbarr []*CBuffer) (*Geo, error) {
+	defer runtime.KeepAlive(cbarr)
 	_ptrs_cbarr := make([]unsafe.Pointer, len(cbarr))
 	for _i, _v := range cbarr {
 		_ptrs_cbarr[_i] = _v.Pointer()
@@ -374,7 +434,7 @@ func GeometryFromEWKB(wkb []byte, srid int32) (*Geometry, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return GeometryFromPointer(r.Pointer()), nil
+	return Cast[Geometry](r), nil
 }
 
 // GeometryFromHexWKB is the portable fromHexWKB of MEOS geom_from_hexewkb.
@@ -383,7 +443,7 @@ func GeometryFromHexWKB(hexwkb string) (*Geometry, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return GeometryFromPointer(r.Pointer()), nil
+	return Cast[Geometry](r), nil
 }
 
 // AsMFJSON is the portable asMFJSON of MEOS geo_as_geojson.
@@ -397,7 +457,7 @@ func GeometryFromMFJSON(geojson string) (*Geometry, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return GeometryFromPointer(r.Pointer()), nil
+	return Cast[Geometry](r), nil
 }
 
 // GeometryFromText is the portable fromText of MEOS geom_from_ewkt.
@@ -406,7 +466,7 @@ func GeometryFromText(ewkt string) (*Geometry, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return GeometryFromPointer(r.Pointer()), nil
+	return Cast[Geometry](r), nil
 }
 
 // GeometryFromWKB is the portable fromWKB of MEOS geo_from_ewkb.
@@ -415,11 +475,13 @@ func GeometryFromWKB(wkb []byte, srid int32) (*Geometry, error) {
 	if err != nil || r == nil {
 		return nil, err
 	}
-	return GeometryFromPointer(r.Pointer()), nil
+	return Cast[Geometry](r), nil
 }
 
 // op_adisjoint_geo_tcbuffer is MEOS adisjoint_geo_tcbuffer.
 func (x *Geometry) op_adisjoint_geo_tcbuffer(temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.AdisjointGeoTcbuffer(functions.GeomFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -438,6 +500,8 @@ func (x *Geometry) ADisjoint(other any) (int, error) {
 
 // op_aintersects_geo_tcbuffer is MEOS aintersects_geo_tcbuffer.
 func (x *Geometry) op_aintersects_geo_tcbuffer(temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.AintersectsGeoTcbuffer(functions.GeomFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -456,6 +520,8 @@ func (x *Geometry) AIntersects(other any) (int, error) {
 
 // op_always_eq_geo_trgeometry is MEOS always_eq_geo_trgeometry.
 func (x *Geometry) op_always_eq_geo_trgeometry(temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.AlwaysEqGeoTrgeometry(functions.GeomFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -474,6 +540,8 @@ func (x *Geometry) AlwaysEq(other any) (int, error) {
 
 // op_always_ne_geo_trgeometry is MEOS always_ne_geo_trgeometry.
 func (x *Geometry) op_always_ne_geo_trgeometry(temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.AlwaysNeGeoTrgeometry(functions.GeomFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -492,6 +560,8 @@ func (x *Geometry) AlwaysNe(other any) (int, error) {
 
 // op_edisjoint_geo_tcbuffer is MEOS edisjoint_geo_tcbuffer.
 func (x *Geometry) op_edisjoint_geo_tcbuffer(temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.EdisjointGeoTcbuffer(functions.GeomFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -510,6 +580,8 @@ func (x *Geometry) EDisjoint(other any) (int, error) {
 
 // op_eintersects_geo_tcbuffer is MEOS eintersects_geo_tcbuffer.
 func (x *Geometry) op_eintersects_geo_tcbuffer(temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.EintersectsGeoTcbuffer(functions.GeomFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -528,6 +600,8 @@ func (x *Geometry) EIntersects(other any) (int, error) {
 
 // op_ever_eq_geo_trgeometry is MEOS ever_eq_geo_trgeometry.
 func (x *Geometry) op_ever_eq_geo_trgeometry(temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.EverEqGeoTrgeometry(functions.GeomFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -546,6 +620,8 @@ func (x *Geometry) EverEq(other any) (int, error) {
 
 // op_ever_ne_geo_trgeometry is MEOS ever_ne_geo_trgeometry.
 func (x *Geometry) op_ever_ne_geo_trgeometry(temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.EverNeGeoTrgeometry(functions.GeomFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -564,6 +640,8 @@ func (x *Geometry) EverNe(other any) (int, error) {
 
 // op_teq_geo_trgeometry is MEOS teq_geo_trgeometry.
 func (x *Geometry) op_teq_geo_trgeometry(temp *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.TeqGeoTrgeometry(functions.GeomFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -582,6 +660,8 @@ func (x *Geometry) Teq(other any) (*Temporal, error) {
 
 // op_tne_geo_trgeometry is MEOS tne_geo_trgeometry.
 func (x *Geometry) op_tne_geo_trgeometry(temp *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.TneGeoTrgeometry(functions.GeomFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return nil, _err

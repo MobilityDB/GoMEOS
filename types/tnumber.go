@@ -5,6 +5,8 @@ package types
 import (
 	"fmt"
 
+	"runtime"
+
 	"unsafe"
 
 	"github.com/MobilityDB/GoMEOS/functions"
@@ -18,17 +20,20 @@ type TNumber struct {
 
 // TNumberFromPointer wraps a MEOS pointer, answering nil for nil so an
 // absent MEOS result stays absent rather than becoming a live handle.
+// The value answered owns p and releases it (#own): p is a value MEOS
+// allocated and nothing else frees.
 func TNumberFromPointer(p unsafe.Pointer) *TNumber {
 	if p == nil {
 		return nil
 	}
 	v := &TNumber{}
-	v.ptr = p
+	v.own(p, functions.Free)
 	return v
 }
 
 // ToSpan is MEOS tnumber_to_span.
 func (x *TNumber) ToSpan() (*Span, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TnumberToSpan(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -38,6 +43,7 @@ func (x *TNumber) ToSpan() (*Span, error) {
 
 // ToTbox is MEOS tnumber_to_tbox.
 func (x *TNumber) ToTbox() (*TBox, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TnumberToTBOX(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -47,6 +53,7 @@ func (x *TNumber) ToTbox() (*TBox, error) {
 
 // AvgValue is MEOS tnumber_avg_value.
 func (x *TNumber) AvgValue() (float64, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TnumberAvgValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -56,6 +63,7 @@ func (x *TNumber) AvgValue() (float64, error) {
 
 // Integral is MEOS tnumber_integral.
 func (x *TNumber) Integral() (float64, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TnumberIntegral(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -65,6 +73,7 @@ func (x *TNumber) Integral() (float64, error) {
 
 // TwAvg is MEOS tnumber_twavg.
 func (x *TNumber) TwAvg() (float64, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TnumberTwavg(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -74,6 +83,7 @@ func (x *TNumber) TwAvg() (float64, error) {
 
 // Valuespans is MEOS tnumber_valuespans.
 func (x *TNumber) Valuespans() (*SpanSet, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TnumberValuespans(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -83,6 +93,8 @@ func (x *TNumber) Valuespans() (*SpanSet, error) {
 
 // AtSpan is MEOS tnumber_at_span.
 func (x *TNumber) AtSpan(span *Span) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(span)
 	_r0, _err := functions.TnumberAtSpan(functions.TemporalFromPointer(x.Pointer()), functions.SpanFromPointer(span.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -92,6 +104,8 @@ func (x *TNumber) AtSpan(span *Span) (*Temporal, error) {
 
 // AtSpanset is MEOS tnumber_at_spanset.
 func (x *TNumber) AtSpanset(ss *SpanSet) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(ss)
 	_r0, _err := functions.TnumberAtSpanset(functions.TemporalFromPointer(x.Pointer()), functions.SpanSetFromPointer(ss.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -101,6 +115,8 @@ func (x *TNumber) AtSpanset(ss *SpanSet) (*Temporal, error) {
 
 // AtTbox is MEOS tnumber_at_tbox.
 func (x *TNumber) AtTbox(box *TBox) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box)
 	_r0, _err := functions.TnumberAtTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(box.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -110,6 +126,8 @@ func (x *TNumber) AtTbox(box *TBox) (*Temporal, error) {
 
 // MinusSpan is MEOS tnumber_minus_span.
 func (x *TNumber) MinusSpan(span *Span) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(span)
 	_r0, _err := functions.TnumberMinusSpan(functions.TemporalFromPointer(x.Pointer()), functions.SpanFromPointer(span.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -119,6 +137,8 @@ func (x *TNumber) MinusSpan(span *Span) (*Temporal, error) {
 
 // MinusSpanset is MEOS tnumber_minus_spanset.
 func (x *TNumber) MinusSpanset(ss *SpanSet) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(ss)
 	_r0, _err := functions.TnumberMinusSpanset(functions.TemporalFromPointer(x.Pointer()), functions.SpanSetFromPointer(ss.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -128,6 +148,8 @@ func (x *TNumber) MinusSpanset(ss *SpanSet) (*Temporal, error) {
 
 // MinusTbox is MEOS tnumber_minus_tbox.
 func (x *TNumber) MinusTbox(box *TBox) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box)
 	_r0, _err := functions.TnumberMinusTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(box.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -137,6 +159,7 @@ func (x *TNumber) MinusTbox(box *TBox) (*Temporal, error) {
 
 // MergeEachNTboxes is MEOS tnumber_merge_each_n_tboxes.
 func (x *TNumber) MergeEachNTboxes(elem_count int) ([]*TBox, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TnumberMergeEachNTboxes(functions.TemporalFromPointer(x.Pointer()), elem_count, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -152,6 +175,7 @@ func (x *TNumber) MergeEachNTboxes(elem_count int) ([]*TBox, error) {
 
 // MergeNTboxes is MEOS tnumber_merge_n_tboxes.
 func (x *TNumber) MergeNTboxes(box_count int) ([]*TBox, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TnumberMergeNTboxes(functions.TemporalFromPointer(x.Pointer()), box_count, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -167,6 +191,8 @@ func (x *TNumber) MergeNTboxes(box_count int) ([]*TBox, error) {
 
 // MergeQueryTboxes is MEOS tnumber_merge_query_tboxes.
 func (x *TNumber) MergeQueryTboxes(query *TBox) ([]*TBox, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(query)
 	var _count int32
 	_r0, _err := functions.TnumberMergeQueryTboxes(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(query.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
@@ -182,6 +208,7 @@ func (x *TNumber) MergeQueryTboxes(query *TBox) ([]*TBox, error) {
 
 // SplitEachNTboxes is MEOS tnumber_split_each_n_tboxes.
 func (x *TNumber) SplitEachNTboxes(elem_count int) ([]*TBox, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TnumberSplitEachNTboxes(functions.TemporalFromPointer(x.Pointer()), elem_count, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -197,6 +224,7 @@ func (x *TNumber) SplitEachNTboxes(elem_count int) ([]*TBox, error) {
 
 // SplitNTboxes is MEOS tnumber_split_n_tboxes.
 func (x *TNumber) SplitNTboxes(box_count int) ([]*TBox, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TnumberSplitNTboxes(functions.TemporalFromPointer(x.Pointer()), box_count, unsafe.Pointer(&_count))
 	if _err != nil {
@@ -212,6 +240,7 @@ func (x *TNumber) SplitNTboxes(box_count int) ([]*TBox, error) {
 
 // Tboxes is MEOS tnumber_tboxes.
 func (x *TNumber) Tboxes() ([]*TBox, error) {
+	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TnumberTboxes(functions.TemporalFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
@@ -227,6 +256,7 @@ func (x *TNumber) Tboxes() ([]*TBox, error) {
 
 // Abs is MEOS tnumber_abs.
 func (x *TNumber) Abs() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TnumberAbs(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -236,6 +266,7 @@ func (x *TNumber) Abs() (*Temporal, error) {
 
 // Trend is MEOS tnumber_trend.
 func (x *TNumber) Trend() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TnumberTrend(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -245,6 +276,7 @@ func (x *TNumber) Trend() (*Temporal, error) {
 
 // AngularDifference is MEOS tnumber_angular_difference.
 func (x *TNumber) AngularDifference() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TnumberAngularDifference(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -254,6 +286,7 @@ func (x *TNumber) AngularDifference() (*Temporal, error) {
 
 // DeltaValue is MEOS tnumber_delta_value.
 func (x *TNumber) DeltaValue() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TnumberDeltaValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -263,6 +296,8 @@ func (x *TNumber) DeltaValue() (*Temporal, error) {
 
 // op_add_tnumber_tnumber is MEOS add_tnumber_tnumber.
 func (x *TNumber) op_add_tnumber_tnumber(tnumber2 *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(tnumber2)
 	_r0, _err := functions.AddTnumberTnumber(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(tnumber2.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -277,6 +312,8 @@ func (x *TNumber) Add(tnumber2 *Temporal) (*Temporal, error) {
 
 // op_adjacent_tnumber_numspan is MEOS adjacent_tnumber_numspan.
 func (x *TNumber) op_adjacent_tnumber_numspan(s *Span) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.AdjacentTnumberNumspan(functions.TemporalFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -286,6 +323,8 @@ func (x *TNumber) op_adjacent_tnumber_numspan(s *Span) (bool, error) {
 
 // op_adjacent_tnumber_tbox is MEOS adjacent_tnumber_tbox.
 func (x *TNumber) op_adjacent_tnumber_tbox(box *TBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box)
 	_r0, _err := functions.AdjacentTnumberTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(box.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -295,6 +334,8 @@ func (x *TNumber) op_adjacent_tnumber_tbox(box *TBox) (bool, error) {
 
 // op_adjacent_tnumber_tnumber is MEOS adjacent_tnumber_tnumber.
 func (x *TNumber) op_adjacent_tnumber_tnumber(temp2 *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.AdjacentTnumberTnumber(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -317,6 +358,8 @@ func (x *TNumber) Adjacent(other any) (bool, error) {
 
 // op_after_tnumber_tbox is MEOS after_tnumber_tbox.
 func (x *TNumber) op_after_tnumber_tbox(box *TBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box)
 	_r0, _err := functions.AfterTnumberTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(box.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -326,6 +369,8 @@ func (x *TNumber) op_after_tnumber_tbox(box *TBox) (bool, error) {
 
 // op_after_tnumber_tnumber is MEOS after_tnumber_tnumber.
 func (x *TNumber) op_after_tnumber_tnumber(temp2 *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.AfterTnumberTnumber(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -348,6 +393,8 @@ func (x *TNumber) After(other any) (bool, error) {
 
 // op_always_overlaps_tnumber_tbox is MEOS always_overlaps_tnumber_tbox.
 func (x *TNumber) op_always_overlaps_tnumber_tbox(box *TBox) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box)
 	_r0, _err := functions.AlwaysOverlapsTnumberTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(box.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -368,6 +415,8 @@ func (x *TNumber) AlwaysOverlaps(other any) (int, error) {
 
 // op_before_tnumber_tbox is MEOS before_tnumber_tbox.
 func (x *TNumber) op_before_tnumber_tbox(box *TBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box)
 	_r0, _err := functions.BeforeTnumberTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(box.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -377,6 +426,8 @@ func (x *TNumber) op_before_tnumber_tbox(box *TBox) (bool, error) {
 
 // op_before_tnumber_tnumber is MEOS before_tnumber_tnumber.
 func (x *TNumber) op_before_tnumber_tnumber(temp2 *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.BeforeTnumberTnumber(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -399,6 +450,8 @@ func (x *TNumber) Before(other any) (bool, error) {
 
 // op_contained_tnumber_numspan is MEOS contained_tnumber_numspan.
 func (x *TNumber) op_contained_tnumber_numspan(s *Span) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.ContainedTnumberNumspan(functions.TemporalFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -408,6 +461,8 @@ func (x *TNumber) op_contained_tnumber_numspan(s *Span) (bool, error) {
 
 // op_contained_tnumber_tbox is MEOS contained_tnumber_tbox.
 func (x *TNumber) op_contained_tnumber_tbox(box *TBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box)
 	_r0, _err := functions.ContainedTnumberTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(box.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -417,6 +472,8 @@ func (x *TNumber) op_contained_tnumber_tbox(box *TBox) (bool, error) {
 
 // op_contained_tnumber_tnumber is MEOS contained_tnumber_tnumber.
 func (x *TNumber) op_contained_tnumber_tnumber(temp2 *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.ContainedTnumberTnumber(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -439,6 +496,8 @@ func (x *TNumber) Contained(other any) (bool, error) {
 
 // op_contains_tnumber_numspan is MEOS contains_tnumber_numspan.
 func (x *TNumber) op_contains_tnumber_numspan(s *Span) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.ContainsTnumberNumspan(functions.TemporalFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -448,6 +507,8 @@ func (x *TNumber) op_contains_tnumber_numspan(s *Span) (bool, error) {
 
 // op_contains_tnumber_tbox is MEOS contains_tnumber_tbox.
 func (x *TNumber) op_contains_tnumber_tbox(box *TBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box)
 	_r0, _err := functions.ContainsTnumberTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(box.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -457,6 +518,8 @@ func (x *TNumber) op_contains_tnumber_tbox(box *TBox) (bool, error) {
 
 // op_contains_tnumber_tnumber is MEOS contains_tnumber_tnumber.
 func (x *TNumber) op_contains_tnumber_tnumber(temp2 *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.ContainsTnumberTnumber(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -479,6 +542,8 @@ func (x *TNumber) Contains(other any) (bool, error) {
 
 // op_div_tnumber_tnumber is MEOS div_tnumber_tnumber.
 func (x *TNumber) op_div_tnumber_tnumber(tnumber2 *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(tnumber2)
 	_r0, _err := functions.DivTnumberTnumber(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(tnumber2.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -493,6 +558,8 @@ func (x *TNumber) Div(tnumber2 *Temporal) (*Temporal, error) {
 
 // op_ever_overlaps_tnumber_tbox is MEOS ever_overlaps_tnumber_tbox.
 func (x *TNumber) op_ever_overlaps_tnumber_tbox(box *TBox) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box)
 	_r0, _err := functions.EverOverlapsTnumberTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(box.Pointer()))
 	if _err != nil {
 		return 0, _err
@@ -513,6 +580,8 @@ func (x *TNumber) EverOverlaps(other any) (int, error) {
 
 // op_left_tnumber_numspan is MEOS left_tnumber_numspan.
 func (x *TNumber) op_left_tnumber_numspan(s *Span) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.LeftTnumberNumspan(functions.TemporalFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -522,6 +591,8 @@ func (x *TNumber) op_left_tnumber_numspan(s *Span) (bool, error) {
 
 // op_left_tnumber_tbox is MEOS left_tnumber_tbox.
 func (x *TNumber) op_left_tnumber_tbox(box *TBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box)
 	_r0, _err := functions.LeftTnumberTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(box.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -531,6 +602,8 @@ func (x *TNumber) op_left_tnumber_tbox(box *TBox) (bool, error) {
 
 // op_left_tnumber_tnumber is MEOS left_tnumber_tnumber.
 func (x *TNumber) op_left_tnumber_tnumber(temp2 *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.LeftTnumberTnumber(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -553,6 +626,8 @@ func (x *TNumber) Left(other any) (bool, error) {
 
 // op_mul_tnumber_tnumber is MEOS mul_tnumber_tnumber.
 func (x *TNumber) op_mul_tnumber_tnumber(tnumber2 *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(tnumber2)
 	_r0, _err := functions.MulTnumberTnumber(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(tnumber2.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -567,6 +642,8 @@ func (x *TNumber) Mul(tnumber2 *Temporal) (*Temporal, error) {
 
 // op_overafter_tnumber_tbox is MEOS overafter_tnumber_tbox.
 func (x *TNumber) op_overafter_tnumber_tbox(box *TBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box)
 	_r0, _err := functions.OverafterTnumberTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(box.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -576,6 +653,8 @@ func (x *TNumber) op_overafter_tnumber_tbox(box *TBox) (bool, error) {
 
 // op_overafter_tnumber_tnumber is MEOS overafter_tnumber_tnumber.
 func (x *TNumber) op_overafter_tnumber_tnumber(temp2 *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.OverafterTnumberTnumber(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -598,6 +677,8 @@ func (x *TNumber) Overafter(other any) (bool, error) {
 
 // op_overbefore_tnumber_tbox is MEOS overbefore_tnumber_tbox.
 func (x *TNumber) op_overbefore_tnumber_tbox(box *TBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box)
 	_r0, _err := functions.OverbeforeTnumberTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(box.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -607,6 +688,8 @@ func (x *TNumber) op_overbefore_tnumber_tbox(box *TBox) (bool, error) {
 
 // op_overbefore_tnumber_tnumber is MEOS overbefore_tnumber_tnumber.
 func (x *TNumber) op_overbefore_tnumber_tnumber(temp2 *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.OverbeforeTnumberTnumber(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -629,6 +712,8 @@ func (x *TNumber) Overbefore(other any) (bool, error) {
 
 // op_overlaps_tnumber_numspan is MEOS overlaps_tnumber_numspan.
 func (x *TNumber) op_overlaps_tnumber_numspan(s *Span) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.OverlapsTnumberNumspan(functions.TemporalFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -638,6 +723,8 @@ func (x *TNumber) op_overlaps_tnumber_numspan(s *Span) (bool, error) {
 
 // op_overlaps_tnumber_tbox is MEOS overlaps_tnumber_tbox.
 func (x *TNumber) op_overlaps_tnumber_tbox(box *TBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box)
 	_r0, _err := functions.OverlapsTnumberTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(box.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -647,6 +734,8 @@ func (x *TNumber) op_overlaps_tnumber_tbox(box *TBox) (bool, error) {
 
 // op_overlaps_tnumber_tnumber is MEOS overlaps_tnumber_tnumber.
 func (x *TNumber) op_overlaps_tnumber_tnumber(temp2 *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.OverlapsTnumberTnumber(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -669,6 +758,8 @@ func (x *TNumber) Overlaps(other any) (bool, error) {
 
 // op_overleft_tnumber_numspan is MEOS overleft_tnumber_numspan.
 func (x *TNumber) op_overleft_tnumber_numspan(s *Span) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.OverleftTnumberNumspan(functions.TemporalFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -678,6 +769,8 @@ func (x *TNumber) op_overleft_tnumber_numspan(s *Span) (bool, error) {
 
 // op_overleft_tnumber_tbox is MEOS overleft_tnumber_tbox.
 func (x *TNumber) op_overleft_tnumber_tbox(box *TBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box)
 	_r0, _err := functions.OverleftTnumberTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(box.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -687,6 +780,8 @@ func (x *TNumber) op_overleft_tnumber_tbox(box *TBox) (bool, error) {
 
 // op_overleft_tnumber_tnumber is MEOS overleft_tnumber_tnumber.
 func (x *TNumber) op_overleft_tnumber_tnumber(temp2 *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.OverleftTnumberTnumber(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -709,6 +804,8 @@ func (x *TNumber) Overleft(other any) (bool, error) {
 
 // op_overright_tnumber_numspan is MEOS overright_tnumber_numspan.
 func (x *TNumber) op_overright_tnumber_numspan(s *Span) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.OverrightTnumberNumspan(functions.TemporalFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -718,6 +815,8 @@ func (x *TNumber) op_overright_tnumber_numspan(s *Span) (bool, error) {
 
 // op_overright_tnumber_tbox is MEOS overright_tnumber_tbox.
 func (x *TNumber) op_overright_tnumber_tbox(box *TBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box)
 	_r0, _err := functions.OverrightTnumberTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(box.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -727,6 +826,8 @@ func (x *TNumber) op_overright_tnumber_tbox(box *TBox) (bool, error) {
 
 // op_overright_tnumber_tnumber is MEOS overright_tnumber_tnumber.
 func (x *TNumber) op_overright_tnumber_tnumber(temp2 *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.OverrightTnumberTnumber(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -749,6 +850,8 @@ func (x *TNumber) Overright(other any) (bool, error) {
 
 // op_right_tnumber_numspan is MEOS right_tnumber_numspan.
 func (x *TNumber) op_right_tnumber_numspan(s *Span) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.RightTnumberNumspan(functions.TemporalFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -758,6 +861,8 @@ func (x *TNumber) op_right_tnumber_numspan(s *Span) (bool, error) {
 
 // op_right_tnumber_tbox is MEOS right_tnumber_tbox.
 func (x *TNumber) op_right_tnumber_tbox(box *TBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box)
 	_r0, _err := functions.RightTnumberTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(box.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -767,6 +872,8 @@ func (x *TNumber) op_right_tnumber_tbox(box *TBox) (bool, error) {
 
 // op_right_tnumber_tnumber is MEOS right_tnumber_tnumber.
 func (x *TNumber) op_right_tnumber_tnumber(temp2 *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.RightTnumberTnumber(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -789,6 +896,8 @@ func (x *TNumber) Right(other any) (bool, error) {
 
 // op_same_tnumber_numspan is MEOS same_tnumber_numspan.
 func (x *TNumber) op_same_tnumber_numspan(s *Span) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
 	_r0, _err := functions.SameTnumberNumspan(functions.TemporalFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -798,6 +907,8 @@ func (x *TNumber) op_same_tnumber_numspan(s *Span) (bool, error) {
 
 // op_same_tnumber_tbox is MEOS same_tnumber_tbox.
 func (x *TNumber) op_same_tnumber_tbox(box *TBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box)
 	_r0, _err := functions.SameTnumberTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(box.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -807,6 +918,8 @@ func (x *TNumber) op_same_tnumber_tbox(box *TBox) (bool, error) {
 
 // op_same_tnumber_tnumber is MEOS same_tnumber_tnumber.
 func (x *TNumber) op_same_tnumber_tnumber(temp2 *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.SameTnumberTnumber(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return false, _err
@@ -829,6 +942,8 @@ func (x *TNumber) Same(other any) (bool, error) {
 
 // op_sub_tnumber_tnumber is MEOS sub_tnumber_tnumber.
 func (x *TNumber) op_sub_tnumber_tnumber(tnumber2 *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(tnumber2)
 	_r0, _err := functions.SubTnumberTnumber(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(tnumber2.Pointer()))
 	if _err != nil {
 		return nil, _err
@@ -843,6 +958,8 @@ func (x *TNumber) Sub(tnumber2 *Temporal) (*Temporal, error) {
 
 // op_tdistance_tnumber_tnumber is MEOS tdistance_tnumber_tnumber.
 func (x *TNumber) op_tdistance_tnumber_tnumber(temp2 *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.TdistanceTnumberTnumber(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return nil, _err
