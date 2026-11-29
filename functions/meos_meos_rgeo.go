@@ -207,7 +207,7 @@ func TrgeometryseqsetMake(geom *Geom, sequences unsafe.Pointer, count int, norma
 // TrgeometryseqsetMakeGaps wraps MEOS C function trgeometryseqset_make_gaps.
 func TrgeometryseqsetMakeGaps(geom *Geom, instants unsafe.Pointer, count int, interp Interpolation, maxt *Interval, maxdist float64) (_r0 *TSequenceSet, _err error) {
 	C.meos_errno_reset()
-	_cret := C.trgeometryseqset_make_gaps(geom._inner, (**C.TInstant)(unsafe.Pointer(instants)), C.int(count), C.interpType(interp), maxt._inner, C.double(maxdist))
+	_cret := C.trgeometryseqset_make_gaps(geom._inner, (**C.TInstant)(unsafe.Pointer(instants)), C.int(count), C.interpType(interp), maxt.Inner(), C.double(maxdist))
 	if _err = meosError(); _err != nil {
 		return
 	}

@@ -825,7 +825,7 @@ func JsonbSetLax(jb *Jsonb, path_elems unsafe.Pointer, path_len int, newjb *Json
 	_c_handle_null := C.cstring_to_text(C.CString(handle_null))
 	defer C.free(unsafe.Pointer(_c_handle_null))
 	C.meos_errno_reset()
-	_cret := C.jsonb_set_lax(jb._inner, (**C.text)(unsafe.Pointer(path_elems)), C.int(path_len), newjb._inner, C.bool(create), _c_handle_null)
+	_cret := C.jsonb_set_lax(jb._inner, (**C.text)(unsafe.Pointer(path_elems)), C.int(path_len), newjb.Inner(), C.bool(create), _c_handle_null)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1282,7 +1282,7 @@ func JsonbsetSetLax(set *Set, keys unsafe.Pointer, count int, newjb *Jsonb, crea
 	_c_null_handle := C.cstring_to_text(C.CString(null_handle))
 	defer C.free(unsafe.Pointer(_c_null_handle))
 	C.meos_errno_reset()
-	_cret := C.jsonbset_set_lax(set._inner, (**C.text)(unsafe.Pointer(keys)), C.int(count), newjb._inner, C.bool(create), _c_null_handle)
+	_cret := C.jsonbset_set_lax(set._inner, (**C.text)(unsafe.Pointer(keys)), C.int(count), newjb.Inner(), C.bool(create), _c_null_handle)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1582,7 +1582,7 @@ func IntersectionSetJsonb(s *Set, jb *Jsonb) (_r0 *Set, _err error) {
 // JsonbUnionTransfn wraps MEOS C function jsonb_union_transfn.
 func JsonbUnionTransfn(state *Set, jb *Jsonb) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
-	_cret := C.jsonb_union_transfn(state._inner, jb._inner)
+	_cret := C.jsonb_union_transfn(state.Inner(), jb._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2290,7 +2290,7 @@ func TjsonbSetLax(temp *Temporal, keys unsafe.Pointer, count int, newjb *Jsonb, 
 	_c_null_handle := C.cstring_to_text(C.CString(null_handle))
 	defer C.free(unsafe.Pointer(_c_null_handle))
 	C.meos_errno_reset()
-	_cret := C.tjsonb_set_lax(temp._inner, (**C.text)(unsafe.Pointer(keys)), C.int(count), newjb._inner, C.bool(create), _c_null_handle)
+	_cret := C.tjsonb_set_lax(temp._inner, (**C.text)(unsafe.Pointer(keys)), C.int(count), newjb.Inner(), C.bool(create), _c_null_handle)
 	if _err = meosError(); _err != nil {
 		return
 	}

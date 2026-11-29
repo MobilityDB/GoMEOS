@@ -1265,7 +1265,7 @@ func UnionSetH3index(s *Set, cell H3Index) (_r0 *Set, _err error) {
 // H3indexUnionTransfn wraps MEOS C function h3index_union_transfn.
 func H3indexUnionTransfn(state *Set, cell H3Index) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
-	_cret := C.h3index_union_transfn(state._inner, C.H3Index(cell))
+	_cret := C.h3index_union_transfn(state.Inner(), C.H3Index(cell))
 	if _err = meosError(); _err != nil {
 		return
 	}

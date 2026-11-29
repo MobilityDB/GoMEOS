@@ -81,3 +81,26 @@ func ExampleTemporal_SetInterp_unknown() {
 	// Output:
 	// true
 }
+
+// A class MEOS accepts as NULL takes nil, as #ExampleTemporal_SetInterp reads its value from
+// text: a box of a value span and no time span.
+func ExampleTBoxMake_nil() {
+	x, _ := types.FloatSpanFromText("[1, 2]")
+	box, _ := types.TBoxMake(&x.Span, nil)
+	hasx, _ := box.HasX()
+	hast, _ := box.HasT()
+	fmt.Println(hasx, hast)
+	// Output:
+	// true false
+}
+
+// A value MEOS accepts as NULL takes nil: no gap bound on the appended instant.
+func ExampleTemporal_AppendTinstant_nil() {
+	seq, _ := types.TFloatFromText("[1@2022-10-01, 2@2022-10-02]")
+	inst, _ := types.TFloatFromText("5@2022-10-03")
+	appended, _ := seq.AppendTinstant(&inst.Temporal, "linear", 0, nil, false)
+	n, _ := appended.NumInstants()
+	fmt.Println(n)
+	// Output:
+	// 3
+}

@@ -114,7 +114,11 @@ func (x *TPCBox) AsEWKT(maxdd int) (string, error) {
 
 // TPCBoxMake is MEOS tpcbox_make.
 func TPCBoxMake(hasx bool, hasz bool, geodetic bool, pcid uint32, xmin float64, xmax float64, ymin float64, ymax float64, zmin float64, zmax float64, period *Span) (*TPCBox, error) {
-	_r0, _err := functions.TpcboxMake(hasx, hasz, geodetic, pcid, xmin, xmax, ymin, ymax, zmin, zmax, functions.SpanFromPointer(period.Pointer()))
+	var _p_period unsafe.Pointer
+	if period != nil {
+		_p_period = period.Pointer()
+	}
+	_r0, _err := functions.TpcboxMake(hasx, hasz, geodetic, pcid, xmin, xmax, ymin, ymax, zmin, zmax, functions.SpanFromPointer(_p_period))
 	if _err != nil {
 		return nil, _err
 	}

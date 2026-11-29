@@ -1031,7 +1031,7 @@ func MinusSetNpoint(s *Set, np *Npoint) (_r0 *Set, _err error) {
 // NpointUnionTransfn wraps MEOS C function npoint_union_transfn.
 func NpointUnionTransfn(state *Set, np *Npoint) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
-	_cret := C.npoint_union_transfn(state._inner, np._inner)
+	_cret := C.npoint_union_transfn(state.Inner(), np._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1587,7 +1587,7 @@ func ShortestlineTnpointTnpoint(temp1 *Temporal, temp2 *Temporal) (_r0 *Geom, _e
 // TnpointTcentroidTransfn wraps MEOS C function tnpoint_tcentroid_transfn.
 func TnpointTcentroidTransfn(state *SkipList, temp *Temporal) (_r0 *SkipList, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tnpoint_tcentroid_transfn(state._inner, temp._inner)
+	_cret := C.tnpoint_tcentroid_transfn(state.Inner(), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
