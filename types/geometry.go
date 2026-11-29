@@ -65,8 +65,16 @@ func (x *Geometry) Azimuth(gs2 *Geo) (float64, bool, error) {
 }
 
 // GeometryArrayUnion is MEOS geom_array_union.
-func GeometryArrayUnion(gsarr unsafe.Pointer, count int) (*Geo, error) {
-	_r0, _err := functions.GeomArrayUnion(gsarr, count)
+func GeometryArrayUnion(gsarr []*Geo) (*Geo, error) {
+	_ptrs_gsarr := make([]unsafe.Pointer, len(gsarr))
+	for _i, _v := range gsarr {
+		_ptrs_gsarr[_i] = _v.Pointer()
+	}
+	var _p_gsarr unsafe.Pointer
+	if len(_ptrs_gsarr) > 0 {
+		_p_gsarr = unsafe.Pointer(&_ptrs_gsarr[0])
+	}
+	_r0, _err := functions.GeomArrayUnion(_p_gsarr, int(len(gsarr)))
 	if _err != nil {
 		return nil, _err
 	}
@@ -344,8 +352,16 @@ func (x *Geometry) TposeToTrgeometry(temp *Temporal) (*Temporal, error) {
 }
 
 // GeometryFromCbufferarr is MEOS cbufferarr_to_geom.
-func GeometryFromCbufferarr(cbarr unsafe.Pointer, count int) (*Geo, error) {
-	_r0, _err := functions.CbufferarrToGeom(cbarr, count)
+func GeometryFromCbufferarr(cbarr []*CBuffer) (*Geo, error) {
+	_ptrs_cbarr := make([]unsafe.Pointer, len(cbarr))
+	for _i, _v := range cbarr {
+		_ptrs_cbarr[_i] = _v.Pointer()
+	}
+	var _p_cbarr unsafe.Pointer
+	if len(_ptrs_cbarr) > 0 {
+		_p_cbarr = unsafe.Pointer(&_ptrs_cbarr[0])
+	}
+	_r0, _err := functions.CbufferarrToGeom(_p_cbarr, int(len(cbarr)))
 	if _err != nil {
 		return nil, _err
 	}

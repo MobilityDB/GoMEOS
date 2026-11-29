@@ -35,8 +35,16 @@ func PCPatchSetFromText(str string) (*PCPatchSet, error) {
 }
 
 // PCPatchSetMake is MEOS pcpatchset_make.
-func PCPatchSetMake(values unsafe.Pointer, count int) (*Set, error) {
-	_r0, _err := functions.PcpatchsetMake(values, count)
+func PCPatchSetMake(values []*PCPatch) (*Set, error) {
+	_ptrs_values := make([]unsafe.Pointer, len(values))
+	for _i, _v := range values {
+		_ptrs_values[_i] = _v.Pointer()
+	}
+	var _p_values unsafe.Pointer
+	if len(_ptrs_values) > 0 {
+		_p_values = unsafe.Pointer(&_ptrs_values[0])
+	}
+	_r0, _err := functions.PcpatchsetMake(_p_values, int(len(values)))
 	if _err != nil {
 		return nil, _err
 	}

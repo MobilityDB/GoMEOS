@@ -24,8 +24,16 @@ func TSequenceSetFromPointer(p unsafe.Pointer) *TSequenceSet {
 }
 
 // TSequenceSetMake is MEOS tsequenceset_make.
-func TSequenceSetMake(sequences unsafe.Pointer, count int, normalize bool) (*Temporal, error) {
-	_r0, _err := functions.TsequencesetMake(sequences, count, normalize)
+func TSequenceSetMake(sequences []*Temporal, normalize bool) (*Temporal, error) {
+	_ptrs_sequences := make([]unsafe.Pointer, len(sequences))
+	for _i, _v := range sequences {
+		_ptrs_sequences[_i] = _v.Pointer()
+	}
+	var _p_sequences unsafe.Pointer
+	if len(_ptrs_sequences) > 0 {
+		_p_sequences = unsafe.Pointer(&_ptrs_sequences[0])
+	}
+	_r0, _err := functions.TsequencesetMake(_p_sequences, int(len(sequences)), normalize)
 	if _err != nil {
 		return nil, _err
 	}
@@ -33,8 +41,16 @@ func TSequenceSetMake(sequences unsafe.Pointer, count int, normalize bool) (*Tem
 }
 
 // TSequenceSetMakeGaps is MEOS tsequenceset_make_gaps.
-func TSequenceSetMakeGaps(instants unsafe.Pointer, count int, interp functions.Interpolation, maxt *functions.Interval, maxdist float64) (*Temporal, error) {
-	_r0, _err := functions.TsequencesetMakeGaps(instants, count, interp, maxt, maxdist)
+func TSequenceSetMakeGaps(instants []*Temporal, interp functions.Interpolation, maxt *functions.Interval, maxdist float64) (*Temporal, error) {
+	_ptrs_instants := make([]unsafe.Pointer, len(instants))
+	for _i, _v := range instants {
+		_ptrs_instants[_i] = _v.Pointer()
+	}
+	var _p_instants unsafe.Pointer
+	if len(_ptrs_instants) > 0 {
+		_p_instants = unsafe.Pointer(&_ptrs_instants[0])
+	}
+	_r0, _err := functions.TsequencesetMakeGaps(_p_instants, int(len(instants)), interp, maxt, maxdist)
 	if _err != nil {
 		return nil, _err
 	}

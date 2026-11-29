@@ -35,8 +35,16 @@ func PoseSetFromText(str string) (*PoseSet, error) {
 }
 
 // PoseSetMake is MEOS poseset_make.
-func PoseSetMake(values unsafe.Pointer, count int) (*Set, error) {
-	_r0, _err := functions.PosesetMake(values, count)
+func PoseSetMake(values []*Pose) (*Set, error) {
+	_ptrs_values := make([]unsafe.Pointer, len(values))
+	for _i, _v := range values {
+		_ptrs_values[_i] = _v.Pointer()
+	}
+	var _p_values unsafe.Pointer
+	if len(_ptrs_values) > 0 {
+		_p_values = unsafe.Pointer(&_ptrs_values[0])
+	}
+	_r0, _err := functions.PosesetMake(_p_values, int(len(values)))
 	if _err != nil {
 		return nil, _err
 	}

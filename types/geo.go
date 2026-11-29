@@ -363,8 +363,16 @@ func (x *Geo) TransformPipeline(pipelinestr string, srid int32, is_forward bool)
 }
 
 // GeoCollectGarray is MEOS geo_collect_garray.
-func GeoCollectGarray(gsarr unsafe.Pointer, count int) (*Geo, error) {
-	_r0, _err := functions.GeoCollectGarray(gsarr, count)
+func GeoCollectGarray(gsarr []*Geo) (*Geo, error) {
+	_ptrs_gsarr := make([]unsafe.Pointer, len(gsarr))
+	for _i, _v := range gsarr {
+		_ptrs_gsarr[_i] = _v.Pointer()
+	}
+	var _p_gsarr unsafe.Pointer
+	if len(_ptrs_gsarr) > 0 {
+		_p_gsarr = unsafe.Pointer(&_ptrs_gsarr[0])
+	}
+	_r0, _err := functions.GeoCollectGarray(_p_gsarr, int(len(gsarr)))
 	if _err != nil {
 		return nil, _err
 	}
@@ -372,8 +380,16 @@ func GeoCollectGarray(gsarr unsafe.Pointer, count int) (*Geo, error) {
 }
 
 // GeoMakelineGarray is MEOS geo_makeline_garray.
-func GeoMakelineGarray(gsarr unsafe.Pointer, count int) (*Geo, error) {
-	_r0, _err := functions.GeoMakelineGarray(gsarr, count)
+func GeoMakelineGarray(gsarr []*Geo) (*Geo, error) {
+	_ptrs_gsarr := make([]unsafe.Pointer, len(gsarr))
+	for _i, _v := range gsarr {
+		_ptrs_gsarr[_i] = _v.Pointer()
+	}
+	var _p_gsarr unsafe.Pointer
+	if len(_ptrs_gsarr) > 0 {
+		_p_gsarr = unsafe.Pointer(&_ptrs_gsarr[0])
+	}
+	_r0, _err := functions.GeoMakelineGarray(_p_gsarr, int(len(gsarr)))
 	if _err != nil {
 		return nil, _err
 	}
@@ -594,9 +610,17 @@ func (x *Geo) ToStbox() (*STBox, error) {
 }
 
 // GeoClusterKmeans is MEOS geo_cluster_kmeans.
-func GeoClusterKmeans(geoms unsafe.Pointer, ngeoms uint32, k uint32) ([]int, error) {
+func GeoClusterKmeans(geoms []*Geo, k uint32) ([]int, error) {
+	_ptrs_geoms := make([]unsafe.Pointer, len(geoms))
+	for _i, _v := range geoms {
+		_ptrs_geoms[_i] = _v.Pointer()
+	}
+	var _p_geoms unsafe.Pointer
+	if len(_ptrs_geoms) > 0 {
+		_p_geoms = unsafe.Pointer(&_ptrs_geoms[0])
+	}
 	var _count int32
-	_r0, _err := functions.GeoClusterKmeans(geoms, ngeoms, k, unsafe.Pointer(&_count))
+	_r0, _err := functions.GeoClusterKmeans(_p_geoms, uint32(len(geoms)), k, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
@@ -605,9 +629,17 @@ func GeoClusterKmeans(geoms unsafe.Pointer, ngeoms uint32, k uint32) ([]int, err
 }
 
 // GeoClusterDbscan is MEOS geo_cluster_dbscan.
-func GeoClusterDbscan(geoms unsafe.Pointer, ngeoms uint32, tolerance float64, minpoints int) ([]uint32, error) {
+func GeoClusterDbscan(geoms []*Geo, tolerance float64, minpoints int) ([]uint32, error) {
+	_ptrs_geoms := make([]unsafe.Pointer, len(geoms))
+	for _i, _v := range geoms {
+		_ptrs_geoms[_i] = _v.Pointer()
+	}
+	var _p_geoms unsafe.Pointer
+	if len(_ptrs_geoms) > 0 {
+		_p_geoms = unsafe.Pointer(&_ptrs_geoms[0])
+	}
 	var _count int32
-	_r0, _err := functions.GeoClusterDbscan(geoms, ngeoms, tolerance, minpoints, unsafe.Pointer(&_count))
+	_r0, _err := functions.GeoClusterDbscan(_p_geoms, uint32(len(geoms)), tolerance, minpoints, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
@@ -616,9 +648,17 @@ func GeoClusterDbscan(geoms unsafe.Pointer, ngeoms uint32, tolerance float64, mi
 }
 
 // GeoClusterIntersecting is MEOS geo_cluster_intersecting.
-func GeoClusterIntersecting(geoms unsafe.Pointer, ngeoms uint32) ([]*Geo, error) {
+func GeoClusterIntersecting(geoms []*Geo) ([]*Geo, error) {
+	_ptrs_geoms := make([]unsafe.Pointer, len(geoms))
+	for _i, _v := range geoms {
+		_ptrs_geoms[_i] = _v.Pointer()
+	}
+	var _p_geoms unsafe.Pointer
+	if len(_ptrs_geoms) > 0 {
+		_p_geoms = unsafe.Pointer(&_ptrs_geoms[0])
+	}
 	var _count int32
-	_r0, _err := functions.GeoClusterIntersecting(geoms, ngeoms, unsafe.Pointer(&_count))
+	_r0, _err := functions.GeoClusterIntersecting(_p_geoms, uint32(len(geoms)), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
@@ -631,9 +671,17 @@ func GeoClusterIntersecting(geoms unsafe.Pointer, ngeoms uint32) ([]*Geo, error)
 }
 
 // GeoClusterWithin is MEOS geo_cluster_within.
-func GeoClusterWithin(geoms unsafe.Pointer, ngeoms uint32, tolerance float64) ([]*Geo, error) {
+func GeoClusterWithin(geoms []*Geo, tolerance float64) ([]*Geo, error) {
+	_ptrs_geoms := make([]unsafe.Pointer, len(geoms))
+	for _i, _v := range geoms {
+		_ptrs_geoms[_i] = _v.Pointer()
+	}
+	var _p_geoms unsafe.Pointer
+	if len(_ptrs_geoms) > 0 {
+		_p_geoms = unsafe.Pointer(&_ptrs_geoms[0])
+	}
 	var _count int32
-	_r0, _err := functions.GeoClusterWithin(geoms, ngeoms, tolerance, unsafe.Pointer(&_count))
+	_r0, _err := functions.GeoClusterWithin(_p_geoms, uint32(len(geoms)), tolerance, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}

@@ -83,8 +83,16 @@ func PCPatchFromWKB(wkb []byte) (*PCPatch, error) {
 }
 
 // PCPatchMake is MEOS pcpatch_make.
-func PCPatchMake(points unsafe.Pointer, count int) (*PCPatch, error) {
-	_r0, _err := functions.PcpatchMake(points, count)
+func PCPatchMake(points []*PCPoint) (*PCPatch, error) {
+	_ptrs_points := make([]unsafe.Pointer, len(points))
+	for _i, _v := range points {
+		_ptrs_points[_i] = _v.Pointer()
+	}
+	var _p_points unsafe.Pointer
+	if len(_ptrs_points) > 0 {
+		_p_points = unsafe.Pointer(&_ptrs_points[0])
+	}
+	_r0, _err := functions.PcpatchMake(_p_points, int(len(points)))
 	if _err != nil {
 		return nil, _err
 	}

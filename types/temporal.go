@@ -582,8 +582,16 @@ func (x *Temporal) Merge(temp2 *Temporal) (*Temporal, error) {
 }
 
 // TemporalMergeArray is MEOS temporal_merge_array.
-func TemporalMergeArray(temparr unsafe.Pointer, count int) (*Temporal, error) {
-	_r0, _err := functions.TemporalMergeArray(temparr, count)
+func TemporalMergeArray(temparr []*Temporal) (*Temporal, error) {
+	_ptrs_temparr := make([]unsafe.Pointer, len(temparr))
+	for _i, _v := range temparr {
+		_ptrs_temparr[_i] = _v.Pointer()
+	}
+	var _p_temparr unsafe.Pointer
+	if len(_ptrs_temparr) > 0 {
+		_p_temparr = unsafe.Pointer(&_ptrs_temparr[0])
+	}
+	_r0, _err := functions.TemporalMergeArray(_p_temparr, int(len(temparr)))
 	if _err != nil {
 		return nil, _err
 	}

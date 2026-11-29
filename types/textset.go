@@ -35,8 +35,16 @@ func TextSetFromText(str string) (*TextSet, error) {
 }
 
 // TextSetMake is MEOS textset_make.
-func TextSetMake(values unsafe.Pointer, count int) (*Set, error) {
-	_r0, _err := functions.TextsetMake(values, count)
+func TextSetMake(values []*Text) (*Set, error) {
+	_ptrs_values := make([]unsafe.Pointer, len(values))
+	for _i, _v := range values {
+		_ptrs_values[_i] = _v.Pointer()
+	}
+	var _p_values unsafe.Pointer
+	if len(_ptrs_values) > 0 {
+		_p_values = unsafe.Pointer(&_ptrs_values[0])
+	}
+	_r0, _err := functions.TextsetMake(_p_values, int(len(values)))
 	if _err != nil {
 		return nil, _err
 	}
