@@ -130,6 +130,33 @@ func BigIntSpanSetFromWKB(wkb []byte) (*BigIntSpanSet, error) {
 	return BigIntSpanSetFromPointer(r.Pointer()), nil
 }
 
+// BigIntSpanSetOverleft is MEOS overleft_bigint_spanset.
+func BigIntSpanSetOverleft(i int64, ss *SpanSet) (bool, error) {
+	_r0, _err := functions.OverleftBigintSpanset(i, functions.SpanSetFromPointer(ss.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// BigIntSpanSetOverright is MEOS overright_bigint_spanset.
+func BigIntSpanSetOverright(i int64, ss *SpanSet) (bool, error) {
+	_r0, _err := functions.OverrightBigintSpanset(i, functions.SpanSetFromPointer(ss.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// BigIntSpanSetMinus is MEOS minus_bigint_spanset.
+func BigIntSpanSetMinus(i int64, ss *SpanSet) (*SpanSet, error) {
+	_r0, _err := functions.MinusBigintSpanset(i, functions.SpanSetFromPointer(ss.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return SpanSetFromPointer(_r0.Pointer()), nil
+}
+
 // op_adjacent_spanset_bigint is MEOS adjacent_spanset_bigint.
 func (x *BigIntSpanSet) op_adjacent_spanset_bigint(i int64) (bool, error) {
 	_r0, _err := functions.AdjacentSpansetBigint(functions.SpanSetFromPointer(x.Pointer()), i)

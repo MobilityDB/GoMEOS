@@ -220,6 +220,24 @@ func FloatSpanFromWKB(wkb []byte) (*FloatSpan, error) {
 	return FloatSpanFromPointer(r.Pointer()), nil
 }
 
+// FloatSpanOverleft is MEOS overleft_float_span.
+func FloatSpanOverleft(d float64, s *Span) (bool, error) {
+	_r0, _err := functions.OverleftFloatSpan(d, functions.SpanFromPointer(s.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// FloatSpanOverright is MEOS overright_float_span.
+func FloatSpanOverright(d float64, s *Span) (bool, error) {
+	_r0, _err := functions.OverrightFloatSpan(d, functions.SpanFromPointer(s.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
 // op_adjacent_span_float is MEOS adjacent_span_float.
 func (x *FloatSpan) op_adjacent_span_float(d float64) (bool, error) {
 	_r0, _err := functions.AdjacentSpanFloat(functions.SpanFromPointer(x.Pointer()), d)

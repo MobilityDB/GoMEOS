@@ -233,6 +233,42 @@ func (x *TQuadbin) String() string {
 	return s
 }
 
+// TQuadbinEverEq is MEOS ever_eq_quadbin_tquadbin.
+func TQuadbinEverEq(cell Quadbin, temp *Temporal) (int, error) {
+	_r0, _err := functions.EverEqQuadbinTquadbin(functions.Quadbin(cell), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// TQuadbinEverNe is MEOS ever_ne_quadbin_tquadbin.
+func TQuadbinEverNe(cell Quadbin, temp *Temporal) (int, error) {
+	_r0, _err := functions.EverNeQuadbinTquadbin(functions.Quadbin(cell), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// TQuadbinAlwaysEq is MEOS always_eq_quadbin_tquadbin.
+func TQuadbinAlwaysEq(cell Quadbin, temp *Temporal) (int, error) {
+	_r0, _err := functions.AlwaysEqQuadbinTquadbin(functions.Quadbin(cell), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// TQuadbinAlwaysNe is MEOS always_ne_quadbin_tquadbin.
+func TQuadbinAlwaysNe(cell Quadbin, temp *Temporal) (int, error) {
+	_r0, _err := functions.AlwaysNeQuadbinTquadbin(functions.Quadbin(cell), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
 // op_always_eq_tquadbin_quadbin is MEOS always_eq_tquadbin_quadbin.
 func (x *TQuadbin) op_always_eq_tquadbin_quadbin(cell Quadbin) (int, error) {
 	_r0, _err := functions.AlwaysEqTquadbinQuadbin(functions.TemporalFromPointer(x.Pointer()), functions.Quadbin(cell))

@@ -184,6 +184,33 @@ func TsTzSpanFromWKB(wkb []byte) (*TsTzSpan, error) {
 	return TsTzSpanFromPointer(r.Pointer()), nil
 }
 
+// TsTzSpanOverafter is MEOS overafter_timestamptz_span.
+func TsTzSpanOverafter(t int64, s *Span) (bool, error) {
+	_r0, _err := functions.OverafterTimestamptzSpan(t, functions.SpanFromPointer(s.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// TsTzSpanOverbefore is MEOS overbefore_timestamptz_span.
+func TsTzSpanOverbefore(t int64, s *Span) (bool, error) {
+	_r0, _err := functions.OverbeforeTimestamptzSpan(t, functions.SpanFromPointer(s.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// TsTzSpanMinus is MEOS minus_timestamptz_span.
+func TsTzSpanMinus(t int64, s *Span) (*SpanSet, error) {
+	_r0, _err := functions.MinusTimestamptzSpan(t, functions.SpanFromPointer(s.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return SpanSetFromPointer(_r0.Pointer()), nil
+}
+
 // op_adjacent_span_timestamptz is MEOS adjacent_span_timestamptz.
 func (x *TsTzSpan) op_adjacent_span_timestamptz(t int64) (bool, error) {
 	_r0, _err := functions.AdjacentSpanTimestamptz(functions.SpanFromPointer(x.Pointer()), t)

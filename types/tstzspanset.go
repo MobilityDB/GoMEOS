@@ -205,6 +205,33 @@ func TsTzSpanSetFromWKB(wkb []byte) (*TsTzSpanSet, error) {
 	return TsTzSpanSetFromPointer(r.Pointer()), nil
 }
 
+// TsTzSpanSetOverafter is MEOS overafter_timestamptz_spanset.
+func TsTzSpanSetOverafter(t int64, ss *SpanSet) (bool, error) {
+	_r0, _err := functions.OverafterTimestamptzSpanset(t, functions.SpanSetFromPointer(ss.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// TsTzSpanSetOverbefore is MEOS overbefore_timestamptz_spanset.
+func TsTzSpanSetOverbefore(t int64, ss *SpanSet) (bool, error) {
+	_r0, _err := functions.OverbeforeTimestamptzSpanset(t, functions.SpanSetFromPointer(ss.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// TsTzSpanSetMinus is MEOS minus_timestamptz_spanset.
+func TsTzSpanSetMinus(t int64, ss *SpanSet) (*SpanSet, error) {
+	_r0, _err := functions.MinusTimestamptzSpanset(t, functions.SpanSetFromPointer(ss.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return SpanSetFromPointer(_r0.Pointer()), nil
+}
+
 // op_adjacent_spanset_timestamptz is MEOS adjacent_spanset_timestamptz.
 func (x *TsTzSpanSet) op_adjacent_spanset_timestamptz(t int64) (bool, error) {
 	_r0, _err := functions.AdjacentSpansetTimestamptz(functions.SpanSetFromPointer(x.Pointer()), t)

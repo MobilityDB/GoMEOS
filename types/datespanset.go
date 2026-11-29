@@ -187,6 +187,33 @@ func DateSpanSetFromWKB(wkb []byte) (*DateSpanSet, error) {
 	return DateSpanSetFromPointer(r.Pointer()), nil
 }
 
+// DateSpanSetOverafter is MEOS overafter_date_spanset.
+func DateSpanSetOverafter(d int32, ss *SpanSet) (bool, error) {
+	_r0, _err := functions.OverafterDateSpanset(d, functions.SpanSetFromPointer(ss.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// DateSpanSetOverbefore is MEOS overbefore_date_spanset.
+func DateSpanSetOverbefore(d int32, ss *SpanSet) (bool, error) {
+	_r0, _err := functions.OverbeforeDateSpanset(d, functions.SpanSetFromPointer(ss.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// DateSpanSetMinus is MEOS minus_date_spanset.
+func DateSpanSetMinus(d int32, ss *SpanSet) (*SpanSet, error) {
+	_r0, _err := functions.MinusDateSpanset(d, functions.SpanSetFromPointer(ss.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return SpanSetFromPointer(_r0.Pointer()), nil
+}
+
 // op_adjacent_spanset_date is MEOS adjacent_spanset_date.
 func (x *DateSpanSet) op_adjacent_spanset_date(d int32) (bool, error) {
 	_r0, _err := functions.AdjacentSpansetDate(functions.SpanSetFromPointer(x.Pointer()), d)

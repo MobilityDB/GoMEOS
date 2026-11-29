@@ -192,6 +192,33 @@ func (x *FloatSet) String() string {
 	return s
 }
 
+// FloatSetOverleft is MEOS overleft_float_set.
+func FloatSetOverleft(d float64, s *Set) (bool, error) {
+	_r0, _err := functions.OverleftFloatSet(d, functions.SetFromPointer(s.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// FloatSetOverright is MEOS overright_float_set.
+func FloatSetOverright(d float64, s *Set) (bool, error) {
+	_r0, _err := functions.OverrightFloatSet(d, functions.SetFromPointer(s.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// FloatSetMinus is MEOS minus_float_set.
+func FloatSetMinus(d float64, s *Set) (*Set, error) {
+	_r0, _err := functions.MinusFloatSet(d, functions.SetFromPointer(s.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return SetFromPointer(_r0.Pointer()), nil
+}
+
 // op_contains_set_float is MEOS contains_set_float.
 func (x *FloatSet) op_contains_set_float(d float64) (bool, error) {
 	_r0, _err := functions.ContainsSetFloat(functions.SetFromPointer(x.Pointer()), d)

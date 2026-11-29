@@ -354,6 +354,132 @@ func (x *TBigInt) String() string {
 	return s
 }
 
+// TBigIntAlwaysEq is MEOS always_eq_bigint_tbigint.
+func TBigIntAlwaysEq(i int64, temp *Temporal) (int, error) {
+	_r0, _err := functions.AlwaysEqBigintTbigint(i, functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// TBigIntAlwaysGe is MEOS always_ge_bigint_tbigint.
+func TBigIntAlwaysGe(i int64, temp *Temporal) (int, error) {
+	_r0, _err := functions.AlwaysGeBigintTbigint(i, functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// TBigIntAlwaysGt is MEOS always_gt_bigint_tbigint.
+func TBigIntAlwaysGt(i int64, temp *Temporal) (int, error) {
+	_r0, _err := functions.AlwaysGtBigintTbigint(i, functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// TBigIntAlwaysLe is MEOS always_le_bigint_tbigint.
+func TBigIntAlwaysLe(i int64, temp *Temporal) (int, error) {
+	_r0, _err := functions.AlwaysLeBigintTbigint(i, functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// TBigIntAlwaysLt is MEOS always_lt_bigint_tbigint.
+func TBigIntAlwaysLt(i int64, temp *Temporal) (int, error) {
+	_r0, _err := functions.AlwaysLtBigintTbigint(i, functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// TBigIntAlwaysNe is MEOS always_ne_bigint_tbigint.
+func TBigIntAlwaysNe(i int64, temp *Temporal) (int, error) {
+	_r0, _err := functions.AlwaysNeBigintTbigint(i, functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// TBigIntEverEq is MEOS ever_eq_bigint_tbigint.
+func TBigIntEverEq(i int64, temp *Temporal) (int, error) {
+	_r0, _err := functions.EverEqBigintTbigint(i, functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// TBigIntEverGe is MEOS ever_ge_bigint_tbigint.
+func TBigIntEverGe(i int64, temp *Temporal) (int, error) {
+	_r0, _err := functions.EverGeBigintTbigint(i, functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// TBigIntEverGt is MEOS ever_gt_bigint_tbigint.
+func TBigIntEverGt(i int64, temp *Temporal) (int, error) {
+	_r0, _err := functions.EverGtBigintTbigint(i, functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// TBigIntEverLe is MEOS ever_le_bigint_tbigint.
+func TBigIntEverLe(i int64, temp *Temporal) (int, error) {
+	_r0, _err := functions.EverLeBigintTbigint(i, functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// TBigIntEverLt is MEOS ever_lt_bigint_tbigint.
+func TBigIntEverLt(i int64, temp *Temporal) (int, error) {
+	_r0, _err := functions.EverLtBigintTbigint(i, functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// TBigIntEverNe is MEOS ever_ne_bigint_tbigint.
+func TBigIntEverNe(i int64, temp *Temporal) (int, error) {
+	_r0, _err := functions.EverNeBigintTbigint(i, functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// TBigIntDiv is MEOS div_bigint_tbigint.
+func TBigIntDiv(i int64, tnumber *Temporal) (*Temporal, error) {
+	_r0, _err := functions.DivBigintTbigint(i, functions.TemporalFromPointer(tnumber.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// TBigIntSub is MEOS sub_bigint_tbigint.
+func TBigIntSub(i int64, tnumber *Temporal) (*Temporal, error) {
+	_r0, _err := functions.SubBigintTbigint(i, functions.TemporalFromPointer(tnumber.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
 // op_add_tbigint_bigint is MEOS add_tbigint_bigint.
 func (x *TBigInt) op_add_tbigint_bigint(i int64) (*Temporal, error) {
 	_r0, _err := functions.AddTbigintBigint(functions.TemporalFromPointer(x.Pointer()), i)

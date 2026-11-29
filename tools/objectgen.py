@@ -889,18 +889,33 @@ class Generator:
         A group is deferred, naming why, when its name is a method the class or an
         ancestor declares otherwise, when an overload takes other than one argument
         beside its receiver, when two overloads answer differently, or when two
-        take the same Go type."""
+        take the same Go type.
+        An operator the object model makes static (`receiver: none`, an operation
+        with no SQL commutator onto its right operand, `sub_float_raster`) takes
+        its operands in SQL order and is a function of the class, as #method_for
+        builds every static: `Raster.sub(10, r)` of the object model is
+        `RasterSub(10, r)`, beside the method `Sub` of its forward overloads."""
         groups: dict[str, list] = {}
+        out = []
         for e in (self.m.om["classes"].get(cls) or {}).get("operators") or []:
-            if not e.get("ooExclude"):
-                groups.setdefault(e["ooName"], []).append(e)
+            if e.get("ooExclude"):
+                continue
+            if e.get("receiver") == "none":
+                code = self.method_for(cls, e, receiver="none")
+                if code is not None and not self.last.instance:
+                    out.append(code)
+                elif code is not None:
+                    self.deferred[cls].append(
+                        f"{e['ooName']}: static {e['function']} takes a {cls} first")
+                continue
+            groups.setdefault(e["ooName"], []).append(e)
         taken = set(self._METHOD_NAME.findall("\n".join(methods)))
         for a in self.m.ancestors(cls):
             taken |= self.method_names.get(a, set())
         inherited: dict[str, tuple] = {}
         for a in reversed(self.m.ancestors(cls)):
             inherited.update(self.operator_cases.get(a, {}))
-        out, cases_of_cls = [], {}
+        cases_of_cls = {}
         for oo in sorted(groups):
             name = pascal(oo)
             if name in taken or name == self.m.parent.get(cls):

@@ -174,6 +174,33 @@ func (x *TsTzSet) String() string {
 	return s
 }
 
+// TsTzSetOverafter is MEOS overafter_timestamptz_set.
+func TsTzSetOverafter(t int64, s *Set) (bool, error) {
+	_r0, _err := functions.OverafterTimestamptzSet(t, functions.SetFromPointer(s.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// TsTzSetOverbefore is MEOS overbefore_timestamptz_set.
+func TsTzSetOverbefore(t int64, s *Set) (bool, error) {
+	_r0, _err := functions.OverbeforeTimestamptzSet(t, functions.SetFromPointer(s.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// TsTzSetMinus is MEOS minus_timestamptz_set.
+func TsTzSetMinus(t int64, s *Set) (*Set, error) {
+	_r0, _err := functions.MinusTimestamptzSet(t, functions.SetFromPointer(s.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return SetFromPointer(_r0.Pointer()), nil
+}
+
 // op_after_set_timestamptz is MEOS after_set_timestamptz.
 func (x *TsTzSet) op_after_set_timestamptz(t int64) (bool, error) {
 	_r0, _err := functions.AfterSetTimestamptz(functions.SetFromPointer(x.Pointer()), t)

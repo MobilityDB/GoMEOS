@@ -413,6 +413,42 @@ func (x *TH3Index) String() string {
 	return s
 }
 
+// TH3IndexEverEq is MEOS ever_eq_h3index_th3index.
+func TH3IndexEverEq(cell H3Index, temp *Temporal) (int, error) {
+	_r0, _err := functions.EverEqH3indexTh3index(functions.H3Index(cell), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// TH3IndexEverNe is MEOS ever_ne_h3index_th3index.
+func TH3IndexEverNe(cell H3Index, temp *Temporal) (int, error) {
+	_r0, _err := functions.EverNeH3indexTh3index(functions.H3Index(cell), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// TH3IndexAlwaysEq is MEOS always_eq_h3index_th3index.
+func TH3IndexAlwaysEq(cell H3Index, temp *Temporal) (int, error) {
+	_r0, _err := functions.AlwaysEqH3indexTh3index(functions.H3Index(cell), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// TH3IndexAlwaysNe is MEOS always_ne_h3index_th3index.
+func TH3IndexAlwaysNe(cell H3Index, temp *Temporal) (int, error) {
+	_r0, _err := functions.AlwaysNeH3indexTh3index(functions.H3Index(cell), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
 // op_always_eq_th3index_h3index is MEOS always_eq_th3index_h3index.
 func (x *TH3Index) op_always_eq_th3index_h3index(cell H3Index) (int, error) {
 	_r0, _err := functions.AlwaysEqTh3indexH3index(functions.TemporalFromPointer(x.Pointer()), functions.H3Index(cell))

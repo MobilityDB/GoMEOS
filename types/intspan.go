@@ -175,6 +175,24 @@ func IntSpanFromWKB(wkb []byte) (*IntSpan, error) {
 	return IntSpanFromPointer(r.Pointer()), nil
 }
 
+// IntSpanOverleft is MEOS overleft_int_span.
+func IntSpanOverleft(i int, s *Span) (bool, error) {
+	_r0, _err := functions.OverleftIntSpan(i, functions.SpanFromPointer(s.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// IntSpanOverright is MEOS overright_int_span.
+func IntSpanOverright(i int, s *Span) (bool, error) {
+	_r0, _err := functions.OverrightIntSpan(i, functions.SpanFromPointer(s.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
 // op_adjacent_span_int is MEOS adjacent_span_int.
 func (x *IntSpan) op_adjacent_span_int(i int) (bool, error) {
 	_r0, _err := functions.AdjacentSpanInt(functions.SpanFromPointer(x.Pointer()), i)

@@ -426,6 +426,132 @@ func (x *TFloat) String() string {
 	return s
 }
 
+// TFloatAlwaysEq is MEOS always_eq_float_tfloat.
+func TFloatAlwaysEq(d float64, temp *Temporal) (int, error) {
+	_r0, _err := functions.AlwaysEqFloatTfloat(d, functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// TFloatAlwaysGe is MEOS always_ge_float_tfloat.
+func TFloatAlwaysGe(d float64, temp *Temporal) (int, error) {
+	_r0, _err := functions.AlwaysGeFloatTfloat(d, functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// TFloatAlwaysGt is MEOS always_gt_float_tfloat.
+func TFloatAlwaysGt(d float64, temp *Temporal) (int, error) {
+	_r0, _err := functions.AlwaysGtFloatTfloat(d, functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// TFloatAlwaysLe is MEOS always_le_float_tfloat.
+func TFloatAlwaysLe(d float64, temp *Temporal) (int, error) {
+	_r0, _err := functions.AlwaysLeFloatTfloat(d, functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// TFloatAlwaysLt is MEOS always_lt_float_tfloat.
+func TFloatAlwaysLt(d float64, temp *Temporal) (int, error) {
+	_r0, _err := functions.AlwaysLtFloatTfloat(d, functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// TFloatAlwaysNe is MEOS always_ne_float_tfloat.
+func TFloatAlwaysNe(d float64, temp *Temporal) (int, error) {
+	_r0, _err := functions.AlwaysNeFloatTfloat(d, functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// TFloatEverEq is MEOS ever_eq_float_tfloat.
+func TFloatEverEq(d float64, temp *Temporal) (int, error) {
+	_r0, _err := functions.EverEqFloatTfloat(d, functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// TFloatEverGe is MEOS ever_ge_float_tfloat.
+func TFloatEverGe(d float64, temp *Temporal) (int, error) {
+	_r0, _err := functions.EverGeFloatTfloat(d, functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// TFloatEverGt is MEOS ever_gt_float_tfloat.
+func TFloatEverGt(d float64, temp *Temporal) (int, error) {
+	_r0, _err := functions.EverGtFloatTfloat(d, functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// TFloatEverLe is MEOS ever_le_float_tfloat.
+func TFloatEverLe(d float64, temp *Temporal) (int, error) {
+	_r0, _err := functions.EverLeFloatTfloat(d, functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// TFloatEverLt is MEOS ever_lt_float_tfloat.
+func TFloatEverLt(d float64, temp *Temporal) (int, error) {
+	_r0, _err := functions.EverLtFloatTfloat(d, functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// TFloatEverNe is MEOS ever_ne_float_tfloat.
+func TFloatEverNe(d float64, temp *Temporal) (int, error) {
+	_r0, _err := functions.EverNeFloatTfloat(d, functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// TFloatDiv is MEOS div_float_tfloat.
+func TFloatDiv(d float64, tnumber *Temporal) (*Temporal, error) {
+	_r0, _err := functions.DivFloatTfloat(d, functions.TemporalFromPointer(tnumber.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// TFloatSub is MEOS sub_float_tfloat.
+func TFloatSub(d float64, tnumber *Temporal) (*Temporal, error) {
+	_r0, _err := functions.SubFloatTfloat(d, functions.TemporalFromPointer(tnumber.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
 // op_add_tfloat_float is MEOS add_tfloat_float.
 func (x *TFloat) op_add_tfloat_float(d float64) (*Temporal, error) {
 	_r0, _err := functions.AddTfloatFloat(functions.TemporalFromPointer(x.Pointer()), d)

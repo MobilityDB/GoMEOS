@@ -152,6 +152,15 @@ func (x *H3IndexSet) String() string {
 	return s
 }
 
+// H3IndexSetMinus is MEOS minus_h3index_set.
+func H3IndexSetMinus(cell H3Index, s *Set) (*Set, error) {
+	_r0, _err := functions.MinusH3indexSet(functions.H3Index(cell), functions.SetFromPointer(s.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return SetFromPointer(_r0.Pointer()), nil
+}
+
 // op_contains_set_h3index is MEOS contains_set_h3index.
 func (x *H3IndexSet) op_contains_set_h3index(cell H3Index) (bool, error) {
 	_r0, _err := functions.ContainsSetH3index(functions.SetFromPointer(x.Pointer()), functions.H3Index(cell))

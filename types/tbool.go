@@ -192,6 +192,42 @@ func (x *TBool) String() string {
 	return s
 }
 
+// TBoolAlwaysEq is MEOS always_eq_bool_tbool.
+func TBoolAlwaysEq(b bool, temp *Temporal) (int, error) {
+	_r0, _err := functions.AlwaysEqBoolTbool(b, functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// TBoolAlwaysNe is MEOS always_ne_bool_tbool.
+func TBoolAlwaysNe(b bool, temp *Temporal) (int, error) {
+	_r0, _err := functions.AlwaysNeBoolTbool(b, functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// TBoolEverEq is MEOS ever_eq_bool_tbool.
+func TBoolEverEq(b bool, temp *Temporal) (int, error) {
+	_r0, _err := functions.EverEqBoolTbool(b, functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// TBoolEverNe is MEOS ever_ne_bool_tbool.
+func TBoolEverNe(b bool, temp *Temporal) (int, error) {
+	_r0, _err := functions.EverNeBoolTbool(b, functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
 // op_always_eq_tbool_bool is MEOS always_eq_tbool_bool.
 func (x *TBool) op_always_eq_tbool_bool(b bool) (int, error) {
 	_r0, _err := functions.AlwaysEqTboolBool(functions.TemporalFromPointer(x.Pointer()), b)

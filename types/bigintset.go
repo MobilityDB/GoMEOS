@@ -147,6 +147,33 @@ func (x *BigIntSet) String() string {
 	return s
 }
 
+// BigIntSetOverleft is MEOS overleft_bigint_set.
+func BigIntSetOverleft(i int64, s *Set) (bool, error) {
+	_r0, _err := functions.OverleftBigintSet(i, functions.SetFromPointer(s.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// BigIntSetOverright is MEOS overright_bigint_set.
+func BigIntSetOverright(i int64, s *Set) (bool, error) {
+	_r0, _err := functions.OverrightBigintSet(i, functions.SetFromPointer(s.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// BigIntSetMinus is MEOS minus_bigint_set.
+func BigIntSetMinus(i int64, s *Set) (*Set, error) {
+	_r0, _err := functions.MinusBigintSet(i, functions.SetFromPointer(s.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return SetFromPointer(_r0.Pointer()), nil
+}
+
 // op_contained_rid_bigintset_tnpoint is MEOS contained_rid_bigintset_tnpoint.
 func (x *BigIntSet) op_contained_rid_bigintset_tnpoint(temp *Temporal) (bool, error) {
 	_r0, _err := functions.ContainedRidBigintsetTnpoint(functions.SetFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))

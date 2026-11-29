@@ -184,6 +184,33 @@ func FloatSpanSetFromWKB(wkb []byte) (*FloatSpanSet, error) {
 	return FloatSpanSetFromPointer(r.Pointer()), nil
 }
 
+// FloatSpanSetOverleft is MEOS overleft_float_spanset.
+func FloatSpanSetOverleft(d float64, ss *SpanSet) (bool, error) {
+	_r0, _err := functions.OverleftFloatSpanset(d, functions.SpanSetFromPointer(ss.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// FloatSpanSetOverright is MEOS overright_float_spanset.
+func FloatSpanSetOverright(d float64, ss *SpanSet) (bool, error) {
+	_r0, _err := functions.OverrightFloatSpanset(d, functions.SpanSetFromPointer(ss.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// FloatSpanSetMinus is MEOS minus_float_spanset.
+func FloatSpanSetMinus(d float64, ss *SpanSet) (*SpanSet, error) {
+	_r0, _err := functions.MinusFloatSpanset(d, functions.SpanSetFromPointer(ss.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return SpanSetFromPointer(_r0.Pointer()), nil
+}
+
 // op_adjacent_spanset_float is MEOS adjacent_spanset_float.
 func (x *FloatSpanSet) op_adjacent_spanset_float(d float64) (bool, error) {
 	_r0, _err := functions.AdjacentSpansetFloat(functions.SpanSetFromPointer(x.Pointer()), d)

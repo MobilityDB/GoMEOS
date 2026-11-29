@@ -170,6 +170,15 @@ func (x *QuadbinSet) String() string {
 	return s
 }
 
+// QuadbinSetMinus is MEOS minus_quadbin_set.
+func QuadbinSetMinus(cell Quadbin, s *Set) (*Set, error) {
+	_r0, _err := functions.MinusQuadbinSet(functions.Quadbin(cell), functions.SetFromPointer(s.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return SetFromPointer(_r0.Pointer()), nil
+}
+
 // op_contains_set_quadbin is MEOS contains_set_quadbin.
 func (x *QuadbinSet) op_contains_set_quadbin(cell Quadbin) (bool, error) {
 	_r0, _err := functions.ContainsSetQuadbin(functions.SetFromPointer(x.Pointer()), functions.Quadbin(cell))
