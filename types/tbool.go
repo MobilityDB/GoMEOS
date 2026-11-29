@@ -113,21 +113,29 @@ func (x *TBool) ValueN(n int) (bool, bool, error) {
 }
 
 // Values is MEOS tbool_values.
-func (x *TBool) Values(count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.TboolValues(functions.TemporalFromPointer(x.Pointer()), count)
+func (x *TBool) Values() ([]bool, error) {
+	var _count int32
+	_r0, _err := functions.TboolValues(functions.TemporalFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakeBoolArray(_r0, _count)
+	return _elems, nil
 }
 
 // Unnest is MEOS tbool_unnest.
-func (x *TBool) Unnest(values unsafe.Pointer, count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.TboolUnnest(functions.TemporalFromPointer(x.Pointer()), values, count)
+func (x *TBool) Unnest(values unsafe.Pointer) ([]*SpanSet, error) {
+	var _count int32
+	_r0, _err := functions.TboolUnnest(functions.TemporalFromPointer(x.Pointer()), values, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakePointerArray(_r0, _count)
+	_out := make([]*SpanSet, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = SpanSetFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // AtValue is MEOS tbool_at_value.

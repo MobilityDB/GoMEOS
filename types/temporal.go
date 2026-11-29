@@ -166,12 +166,18 @@ func (x *Temporal) InstantN(n int) (*Temporal, error) {
 }
 
 // Instants is MEOS temporal_instants.
-func (x *Temporal) Instants(count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.TemporalInstants(functions.TemporalFromPointer(x.Pointer()), count)
+func (x *Temporal) Instants() ([]*Temporal, error) {
+	var _count int32
+	_r0, _err := functions.TemporalInstants(functions.TemporalFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakePointerArray(_r0, _count)
+	_out := make([]*Temporal, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = TemporalFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // Interp is MEOS temporal_interp.
@@ -256,12 +262,18 @@ func (x *Temporal) SegmDuration(duration *functions.Interval, atleast bool, stri
 }
 
 // Segments is MEOS temporal_segments.
-func (x *Temporal) Segments(count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.TemporalSegments(functions.TemporalFromPointer(x.Pointer()), count)
+func (x *Temporal) Segments() ([]*Temporal, error) {
+	var _count int32
+	_r0, _err := functions.TemporalSegments(functions.TemporalFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakePointerArray(_r0, _count)
+	_out := make([]*Temporal, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = TemporalFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // SequenceN is MEOS temporal_sequence_n.
@@ -274,12 +286,18 @@ func (x *Temporal) SequenceN(i int) (*Temporal, error) {
 }
 
 // Sequences is MEOS temporal_sequences.
-func (x *Temporal) Sequences(count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.TemporalSequences(functions.TemporalFromPointer(x.Pointer()), count)
+func (x *Temporal) Sequences() ([]*Temporal, error) {
+	var _count int32
+	_r0, _err := functions.TemporalSequences(functions.TemporalFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakePointerArray(_r0, _count)
+	_out := make([]*Temporal, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = TemporalFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // StartInstant is MEOS temporal_start_instant.
@@ -346,12 +364,14 @@ func (x *Temporal) Time() (*SpanSet, error) {
 }
 
 // Timestamps is MEOS temporal_timestamps.
-func (x *Temporal) Timestamps(count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.TemporalTimestamps(functions.TemporalFromPointer(x.Pointer()), count)
+func (x *Temporal) Timestamps() ([]int64, error) {
+	var _count int32
+	_r0, _err := functions.TemporalTimestamps(functions.TemporalFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakeTimestampTzArray(_r0, _count)
+	return _elems, nil
 }
 
 // TimestamptzN is MEOS temporal_timestamptz_n.
@@ -403,12 +423,18 @@ func (x *Temporal) OccurrenceOrigins(ref int64, origins *Set, s *Span) (*Set, er
 }
 
 // Occurrences is MEOS temporal_occurrences.
-func (x *Temporal) Occurrences(ref int64, origins *Set, s *Span, occ_origins unsafe.Pointer, count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.TemporalOccurrences(functions.TemporalFromPointer(x.Pointer()), ref, functions.SetFromPointer(origins.Pointer()), functions.SpanFromPointer(s.Pointer()), occ_origins, count)
+func (x *Temporal) Occurrences(ref int64, origins *Set, s *Span, occ_origins unsafe.Pointer) ([]*Temporal, error) {
+	var _count int32
+	_r0, _err := functions.TemporalOccurrences(functions.TemporalFromPointer(x.Pointer()), ref, functions.SetFromPointer(origins.Pointer()), functions.SpanFromPointer(s.Pointer()), occ_origins, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakePointerArray(_r0, _count)
+	_out := make([]*Temporal, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = TemporalFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // Round is MEOS temporal_round.
@@ -556,8 +582,16 @@ func (x *Temporal) Merge(temp2 *Temporal) (*Temporal, error) {
 }
 
 // TemporalMergeArray is MEOS temporal_merge_array.
-func TemporalMergeArray(temparr unsafe.Pointer, count int) (*Temporal, error) {
-	_r0, _err := functions.TemporalMergeArray(temparr, count)
+func TemporalMergeArray(temparr []*Temporal) (*Temporal, error) {
+	_ptrs_temparr := make([]unsafe.Pointer, len(temparr))
+	for _i, _v := range temparr {
+		_ptrs_temparr[_i] = _v.Pointer()
+	}
+	var _p_temparr unsafe.Pointer
+	if len(_ptrs_temparr) > 0 {
+		_p_temparr = unsafe.Pointer(&_ptrs_temparr[0])
+	}
+	_r0, _err := functions.TemporalMergeArray(_p_temparr, int(len(temparr)))
 	if _err != nil {
 		return nil, _err
 	}
@@ -791,57 +825,93 @@ func (x *Temporal) Sortkey() ([]byte, error) {
 }
 
 // Spans is MEOS temporal_spans.
-func (x *Temporal) Spans(count unsafe.Pointer) (*Span, error) {
-	_r0, _err := functions.TemporalSpans(functions.TemporalFromPointer(x.Pointer()), count)
+func (x *Temporal) Spans() ([]*Span, error) {
+	var _count int32
+	_r0, _err := functions.TemporalSpans(functions.TemporalFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return SpanFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeSpanArray(_r0.Pointer(), _count)
+	_out := make([]*Span, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = SpanFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // MergeEachNSpans is MEOS temporal_merge_each_n_spans.
-func (x *Temporal) MergeEachNSpans(elem_count int, count unsafe.Pointer) (*Span, error) {
-	_r0, _err := functions.TemporalMergeEachNSpans(functions.TemporalFromPointer(x.Pointer()), elem_count, count)
+func (x *Temporal) MergeEachNSpans(elem_count int) ([]*Span, error) {
+	var _count int32
+	_r0, _err := functions.TemporalMergeEachNSpans(functions.TemporalFromPointer(x.Pointer()), elem_count, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return SpanFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeSpanArray(_r0.Pointer(), _count)
+	_out := make([]*Span, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = SpanFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // MergeNSpans is MEOS temporal_merge_n_spans.
-func (x *Temporal) MergeNSpans(span_count int, count unsafe.Pointer) (*Span, error) {
-	_r0, _err := functions.TemporalMergeNSpans(functions.TemporalFromPointer(x.Pointer()), span_count, count)
+func (x *Temporal) MergeNSpans(span_count int) ([]*Span, error) {
+	var _count int32
+	_r0, _err := functions.TemporalMergeNSpans(functions.TemporalFromPointer(x.Pointer()), span_count, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return SpanFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeSpanArray(_r0.Pointer(), _count)
+	_out := make([]*Span, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = SpanFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // MergeQuerySpans is MEOS temporal_merge_query_spans.
-func (x *Temporal) MergeQuerySpans(query *Span, count unsafe.Pointer) (*Span, error) {
-	_r0, _err := functions.TemporalMergeQuerySpans(functions.TemporalFromPointer(x.Pointer()), functions.SpanFromPointer(query.Pointer()), count)
+func (x *Temporal) MergeQuerySpans(query *Span) ([]*Span, error) {
+	var _count int32
+	_r0, _err := functions.TemporalMergeQuerySpans(functions.TemporalFromPointer(x.Pointer()), functions.SpanFromPointer(query.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return SpanFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeSpanArray(_r0.Pointer(), _count)
+	_out := make([]*Span, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = SpanFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // SplitEachNSpans is MEOS temporal_split_each_n_spans.
-func (x *Temporal) SplitEachNSpans(elem_count int, count unsafe.Pointer) (*Span, error) {
-	_r0, _err := functions.TemporalSplitEachNSpans(functions.TemporalFromPointer(x.Pointer()), elem_count, count)
+func (x *Temporal) SplitEachNSpans(elem_count int) ([]*Span, error) {
+	var _count int32
+	_r0, _err := functions.TemporalSplitEachNSpans(functions.TemporalFromPointer(x.Pointer()), elem_count, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return SpanFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeSpanArray(_r0.Pointer(), _count)
+	_out := make([]*Span, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = SpanFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // SplitNSpans is MEOS temporal_split_n_spans.
-func (x *Temporal) SplitNSpans(span_count int, count unsafe.Pointer) (*Span, error) {
-	_r0, _err := functions.TemporalSplitNSpans(functions.TemporalFromPointer(x.Pointer()), span_count, count)
+func (x *Temporal) SplitNSpans(span_count int) ([]*Span, error) {
+	var _count int32
+	_r0, _err := functions.TemporalSplitNSpans(functions.TemporalFromPointer(x.Pointer()), span_count, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return SpanFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeSpanArray(_r0.Pointer(), _count)
+	_out := make([]*Span, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = SpanFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // Derivative is MEOS temporal_derivative.
@@ -998,21 +1068,33 @@ func (x *Temporal) ReachabilityFilter(maxspeed float64) (*Temporal, error) {
 }
 
 // TimeBins is MEOS temporal_time_bins.
-func (x *Temporal) TimeBins(duration *functions.Interval, torigin int64, border_inc bool, count unsafe.Pointer) (*Span, error) {
-	_r0, _err := functions.TemporalTimeBins(functions.TemporalFromPointer(x.Pointer()), duration, torigin, border_inc, count)
+func (x *Temporal) TimeBins(duration *functions.Interval, torigin int64, border_inc bool) ([]*Span, error) {
+	var _count int32
+	_r0, _err := functions.TemporalTimeBins(functions.TemporalFromPointer(x.Pointer()), duration, torigin, border_inc, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return SpanFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeSpanArray(_r0.Pointer(), _count)
+	_out := make([]*Span, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = SpanFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // TimeSplit is MEOS temporal_time_split.
-func (x *Temporal) TimeSplit(duration *functions.Interval, torigin int64, border_inc bool, bins unsafe.Pointer, count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.TemporalTimeSplit(functions.TemporalFromPointer(x.Pointer()), duration, torigin, border_inc, bins, count)
+func (x *Temporal) TimeSplit(duration *functions.Interval, torigin int64, border_inc bool, bins unsafe.Pointer) ([]*Temporal, error) {
+	var _count int32
+	_r0, _err := functions.TemporalTimeSplit(functions.TemporalFromPointer(x.Pointer()), duration, torigin, border_inc, bins, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakePointerArray(_r0, _count)
+	_out := make([]*Temporal, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = TemporalFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // op_adjacent_temporal_tstzspan is MEOS adjacent_temporal_tstzspan.

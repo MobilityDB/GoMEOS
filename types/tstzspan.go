@@ -125,12 +125,18 @@ func (x *TsTzSpan) Tprecision(duration *functions.Interval, torigin int64) (*Spa
 }
 
 // Bins is MEOS tstzspan_bins.
-func (x *TsTzSpan) Bins(duration *functions.Interval, torigin int64, border_inc bool, count unsafe.Pointer) (*Span, error) {
-	_r0, _err := functions.TstzspanBins(functions.SpanFromPointer(x.Pointer()), duration, torigin, border_inc, count)
+func (x *TsTzSpan) Bins(duration *functions.Interval, torigin int64, border_inc bool) ([]*Span, error) {
+	var _count int32
+	_r0, _err := functions.TstzspanBins(functions.SpanFromPointer(x.Pointer()), duration, torigin, border_inc, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return SpanFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeSpanArray(_r0.Pointer(), _count)
+	_out := make([]*Span, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = SpanFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // TsTzSpanGetBin is MEOS tstzspan_get_bin.

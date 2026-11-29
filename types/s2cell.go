@@ -215,12 +215,14 @@ func (x S2Cell) CellToChild(level uint32, position uint32) (S2Cell, error) {
 }
 
 // CellToChildren is MEOS s2cell_cell_to_children.
-func (x S2Cell) CellToChildren(level uint32, count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.S2cellCellToChildren(functions.S2CellId(x), level, count)
+func (x S2Cell) CellToChildren(level uint32) ([]uint64, error) {
+	var _count int32
+	_r0, _err := functions.S2cellCellToChildren(functions.S2CellId(x), level, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakeUint64TArray(_r0, _count)
+	return _elems, nil
 }
 
 // CellContains is MEOS s2cell_cell_contains.
@@ -260,12 +262,14 @@ func (x S2Cell) RangeMax() (S2Cell, error) {
 }
 
 // EdgeNeighbors is MEOS s2cell_edge_neighbors.
-func (x S2Cell) EdgeNeighbors(count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.S2cellEdgeNeighbors(functions.S2CellId(x), count)
+func (x S2Cell) EdgeNeighbors() ([]uint64, error) {
+	var _count int32
+	_r0, _err := functions.S2cellEdgeNeighbors(functions.S2CellId(x), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakeUint64TArray(_r0, _count)
+	return _elems, nil
 }
 
 // S2CellPointToCell is MEOS s2cell_point_to_cell.

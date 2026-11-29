@@ -143,12 +143,18 @@ func (x *FloatSpanSet) Shift(shift float64) (*SpanSet, error) {
 }
 
 // Bins is MEOS floatspanset_bins.
-func (x *FloatSpanSet) Bins(vsize float64, vorigin float64, border_inc bool, count unsafe.Pointer) (*Span, error) {
-	_r0, _err := functions.FloatspansetBins(functions.SpanSetFromPointer(x.Pointer()), vsize, vorigin, border_inc, count)
+func (x *FloatSpanSet) Bins(vsize float64, vorigin float64, border_inc bool) ([]*Span, error) {
+	var _count int32
+	_r0, _err := functions.FloatspansetBins(functions.SpanSetFromPointer(x.Pointer()), vsize, vorigin, border_inc, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return SpanFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeSpanArray(_r0.Pointer(), _count)
+	_out := make([]*Span, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = SpanFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // FloatSpanSetFromFloat is MEOS float_to_spanset.

@@ -140,21 +140,29 @@ func (x *TFloat) ValueN(n int) (float64, bool, error) {
 }
 
 // Values is MEOS tfloat_values.
-func (x *TFloat) Values(count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.TfloatValues(functions.TemporalFromPointer(x.Pointer()), count)
+func (x *TFloat) Values() ([]float64, error) {
+	var _count int32
+	_r0, _err := functions.TfloatValues(functions.TemporalFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakeDoubleArray(_r0, _count)
+	return _elems, nil
 }
 
 // Unnest is MEOS tfloat_unnest.
-func (x *TFloat) Unnest(values unsafe.Pointer, count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.TfloatUnnest(functions.TemporalFromPointer(x.Pointer()), values, count)
+func (x *TFloat) Unnest(values unsafe.Pointer) ([]*SpanSet, error) {
+	var _count int32
+	_r0, _err := functions.TfloatUnnest(functions.TemporalFromPointer(x.Pointer()), values, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakePointerArray(_r0, _count)
+	_out := make([]*SpanSet, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = SpanSetFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // Ceil is MEOS tfloat_ceil.
@@ -293,57 +301,93 @@ func (x *TFloat) Tan() (*Temporal, error) {
 }
 
 // TimeBoxes is MEOS tfloat_time_boxes.
-func (x *TFloat) TimeBoxes(duration *functions.Interval, torigin int64, border_inc bool, count unsafe.Pointer) (*TBox, error) {
-	_r0, _err := functions.TfloatTimeBoxes(functions.TemporalFromPointer(x.Pointer()), duration, torigin, border_inc, count)
+func (x *TFloat) TimeBoxes(duration *functions.Interval, torigin int64, border_inc bool) ([]*TBox, error) {
+	var _count int32
+	_r0, _err := functions.TfloatTimeBoxes(functions.TemporalFromPointer(x.Pointer()), duration, torigin, border_inc, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return TBoxFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeTBoxArray(_r0.Pointer(), _count)
+	_out := make([]*TBox, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = TBoxFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // ValueBins is MEOS tfloat_value_bins.
-func (x *TFloat) ValueBins(vsize float64, vorigin float64, border_inc bool, count unsafe.Pointer) (*Span, error) {
-	_r0, _err := functions.TfloatValueBins(functions.TemporalFromPointer(x.Pointer()), vsize, vorigin, border_inc, count)
+func (x *TFloat) ValueBins(vsize float64, vorigin float64, border_inc bool) ([]*Span, error) {
+	var _count int32
+	_r0, _err := functions.TfloatValueBins(functions.TemporalFromPointer(x.Pointer()), vsize, vorigin, border_inc, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return SpanFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeSpanArray(_r0.Pointer(), _count)
+	_out := make([]*Span, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = SpanFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // ValueBoxes is MEOS tfloat_value_boxes.
-func (x *TFloat) ValueBoxes(vsize float64, vorigin float64, border_inc bool, count unsafe.Pointer) (*TBox, error) {
-	_r0, _err := functions.TfloatValueBoxes(functions.TemporalFromPointer(x.Pointer()), vsize, vorigin, border_inc, count)
+func (x *TFloat) ValueBoxes(vsize float64, vorigin float64, border_inc bool) ([]*TBox, error) {
+	var _count int32
+	_r0, _err := functions.TfloatValueBoxes(functions.TemporalFromPointer(x.Pointer()), vsize, vorigin, border_inc, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return TBoxFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeTBoxArray(_r0.Pointer(), _count)
+	_out := make([]*TBox, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = TBoxFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // ValueSplit is MEOS tfloat_value_split.
-func (x *TFloat) ValueSplit(vsize float64, vorigin float64, border_inc bool, bins unsafe.Pointer, count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.TfloatValueSplit(functions.TemporalFromPointer(x.Pointer()), vsize, vorigin, border_inc, bins, count)
+func (x *TFloat) ValueSplit(vsize float64, vorigin float64, border_inc bool, bins unsafe.Pointer) ([]*Temporal, error) {
+	var _count int32
+	_r0, _err := functions.TfloatValueSplit(functions.TemporalFromPointer(x.Pointer()), vsize, vorigin, border_inc, bins, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakePointerArray(_r0, _count)
+	_out := make([]*Temporal, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = TemporalFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // ValueTimeBoxes is MEOS tfloat_value_time_boxes.
-func (x *TFloat) ValueTimeBoxes(vsize float64, duration *functions.Interval, vorigin float64, torigin int64, border_inc bool, count unsafe.Pointer) (*TBox, error) {
-	_r0, _err := functions.TfloatValueTimeBoxes(functions.TemporalFromPointer(x.Pointer()), vsize, duration, vorigin, torigin, border_inc, count)
+func (x *TFloat) ValueTimeBoxes(vsize float64, duration *functions.Interval, vorigin float64, torigin int64, border_inc bool) ([]*TBox, error) {
+	var _count int32
+	_r0, _err := functions.TfloatValueTimeBoxes(functions.TemporalFromPointer(x.Pointer()), vsize, duration, vorigin, torigin, border_inc, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return TBoxFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeTBoxArray(_r0.Pointer(), _count)
+	_out := make([]*TBox, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = TBoxFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // ValueTimeSplit is MEOS tfloat_value_time_split.
-func (x *TFloat) ValueTimeSplit(vsize float64, duration *functions.Interval, vorigin float64, torigin int64, border_inc bool, value_bins unsafe.Pointer, time_bins unsafe.Pointer, count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.TfloatValueTimeSplit(functions.TemporalFromPointer(x.Pointer()), vsize, duration, vorigin, torigin, border_inc, value_bins, time_bins, count)
+func (x *TFloat) ValueTimeSplit(vsize float64, duration *functions.Interval, vorigin float64, torigin int64, border_inc bool, value_bins unsafe.Pointer, time_bins unsafe.Pointer) ([]*Temporal, error) {
+	var _count int32
+	_r0, _err := functions.TfloatValueTimeSplit(functions.TemporalFromPointer(x.Pointer()), vsize, duration, vorigin, torigin, border_inc, value_bins, time_bins, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakePointerArray(_r0, _count)
+	_out := make([]*Temporal, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = TemporalFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // AsCoveragejson is MEOS tfloat_as_coveragejson.

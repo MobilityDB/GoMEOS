@@ -83,8 +83,16 @@ func PCPatchFromWKB(wkb []byte) (*PCPatch, error) {
 }
 
 // PCPatchMake is MEOS pcpatch_make.
-func PCPatchMake(points unsafe.Pointer, count int) (*PCPatch, error) {
-	_r0, _err := functions.PcpatchMake(points, count)
+func PCPatchMake(points []*PCPoint) (*PCPatch, error) {
+	_ptrs_points := make([]unsafe.Pointer, len(points))
+	for _i, _v := range points {
+		_ptrs_points[_i] = _v.Pointer()
+	}
+	var _p_points unsafe.Pointer
+	if len(_ptrs_points) > 0 {
+		_p_points = unsafe.Pointer(&_ptrs_points[0])
+	}
+	_r0, _err := functions.PcpatchMake(_p_points, int(len(points)))
 	if _err != nil {
 		return nil, _err
 	}
@@ -137,12 +145,18 @@ func (x *PCPatch) PointN(n int) (*PCPoint, error) {
 }
 
 // Points is MEOS pcpatch_points.
-func (x *PCPatch) Points(count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.PcpatchPoints(functions.PcpatchFromPointer(x.Pointer()), count)
+func (x *PCPatch) Points() ([]*PCPoint, error) {
+	var _count int32
+	_r0, _err := functions.PcpatchPoints(functions.PcpatchFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakePointerArray(_r0, _count)
+	_out := make([]*PCPoint, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = PCPointFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // Hash is MEOS pcpatch_hash.

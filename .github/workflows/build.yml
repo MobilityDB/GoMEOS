@@ -96,25 +96,24 @@ jobs:
           CGO_CFLAGS: -I/usr/local/include -I/usr/include/h3
           CGO_LDFLAGS: -L/usr/local/lib -lmeos
           LD_LIBRARY_PATH: /usr/local/lib
-        run: go build ./functions ./types
+        run: go build ./functions ./types ./examples/...
 
       - name: Run the portable-parity gate
         env:
           CGO_ENABLED: "0"
         run: go test ./tools/parity/
 
-      # The root gomeos package carries the binding's only behavioural tests:
+      # The types and functions packages carry the binding's behavioural tests:
       # Example functions whose `// Output:` block is the assertion. They need
-      # libmeos, which this job already installs, and until now no job collected
-      # them -- so their expectations were never compared against MEOS at all.
-      # TZ is stated rather than inherited: the expectations print timestamptz
-      # values, so the zone is an input to the assertion.
-      - name: Run the gomeos package tests against the all-families libmeos
+      # libmeos, which this job already installs. TZ is stated rather than
+      # inherited: the expectations print timestamptz values, so the zone is an
+      # input to the assertion.
+      - name: Run the types and functions tests against the all-families libmeos
         env:
           PKG_CONFIG_PATH: /usr/local/lib/pkgconfig
           LD_LIBRARY_PATH: /usr/local/lib
           TZ: UTC
-        run: go test -v . 2>&1 | tee test.log
+        run: go test -v ./types ./functions 2>&1 | tee test.log
 
       # Refuse the two ways this suite could stop covering the binding while the
       # job still reports success: a test that skips, and a suite that shrank.
@@ -122,4 +121,4 @@ jobs:
         uses: MobilityDB/MEOS-API/.github/actions/check-test-outcome@master
         with:
           log: test.log
-          min-tests: "121"
+          min-tests: "143"

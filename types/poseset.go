@@ -35,8 +35,16 @@ func PoseSetFromText(str string) (*PoseSet, error) {
 }
 
 // PoseSetMake is MEOS poseset_make.
-func PoseSetMake(values unsafe.Pointer, count int) (*Set, error) {
-	_r0, _err := functions.PosesetMake(values, count)
+func PoseSetMake(values []*Pose) (*Set, error) {
+	_ptrs_values := make([]unsafe.Pointer, len(values))
+	for _i, _v := range values {
+		_ptrs_values[_i] = _v.Pointer()
+	}
+	var _p_values unsafe.Pointer
+	if len(_ptrs_values) > 0 {
+		_p_values = unsafe.Pointer(&_ptrs_values[0])
+	}
+	_r0, _err := functions.PosesetMake(_p_values, int(len(values)))
 	if _err != nil {
 		return nil, _err
 	}
@@ -74,12 +82,18 @@ func (x *PoseSet) ValueN(n int) (*Pose, bool, error) {
 }
 
 // Values is MEOS poseset_values.
-func (x *PoseSet) Values(count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.PosesetValues(functions.SetFromPointer(x.Pointer()), count)
+func (x *PoseSet) Values() ([]*Pose, error) {
+	var _count int32
+	_r0, _err := functions.PosesetValues(functions.SetFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakePointerArray(_r0, _count)
+	_out := make([]*Pose, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = PoseFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // PoseSetFromEWKB is the portable fromEWKB of MEOS set_from_wkb.

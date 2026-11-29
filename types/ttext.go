@@ -122,21 +122,33 @@ func (x *TText) ValueN(n int) (string, bool, error) {
 }
 
 // Values is MEOS ttext_values.
-func (x *TText) Values(count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.TtextValues(functions.TemporalFromPointer(x.Pointer()), count)
+func (x *TText) Values() ([]*Text, error) {
+	var _count int32
+	_r0, _err := functions.TtextValues(functions.TemporalFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakePointerArray(_r0, _count)
+	_out := make([]*Text, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = TextFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // Unnest is MEOS ttext_unnest.
-func (x *TText) Unnest(values unsafe.Pointer, count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.TtextUnnest(functions.TemporalFromPointer(x.Pointer()), values, count)
+func (x *TText) Unnest(values unsafe.Pointer) ([]*SpanSet, error) {
+	var _count int32
+	_r0, _err := functions.TtextUnnest(functions.TemporalFromPointer(x.Pointer()), values, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakePointerArray(_r0, _count)
+	_out := make([]*SpanSet, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = SpanSetFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // AtValue is MEOS ttext_at_value.

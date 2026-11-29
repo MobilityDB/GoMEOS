@@ -1,6 +1,7 @@
 package main
 
-//MEOS example: meos/examples/05_berlinmod_disassemble.c
+// MEOS example: meos/examples/05_berlinmod_disassemble.c, each trip read from its
+// HexWKB as #ExampleTGeomPointFromHexEWKB of types/example_types_io_test.go reads one.
 
 import (
 	"bufio"
@@ -11,7 +12,8 @@ import (
 	"strconv"
 	"time"
 
-	gomeos "github.com/MobilityDB/GoMEOS"
+	"github.com/MobilityDB/GoMEOS/functions"
+	"github.com/MobilityDB/GoMEOS/types"
 )
 
 type TripRecord struct {
@@ -19,7 +21,7 @@ type TripRecord struct {
 	VehID  int
 	Day    time.Time
 	Seq    int
-	Trip   *gomeos.TGeomPointSeq
+	Trip   *types.TGeomPoint
 }
 
 func main() {
@@ -30,7 +32,8 @@ func main() {
 	startTime := time.Now()
 
 	// Initialize MEOS
-	gomeos.MeosInitialize("UTC")
+	functions.MeosInitialize()
+	functions.MeosInitializeTimezone("UTC")
 
 	// Open the input CSV file
 	file, err := os.Open("data/berlinmod_trips.csv")
@@ -72,7 +75,7 @@ func main() {
 		}
 
 		// Transform the trip string into a Temporal value
-		trip := gomeos.NewTGeomPointSeqFromWKB(tripBuffer)
+		trip, _ := types.TGeomPointFromHexWKB(tripBuffer)
 
 		// Save the trip record
 		new_trip := TripRecord{
@@ -103,24 +106,21 @@ func main() {
 	fmt.Println("start writing csv")
 	writer.Write([]string{"tripid", "vehid", "day", "seqno", "geom", "t"})
 
-	var nums int
 	recordsOut := 0
 	sum_nums := 0
 	for i := 0; i < len(trips)-1; i++ {
-		sum_nums += gomeos.TemporalNumInstants(trips[i].Trip)
+		n, _ := trips[i].Trip.NumInstants()
+		sum_nums += n
 	}
 	fmt.Println(sum_nums)
 	for i := 0; i < len(trips); i++ {
-		nums = gomeos.TemporalNumInstants(trips[i].Trip)
-		instants := make([]*gomeos.TGeomPointInst, nums)
-		for i := 0; i < nums; i++ {
-			instants[i] = gomeos.NewTGeomPointInstInner(nil)
-		}
-		insts := gomeos.TemporalInstants(trips[i].Trip, instants)
+		insts, _ := trips[i].Trip.Instants()
 		for _, inst := range insts {
 			dateStr := trips[i].Day.Format("2006-01-02")
-			geomStr := gomeos.GeoAsEWKT(gomeos.TPointTrajectory(inst), 6)
-			timeStr := inst.TimestampOut()
+			traj, _ := types.TGeomPointFromPointer(inst.Pointer()).Trajectory(false)
+			geomStr, _ := traj.AsEWKT(6)
+			t, _ := inst.StartTimestamptz()
+			timeStr, _ := functions.TimestamptzOut(t)
 			writer.Write([]string{
 				strconv.Itoa(trips[i].VehID),
 				strconv.Itoa(trips[i].VehID),
@@ -141,5 +141,5 @@ func main() {
 
 	// Free memory (handled automatically in Go)
 	// Finalize MEOS
-	gomeos.MeosFinalize()
+	functions.MeosFinalize()
 }

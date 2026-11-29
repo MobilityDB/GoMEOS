@@ -35,8 +35,16 @@ func PCPointSetFromText(str string) (*PCPointSet, error) {
 }
 
 // PCPointSetMake is MEOS pcpointset_make.
-func PCPointSetMake(values unsafe.Pointer, count int) (*Set, error) {
-	_r0, _err := functions.PcpointsetMake(values, count)
+func PCPointSetMake(values []*PCPoint) (*Set, error) {
+	_ptrs_values := make([]unsafe.Pointer, len(values))
+	for _i, _v := range values {
+		_ptrs_values[_i] = _v.Pointer()
+	}
+	var _p_values unsafe.Pointer
+	if len(_ptrs_values) > 0 {
+		_p_values = unsafe.Pointer(&_ptrs_values[0])
+	}
+	_r0, _err := functions.PcpointsetMake(_p_values, int(len(values)))
 	if _err != nil {
 		return nil, _err
 	}
@@ -74,12 +82,18 @@ func (x *PCPointSet) ValueN(n int) (*PCPoint, bool, error) {
 }
 
 // Values is MEOS pcpointset_values.
-func (x *PCPointSet) Values(count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.PcpointsetValues(functions.SetFromPointer(x.Pointer()), count)
+func (x *PCPointSet) Values() ([]*PCPoint, error) {
+	var _count int32
+	_r0, _err := functions.PcpointsetValues(functions.SetFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakePointerArray(_r0, _count)
+	_out := make([]*PCPoint, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = PCPointFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // PCPointSetFromEWKB is the portable fromEWKB of MEOS set_from_wkb.

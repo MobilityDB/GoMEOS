@@ -497,30 +497,48 @@ func (x *TBox) Sortkey() ([]byte, error) {
 }
 
 // TimeTilesBigint is MEOS tbigintbox_time_tiles.
-func (x *TBox) TimeTilesBigint(duration *functions.Interval, torigin int64, border_inc bool, count unsafe.Pointer) (*TBox, error) {
-	_r0, _err := functions.TbigintboxTimeTiles(functions.TBoxFromPointer(x.Pointer()), duration, torigin, border_inc, count)
+func (x *TBox) TimeTilesBigint(duration *functions.Interval, torigin int64, border_inc bool) ([]*TBox, error) {
+	var _count int32
+	_r0, _err := functions.TbigintboxTimeTiles(functions.TBoxFromPointer(x.Pointer()), duration, torigin, border_inc, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return TBoxFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeTBoxArray(_r0.Pointer(), _count)
+	_out := make([]*TBox, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = TBoxFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // ValueTilesBigint is MEOS tbigintbox_value_tiles.
-func (x *TBox) ValueTilesBigint(vsize int64, vorigin int64, border_inc bool, count unsafe.Pointer) (*TBox, error) {
-	_r0, _err := functions.TbigintboxValueTiles(functions.TBoxFromPointer(x.Pointer()), vsize, vorigin, border_inc, count)
+func (x *TBox) ValueTilesBigint(vsize int64, vorigin int64, border_inc bool) ([]*TBox, error) {
+	var _count int32
+	_r0, _err := functions.TbigintboxValueTiles(functions.TBoxFromPointer(x.Pointer()), vsize, vorigin, border_inc, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return TBoxFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeTBoxArray(_r0.Pointer(), _count)
+	_out := make([]*TBox, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = TBoxFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // ValueTimeTilesBigint is MEOS tbigintbox_value_time_tiles.
-func (x *TBox) ValueTimeTilesBigint(vsize int64, duration *functions.Interval, vorigin int64, torigin int64, border_inc bool, count unsafe.Pointer) (*TBox, error) {
-	_r0, _err := functions.TbigintboxValueTimeTiles(functions.TBoxFromPointer(x.Pointer()), vsize, duration, vorigin, torigin, border_inc, count)
+func (x *TBox) ValueTimeTilesBigint(vsize int64, duration *functions.Interval, vorigin int64, torigin int64, border_inc bool) ([]*TBox, error) {
+	var _count int32
+	_r0, _err := functions.TbigintboxValueTimeTiles(functions.TBoxFromPointer(x.Pointer()), vsize, duration, vorigin, torigin, border_inc, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return TBoxFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeTBoxArray(_r0.Pointer(), _count)
+	_out := make([]*TBox, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = TBoxFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // TBoxGetTimeTile is MEOS tbox_get_time_tile.
@@ -551,66 +569,108 @@ func TBoxGetValueTimeTile(value float64, t int64, vsize float64, duration *funct
 }
 
 // TimeTiles is MEOS tbox_time_tiles.
-func (x *TBox) TimeTiles(duration *functions.Interval, torigin int64, border_inc bool, count unsafe.Pointer) (*TBox, error) {
-	_r0, _err := functions.TBOXTimeTiles(functions.TBoxFromPointer(x.Pointer()), duration, torigin, border_inc, count)
+func (x *TBox) TimeTiles(duration *functions.Interval, torigin int64, border_inc bool) ([]*TBox, error) {
+	var _count int32
+	_r0, _err := functions.TBOXTimeTiles(functions.TBoxFromPointer(x.Pointer()), duration, torigin, border_inc, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return TBoxFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeTBoxArray(_r0.Pointer(), _count)
+	_out := make([]*TBox, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = TBoxFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // TimeTilesFloat is MEOS tfloatbox_time_tiles.
-func (x *TBox) TimeTilesFloat(duration *functions.Interval, torigin int64, border_inc bool, count unsafe.Pointer) (*TBox, error) {
-	_r0, _err := functions.TfloatboxTimeTiles(functions.TBoxFromPointer(x.Pointer()), duration, torigin, border_inc, count)
+func (x *TBox) TimeTilesFloat(duration *functions.Interval, torigin int64, border_inc bool) ([]*TBox, error) {
+	var _count int32
+	_r0, _err := functions.TfloatboxTimeTiles(functions.TBoxFromPointer(x.Pointer()), duration, torigin, border_inc, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return TBoxFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeTBoxArray(_r0.Pointer(), _count)
+	_out := make([]*TBox, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = TBoxFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // ValueTilesFloat is MEOS tfloatbox_value_tiles.
-func (x *TBox) ValueTilesFloat(vsize float64, vorigin float64, border_inc bool, count unsafe.Pointer) (*TBox, error) {
-	_r0, _err := functions.TfloatboxValueTiles(functions.TBoxFromPointer(x.Pointer()), vsize, vorigin, border_inc, count)
+func (x *TBox) ValueTilesFloat(vsize float64, vorigin float64, border_inc bool) ([]*TBox, error) {
+	var _count int32
+	_r0, _err := functions.TfloatboxValueTiles(functions.TBoxFromPointer(x.Pointer()), vsize, vorigin, border_inc, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return TBoxFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeTBoxArray(_r0.Pointer(), _count)
+	_out := make([]*TBox, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = TBoxFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // ValueTimeTilesFloat is MEOS tfloatbox_value_time_tiles.
-func (x *TBox) ValueTimeTilesFloat(vsize float64, duration *functions.Interval, vorigin float64, torigin int64, border_inc bool, count unsafe.Pointer) (*TBox, error) {
-	_r0, _err := functions.TfloatboxValueTimeTiles(functions.TBoxFromPointer(x.Pointer()), vsize, duration, vorigin, torigin, border_inc, count)
+func (x *TBox) ValueTimeTilesFloat(vsize float64, duration *functions.Interval, vorigin float64, torigin int64, border_inc bool) ([]*TBox, error) {
+	var _count int32
+	_r0, _err := functions.TfloatboxValueTimeTiles(functions.TBoxFromPointer(x.Pointer()), vsize, duration, vorigin, torigin, border_inc, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return TBoxFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeTBoxArray(_r0.Pointer(), _count)
+	_out := make([]*TBox, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = TBoxFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // TimeTilesInt is MEOS tintbox_time_tiles.
-func (x *TBox) TimeTilesInt(duration *functions.Interval, torigin int64, border_inc bool, count unsafe.Pointer) (*TBox, error) {
-	_r0, _err := functions.TintboxTimeTiles(functions.TBoxFromPointer(x.Pointer()), duration, torigin, border_inc, count)
+func (x *TBox) TimeTilesInt(duration *functions.Interval, torigin int64, border_inc bool) ([]*TBox, error) {
+	var _count int32
+	_r0, _err := functions.TintboxTimeTiles(functions.TBoxFromPointer(x.Pointer()), duration, torigin, border_inc, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return TBoxFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeTBoxArray(_r0.Pointer(), _count)
+	_out := make([]*TBox, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = TBoxFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // ValueTilesInt is MEOS tintbox_value_tiles.
-func (x *TBox) ValueTilesInt(vsize int, vorigin int, border_inc bool, count unsafe.Pointer) (*TBox, error) {
-	_r0, _err := functions.TintboxValueTiles(functions.TBoxFromPointer(x.Pointer()), vsize, vorigin, border_inc, count)
+func (x *TBox) ValueTilesInt(vsize int, vorigin int, border_inc bool) ([]*TBox, error) {
+	var _count int32
+	_r0, _err := functions.TintboxValueTiles(functions.TBoxFromPointer(x.Pointer()), vsize, vorigin, border_inc, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return TBoxFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeTBoxArray(_r0.Pointer(), _count)
+	_out := make([]*TBox, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = TBoxFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // ValueTimeTilesInt is MEOS tintbox_value_time_tiles.
-func (x *TBox) ValueTimeTilesInt(vsize int, duration *functions.Interval, vorigin int, torigin int64, border_inc bool, count unsafe.Pointer) (*TBox, error) {
-	_r0, _err := functions.TintboxValueTimeTiles(functions.TBoxFromPointer(x.Pointer()), vsize, duration, vorigin, torigin, border_inc, count)
+func (x *TBox) ValueTimeTilesInt(vsize int, duration *functions.Interval, vorigin int, torigin int64, border_inc bool) ([]*TBox, error) {
+	var _count int32
+	_r0, _err := functions.TintboxValueTimeTiles(functions.TBoxFromPointer(x.Pointer()), vsize, duration, vorigin, torigin, border_inc, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return TBoxFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeTBoxArray(_r0.Pointer(), _count)
+	_out := make([]*TBox, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = TBoxFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // TBoxFromFloatTimestamptz is MEOS float_timestamptz_to_tbox.

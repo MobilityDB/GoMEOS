@@ -1,4 +1,4 @@
-package gomeos
+package types_test
 
 // GoMEOS answers its own version under its own name (#GomeosVersion,
 // #GomeosFullVersion) and that of the MEOS it links under MEOS's

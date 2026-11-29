@@ -188,21 +188,33 @@ func (x *TRGeometry) Value() (*Pose, error) {
 }
 
 // Values is MEOS trgeometry_values.
-func (x *TRGeometry) Values(count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.TrgeometryValues(functions.TemporalFromPointer(x.Pointer()), count)
+func (x *TRGeometry) Values() ([]*Pose, error) {
+	var _count int32
+	_r0, _err := functions.TrgeometryValues(functions.TemporalFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakePointerArray(_r0, _count)
+	_out := make([]*Pose, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = PoseFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // Unnest is MEOS trgeometry_unnest.
-func (x *TRGeometry) Unnest(values unsafe.Pointer, count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.TrgeometryUnnest(functions.TemporalFromPointer(x.Pointer()), values, count)
+func (x *TRGeometry) Unnest(values unsafe.Pointer) ([]*SpanSet, error) {
+	var _count int32
+	_r0, _err := functions.TrgeometryUnnest(functions.TemporalFromPointer(x.Pointer()), values, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakePointerArray(_r0, _count)
+	_out := make([]*SpanSet, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = SpanSetFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // ValueN is MEOS trgeometry_value_n.
@@ -266,84 +278,138 @@ func (x *TRGeometry) BodyPointTrajectory(gs *Geo) (*Temporal, error) {
 }
 
 // SpaceBoxes is MEOS trgeometry_space_boxes.
-func (x *TRGeometry) SpaceBoxes(xsize float64, ysize float64, zsize float64, sorigin *Geo, bitmatrix bool, border_inc bool, count unsafe.Pointer) (*STBox, error) {
-	_r0, _err := functions.TrgeometrySpaceBoxes(functions.TemporalFromPointer(x.Pointer()), xsize, ysize, zsize, functions.GeomFromPointer(sorigin.Pointer()), bitmatrix, border_inc, count)
+func (x *TRGeometry) SpaceBoxes(xsize float64, ysize float64, zsize float64, sorigin *Geo, bitmatrix bool, border_inc bool) ([]*STBox, error) {
+	var _count int32
+	_r0, _err := functions.TrgeometrySpaceBoxes(functions.TemporalFromPointer(x.Pointer()), xsize, ysize, zsize, functions.GeomFromPointer(sorigin.Pointer()), bitmatrix, border_inc, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return STBoxFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeSTBoxArray(_r0.Pointer(), _count)
+	_out := make([]*STBox, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = STBoxFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // TimeBoxes is MEOS trgeometry_time_boxes.
-func (x *TRGeometry) TimeBoxes(duration *functions.Interval, torigin int64, bitmatrix bool, border_inc bool, count unsafe.Pointer) (*STBox, error) {
-	_r0, _err := functions.TrgeometryTimeBoxes(functions.TemporalFromPointer(x.Pointer()), duration, torigin, bitmatrix, border_inc, count)
+func (x *TRGeometry) TimeBoxes(duration *functions.Interval, torigin int64, bitmatrix bool, border_inc bool) ([]*STBox, error) {
+	var _count int32
+	_r0, _err := functions.TrgeometryTimeBoxes(functions.TemporalFromPointer(x.Pointer()), duration, torigin, bitmatrix, border_inc, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return STBoxFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeSTBoxArray(_r0.Pointer(), _count)
+	_out := make([]*STBox, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = STBoxFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // SpaceTimeBoxes is MEOS trgeometry_space_time_boxes.
-func (x *TRGeometry) SpaceTimeBoxes(xsize float64, ysize float64, zsize float64, duration *functions.Interval, sorigin *Geo, torigin int64, bitmatrix bool, border_inc bool, count unsafe.Pointer) (*STBox, error) {
-	_r0, _err := functions.TrgeometrySpaceTimeBoxes(functions.TemporalFromPointer(x.Pointer()), xsize, ysize, zsize, duration, functions.GeomFromPointer(sorigin.Pointer()), torigin, bitmatrix, border_inc, count)
+func (x *TRGeometry) SpaceTimeBoxes(xsize float64, ysize float64, zsize float64, duration *functions.Interval, sorigin *Geo, torigin int64, bitmatrix bool, border_inc bool) ([]*STBox, error) {
+	var _count int32
+	_r0, _err := functions.TrgeometrySpaceTimeBoxes(functions.TemporalFromPointer(x.Pointer()), xsize, ysize, zsize, duration, functions.GeomFromPointer(sorigin.Pointer()), torigin, bitmatrix, border_inc, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return STBoxFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeSTBoxArray(_r0.Pointer(), _count)
+	_out := make([]*STBox, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = STBoxFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // Stboxes is MEOS trgeometry_stboxes.
-func (x *TRGeometry) Stboxes(count unsafe.Pointer) (*STBox, error) {
-	_r0, _err := functions.TrgeometryStboxes(functions.TemporalFromPointer(x.Pointer()), count)
+func (x *TRGeometry) Stboxes() ([]*STBox, error) {
+	var _count int32
+	_r0, _err := functions.TrgeometryStboxes(functions.TemporalFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return STBoxFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeSTBoxArray(_r0.Pointer(), _count)
+	_out := make([]*STBox, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = STBoxFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // SplitNStboxes is MEOS trgeometry_split_n_stboxes.
-func (x *TRGeometry) SplitNStboxes(box_count int, count unsafe.Pointer) (*STBox, error) {
-	_r0, _err := functions.TrgeometrySplitNStboxes(functions.TemporalFromPointer(x.Pointer()), box_count, count)
+func (x *TRGeometry) SplitNStboxes(box_count int) ([]*STBox, error) {
+	var _count int32
+	_r0, _err := functions.TrgeometrySplitNStboxes(functions.TemporalFromPointer(x.Pointer()), box_count, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return STBoxFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeSTBoxArray(_r0.Pointer(), _count)
+	_out := make([]*STBox, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = STBoxFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // MergeEachNStboxes is MEOS trgeometry_merge_each_n_stboxes.
-func (x *TRGeometry) MergeEachNStboxes(elem_count int, count unsafe.Pointer) (*STBox, error) {
-	_r0, _err := functions.TrgeometryMergeEachNStboxes(functions.TemporalFromPointer(x.Pointer()), elem_count, count)
+func (x *TRGeometry) MergeEachNStboxes(elem_count int) ([]*STBox, error) {
+	var _count int32
+	_r0, _err := functions.TrgeometryMergeEachNStboxes(functions.TemporalFromPointer(x.Pointer()), elem_count, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return STBoxFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeSTBoxArray(_r0.Pointer(), _count)
+	_out := make([]*STBox, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = STBoxFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // MergeNStboxes is MEOS trgeometry_merge_n_stboxes.
-func (x *TRGeometry) MergeNStboxes(box_count int, count unsafe.Pointer) (*STBox, error) {
-	_r0, _err := functions.TrgeometryMergeNStboxes(functions.TemporalFromPointer(x.Pointer()), box_count, count)
+func (x *TRGeometry) MergeNStboxes(box_count int) ([]*STBox, error) {
+	var _count int32
+	_r0, _err := functions.TrgeometryMergeNStboxes(functions.TemporalFromPointer(x.Pointer()), box_count, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return STBoxFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeSTBoxArray(_r0.Pointer(), _count)
+	_out := make([]*STBox, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = STBoxFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // MergeQueryStboxes is MEOS trgeometry_merge_query_stboxes.
-func (x *TRGeometry) MergeQueryStboxes(query *STBox, count unsafe.Pointer) (*STBox, error) {
-	_r0, _err := functions.TrgeometryMergeQueryStboxes(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(query.Pointer()), count)
+func (x *TRGeometry) MergeQueryStboxes(query *STBox) ([]*STBox, error) {
+	var _count int32
+	_r0, _err := functions.TrgeometryMergeQueryStboxes(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(query.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return STBoxFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeSTBoxArray(_r0.Pointer(), _count)
+	_out := make([]*STBox, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = STBoxFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // SplitEachNStboxes is MEOS trgeometry_split_each_n_stboxes.
-func (x *TRGeometry) SplitEachNStboxes(elem_count int, count unsafe.Pointer) (*STBox, error) {
-	_r0, _err := functions.TrgeometrySplitEachNStboxes(functions.TemporalFromPointer(x.Pointer()), elem_count, count)
+func (x *TRGeometry) SplitEachNStboxes(elem_count int) ([]*STBox, error) {
+	var _count int32
+	_r0, _err := functions.TrgeometrySplitEachNStboxes(functions.TemporalFromPointer(x.Pointer()), elem_count, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return STBoxFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeSTBoxArray(_r0.Pointer(), _count)
+	_out := make([]*STBox, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = STBoxFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // Length is MEOS trgeometry_length.

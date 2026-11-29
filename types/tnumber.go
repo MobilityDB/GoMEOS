@@ -136,57 +136,93 @@ func (x *TNumber) MinusTbox(box *TBox) (*Temporal, error) {
 }
 
 // MergeEachNTboxes is MEOS tnumber_merge_each_n_tboxes.
-func (x *TNumber) MergeEachNTboxes(elem_count int, count unsafe.Pointer) (*TBox, error) {
-	_r0, _err := functions.TnumberMergeEachNTboxes(functions.TemporalFromPointer(x.Pointer()), elem_count, count)
+func (x *TNumber) MergeEachNTboxes(elem_count int) ([]*TBox, error) {
+	var _count int32
+	_r0, _err := functions.TnumberMergeEachNTboxes(functions.TemporalFromPointer(x.Pointer()), elem_count, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return TBoxFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeTBoxArray(_r0.Pointer(), _count)
+	_out := make([]*TBox, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = TBoxFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // MergeNTboxes is MEOS tnumber_merge_n_tboxes.
-func (x *TNumber) MergeNTboxes(box_count int, count unsafe.Pointer) (*TBox, error) {
-	_r0, _err := functions.TnumberMergeNTboxes(functions.TemporalFromPointer(x.Pointer()), box_count, count)
+func (x *TNumber) MergeNTboxes(box_count int) ([]*TBox, error) {
+	var _count int32
+	_r0, _err := functions.TnumberMergeNTboxes(functions.TemporalFromPointer(x.Pointer()), box_count, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return TBoxFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeTBoxArray(_r0.Pointer(), _count)
+	_out := make([]*TBox, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = TBoxFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // MergeQueryTboxes is MEOS tnumber_merge_query_tboxes.
-func (x *TNumber) MergeQueryTboxes(query *TBox, count unsafe.Pointer) (*TBox, error) {
-	_r0, _err := functions.TnumberMergeQueryTboxes(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(query.Pointer()), count)
+func (x *TNumber) MergeQueryTboxes(query *TBox) ([]*TBox, error) {
+	var _count int32
+	_r0, _err := functions.TnumberMergeQueryTboxes(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(query.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return TBoxFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeTBoxArray(_r0.Pointer(), _count)
+	_out := make([]*TBox, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = TBoxFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // SplitEachNTboxes is MEOS tnumber_split_each_n_tboxes.
-func (x *TNumber) SplitEachNTboxes(elem_count int, count unsafe.Pointer) (*TBox, error) {
-	_r0, _err := functions.TnumberSplitEachNTboxes(functions.TemporalFromPointer(x.Pointer()), elem_count, count)
+func (x *TNumber) SplitEachNTboxes(elem_count int) ([]*TBox, error) {
+	var _count int32
+	_r0, _err := functions.TnumberSplitEachNTboxes(functions.TemporalFromPointer(x.Pointer()), elem_count, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return TBoxFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeTBoxArray(_r0.Pointer(), _count)
+	_out := make([]*TBox, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = TBoxFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // SplitNTboxes is MEOS tnumber_split_n_tboxes.
-func (x *TNumber) SplitNTboxes(box_count int, count unsafe.Pointer) (*TBox, error) {
-	_r0, _err := functions.TnumberSplitNTboxes(functions.TemporalFromPointer(x.Pointer()), box_count, count)
+func (x *TNumber) SplitNTboxes(box_count int) ([]*TBox, error) {
+	var _count int32
+	_r0, _err := functions.TnumberSplitNTboxes(functions.TemporalFromPointer(x.Pointer()), box_count, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return TBoxFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeTBoxArray(_r0.Pointer(), _count)
+	_out := make([]*TBox, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = TBoxFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // Tboxes is MEOS tnumber_tboxes.
-func (x *TNumber) Tboxes(count unsafe.Pointer) (*TBox, error) {
-	_r0, _err := functions.TnumberTboxes(functions.TemporalFromPointer(x.Pointer()), count)
+func (x *TNumber) Tboxes() ([]*TBox, error) {
+	var _count int32
+	_r0, _err := functions.TnumberTboxes(functions.TemporalFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return TBoxFromPointer(_r0.Pointer()), nil
+	_elems := functions.TakeTBoxArray(_r0.Pointer(), _count)
+	_out := make([]*TBox, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = TBoxFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // Abs is MEOS tnumber_abs.

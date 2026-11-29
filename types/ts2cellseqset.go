@@ -33,8 +33,16 @@ func TS2CellSeqSetFromBaseTstzspanset(value S2Cell, ss *SpanSet) (*Temporal, err
 }
 
 // TS2CellSeqSetMake is MEOS ts2cellseqset_make.
-func TS2CellSeqSetMake(sequences unsafe.Pointer, count int) (*Temporal, error) {
-	_r0, _err := functions.Ts2cellseqsetMake(sequences, count)
+func TS2CellSeqSetMake(sequences []*Temporal) (*Temporal, error) {
+	_ptrs_sequences := make([]unsafe.Pointer, len(sequences))
+	for _i, _v := range sequences {
+		_ptrs_sequences[_i] = _v.Pointer()
+	}
+	var _p_sequences unsafe.Pointer
+	if len(_ptrs_sequences) > 0 {
+		_p_sequences = unsafe.Pointer(&_ptrs_sequences[0])
+	}
+	_r0, _err := functions.Ts2cellseqsetMake(_p_sequences, int(len(sequences)))
 	if _err != nil {
 		return nil, _err
 	}

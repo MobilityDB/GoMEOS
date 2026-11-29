@@ -92,21 +92,29 @@ func (x *TQuadbin) ValueN(n int) (Quadbin, bool, error) {
 }
 
 // Values is MEOS tquadbin_values.
-func (x *TQuadbin) Values(count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.TquadbinValues(functions.TemporalFromPointer(x.Pointer()), count)
+func (x *TQuadbin) Values() ([]uint64, error) {
+	var _count int32
+	_r0, _err := functions.TquadbinValues(functions.TemporalFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakeUint64TArray(_r0, _count)
+	return _elems, nil
 }
 
 // Unnest is MEOS tquadbin_unnest.
-func (x *TQuadbin) Unnest(values unsafe.Pointer, count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.TquadbinUnnest(functions.TemporalFromPointer(x.Pointer()), values, count)
+func (x *TQuadbin) Unnest(values unsafe.Pointer) ([]*SpanSet, error) {
+	var _count int32
+	_r0, _err := functions.TquadbinUnnest(functions.TemporalFromPointer(x.Pointer()), values, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakePointerArray(_r0, _count)
+	_out := make([]*SpanSet, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = SpanSetFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // ValueAtTimestamptz is MEOS tquadbin_value_at_timestamptz.

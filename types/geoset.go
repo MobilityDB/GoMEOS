@@ -26,8 +26,16 @@ func GeoSetFromPointer(p unsafe.Pointer) *GeoSet {
 }
 
 // GeoSetMake is MEOS geoset_make.
-func GeoSetMake(values unsafe.Pointer, count int) (*Set, error) {
-	_r0, _err := functions.GeosetMake(values, count)
+func GeoSetMake(values []*Geo) (*Set, error) {
+	_ptrs_values := make([]unsafe.Pointer, len(values))
+	for _i, _v := range values {
+		_ptrs_values[_i] = _v.Pointer()
+	}
+	var _p_values unsafe.Pointer
+	if len(_ptrs_values) > 0 {
+		_p_values = unsafe.Pointer(&_ptrs_values[0])
+	}
+	_r0, _err := functions.GeosetMake(_p_values, int(len(values)))
 	if _err != nil {
 		return nil, _err
 	}
@@ -74,12 +82,18 @@ func (x *GeoSet) ValueN(n int) (*Geo, bool, error) {
 }
 
 // Values is MEOS geoset_values.
-func (x *GeoSet) Values(count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.GeosetValues(functions.SetFromPointer(x.Pointer()), count)
+func (x *GeoSet) Values() ([]*Geo, error) {
+	var _count int32
+	_r0, _err := functions.GeosetValues(functions.SetFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakePointerArray(_r0, _count)
+	_out := make([]*Geo, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = GeoFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // op_contains_set_geo is MEOS contains_set_geo.

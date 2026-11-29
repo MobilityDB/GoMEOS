@@ -74,12 +74,18 @@ func (x *CBufferSet) ValueN(n int) (*CBuffer, bool, error) {
 }
 
 // Values is MEOS cbufferset_values.
-func (x *CBufferSet) Values(count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.CbuffersetValues(functions.SetFromPointer(x.Pointer()), count)
+func (x *CBufferSet) Values() ([]*CBuffer, error) {
+	var _count int32
+	_r0, _err := functions.CbuffersetValues(functions.SetFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakePointerArray(_r0, _count)
+	_out := make([]*CBuffer, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = CBufferFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // CBufferSetFromEWKB is the portable fromEWKB of MEOS set_from_wkb.

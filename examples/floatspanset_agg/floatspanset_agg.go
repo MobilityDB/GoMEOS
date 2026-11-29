@@ -7,7 +7,8 @@ import (
 	"strconv"
 	"time"
 
-	gomeos "github.com/MobilityDB/GoMEOS"
+	"github.com/MobilityDB/GoMEOS/functions"
+	"github.com/MobilityDB/GoMEOS/types"
 )
 
 // Constants
@@ -17,17 +18,18 @@ const (
 	NumberGroups     = 10
 )
 
+// Each group's span sets are unioned by types.SpanSetSpansetUnionAgg, the aggregate
+// #Example_temporalAggregateOverloads of types/example_aggregate_overloads_test.go
+// shows beside the others.
 func main() {
 
 	// Start timer
 	startTime := time.Now()
 
-	gomeos.MeosInitialize("UTC")
-	// Define state values for aggregating the spans
-	var state [NumberGroups]*gomeos.FloatSpanSet
-	for i := 0; i < NumberGroups; i++ {
-		state[i] = &gomeos.FloatSpanSet{} // Initialize each element with a new SpanSet
-	}
+	functions.MeosInitialize()
+	functions.MeosInitializeTimezone("UTC")
+	// The span sets of each group, aggregated once all are read
+	var groups [NumberGroups][]*types.SpanSet
 	// Open the CSV file
 	file, err := os.Open("data/floatspanset.csv")
 	if err != nil {
@@ -74,14 +76,14 @@ func main() {
 		spansetBuffer := record[1]
 		// fmt.Println(spansetBuffer)
 		// Transform the string representing the span set into a SpanSet value
-		ss := gomeos.NewFloatSpanSet(spansetBuffer)
+		ss, _ := types.FloatSpanSetFromText(spansetBuffer)
 		// fmt.Println("read fss success!")
 		// Union the span set into the appropriate group
 		groupIndex := k % NumberGroups
-		state[groupIndex] = gomeos.SpansetUnionTransfn(state[groupIndex], ss, &gomeos.FloatSpanSet{})
+		groups[groupIndex] = append(groups[groupIndex], &ss.SpanSet)
 		// fmt.Println("update ss success!")
 		// Output the span set value read
-		spansetOut := ss.FloatSpanSetOut(3)
+		spansetOut, _ := ss.AsText(3)
 		fmt.Printf("k: %d, spanset: %s\n", k, spansetOut)
 
 		noRecords++
@@ -91,13 +93,13 @@ func main() {
 
 	// Compute the final result
 	for i := 0; i < NumberGroups; i++ {
-		final := gomeos.SpansetUnionFinalfn(state[i], &gomeos.FloatSpanSet{})
+		final, _ := types.SpanSetSpansetUnionAgg(groups[i])
 
 		// Print the accumulated span set
 		fmt.Printf("----------\n")
 		fmt.Printf("Group: %d\n", i+1)
 		fmt.Printf("----------\n")
-		spansetOut := final.FloatSpanSetOut(3)
+		spansetOut, _ := final.AsText(3)
 		fmt.Printf("spanset: %s\n", spansetOut)
 	}
 
@@ -106,5 +108,5 @@ func main() {
 	fmt.Printf("The program took %f seconds to execute\n", elapsedTime.Seconds())
 
 	// Finalize MEOS
-	gomeos.MeosFinalize() // Replace with actual finalization
+	functions.MeosFinalize()
 }

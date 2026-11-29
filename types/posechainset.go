@@ -35,8 +35,16 @@ func PoseChainSetFromText(str string) (*PoseChainSet, error) {
 }
 
 // PoseChainSetMake is MEOS posechainset_make.
-func PoseChainSetMake(values unsafe.Pointer, count int) (*Set, error) {
-	_r0, _err := functions.PosechainsetMake(values, count)
+func PoseChainSetMake(values []*PoseChain) (*Set, error) {
+	_ptrs_values := make([]unsafe.Pointer, len(values))
+	for _i, _v := range values {
+		_ptrs_values[_i] = _v.Pointer()
+	}
+	var _p_values unsafe.Pointer
+	if len(_ptrs_values) > 0 {
+		_p_values = unsafe.Pointer(&_ptrs_values[0])
+	}
+	_r0, _err := functions.PosechainsetMake(_p_values, int(len(values)))
 	if _err != nil {
 		return nil, _err
 	}
@@ -62,12 +70,18 @@ func (x *PoseChainSet) StartValue() (*PoseChain, error) {
 }
 
 // Values is MEOS posechainset_values.
-func (x *PoseChainSet) Values(count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.PosechainsetValues(functions.SetFromPointer(x.Pointer()), count)
+func (x *PoseChainSet) Values() ([]*PoseChain, error) {
+	var _count int32
+	_r0, _err := functions.PosechainsetValues(functions.SetFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakePointerArray(_r0, _count)
+	_out := make([]*PoseChain, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = PoseChainFromPointer(_e)
+	}
+	return _out, nil
 }
 
 // PoseChainSetFromEWKB is the portable fromEWKB of MEOS set_from_wkb.

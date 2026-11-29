@@ -1,14 +1,25 @@
 package main
 
+// Each geometry is written as WKT, GeoJSON and HexEWKB and read back, as
+// #ExampleTGeomPointFromHexEWKB of types/example_types_io_test.go reads a temporal
+// point back from its HexEWKB.
 import (
 	"fmt"
 
-	gomeos "github.com/MobilityDB/GoMEOS"
+	"github.com/MobilityDB/GoMEOS/functions"
+	"github.com/MobilityDB/GoMEOS/types"
 )
 
+// same says whether two geometries are the same, as MEOS's geo_same answers it.
+func same(a, b *types.Geo) bool {
+	res, err := a.Same(b)
+	return err == nil && res
+}
+
 func main() {
-	// Initialize MEOS or similar library
-	gomeos.MeosInitialize("UTC")
+	// Initialize MEOS
+	functions.MeosInitialize()
+	functions.MeosInitializeTimezone("UTC")
 
 	// Input geometries in WKT format
 	pointWKT := "POINT(1 1)"
@@ -16,70 +27,72 @@ func main() {
 	polygonWKT := "POLYGON((1 1,1 2,2 2,2 1,1 1))"
 
 	// Read WKT into geometries
-	point := gomeos.PgisGeometryIn(pointWKT, -1)
-	linestring := gomeos.PgisGeometryIn(linestringWKT, -1)
-	polygon := gomeos.PgisGeometryIn(polygonWKT, -1)
+	point, _ := types.GeoFromText(pointWKT, -1)
+	linestring, _ := types.GeoFromText(linestringWKT, -1)
+	polygon, _ := types.GeoFromText(polygonWKT, -1)
 
 	// Convert geometries to WKT
-	pointText := gomeos.GeoAsText(point, 6)
-	linestringText := gomeos.GeoAsText(linestring, 6)
-	polygonText := gomeos.GeoAsText(polygon, 6)
+	pointText, _ := point.AsText(6)
+	linestringText, _ := linestring.AsText(6)
+	polygonText, _ := polygon.AsText(6)
 
-	// Revert generated WKT strings into geometries
-	point1 := gomeos.PgisGeometryIn(pointText, -1)
-	linestring1 := gomeos.PgisGeometryIn(linestringText, -1)
-	polygon1 := gomeos.PgisGeometryIn(polygonText, -1)
+	// Read the WKT strings back into geometries
+	point1, _ := types.GeoFromText(pointText, -1)
+	linestring1, _ := types.GeoFromText(linestringText, -1)
+	polygon1, _ := types.GeoFromText(polygonText, -1)
 
-	// Ensure that the reverted types are equal to the original ones
-	if !gomeos.GeoSame(point, point1) {
+	// Each geometry read back is the same as the one written
+	if !same(point, point1) {
 		fmt.Printf("ERROR: Distinct input and output geometries in WKT\n%s\n%s", pointWKT, pointText)
 	}
-	if !gomeos.GeoSame(linestring, linestring1) {
+	if !same(linestring, linestring1) {
 		fmt.Printf("ERROR: Distinct input and output geometries in WKT\n%s\n%s", linestringWKT, linestringText)
 	}
-	if !gomeos.GeoSame(polygon, polygon1) {
+	if !same(polygon, polygon1) {
 		fmt.Printf("ERROR: Distinct input and output geometries in WKT\n%s\n%s", polygonWKT, polygonText)
 	}
 
 	// Convert geometries to GeoJSON
-	pointGeoJSON := gomeos.GeoAsGeojson(point, 1, 6, "EPSG:4326")
-	linestringGeoJSON := gomeos.GeoAsGeojson(linestring, 1, 6, "EPSG:4326")
-	polygonGeoJSON := gomeos.GeoAsGeojson(polygon, 1, 6, "EPSG:4326")
+	srs := "EPSG:4326"
+	pointGeoJSON, _ := point.AsGeoJSON(1, 6, &srs)
+	linestringGeoJSON, _ := linestring.AsGeoJSON(1, 6, &srs)
+	polygonGeoJSON, _ := polygon.AsGeoJSON(1, 6, &srs)
 
-	// Revert generated GeoJSON strings into geometries
-	point2 := gomeos.GeoFromGeojson(pointGeoJSON)
-	linestring2 := gomeos.GeoFromGeojson(linestringGeoJSON)
-	polygon2 := gomeos.GeoFromGeojson(polygonGeoJSON)
+	// Read the GeoJSON strings back into geometries
+	point2, _ := types.GeoFromGeoJSON(pointGeoJSON)
+	linestring2, _ := types.GeoFromGeoJSON(linestringGeoJSON)
+	polygon2, _ := types.GeoFromGeoJSON(polygonGeoJSON)
 
-	// Ensure that the reverted types are equal to the original ones
-	if !gomeos.GeoSame(point, point2) {
+	// Each geometry read back is the same as the one written
+	if !same(point, point2) {
 		fmt.Printf("ERROR: Distinct input and output geometries in GeoJSON\n%s\n%s", pointWKT, pointGeoJSON)
 	}
-	if !gomeos.GeoSame(linestring, linestring2) {
+	if !same(linestring, linestring2) {
 		fmt.Printf("ERROR: Distinct input and output geometries in GeoJSON\n%s\n%s", linestringWKT, linestringGeoJSON)
 	}
-	if !gomeos.GeoSame(polygon, polygon2) {
+	if !same(polygon, polygon2) {
 		fmt.Printf("ERROR: Distinct input and output geometries in GeoJSON\n%s\n%s", polygonWKT, polygonGeoJSON)
 	}
 
 	// Convert geometries to HexEWKB
-	pointHexEWKB := gomeos.GeoAsHexEwkb(point, "XDR")
-	linestringHexEWKB := gomeos.GeoAsHexEwkb(linestring, "XDR")
-	polygonHexEWKB := gomeos.GeoAsHexEwkb(polygon, "XDR")
+	endian := "XDR"
+	pointHexEWKB, _ := point.AsHexEWKB(&endian)
+	linestringHexEWKB, _ := linestring.AsHexEWKB(&endian)
+	polygonHexEWKB, _ := polygon.AsHexEWKB(&endian)
 
-	// Revert generated HexEWKB strings into geometries
-	point3 := gomeos.GeometryFromHexEwkb(pointHexEWKB)
-	linestring3 := gomeos.GeometryFromHexEwkb(linestringHexEWKB)
-	polygon3 := gomeos.GeometryFromHexEwkb(polygonHexEWKB)
+	// Read the HexEWKB strings back into geometries
+	point3, _ := types.GeometryFromHexEWKB(pointHexEWKB)
+	linestring3, _ := types.GeometryFromHexEWKB(linestringHexEWKB)
+	polygon3, _ := types.GeometryFromHexEWKB(polygonHexEWKB)
 
-	// Ensure that the reverted types are equal to the original ones
-	if !gomeos.GeoSame(point, point3) {
+	// Each geometry read back is the same as the one written
+	if !same(point, point3) {
 		fmt.Printf("ERROR: Distinct input and output geometries in HexEWKB\n%s\n%s", pointWKT, pointText)
 	}
-	if !gomeos.GeoSame(linestring, linestring3) {
+	if !same(linestring, linestring3) {
 		fmt.Printf("ERROR: Distinct input and output geometries in HexEWKB\n%s\n%s", linestringWKT, linestringText)
 	}
-	if !gomeos.GeoSame(polygon, polygon3) {
+	if !same(polygon, polygon3) {
 		fmt.Printf("ERROR: Distinct input and output geometries in HexEWKB\n%s\n%s", polygonWKT, polygonText)
 	}
 
@@ -91,7 +104,6 @@ func main() {
 	fmt.Printf("\n----------\n| Polygon |\n----------\n\nWKT:\n----\n%s\n\nText:\n-----\n%s\n\nGeoJSON:\n--------\n%s\nHexWKB:\n-------\n%s\n",
 		polygonWKT, polygonText, polygonGeoJSON, polygonHexEWKB)
 
-	// Clean up allocated objects (In Go, the garbage collector handles this)
 	// Finalize MEOS
-	gomeos.MeosFinalize()
+	functions.MeosFinalize()
 }

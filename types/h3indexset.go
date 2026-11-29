@@ -74,12 +74,14 @@ func (x *H3IndexSet) ValueN(n int) (H3Index, bool, error) {
 }
 
 // Values is MEOS h3indexset_values.
-func (x *H3IndexSet) Values(count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.H3indexsetValues(functions.SetFromPointer(x.Pointer()), count)
+func (x *H3IndexSet) Values() ([]uint64, error) {
+	var _count int32
+	_r0, _err := functions.H3indexsetValues(functions.SetFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakeUint64TArray(_r0, _count)
+	return _elems, nil
 }
 
 // GridDisk is MEOS h3indexset_grid_disk.

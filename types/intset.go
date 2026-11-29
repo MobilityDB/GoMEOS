@@ -83,12 +83,14 @@ func (x *IntSet) ValueN(n int) (int, bool, error) {
 }
 
 // Values is MEOS intset_values.
-func (x *IntSet) Values(count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.IntsetValues(functions.SetFromPointer(x.Pointer()), count)
+func (x *IntSet) Values() ([]int, error) {
+	var _count int32
+	_r0, _err := functions.IntsetValues(functions.SetFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakeIntArray(_r0, _count)
+	return _elems, nil
 }
 
 // Scale is MEOS intset_scale.

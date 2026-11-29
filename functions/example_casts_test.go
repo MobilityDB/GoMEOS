@@ -1,4 +1,4 @@
-package gomeos
+package functions_test
 
 // The casts between the time types of Go and those of MEOS convert through the
 // generated wrappers of the MEOS conversions, and refuse what the other side

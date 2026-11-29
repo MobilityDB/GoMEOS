@@ -724,6 +724,106 @@ def _go_slice_elem(base: str, stars: int) -> tuple[str, str] | None:
     return None
 
 
+def array_element(entry: dict) -> str | None:
+    """The C type of the elements of the array ``entry`` answers, as its
+    ``shape.arrayReturn`` states it, when MEOS writes the array's length through
+    an ``int *`` out-parameter (``floatset_values(s, &count)``); None otherwise."""
+    shape = entry.get("shape") or {}
+    array = shape.get("arrayReturn") or {}
+    length = array.get("lengthFrom") or {}
+    if length.get("kind") != "param":
+        return None
+    count = next((p for p in entry["params"] if p["name"] == length.get("name")), None)
+    if count is None or count["canonical"].replace(" ", "") != "int*":
+        return None
+    return (array.get("element") or {}).get("canonical")
+
+
+# The copy helper each element type of an emitted array return is read through,
+# keyed by the element's C type stripped of const ("*" keys the one helper of every
+# pointer element), with the Go type of the element it answers and the element's
+# kind, "scalar", "pointer" or "struct":
+# ``ARRAY_TAKERS["double"] == ("TakeDoubleArray", "float64", "scalar")``.
+# #array_takers fills it from the catalog; tools/objectgen.py reads it.
+ARRAY_TAKERS: dict[str, tuple[str, str, str]] = {}
+
+_POINTER_TAKER = '''
+// TakePointerArray copies the n pointers of the array a MEOS function answered at
+// p into a Go slice and frees MEOS's array, as #TakeBytes copies a byte buffer; the
+// values the pointers address are not copied. A nil array answers nil.
+func TakePointerArray(p unsafe.Pointer, n int32) []unsafe.Pointer {
+\tif p == nil {
+\t\treturn nil
+\t}
+\tdefer C.free(p)
+\treturn append([]unsafe.Pointer(nil), unsafe.Slice((*unsafe.Pointer)(p), int(n))...)
+}
+'''
+
+
+def array_takers(idl: dict) -> str:
+    """The Go source of the copy helper of each element type an emitted function
+    answers an array of (#array_element), which fills ARRAY_TAKERS. A scalar
+    element is read at the width of its C type and converted as TYPE_MAP converts
+    a scalar result, so a C ``int`` array becomes a []int. A pointer element is
+    answered as it stands. A structure element lies inside the array, which MEOS
+    allocates as one block, so each is copied into a block of its own, which the
+    pointer answered addresses and which outlives the array."""
+    ARRAY_TAKERS.clear()
+    out = []
+    for entry in sorted(idl.get("functions", []), key=lambda e: e["name"]):
+        element = array_element(entry) if entry["name"] in SIGNATURES else None
+        if element is None:
+            continue
+        base, stars = _strip_qualifiers(element)
+        if stars == 1:
+            key, taker, go_type, kind = "*", "TakePointerArray", "unsafe.Pointer", "pointer"
+            if key not in ARRAY_TAKERS:
+                out.append(_POINTER_TAKER)
+        elif stars == 0 and (base in WRAPPER_TYPES or base in STRUCT_NAMES):
+            cname = base.replace("struct ", "struct_")
+            # named as the handle the flat layer declares for the structure is named
+            # (`STBox`), else as #_go_name spells the C name
+            named = WRAPPER_TYPES[base][0].lstrip("*") if base in WRAPPER_TYPES else _go_name(cname)
+            key, taker, go_type, kind = base, f"Take{named}Array", "unsafe.Pointer", "struct"
+            if key not in ARRAY_TAKERS:
+                out.append(
+                    f"\n// {taker} copies each of the n elements of C type {base} of the array\n"
+                    f"// a MEOS function answered at p into a block of its own, which the pointer\n"
+                    f"// answered addresses, and frees MEOS's array, as #TakeBytes copies a byte\n"
+                    f"// buffer. A nil array answers nil.\n"
+                    f"func {taker}(p unsafe.Pointer, n int32) []unsafe.Pointer {{\n"
+                    f"\tif p == nil {{\n\t\treturn nil\n\t}}\n"
+                    f"\tdefer C.free(p)\n"
+                    f"\tsize := C.size_t(C.sizeof_{cname})\n"
+                    f"\tout := make([]unsafe.Pointer, n)\n"
+                    f"\tfor i := range out {{\n"
+                    f"\t\tout[i] = C.malloc(size)\n"
+                    f"\t\tC.memcpy(out[i], unsafe.Add(p, uintptr(i)*uintptr(size)), size)\n"
+                    f"\t}}\n"
+                    f"\treturn out\n}}\n")
+        elif stars == 0 and base in TYPE_MAP \
+                and TYPE_MAP[base].go_type not in ("", "unsafe.Pointer"):
+            key, taker, go_type, kind = base, f"Take{_go_name(base)}Array", TYPE_MAP[base].go_type, "scalar"
+            if key not in ARRAY_TAKERS:
+                convert = (TYPE_MAP[base].from_c or "{}").replace("{}", "e")
+                out.append(
+                    f"\n// {taker} copies the n elements of C type {base} of the array a MEOS\n"
+                    f"// function answered at p into a Go slice and frees MEOS's array, as\n"
+                    f"// #TakeBytes copies a byte buffer. A nil array answers nil.\n"
+                    f"func {taker}(p unsafe.Pointer, n int32) []{go_type} {{\n"
+                    f"\tif p == nil {{\n\t\treturn nil\n\t}}\n"
+                    f"\tdefer C.free(p)\n"
+                    f"\telems := unsafe.Slice((*C.{base})(p), int(n))\n"
+                    f"\tout := make([]{go_type}, len(elems))\n"
+                    f"\tfor i, e := range elems {{\n\t\tout[i] = {convert}\n\t}}\n"
+                    f"\treturn out\n}}\n")
+        else:
+            continue
+        ARRAY_TAKERS[key] = (taker, go_type, kind)
+    return "".join(out)
+
+
 def _emit_array_input_group(entry: dict, group: dict) -> EmittedFunc:
     """Emit a wrapper for functions that take N parallel input arrays sharing
     one count parameter (e.g. ``tpointseq_make_coords``).  Each array param
@@ -1284,6 +1384,7 @@ _CGO_FILE = """package functions
 
 #include <stddef.h>
 #include <stdlib.h>
+#include <string.h>
 @INCLUDES@
 */
 import "C"
@@ -1435,7 +1536,9 @@ def generate(idl_path: Path, out_dir: Path) -> dict:
 
     # The single cgo preamble file with all #includes lives next to the
     # generated wrappers; Go's cgo machinery merges directives across files.
-    (out_dir / "cgo.go").write_text(_CGO_FILE.replace("@INCLUDES@", include_block))
+    # with the copy helpers of the array returns (#array_takers)
+    (out_dir / "cgo.go").write_text(
+        _CGO_FILE.replace("@INCLUDES@", include_block) + array_takers(idl))
 
     # The casts of the time types of Go through the wrappers of the MEOS
     # conversions, copied verbatim beside them (as PyMEOS-CFFI copies

@@ -1,6 +1,7 @@
 package main
 
-//MEOS example: meos/examples/06_berlinmod_clip.c
+// MEOS example: meos/examples/06_berlinmod_clip.c, each trip read from its HexWKB
+// as #ExampleTGeomPointFromHexEWKB of types/example_types_io_test.go reads one.
 
 import (
 	"encoding/csv"
@@ -10,7 +11,8 @@ import (
 	"strconv"
 	"strings"
 
-	gomeos "github.com/MobilityDB/GoMEOS"
+	"github.com/MobilityDB/GoMEOS/functions"
+	"github.com/MobilityDB/GoMEOS/types"
 )
 
 // Constants
@@ -29,19 +31,19 @@ type CommuneRecord struct {
 	id         int
 	name       string
 	population int
-	geom       *gomeos.Geom // Assuming GSerialized is a custom struct for handling geometry data
+	geom       *types.Geo
 }
 
 type RegionRecord struct {
 	name string
-	geom *gomeos.Geom // Assuming GSerialized is a custom struct for handling geometry data
+	geom *types.Geo
 }
 
 type TripRecord struct {
 	tripid int
 	vehid  int
 	seq    int
-	trip   *gomeos.TGeomPointSeq // Assuming Temporal is a custom struct for handling temporal data
+	trip   *types.TGeomPoint
 }
 
 // Arrays for computing results
@@ -96,14 +98,14 @@ func readCommunes() int {
 		// Parse the record fields
 		id, _ := strconv.Atoi(record[0])
 		population, _ := strconv.Atoi(record[2])
-		geom := gomeos.NewGeom(record[3], -1)
+		geom, _ := types.GeometryFromHexEWKB(record[3])
 
 		// Store the commune record
 		communes[noRecords] = CommuneRecord{
 			id:         id,
 			name:       record[1],
 			population: population,
-			geom:       &geom,
+			geom:       geom,
 		}
 		noRecords++
 	}
@@ -147,8 +149,8 @@ func readBrusselsRegion() error {
 
 	// Assign the name and geometry
 	brusselsRegion.name = record[0]
-	geom := gomeos.NewGeom(record[1], -1)
-	brusselsRegion.geom = &geom
+	geom, _ := types.GeometryFromHexEWKB(record[1])
+	brusselsRegion.geom = geom
 
 	// Print success message
 	fmt.Println("Brussels region record read")
@@ -228,7 +230,8 @@ func matrixPrint(distance [NoVehicles + 1][NoCommunes + 3]float64, allCommunes b
 
 func main() {
 	// Initialize MEOS
-	gomeos.MeosInitialize("UTC")
+	functions.MeosInitialize()
+	functions.MeosInitializeTimezone("UTC")
 
 	// Read communes and Brussels region data
 	if readCommunes() != 0 || readBrusselsRegion() != nil {
@@ -279,11 +282,12 @@ func main() {
 
 		// fmt.Println("parse the record successfully!")
 		// Create a new TripRecord
+		trip, _ := types.TGeomPointFromHexWKB(tripWKB)
 		tripRec := TripRecord{
 			tripid: tripid,
 			vehid:  vehid,
 			seq:    seq,
-			trip:   gomeos.NewTGeomPointSeqFromWKB(tripWKB),
+			trip:   trip,
 		}
 
 		// fmt.Println("new trip record created!")
@@ -291,7 +295,7 @@ func main() {
 		fmt.Print("*")
 
 		// Compute the total distance
-		d := gomeos.TPointLength(tripRec.trip) / 1000
+		d := length(&tripRec.trip.Temporal) / 1000
 		// fmt.Println("distance calculated!", d)
 		distance[tripRec.vehid-1][0] += d
 		distance[NoVehicles][0] += d
@@ -301,10 +305,10 @@ func main() {
 			// fmt.Println("loop commune ", i)
 			// fmt.Println("trip:", tripRec.trip.TPointOut(5))
 			// fmt.Println("commune:", communes[i].geom.GeomOut())
-			atgeom := gomeos.TpointAtGeomTime(tripRec.trip, &gomeos.TGeomPointSeq{}, communes[i].geom)
+			atgeom, _ := tripRec.trip.AtGeom(communes[i].geom)
 			// fmt.Println("atgeomtime success!")
-			if atgeom.Inner() != nil {
-				d = gomeos.TPointLength(atgeom) / 1000
+			if atgeom != nil {
+				d = length(atgeom) / 1000
 				distance[tripRec.vehid-1][i+1] += d
 				distance[tripRec.vehid-1][NoCommunes+1] += d
 				distance[NoVehicles][i+1] += d
@@ -313,10 +317,10 @@ func main() {
 		}
 
 		// Compute the distance outside Brussels Region
-		minusgeom := gomeos.TpointMinusGeomTime(tripRec.trip, &gomeos.TGeomPointSeq{}, brusselsRegion.geom)
-		if minusgeom.Inner() != nil {
+		minusgeom, _ := tripRec.trip.MinusGeom(brusselsRegion.geom)
+		if minusgeom != nil {
 			// Calculate the distance of the trip outside Brussels Region
-			d := gomeos.TPointLength(minusgeom) / 1000
+			d := length(minusgeom) / 1000
 			// Add to the corresponding row and column totals
 			distance[tripRec.vehid-1][NoCommunes+2] += d
 			distance[NoVehicles][NoCommunes+2] += d
@@ -325,4 +329,12 @@ func main() {
 
 	fmt.Printf("\n%d trip records read.\n\n", noRecords)
 	matrixPrint(distance, true)
+}
+
+// length is the length of the trajectory of a temporal point, in the units of its
+// spatial reference system (on the spheroid for a geography), or 0 when MEOS
+// answers an error
+func length(t *types.Temporal) float64 {
+	d, _ := types.TGeomPointFromPointer(t.Pointer()).Length(true)
+	return d
 }

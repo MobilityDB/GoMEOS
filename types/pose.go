@@ -257,21 +257,25 @@ func (x *Pose) MemSize() (int, error) {
 }
 
 // Quaternion is MEOS pose_quaternion.
-func (x *Pose) Quaternion(count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.PoseQuaternion(functions.PoseFromPointer(x.Pointer()), count)
+func (x *Pose) Quaternion() ([]float64, error) {
+	var _count int32
+	_r0, _err := functions.PoseQuaternion(functions.PoseFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakeDoubleArray(_r0, _count)
+	return _elems, nil
 }
 
 // Ypr is MEOS pose_ypr.
-func (x *Pose) Ypr(count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.PoseYpr(functions.PoseFromPointer(x.Pointer()), count)
+func (x *Pose) Ypr() ([]float64, error) {
+	var _count int32
+	_r0, _err := functions.PoseYpr(functions.PoseFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakeDoubleArray(_r0, _count)
+	return _elems, nil
 }
 
 // Yaw is MEOS pose_yaw.

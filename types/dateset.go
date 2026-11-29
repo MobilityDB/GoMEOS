@@ -92,12 +92,14 @@ func (x *DateSet) ValueN(n int) (int32, bool, error) {
 }
 
 // Values is MEOS dateset_values.
-func (x *DateSet) Values(count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.DatesetValues(functions.SetFromPointer(x.Pointer()), count)
+func (x *DateSet) Values() ([]int32, error) {
+	var _count int32
+	_r0, _err := functions.DatesetValues(functions.SetFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakeDateADTArray(_r0, _count)
+	return _elems, nil
 }
 
 // Scale is MEOS dateset_scale.

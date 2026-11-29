@@ -74,12 +74,14 @@ func (x *BigIntSet) ValueN(n int) (int64, bool, error) {
 }
 
 // Values is MEOS bigintset_values.
-func (x *BigIntSet) Values(count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.BigintsetValues(functions.SetFromPointer(x.Pointer()), count)
+func (x *BigIntSet) Values() ([]int64, error) {
+	var _count int32
+	_r0, _err := functions.BigintsetValues(functions.SetFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakeInt64TArray(_r0, _count)
+	return _elems, nil
 }
 
 // Scale is MEOS bigintset_scale.

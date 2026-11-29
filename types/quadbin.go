@@ -179,12 +179,14 @@ func QuadbinTileToCell(x_ uint32, y uint32, z uint32) (Quadbin, error) {
 }
 
 // CellToTile is MEOS quadbin_cell_to_tile.
-func (x Quadbin) CellToTile(count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.QuadbinCellToTile(functions.Quadbin(x), count)
+func (x Quadbin) CellToTile() ([]int, error) {
+	var _count int32
+	_r0, _err := functions.QuadbinCellToTile(functions.Quadbin(x), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakeIntArray(_r0, _count)
+	return _elems, nil
 }
 
 // GetResolution is MEOS quadbin_get_resolution.
@@ -206,12 +208,14 @@ func (x Quadbin) CellToParent(parent_resolution uint32) (Quadbin, error) {
 }
 
 // CellToChildren is MEOS quadbin_cell_to_children.
-func (x Quadbin) CellToChildren(children_resolution uint32, count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.QuadbinCellToChildren(functions.Quadbin(x), children_resolution, count)
+func (x Quadbin) CellToChildren(children_resolution uint32) ([]uint64, error) {
+	var _count int32
+	_r0, _err := functions.QuadbinCellToChildren(functions.Quadbin(x), children_resolution, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakeUint64TArray(_r0, _count)
+	return _elems, nil
 }
 
 // CellSibling is MEOS quadbin_cell_sibling.
@@ -224,12 +228,14 @@ func (x Quadbin) CellSibling(direction string) (Quadbin, error) {
 }
 
 // KRing is MEOS quadbin_k_ring.
-func (x Quadbin) KRing(k int, count unsafe.Pointer) (unsafe.Pointer, error) {
-	_r0, _err := functions.QuadbinKRing(functions.Quadbin(x), k, count)
+func (x Quadbin) KRing(k int) ([]uint64, error) {
+	var _count int32
+	_r0, _err := functions.QuadbinKRing(functions.Quadbin(x), k, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_elems := functions.TakeUint64TArray(_r0, _count)
+	return _elems, nil
 }
 
 // QuadbinPointToCell is MEOS quadbin_point_to_cell.

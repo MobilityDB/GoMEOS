@@ -1,4 +1,4 @@
-package gomeos
+package types_test
 
 // An aggregate several transitions serve under one name, one per type of its
 // values (tsum is tint_tsum_transfn over tint and tfloat_tsum_transfn over

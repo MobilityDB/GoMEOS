@@ -12,9 +12,9 @@
 // — cbuffer/npoint/pose/rgeo are never excluded from the parity headline.
 //
 // "Exposed symbol set" = every MEOS C function the CGO layer references
-// (C.<symbol>( ) in the hand-written root package AND the IDL-driven
-// generated surface under functions (emitted by tools/codegen.py
-// from tools/meos-idl.json — the MEOS-API parser's JSON output). The
+// (C.<symbol>( ) in the IDL-driven generated surface under functions
+// (emitted by tools/codegen.py from tools/meos-idl.json — the MEOS-API
+// parser's JSON output), which the object layer under types calls. The
 // operators' own backing functions, reused by construction, never
 // reimplemented.
 //
@@ -99,11 +99,10 @@ func scanDir(t *testing.T, dir string, syms map[string]bool) int {
 	return files
 }
 
-// exposedSymbols = hand-written root *.go ∪ IDL-driven functions/*.go.
+// exposedSymbols = IDL-driven functions/*.go, read by #scanDir.
 func exposedSymbols(t *testing.T, repo string) map[string]bool {
 	t.Helper()
 	syms := map[string]bool{}
-	scanDir(t, repo, syms)
 	scanDir(t, filepath.Join(repo, "functions"), syms)
 	if len(syms) == 0 {
 		t.Fatal("no CGO symbols found — repo layout changed?")
