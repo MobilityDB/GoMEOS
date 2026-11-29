@@ -116,7 +116,6 @@ func AddFloat4Float4(num1 float32, num2 float32) (_r0 float32, _err error) {
 	return float32(_cret), nil
 }
 
-
 // AddFloat4Float8 wraps MEOS C function add_float4_float8.
 func AddFloat4Float8(num1 float32, num2 float64) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -126,7 +125,6 @@ func AddFloat4Float8(num1 float32, num2 float64) (_r0 float64, _err error) {
 	}
 	return float64(_cret), nil
 }
-
 
 // AddFloat8Float4 wraps MEOS C function add_float8_float4.
 func AddFloat8Float4(num1 float64, num2 float32) (_r0 float64, _err error) {
@@ -138,7 +136,6 @@ func AddFloat8Float4(num1 float64, num2 float32) (_r0 float64, _err error) {
 	return float64(_cret), nil
 }
 
-
 // AddFloat8Float8 wraps MEOS C function add_float8_float8.
 func AddFloat8Float8(num1 float64, num2 float64) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -148,7 +145,6 @@ func AddFloat8Float8(num1 float64, num2 float64) (_r0 float64, _err error) {
 	}
 	return float64(_cret), nil
 }
-
 
 // DivFloat4Float4 wraps MEOS C function div_float4_float4.
 func DivFloat4Float4(num1 float32, num2 float32) (_r0 float32, _err error) {
@@ -160,7 +156,6 @@ func DivFloat4Float4(num1 float32, num2 float32) (_r0 float32, _err error) {
 	return float32(_cret), nil
 }
 
-
 // DivFloat4Float8 wraps MEOS C function div_float4_float8.
 func DivFloat4Float8(num1 float32, num2 float64) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -170,7 +165,6 @@ func DivFloat4Float8(num1 float32, num2 float64) (_r0 float64, _err error) {
 	}
 	return float64(_cret), nil
 }
-
 
 // DivFloat8Float4 wraps MEOS C function div_float8_float4.
 func DivFloat8Float4(num1 float64, num2 float32) (_r0 float64, _err error) {
@@ -182,7 +176,6 @@ func DivFloat8Float4(num1 float64, num2 float32) (_r0 float64, _err error) {
 	return float64(_cret), nil
 }
 
-
 // DivFloat8Float8 wraps MEOS C function div_float8_float8.
 func DivFloat8Float8(num1 float64, num2 float64) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -192,7 +185,6 @@ func DivFloat8Float8(num1 float64, num2 float64) (_r0 float64, _err error) {
 	}
 	return float64(_cret), nil
 }
-
 
 // EqFloat4Float4 wraps MEOS C function eq_float4_float4.
 func EqFloat4Float4(num1 float32, num2 float32) (_r0 bool, _err error) {
@@ -204,7 +196,6 @@ func EqFloat4Float4(num1 float32, num2 float32) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // EqFloat4Float8 wraps MEOS C function eq_float4_float8.
 func EqFloat4Float8(num1 float32, num2 float64) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -214,7 +205,6 @@ func EqFloat4Float8(num1 float32, num2 float64) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // EqFloat8Float4 wraps MEOS C function eq_float8_float4.
 func EqFloat8Float4(num1 float64, num2 float32) (_r0 bool, _err error) {
@@ -226,7 +216,6 @@ func EqFloat8Float4(num1 float64, num2 float32) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // EqFloat8Float8 wraps MEOS C function eq_float8_float8.
 func EqFloat8Float8(num1 float64, num2 float64) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -236,7 +225,6 @@ func EqFloat8Float8(num1 float64, num2 float64) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // Float4Abs wraps MEOS C function float4_abs.
 func Float4Abs(num float32) (_r0 float32, _err error) {
@@ -248,7 +236,6 @@ func Float4Abs(num float32) (_r0 float32, _err error) {
 	return float32(_cret), nil
 }
 
-
 // Float4Cmp wraps MEOS C function float4_cmp.
 func Float4Cmp(num1 float32, num2 float32) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -258,7 +245,6 @@ func Float4Cmp(num1 float32, num2 float32) (_r0 int, _err error) {
 	}
 	return int(_cret), nil
 }
-
 
 // Float4Hash wraps MEOS C function float4_hash.
 func Float4Hash(num float32) (_r0 uint32, _err error) {
@@ -270,7 +256,6 @@ func Float4Hash(num float32) (_r0 uint32, _err error) {
 	return uint32(_cret), nil
 }
 
-
 // Float4HashExtended wraps MEOS C function float4_hash_extended.
 func Float4HashExtended(num float32, seed uint64) (_r0 uint64, _err error) {
 	C.meos_errno_reset()
@@ -280,7 +265,6 @@ func Float4HashExtended(num float32, seed uint64) (_r0 uint64, _err error) {
 	}
 	return uint64(_cret), nil
 }
-
 
 // Float4In wraps MEOS C function float4_in.
 func Float4In(num string) (_r0 float32, _err error) {
@@ -294,7 +278,6 @@ func Float4In(num string) (_r0 float32, _err error) {
 	return float32(_cret), nil
 }
 
-
 // Float4Larger wraps MEOS C function float4_larger.
 func Float4Larger(num1 float32, num2 float32) (_r0 float32, _err error) {
 	C.meos_errno_reset()
@@ -304,7 +287,6 @@ func Float4Larger(num1 float32, num2 float32) (_r0 float32, _err error) {
 	}
 	return float32(_cret), nil
 }
-
 
 // Float4Out wraps MEOS C function float4_out.
 func Float4Out(num float32) (_r0 string, _err error) {
@@ -317,7 +299,6 @@ func Float4Out(num float32) (_r0 string, _err error) {
 	return C.GoString(_cret), nil
 }
 
-
 // Float4Smaller wraps MEOS C function float4_smaller.
 func Float4Smaller(num1 float32, num2 float32) (_r0 float32, _err error) {
 	C.meos_errno_reset()
@@ -327,7 +308,6 @@ func Float4Smaller(num1 float32, num2 float32) (_r0 float32, _err error) {
 	}
 	return float32(_cret), nil
 }
-
 
 // Float4ToFloat8 wraps MEOS C function float4_to_float8.
 func Float4ToFloat8(num float32) (_r0 float64, _err error) {
@@ -339,7 +319,6 @@ func Float4ToFloat8(num float32) (_r0 float64, _err error) {
 	return float64(_cret), nil
 }
 
-
 // Float4ToInt16 wraps MEOS C function float4_to_int16.
 func Float4ToInt16(num float32) (_r0 int16, _err error) {
 	C.meos_errno_reset()
@@ -349,7 +328,6 @@ func Float4ToInt16(num float32) (_r0 int16, _err error) {
 	}
 	return int16(_cret), nil
 }
-
 
 // Float4ToInt32 wraps MEOS C function float4_to_int32.
 func Float4ToInt32(num float32) (_r0 int32, _err error) {
@@ -361,7 +339,6 @@ func Float4ToInt32(num float32) (_r0 int32, _err error) {
 	return int32(_cret), nil
 }
 
-
 // Float4Um wraps MEOS C function float4_um.
 func Float4Um(num float32) (_r0 float32, _err error) {
 	C.meos_errno_reset()
@@ -371,7 +348,6 @@ func Float4Um(num float32) (_r0 float32, _err error) {
 	}
 	return float32(_cret), nil
 }
-
 
 // Float4Up wraps MEOS C function float4_up.
 func Float4Up(num float32) (_r0 float32, _err error) {
@@ -383,7 +359,6 @@ func Float4Up(num float32) (_r0 float32, _err error) {
 	return float32(_cret), nil
 }
 
-
 // Float8Abs wraps MEOS C function float8_abs.
 func Float8Abs(num float64) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -393,7 +368,6 @@ func Float8Abs(num float64) (_r0 float64, _err error) {
 	}
 	return float64(_cret), nil
 }
-
 
 // Float8Acos wraps MEOS C function float8_acos.
 func Float8Acos(num float64) (_r0 float64, _err error) {
@@ -405,7 +379,6 @@ func Float8Acos(num float64) (_r0 float64, _err error) {
 	return float64(_cret), nil
 }
 
-
 // Float8Acosd wraps MEOS C function float8_acosd.
 func Float8Acosd(num float64) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -415,7 +388,6 @@ func Float8Acosd(num float64) (_r0 float64, _err error) {
 	}
 	return float64(_cret), nil
 }
-
 
 // Float8Acosh wraps MEOS C function float8_acosh.
 func Float8Acosh(num float64) (_r0 float64, _err error) {
@@ -427,7 +399,6 @@ func Float8Acosh(num float64) (_r0 float64, _err error) {
 	return float64(_cret), nil
 }
 
-
 // Float8Asin wraps MEOS C function float8_asin.
 func Float8Asin(num float64) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -437,7 +408,6 @@ func Float8Asin(num float64) (_r0 float64, _err error) {
 	}
 	return float64(_cret), nil
 }
-
 
 // Float8Asind wraps MEOS C function float8_asind.
 func Float8Asind(num float64) (_r0 float64, _err error) {
@@ -449,7 +419,6 @@ func Float8Asind(num float64) (_r0 float64, _err error) {
 	return float64(_cret), nil
 }
 
-
 // Float8Asinh wraps MEOS C function float8_asinh.
 func Float8Asinh(num float64) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -459,7 +428,6 @@ func Float8Asinh(num float64) (_r0 float64, _err error) {
 	}
 	return float64(_cret), nil
 }
-
 
 // Float8Atan wraps MEOS C function float8_atan.
 func Float8Atan(num float64) (_r0 float64, _err error) {
@@ -471,7 +439,6 @@ func Float8Atan(num float64) (_r0 float64, _err error) {
 	return float64(_cret), nil
 }
 
-
 // Float8Atan2 wraps MEOS C function float8_atan2.
 func Float8Atan2(num1 float64, num2 float64) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -481,7 +448,6 @@ func Float8Atan2(num1 float64, num2 float64) (_r0 float64, _err error) {
 	}
 	return float64(_cret), nil
 }
-
 
 // Float8Atan2d wraps MEOS C function float8_atan2d.
 func Float8Atan2d(num1 float64, num2 float64) (_r0 float64, _err error) {
@@ -493,7 +459,6 @@ func Float8Atan2d(num1 float64, num2 float64) (_r0 float64, _err error) {
 	return float64(_cret), nil
 }
 
-
 // Float8Atand wraps MEOS C function float8_atand.
 func Float8Atand(num float64) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -503,7 +468,6 @@ func Float8Atand(num float64) (_r0 float64, _err error) {
 	}
 	return float64(_cret), nil
 }
-
 
 // Float8Atanh wraps MEOS C function float8_atanh.
 func Float8Atanh(num float64) (_r0 float64, _err error) {
@@ -515,7 +479,6 @@ func Float8Atanh(num float64) (_r0 float64, _err error) {
 	return float64(_cret), nil
 }
 
-
 // Float8Cbrt wraps MEOS C function float8_cbrt.
 func Float8Cbrt(num float64) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -525,7 +488,6 @@ func Float8Cbrt(num float64) (_r0 float64, _err error) {
 	}
 	return float64(_cret), nil
 }
-
 
 // Float8Ceil wraps MEOS C function float8_ceil.
 func Float8Ceil(num float64) (_r0 float64, _err error) {
@@ -537,7 +499,6 @@ func Float8Ceil(num float64) (_r0 float64, _err error) {
 	return float64(_cret), nil
 }
 
-
 // Float8Cmp wraps MEOS C function float8_cmp.
 func Float8Cmp(num1 float64, num2 float64) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -547,7 +508,6 @@ func Float8Cmp(num1 float64, num2 float64) (_r0 int, _err error) {
 	}
 	return int(_cret), nil
 }
-
 
 // Float8Cos wraps MEOS C function float8_cos.
 func Float8Cos(num float64) (_r0 float64, _err error) {
@@ -559,7 +519,6 @@ func Float8Cos(num float64) (_r0 float64, _err error) {
 	return float64(_cret), nil
 }
 
-
 // Float8Cosd wraps MEOS C function float8_cosd.
 func Float8Cosd(num float64) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -569,7 +528,6 @@ func Float8Cosd(num float64) (_r0 float64, _err error) {
 	}
 	return float64(_cret), nil
 }
-
 
 // Float8Cosh wraps MEOS C function float8_cosh.
 func Float8Cosh(num float64) (_r0 float64, _err error) {
@@ -581,7 +539,6 @@ func Float8Cosh(num float64) (_r0 float64, _err error) {
 	return float64(_cret), nil
 }
 
-
 // Float8Cot wraps MEOS C function float8_cot.
 func Float8Cot(num float64) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -591,7 +548,6 @@ func Float8Cot(num float64) (_r0 float64, _err error) {
 	}
 	return float64(_cret), nil
 }
-
 
 // Float8Cotd wraps MEOS C function float8_cotd.
 func Float8Cotd(num float64) (_r0 float64, _err error) {
@@ -603,7 +559,6 @@ func Float8Cotd(num float64) (_r0 float64, _err error) {
 	return float64(_cret), nil
 }
 
-
 // Float8Degrees wraps MEOS C function float8_degrees.
 func Float8Degrees(num float64) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -613,7 +568,6 @@ func Float8Degrees(num float64) (_r0 float64, _err error) {
 	}
 	return float64(_cret), nil
 }
-
 
 // Float8Exp wraps MEOS C function float8_exp.
 func Float8Exp(num float64) (_r0 float64, _err error) {
@@ -625,7 +579,6 @@ func Float8Exp(num float64) (_r0 float64, _err error) {
 	return float64(_cret), nil
 }
 
-
 // Float8Floor wraps MEOS C function float8_floor.
 func Float8Floor(num float64) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -635,7 +588,6 @@ func Float8Floor(num float64) (_r0 float64, _err error) {
 	}
 	return float64(_cret), nil
 }
-
 
 // Float8Gamma wraps MEOS C function float8_gamma.
 func Float8Gamma(num float64) (_r0 float64, _err error) {
@@ -647,7 +599,6 @@ func Float8Gamma(num float64) (_r0 float64, _err error) {
 	return float64(_cret), nil
 }
 
-
 // Float8Hash wraps MEOS C function float8_hash.
 func Float8Hash(num float64) (_r0 uint32, _err error) {
 	C.meos_errno_reset()
@@ -658,7 +609,6 @@ func Float8Hash(num float64) (_r0 uint32, _err error) {
 	return uint32(_cret), nil
 }
 
-
 // Float8HashExtended wraps MEOS C function float8_hash_extended.
 func Float8HashExtended(num float64, seed uint64) (_r0 uint64, _err error) {
 	C.meos_errno_reset()
@@ -668,7 +618,6 @@ func Float8HashExtended(num float64, seed uint64) (_r0 uint64, _err error) {
 	}
 	return uint64(_cret), nil
 }
-
 
 // Float8In wraps MEOS C function float8_in.
 func Float8In(str string) (_r0 float64, _err error) {
@@ -682,7 +631,6 @@ func Float8In(str string) (_r0 float64, _err error) {
 	return float64(_cret), nil
 }
 
-
 // Float8Larger wraps MEOS C function float8_larger.
 func Float8Larger(num1 float64, num2 float64) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -692,7 +640,6 @@ func Float8Larger(num1 float64, num2 float64) (_r0 float64, _err error) {
 	}
 	return float64(_cret), nil
 }
-
 
 // Float8Lgamma wraps MEOS C function float8_lgamma.
 func Float8Lgamma(num float64) (_r0 float64, _err error) {
@@ -704,7 +651,6 @@ func Float8Lgamma(num float64) (_r0 float64, _err error) {
 	return float64(_cret), nil
 }
 
-
 // Float8Ln wraps MEOS C function float8_ln.
 func Float8Ln(num float64) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -714,7 +660,6 @@ func Float8Ln(num float64) (_r0 float64, _err error) {
 	}
 	return float64(_cret), nil
 }
-
 
 // Float8Log10 wraps MEOS C function float8_log10.
 func Float8Log10(num float64) (_r0 float64, _err error) {
@@ -726,7 +671,6 @@ func Float8Log10(num float64) (_r0 float64, _err error) {
 	return float64(_cret), nil
 }
 
-
 // Float8Pi wraps MEOS C function float8_pi.
 func Float8Pi() (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -736,7 +680,6 @@ func Float8Pi() (_r0 float64, _err error) {
 	}
 	return float64(_cret), nil
 }
-
 
 // Float8Pow wraps MEOS C function float8_pow.
 func Float8Pow(num1 float64, num2 float64) (_r0 float64, _err error) {
@@ -748,7 +691,6 @@ func Float8Pow(num1 float64, num2 float64) (_r0 float64, _err error) {
 	return float64(_cret), nil
 }
 
-
 // Float8Radians wraps MEOS C function float8_radians.
 func Float8Radians(num float64) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -758,7 +700,6 @@ func Float8Radians(num float64) (_r0 float64, _err error) {
 	}
 	return float64(_cret), nil
 }
-
 
 // Float8Rint wraps MEOS C function float8_rint.
 func Float8Rint(num float64) (_r0 float64, _err error) {
@@ -770,7 +711,6 @@ func Float8Rint(num float64) (_r0 float64, _err error) {
 	return float64(_cret), nil
 }
 
-
 // Float8Round wraps MEOS C function float8_round.
 func Float8Round(num float64, maxdd int) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -780,7 +720,6 @@ func Float8Round(num float64, maxdd int) (_r0 float64, _err error) {
 	}
 	return float64(_cret), nil
 }
-
 
 // Float8Sign wraps MEOS C function float8_sign.
 func Float8Sign(num float64) (_r0 float64, _err error) {
@@ -792,7 +731,6 @@ func Float8Sign(num float64) (_r0 float64, _err error) {
 	return float64(_cret), nil
 }
 
-
 // Float8Sin wraps MEOS C function float8_sin.
 func Float8Sin(num float64) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -802,7 +740,6 @@ func Float8Sin(num float64) (_r0 float64, _err error) {
 	}
 	return float64(_cret), nil
 }
-
 
 // Float8Sind wraps MEOS C function float8_sind.
 func Float8Sind(num float64) (_r0 float64, _err error) {
@@ -814,7 +751,6 @@ func Float8Sind(num float64) (_r0 float64, _err error) {
 	return float64(_cret), nil
 }
 
-
 // Float8Sinh wraps MEOS C function float8_sinh.
 func Float8Sinh(num float64) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -824,7 +760,6 @@ func Float8Sinh(num float64) (_r0 float64, _err error) {
 	}
 	return float64(_cret), nil
 }
-
 
 // Float8Smaller wraps MEOS C function float8_smaller.
 func Float8Smaller(num1 float64, num2 float64) (_r0 float64, _err error) {
@@ -836,7 +771,6 @@ func Float8Smaller(num1 float64, num2 float64) (_r0 float64, _err error) {
 	return float64(_cret), nil
 }
 
-
 // Float8Sqrt wraps MEOS C function float8_sqrt.
 func Float8Sqrt(num float64) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -846,7 +780,6 @@ func Float8Sqrt(num float64) (_r0 float64, _err error) {
 	}
 	return float64(_cret), nil
 }
-
 
 // Float8Tan wraps MEOS C function float8_tan.
 func Float8Tan(num float64) (_r0 float64, _err error) {
@@ -858,7 +791,6 @@ func Float8Tan(num float64) (_r0 float64, _err error) {
 	return float64(_cret), nil
 }
 
-
 // Float8Tand wraps MEOS C function float8_tand.
 func Float8Tand(num float64) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -868,7 +800,6 @@ func Float8Tand(num float64) (_r0 float64, _err error) {
 	}
 	return float64(_cret), nil
 }
-
 
 // Float8Tanh wraps MEOS C function float8_tanh.
 func Float8Tanh(num float64) (_r0 float64, _err error) {
@@ -880,7 +811,6 @@ func Float8Tanh(num float64) (_r0 float64, _err error) {
 	return float64(_cret), nil
 }
 
-
 // Float8ToFloat4 wraps MEOS C function float8_to_float4.
 func Float8ToFloat4(num float64) (_r0 float32, _err error) {
 	C.meos_errno_reset()
@@ -890,7 +820,6 @@ func Float8ToFloat4(num float64) (_r0 float32, _err error) {
 	}
 	return float32(_cret), nil
 }
-
 
 // Float8ToInt16 wraps MEOS C function float8_to_int16.
 func Float8ToInt16(num float64) (_r0 int16, _err error) {
@@ -902,7 +831,6 @@ func Float8ToInt16(num float64) (_r0 int16, _err error) {
 	return int16(_cret), nil
 }
 
-
 // Float8ToInt32 wraps MEOS C function float8_to_int32.
 func Float8ToInt32(num float64) (_r0 int32, _err error) {
 	C.meos_errno_reset()
@@ -912,7 +840,6 @@ func Float8ToInt32(num float64) (_r0 int32, _err error) {
 	}
 	return int32(_cret), nil
 }
-
 
 // Float8Trunc wraps MEOS C function float8_trunc.
 func Float8Trunc(num float64) (_r0 float64, _err error) {
@@ -924,7 +851,6 @@ func Float8Trunc(num float64) (_r0 float64, _err error) {
 	return float64(_cret), nil
 }
 
-
 // Float8Um wraps MEOS C function float8_um.
 func Float8Um(num float64) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -934,7 +860,6 @@ func Float8Um(num float64) (_r0 float64, _err error) {
 	}
 	return float64(_cret), nil
 }
-
 
 // Float8Up wraps MEOS C function float8_up.
 func Float8Up(num float64) (_r0 float64, _err error) {
@@ -946,7 +871,6 @@ func Float8Up(num float64) (_r0 float64, _err error) {
 	return float64(_cret), nil
 }
 
-
 // Float8WidthBucket wraps MEOS C function float8_width_bucket.
 func Float8WidthBucket(num float64, bound1 float64, bound2 float64, count int32) (_r0 int32, _err error) {
 	C.meos_errno_reset()
@@ -956,7 +880,6 @@ func Float8WidthBucket(num float64, bound1 float64, bound2 float64, count int32)
 	}
 	return int32(_cret), nil
 }
-
 
 // GeFloat4Float4 wraps MEOS C function ge_float4_float4.
 func GeFloat4Float4(num1 float32, num2 float32) (_r0 bool, _err error) {
@@ -968,7 +891,6 @@ func GeFloat4Float4(num1 float32, num2 float32) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // GeFloat4Float8 wraps MEOS C function ge_float4_float8.
 func GeFloat4Float8(num1 float32, num2 float64) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -978,7 +900,6 @@ func GeFloat4Float8(num1 float32, num2 float64) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // GeFloat8Float4 wraps MEOS C function ge_float8_float4.
 func GeFloat8Float4(num1 float64, num2 float32) (_r0 bool, _err error) {
@@ -990,7 +911,6 @@ func GeFloat8Float4(num1 float64, num2 float32) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // GeFloat8Float8 wraps MEOS C function ge_float8_float8.
 func GeFloat8Float8(num1 float64, num2 float64) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -1000,7 +920,6 @@ func GeFloat8Float8(num1 float64, num2 float64) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // GtFloat4Float4 wraps MEOS C function gt_float4_float4.
 func GtFloat4Float4(num1 float32, num2 float32) (_r0 bool, _err error) {
@@ -1012,7 +931,6 @@ func GtFloat4Float4(num1 float32, num2 float32) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // GtFloat4Float8 wraps MEOS C function gt_float4_float8.
 func GtFloat4Float8(num1 float32, num2 float64) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -1022,7 +940,6 @@ func GtFloat4Float8(num1 float32, num2 float64) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // GtFloat8Float4 wraps MEOS C function gt_float8_float4.
 func GtFloat8Float4(num1 float64, num2 float32) (_r0 bool, _err error) {
@@ -1034,7 +951,6 @@ func GtFloat8Float4(num1 float64, num2 float32) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // GtFloat8Float8 wraps MEOS C function gt_float8_float8.
 func GtFloat8Float8(num1 float64, num2 float64) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -1044,7 +960,6 @@ func GtFloat8Float8(num1 float64, num2 float64) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // Int16ToFloat4 wraps MEOS C function int16_to_float4.
 func Int16ToFloat4(num int16) (_r0 float32, _err error) {
@@ -1056,7 +971,6 @@ func Int16ToFloat4(num int16) (_r0 float32, _err error) {
 	return float32(_cret), nil
 }
 
-
 // Int16ToFloat8 wraps MEOS C function int16_to_float8.
 func Int16ToFloat8(num int16) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -1066,7 +980,6 @@ func Int16ToFloat8(num int16) (_r0 float64, _err error) {
 	}
 	return float64(_cret), nil
 }
-
 
 // Int32ToFloat4 wraps MEOS C function int32_to_float4.
 func Int32ToFloat4(num int32) (_r0 float32, _err error) {
@@ -1078,7 +991,6 @@ func Int32ToFloat4(num int32) (_r0 float32, _err error) {
 	return float32(_cret), nil
 }
 
-
 // Int32ToFloat8 wraps MEOS C function int32_to_float8.
 func Int32ToFloat8(num int32) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -1088,7 +1000,6 @@ func Int32ToFloat8(num int32) (_r0 float64, _err error) {
 	}
 	return float64(_cret), nil
 }
-
 
 // LeFloat4Float4 wraps MEOS C function le_float4_float4.
 func LeFloat4Float4(num1 float32, num2 float32) (_r0 bool, _err error) {
@@ -1100,7 +1011,6 @@ func LeFloat4Float4(num1 float32, num2 float32) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // LeFloat4Float8 wraps MEOS C function le_float4_float8.
 func LeFloat4Float8(num1 float32, num2 float64) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -1110,7 +1020,6 @@ func LeFloat4Float8(num1 float32, num2 float64) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // LeFloat8Float4 wraps MEOS C function le_float8_float4.
 func LeFloat8Float4(num1 float64, num2 float32) (_r0 bool, _err error) {
@@ -1122,7 +1031,6 @@ func LeFloat8Float4(num1 float64, num2 float32) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // LeFloat8Float8 wraps MEOS C function le_float8_float8.
 func LeFloat8Float8(num1 float64, num2 float64) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -1132,7 +1040,6 @@ func LeFloat8Float8(num1 float64, num2 float64) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // LtFloat4Float4 wraps MEOS C function lt_float4_float4.
 func LtFloat4Float4(num1 float32, num2 float32) (_r0 bool, _err error) {
@@ -1144,7 +1051,6 @@ func LtFloat4Float4(num1 float32, num2 float32) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // LtFloat4Float8 wraps MEOS C function lt_float4_float8.
 func LtFloat4Float8(num1 float32, num2 float64) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -1154,7 +1060,6 @@ func LtFloat4Float8(num1 float32, num2 float64) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // LtFloat8Float4 wraps MEOS C function lt_float8_float4.
 func LtFloat8Float4(num1 float64, num2 float32) (_r0 bool, _err error) {
@@ -1166,7 +1071,6 @@ func LtFloat8Float4(num1 float64, num2 float32) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // LtFloat8Float8 wraps MEOS C function lt_float8_float8.
 func LtFloat8Float8(num1 float64, num2 float64) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -1176,7 +1080,6 @@ func LtFloat8Float8(num1 float64, num2 float64) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // MinusFloat4Float4 wraps MEOS C function minus_float4_float4.
 func MinusFloat4Float4(num1 float32, num2 float32) (_r0 float32, _err error) {
@@ -1188,7 +1091,6 @@ func MinusFloat4Float4(num1 float32, num2 float32) (_r0 float32, _err error) {
 	return float32(_cret), nil
 }
 
-
 // MinusFloat4Float8 wraps MEOS C function minus_float4_float8.
 func MinusFloat4Float8(num1 float32, num2 float64) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -1198,7 +1100,6 @@ func MinusFloat4Float8(num1 float32, num2 float64) (_r0 float64, _err error) {
 	}
 	return float64(_cret), nil
 }
-
 
 // MinusFloat8Float4 wraps MEOS C function minus_float8_float4.
 func MinusFloat8Float4(num1 float64, num2 float32) (_r0 float64, _err error) {
@@ -1210,7 +1111,6 @@ func MinusFloat8Float4(num1 float64, num2 float32) (_r0 float64, _err error) {
 	return float64(_cret), nil
 }
 
-
 // MinusFloat8Float8 wraps MEOS C function minus_float8_float8.
 func MinusFloat8Float8(num1 float64, num2 float64) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -1220,7 +1120,6 @@ func MinusFloat8Float8(num1 float64, num2 float64) (_r0 float64, _err error) {
 	}
 	return float64(_cret), nil
 }
-
 
 // MulFloat4Float4 wraps MEOS C function mul_float4_float4.
 func MulFloat4Float4(num1 float32, num2 float32) (_r0 float32, _err error) {
@@ -1232,7 +1131,6 @@ func MulFloat4Float4(num1 float32, num2 float32) (_r0 float32, _err error) {
 	return float32(_cret), nil
 }
 
-
 // MulFloat4Float8 wraps MEOS C function mul_float4_float8.
 func MulFloat4Float8(num1 float32, num2 float64) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -1242,7 +1140,6 @@ func MulFloat4Float8(num1 float32, num2 float64) (_r0 float64, _err error) {
 	}
 	return float64(_cret), nil
 }
-
 
 // MulFloat8Float4 wraps MEOS C function mul_float8_float4.
 func MulFloat8Float4(num1 float64, num2 float32) (_r0 float64, _err error) {
@@ -1254,7 +1151,6 @@ func MulFloat8Float4(num1 float64, num2 float32) (_r0 float64, _err error) {
 	return float64(_cret), nil
 }
 
-
 // MulFloat8Float8 wraps MEOS C function mul_float8_float8.
 func MulFloat8Float8(num1 float64, num2 float64) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -1264,7 +1160,6 @@ func MulFloat8Float8(num1 float64, num2 float64) (_r0 float64, _err error) {
 	}
 	return float64(_cret), nil
 }
-
 
 // NeFloat4Float4 wraps MEOS C function ne_float4_float4.
 func NeFloat4Float4(num1 float32, num2 float32) (_r0 bool, _err error) {
@@ -1276,7 +1171,6 @@ func NeFloat4Float4(num1 float32, num2 float32) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // NeFloat4Float8 wraps MEOS C function ne_float4_float8.
 func NeFloat4Float8(num1 float32, num2 float64) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -1286,7 +1180,6 @@ func NeFloat4Float8(num1 float32, num2 float64) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // NeFloat8Float4 wraps MEOS C function ne_float8_float4.
 func NeFloat8Float4(num1 float64, num2 float32) (_r0 bool, _err error) {
@@ -1298,7 +1191,6 @@ func NeFloat8Float4(num1 float64, num2 float32) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // NeFloat8Float8 wraps MEOS C function ne_float8_float8.
 func NeFloat8Float8(num1 float64, num2 float64) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -1308,4 +1200,3 @@ func NeFloat8Float8(num1 float64, num2 float64) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-

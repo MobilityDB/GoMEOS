@@ -464,11 +464,14 @@ def emit_types(idl: dict, corpus: str, include_block: str) -> str:
         go_name = go_type.lstrip("*")
         if go_name in seen or not referenced(go_name):
             continue
+        # A blank line on each side of a type, the first under the section's comment, as
+        # gofmt separates a type from the methods around it.
+        out.append(("\n" if seen else "") + f"type {go_name} struct{{ _inner *C.{c_name} }}\n")
         seen.add(go_name)
-        out.append(f"type {go_name} struct {{ _inner *C.{c_name} }}")
+        # Each method in the form gofmt writes it, a statement to a line.
         out.append(
-            f"func (x *{go_name}) Inner() *C.{c_name} {{ "
-            f"if x == nil {{ return nil }}; return x._inner }}"
+            f"func (x *{go_name}) Inner() *C.{c_name} {{\n"
+            f"\tif x == nil {{\n\t\treturn nil\n\t}}\n\treturn x._inner\n}}"
         )
         # A cgo type belongs to the package that declares it, so this package's
         # `*C.{c_name}` and a caller's own `*C.{c_name}` are DIFFERENT Go types
@@ -478,28 +481,34 @@ def emit_types(idl: dict, corpus: str, include_block: str) -> str:
         # handle yields a nil pointer and a nil pointer yields a nil handle, so
         # a MEOS entry answering NULL cannot become a dereference here.
         out.append(
-            f"func (x *{go_name}) Pointer() unsafe.Pointer {{ "
-            f"if x == nil {{ return nil }}; return unsafe.Pointer(x._inner) }}"
+            f"func (x *{go_name}) Pointer() unsafe.Pointer {{\n"
+            f"\tif x == nil {{\n\t\treturn nil\n\t}}\n\treturn unsafe.Pointer(x._inner)\n}}"
         )
         out.append(
-            f"func {go_name}FromPointer(p unsafe.Pointer) *{go_name} {{ "
-            f"if p == nil {{ return nil }}; "
-            f"return &{go_name}{{_inner: (*C.{c_name})(p)}} }}"
+            f"func {go_name}FromPointer(p unsafe.Pointer) *{go_name} {{\n"
+            f"\tif p == nil {{\n\t\treturn nil\n\t}}\n"
+            f"\treturn &{go_name}{{_inner: (*C.{c_name})(p)}}\n}}"
         )
 
     # -- enums: Go type aliased to the C enum + a numeric const block --------
     out.append("\n// -------------------- enums --------------------")
+    first_enum = True
     for e in idl.get("enums", []):
         c_name = e["name"]
         go_name = ENUM_GO_NAME.get(c_name, _go_name(c_name))
         if not referenced(go_name):
             continue
-        out.append(f"type {go_name} C.{c_name}")
+        # As gofmt writes them: a blank line between two declarations, the first under
+        # the section's comment, and the constants' names padded to one column.
+        out.append(("" if first_enum else "\n") + f"type {go_name} C.{c_name}")
+        first_enum = False
         values = e.get("values", [])
         if values:
-            out.append("const (")
-            for v in values:
-                out.append(f"\t{go_name}_{v['name']} {go_name} = {int(v['value'])}")
+            names = [f"{go_name}_{v['name']}" for v in values]
+            width = max(len(n) for n in names)
+            out.append("\nconst (")
+            for n, v in zip(names, values):
+                out.append(f"\t{n.ljust(width)} {go_name} = {int(v['value'])}")
             out.append(")")
 
     # -- the names a slot's typedef gives a width, each an alias of it -----
@@ -1521,9 +1530,11 @@ def generate(idl_path: Path, out_dir: Path) -> dict:
         stats["datum"] += local_datum
 
         out_file = out_dir / f"meos_{header.replace('.h', '')}.go"
-        funcs_code = "\n\n".join(e.code for e in emitted_funcs)
+        # One blank line between two wrappers and none after the last, as gofmt writes a
+        # file: each wrapper ends its own line.
+        funcs_code = "\n".join(e.code.rstrip("\n") + "\n" for e in emitted_funcs)
         corpus_parts.append(funcs_code)
-        pending[out_file] = preamble + funcs_code + "\n"
+        pending[out_file] = preamble + funcs_code
 
     if UNMAPPED:
         raise SystemExit(

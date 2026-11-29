@@ -118,7 +118,6 @@ func QuadbinAsHexwkb(cell Quadbin, variant uint8) (_r0 string, _err error) {
 	return takeString(_cret, _size), nil
 }
 
-
 // QuadbinAsWKB wraps MEOS C function quadbin_as_wkb.
 func QuadbinAsWKB(cell Quadbin, variant uint8, size_out unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -128,7 +127,6 @@ func QuadbinAsWKB(cell Quadbin, variant uint8, size_out unsafe.Pointer) (_r0 uns
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // QuadbinFromHexwkb wraps MEOS C function quadbin_from_hexwkb.
 func QuadbinFromHexwkb(hexwkb string) (_r0 Quadbin, _err error) {
@@ -142,7 +140,6 @@ func QuadbinFromHexwkb(hexwkb string) (_r0 Quadbin, _err error) {
 	return Quadbin(_cret), nil
 }
 
-
 // QuadbinFromWKB wraps MEOS C function quadbin_from_wkb.
 func QuadbinFromWKB(wkb unsafe.Pointer, size uint) (_r0 Quadbin, _err error) {
 	C.meos_errno_reset()
@@ -152,7 +149,6 @@ func QuadbinFromWKB(wkb unsafe.Pointer, size uint) (_r0 Quadbin, _err error) {
 	}
 	return Quadbin(_cret), nil
 }
-
 
 // QuadbinIn wraps MEOS C function quadbin_in.
 func QuadbinIn(str string) (_r0 Quadbin, _err error) {
@@ -166,7 +162,6 @@ func QuadbinIn(str string) (_r0 Quadbin, _err error) {
 	return Quadbin(_cret), nil
 }
 
-
 // BigintToQuadbin wraps MEOS C function bigint_to_quadbin.
 func BigintToQuadbin(i int64) (_r0 Quadbin, _err error) {
 	C.meos_errno_reset()
@@ -176,7 +171,6 @@ func BigintToQuadbin(i int64) (_r0 Quadbin, _err error) {
 	}
 	return Quadbin(_cret), nil
 }
-
 
 // QuadbinOut wraps MEOS C function quadbin_out.
 func QuadbinOut(cell Quadbin) (_r0 string, _err error) {
@@ -190,7 +184,6 @@ func QuadbinOut(cell Quadbin) (_r0 string, _err error) {
 	return takeString(_cret, _size), nil
 }
 
-
 // QuadbinEq wraps MEOS C function quadbin_eq.
 func QuadbinEq(a Quadbin, b Quadbin) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -200,7 +193,6 @@ func QuadbinEq(a Quadbin, b Quadbin) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // QuadbinNe wraps MEOS C function quadbin_ne.
 func QuadbinNe(a Quadbin, b Quadbin) (_r0 bool, _err error) {
@@ -212,7 +204,6 @@ func QuadbinNe(a Quadbin, b Quadbin) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // QuadbinLt wraps MEOS C function quadbin_lt.
 func QuadbinLt(a Quadbin, b Quadbin) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -222,7 +213,6 @@ func QuadbinLt(a Quadbin, b Quadbin) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // QuadbinLe wraps MEOS C function quadbin_le.
 func QuadbinLe(a Quadbin, b Quadbin) (_r0 bool, _err error) {
@@ -234,7 +224,6 @@ func QuadbinLe(a Quadbin, b Quadbin) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // QuadbinGt wraps MEOS C function quadbin_gt.
 func QuadbinGt(a Quadbin, b Quadbin) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -244,7 +233,6 @@ func QuadbinGt(a Quadbin, b Quadbin) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // QuadbinGe wraps MEOS C function quadbin_ge.
 func QuadbinGe(a Quadbin, b Quadbin) (_r0 bool, _err error) {
@@ -256,7 +244,6 @@ func QuadbinGe(a Quadbin, b Quadbin) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // QuadbinCmp wraps MEOS C function quadbin_cmp.
 func QuadbinCmp(a Quadbin, b Quadbin) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -266,7 +253,6 @@ func QuadbinCmp(a Quadbin, b Quadbin) (_r0 int, _err error) {
 	}
 	return int(_cret), nil
 }
-
 
 // QuadbinHash wraps MEOS C function quadbin_hash.
 func QuadbinHash(cell Quadbin) (_r0 uint32, _err error) {
@@ -278,7 +264,6 @@ func QuadbinHash(cell Quadbin) (_r0 uint32, _err error) {
 	return uint32(_cret), nil
 }
 
-
 // QuadbinHashExtended wraps MEOS C function quadbin_hash_extended.
 func QuadbinHashExtended(cell Quadbin, seed uint64) (_r0 uint64, _err error) {
 	C.meos_errno_reset()
@@ -288,7 +273,6 @@ func QuadbinHashExtended(cell Quadbin, seed uint64) (_r0 uint64, _err error) {
 	}
 	return uint64(_cret), nil
 }
-
 
 // QuadbinIsValidIndex wraps MEOS C function quadbin_is_valid_index.
 func QuadbinIsValidIndex(index Quadbin) (_r0 bool, _err error) {
@@ -300,7 +284,6 @@ func QuadbinIsValidIndex(index Quadbin) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // QuadbinIsValidCell wraps MEOS C function quadbin_is_valid_cell.
 func QuadbinIsValidCell(cell Quadbin) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -310,7 +293,6 @@ func QuadbinIsValidCell(cell Quadbin) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // QuadbinTileToCell wraps MEOS C function quadbin_tile_to_cell.
 func QuadbinTileToCell(x uint32, y uint32, z uint32) (_r0 Quadbin, _err error) {
@@ -322,7 +304,6 @@ func QuadbinTileToCell(x uint32, y uint32, z uint32) (_r0 Quadbin, _err error) {
 	return Quadbin(_cret), nil
 }
 
-
 // QuadbinCellToTile wraps MEOS C function quadbin_cell_to_tile.
 func QuadbinCellToTile(cell Quadbin, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -332,7 +313,6 @@ func QuadbinCellToTile(cell Quadbin, count unsafe.Pointer) (_r0 unsafe.Pointer, 
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // QuadbinGetResolution wraps MEOS C function quadbin_get_resolution.
 func QuadbinGetResolution(cell Quadbin) (_r0 uint32, _err error) {
@@ -344,7 +324,6 @@ func QuadbinGetResolution(cell Quadbin) (_r0 uint32, _err error) {
 	return uint32(_cret), nil
 }
 
-
 // QuadbinCellToParent wraps MEOS C function quadbin_cell_to_parent.
 func QuadbinCellToParent(cell Quadbin, parent_resolution uint32) (_r0 Quadbin, _err error) {
 	C.meos_errno_reset()
@@ -355,7 +334,6 @@ func QuadbinCellToParent(cell Quadbin, parent_resolution uint32) (_r0 Quadbin, _
 	return Quadbin(_cret), nil
 }
 
-
 // QuadbinCellToChildren wraps MEOS C function quadbin_cell_to_children.
 func QuadbinCellToChildren(cell Quadbin, children_resolution uint32, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -365,7 +343,6 @@ func QuadbinCellToChildren(cell Quadbin, children_resolution uint32, count unsaf
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // QuadbinCellSibling wraps MEOS C function quadbin_cell_sibling.
 func QuadbinCellSibling(cell Quadbin, direction string) (_r0 Quadbin, _err error) {
@@ -379,7 +356,6 @@ func QuadbinCellSibling(cell Quadbin, direction string) (_r0 Quadbin, _err error
 	return Quadbin(_cret), nil
 }
 
-
 // QuadbinKRing wraps MEOS C function quadbin_k_ring.
 func QuadbinKRing(cell Quadbin, k int, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -389,7 +365,6 @@ func QuadbinKRing(cell Quadbin, k int, count unsafe.Pointer) (_r0 unsafe.Pointer
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // QuadbinPointToCell wraps MEOS C function quadbin_point_to_cell.
 func QuadbinPointToCell(longitude float64, latitude float64, resolution uint32) (_r0 Quadbin, _err error) {
@@ -401,7 +376,6 @@ func QuadbinPointToCell(longitude float64, latitude float64, resolution uint32) 
 	return Quadbin(_cret), nil
 }
 
-
 // GeoToQuadbinCell wraps MEOS C function geo_to_quadbin_cell.
 func GeoToQuadbinCell(point *Geom, resolution int32) (_r0 Quadbin, _err error) {
 	C.meos_errno_reset()
@@ -411,7 +385,6 @@ func GeoToQuadbinCell(point *Geom, resolution int32) (_r0 Quadbin, _err error) {
 	}
 	return Quadbin(_cret), nil
 }
-
 
 // GeoToQuadbinSet wraps MEOS C function geo_to_quadbin_set.
 func GeoToQuadbinSet(gs *Geom, resolution int32) (_r0 *Set, _err error) {
@@ -423,7 +396,6 @@ func GeoToQuadbinSet(gs *Geom, resolution int32) (_r0 *Set, _err error) {
 	return &Set{_inner: _cret}, nil
 }
 
-
 // QuadbinCellToGeompoint wraps MEOS C function quadbin_cell_to_geompoint.
 func QuadbinCellToGeompoint(cell Quadbin) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
@@ -433,7 +405,6 @@ func QuadbinCellToGeompoint(cell Quadbin) (_r0 *Geom, _err error) {
 	}
 	return &Geom{_inner: _cret}, nil
 }
-
 
 // QuadbinCellToGeom wraps MEOS C function quadbin_cell_to_geom.
 func QuadbinCellToGeom(cell Quadbin) (_r0 *Geom, _err error) {
@@ -445,7 +416,6 @@ func QuadbinCellToGeom(cell Quadbin) (_r0 *Geom, _err error) {
 	return &Geom{_inner: _cret}, nil
 }
 
-
 // EverEqQuadbinsetTquadbin wraps MEOS C function ever_eq_quadbinset_tquadbin.
 func EverEqQuadbinsetTquadbin(cells *Set, tqb *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -455,7 +425,6 @@ func EverEqQuadbinsetTquadbin(cells *Set, tqb *Temporal) (_r0 int, _err error) {
 	}
 	return int(_cret), nil
 }
-
 
 // EverEqTquadbinQuadbinset wraps MEOS C function ever_eq_tquadbin_quadbinset.
 func EverEqTquadbinQuadbinset(tqb *Temporal, cells *Set) (_r0 int, _err error) {
@@ -467,7 +436,6 @@ func EverEqTquadbinQuadbinset(tqb *Temporal, cells *Set) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
-
 // QuadbinToSTBOX wraps MEOS C function quadbin_to_stbox.
 func QuadbinToSTBOX(cell Quadbin) (_r0 *STBox, _err error) {
 	C.meos_errno_reset()
@@ -477,7 +445,6 @@ func QuadbinToSTBOX(cell Quadbin) (_r0 *STBox, _err error) {
 	}
 	return &STBox{_inner: _cret}, nil
 }
-
 
 // QuadbinTimestamptzToSTBOX wraps MEOS C function quadbin_timestamptz_to_stbox.
 func QuadbinTimestamptzToSTBOX(cell Quadbin, t int64) (_r0 *STBox, _err error) {
@@ -489,7 +456,6 @@ func QuadbinTimestamptzToSTBOX(cell Quadbin, t int64) (_r0 *STBox, _err error) {
 	return &STBox{_inner: _cret}, nil
 }
 
-
 // QuadbinTstzspanToSTBOX wraps MEOS C function quadbin_tstzspan_to_stbox.
 func QuadbinTstzspanToSTBOX(cell Quadbin, s *Span) (_r0 *STBox, _err error) {
 	C.meos_errno_reset()
@@ -500,7 +466,6 @@ func QuadbinTstzspanToSTBOX(cell Quadbin, s *Span) (_r0 *STBox, _err error) {
 	return &STBox{_inner: _cret}, nil
 }
 
-
 // QuadbinCellArea wraps MEOS C function quadbin_cell_area.
 func QuadbinCellArea(cell Quadbin) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -510,7 +475,6 @@ func QuadbinCellArea(cell Quadbin) (_r0 float64, _err error) {
 	}
 	return float64(_cret), nil
 }
-
 
 // QuadbinIndexToString wraps MEOS C function quadbin_index_to_string.
 func QuadbinIndexToString(index Quadbin) (_r0 string, _err error) {
@@ -524,7 +488,6 @@ func QuadbinIndexToString(index Quadbin) (_r0 string, _err error) {
 	return takeString(_cret, _size), nil
 }
 
-
 // QuadbinStringToIndex wraps MEOS C function quadbin_string_to_index.
 func QuadbinStringToIndex(str string) (_r0 Quadbin, _err error) {
 	_c_str := C.CString(str)
@@ -536,7 +499,6 @@ func QuadbinStringToIndex(str string) (_r0 Quadbin, _err error) {
 	}
 	return Quadbin(_cret), nil
 }
-
 
 // QuadbinCellToQuadkey wraps MEOS C function quadbin_cell_to_quadkey.
 func QuadbinCellToQuadkey(cell Quadbin) (_r0 string, _err error) {
@@ -550,7 +512,6 @@ func QuadbinCellToQuadkey(cell Quadbin) (_r0 string, _err error) {
 	return takeString(_cret, _size), nil
 }
 
-
 // QuadbinGridDisk wraps MEOS C function quadbin_grid_disk.
 func QuadbinGridDisk(origin Quadbin, k int) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
@@ -560,7 +521,6 @@ func QuadbinGridDisk(origin Quadbin, k int) (_r0 *Set, _err error) {
 	}
 	return &Set{_inner: _cret}, nil
 }
-
 
 // QuadbinsetGridDisk wraps MEOS C function quadbinset_grid_disk.
 func QuadbinsetGridDisk(cells *Set, k int) (_r0 *Set, _err error) {
@@ -572,7 +532,6 @@ func QuadbinsetGridDisk(cells *Set, k int) (_r0 *Set, _err error) {
 	return &Set{_inner: _cret}, nil
 }
 
-
 // QuadbinCellToChildrenSet wraps MEOS C function quadbin_cell_to_children_set.
 func QuadbinCellToChildrenSet(origin Quadbin, children_resolution int) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
@@ -582,7 +541,6 @@ func QuadbinCellToChildrenSet(origin Quadbin, children_resolution int) (_r0 *Set
 	}
 	return &Set{_inner: _cret}, nil
 }
-
 
 // QuadbinsetCompactCells wraps MEOS C function quadbinset_compact_cells.
 func QuadbinsetCompactCells(cells *Set) (_r0 *Set, _err error) {
@@ -594,7 +552,6 @@ func QuadbinsetCompactCells(cells *Set) (_r0 *Set, _err error) {
 	return &Set{_inner: _cret}, nil
 }
 
-
 // QuadbinsetUncompactCells wraps MEOS C function quadbinset_uncompact_cells.
 func QuadbinsetUncompactCells(cells *Set, resolution int) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
@@ -604,7 +561,6 @@ func QuadbinsetUncompactCells(cells *Set, resolution int) (_r0 *Set, _err error)
 	}
 	return &Set{_inner: _cret}, nil
 }
-
 
 // QuadbinCellToCover wraps MEOS C function quadbin_cell_to_cover.
 func QuadbinCellToCover(cell Quadbin, resolution int) (_r0 *Set, _err error) {
@@ -616,7 +572,6 @@ func QuadbinCellToCover(cell Quadbin, resolution int) (_r0 *Set, _err error) {
 	return &Set{_inner: _cret}, nil
 }
 
-
 // QuadbinsetCoverCells wraps MEOS C function quadbinset_cover_cells.
 func QuadbinsetCoverCells(cells *Set, resolution int) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
@@ -626,7 +581,6 @@ func QuadbinsetCoverCells(cells *Set, resolution int) (_r0 *Set, _err error) {
 	}
 	return &Set{_inner: _cret}, nil
 }
-
 
 // QuadbinsetIn wraps MEOS C function quadbinset_in.
 func QuadbinsetIn(str string) (_r0 *Set, _err error) {
@@ -640,7 +594,6 @@ func QuadbinsetIn(str string) (_r0 *Set, _err error) {
 	return &Set{_inner: _cret}, nil
 }
 
-
 // QuadbinsetMake wraps MEOS C function quadbinset_make.
 func QuadbinsetMake(values unsafe.Pointer, count int) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
@@ -650,7 +603,6 @@ func QuadbinsetMake(values unsafe.Pointer, count int) (_r0 *Set, _err error) {
 	}
 	return &Set{_inner: _cret}, nil
 }
-
 
 // QuadbinsetEndValue wraps MEOS C function quadbinset_end_value.
 func QuadbinsetEndValue(s *Set) (_r0 Quadbin, _err error) {
@@ -662,7 +614,6 @@ func QuadbinsetEndValue(s *Set) (_r0 Quadbin, _err error) {
 	return Quadbin(_cret), nil
 }
 
-
 // QuadbinsetStartValue wraps MEOS C function quadbinset_start_value.
 func QuadbinsetStartValue(s *Set) (_r0 Quadbin, _err error) {
 	C.meos_errno_reset()
@@ -672,7 +623,6 @@ func QuadbinsetStartValue(s *Set) (_r0 Quadbin, _err error) {
 	}
 	return Quadbin(_cret), nil
 }
-
 
 // QuadbinsetValueN wraps MEOS C function quadbinset_value_n.
 func QuadbinsetValueN(s *Set, n int) (_r0 bool, _r1 Quadbin, _err error) {
@@ -685,7 +635,6 @@ func QuadbinsetValueN(s *Set, n int) (_r0 bool, _r1 Quadbin, _err error) {
 	return bool(_cret), Quadbin(_out_result), nil
 }
 
-
 // QuadbinsetValues wraps MEOS C function quadbinset_values.
 func QuadbinsetValues(s *Set, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -695,7 +644,6 @@ func QuadbinsetValues(s *Set, count unsafe.Pointer) (_r0 unsafe.Pointer, _err er
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // ContainedQuadbinSet wraps MEOS C function contained_quadbin_set.
 func ContainedQuadbinSet(cell Quadbin, s *Set) (_r0 bool, _err error) {
@@ -707,7 +655,6 @@ func ContainedQuadbinSet(cell Quadbin, s *Set) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // ContainsSetQuadbin wraps MEOS C function contains_set_quadbin.
 func ContainsSetQuadbin(s *Set, cell Quadbin) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -717,7 +664,6 @@ func ContainsSetQuadbin(s *Set, cell Quadbin) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // IntersectionQuadbinSet wraps MEOS C function intersection_quadbin_set.
 func IntersectionQuadbinSet(cell Quadbin, s *Set) (_r0 *Set, _err error) {
@@ -729,7 +675,6 @@ func IntersectionQuadbinSet(cell Quadbin, s *Set) (_r0 *Set, _err error) {
 	return &Set{_inner: _cret}, nil
 }
 
-
 // IntersectionSetQuadbin wraps MEOS C function intersection_set_quadbin.
 func IntersectionSetQuadbin(s *Set, cell Quadbin) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
@@ -739,7 +684,6 @@ func IntersectionSetQuadbin(s *Set, cell Quadbin) (_r0 *Set, _err error) {
 	}
 	return &Set{_inner: _cret}, nil
 }
-
 
 // MinusQuadbinSet wraps MEOS C function minus_quadbin_set.
 func MinusQuadbinSet(cell Quadbin, s *Set) (_r0 *Set, _err error) {
@@ -751,7 +695,6 @@ func MinusQuadbinSet(cell Quadbin, s *Set) (_r0 *Set, _err error) {
 	return &Set{_inner: _cret}, nil
 }
 
-
 // MinusSetQuadbin wraps MEOS C function minus_set_quadbin.
 func MinusSetQuadbin(s *Set, cell Quadbin) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
@@ -761,7 +704,6 @@ func MinusSetQuadbin(s *Set, cell Quadbin) (_r0 *Set, _err error) {
 	}
 	return &Set{_inner: _cret}, nil
 }
-
 
 // UnionQuadbinSet wraps MEOS C function union_quadbin_set.
 func UnionQuadbinSet(cell Quadbin, s *Set) (_r0 *Set, _err error) {
@@ -773,7 +715,6 @@ func UnionQuadbinSet(cell Quadbin, s *Set) (_r0 *Set, _err error) {
 	return &Set{_inner: _cret}, nil
 }
 
-
 // UnionSetQuadbin wraps MEOS C function union_set_quadbin.
 func UnionSetQuadbin(s *Set, cell Quadbin) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
@@ -784,7 +725,6 @@ func UnionSetQuadbin(s *Set, cell Quadbin) (_r0 *Set, _err error) {
 	return &Set{_inner: _cret}, nil
 }
 
-
 // QuadbinUnionTransfn wraps MEOS C function quadbin_union_transfn.
 func QuadbinUnionTransfn(state *Set, cell Quadbin) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
@@ -794,7 +734,6 @@ func QuadbinUnionTransfn(state *Set, cell Quadbin) (_r0 *Set, _err error) {
 	}
 	return &Set{_inner: _cret}, nil
 }
-
 
 // TquadbinIn wraps MEOS C function tquadbin_in.
 func TquadbinIn(str string) (_r0 *Temporal, _err error) {
@@ -808,7 +747,6 @@ func TquadbinIn(str string) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TquadbininstIn wraps MEOS C function tquadbininst_in.
 func TquadbininstIn(str string) (_r0 *TInstant, _err error) {
 	_c_str := C.CString(str)
@@ -820,7 +758,6 @@ func TquadbininstIn(str string) (_r0 *TInstant, _err error) {
 	}
 	return &TInstant{_inner: _cret}, nil
 }
-
 
 // TquadbinseqIn wraps MEOS C function tquadbinseq_in.
 func TquadbinseqIn(str string, interp Interpolation) (_r0 *TSequence, _err error) {
@@ -834,7 +771,6 @@ func TquadbinseqIn(str string, interp Interpolation) (_r0 *TSequence, _err error
 	return &TSequence{_inner: _cret}, nil
 }
 
-
 // TquadbinseqsetIn wraps MEOS C function tquadbinseqset_in.
 func TquadbinseqsetIn(str string) (_r0 *TSequenceSet, _err error) {
 	_c_str := C.CString(str)
@@ -846,7 +782,6 @@ func TquadbinseqsetIn(str string) (_r0 *TSequenceSet, _err error) {
 	}
 	return &TSequenceSet{_inner: _cret}, nil
 }
-
 
 // TquadbinFromMFJSON wraps MEOS C function tquadbin_from_mfjson.
 func TquadbinFromMFJSON(mfjson string) (_r0 *Temporal, _err error) {
@@ -860,7 +795,6 @@ func TquadbinFromMFJSON(mfjson string) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TquadbininstMake wraps MEOS C function tquadbininst_make.
 func TquadbininstMake(value Quadbin, t int64) (_r0 *TInstant, _err error) {
 	C.meos_errno_reset()
@@ -870,7 +804,6 @@ func TquadbininstMake(value Quadbin, t int64) (_r0 *TInstant, _err error) {
 	}
 	return &TInstant{_inner: _cret}, nil
 }
-
 
 // TquadbinFromBaseTemp wraps MEOS C function tquadbin_from_base_temp.
 func TquadbinFromBaseTemp(value Quadbin, temp *Temporal) (_r0 *Temporal, _err error) {
@@ -882,7 +815,6 @@ func TquadbinFromBaseTemp(value Quadbin, temp *Temporal) (_r0 *Temporal, _err er
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TquadbinseqFromBaseTstzset wraps MEOS C function tquadbinseq_from_base_tstzset.
 func TquadbinseqFromBaseTstzset(value Quadbin, s *Set) (_r0 *TSequence, _err error) {
 	C.meos_errno_reset()
@@ -892,7 +824,6 @@ func TquadbinseqFromBaseTstzset(value Quadbin, s *Set) (_r0 *TSequence, _err err
 	}
 	return &TSequence{_inner: _cret}, nil
 }
-
 
 // TquadbinseqFromBaseTstzspan wraps MEOS C function tquadbinseq_from_base_tstzspan.
 func TquadbinseqFromBaseTstzspan(value Quadbin, s *Span) (_r0 *TSequence, _err error) {
@@ -904,7 +835,6 @@ func TquadbinseqFromBaseTstzspan(value Quadbin, s *Span) (_r0 *TSequence, _err e
 	return &TSequence{_inner: _cret}, nil
 }
 
-
 // TquadbinseqsetFromBaseTstzspanset wraps MEOS C function tquadbinseqset_from_base_tstzspanset.
 func TquadbinseqsetFromBaseTstzspanset(value Quadbin, ss *SpanSet) (_r0 *TSequenceSet, _err error) {
 	C.meos_errno_reset()
@@ -914,7 +844,6 @@ func TquadbinseqsetFromBaseTstzspanset(value Quadbin, ss *SpanSet) (_r0 *TSequen
 	}
 	return &TSequenceSet{_inner: _cret}, nil
 }
-
 
 // TquadbinseqMake wraps MEOS C function tquadbinseq_make.
 func TquadbinseqMake(values unsafe.Pointer, times unsafe.Pointer, count int, lower_inc bool, upper_inc bool) (_r0 *TSequence, _err error) {
@@ -926,7 +855,6 @@ func TquadbinseqMake(values unsafe.Pointer, times unsafe.Pointer, count int, low
 	return &TSequence{_inner: _cret}, nil
 }
 
-
 // TquadbinseqsetMake wraps MEOS C function tquadbinseqset_make.
 func TquadbinseqsetMake(sequences unsafe.Pointer, count int) (_r0 *TSequenceSet, _err error) {
 	C.meos_errno_reset()
@@ -936,7 +864,6 @@ func TquadbinseqsetMake(sequences unsafe.Pointer, count int) (_r0 *TSequenceSet,
 	}
 	return &TSequenceSet{_inner: _cret}, nil
 }
-
 
 // TquadbinStartValue wraps MEOS C function tquadbin_start_value.
 func TquadbinStartValue(temp *Temporal) (_r0 Quadbin, _err error) {
@@ -948,7 +875,6 @@ func TquadbinStartValue(temp *Temporal) (_r0 Quadbin, _err error) {
 	return Quadbin(_cret), nil
 }
 
-
 // TquadbinEndValue wraps MEOS C function tquadbin_end_value.
 func TquadbinEndValue(temp *Temporal) (_r0 Quadbin, _err error) {
 	C.meos_errno_reset()
@@ -959,7 +885,6 @@ func TquadbinEndValue(temp *Temporal) (_r0 Quadbin, _err error) {
 	return Quadbin(_cret), nil
 }
 
-
 // TquadbinValue wraps MEOS C function tquadbin_value.
 func TquadbinValue(temp *Temporal) (_r0 Quadbin, _err error) {
 	C.meos_errno_reset()
@@ -969,7 +894,6 @@ func TquadbinValue(temp *Temporal) (_r0 Quadbin, _err error) {
 	}
 	return Quadbin(_cret), nil
 }
-
 
 // TquadbinValueN wraps MEOS C function tquadbin_value_n.
 func TquadbinValueN(temp *Temporal, n int) (_r0 bool, _r1 Quadbin, _err error) {
@@ -982,7 +906,6 @@ func TquadbinValueN(temp *Temporal, n int) (_r0 bool, _r1 Quadbin, _err error) {
 	return bool(_cret), Quadbin(_out_result), nil
 }
 
-
 // TquadbinValues wraps MEOS C function tquadbin_values.
 func TquadbinValues(temp *Temporal, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -993,7 +916,6 @@ func TquadbinValues(temp *Temporal, count unsafe.Pointer) (_r0 unsafe.Pointer, _
 	return unsafe.Pointer(_cret), nil
 }
 
-
 // TquadbinUnnest wraps MEOS C function tquadbin_unnest.
 func TquadbinUnnest(temp *Temporal, values unsafe.Pointer, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -1003,7 +925,6 @@ func TquadbinUnnest(temp *Temporal, values unsafe.Pointer, count unsafe.Pointer)
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // TquadbinValueAtTimestamptz wraps MEOS C function tquadbin_value_at_timestamptz.
 func TquadbinValueAtTimestamptz(temp *Temporal, t int64, strict bool) (_r0 bool, _r1 Quadbin, _err error) {
@@ -1016,7 +937,6 @@ func TquadbinValueAtTimestamptz(temp *Temporal, t int64, strict bool) (_r0 bool,
 	return bool(_cret), Quadbin(_out_result), nil
 }
 
-
 // QuadbinToSet wraps MEOS C function quadbin_to_set.
 func QuadbinToSet(cell Quadbin) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
@@ -1026,7 +946,6 @@ func QuadbinToSet(cell Quadbin) (_r0 *Set, _err error) {
 	}
 	return &Set{_inner: _cret}, nil
 }
-
 
 // TbigintToTquadbin wraps MEOS C function tbigint_to_tquadbin.
 func TbigintToTquadbin(temp *Temporal) (_r0 *Temporal, _err error) {
@@ -1038,7 +957,6 @@ func TbigintToTquadbin(temp *Temporal) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TquadbinToTbigint wraps MEOS C function tquadbin_to_tbigint.
 func TquadbinToTbigint(temp *Temporal) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -1048,7 +966,6 @@ func TquadbinToTbigint(temp *Temporal) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TquadbinToTgeogpoint wraps MEOS C function tquadbin_to_tgeogpoint.
 func TquadbinToTgeogpoint(temp *Temporal) (_r0 *Temporal, _err error) {
@@ -1060,7 +977,6 @@ func TquadbinToTgeogpoint(temp *Temporal) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TquadbinAtValue wraps MEOS C function tquadbin_at_value.
 func TquadbinAtValue(temp *Temporal, cell Quadbin) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -1070,7 +986,6 @@ func TquadbinAtValue(temp *Temporal, cell Quadbin) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TquadbinMinusValue wraps MEOS C function tquadbin_minus_value.
 func TquadbinMinusValue(temp *Temporal, cell Quadbin) (_r0 *Temporal, _err error) {
@@ -1082,7 +997,6 @@ func TquadbinMinusValue(temp *Temporal, cell Quadbin) (_r0 *Temporal, _err error
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // EverEqQuadbinTquadbin wraps MEOS C function ever_eq_quadbin_tquadbin.
 func EverEqQuadbinTquadbin(cell Quadbin, temp *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -1092,7 +1006,6 @@ func EverEqQuadbinTquadbin(cell Quadbin, temp *Temporal) (_r0 int, _err error) {
 	}
 	return int(_cret), nil
 }
-
 
 // EverEqTquadbinQuadbin wraps MEOS C function ever_eq_tquadbin_quadbin.
 func EverEqTquadbinQuadbin(temp *Temporal, cell Quadbin) (_r0 int, _err error) {
@@ -1104,7 +1017,6 @@ func EverEqTquadbinQuadbin(temp *Temporal, cell Quadbin) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
-
 // EverNeQuadbinTquadbin wraps MEOS C function ever_ne_quadbin_tquadbin.
 func EverNeQuadbinTquadbin(cell Quadbin, temp *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -1114,7 +1026,6 @@ func EverNeQuadbinTquadbin(cell Quadbin, temp *Temporal) (_r0 int, _err error) {
 	}
 	return int(_cret), nil
 }
-
 
 // EverNeTquadbinQuadbin wraps MEOS C function ever_ne_tquadbin_quadbin.
 func EverNeTquadbinQuadbin(temp *Temporal, cell Quadbin) (_r0 int, _err error) {
@@ -1126,7 +1037,6 @@ func EverNeTquadbinQuadbin(temp *Temporal, cell Quadbin) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
-
 // AlwaysEqQuadbinTquadbin wraps MEOS C function always_eq_quadbin_tquadbin.
 func AlwaysEqQuadbinTquadbin(cell Quadbin, temp *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -1136,7 +1046,6 @@ func AlwaysEqQuadbinTquadbin(cell Quadbin, temp *Temporal) (_r0 int, _err error)
 	}
 	return int(_cret), nil
 }
-
 
 // AlwaysEqTquadbinQuadbin wraps MEOS C function always_eq_tquadbin_quadbin.
 func AlwaysEqTquadbinQuadbin(temp *Temporal, cell Quadbin) (_r0 int, _err error) {
@@ -1148,7 +1057,6 @@ func AlwaysEqTquadbinQuadbin(temp *Temporal, cell Quadbin) (_r0 int, _err error)
 	return int(_cret), nil
 }
 
-
 // AlwaysNeQuadbinTquadbin wraps MEOS C function always_ne_quadbin_tquadbin.
 func AlwaysNeQuadbinTquadbin(cell Quadbin, temp *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -1158,7 +1066,6 @@ func AlwaysNeQuadbinTquadbin(cell Quadbin, temp *Temporal) (_r0 int, _err error)
 	}
 	return int(_cret), nil
 }
-
 
 // AlwaysNeTquadbinQuadbin wraps MEOS C function always_ne_tquadbin_quadbin.
 func AlwaysNeTquadbinQuadbin(temp *Temporal, cell Quadbin) (_r0 int, _err error) {
@@ -1170,7 +1077,6 @@ func AlwaysNeTquadbinQuadbin(temp *Temporal, cell Quadbin) (_r0 int, _err error)
 	return int(_cret), nil
 }
 
-
 // EverEqTquadbinTquadbin wraps MEOS C function ever_eq_tquadbin_tquadbin.
 func EverEqTquadbinTquadbin(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -1180,7 +1086,6 @@ func EverEqTquadbinTquadbin(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err err
 	}
 	return int(_cret), nil
 }
-
 
 // EverNeTquadbinTquadbin wraps MEOS C function ever_ne_tquadbin_tquadbin.
 func EverNeTquadbinTquadbin(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
@@ -1192,7 +1097,6 @@ func EverNeTquadbinTquadbin(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err err
 	return int(_cret), nil
 }
 
-
 // AlwaysEqTquadbinTquadbin wraps MEOS C function always_eq_tquadbin_tquadbin.
 func AlwaysEqTquadbinTquadbin(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -1202,7 +1106,6 @@ func AlwaysEqTquadbinTquadbin(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err e
 	}
 	return int(_cret), nil
 }
-
 
 // AlwaysNeTquadbinTquadbin wraps MEOS C function always_ne_tquadbin_tquadbin.
 func AlwaysNeTquadbinTquadbin(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
@@ -1214,7 +1117,6 @@ func AlwaysNeTquadbinTquadbin(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err e
 	return int(_cret), nil
 }
 
-
 // TeqQuadbinTquadbin wraps MEOS C function teq_quadbin_tquadbin.
 func TeqQuadbinTquadbin(cell Quadbin, temp *Temporal) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -1224,7 +1126,6 @@ func TeqQuadbinTquadbin(cell Quadbin, temp *Temporal) (_r0 *Temporal, _err error
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TeqTquadbinQuadbin wraps MEOS C function teq_tquadbin_quadbin.
 func TeqTquadbinQuadbin(temp *Temporal, cell Quadbin) (_r0 *Temporal, _err error) {
@@ -1236,7 +1137,6 @@ func TeqTquadbinQuadbin(temp *Temporal, cell Quadbin) (_r0 *Temporal, _err error
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TeqTquadbinTquadbin wraps MEOS C function teq_tquadbin_tquadbin.
 func TeqTquadbinTquadbin(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -1246,7 +1146,6 @@ func TeqTquadbinTquadbin(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _err 
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TneQuadbinTquadbin wraps MEOS C function tne_quadbin_tquadbin.
 func TneQuadbinTquadbin(cell Quadbin, temp *Temporal) (_r0 *Temporal, _err error) {
@@ -1258,7 +1157,6 @@ func TneQuadbinTquadbin(cell Quadbin, temp *Temporal) (_r0 *Temporal, _err error
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TneTquadbinQuadbin wraps MEOS C function tne_tquadbin_quadbin.
 func TneTquadbinQuadbin(temp *Temporal, cell Quadbin) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -1268,7 +1166,6 @@ func TneTquadbinQuadbin(temp *Temporal, cell Quadbin) (_r0 *Temporal, _err error
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TneTquadbinTquadbin wraps MEOS C function tne_tquadbin_tquadbin.
 func TneTquadbinTquadbin(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _err error) {
@@ -1280,7 +1177,6 @@ func TneTquadbinTquadbin(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _err 
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TgeogpointToTquadbin wraps MEOS C function tgeogpoint_to_tquadbin.
 func TgeogpointToTquadbin(temp *Temporal, resolution int32, border_inc bool) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -1290,7 +1186,6 @@ func TgeogpointToTquadbin(temp *Temporal, resolution int32, border_inc bool) (_r
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TgeompointToTquadbin wraps MEOS C function tgeompoint_to_tquadbin.
 func TgeompointToTquadbin(temp *Temporal, resolution int32, border_inc bool) (_r0 *Temporal, _err error) {
@@ -1302,7 +1197,6 @@ func TgeompointToTquadbin(temp *Temporal, resolution int32, border_inc bool) (_r
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TgeogpointQuadbinSplit wraps MEOS C function tgeogpoint_quadbin_split.
 func TgeogpointQuadbinSplit(temp *Temporal, resolution int32, border_inc bool, cells unsafe.Pointer, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -1312,7 +1206,6 @@ func TgeogpointQuadbinSplit(temp *Temporal, resolution int32, border_inc bool, c
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // TgeompointQuadbinSplit wraps MEOS C function tgeompoint_quadbin_split.
 func TgeompointQuadbinSplit(temp *Temporal, resolution int32, border_inc bool, cells unsafe.Pointer, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
@@ -1324,7 +1217,6 @@ func TgeompointQuadbinSplit(temp *Temporal, resolution int32, border_inc bool, c
 	return unsafe.Pointer(_cret), nil
 }
 
-
 // TquadbinCellToQuadkey wraps MEOS C function tquadbin_cell_to_quadkey.
 func TquadbinCellToQuadkey(temp *Temporal) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -1335,7 +1227,6 @@ func TquadbinCellToQuadkey(temp *Temporal) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TquadbinGridDistance wraps MEOS C function tquadbin_grid_distance.
 func TquadbinGridDistance(origin *Temporal, dest *Temporal) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -1345,4 +1236,3 @@ func TquadbinGridDistance(origin *Temporal, dest *Temporal) (_r0 *Temporal, _err
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-

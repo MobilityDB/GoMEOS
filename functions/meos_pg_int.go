@@ -116,7 +116,6 @@ func AddInt16Int16(num1 int16, num2 int16) (_r0 int16, _err error) {
 	return int16(_cret), nil
 }
 
-
 // AddInt16Int32 wraps MEOS C function add_int16_int32.
 func AddInt16Int32(num1 int16, num2 int32) (_r0 int32, _err error) {
 	C.meos_errno_reset()
@@ -126,7 +125,6 @@ func AddInt16Int32(num1 int16, num2 int32) (_r0 int32, _err error) {
 	}
 	return int32(_cret), nil
 }
-
 
 // AddInt16Int64 wraps MEOS C function add_int16_int64.
 func AddInt16Int64(num1 int16, num2 int64) (_r0 int64, _err error) {
@@ -138,7 +136,6 @@ func AddInt16Int64(num1 int16, num2 int64) (_r0 int64, _err error) {
 	return int64(_cret), nil
 }
 
-
 // AddInt32Int16 wraps MEOS C function add_int32_int16.
 func AddInt32Int16(num1 int32, num2 int16) (_r0 int32, _err error) {
 	C.meos_errno_reset()
@@ -148,7 +145,6 @@ func AddInt32Int16(num1 int32, num2 int16) (_r0 int32, _err error) {
 	}
 	return int32(_cret), nil
 }
-
 
 // AddInt32Int32 wraps MEOS C function add_int32_int32.
 func AddInt32Int32(num1 int32, num2 int32) (_r0 int32, _err error) {
@@ -160,7 +156,6 @@ func AddInt32Int32(num1 int32, num2 int32) (_r0 int32, _err error) {
 	return int32(_cret), nil
 }
 
-
 // AddInt32Int64 wraps MEOS C function add_int32_int64.
 func AddInt32Int64(num1 int32, num2 int64) (_r0 int64, _err error) {
 	C.meos_errno_reset()
@@ -170,7 +165,6 @@ func AddInt32Int64(num1 int32, num2 int64) (_r0 int64, _err error) {
 	}
 	return int64(_cret), nil
 }
-
 
 // AddInt64Int16 wraps MEOS C function add_int64_int16.
 func AddInt64Int16(num1 int64, num2 int16) (_r0 int64, _err error) {
@@ -182,7 +176,6 @@ func AddInt64Int16(num1 int64, num2 int16) (_r0 int64, _err error) {
 	return int64(_cret), nil
 }
 
-
 // AddInt64Int32 wraps MEOS C function add_int64_int32.
 func AddInt64Int32(num1 int64, num2 int32) (_r0 int64, _err error) {
 	C.meos_errno_reset()
@@ -192,7 +185,6 @@ func AddInt64Int32(num1 int64, num2 int32) (_r0 int64, _err error) {
 	}
 	return int64(_cret), nil
 }
-
 
 // AddInt64Int64 wraps MEOS C function add_int64_int64.
 func AddInt64Int64(num1 int64, num2 int64) (_r0 int64, _err error) {
@@ -204,7 +196,6 @@ func AddInt64Int64(num1 int64, num2 int64) (_r0 int64, _err error) {
 	return int64(_cret), nil
 }
 
-
 // BoolToInt32 wraps MEOS C function bool_to_int32.
 func BoolToInt32(b bool) (_r0 int32, _err error) {
 	C.meos_errno_reset()
@@ -214,7 +205,6 @@ func BoolToInt32(b bool) (_r0 int32, _err error) {
 	}
 	return int32(_cret), nil
 }
-
 
 // DivInt16Int16 wraps MEOS C function div_int16_int16.
 func DivInt16Int16(num1 int16, num2 int16) (_r0 int16, _err error) {
@@ -226,7 +216,6 @@ func DivInt16Int16(num1 int16, num2 int16) (_r0 int16, _err error) {
 	return int16(_cret), nil
 }
 
-
 // DivInt16Int32 wraps MEOS C function div_int16_int32.
 func DivInt16Int32(num1 int16, num2 int32) (_r0 int32, _err error) {
 	C.meos_errno_reset()
@@ -236,7 +225,6 @@ func DivInt16Int32(num1 int16, num2 int32) (_r0 int32, _err error) {
 	}
 	return int32(_cret), nil
 }
-
 
 // DivInt16Int64 wraps MEOS C function div_int16_int64.
 func DivInt16Int64(num1 int16, num2 int64) (_r0 int64, _err error) {
@@ -248,7 +236,6 @@ func DivInt16Int64(num1 int16, num2 int64) (_r0 int64, _err error) {
 	return int64(_cret), nil
 }
 
-
 // DivInt32Int16 wraps MEOS C function div_int32_int16.
 func DivInt32Int16(num1 int32, num2 int16) (_r0 int32, _err error) {
 	C.meos_errno_reset()
@@ -258,7 +245,6 @@ func DivInt32Int16(num1 int32, num2 int16) (_r0 int32, _err error) {
 	}
 	return int32(_cret), nil
 }
-
 
 // DivInt32Int32 wraps MEOS C function div_int32_int32.
 func DivInt32Int32(num1 int32, num2 int32) (_r0 int32, _err error) {
@@ -270,7 +256,6 @@ func DivInt32Int32(num1 int32, num2 int32) (_r0 int32, _err error) {
 	return int32(_cret), nil
 }
 
-
 // DivInt32Int64 wraps MEOS C function div_int32_int64.
 func DivInt32Int64(num1 int32, num2 int64) (_r0 int64, _err error) {
 	C.meos_errno_reset()
@@ -280,7 +265,6 @@ func DivInt32Int64(num1 int32, num2 int64) (_r0 int64, _err error) {
 	}
 	return int64(_cret), nil
 }
-
 
 // DivInt64Int16 wraps MEOS C function div_int64_int16.
 func DivInt64Int16(num1 int64, num2 int16) (_r0 int64, _err error) {
@@ -292,7 +276,6 @@ func DivInt64Int16(num1 int64, num2 int16) (_r0 int64, _err error) {
 	return int64(_cret), nil
 }
 
-
 // DivInt64Int32 wraps MEOS C function div_int64_int32.
 func DivInt64Int32(num1 int64, num2 int32) (_r0 int64, _err error) {
 	C.meos_errno_reset()
@@ -302,7 +285,6 @@ func DivInt64Int32(num1 int64, num2 int32) (_r0 int64, _err error) {
 	}
 	return int64(_cret), nil
 }
-
 
 // DivInt64Int64 wraps MEOS C function div_int64_int64.
 func DivInt64Int64(num1 int64, num2 int64) (_r0 int64, _err error) {
@@ -314,7 +296,6 @@ func DivInt64Int64(num1 int64, num2 int64) (_r0 int64, _err error) {
 	return int64(_cret), nil
 }
 
-
 // EqInt16Int16 wraps MEOS C function eq_int16_int16.
 func EqInt16Int16(num1 int16, num2 int16) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -324,7 +305,6 @@ func EqInt16Int16(num1 int16, num2 int16) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // EqInt16Int32 wraps MEOS C function eq_int16_int32.
 func EqInt16Int32(num1 int16, num2 int32) (_r0 bool, _err error) {
@@ -336,7 +316,6 @@ func EqInt16Int32(num1 int16, num2 int32) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // EqInt16Int64 wraps MEOS C function eq_int16_int64.
 func EqInt16Int64(num1 int16, num2 int64) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -346,7 +325,6 @@ func EqInt16Int64(num1 int16, num2 int64) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // EqInt32Int16 wraps MEOS C function eq_int32_int16.
 func EqInt32Int16(num1 int32, num2 int16) (_r0 bool, _err error) {
@@ -358,7 +336,6 @@ func EqInt32Int16(num1 int32, num2 int16) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // EqInt32Int32 wraps MEOS C function eq_int32_int32.
 func EqInt32Int32(num1 int32, num2 int32) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -368,7 +345,6 @@ func EqInt32Int32(num1 int32, num2 int32) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // EqInt32Int64 wraps MEOS C function eq_int32_int64.
 func EqInt32Int64(num1 int32, num2 int64) (_r0 bool, _err error) {
@@ -380,7 +356,6 @@ func EqInt32Int64(num1 int32, num2 int64) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // EqInt64Int16 wraps MEOS C function eq_int64_int16.
 func EqInt64Int16(num1 int64, num2 int16) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -390,7 +365,6 @@ func EqInt64Int16(num1 int64, num2 int16) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // EqInt64Int32 wraps MEOS C function eq_int64_int32.
 func EqInt64Int32(num1 int64, num2 int32) (_r0 bool, _err error) {
@@ -402,7 +376,6 @@ func EqInt64Int32(num1 int64, num2 int32) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // EqInt64Int64 wraps MEOS C function eq_int64_int64.
 func EqInt64Int64(num1 int64, num2 int64) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -412,7 +385,6 @@ func EqInt64Int64(num1 int64, num2 int64) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // Float4ToInt64 wraps MEOS C function float4_to_int64.
 func Float4ToInt64(num float32) (_r0 int64, _err error) {
@@ -424,7 +396,6 @@ func Float4ToInt64(num float32) (_r0 int64, _err error) {
 	return int64(_cret), nil
 }
 
-
 // Float8ToInt64 wraps MEOS C function float8_to_int64.
 func Float8ToInt64(num float64) (_r0 int64, _err error) {
 	C.meos_errno_reset()
@@ -434,7 +405,6 @@ func Float8ToInt64(num float64) (_r0 int64, _err error) {
 	}
 	return int64(_cret), nil
 }
-
 
 // GeInt16Int16 wraps MEOS C function ge_int16_int16.
 func GeInt16Int16(num1 int16, num2 int16) (_r0 bool, _err error) {
@@ -446,7 +416,6 @@ func GeInt16Int16(num1 int16, num2 int16) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // GeInt16Int32 wraps MEOS C function ge_int16_int32.
 func GeInt16Int32(num1 int16, num2 int32) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -456,7 +425,6 @@ func GeInt16Int32(num1 int16, num2 int32) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // GeInt16Int64 wraps MEOS C function ge_int16_int64.
 func GeInt16Int64(num1 int16, num2 int64) (_r0 bool, _err error) {
@@ -468,7 +436,6 @@ func GeInt16Int64(num1 int16, num2 int64) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // GeInt32Int16 wraps MEOS C function ge_int32_int16.
 func GeInt32Int16(num1 int32, num2 int16) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -478,7 +445,6 @@ func GeInt32Int16(num1 int32, num2 int16) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // GeInt32Int32 wraps MEOS C function ge_int32_int32.
 func GeInt32Int32(num1 int32, num2 int32) (_r0 bool, _err error) {
@@ -490,7 +456,6 @@ func GeInt32Int32(num1 int32, num2 int32) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // GeInt32Int64 wraps MEOS C function ge_int32_int64.
 func GeInt32Int64(num1 int32, num2 int64) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -500,7 +465,6 @@ func GeInt32Int64(num1 int32, num2 int64) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // GeInt64Int16 wraps MEOS C function ge_int64_int16.
 func GeInt64Int16(num1 int64, num2 int16) (_r0 bool, _err error) {
@@ -512,7 +476,6 @@ func GeInt64Int16(num1 int64, num2 int16) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // GeInt64Int32 wraps MEOS C function ge_int64_int32.
 func GeInt64Int32(num1 int64, num2 int32) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -522,7 +485,6 @@ func GeInt64Int32(num1 int64, num2 int32) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // GeInt64Int64 wraps MEOS C function ge_int64_int64.
 func GeInt64Int64(num1 int64, num2 int64) (_r0 bool, _err error) {
@@ -534,7 +496,6 @@ func GeInt64Int64(num1 int64, num2 int64) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // GtInt16Int16 wraps MEOS C function gt_int16_int16.
 func GtInt16Int16(num1 int16, num2 int16) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -544,7 +505,6 @@ func GtInt16Int16(num1 int16, num2 int16) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // GtInt16Int32 wraps MEOS C function gt_int16_int32.
 func GtInt16Int32(num1 int16, num2 int32) (_r0 bool, _err error) {
@@ -556,7 +516,6 @@ func GtInt16Int32(num1 int16, num2 int32) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // GtInt16Int64 wraps MEOS C function gt_int16_int64.
 func GtInt16Int64(num1 int16, num2 int64) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -566,7 +525,6 @@ func GtInt16Int64(num1 int16, num2 int64) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // GtInt32Int16 wraps MEOS C function gt_int32_int16.
 func GtInt32Int16(num1 int32, num2 int16) (_r0 bool, _err error) {
@@ -578,7 +536,6 @@ func GtInt32Int16(num1 int32, num2 int16) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // GtInt32Int32 wraps MEOS C function gt_int32_int32.
 func GtInt32Int32(num1 int32, num2 int32) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -588,7 +545,6 @@ func GtInt32Int32(num1 int32, num2 int32) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // GtInt32Int64 wraps MEOS C function gt_int32_int64.
 func GtInt32Int64(num1 int32, num2 int64) (_r0 bool, _err error) {
@@ -600,7 +556,6 @@ func GtInt32Int64(num1 int32, num2 int64) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // GtInt64Int16 wraps MEOS C function gt_int64_int16.
 func GtInt64Int16(num1 int64, num2 int16) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -610,7 +565,6 @@ func GtInt64Int16(num1 int64, num2 int16) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // GtInt64Int32 wraps MEOS C function gt_int64_int32.
 func GtInt64Int32(num1 int64, num2 int32) (_r0 bool, _err error) {
@@ -622,7 +576,6 @@ func GtInt64Int32(num1 int64, num2 int32) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // GtInt64Int64 wraps MEOS C function gt_int64_int64.
 func GtInt64Int64(num1 int64, num2 int64) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -632,7 +585,6 @@ func GtInt64Int64(num1 int64, num2 int64) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // Int16Abs wraps MEOS C function int16_abs.
 func Int16Abs(num int16) (_r0 int16, _err error) {
@@ -644,7 +596,6 @@ func Int16Abs(num int16) (_r0 int16, _err error) {
 	return int16(_cret), nil
 }
 
-
 // Int16And wraps MEOS C function int16_and.
 func Int16And(num1 int16, num2 int16) (_r0 int16, _err error) {
 	C.meos_errno_reset()
@@ -654,7 +605,6 @@ func Int16And(num1 int16, num2 int16) (_r0 int16, _err error) {
 	}
 	return int16(_cret), nil
 }
-
 
 // Int16Hash wraps MEOS C function int16_hash.
 func Int16Hash(val int16) (_r0 uint32, _err error) {
@@ -666,7 +616,6 @@ func Int16Hash(val int16) (_r0 uint32, _err error) {
 	return uint32(_cret), nil
 }
 
-
 // Int16HashExtended wraps MEOS C function int16_hash_extended.
 func Int16HashExtended(val int16, seed uint64) (_r0 uint64, _err error) {
 	C.meos_errno_reset()
@@ -676,7 +625,6 @@ func Int16HashExtended(val int16, seed uint64) (_r0 uint64, _err error) {
 	}
 	return uint64(_cret), nil
 }
-
 
 // Int16In wraps MEOS C function int16_in.
 func Int16In(str string) (_r0 int16, _err error) {
@@ -690,7 +638,6 @@ func Int16In(str string) (_r0 int16, _err error) {
 	return int16(_cret), nil
 }
 
-
 // Int16Larger wraps MEOS C function int16_larger.
 func Int16Larger(num1 int16, num2 int16) (_r0 int16, _err error) {
 	C.meos_errno_reset()
@@ -700,7 +647,6 @@ func Int16Larger(num1 int16, num2 int16) (_r0 int16, _err error) {
 	}
 	return int16(_cret), nil
 }
-
 
 // Int16Mod wraps MEOS C function int16_mod.
 func Int16Mod(num1 int16, num2 int16) (_r0 int16, _err error) {
@@ -712,7 +658,6 @@ func Int16Mod(num1 int16, num2 int16) (_r0 int16, _err error) {
 	return int16(_cret), nil
 }
 
-
 // Int16Not wraps MEOS C function int16_not.
 func Int16Not(num int16) (_r0 int16, _err error) {
 	C.meos_errno_reset()
@@ -723,7 +668,6 @@ func Int16Not(num int16) (_r0 int16, _err error) {
 	return int16(_cret), nil
 }
 
-
 // Int16Or wraps MEOS C function int16_or.
 func Int16Or(num1 int16, num2 int16) (_r0 int16, _err error) {
 	C.meos_errno_reset()
@@ -733,7 +677,6 @@ func Int16Or(num1 int16, num2 int16) (_r0 int16, _err error) {
 	}
 	return int16(_cret), nil
 }
-
 
 // Int16Out wraps MEOS C function int16_out.
 func Int16Out(num int16) (_r0 string, _err error) {
@@ -746,7 +689,6 @@ func Int16Out(num int16) (_r0 string, _err error) {
 	return C.GoString(_cret), nil
 }
 
-
 // Int16Shl wraps MEOS C function int16_shl.
 func Int16Shl(num1 int16, num2 int32) (_r0 int16, _err error) {
 	C.meos_errno_reset()
@@ -756,7 +698,6 @@ func Int16Shl(num1 int16, num2 int32) (_r0 int16, _err error) {
 	}
 	return int16(_cret), nil
 }
-
 
 // Int16Shr wraps MEOS C function int16_shr.
 func Int16Shr(num1 int16, num2 int32) (_r0 int16, _err error) {
@@ -768,7 +709,6 @@ func Int16Shr(num1 int16, num2 int32) (_r0 int16, _err error) {
 	return int16(_cret), nil
 }
 
-
 // Int16Smaller wraps MEOS C function int16_smaller.
 func Int16Smaller(num1 int16, num2 int16) (_r0 int16, _err error) {
 	C.meos_errno_reset()
@@ -778,7 +718,6 @@ func Int16Smaller(num1 int16, num2 int16) (_r0 int16, _err error) {
 	}
 	return int16(_cret), nil
 }
-
 
 // Int16ToInt32 wraps MEOS C function int16_to_int32.
 func Int16ToInt32(num int16) (_r0 int32, _err error) {
@@ -790,7 +729,6 @@ func Int16ToInt32(num int16) (_r0 int32, _err error) {
 	return int32(_cret), nil
 }
 
-
 // Int16ToInt64 wraps MEOS C function int16_to_int64.
 func Int16ToInt64(num int16) (_r0 int64, _err error) {
 	C.meos_errno_reset()
@@ -800,7 +738,6 @@ func Int16ToInt64(num int16) (_r0 int64, _err error) {
 	}
 	return int64(_cret), nil
 }
-
 
 // Int16Uminus wraps MEOS C function int16_uminus.
 func Int16Uminus(num int16) (_r0 int16, _err error) {
@@ -812,7 +749,6 @@ func Int16Uminus(num int16) (_r0 int16, _err error) {
 	return int16(_cret), nil
 }
 
-
 // Int16Uplus wraps MEOS C function int16_uplus.
 func Int16Uplus(num int16) (_r0 int16, _err error) {
 	C.meos_errno_reset()
@@ -822,7 +758,6 @@ func Int16Uplus(num int16) (_r0 int16, _err error) {
 	}
 	return int16(_cret), nil
 }
-
 
 // Int16Xor wraps MEOS C function int16_xor.
 func Int16Xor(num1 int16, num2 int16) (_r0 int16, _err error) {
@@ -834,7 +769,6 @@ func Int16Xor(num1 int16, num2 int16) (_r0 int16, _err error) {
 	return int16(_cret), nil
 }
 
-
 // Int32Abs wraps MEOS C function int32_abs.
 func Int32Abs(num int32) (_r0 int32, _err error) {
 	C.meos_errno_reset()
@@ -844,7 +778,6 @@ func Int32Abs(num int32) (_r0 int32, _err error) {
 	}
 	return int32(_cret), nil
 }
-
 
 // Int32And wraps MEOS C function int32_and.
 func Int32And(num1 int32, num2 int32) (_r0 int32, _err error) {
@@ -856,7 +789,6 @@ func Int32And(num1 int32, num2 int32) (_r0 int32, _err error) {
 	return int32(_cret), nil
 }
 
-
 // Int32Cmp wraps MEOS C function int32_cmp.
 func Int32Cmp(l int32, r int32) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -866,7 +798,6 @@ func Int32Cmp(l int32, r int32) (_r0 int, _err error) {
 	}
 	return int(_cret), nil
 }
-
 
 // Int32Gcd wraps MEOS C function int32_gcd.
 func Int32Gcd(num1 int32, num2 int32) (_r0 int32, _err error) {
@@ -878,7 +809,6 @@ func Int32Gcd(num1 int32, num2 int32) (_r0 int32, _err error) {
 	return int32(_cret), nil
 }
 
-
 // Int32Hash wraps MEOS C function int32_hash.
 func Int32Hash(val int32) (_r0 uint32, _err error) {
 	C.meos_errno_reset()
@@ -889,7 +819,6 @@ func Int32Hash(val int32) (_r0 uint32, _err error) {
 	return uint32(_cret), nil
 }
 
-
 // Int32HashExtended wraps MEOS C function int32_hash_extended.
 func Int32HashExtended(val int32, seed uint64) (_r0 uint64, _err error) {
 	C.meos_errno_reset()
@@ -899,7 +828,6 @@ func Int32HashExtended(val int32, seed uint64) (_r0 uint64, _err error) {
 	}
 	return uint64(_cret), nil
 }
-
 
 // Int32In wraps MEOS C function int32_in.
 func Int32In(str string) (_r0 int32, _err error) {
@@ -913,7 +841,6 @@ func Int32In(str string) (_r0 int32, _err error) {
 	return int32(_cret), nil
 }
 
-
 // Int32Inc wraps MEOS C function int32_inc.
 func Int32Inc(num int32) (_r0 int32, _err error) {
 	C.meos_errno_reset()
@@ -923,7 +850,6 @@ func Int32Inc(num int32) (_r0 int32, _err error) {
 	}
 	return int32(_cret), nil
 }
-
 
 // Int32Larger wraps MEOS C function int32_larger.
 func Int32Larger(num1 int32, num2 int32) (_r0 int32, _err error) {
@@ -935,7 +861,6 @@ func Int32Larger(num1 int32, num2 int32) (_r0 int32, _err error) {
 	return int32(_cret), nil
 }
 
-
 // Int32Lcm wraps MEOS C function int32_lcm.
 func Int32Lcm(num1 int32, num2 int32) (_r0 int32, _err error) {
 	C.meos_errno_reset()
@@ -945,7 +870,6 @@ func Int32Lcm(num1 int32, num2 int32) (_r0 int32, _err error) {
 	}
 	return int32(_cret), nil
 }
-
 
 // Int32Mod wraps MEOS C function int32_mod.
 func Int32Mod(num1 int32, num2 int32) (_r0 int32, _err error) {
@@ -957,7 +881,6 @@ func Int32Mod(num1 int32, num2 int32) (_r0 int32, _err error) {
 	return int32(_cret), nil
 }
 
-
 // Int32Not wraps MEOS C function int32_not.
 func Int32Not(num int32) (_r0 int32, _err error) {
 	C.meos_errno_reset()
@@ -968,7 +891,6 @@ func Int32Not(num int32) (_r0 int32, _err error) {
 	return int32(_cret), nil
 }
 
-
 // Int32Or wraps MEOS C function int32_or.
 func Int32Or(num1 int32, num2 int32) (_r0 int32, _err error) {
 	C.meos_errno_reset()
@@ -978,7 +900,6 @@ func Int32Or(num1 int32, num2 int32) (_r0 int32, _err error) {
 	}
 	return int32(_cret), nil
 }
-
 
 // Int32Out wraps MEOS C function int32_out.
 func Int32Out(num int32) (_r0 string, _err error) {
@@ -992,7 +913,6 @@ func Int32Out(num int32) (_r0 string, _err error) {
 	return takeString(_cret, _size), nil
 }
 
-
 // Int32Shl wraps MEOS C function int32_shl.
 func Int32Shl(num1 int32, num2 int32) (_r0 int32, _err error) {
 	C.meos_errno_reset()
@@ -1002,7 +922,6 @@ func Int32Shl(num1 int32, num2 int32) (_r0 int32, _err error) {
 	}
 	return int32(_cret), nil
 }
-
 
 // Int32Shr wraps MEOS C function int32_shr.
 func Int32Shr(num1 int32, num2 int32) (_r0 int32, _err error) {
@@ -1014,7 +933,6 @@ func Int32Shr(num1 int32, num2 int32) (_r0 int32, _err error) {
 	return int32(_cret), nil
 }
 
-
 // Int32Smaller wraps MEOS C function int32_smaller.
 func Int32Smaller(num1 int32, num2 int32) (_r0 int32, _err error) {
 	C.meos_errno_reset()
@@ -1024,7 +942,6 @@ func Int32Smaller(num1 int32, num2 int32) (_r0 int32, _err error) {
 	}
 	return int32(_cret), nil
 }
-
 
 // Int32ToBool wraps MEOS C function int32_to_bool.
 func Int32ToBool(num int32) (_r0 bool, _err error) {
@@ -1036,7 +953,6 @@ func Int32ToBool(num int32) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // Int32ToInt16 wraps MEOS C function int32_to_int16.
 func Int32ToInt16(num int32) (_r0 int16, _err error) {
 	C.meos_errno_reset()
@@ -1046,7 +962,6 @@ func Int32ToInt16(num int32) (_r0 int16, _err error) {
 	}
 	return int16(_cret), nil
 }
-
 
 // Int32ToInt64 wraps MEOS C function int32_to_int64.
 func Int32ToInt64(num int32) (_r0 int64, _err error) {
@@ -1058,7 +973,6 @@ func Int32ToInt64(num int32) (_r0 int64, _err error) {
 	return int64(_cret), nil
 }
 
-
 // Int32Uminus wraps MEOS C function int32_uminus.
 func Int32Uminus(num int32) (_r0 int32, _err error) {
 	C.meos_errno_reset()
@@ -1068,7 +982,6 @@ func Int32Uminus(num int32) (_r0 int32, _err error) {
 	}
 	return int32(_cret), nil
 }
-
 
 // Int32Uplus wraps MEOS C function int32_uplus.
 func Int32Uplus(num int32) (_r0 int32, _err error) {
@@ -1080,7 +993,6 @@ func Int32Uplus(num int32) (_r0 int32, _err error) {
 	return int32(_cret), nil
 }
 
-
 // Int32Xor wraps MEOS C function int32_xor.
 func Int32Xor(num1 int32, num2 int32) (_r0 int32, _err error) {
 	C.meos_errno_reset()
@@ -1090,7 +1002,6 @@ func Int32Xor(num1 int32, num2 int32) (_r0 int32, _err error) {
 	}
 	return int32(_cret), nil
 }
-
 
 // Int64Abs wraps MEOS C function int64_abs.
 func Int64Abs(num int64) (_r0 int64, _err error) {
@@ -1102,7 +1013,6 @@ func Int64Abs(num int64) (_r0 int64, _err error) {
 	return int64(_cret), nil
 }
 
-
 // Int64And wraps MEOS C function int64_and.
 func Int64And(num1 int64, num2 int64) (_r0 int64, _err error) {
 	C.meos_errno_reset()
@@ -1112,7 +1022,6 @@ func Int64And(num1 int64, num2 int64) (_r0 int64, _err error) {
 	}
 	return int64(_cret), nil
 }
-
 
 // Int64Cmp wraps MEOS C function int64_cmp.
 func Int64Cmp(l int64, r int64) (_r0 int, _err error) {
@@ -1124,7 +1033,6 @@ func Int64Cmp(l int64, r int64) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
-
 // Int64Dec wraps MEOS C function int64_dec.
 func Int64Dec(num int64) (_r0 int64, _err error) {
 	C.meos_errno_reset()
@@ -1134,7 +1042,6 @@ func Int64Dec(num int64) (_r0 int64, _err error) {
 	}
 	return int64(_cret), nil
 }
-
 
 // Int64Gcd wraps MEOS C function int64_gcd.
 func Int64Gcd(num1 int64, num2 int64) (_r0 int64, _err error) {
@@ -1146,7 +1053,6 @@ func Int64Gcd(num1 int64, num2 int64) (_r0 int64, _err error) {
 	return int64(_cret), nil
 }
 
-
 // Int64Hash wraps MEOS C function int64_hash.
 func Int64Hash(num int64) (_r0 uint32, _err error) {
 	C.meos_errno_reset()
@@ -1157,7 +1063,6 @@ func Int64Hash(num int64) (_r0 uint32, _err error) {
 	return uint32(_cret), nil
 }
 
-
 // Int64HashExtended wraps MEOS C function int64_hash_extended.
 func Int64HashExtended(num int64, seed uint64) (_r0 uint64, _err error) {
 	C.meos_errno_reset()
@@ -1167,7 +1072,6 @@ func Int64HashExtended(num int64, seed uint64) (_r0 uint64, _err error) {
 	}
 	return uint64(_cret), nil
 }
-
 
 // Int64In wraps MEOS C function int64_in.
 func Int64In(str string) (_r0 int64, _err error) {
@@ -1181,7 +1085,6 @@ func Int64In(str string) (_r0 int64, _err error) {
 	return int64(_cret), nil
 }
 
-
 // Int64Inc wraps MEOS C function int64_inc.
 func Int64Inc(num int64) (_r0 int64, _err error) {
 	C.meos_errno_reset()
@@ -1191,7 +1094,6 @@ func Int64Inc(num int64) (_r0 int64, _err error) {
 	}
 	return int64(_cret), nil
 }
-
 
 // Int64Larger wraps MEOS C function int64_larger.
 func Int64Larger(num1 int64, num2 int64) (_r0 int64, _err error) {
@@ -1203,7 +1105,6 @@ func Int64Larger(num1 int64, num2 int64) (_r0 int64, _err error) {
 	return int64(_cret), nil
 }
 
-
 // Int64Lcm wraps MEOS C function int64_lcm.
 func Int64Lcm(num1 int64, num2 int64) (_r0 int64, _err error) {
 	C.meos_errno_reset()
@@ -1213,7 +1114,6 @@ func Int64Lcm(num1 int64, num2 int64) (_r0 int64, _err error) {
 	}
 	return int64(_cret), nil
 }
-
 
 // Int64Mod wraps MEOS C function int64_mod.
 func Int64Mod(num1 int64, num2 int64) (_r0 int64, _err error) {
@@ -1225,7 +1125,6 @@ func Int64Mod(num1 int64, num2 int64) (_r0 int64, _err error) {
 	return int64(_cret), nil
 }
 
-
 // Int64Not wraps MEOS C function int64_not.
 func Int64Not(num int64) (_r0 int64, _err error) {
 	C.meos_errno_reset()
@@ -1236,7 +1135,6 @@ func Int64Not(num int64) (_r0 int64, _err error) {
 	return int64(_cret), nil
 }
 
-
 // Int64Or wraps MEOS C function int64_or.
 func Int64Or(num1 int64, num2 int64) (_r0 int64, _err error) {
 	C.meos_errno_reset()
@@ -1246,7 +1144,6 @@ func Int64Or(num1 int64, num2 int64) (_r0 int64, _err error) {
 	}
 	return int64(_cret), nil
 }
-
 
 // Int64Out wraps MEOS C function int64_out.
 func Int64Out(num int64) (_r0 string, _err error) {
@@ -1260,7 +1157,6 @@ func Int64Out(num int64) (_r0 string, _err error) {
 	return takeString(_cret, _size), nil
 }
 
-
 // Int64Shl wraps MEOS C function int64_shl.
 func Int64Shl(num1 int64, num2 int32) (_r0 int64, _err error) {
 	C.meos_errno_reset()
@@ -1270,7 +1166,6 @@ func Int64Shl(num1 int64, num2 int32) (_r0 int64, _err error) {
 	}
 	return int64(_cret), nil
 }
-
 
 // Int64Shr wraps MEOS C function int64_shr.
 func Int64Shr(num1 int64, num2 int32) (_r0 int64, _err error) {
@@ -1282,7 +1177,6 @@ func Int64Shr(num1 int64, num2 int32) (_r0 int64, _err error) {
 	return int64(_cret), nil
 }
 
-
 // Int64Smaller wraps MEOS C function int64_smaller.
 func Int64Smaller(num1 int64, num2 int64) (_r0 int64, _err error) {
 	C.meos_errno_reset()
@@ -1292,7 +1186,6 @@ func Int64Smaller(num1 int64, num2 int64) (_r0 int64, _err error) {
 	}
 	return int64(_cret), nil
 }
-
 
 // Int64ToFloat4 wraps MEOS C function int64_to_float4.
 func Int64ToFloat4(num int64) (_r0 float32, _err error) {
@@ -1304,7 +1197,6 @@ func Int64ToFloat4(num int64) (_r0 float32, _err error) {
 	return float32(_cret), nil
 }
 
-
 // Int64ToFloat8 wraps MEOS C function int64_to_float8.
 func Int64ToFloat8(num int64) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -1314,7 +1206,6 @@ func Int64ToFloat8(num int64) (_r0 float64, _err error) {
 	}
 	return float64(_cret), nil
 }
-
 
 // Int64ToInt16 wraps MEOS C function int64_to_int16.
 func Int64ToInt16(num int64) (_r0 int16, _err error) {
@@ -1326,7 +1217,6 @@ func Int64ToInt16(num int64) (_r0 int16, _err error) {
 	return int16(_cret), nil
 }
 
-
 // Int64ToInt32 wraps MEOS C function int64_to_int32.
 func Int64ToInt32(num int64) (_r0 int32, _err error) {
 	C.meos_errno_reset()
@@ -1336,7 +1226,6 @@ func Int64ToInt32(num int64) (_r0 int32, _err error) {
 	}
 	return int32(_cret), nil
 }
-
 
 // Int64Uminus wraps MEOS C function int64_uminus.
 func Int64Uminus(num int64) (_r0 int64, _err error) {
@@ -1348,7 +1237,6 @@ func Int64Uminus(num int64) (_r0 int64, _err error) {
 	return int64(_cret), nil
 }
 
-
 // Int64Uplus wraps MEOS C function int64_uplus.
 func Int64Uplus(num int64) (_r0 int64, _err error) {
 	C.meos_errno_reset()
@@ -1358,7 +1246,6 @@ func Int64Uplus(num int64) (_r0 int64, _err error) {
 	}
 	return int64(_cret), nil
 }
-
 
 // Int64Xor wraps MEOS C function int64_xor.
 func Int64Xor(num1 int64, num2 int64) (_r0 int64, _err error) {
@@ -1370,7 +1257,6 @@ func Int64Xor(num1 int64, num2 int64) (_r0 int64, _err error) {
 	return int64(_cret), nil
 }
 
-
 // LeInt16Int16 wraps MEOS C function le_int16_int16.
 func LeInt16Int16(num1 int16, num2 int16) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -1380,7 +1266,6 @@ func LeInt16Int16(num1 int16, num2 int16) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // LeInt16Int32 wraps MEOS C function le_int16_int32.
 func LeInt16Int32(num1 int16, num2 int32) (_r0 bool, _err error) {
@@ -1392,7 +1277,6 @@ func LeInt16Int32(num1 int16, num2 int32) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // LeInt16Int64 wraps MEOS C function le_int16_int64.
 func LeInt16Int64(num1 int16, num2 int64) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -1402,7 +1286,6 @@ func LeInt16Int64(num1 int16, num2 int64) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // LeInt32Int16 wraps MEOS C function le_int32_int16.
 func LeInt32Int16(num1 int32, num2 int16) (_r0 bool, _err error) {
@@ -1414,7 +1297,6 @@ func LeInt32Int16(num1 int32, num2 int16) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // LeInt32Int32 wraps MEOS C function le_int32_int32.
 func LeInt32Int32(num1 int32, num2 int32) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -1424,7 +1306,6 @@ func LeInt32Int32(num1 int32, num2 int32) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // LeInt32Int64 wraps MEOS C function le_int32_int64.
 func LeInt32Int64(num1 int32, num2 int64) (_r0 bool, _err error) {
@@ -1436,7 +1317,6 @@ func LeInt32Int64(num1 int32, num2 int64) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // LeInt64Int16 wraps MEOS C function le_int64_int16.
 func LeInt64Int16(num1 int64, num2 int16) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -1446,7 +1326,6 @@ func LeInt64Int16(num1 int64, num2 int16) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // LeInt64Int32 wraps MEOS C function le_int64_int32.
 func LeInt64Int32(num1 int64, num2 int32) (_r0 bool, _err error) {
@@ -1458,7 +1337,6 @@ func LeInt64Int32(num1 int64, num2 int32) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // LeInt64Int64 wraps MEOS C function le_int64_int64.
 func LeInt64Int64(num1 int64, num2 int64) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -1468,7 +1346,6 @@ func LeInt64Int64(num1 int64, num2 int64) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // LtInt16Int16 wraps MEOS C function lt_int16_int16.
 func LtInt16Int16(num1 int16, num2 int16) (_r0 bool, _err error) {
@@ -1480,7 +1357,6 @@ func LtInt16Int16(num1 int16, num2 int16) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // LtInt16Int32 wraps MEOS C function lt_int16_int32.
 func LtInt16Int32(num1 int16, num2 int32) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -1490,7 +1366,6 @@ func LtInt16Int32(num1 int16, num2 int32) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // LtInt16Int64 wraps MEOS C function lt_int16_int64.
 func LtInt16Int64(num1 int16, num2 int64) (_r0 bool, _err error) {
@@ -1502,7 +1377,6 @@ func LtInt16Int64(num1 int16, num2 int64) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // LtInt32Int16 wraps MEOS C function lt_int32_int16.
 func LtInt32Int16(num1 int32, num2 int16) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -1512,7 +1386,6 @@ func LtInt32Int16(num1 int32, num2 int16) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // LtInt32Int32 wraps MEOS C function lt_int32_int32.
 func LtInt32Int32(num1 int32, num2 int32) (_r0 bool, _err error) {
@@ -1524,7 +1397,6 @@ func LtInt32Int32(num1 int32, num2 int32) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // LtInt32Int64 wraps MEOS C function lt_int32_int64.
 func LtInt32Int64(num1 int32, num2 int64) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -1534,7 +1406,6 @@ func LtInt32Int64(num1 int32, num2 int64) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // LtInt64Int16 wraps MEOS C function lt_int64_int16.
 func LtInt64Int16(num1 int64, num2 int16) (_r0 bool, _err error) {
@@ -1546,7 +1417,6 @@ func LtInt64Int16(num1 int64, num2 int16) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // LtInt64Int32 wraps MEOS C function lt_int64_int32.
 func LtInt64Int32(num1 int64, num2 int32) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -1556,7 +1426,6 @@ func LtInt64Int32(num1 int64, num2 int32) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // LtInt64Int64 wraps MEOS C function lt_int64_int64.
 func LtInt64Int64(num1 int64, num2 int64) (_r0 bool, _err error) {
@@ -1568,7 +1437,6 @@ func LtInt64Int64(num1 int64, num2 int64) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // MinusInt16Int16 wraps MEOS C function minus_int16_int16.
 func MinusInt16Int16(num1 int16, num2 int16) (_r0 int16, _err error) {
 	C.meos_errno_reset()
@@ -1578,7 +1446,6 @@ func MinusInt16Int16(num1 int16, num2 int16) (_r0 int16, _err error) {
 	}
 	return int16(_cret), nil
 }
-
 
 // MinusInt16Int32 wraps MEOS C function minus_int16_int32.
 func MinusInt16Int32(num1 int16, num2 int32) (_r0 int32, _err error) {
@@ -1590,7 +1457,6 @@ func MinusInt16Int32(num1 int16, num2 int32) (_r0 int32, _err error) {
 	return int32(_cret), nil
 }
 
-
 // MinusInt16Int64 wraps MEOS C function minus_int16_int64.
 func MinusInt16Int64(num1 int16, num2 int64) (_r0 int64, _err error) {
 	C.meos_errno_reset()
@@ -1600,7 +1466,6 @@ func MinusInt16Int64(num1 int16, num2 int64) (_r0 int64, _err error) {
 	}
 	return int64(_cret), nil
 }
-
 
 // MinusInt32Int16 wraps MEOS C function minus_int32_int16.
 func MinusInt32Int16(num1 int32, num2 int16) (_r0 int32, _err error) {
@@ -1612,7 +1477,6 @@ func MinusInt32Int16(num1 int32, num2 int16) (_r0 int32, _err error) {
 	return int32(_cret), nil
 }
 
-
 // MinusInt32Int32 wraps MEOS C function minus_int32_int32.
 func MinusInt32Int32(num1 int32, num2 int32) (_r0 int32, _err error) {
 	C.meos_errno_reset()
@@ -1622,7 +1486,6 @@ func MinusInt32Int32(num1 int32, num2 int32) (_r0 int32, _err error) {
 	}
 	return int32(_cret), nil
 }
-
 
 // MinusInt32Int64 wraps MEOS C function minus_int32_int64.
 func MinusInt32Int64(num1 int32, num2 int64) (_r0 int64, _err error) {
@@ -1634,7 +1497,6 @@ func MinusInt32Int64(num1 int32, num2 int64) (_r0 int64, _err error) {
 	return int64(_cret), nil
 }
 
-
 // MinusInt64Int16 wraps MEOS C function minus_int64_int16.
 func MinusInt64Int16(num1 int64, num2 int16) (_r0 int64, _err error) {
 	C.meos_errno_reset()
@@ -1644,7 +1506,6 @@ func MinusInt64Int16(num1 int64, num2 int16) (_r0 int64, _err error) {
 	}
 	return int64(_cret), nil
 }
-
 
 // MinusInt64Int32 wraps MEOS C function minus_int64_int32.
 func MinusInt64Int32(num1 int64, num2 int32) (_r0 int64, _err error) {
@@ -1656,7 +1517,6 @@ func MinusInt64Int32(num1 int64, num2 int32) (_r0 int64, _err error) {
 	return int64(_cret), nil
 }
 
-
 // MinusInt64Int64 wraps MEOS C function minus_int64_int64.
 func MinusInt64Int64(num1 int64, num2 int64) (_r0 int64, _err error) {
 	C.meos_errno_reset()
@@ -1666,7 +1526,6 @@ func MinusInt64Int64(num1 int64, num2 int64) (_r0 int64, _err error) {
 	}
 	return int64(_cret), nil
 }
-
 
 // MulInt16Int16 wraps MEOS C function mul_int16_int16.
 func MulInt16Int16(num1 int16, num2 int16) (_r0 int16, _err error) {
@@ -1678,7 +1537,6 @@ func MulInt16Int16(num1 int16, num2 int16) (_r0 int16, _err error) {
 	return int16(_cret), nil
 }
 
-
 // MulInt16Int32 wraps MEOS C function mul_int16_int32.
 func MulInt16Int32(num1 int16, num2 int32) (_r0 int32, _err error) {
 	C.meos_errno_reset()
@@ -1688,7 +1546,6 @@ func MulInt16Int32(num1 int16, num2 int32) (_r0 int32, _err error) {
 	}
 	return int32(_cret), nil
 }
-
 
 // MulInt16Int64 wraps MEOS C function mul_int16_int64.
 func MulInt16Int64(num1 int16, num2 int64) (_r0 int64, _err error) {
@@ -1700,7 +1557,6 @@ func MulInt16Int64(num1 int16, num2 int64) (_r0 int64, _err error) {
 	return int64(_cret), nil
 }
 
-
 // MulInt32Int16 wraps MEOS C function mul_int32_int16.
 func MulInt32Int16(num1 int32, num2 int16) (_r0 int32, _err error) {
 	C.meos_errno_reset()
@@ -1710,7 +1566,6 @@ func MulInt32Int16(num1 int32, num2 int16) (_r0 int32, _err error) {
 	}
 	return int32(_cret), nil
 }
-
 
 // MulInt32Int32 wraps MEOS C function mul_int32_int32.
 func MulInt32Int32(num1 int32, num2 int32) (_r0 int32, _err error) {
@@ -1722,7 +1577,6 @@ func MulInt32Int32(num1 int32, num2 int32) (_r0 int32, _err error) {
 	return int32(_cret), nil
 }
 
-
 // MulInt32Int64 wraps MEOS C function mul_int32_int64.
 func MulInt32Int64(num1 int32, num2 int64) (_r0 int64, _err error) {
 	C.meos_errno_reset()
@@ -1732,7 +1586,6 @@ func MulInt32Int64(num1 int32, num2 int64) (_r0 int64, _err error) {
 	}
 	return int64(_cret), nil
 }
-
 
 // MulInt64Int16 wraps MEOS C function mul_int64_int16.
 func MulInt64Int16(num1 int64, num2 int16) (_r0 int64, _err error) {
@@ -1744,7 +1597,6 @@ func MulInt64Int16(num1 int64, num2 int16) (_r0 int64, _err error) {
 	return int64(_cret), nil
 }
 
-
 // MulInt64Int32 wraps MEOS C function mul_int64_int32.
 func MulInt64Int32(num1 int64, num2 int32) (_r0 int64, _err error) {
 	C.meos_errno_reset()
@@ -1754,7 +1606,6 @@ func MulInt64Int32(num1 int64, num2 int32) (_r0 int64, _err error) {
 	}
 	return int64(_cret), nil
 }
-
 
 // MulInt64Int64 wraps MEOS C function mul_int64_int64.
 func MulInt64Int64(num1 int64, num2 int64) (_r0 int64, _err error) {
@@ -1766,7 +1617,6 @@ func MulInt64Int64(num1 int64, num2 int64) (_r0 int64, _err error) {
 	return int64(_cret), nil
 }
 
-
 // NeInt16Int16 wraps MEOS C function ne_int16_int16.
 func NeInt16Int16(num1 int16, num2 int16) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -1776,7 +1626,6 @@ func NeInt16Int16(num1 int16, num2 int16) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // NeInt16Int32 wraps MEOS C function ne_int16_int32.
 func NeInt16Int32(num1 int16, num2 int32) (_r0 bool, _err error) {
@@ -1788,7 +1637,6 @@ func NeInt16Int32(num1 int16, num2 int32) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // NeInt16Int64 wraps MEOS C function ne_int16_int64.
 func NeInt16Int64(num1 int16, num2 int64) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -1798,7 +1646,6 @@ func NeInt16Int64(num1 int16, num2 int64) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // NeInt32Int16 wraps MEOS C function ne_int32_int16.
 func NeInt32Int16(num1 int32, num2 int16) (_r0 bool, _err error) {
@@ -1810,7 +1657,6 @@ func NeInt32Int16(num1 int32, num2 int16) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // NeInt32Int32 wraps MEOS C function ne_int32_int32.
 func NeInt32Int32(num1 int32, num2 int32) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -1820,7 +1666,6 @@ func NeInt32Int32(num1 int32, num2 int32) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // NeInt32Int64 wraps MEOS C function ne_int32_int64.
 func NeInt32Int64(num1 int32, num2 int64) (_r0 bool, _err error) {
@@ -1832,7 +1677,6 @@ func NeInt32Int64(num1 int32, num2 int64) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // NeInt64Int16 wraps MEOS C function ne_int64_int16.
 func NeInt64Int16(num1 int64, num2 int16) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -1842,7 +1686,6 @@ func NeInt64Int16(num1 int64, num2 int16) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // NeInt64Int32 wraps MEOS C function ne_int64_int32.
 func NeInt64Int32(num1 int64, num2 int32) (_r0 bool, _err error) {
@@ -1854,7 +1697,6 @@ func NeInt64Int32(num1 int64, num2 int32) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // NeInt64Int64 wraps MEOS C function ne_int64_int64.
 func NeInt64Int64(num1 int64, num2 int64) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -1864,4 +1706,3 @@ func NeInt64Int64(num1 int64, num2 int64) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-

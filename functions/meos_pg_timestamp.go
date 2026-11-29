@@ -116,7 +116,6 @@ func AddTimestampInterval(ts int64, interv *Interval) (_r0 int64, _err error) {
 	return int64(_cret), nil
 }
 
-
 // AddTimestamptzInterval wraps MEOS C function add_timestamptz_interval.
 func AddTimestamptzInterval(tstz int64, interv *Interval) (_r0 int64, _err error) {
 	C.meos_errno_reset()
@@ -126,7 +125,6 @@ func AddTimestamptzInterval(tstz int64, interv *Interval) (_r0 int64, _err error
 	}
 	return int64(_cret), nil
 }
-
 
 // AddTimestamptzIntervalAtZone wraps MEOS C function add_timestamptz_interval_at_zone.
 func AddTimestamptzIntervalAtZone(tstz int64, interv *Interval, zone string) (_r0 int64, _err error) {
@@ -140,7 +138,6 @@ func AddTimestamptzIntervalAtZone(tstz int64, interv *Interval, zone string) (_r
 	return int64(_cret), nil
 }
 
-
 // CmpTimestampTimestamp wraps MEOS C function cmp_timestamp_timestamp.
 func CmpTimestampTimestamp(ts1 int64, ts2 int64) (_r0 int32, _err error) {
 	C.meos_errno_reset()
@@ -150,7 +147,6 @@ func CmpTimestampTimestamp(ts1 int64, ts2 int64) (_r0 int32, _err error) {
 	}
 	return int32(_cret), nil
 }
-
 
 // CmpTimestampTimestamptz wraps MEOS C function cmp_timestamp_timestamptz.
 func CmpTimestampTimestamptz(ts int64, tstz int64) (_r0 int32, _err error) {
@@ -162,7 +158,6 @@ func CmpTimestampTimestamptz(ts int64, tstz int64) (_r0 int32, _err error) {
 	return int32(_cret), nil
 }
 
-
 // CmpTimestamptzTimestamp wraps MEOS C function cmp_timestamptz_timestamp.
 func CmpTimestamptzTimestamp(tstz int64, ts int64) (_r0 int32, _err error) {
 	C.meos_errno_reset()
@@ -172,7 +167,6 @@ func CmpTimestamptzTimestamp(tstz int64, ts int64) (_r0 int32, _err error) {
 	}
 	return int32(_cret), nil
 }
-
 
 // EqTimestampTimestamp wraps MEOS C function eq_timestamp_timestamp.
 func EqTimestampTimestamp(ts1 int64, ts2 int64) (_r0 bool, _err error) {
@@ -184,7 +178,6 @@ func EqTimestampTimestamp(ts1 int64, ts2 int64) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // EqTimestampTimestamptz wraps MEOS C function eq_timestamp_timestamptz.
 func EqTimestampTimestamptz(ts int64, tstz int64) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -194,7 +187,6 @@ func EqTimestampTimestamptz(ts int64, tstz int64) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // EqTimestamptzTimestamp wraps MEOS C function eq_timestamptz_timestamp.
 func EqTimestamptzTimestamp(tstz int64, ts int64) (_r0 bool, _err error) {
@@ -206,7 +198,6 @@ func EqTimestamptzTimestamp(tstz int64, ts int64) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // EqTimestamptzTimestamptz wraps MEOS C function eq_timestamptz_timestamptz.
 func EqTimestamptzTimestamptz(tstz1 int64, tstz2 int64) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -216,7 +207,6 @@ func EqTimestamptzTimestamptz(tstz1 int64, tstz2 int64) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // Float8ToTimestamptz wraps MEOS C function float8_to_timestamptz.
 func Float8ToTimestamptz(seconds float64) (_r0 int64, _err error) {
@@ -228,7 +218,6 @@ func Float8ToTimestamptz(seconds float64) (_r0 int64, _err error) {
 	return int64(_cret), nil
 }
 
-
 // GtTimestampTimestamp wraps MEOS C function gt_timestamp_timestamp.
 func GtTimestampTimestamp(ts1 int64, ts2 int64) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -238,7 +227,6 @@ func GtTimestampTimestamp(ts1 int64, ts2 int64) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // GtTimestampTimestamptz wraps MEOS C function gt_timestamp_timestamptz.
 func GtTimestampTimestamptz(ts int64, tstz int64) (_r0 bool, _err error) {
@@ -250,7 +238,6 @@ func GtTimestampTimestamptz(ts int64, tstz int64) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // GtTimestamptzTimestamp wraps MEOS C function gt_timestamptz_timestamp.
 func GtTimestamptzTimestamp(tstz int64, ts int64) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -260,7 +247,6 @@ func GtTimestamptzTimestamp(tstz int64, ts int64) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // GeTimestampTimestamp wraps MEOS C function ge_timestamp_timestamp.
 func GeTimestampTimestamp(ts1 int64, ts2 int64) (_r0 bool, _err error) {
@@ -272,7 +258,6 @@ func GeTimestampTimestamp(ts1 int64, ts2 int64) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // GeTimestampTimestamptz wraps MEOS C function ge_timestamp_timestamptz.
 func GeTimestampTimestamptz(ts int64, tstz int64) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -282,7 +267,6 @@ func GeTimestampTimestamptz(ts int64, tstz int64) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // GeTimestamptzTimestamp wraps MEOS C function ge_timestamptz_timestamp.
 func GeTimestamptzTimestamp(tstz int64, ts int64) (_r0 bool, _err error) {
@@ -294,7 +278,6 @@ func GeTimestamptzTimestamp(tstz int64, ts int64) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // LeTimestampTimestamp wraps MEOS C function le_timestamp_timestamp.
 func LeTimestampTimestamp(ts1 int64, ts2 int64) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -304,7 +287,6 @@ func LeTimestampTimestamp(ts1 int64, ts2 int64) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // LeTimestampTimestamptz wraps MEOS C function le_timestamp_timestamptz.
 func LeTimestampTimestamptz(ts int64, tstz int64) (_r0 bool, _err error) {
@@ -316,7 +298,6 @@ func LeTimestampTimestamptz(ts int64, tstz int64) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // LeTimestamptzTimestamp wraps MEOS C function le_timestamptz_timestamp.
 func LeTimestamptzTimestamp(tstz int64, ts int64) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -326,7 +307,6 @@ func LeTimestamptzTimestamp(tstz int64, ts int64) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // LtTimestampTimestamp wraps MEOS C function lt_timestamp_timestamp.
 func LtTimestampTimestamp(ts1 int64, ts2 int64) (_r0 bool, _err error) {
@@ -338,7 +318,6 @@ func LtTimestampTimestamp(ts1 int64, ts2 int64) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // LtTimestampTimestamptz wraps MEOS C function lt_timestamp_timestamptz.
 func LtTimestampTimestamptz(ts int64, tstz int64) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -348,7 +327,6 @@ func LtTimestampTimestamptz(ts int64, tstz int64) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // LtTimestamptzTimestamp wraps MEOS C function lt_timestamptz_timestamp.
 func LtTimestamptzTimestamp(tstz int64, ts int64) (_r0 bool, _err error) {
@@ -360,7 +338,6 @@ func LtTimestamptzTimestamp(tstz int64, ts int64) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // MinusTimestampInterval wraps MEOS C function minus_timestamp_interval.
 func MinusTimestampInterval(ts int64, interv *Interval) (_r0 int64, _err error) {
 	C.meos_errno_reset()
@@ -370,7 +347,6 @@ func MinusTimestampInterval(ts int64, interv *Interval) (_r0 int64, _err error) 
 	}
 	return int64(_cret), nil
 }
-
 
 // MinusTimestampTimestamp wraps MEOS C function minus_timestamp_timestamp.
 func MinusTimestampTimestamp(ts1 int64, ts2 int64) (_r0 *Interval, _err error) {
@@ -382,7 +358,6 @@ func MinusTimestampTimestamp(ts1 int64, ts2 int64) (_r0 *Interval, _err error) {
 	return &Interval{_inner: _cret}, nil
 }
 
-
 // MinusTimestamptzInterval wraps MEOS C function minus_timestamptz_interval.
 func MinusTimestamptzInterval(tstz int64, interv *Interval) (_r0 int64, _err error) {
 	C.meos_errno_reset()
@@ -392,7 +367,6 @@ func MinusTimestamptzInterval(tstz int64, interv *Interval) (_r0 int64, _err err
 	}
 	return int64(_cret), nil
 }
-
 
 // MinusTimestamptzIntervalAtZone wraps MEOS C function minus_timestamptz_interval_at_zone.
 func MinusTimestamptzIntervalAtZone(tstz int64, interv *Interval, zone string) (_r0 int64, _err error) {
@@ -406,7 +380,6 @@ func MinusTimestamptzIntervalAtZone(tstz int64, interv *Interval, zone string) (
 	return int64(_cret), nil
 }
 
-
 // MinusTimestamptzTimestamptz wraps MEOS C function minus_timestamptz_timestamptz.
 func MinusTimestamptzTimestamptz(tstz1 int64, tstz2 int64) (_r0 *Interval, _err error) {
 	C.meos_errno_reset()
@@ -416,7 +389,6 @@ func MinusTimestamptzTimestamptz(tstz1 int64, tstz2 int64) (_r0 *Interval, _err 
 	}
 	return &Interval{_inner: _cret}, nil
 }
-
 
 // NeTimestampTimestamp wraps MEOS C function ne_timestamp_timestamp.
 func NeTimestampTimestamp(ts1 int64, ts2 int64) (_r0 bool, _err error) {
@@ -428,7 +400,6 @@ func NeTimestampTimestamp(ts1 int64, ts2 int64) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // NeTimestampTimestamptz wraps MEOS C function ne_timestamp_timestamptz.
 func NeTimestampTimestamptz(ts int64, tstz int64) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -438,7 +409,6 @@ func NeTimestampTimestamptz(ts int64, tstz int64) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // NeTimestamptzTimestamp wraps MEOS C function ne_timestamptz_timestamp.
 func NeTimestamptzTimestamp(tstz int64, ts int64) (_r0 bool, _err error) {
@@ -450,7 +420,6 @@ func NeTimestamptzTimestamp(tstz int64, ts int64) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // TimestampAge wraps MEOS C function timestamp_age.
 func TimestampAge(ts1 int64, ts2 int64) (_r0 *Interval, _err error) {
 	C.meos_errno_reset()
@@ -460,7 +429,6 @@ func TimestampAge(ts1 int64, ts2 int64) (_r0 *Interval, _err error) {
 	}
 	return &Interval{_inner: _cret}, nil
 }
-
 
 // TimestampAtLocal wraps MEOS C function timestamp_at_local.
 func TimestampAtLocal(ts int64) (_r0 int64, _err error) {
@@ -472,7 +440,6 @@ func TimestampAtLocal(ts int64) (_r0 int64, _err error) {
 	return int64(_cret), nil
 }
 
-
 // TimestampBin wraps MEOS C function timestamp_bin.
 func TimestampBin(ts int64, stride *Interval, origin int64) (_r0 int64, _err error) {
 	C.meos_errno_reset()
@@ -482,7 +449,6 @@ func TimestampBin(ts int64, stride *Interval, origin int64) (_r0 int64, _err err
 	}
 	return int64(_cret), nil
 }
-
 
 // TimestampExtract wraps MEOS C function timestamp_extract.
 func TimestampExtract(ts int64, units string) (_r0 unsafe.Pointer, _err error) {
@@ -496,7 +462,6 @@ func TimestampExtract(ts int64, units string) (_r0 unsafe.Pointer, _err error) {
 	return unsafe.Pointer(_cret), nil
 }
 
-
 // TimestampHash wraps MEOS C function timestamp_hash.
 func TimestampHash(ts int64) (_r0 uint32, _err error) {
 	C.meos_errno_reset()
@@ -506,7 +471,6 @@ func TimestampHash(ts int64) (_r0 uint32, _err error) {
 	}
 	return uint32(_cret), nil
 }
-
 
 // TimestampHashExtended wraps MEOS C function timestamp_hash_extended.
 func TimestampHashExtended(tstz int64, seed uint64) (_r0 uint64, _err error) {
@@ -518,7 +482,6 @@ func TimestampHashExtended(tstz int64, seed uint64) (_r0 uint64, _err error) {
 	return uint64(_cret), nil
 }
 
-
 // TimestampIsFinite wraps MEOS C function timestamp_is_finite.
 func TimestampIsFinite(ts int64) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -528,7 +491,6 @@ func TimestampIsFinite(ts int64) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // TimestampIzone wraps MEOS C function timestamp_izone.
 func TimestampIzone(ts int64, zone *Interval) (_r0 int64, _err error) {
@@ -540,7 +502,6 @@ func TimestampIzone(ts int64, zone *Interval) (_r0 int64, _err error) {
 	return int64(_cret), nil
 }
 
-
 // TimeOfDay wraps MEOS C function time_of_day.
 func TimeOfDay() (_r0 string, _err error) {
 	C.meos_errno_reset()
@@ -550,7 +511,6 @@ func TimeOfDay() (_r0 string, _err error) {
 	}
 	return C.GoString(C.text_to_cstring(_cret)), nil
 }
-
 
 // TimestampLarger wraps MEOS C function timestamp_larger.
 func TimestampLarger(ts1 int64, ts2 int64) (_r0 int64, _err error) {
@@ -562,7 +522,6 @@ func TimestampLarger(ts1 int64, ts2 int64) (_r0 int64, _err error) {
 	return int64(_cret), nil
 }
 
-
 // TimestampMake wraps MEOS C function timestamp_make.
 func TimestampMake(year int32, month int32, mday int32, hour int32, min int32, sec float64) (_r0 int64, _err error) {
 	C.meos_errno_reset()
@@ -573,7 +532,6 @@ func TimestampMake(year int32, month int32, mday int32, hour int32, min int32, s
 	return int64(_cret), nil
 }
 
-
 // TimestampOverlaps wraps MEOS C function timestamp_overlaps.
 func TimestampOverlaps(ts1 int64, te1 int64, ts2 int64, te2 int64) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -583,7 +541,6 @@ func TimestampOverlaps(ts1 int64, te1 int64, ts2 int64, te2 int64) (_r0 bool, _e
 	}
 	return bool(_cret), nil
 }
-
 
 // TimestampPart wraps MEOS C function timestamp_part.
 func TimestampPart(ts int64, units string) (_r0 float64, _err error) {
@@ -597,7 +554,6 @@ func TimestampPart(ts int64, units string) (_r0 float64, _err error) {
 	return float64(_cret), nil
 }
 
-
 // TimestampScale wraps MEOS C function timestamp_scale.
 func TimestampScale(ts int64, typmod int32) (_r0 int64, _err error) {
 	C.meos_errno_reset()
@@ -607,7 +563,6 @@ func TimestampScale(ts int64, typmod int32) (_r0 int64, _err error) {
 	}
 	return int64(_cret), nil
 }
-
 
 // TimestampSmaller wraps MEOS C function timestamp_smaller.
 func TimestampSmaller(ts1 int64, ts2 int64) (_r0 int64, _err error) {
@@ -619,7 +574,6 @@ func TimestampSmaller(ts1 int64, ts2 int64) (_r0 int64, _err error) {
 	return int64(_cret), nil
 }
 
-
 // TimestampToTimestamptz wraps MEOS C function timestamp_to_timestamptz.
 func TimestampToTimestamptz(ts int64) (_r0 int64, _err error) {
 	C.meos_errno_reset()
@@ -629,7 +583,6 @@ func TimestampToTimestamptz(ts int64) (_r0 int64, _err error) {
 	}
 	return int64(_cret), nil
 }
-
 
 // TimestampTrunc wraps MEOS C function timestamp_trunc.
 func TimestampTrunc(ts int64, units string) (_r0 int64, _err error) {
@@ -643,7 +596,6 @@ func TimestampTrunc(ts int64, units string) (_r0 int64, _err error) {
 	return int64(_cret), nil
 }
 
-
 // TimestampZone wraps MEOS C function timestamp_zone.
 func TimestampZone(ts int64, zone string) (_r0 int64, _err error) {
 	_c_zone := C.cstring_to_text(C.CString(zone))
@@ -656,7 +608,6 @@ func TimestampZone(ts int64, zone string) (_r0 int64, _err error) {
 	return int64(_cret), nil
 }
 
-
 // TimestamptzAge wraps MEOS C function timestamptz_age.
 func TimestamptzAge(tstz1 int64, tstz2 int64) (_r0 *Interval, _err error) {
 	C.meos_errno_reset()
@@ -666,7 +617,6 @@ func TimestamptzAge(tstz1 int64, tstz2 int64) (_r0 *Interval, _err error) {
 	}
 	return &Interval{_inner: _cret}, nil
 }
-
 
 // TimestamptzAtLocal wraps MEOS C function timestamptz_at_local.
 func TimestamptzAtLocal(tstz int64) (_r0 int64, _err error) {
@@ -678,7 +628,6 @@ func TimestamptzAtLocal(tstz int64) (_r0 int64, _err error) {
 	return int64(_cret), nil
 }
 
-
 // TimestamptzBin wraps MEOS C function timestamptz_bin.
 func TimestamptzBin(tstz int64, stride *Interval, origin int64) (_r0 int64, _err error) {
 	C.meos_errno_reset()
@@ -688,7 +637,6 @@ func TimestamptzBin(tstz int64, stride *Interval, origin int64) (_r0 int64, _err
 	}
 	return int64(_cret), nil
 }
-
 
 // TimestamptzExtract wraps MEOS C function timestamptz_extract.
 func TimestamptzExtract(tstz int64, units string) (_r0 unsafe.Pointer, _err error) {
@@ -702,7 +650,6 @@ func TimestamptzExtract(tstz int64, units string) (_r0 unsafe.Pointer, _err erro
 	return unsafe.Pointer(_cret), nil
 }
 
-
 // TimestamptzHash wraps MEOS C function timestamptz_hash.
 func TimestamptzHash(tstz int64) (_r0 uint32, _err error) {
 	C.meos_errno_reset()
@@ -712,7 +659,6 @@ func TimestamptzHash(tstz int64) (_r0 uint32, _err error) {
 	}
 	return uint32(_cret), nil
 }
-
 
 // TimestamptzHashExtended wraps MEOS C function timestamptz_hash_extended.
 func TimestamptzHashExtended(tstz int64, seed uint64) (_r0 uint64, _err error) {
@@ -724,7 +670,6 @@ func TimestamptzHashExtended(tstz int64, seed uint64) (_r0 uint64, _err error) {
 	return uint64(_cret), nil
 }
 
-
 // TimestamptzIzone wraps MEOS C function timestamptz_izone.
 func TimestamptzIzone(tstz int64, zone *Interval) (_r0 int64, _err error) {
 	C.meos_errno_reset()
@@ -735,7 +680,6 @@ func TimestamptzIzone(tstz int64, zone *Interval) (_r0 int64, _err error) {
 	return int64(_cret), nil
 }
 
-
 // TimestamptzMake wraps MEOS C function timestamptz_make.
 func TimestamptzMake(year int32, month int32, day int32, hour int32, min int32, sec float64) (_r0 int64, _err error) {
 	C.meos_errno_reset()
@@ -745,7 +689,6 @@ func TimestamptzMake(year int32, month int32, day int32, hour int32, min int32, 
 	}
 	return int64(_cret), nil
 }
-
 
 // TimestamptzMakeAtTimezone wraps MEOS C function timestamptz_make_at_timezone.
 func TimestamptzMakeAtTimezone(year int32, month int32, day int32, hour int32, min int32, sec float64, zone string) (_r0 int64, _err error) {
@@ -759,7 +702,6 @@ func TimestamptzMakeAtTimezone(year int32, month int32, day int32, hour int32, m
 	return int64(_cret), nil
 }
 
-
 // TimestamptzOverlaps wraps MEOS C function timestamptz_overlaps.
 func TimestamptzOverlaps(ts1 int64, te1 int64, ts2 int64, te2 int64) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -769,7 +711,6 @@ func TimestamptzOverlaps(ts1 int64, te1 int64, ts2 int64, te2 int64) (_r0 bool, 
 	}
 	return bool(_cret), nil
 }
-
 
 // TimestamptzPart wraps MEOS C function timestamptz_part.
 func TimestamptzPart(tstz int64, units string) (_r0 float64, _err error) {
@@ -783,7 +724,6 @@ func TimestamptzPart(tstz int64, units string) (_r0 float64, _err error) {
 	return float64(_cret), nil
 }
 
-
 // TimestamptzScale wraps MEOS C function timestamptz_scale.
 func TimestamptzScale(tstz int64, typmod int32) (_r0 int64, _err error) {
 	C.meos_errno_reset()
@@ -793,7 +733,6 @@ func TimestamptzScale(tstz int64, typmod int32) (_r0 int64, _err error) {
 	}
 	return int64(_cret), nil
 }
-
 
 // TimestamptzShift wraps MEOS C function timestamptz_shift.
 func TimestamptzShift(tstz int64, interv *Interval) (_r0 int64, _err error) {
@@ -805,7 +744,6 @@ func TimestamptzShift(tstz int64, interv *Interval) (_r0 int64, _err error) {
 	return int64(_cret), nil
 }
 
-
 // TimestamptzToTimestamp wraps MEOS C function timestamptz_to_timestamp.
 func TimestamptzToTimestamp(tstz int64) (_r0 int64, _err error) {
 	C.meos_errno_reset()
@@ -815,7 +753,6 @@ func TimestamptzToTimestamp(tstz int64) (_r0 int64, _err error) {
 	}
 	return int64(_cret), nil
 }
-
 
 // TimestamptzTrunc wraps MEOS C function timestamptz_trunc.
 func TimestamptzTrunc(tstz int64, units string) (_r0 int64, _err error) {
@@ -828,7 +765,6 @@ func TimestamptzTrunc(tstz int64, units string) (_r0 int64, _err error) {
 	}
 	return int64(_cret), nil
 }
-
 
 // TimestamptzTruncZone wraps MEOS C function timestamptz_trunc_zone.
 func TimestamptzTruncZone(tstz int64, units string, zone string) (_r0 int64, _err error) {
@@ -844,7 +780,6 @@ func TimestamptzTruncZone(tstz int64, units string, zone string) (_r0 int64, _er
 	return int64(_cret), nil
 }
 
-
 // TimestamptzZone wraps MEOS C function timestamptz_zone.
 func TimestamptzZone(tstz int64, zone string) (_r0 int64, _err error) {
 	_c_zone := C.cstring_to_text(C.CString(zone))
@@ -856,4 +791,3 @@ func TimestamptzZone(tstz int64, zone string) (_r0 int64, _err error) {
 	}
 	return int64(_cret), nil
 }
-

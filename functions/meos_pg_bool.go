@@ -116,7 +116,6 @@ func BoolEq(arg1 bool, arg2 bool) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // BoolGe wraps MEOS C function bool_ge.
 func BoolGe(arg1 bool, arg2 bool) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -126,7 +125,6 @@ func BoolGe(arg1 bool, arg2 bool) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // BoolGt wraps MEOS C function bool_gt.
 func BoolGt(arg1 bool, arg2 bool) (_r0 bool, _err error) {
@@ -138,7 +136,6 @@ func BoolGt(arg1 bool, arg2 bool) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // BoolHash wraps MEOS C function bool_hash.
 func BoolHash(arg bool) (_r0 uint32, _err error) {
 	C.meos_errno_reset()
@@ -148,7 +145,6 @@ func BoolHash(arg bool) (_r0 uint32, _err error) {
 	}
 	return uint32(_cret), nil
 }
-
 
 // BoolHashExtended wraps MEOS C function bool_hash_extended.
 func BoolHashExtended(arg bool, seed int64) (_r0 uint64, _err error) {
@@ -160,7 +156,6 @@ func BoolHashExtended(arg bool, seed int64) (_r0 uint64, _err error) {
 	return uint64(_cret), nil
 }
 
-
 // BoolLe wraps MEOS C function bool_le.
 func BoolLe(arg1 bool, arg2 bool) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -170,7 +165,6 @@ func BoolLe(arg1 bool, arg2 bool) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // BoolLt wraps MEOS C function bool_lt.
 func BoolLt(arg1 bool, arg2 bool) (_r0 bool, _err error) {
@@ -182,7 +176,6 @@ func BoolLt(arg1 bool, arg2 bool) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // BoolNe wraps MEOS C function bool_ne.
 func BoolNe(arg1 bool, arg2 bool) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -193,7 +186,6 @@ func BoolNe(arg1 bool, arg2 bool) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // BoolToText wraps MEOS C function bool_to_text.
 func BoolToText(b bool) (_r0 string, _err error) {
 	C.meos_errno_reset()
@@ -203,4 +195,3 @@ func BoolToText(b bool) (_r0 string, _err error) {
 	}
 	return C.GoString(C.text_to_cstring(_cret)), nil
 }
-

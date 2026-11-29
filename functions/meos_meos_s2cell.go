@@ -118,7 +118,6 @@ func S2cellAsHexwkb(cell S2CellId, variant uint8) (_r0 string, _err error) {
 	return takeString(_cret, _size), nil
 }
 
-
 // S2cellAsWKB wraps MEOS C function s2cell_as_wkb.
 func S2cellAsWKB(cell S2CellId, variant uint8, size_out unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -128,7 +127,6 @@ func S2cellAsWKB(cell S2CellId, variant uint8, size_out unsafe.Pointer) (_r0 uns
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // S2cellFromHexwkb wraps MEOS C function s2cell_from_hexwkb.
 func S2cellFromHexwkb(hexwkb string) (_r0 S2CellId, _err error) {
@@ -142,7 +140,6 @@ func S2cellFromHexwkb(hexwkb string) (_r0 S2CellId, _err error) {
 	return S2CellId(_cret), nil
 }
 
-
 // S2cellFromWKB wraps MEOS C function s2cell_from_wkb.
 func S2cellFromWKB(wkb unsafe.Pointer, size uint) (_r0 S2CellId, _err error) {
 	C.meos_errno_reset()
@@ -152,7 +149,6 @@ func S2cellFromWKB(wkb unsafe.Pointer, size uint) (_r0 S2CellId, _err error) {
 	}
 	return S2CellId(_cret), nil
 }
-
 
 // S2cellIn wraps MEOS C function s2cell_in.
 func S2cellIn(str string) (_r0 S2CellId, _err error) {
@@ -166,7 +162,6 @@ func S2cellIn(str string) (_r0 S2CellId, _err error) {
 	return S2CellId(_cret), nil
 }
 
-
 // BigintToS2cell wraps MEOS C function bigint_to_s2cell.
 func BigintToS2cell(i int64) (_r0 S2CellId, _err error) {
 	C.meos_errno_reset()
@@ -176,7 +171,6 @@ func BigintToS2cell(i int64) (_r0 S2CellId, _err error) {
 	}
 	return S2CellId(_cret), nil
 }
-
 
 // S2cellOut wraps MEOS C function s2cell_out.
 func S2cellOut(cell S2CellId) (_r0 string, _err error) {
@@ -190,7 +184,6 @@ func S2cellOut(cell S2CellId) (_r0 string, _err error) {
 	return takeString(_cret, _size), nil
 }
 
-
 // S2cellEq wraps MEOS C function s2cell_eq.
 func S2cellEq(a S2CellId, b S2CellId) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -200,7 +193,6 @@ func S2cellEq(a S2CellId, b S2CellId) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // S2cellNe wraps MEOS C function s2cell_ne.
 func S2cellNe(a S2CellId, b S2CellId) (_r0 bool, _err error) {
@@ -212,7 +204,6 @@ func S2cellNe(a S2CellId, b S2CellId) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // S2cellLt wraps MEOS C function s2cell_lt.
 func S2cellLt(a S2CellId, b S2CellId) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -222,7 +213,6 @@ func S2cellLt(a S2CellId, b S2CellId) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // S2cellLe wraps MEOS C function s2cell_le.
 func S2cellLe(a S2CellId, b S2CellId) (_r0 bool, _err error) {
@@ -234,7 +224,6 @@ func S2cellLe(a S2CellId, b S2CellId) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // S2cellGt wraps MEOS C function s2cell_gt.
 func S2cellGt(a S2CellId, b S2CellId) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -244,7 +233,6 @@ func S2cellGt(a S2CellId, b S2CellId) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // S2cellGe wraps MEOS C function s2cell_ge.
 func S2cellGe(a S2CellId, b S2CellId) (_r0 bool, _err error) {
@@ -256,7 +244,6 @@ func S2cellGe(a S2CellId, b S2CellId) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // S2cellCmp wraps MEOS C function s2cell_cmp.
 func S2cellCmp(a S2CellId, b S2CellId) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -266,7 +253,6 @@ func S2cellCmp(a S2CellId, b S2CellId) (_r0 int, _err error) {
 	}
 	return int(_cret), nil
 }
-
 
 // S2cellHash wraps MEOS C function s2cell_hash.
 func S2cellHash(cell S2CellId) (_r0 uint32, _err error) {
@@ -278,7 +264,6 @@ func S2cellHash(cell S2CellId) (_r0 uint32, _err error) {
 	return uint32(_cret), nil
 }
 
-
 // S2cellHashExtended wraps MEOS C function s2cell_hash_extended.
 func S2cellHashExtended(cell S2CellId, seed uint64) (_r0 uint64, _err error) {
 	C.meos_errno_reset()
@@ -289,7 +274,6 @@ func S2cellHashExtended(cell S2CellId, seed uint64) (_r0 uint64, _err error) {
 	return uint64(_cret), nil
 }
 
-
 // S2cellIsValidCell wraps MEOS C function s2cell_is_valid_cell.
 func S2cellIsValidCell(cell S2CellId) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -299,7 +283,6 @@ func S2cellIsValidCell(cell S2CellId) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // S2cellCellToToken wraps MEOS C function s2cell_cell_to_token.
 func S2cellCellToToken(cell S2CellId) (_r0 string, _err error) {
@@ -313,7 +296,6 @@ func S2cellCellToToken(cell S2CellId) (_r0 string, _err error) {
 	return takeString(_cret, _size), nil
 }
 
-
 // S2cellTokenToCell wraps MEOS C function s2cell_token_to_cell.
 func S2cellTokenToCell(token string) (_r0 S2CellId, _err error) {
 	_c_token := C.CString(token)
@@ -326,7 +308,6 @@ func S2cellTokenToCell(token string) (_r0 S2CellId, _err error) {
 	return S2CellId(_cret), nil
 }
 
-
 // S2cellGetResolution wraps MEOS C function s2cell_get_resolution.
 func S2cellGetResolution(cell S2CellId) (_r0 uint32, _err error) {
 	C.meos_errno_reset()
@@ -336,7 +317,6 @@ func S2cellGetResolution(cell S2CellId) (_r0 uint32, _err error) {
 	}
 	return uint32(_cret), nil
 }
-
 
 // S2cellGetFace wraps MEOS C function s2cell_get_face.
 func S2cellGetFace(cell S2CellId) (_r0 uint32, _err error) {
@@ -348,7 +328,6 @@ func S2cellGetFace(cell S2CellId) (_r0 uint32, _err error) {
 	return uint32(_cret), nil
 }
 
-
 // S2cellCellToParent wraps MEOS C function s2cell_cell_to_parent.
 func S2cellCellToParent(cell S2CellId, level uint32) (_r0 S2CellId, _err error) {
 	C.meos_errno_reset()
@@ -358,7 +337,6 @@ func S2cellCellToParent(cell S2CellId, level uint32) (_r0 S2CellId, _err error) 
 	}
 	return S2CellId(_cret), nil
 }
-
 
 // S2cellCellToChild wraps MEOS C function s2cell_cell_to_child.
 func S2cellCellToChild(cell S2CellId, level uint32, position uint32) (_r0 S2CellId, _err error) {
@@ -370,7 +348,6 @@ func S2cellCellToChild(cell S2CellId, level uint32, position uint32) (_r0 S2Cell
 	return S2CellId(_cret), nil
 }
 
-
 // S2cellCellToChildren wraps MEOS C function s2cell_cell_to_children.
 func S2cellCellToChildren(cell S2CellId, level uint32, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -380,7 +357,6 @@ func S2cellCellToChildren(cell S2CellId, level uint32, count unsafe.Pointer) (_r
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // S2cellCellContains wraps MEOS C function s2cell_cell_contains.
 func S2cellCellContains(cell S2CellId, other S2CellId) (_r0 bool, _err error) {
@@ -392,7 +368,6 @@ func S2cellCellContains(cell S2CellId, other S2CellId) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // S2cellCommonAncestorLevel wraps MEOS C function s2cell_common_ancestor_level.
 func S2cellCommonAncestorLevel(a S2CellId, b S2CellId) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -402,7 +377,6 @@ func S2cellCommonAncestorLevel(a S2CellId, b S2CellId) (_r0 int, _err error) {
 	}
 	return int(_cret), nil
 }
-
 
 // S2cellRangeMin wraps MEOS C function s2cell_range_min.
 func S2cellRangeMin(cell S2CellId) (_r0 S2CellId, _err error) {
@@ -414,7 +388,6 @@ func S2cellRangeMin(cell S2CellId) (_r0 S2CellId, _err error) {
 	return S2CellId(_cret), nil
 }
 
-
 // S2cellRangeMax wraps MEOS C function s2cell_range_max.
 func S2cellRangeMax(cell S2CellId) (_r0 S2CellId, _err error) {
 	C.meos_errno_reset()
@@ -424,7 +397,6 @@ func S2cellRangeMax(cell S2CellId) (_r0 S2CellId, _err error) {
 	}
 	return S2CellId(_cret), nil
 }
-
 
 // S2cellEdgeNeighbors wraps MEOS C function s2cell_edge_neighbors.
 func S2cellEdgeNeighbors(cell S2CellId, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
@@ -436,7 +408,6 @@ func S2cellEdgeNeighbors(cell S2CellId, count unsafe.Pointer) (_r0 unsafe.Pointe
 	return unsafe.Pointer(_cret), nil
 }
 
-
 // S2cellPointToCell wraps MEOS C function s2cell_point_to_cell.
 func S2cellPointToCell(longitude float64, latitude float64, level uint32) (_r0 S2CellId, _err error) {
 	C.meos_errno_reset()
@@ -446,7 +417,6 @@ func S2cellPointToCell(longitude float64, latitude float64, level uint32) (_r0 S
 	}
 	return S2CellId(_cret), nil
 }
-
 
 // S2cellCellArea wraps MEOS C function s2cell_cell_area.
 func S2cellCellArea(cell S2CellId) (_r0 float64, _err error) {
@@ -458,7 +428,6 @@ func S2cellCellArea(cell S2CellId) (_r0 float64, _err error) {
 	return float64(_cret), nil
 }
 
-
 // S2cellEdgeLength wraps MEOS C function s2cell_edge_length.
 func S2cellEdgeLength(cell S2CellId, edge uint32) (_r0 float64, _err error) {
 	C.meos_errno_reset()
@@ -468,7 +437,6 @@ func S2cellEdgeLength(cell S2CellId, edge uint32) (_r0 float64, _err error) {
 	}
 	return float64(_cret), nil
 }
-
 
 // GeoToS2cellCell wraps MEOS C function geo_to_s2cell_cell.
 func GeoToS2cellCell(point *Geom, level int32) (_r0 S2CellId, _err error) {
@@ -480,7 +448,6 @@ func GeoToS2cellCell(point *Geom, level int32) (_r0 S2CellId, _err error) {
 	return S2CellId(_cret), nil
 }
 
-
 // GeoToS2cellSet wraps MEOS C function geo_to_s2cell_set.
 func GeoToS2cellSet(gs *Geom, level int32) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
@@ -490,7 +457,6 @@ func GeoToS2cellSet(gs *Geom, level int32) (_r0 *Set, _err error) {
 	}
 	return &Set{_inner: _cret}, nil
 }
-
 
 // S2cellCellToGeogpoint wraps MEOS C function s2cell_cell_to_geogpoint.
 func S2cellCellToGeogpoint(cell S2CellId) (_r0 *Geom, _err error) {
@@ -502,7 +468,6 @@ func S2cellCellToGeogpoint(cell S2CellId) (_r0 *Geom, _err error) {
 	return &Geom{_inner: _cret}, nil
 }
 
-
 // S2cellCellToGeog wraps MEOS C function s2cell_cell_to_geog.
 func S2cellCellToGeog(cell S2CellId) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
@@ -512,7 +477,6 @@ func S2cellCellToGeog(cell S2CellId) (_r0 *Geom, _err error) {
 	}
 	return &Geom{_inner: _cret}, nil
 }
-
 
 // EverEqS2cellsetTs2cell wraps MEOS C function ever_eq_s2cellset_ts2cell.
 func EverEqS2cellsetTs2cell(cells *Set, temp *Temporal) (_r0 int, _err error) {
@@ -524,7 +488,6 @@ func EverEqS2cellsetTs2cell(cells *Set, temp *Temporal) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
-
 // EverEqTs2cellS2cellset wraps MEOS C function ever_eq_ts2cell_s2cellset.
 func EverEqTs2cellS2cellset(temp *Temporal, cells *Set) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -534,7 +497,6 @@ func EverEqTs2cellS2cellset(temp *Temporal, cells *Set) (_r0 int, _err error) {
 	}
 	return int(_cret), nil
 }
-
 
 // S2cellToSTBOX wraps MEOS C function s2cell_to_stbox.
 func S2cellToSTBOX(cell S2CellId) (_r0 *STBox, _err error) {
@@ -546,7 +508,6 @@ func S2cellToSTBOX(cell S2CellId) (_r0 *STBox, _err error) {
 	return &STBox{_inner: _cret}, nil
 }
 
-
 // S2cellTimestamptzToSTBOX wraps MEOS C function s2cell_timestamptz_to_stbox.
 func S2cellTimestamptzToSTBOX(cell S2CellId, t int64) (_r0 *STBox, _err error) {
 	C.meos_errno_reset()
@@ -556,7 +517,6 @@ func S2cellTimestamptzToSTBOX(cell S2CellId, t int64) (_r0 *STBox, _err error) {
 	}
 	return &STBox{_inner: _cret}, nil
 }
-
 
 // S2cellTstzspanToSTBOX wraps MEOS C function s2cell_tstzspan_to_stbox.
 func S2cellTstzspanToSTBOX(cell S2CellId, s *Span) (_r0 *STBox, _err error) {
@@ -568,7 +528,6 @@ func S2cellTstzspanToSTBOX(cell S2CellId, s *Span) (_r0 *STBox, _err error) {
 	return &STBox{_inner: _cret}, nil
 }
 
-
 // S2cellEdgeNeighborsSet wraps MEOS C function s2cell_edge_neighbors_set.
 func S2cellEdgeNeighborsSet(cell S2CellId) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
@@ -578,7 +537,6 @@ func S2cellEdgeNeighborsSet(cell S2CellId) (_r0 *Set, _err error) {
 	}
 	return &Set{_inner: _cret}, nil
 }
-
 
 // S2cellCellToChildrenSet wraps MEOS C function s2cell_cell_to_children_set.
 func S2cellCellToChildrenSet(cell S2CellId, children_level int) (_r0 *Set, _err error) {
@@ -590,7 +548,6 @@ func S2cellCellToChildrenSet(cell S2CellId, children_level int) (_r0 *Set, _err 
 	return &Set{_inner: _cret}, nil
 }
 
-
 // S2cellsetCompactCells wraps MEOS C function s2cellset_compact_cells.
 func S2cellsetCompactCells(cells *Set) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
@@ -600,7 +557,6 @@ func S2cellsetCompactCells(cells *Set) (_r0 *Set, _err error) {
 	}
 	return &Set{_inner: _cret}, nil
 }
-
 
 // S2cellsetUncompactCells wraps MEOS C function s2cellset_uncompact_cells.
 func S2cellsetUncompactCells(cells *Set, resolution int) (_r0 *Set, _err error) {
@@ -612,7 +568,6 @@ func S2cellsetUncompactCells(cells *Set, resolution int) (_r0 *Set, _err error) 
 	return &Set{_inner: _cret}, nil
 }
 
-
 // S2cellCellToCover wraps MEOS C function s2cell_cell_to_cover.
 func S2cellCellToCover(cell S2CellId, resolution int) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
@@ -623,7 +578,6 @@ func S2cellCellToCover(cell S2CellId, resolution int) (_r0 *Set, _err error) {
 	return &Set{_inner: _cret}, nil
 }
 
-
 // S2cellsetCoverCells wraps MEOS C function s2cellset_cover_cells.
 func S2cellsetCoverCells(cells *Set, resolution int) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
@@ -633,7 +587,6 @@ func S2cellsetCoverCells(cells *Set, resolution int) (_r0 *Set, _err error) {
 	}
 	return &Set{_inner: _cret}, nil
 }
-
 
 // S2cellsetIn wraps MEOS C function s2cellset_in.
 func S2cellsetIn(str string) (_r0 *Set, _err error) {
@@ -647,7 +600,6 @@ func S2cellsetIn(str string) (_r0 *Set, _err error) {
 	return &Set{_inner: _cret}, nil
 }
 
-
 // S2cellsetMake wraps MEOS C function s2cellset_make.
 func S2cellsetMake(values unsafe.Pointer, count int) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
@@ -657,7 +609,6 @@ func S2cellsetMake(values unsafe.Pointer, count int) (_r0 *Set, _err error) {
 	}
 	return &Set{_inner: _cret}, nil
 }
-
 
 // S2cellsetEndValue wraps MEOS C function s2cellset_end_value.
 func S2cellsetEndValue(s *Set) (_r0 S2CellId, _err error) {
@@ -669,7 +620,6 @@ func S2cellsetEndValue(s *Set) (_r0 S2CellId, _err error) {
 	return S2CellId(_cret), nil
 }
 
-
 // S2cellsetStartValue wraps MEOS C function s2cellset_start_value.
 func S2cellsetStartValue(s *Set) (_r0 S2CellId, _err error) {
 	C.meos_errno_reset()
@@ -679,7 +629,6 @@ func S2cellsetStartValue(s *Set) (_r0 S2CellId, _err error) {
 	}
 	return S2CellId(_cret), nil
 }
-
 
 // S2cellsetValueN wraps MEOS C function s2cellset_value_n.
 func S2cellsetValueN(s *Set, n int) (_r0 bool, _r1 S2CellId, _err error) {
@@ -692,7 +641,6 @@ func S2cellsetValueN(s *Set, n int) (_r0 bool, _r1 S2CellId, _err error) {
 	return bool(_cret), S2CellId(_out_result), nil
 }
 
-
 // S2cellsetValues wraps MEOS C function s2cellset_values.
 func S2cellsetValues(s *Set, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -702,7 +650,6 @@ func S2cellsetValues(s *Set, count unsafe.Pointer) (_r0 unsafe.Pointer, _err err
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // ContainedS2cellSet wraps MEOS C function contained_s2cell_set.
 func ContainedS2cellSet(cell S2CellId, s *Set) (_r0 bool, _err error) {
@@ -714,7 +661,6 @@ func ContainedS2cellSet(cell S2CellId, s *Set) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-
 // ContainsSetS2cell wraps MEOS C function contains_set_s2cell.
 func ContainsSetS2cell(s *Set, cell S2CellId) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -724,7 +670,6 @@ func ContainsSetS2cell(s *Set, cell S2CellId) (_r0 bool, _err error) {
 	}
 	return bool(_cret), nil
 }
-
 
 // IntersectionS2cellSet wraps MEOS C function intersection_s2cell_set.
 func IntersectionS2cellSet(cell S2CellId, s *Set) (_r0 *Set, _err error) {
@@ -736,7 +681,6 @@ func IntersectionS2cellSet(cell S2CellId, s *Set) (_r0 *Set, _err error) {
 	return &Set{_inner: _cret}, nil
 }
 
-
 // IntersectionSetS2cell wraps MEOS C function intersection_set_s2cell.
 func IntersectionSetS2cell(s *Set, cell S2CellId) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
@@ -746,7 +690,6 @@ func IntersectionSetS2cell(s *Set, cell S2CellId) (_r0 *Set, _err error) {
 	}
 	return &Set{_inner: _cret}, nil
 }
-
 
 // MinusS2cellSet wraps MEOS C function minus_s2cell_set.
 func MinusS2cellSet(cell S2CellId, s *Set) (_r0 *Set, _err error) {
@@ -758,7 +701,6 @@ func MinusS2cellSet(cell S2CellId, s *Set) (_r0 *Set, _err error) {
 	return &Set{_inner: _cret}, nil
 }
 
-
 // MinusSetS2cell wraps MEOS C function minus_set_s2cell.
 func MinusSetS2cell(s *Set, cell S2CellId) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
@@ -768,7 +710,6 @@ func MinusSetS2cell(s *Set, cell S2CellId) (_r0 *Set, _err error) {
 	}
 	return &Set{_inner: _cret}, nil
 }
-
 
 // UnionS2cellSet wraps MEOS C function union_s2cell_set.
 func UnionS2cellSet(cell S2CellId, s *Set) (_r0 *Set, _err error) {
@@ -780,7 +721,6 @@ func UnionS2cellSet(cell S2CellId, s *Set) (_r0 *Set, _err error) {
 	return &Set{_inner: _cret}, nil
 }
 
-
 // UnionSetS2cell wraps MEOS C function union_set_s2cell.
 func UnionSetS2cell(s *Set, cell S2CellId) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
@@ -791,7 +731,6 @@ func UnionSetS2cell(s *Set, cell S2CellId) (_r0 *Set, _err error) {
 	return &Set{_inner: _cret}, nil
 }
 
-
 // S2cellUnionTransfn wraps MEOS C function s2cell_union_transfn.
 func S2cellUnionTransfn(state *Set, cell S2CellId) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
@@ -801,7 +740,6 @@ func S2cellUnionTransfn(state *Set, cell S2CellId) (_r0 *Set, _err error) {
 	}
 	return &Set{_inner: _cret}, nil
 }
-
 
 // Ts2cellIn wraps MEOS C function ts2cell_in.
 func Ts2cellIn(str string) (_r0 *Temporal, _err error) {
@@ -815,7 +753,6 @@ func Ts2cellIn(str string) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // Ts2cellinstIn wraps MEOS C function ts2cellinst_in.
 func Ts2cellinstIn(str string) (_r0 *TInstant, _err error) {
 	_c_str := C.CString(str)
@@ -827,7 +764,6 @@ func Ts2cellinstIn(str string) (_r0 *TInstant, _err error) {
 	}
 	return &TInstant{_inner: _cret}, nil
 }
-
 
 // Ts2cellseqIn wraps MEOS C function ts2cellseq_in.
 func Ts2cellseqIn(str string, interp Interpolation) (_r0 *TSequence, _err error) {
@@ -841,7 +777,6 @@ func Ts2cellseqIn(str string, interp Interpolation) (_r0 *TSequence, _err error)
 	return &TSequence{_inner: _cret}, nil
 }
 
-
 // Ts2cellseqsetIn wraps MEOS C function ts2cellseqset_in.
 func Ts2cellseqsetIn(str string) (_r0 *TSequenceSet, _err error) {
 	_c_str := C.CString(str)
@@ -853,7 +788,6 @@ func Ts2cellseqsetIn(str string) (_r0 *TSequenceSet, _err error) {
 	}
 	return &TSequenceSet{_inner: _cret}, nil
 }
-
 
 // Ts2cellFromMFJSON wraps MEOS C function ts2cell_from_mfjson.
 func Ts2cellFromMFJSON(mfjson string) (_r0 *Temporal, _err error) {
@@ -867,7 +801,6 @@ func Ts2cellFromMFJSON(mfjson string) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // Ts2cellinstMake wraps MEOS C function ts2cellinst_make.
 func Ts2cellinstMake(value S2CellId, t int64) (_r0 *TInstant, _err error) {
 	C.meos_errno_reset()
@@ -877,7 +810,6 @@ func Ts2cellinstMake(value S2CellId, t int64) (_r0 *TInstant, _err error) {
 	}
 	return &TInstant{_inner: _cret}, nil
 }
-
 
 // Ts2cellFromBaseTemp wraps MEOS C function ts2cell_from_base_temp.
 func Ts2cellFromBaseTemp(value S2CellId, temp *Temporal) (_r0 *Temporal, _err error) {
@@ -889,7 +821,6 @@ func Ts2cellFromBaseTemp(value S2CellId, temp *Temporal) (_r0 *Temporal, _err er
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // Ts2cellseqFromBaseTstzset wraps MEOS C function ts2cellseq_from_base_tstzset.
 func Ts2cellseqFromBaseTstzset(value S2CellId, s *Set) (_r0 *TSequence, _err error) {
 	C.meos_errno_reset()
@@ -899,7 +830,6 @@ func Ts2cellseqFromBaseTstzset(value S2CellId, s *Set) (_r0 *TSequence, _err err
 	}
 	return &TSequence{_inner: _cret}, nil
 }
-
 
 // Ts2cellseqFromBaseTstzspan wraps MEOS C function ts2cellseq_from_base_tstzspan.
 func Ts2cellseqFromBaseTstzspan(value S2CellId, s *Span) (_r0 *TSequence, _err error) {
@@ -911,7 +841,6 @@ func Ts2cellseqFromBaseTstzspan(value S2CellId, s *Span) (_r0 *TSequence, _err e
 	return &TSequence{_inner: _cret}, nil
 }
 
-
 // Ts2cellseqsetFromBaseTstzspanset wraps MEOS C function ts2cellseqset_from_base_tstzspanset.
 func Ts2cellseqsetFromBaseTstzspanset(value S2CellId, ss *SpanSet) (_r0 *TSequenceSet, _err error) {
 	C.meos_errno_reset()
@@ -921,7 +850,6 @@ func Ts2cellseqsetFromBaseTstzspanset(value S2CellId, ss *SpanSet) (_r0 *TSequen
 	}
 	return &TSequenceSet{_inner: _cret}, nil
 }
-
 
 // Ts2cellseqMake wraps MEOS C function ts2cellseq_make.
 func Ts2cellseqMake(values unsafe.Pointer, times unsafe.Pointer, count int, lower_inc bool, upper_inc bool) (_r0 *TSequence, _err error) {
@@ -933,7 +861,6 @@ func Ts2cellseqMake(values unsafe.Pointer, times unsafe.Pointer, count int, lowe
 	return &TSequence{_inner: _cret}, nil
 }
 
-
 // Ts2cellseqsetMake wraps MEOS C function ts2cellseqset_make.
 func Ts2cellseqsetMake(sequences unsafe.Pointer, count int) (_r0 *TSequenceSet, _err error) {
 	C.meos_errno_reset()
@@ -943,7 +870,6 @@ func Ts2cellseqsetMake(sequences unsafe.Pointer, count int) (_r0 *TSequenceSet, 
 	}
 	return &TSequenceSet{_inner: _cret}, nil
 }
-
 
 // Ts2cellStartValue wraps MEOS C function ts2cell_start_value.
 func Ts2cellStartValue(temp *Temporal) (_r0 S2CellId, _err error) {
@@ -955,7 +881,6 @@ func Ts2cellStartValue(temp *Temporal) (_r0 S2CellId, _err error) {
 	return S2CellId(_cret), nil
 }
 
-
 // Ts2cellEndValue wraps MEOS C function ts2cell_end_value.
 func Ts2cellEndValue(temp *Temporal) (_r0 S2CellId, _err error) {
 	C.meos_errno_reset()
@@ -966,7 +891,6 @@ func Ts2cellEndValue(temp *Temporal) (_r0 S2CellId, _err error) {
 	return S2CellId(_cret), nil
 }
 
-
 // Ts2cellValue wraps MEOS C function ts2cell_value.
 func Ts2cellValue(temp *Temporal) (_r0 S2CellId, _err error) {
 	C.meos_errno_reset()
@@ -976,7 +900,6 @@ func Ts2cellValue(temp *Temporal) (_r0 S2CellId, _err error) {
 	}
 	return S2CellId(_cret), nil
 }
-
 
 // Ts2cellValueN wraps MEOS C function ts2cell_value_n.
 func Ts2cellValueN(temp *Temporal, n int) (_r0 bool, _r1 S2CellId, _err error) {
@@ -989,7 +912,6 @@ func Ts2cellValueN(temp *Temporal, n int) (_r0 bool, _r1 S2CellId, _err error) {
 	return bool(_cret), S2CellId(_out_result), nil
 }
 
-
 // Ts2cellValues wraps MEOS C function ts2cell_values.
 func Ts2cellValues(temp *Temporal, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -1000,7 +922,6 @@ func Ts2cellValues(temp *Temporal, count unsafe.Pointer) (_r0 unsafe.Pointer, _e
 	return unsafe.Pointer(_cret), nil
 }
 
-
 // Ts2cellUnnest wraps MEOS C function ts2cell_unnest.
 func Ts2cellUnnest(temp *Temporal, values unsafe.Pointer, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -1010,7 +931,6 @@ func Ts2cellUnnest(temp *Temporal, values unsafe.Pointer, count unsafe.Pointer) 
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // Ts2cellValueAtTimestamptz wraps MEOS C function ts2cell_value_at_timestamptz.
 func Ts2cellValueAtTimestamptz(temp *Temporal, t int64, strict bool) (_r0 bool, _r1 S2CellId, _err error) {
@@ -1023,7 +943,6 @@ func Ts2cellValueAtTimestamptz(temp *Temporal, t int64, strict bool) (_r0 bool, 
 	return bool(_cret), S2CellId(_out_result), nil
 }
 
-
 // S2cellToSet wraps MEOS C function s2cell_to_set.
 func S2cellToSet(cell S2CellId) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
@@ -1033,7 +952,6 @@ func S2cellToSet(cell S2CellId) (_r0 *Set, _err error) {
 	}
 	return &Set{_inner: _cret}, nil
 }
-
 
 // TbigintToTs2cell wraps MEOS C function tbigint_to_ts2cell.
 func TbigintToTs2cell(temp *Temporal) (_r0 *Temporal, _err error) {
@@ -1045,7 +963,6 @@ func TbigintToTs2cell(temp *Temporal) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // Ts2cellToTbigint wraps MEOS C function ts2cell_to_tbigint.
 func Ts2cellToTbigint(temp *Temporal) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -1055,7 +972,6 @@ func Ts2cellToTbigint(temp *Temporal) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // Ts2cellToTgeompoint wraps MEOS C function ts2cell_to_tgeompoint.
 func Ts2cellToTgeompoint(temp *Temporal) (_r0 *Temporal, _err error) {
@@ -1067,7 +983,6 @@ func Ts2cellToTgeompoint(temp *Temporal) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TgeogpointToTs2cell wraps MEOS C function tgeogpoint_to_ts2cell.
 func TgeogpointToTs2cell(temp *Temporal, level int32, border_inc bool) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -1077,7 +992,6 @@ func TgeogpointToTs2cell(temp *Temporal, level int32, border_inc bool) (_r0 *Tem
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TgeompointToTs2cell wraps MEOS C function tgeompoint_to_ts2cell.
 func TgeompointToTs2cell(temp *Temporal, level int32, border_inc bool) (_r0 *Temporal, _err error) {
@@ -1089,7 +1003,6 @@ func TgeompointToTs2cell(temp *Temporal, level int32, border_inc bool) (_r0 *Tem
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TgeogpointS2cellSplit wraps MEOS C function tgeogpoint_s2cell_split.
 func TgeogpointS2cellSplit(temp *Temporal, level int32, border_inc bool, cells unsafe.Pointer, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
@@ -1099,7 +1012,6 @@ func TgeogpointS2cellSplit(temp *Temporal, level int32, border_inc bool, cells u
 	}
 	return unsafe.Pointer(_cret), nil
 }
-
 
 // TgeompointS2cellSplit wraps MEOS C function tgeompoint_s2cell_split.
 func TgeompointS2cellSplit(temp *Temporal, level int32, border_inc bool, cells unsafe.Pointer, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
@@ -1111,7 +1023,6 @@ func TgeompointS2cellSplit(temp *Temporal, level int32, border_inc bool, cells u
 	return unsafe.Pointer(_cret), nil
 }
 
-
 // Ts2cellAtValue wraps MEOS C function ts2cell_at_value.
 func Ts2cellAtValue(temp *Temporal, cell S2CellId) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -1121,7 +1032,6 @@ func Ts2cellAtValue(temp *Temporal, cell S2CellId) (_r0 *Temporal, _err error) {
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // Ts2cellMinusValue wraps MEOS C function ts2cell_minus_value.
 func Ts2cellMinusValue(temp *Temporal, cell S2CellId) (_r0 *Temporal, _err error) {
@@ -1133,7 +1043,6 @@ func Ts2cellMinusValue(temp *Temporal, cell S2CellId) (_r0 *Temporal, _err error
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // EverEqS2cellTs2cell wraps MEOS C function ever_eq_s2cell_ts2cell.
 func EverEqS2cellTs2cell(cell S2CellId, temp *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -1143,7 +1052,6 @@ func EverEqS2cellTs2cell(cell S2CellId, temp *Temporal) (_r0 int, _err error) {
 	}
 	return int(_cret), nil
 }
-
 
 // EverEqTs2cellS2cell wraps MEOS C function ever_eq_ts2cell_s2cell.
 func EverEqTs2cellS2cell(temp *Temporal, cell S2CellId) (_r0 int, _err error) {
@@ -1155,7 +1063,6 @@ func EverEqTs2cellS2cell(temp *Temporal, cell S2CellId) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
-
 // EverNeS2cellTs2cell wraps MEOS C function ever_ne_s2cell_ts2cell.
 func EverNeS2cellTs2cell(cell S2CellId, temp *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -1165,7 +1072,6 @@ func EverNeS2cellTs2cell(cell S2CellId, temp *Temporal) (_r0 int, _err error) {
 	}
 	return int(_cret), nil
 }
-
 
 // EverNeTs2cellS2cell wraps MEOS C function ever_ne_ts2cell_s2cell.
 func EverNeTs2cellS2cell(temp *Temporal, cell S2CellId) (_r0 int, _err error) {
@@ -1177,7 +1083,6 @@ func EverNeTs2cellS2cell(temp *Temporal, cell S2CellId) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
-
 // AlwaysEqS2cellTs2cell wraps MEOS C function always_eq_s2cell_ts2cell.
 func AlwaysEqS2cellTs2cell(cell S2CellId, temp *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -1187,7 +1092,6 @@ func AlwaysEqS2cellTs2cell(cell S2CellId, temp *Temporal) (_r0 int, _err error) 
 	}
 	return int(_cret), nil
 }
-
 
 // AlwaysEqTs2cellS2cell wraps MEOS C function always_eq_ts2cell_s2cell.
 func AlwaysEqTs2cellS2cell(temp *Temporal, cell S2CellId) (_r0 int, _err error) {
@@ -1199,7 +1103,6 @@ func AlwaysEqTs2cellS2cell(temp *Temporal, cell S2CellId) (_r0 int, _err error) 
 	return int(_cret), nil
 }
 
-
 // AlwaysNeS2cellTs2cell wraps MEOS C function always_ne_s2cell_ts2cell.
 func AlwaysNeS2cellTs2cell(cell S2CellId, temp *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -1209,7 +1112,6 @@ func AlwaysNeS2cellTs2cell(cell S2CellId, temp *Temporal) (_r0 int, _err error) 
 	}
 	return int(_cret), nil
 }
-
 
 // AlwaysNeTs2cellS2cell wraps MEOS C function always_ne_ts2cell_s2cell.
 func AlwaysNeTs2cellS2cell(temp *Temporal, cell S2CellId) (_r0 int, _err error) {
@@ -1221,7 +1123,6 @@ func AlwaysNeTs2cellS2cell(temp *Temporal, cell S2CellId) (_r0 int, _err error) 
 	return int(_cret), nil
 }
 
-
 // EverEqTs2cellTs2cell wraps MEOS C function ever_eq_ts2cell_ts2cell.
 func EverEqTs2cellTs2cell(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -1231,7 +1132,6 @@ func EverEqTs2cellTs2cell(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error
 	}
 	return int(_cret), nil
 }
-
 
 // EverNeTs2cellTs2cell wraps MEOS C function ever_ne_ts2cell_ts2cell.
 func EverNeTs2cellTs2cell(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
@@ -1243,7 +1143,6 @@ func EverNeTs2cellTs2cell(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error
 	return int(_cret), nil
 }
 
-
 // AlwaysEqTs2cellTs2cell wraps MEOS C function always_eq_ts2cell_ts2cell.
 func AlwaysEqTs2cellTs2cell(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
@@ -1253,7 +1152,6 @@ func AlwaysEqTs2cellTs2cell(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err err
 	}
 	return int(_cret), nil
 }
-
 
 // AlwaysNeTs2cellTs2cell wraps MEOS C function always_ne_ts2cell_ts2cell.
 func AlwaysNeTs2cellTs2cell(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
@@ -1265,7 +1163,6 @@ func AlwaysNeTs2cellTs2cell(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err err
 	return int(_cret), nil
 }
 
-
 // TeqS2cellTs2cell wraps MEOS C function teq_s2cell_ts2cell.
 func TeqS2cellTs2cell(cell S2CellId, temp *Temporal) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -1275,7 +1172,6 @@ func TeqS2cellTs2cell(cell S2CellId, temp *Temporal) (_r0 *Temporal, _err error)
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TeqTs2cellS2cell wraps MEOS C function teq_ts2cell_s2cell.
 func TeqTs2cellS2cell(temp *Temporal, cell S2CellId) (_r0 *Temporal, _err error) {
@@ -1287,7 +1183,6 @@ func TeqTs2cellS2cell(temp *Temporal, cell S2CellId) (_r0 *Temporal, _err error)
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TeqTs2cellTs2cell wraps MEOS C function teq_ts2cell_ts2cell.
 func TeqTs2cellTs2cell(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -1297,7 +1192,6 @@ func TeqTs2cellTs2cell(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _err er
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TneS2cellTs2cell wraps MEOS C function tne_s2cell_ts2cell.
 func TneS2cellTs2cell(cell S2CellId, temp *Temporal) (_r0 *Temporal, _err error) {
@@ -1309,7 +1203,6 @@ func TneS2cellTs2cell(cell S2CellId, temp *Temporal) (_r0 *Temporal, _err error)
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // TneTs2cellS2cell wraps MEOS C function tne_ts2cell_s2cell.
 func TneTs2cellS2cell(temp *Temporal, cell S2CellId) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -1319,7 +1212,6 @@ func TneTs2cellS2cell(temp *Temporal, cell S2CellId) (_r0 *Temporal, _err error)
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
 
 // TneTs2cellTs2cell wraps MEOS C function tne_ts2cell_ts2cell.
 func TneTs2cellTs2cell(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _err error) {
@@ -1331,7 +1223,6 @@ func TneTs2cellTs2cell(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _err er
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // Ts2cellCellToToken wraps MEOS C function ts2cell_cell_to_token.
 func Ts2cellCellToToken(temp *Temporal) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -1342,7 +1233,6 @@ func Ts2cellCellToToken(temp *Temporal) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
-
 // Ts2cellGridDistance wraps MEOS C function ts2cell_grid_distance.
 func Ts2cellGridDistance(origin *Temporal, dest *Temporal) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -1352,4 +1242,3 @@ func Ts2cellGridDistance(origin *Temporal, dest *Temporal) (_r0 *Temporal, _err 
 	}
 	return &Temporal{_inner: _cret}, nil
 }
-
