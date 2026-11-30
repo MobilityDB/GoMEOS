@@ -124,7 +124,7 @@ func (x *S2CellSet) Values() ([]uint64, error) {
 
 // S2CellSetFromEWKB is the portable fromEWKB of MEOS set_from_wkb.
 func S2CellSetFromEWKB(wkb []byte) (*S2CellSet, error) {
-	r, err := SetFromWKB(wkb)
+	r, err := SetFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}
@@ -154,9 +154,9 @@ func S2CellSetFromHexWKB(hexwkb string) (*S2CellSet, error) {
 	return Cast[S2CellSet](r), nil
 }
 
-// S2CellSetFromWKB is the portable fromWKB of MEOS set_from_wkb.
-func S2CellSetFromWKB(wkb []byte) (*S2CellSet, error) {
-	r, err := SetFromWKB(wkb)
+// S2CellSetFromBinary is the portable fromBinary of MEOS set_from_wkb.
+func S2CellSetFromBinary(wkb []byte) (*S2CellSet, error) {
+	r, err := SetFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}

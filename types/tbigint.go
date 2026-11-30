@@ -369,9 +369,9 @@ func TBigIntFromHexWKB(hexwkb string) (*TBigInt, error) {
 	return Cast[TBigInt](r), nil
 }
 
-// TBigIntFromWKB is the portable fromWKB of MEOS temporal_from_wkb.
-func TBigIntFromWKB(wkb []byte) (*TBigInt, error) {
-	r, err := TemporalFromWKB(wkb)
+// TBigIntFromBinary is the portable fromBinary of MEOS temporal_from_wkb.
+func TBigIntFromBinary(wkb []byte) (*TBigInt, error) {
+	r, err := TemporalFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}

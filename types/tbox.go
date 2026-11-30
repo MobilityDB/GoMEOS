@@ -39,8 +39,8 @@ func (x *TBox) AsHexWKB(variant uint8) (string, error) {
 	return _r0, nil
 }
 
-// AsWKB is MEOS tbox_as_wkb.
-func (x *TBox) AsWKB(variant uint8) ([]byte, error) {
+// AsBinary is MEOS tbox_as_wkb.
+func (x *TBox) AsBinary(variant uint8) ([]byte, error) {
 	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.TBOXAsWKB(functions.TBoxFromPointer(x.Pointer()), variant, unsafe.Pointer(&_size))
@@ -59,8 +59,8 @@ func TBoxFromHexWKB(hexwkb string) (*TBox, error) {
 	return TBoxFromPointer(_r0.Pointer()), nil
 }
 
-// TBoxFromWKB is MEOS tbox_from_wkb.
-func TBoxFromWKB(wkb []byte) (*TBox, error) {
+// TBoxFromBinary is MEOS tbox_from_wkb.
+func TBoxFromBinary(wkb []byte) (*TBox, error) {
 	var _p_wkb unsafe.Pointer
 	if len(wkb) > 0 {
 		_p_wkb = unsafe.Pointer(&wkb[0])

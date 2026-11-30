@@ -150,9 +150,9 @@ func IntSetFromHexWKB(hexwkb string) (*IntSet, error) {
 	return Cast[IntSet](r), nil
 }
 
-// IntSetFromWKB is the portable fromWKB of MEOS set_from_wkb.
-func IntSetFromWKB(wkb []byte) (*IntSet, error) {
-	r, err := SetFromWKB(wkb)
+// IntSetFromBinary is the portable fromBinary of MEOS set_from_wkb.
+func IntSetFromBinary(wkb []byte) (*IntSet, error) {
+	r, err := SetFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}

@@ -190,9 +190,9 @@ func FloatSetFromHexWKB(hexwkb string) (*FloatSet, error) {
 	return Cast[FloatSet](r), nil
 }
 
-// FloatSetFromWKB is the portable fromWKB of MEOS set_from_wkb.
-func FloatSetFromWKB(wkb []byte) (*FloatSet, error) {
-	r, err := SetFromWKB(wkb)
+// FloatSetFromBinary is the portable fromBinary of MEOS set_from_wkb.
+func FloatSetFromBinary(wkb []byte) (*FloatSet, error) {
+	r, err := SetFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}

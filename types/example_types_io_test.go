@@ -85,8 +85,8 @@ func Example_quadbinFormats() {
 	text, _ := cell.AsText()
 	hex, _ := cell.AsHexWKB(0)
 	fromHex, _ := types.QuadbinFromHexWKB(hex)
-	wkb, _ := cell.AsWKB(0)
-	fromWKB, _ := types.QuadbinFromWKB(wkb)
+	wkb, _ := cell.AsBinary(0)
+	fromWKB, _ := types.QuadbinFromBinary(wkb)
 	fmt.Println(cell, err, text, hex, fromHex == cell, fromWKB == cell)
 	// Output:
 	// 48427fffffffffff <nil> 48427fffffffffff 01470000FFFFFFFFFF7F4248 true true
@@ -97,8 +97,8 @@ func Example_s2cellFormats() {
 	text, _ := cell.AsText()
 	hex, _ := cell.AsHexWKB(0)
 	fromHex, _ := types.S2CellFromHexWKB(hex)
-	wkb, _ := cell.AsWKB(0)
-	fromWKB, _ := types.S2CellFromWKB(wkb)
+	wkb, _ := cell.AsBinary(0)
+	fromWKB, _ := types.S2CellFromBinary(wkb)
 	fmt.Println(cell, err, text, hex, fromHex == cell, fromWKB == cell)
 	// Output:
 	// 47c3c444c <nil> 47c3c444c 01550000000000C044C4C347 true true
@@ -109,8 +109,8 @@ func Example_h3indexFormats() {
 	text, _ := cell.AsText()
 	hex, _ := cell.AsHexWKB(0)
 	fromHex, _ := types.H3IndexFromHexWKB(hex)
-	wkb, _ := cell.AsWKB(0)
-	fromWKB, _ := types.H3IndexFromWKB(wkb)
+	wkb, _ := cell.AsBinary(0)
+	fromWKB, _ := types.H3IndexFromBinary(wkb)
 	fmt.Println(cell, err, text, fromHex == cell, fromWKB == cell)
 	// Output:
 	// 8a2a1072b59ffff <nil> 8a2a1072b59ffff true true

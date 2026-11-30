@@ -50,8 +50,8 @@ func (x *Temporal) AsMFJSON(option int, flags int, precision int, srs *string) (
 	return _r0, nil
 }
 
-// AsWKB is MEOS temporal_as_wkb.
-func (x *Temporal) AsWKB(variant uint8) ([]byte, error) {
+// AsBinary is MEOS temporal_as_wkb.
+func (x *Temporal) AsBinary(variant uint8) ([]byte, error) {
 	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.TemporalAsWKB(functions.TemporalFromPointer(x.Pointer()), variant, unsafe.Pointer(&_size))
@@ -70,8 +70,8 @@ func TemporalFromHexWKB(hexwkb string) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// TemporalFromWKB is MEOS temporal_from_wkb.
-func TemporalFromWKB(wkb []byte) (*Temporal, error) {
+// TemporalFromBinary is MEOS temporal_from_wkb.
+func TemporalFromBinary(wkb []byte) (*Temporal, error) {
 	var _p_wkb unsafe.Pointer
 	if len(wkb) > 0 {
 		_p_wkb = unsafe.Pointer(&wkb[0])

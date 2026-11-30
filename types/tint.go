@@ -339,9 +339,9 @@ func TIntFromHexWKB(hexwkb string) (*TInt, error) {
 	return Cast[TInt](r), nil
 }
 
-// TIntFromWKB is the portable fromWKB of MEOS temporal_from_wkb.
-func TIntFromWKB(wkb []byte) (*TInt, error) {
-	r, err := TemporalFromWKB(wkb)
+// TIntFromBinary is the portable fromBinary of MEOS temporal_from_wkb.
+func TIntFromBinary(wkb []byte) (*TInt, error) {
+	r, err := TemporalFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}

@@ -156,7 +156,7 @@ func (x *TGeogPoint) S2cellSplit(level int32, border_inc bool, cells unsafe.Poin
 
 // TGeogPointFromEWKB is the portable fromEWKB of MEOS temporal_from_wkb.
 func TGeogPointFromEWKB(wkb []byte) (*TGeogPoint, error) {
-	r, err := TemporalFromWKB(wkb)
+	r, err := TemporalFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}
@@ -186,9 +186,9 @@ func TGeogPointFromHexWKB(hexwkb string) (*TGeogPoint, error) {
 	return Cast[TGeogPoint](r), nil
 }
 
-// TGeogPointFromWKB is the portable fromWKB of MEOS temporal_from_wkb.
-func TGeogPointFromWKB(wkb []byte) (*TGeogPoint, error) {
-	r, err := TemporalFromWKB(wkb)
+// TGeogPointFromBinary is the portable fromBinary of MEOS temporal_from_wkb.
+func TGeogPointFromBinary(wkb []byte) (*TGeogPoint, error) {
+	r, err := TemporalFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}

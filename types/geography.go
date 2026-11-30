@@ -171,8 +171,8 @@ func GeographyFromText(ewkt string) (*Geography, error) {
 	return Cast[Geography](r), nil
 }
 
-// GeographyFromWKB is the portable fromWKB of MEOS geog_from_ewkb.
-func GeographyFromWKB(wkb []byte) (*Geography, error) {
+// GeographyFromBinary is the portable fromBinary of MEOS geog_from_ewkb.
+func GeographyFromBinary(wkb []byte) (*Geography, error) {
 	r, err := GeographyFromEWKB(wkb)
 	if err != nil || r == nil {
 		return nil, err

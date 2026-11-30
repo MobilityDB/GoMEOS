@@ -22,8 +22,8 @@ func (x S2Cell) AsHexWKB(variant uint8) (string, error) {
 	return _r0, nil
 }
 
-// AsWKB is MEOS s2cell_as_wkb.
-func (x S2Cell) AsWKB(variant uint8) ([]byte, error) {
+// AsBinary is MEOS s2cell_as_wkb.
+func (x S2Cell) AsBinary(variant uint8) ([]byte, error) {
 	var _size uint64
 	_r0, _err := functions.S2cellAsWKB(functions.S2CellId(x), variant, unsafe.Pointer(&_size))
 	if _err != nil {
@@ -41,8 +41,8 @@ func S2CellFromHexWKB(hexwkb string) (S2Cell, error) {
 	return S2Cell(_r0), nil
 }
 
-// S2CellFromWKB is MEOS s2cell_from_wkb.
-func S2CellFromWKB(wkb []byte) (S2Cell, error) {
+// S2CellFromBinary is MEOS s2cell_from_wkb.
+func S2CellFromBinary(wkb []byte) (S2Cell, error) {
 	var _p_wkb unsafe.Pointer
 	if len(wkb) > 0 {
 		_p_wkb = unsafe.Pointer(&wkb[0])

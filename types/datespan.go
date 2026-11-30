@@ -162,9 +162,9 @@ func DateSpanFromHexWKB(hexwkb string) (*DateSpan, error) {
 	return Cast[DateSpan](r), nil
 }
 
-// DateSpanFromWKB is the portable fromWKB of MEOS span_from_wkb.
-func DateSpanFromWKB(wkb []byte) (*DateSpan, error) {
-	r, err := SpanFromWKB(wkb)
+// DateSpanFromBinary is the portable fromBinary of MEOS span_from_wkb.
+func DateSpanFromBinary(wkb []byte) (*DateSpan, error) {
+	r, err := SpanFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}

@@ -409,7 +409,7 @@ func (x *TH3Index) EdgeLength() (*Temporal, error) {
 
 // TH3IndexFromEWKB is the portable fromEWKB of MEOS temporal_from_wkb.
 func TH3IndexFromEWKB(wkb []byte) (*TH3Index, error) {
-	r, err := TemporalFromWKB(wkb)
+	r, err := TemporalFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}
@@ -439,9 +439,9 @@ func TH3IndexFromHexWKB(hexwkb string) (*TH3Index, error) {
 	return Cast[TH3Index](r), nil
 }
 
-// TH3IndexFromWKB is the portable fromWKB of MEOS temporal_from_wkb.
-func TH3IndexFromWKB(wkb []byte) (*TH3Index, error) {
-	r, err := TemporalFromWKB(wkb)
+// TH3IndexFromBinary is the portable fromBinary of MEOS temporal_from_wkb.
+func TH3IndexFromBinary(wkb []byte) (*TH3Index, error) {
+	r, err := TemporalFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}

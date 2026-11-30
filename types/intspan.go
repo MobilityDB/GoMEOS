@@ -180,9 +180,9 @@ func IntSpanFromHexWKB(hexwkb string) (*IntSpan, error) {
 	return Cast[IntSpan](r), nil
 }
 
-// IntSpanFromWKB is the portable fromWKB of MEOS span_from_wkb.
-func IntSpanFromWKB(wkb []byte) (*IntSpan, error) {
-	r, err := SpanFromWKB(wkb)
+// IntSpanFromBinary is the portable fromBinary of MEOS span_from_wkb.
+func IntSpanFromBinary(wkb []byte) (*IntSpan, error) {
+	r, err := SpanFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}

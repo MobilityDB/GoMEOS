@@ -29,8 +29,8 @@ func RasterFromPointer(p unsafe.Pointer) *Raster {
 	return v
 }
 
-// RasterFromWKB is MEOS raster_from_wkb.
-func RasterFromWKB(wkb []byte) (*Raster, error) {
+// RasterFromBinary is MEOS raster_from_wkb.
+func RasterFromBinary(wkb []byte) (*Raster, error) {
 	var _p_wkb unsafe.Pointer
 	if len(wkb) > 0 {
 		_p_wkb = unsafe.Pointer(&wkb[0])
@@ -154,8 +154,8 @@ func RasterFromHexWKB(hexwkb string) (*Raster, error) {
 	return RasterFromPointer(_r0), nil
 }
 
-// AsWKB is MEOS raster_as_wkb.
-func (x *Raster) AsWKB(variant uint8) ([]byte, error) {
+// AsBinary is MEOS raster_as_wkb.
+func (x *Raster) AsBinary(variant uint8) ([]byte, error) {
 	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.RasterAsWKB(x.Pointer(), variant, unsafe.Pointer(&_size))

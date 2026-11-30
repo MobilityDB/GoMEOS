@@ -38,10 +38,10 @@ func ExampleTBool_Tne_temporal() {
 	// t@2022-10-01 00:00:00+00
 }
 
-func ExampleTemporal_AsWKB() {
+func ExampleTemporal_AsBinary() {
 	seq, _ := types.TBoolFromText("{FALSE@2022-10-01, FALSE@2022-10-02,FALSE@2022-10-03}")
-	wkb, _ := seq.AsWKB(4)
-	res, _ := types.TemporalFromWKB(wkb)
+	wkb, _ := seq.AsBinary(4)
+	res, _ := types.TemporalFromBinary(wkb)
 	fmt.Println(text(res.AsText(15)))
 	// Output:
 	// {f@2022-10-01 00:00:00+00, f@2022-10-02 00:00:00+00, f@2022-10-03 00:00:00+00}

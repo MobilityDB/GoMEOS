@@ -671,7 +671,7 @@ func (x *TRGeometry) MinusValue(pose *Pose) (*Temporal, error) {
 
 // TRGeometryFromEWKB is the portable fromEWKB of MEOS temporal_from_wkb.
 func TRGeometryFromEWKB(wkb []byte) (*TRGeometry, error) {
-	r, err := TemporalFromWKB(wkb)
+	r, err := TemporalFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}
@@ -701,9 +701,9 @@ func TRGeometryFromHexWKB(hexwkb string) (*TRGeometry, error) {
 	return Cast[TRGeometry](r), nil
 }
 
-// TRGeometryFromWKB is the portable fromWKB of MEOS temporal_from_wkb.
-func TRGeometryFromWKB(wkb []byte) (*TRGeometry, error) {
-	r, err := TemporalFromWKB(wkb)
+// TRGeometryFromBinary is the portable fromBinary of MEOS temporal_from_wkb.
+func TRGeometryFromBinary(wkb []byte) (*TRGeometry, error) {
+	r, err := TemporalFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}

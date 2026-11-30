@@ -132,9 +132,9 @@ func BigIntSpanSetFromHexWKB(hexwkb string) (*BigIntSpanSet, error) {
 	return Cast[BigIntSpanSet](r), nil
 }
 
-// BigIntSpanSetFromWKB is the portable fromWKB of MEOS spanset_from_wkb.
-func BigIntSpanSetFromWKB(wkb []byte) (*BigIntSpanSet, error) {
-	r, err := SpanSetFromWKB(wkb)
+// BigIntSpanSetFromBinary is the portable fromBinary of MEOS spanset_from_wkb.
+func BigIntSpanSetFromBinary(wkb []byte) (*BigIntSpanSet, error) {
+	r, err := SpanSetFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}

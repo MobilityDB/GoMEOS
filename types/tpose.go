@@ -500,7 +500,7 @@ func (x *TPose) MinusStbox(bbox *STBox, border_inc bool) (*Temporal, error) {
 
 // TPoseFromEWKB is the portable fromEWKB of MEOS temporal_from_wkb.
 func TPoseFromEWKB(wkb []byte) (*TPose, error) {
-	r, err := TemporalFromWKB(wkb)
+	r, err := TemporalFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}
@@ -530,9 +530,9 @@ func TPoseFromHexWKB(hexwkb string) (*TPose, error) {
 	return Cast[TPose](r), nil
 }
 
-// TPoseFromWKB is the portable fromWKB of MEOS temporal_from_wkb.
-func TPoseFromWKB(wkb []byte) (*TPose, error) {
-	r, err := TemporalFromWKB(wkb)
+// TPoseFromBinary is the portable fromBinary of MEOS temporal_from_wkb.
+func TPoseFromBinary(wkb []byte) (*TPose, error) {
+	r, err := TemporalFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}

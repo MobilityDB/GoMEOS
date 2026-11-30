@@ -450,9 +450,9 @@ func TFloatFromHexWKB(hexwkb string) (*TFloat, error) {
 	return Cast[TFloat](r), nil
 }
 
-// TFloatFromWKB is the portable fromWKB of MEOS temporal_from_wkb.
-func TFloatFromWKB(wkb []byte) (*TFloat, error) {
-	r, err := TemporalFromWKB(wkb)
+// TFloatFromBinary is the portable fromBinary of MEOS temporal_from_wkb.
+func TFloatFromBinary(wkb []byte) (*TFloat, error) {
+	r, err := TemporalFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}

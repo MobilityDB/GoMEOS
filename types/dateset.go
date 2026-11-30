@@ -160,9 +160,9 @@ func DateSetFromHexWKB(hexwkb string) (*DateSet, error) {
 	return Cast[DateSet](r), nil
 }
 
-// DateSetFromWKB is the portable fromWKB of MEOS set_from_wkb.
-func DateSetFromWKB(wkb []byte) (*DateSet, error) {
-	r, err := SetFromWKB(wkb)
+// DateSetFromBinary is the portable fromBinary of MEOS set_from_wkb.
+func DateSetFromBinary(wkb []byte) (*DateSet, error) {
+	r, err := SetFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}

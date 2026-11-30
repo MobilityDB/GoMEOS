@@ -659,10 +659,10 @@ class Generator:
         return f"// {name} is MEOS {fname}.\n{head}\n" + "\n".join(body) + "\n}\n"
 
     # The portable spelling of each encoding the catalog's typeEncodings names,
-    # the SQL dialect's (asText, asEWKT, asWKB, asHexWKB, asEWKB, asHexEWKB,
+    # the SQL dialect's (asText, asEWKT, asBinary, asHexWKB, asEWKB, asHexEWKB,
     # asMFJSON and their From readers), as #FORMAT_SPELLING of MEOS.NET's
     # tools/objectgen.py spells them.
-    FORMAT_SPELLING = {"text": "Text", "ewkt": "EWKT", "wkb": "WKB",
+    FORMAT_SPELLING = {"text": "Text", "ewkt": "EWKT", "wkb": "Binary",
                        "hexwkb": "HexWKB", "ewkb": "EWKB", "hexewkb": "HexEWKB",
                        "mfjson": "MFJSON"}
 
@@ -862,7 +862,7 @@ class Generator:
         type's decoders/encoders. Where the class or an ancestor has no method of
         that name, As<Format> forwards to the method behind the writer and
         <Class>From<Format> to the function behind the reader, so
-        TGeomPointFromEWKB is TemporalFromWKB, one function under two names as in
+        TGeomPointFromEWKB is TemporalFromBinary, one function under two names as in
         SQL."""
         enc, sqltype = self.encoding(cls)
         if not enc or not sqltype:
@@ -889,7 +889,7 @@ class Generator:
                     continue
                 result, body = target.result, f"\treturn {call}({', '.join(target.args)})"
                 # A reader answers the class it reads: a function returning an
-                # ancestor (TemporalFromWKB answers *Temporal) is wrapped in this
+                # ancestor (TemporalFromBinary answers *Temporal) is wrapped in this
                 # class, so TGeomPointFromEWKB answers a *TGeomPoint, nil kept nil.
                 answered = result[2:].split(",", 1)[0] if result.startswith("(*") else None
                 if (verb == "From" and answered and answered != cls

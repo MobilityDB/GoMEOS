@@ -537,9 +537,9 @@ func JsonbSetFromHexWKB(hexwkb string) (*JsonbSet, error) {
 	return Cast[JsonbSet](r), nil
 }
 
-// JsonbSetFromWKB is the portable fromWKB of MEOS set_from_wkb.
-func JsonbSetFromWKB(wkb []byte) (*JsonbSet, error) {
-	r, err := SetFromWKB(wkb)
+// JsonbSetFromBinary is the portable fromBinary of MEOS set_from_wkb.
+func JsonbSetFromBinary(wkb []byte) (*JsonbSet, error) {
+	r, err := SetFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}

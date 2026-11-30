@@ -469,8 +469,8 @@ func GeometryFromText(ewkt string) (*Geometry, error) {
 	return Cast[Geometry](r), nil
 }
 
-// GeometryFromWKB is the portable fromWKB of MEOS geo_from_ewkb.
-func GeometryFromWKB(wkb []byte, srid int32) (*Geometry, error) {
+// GeometryFromBinary is the portable fromBinary of MEOS geo_from_ewkb.
+func GeometryFromBinary(wkb []byte, srid int32) (*Geometry, error) {
 	r, err := GeoFromEWKB(wkb, srid)
 	if err != nil || r == nil {
 		return nil, err

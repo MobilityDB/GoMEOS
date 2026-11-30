@@ -80,8 +80,8 @@ func (x *CBuffer) AsText(maxdd int) (string, error) {
 	return _r0, nil
 }
 
-// AsWKB is MEOS cbuffer_as_wkb.
-func (x *CBuffer) AsWKB(variant uint8) ([]byte, error) {
+// AsBinary is MEOS cbuffer_as_wkb.
+func (x *CBuffer) AsBinary(variant uint8) ([]byte, error) {
 	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.CbufferAsWKB(functions.CbufferFromPointer(x.Pointer()), variant, unsafe.Pointer(&_size))
@@ -100,8 +100,8 @@ func CBufferFromHexWKB(hexwkb string) (*CBuffer, error) {
 	return CBufferFromPointer(_r0.Pointer()), nil
 }
 
-// CBufferFromWKB is MEOS cbuffer_from_wkb.
-func CBufferFromWKB(wkb []byte) (*CBuffer, error) {
+// CBufferFromBinary is MEOS cbuffer_from_wkb.
+func CBufferFromBinary(wkb []byte) (*CBuffer, error) {
 	var _p_wkb unsafe.Pointer
 	if len(wkb) > 0 {
 		_p_wkb = unsafe.Pointer(&wkb[0])
@@ -382,7 +382,7 @@ func (x *CBuffer) ToSet() (*Set, error) {
 
 // CBufferFromEWKB is the portable fromEWKB of MEOS cbuffer_from_wkb.
 func CBufferFromEWKB(wkb []byte) (*CBuffer, error) {
-	return CBufferFromWKB(wkb)
+	return CBufferFromBinary(wkb)
 }
 
 // CBufferFromEWKT is the portable fromEWKT of MEOS cbuffer_in.

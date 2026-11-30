@@ -190,9 +190,9 @@ func TBoolFromHexWKB(hexwkb string) (*TBool, error) {
 	return Cast[TBool](r), nil
 }
 
-// TBoolFromWKB is the portable fromWKB of MEOS temporal_from_wkb.
-func TBoolFromWKB(wkb []byte) (*TBool, error) {
-	r, err := TemporalFromWKB(wkb)
+// TBoolFromBinary is the portable fromBinary of MEOS temporal_from_wkb.
+func TBoolFromBinary(wkb []byte) (*TBool, error) {
+	r, err := TemporalFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}

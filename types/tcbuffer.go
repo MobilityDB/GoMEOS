@@ -345,7 +345,7 @@ func (x *TCBuffer) MinusStbox(bbox *STBox, border_inc bool) (*Temporal, error) {
 
 // TCBufferFromEWKB is the portable fromEWKB of MEOS temporal_from_wkb.
 func TCBufferFromEWKB(wkb []byte) (*TCBuffer, error) {
-	r, err := TemporalFromWKB(wkb)
+	r, err := TemporalFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}
@@ -375,9 +375,9 @@ func TCBufferFromHexWKB(hexwkb string) (*TCBuffer, error) {
 	return Cast[TCBuffer](r), nil
 }
 
-// TCBufferFromWKB is the portable fromWKB of MEOS temporal_from_wkb.
-func TCBufferFromWKB(wkb []byte) (*TCBuffer, error) {
-	r, err := TemporalFromWKB(wkb)
+// TCBufferFromBinary is the portable fromBinary of MEOS temporal_from_wkb.
+func TCBufferFromBinary(wkb []byte) (*TCBuffer, error) {
+	r, err := TemporalFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}

@@ -92,8 +92,8 @@ func (x *Geo) AsText(precision int) (string, error) {
 	return _r0, nil
 }
 
-// AsWKB is MEOS geo_as_wkb.
-func (x *Geo) AsWKB(endian *string) ([]byte, error) {
+// AsBinary is MEOS geo_as_wkb.
+func (x *Geo) AsBinary(endian *string) ([]byte, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(endian)
 	var _size uint64

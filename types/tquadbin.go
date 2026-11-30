@@ -204,7 +204,7 @@ func (x *TQuadbin) GridDistance(dest *Temporal) (*Temporal, error) {
 
 // TQuadbinFromEWKB is the portable fromEWKB of MEOS temporal_from_wkb.
 func TQuadbinFromEWKB(wkb []byte) (*TQuadbin, error) {
-	r, err := TemporalFromWKB(wkb)
+	r, err := TemporalFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}
@@ -234,9 +234,9 @@ func TQuadbinFromHexWKB(hexwkb string) (*TQuadbin, error) {
 	return Cast[TQuadbin](r), nil
 }
 
-// TQuadbinFromWKB is the portable fromWKB of MEOS temporal_from_wkb.
-func TQuadbinFromWKB(wkb []byte) (*TQuadbin, error) {
-	r, err := TemporalFromWKB(wkb)
+// TQuadbinFromBinary is the portable fromBinary of MEOS temporal_from_wkb.
+func TQuadbinFromBinary(wkb []byte) (*TQuadbin, error) {
+	r, err := TemporalFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}
