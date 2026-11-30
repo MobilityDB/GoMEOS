@@ -626,10 +626,10 @@ func (x *TRGeometry) MinusGeom(gs *Geo) (*Temporal, error) {
 }
 
 // AtStbox is MEOS trgeometry_at_stbox.
-func (x *TRGeometry) AtStbox(box *STBox, border_inc bool) (*Temporal, error) {
+func (x *TRGeometry) AtStbox(bbox *STBox, border_inc bool) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.TrgeometryAtSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()), border_inc)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.TrgeometryAtSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()), border_inc)
 	if _err != nil {
 		return nil, _err
 	}
@@ -637,10 +637,10 @@ func (x *TRGeometry) AtStbox(box *STBox, border_inc bool) (*Temporal, error) {
 }
 
 // MinusStbox is MEOS trgeometry_minus_stbox.
-func (x *TRGeometry) MinusStbox(box *STBox, border_inc bool) (*Temporal, error) {
+func (x *TRGeometry) MinusStbox(bbox *STBox, border_inc bool) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.TrgeometryMinusSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()), border_inc)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.TrgeometryMinusSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()), border_inc)
 	if _err != nil {
 		return nil, _err
 	}
@@ -884,10 +884,10 @@ func (x *TRGeometry) AlwaysNe(other any) (int, error) {
 }
 
 // op_always_overlaps_trgeometry_stbox is MEOS always_overlaps_trgeometry_stbox.
-func (x *TRGeometry) op_always_overlaps_trgeometry_stbox(box *STBox) (int, error) {
+func (x *TRGeometry) op_always_overlaps_trgeometry_stbox(bbox *STBox) (int, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.AlwaysOverlapsTrgeometrySTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.AlwaysOverlapsTrgeometrySTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return 0, _err
 	}
@@ -1070,10 +1070,10 @@ func (x *TRGeometry) EverNe(other any) (int, error) {
 }
 
 // op_ever_overlaps_trgeometry_stbox is MEOS ever_overlaps_trgeometry_stbox.
-func (x *TRGeometry) op_ever_overlaps_trgeometry_stbox(box *STBox) (int, error) {
+func (x *TRGeometry) op_ever_overlaps_trgeometry_stbox(bbox *STBox) (int, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.EverOverlapsTrgeometrySTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.EverOverlapsTrgeometrySTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return 0, _err
 	}

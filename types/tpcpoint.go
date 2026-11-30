@@ -229,10 +229,10 @@ func (x *TPCPoint) MinusValue(pt *PCPoint) (*Temporal, error) {
 }
 
 // AtTpcbox is MEOS tpcpoint_at_tpcbox.
-func (x *TPCPoint) AtTpcbox(box *TPCBox, border_inc bool) (*Temporal, error) {
+func (x *TPCPoint) AtTpcbox(bbox *TPCBox, border_inc bool) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.TpcpointAtTpcbox(functions.TemporalFromPointer(x.Pointer()), functions.TPCBoxFromPointer(box.Pointer()), border_inc)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.TpcpointAtTpcbox(functions.TemporalFromPointer(x.Pointer()), functions.TPCBoxFromPointer(bbox.Pointer()), border_inc)
 	if _err != nil {
 		return nil, _err
 	}
@@ -240,10 +240,10 @@ func (x *TPCPoint) AtTpcbox(box *TPCBox, border_inc bool) (*Temporal, error) {
 }
 
 // MinusTpcbox is MEOS tpcpoint_minus_tpcbox.
-func (x *TPCPoint) MinusTpcbox(box *TPCBox, border_inc bool) (*Temporal, error) {
+func (x *TPCPoint) MinusTpcbox(bbox *TPCBox, border_inc bool) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.TpcpointMinusTpcbox(functions.TemporalFromPointer(x.Pointer()), functions.TPCBoxFromPointer(box.Pointer()), border_inc)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.TpcpointMinusTpcbox(functions.TemporalFromPointer(x.Pointer()), functions.TPCBoxFromPointer(bbox.Pointer()), border_inc)
 	if _err != nil {
 		return nil, _err
 	}
@@ -377,10 +377,10 @@ func (x *TPCPoint) AlwaysNe(other any) (int, error) {
 }
 
 // op_always_overlaps_tpcpoint_tpcbox is MEOS always_overlaps_tpcpoint_tpcbox.
-func (x *TPCPoint) op_always_overlaps_tpcpoint_tpcbox(box *TPCBox) (int, error) {
+func (x *TPCPoint) op_always_overlaps_tpcpoint_tpcbox(bbox *TPCBox) (int, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.AlwaysOverlapsTpcpointTpcbox(functions.TemporalFromPointer(x.Pointer()), functions.TPCBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.AlwaysOverlapsTpcpointTpcbox(functions.TemporalFromPointer(x.Pointer()), functions.TPCBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return 0, _err
 	}
@@ -409,8 +409,8 @@ func (x *TPCPoint) op_eintersects_tpcpoint_geo(gs *Geo) (bool, error) {
 	return _r0, nil
 }
 
-// Eintersects is the operator eintersects of TPCPoint, MEOS eintersects_tpcpoint_geo.
-func (x *TPCPoint) Eintersects(gs *Geo) (bool, error) {
+// EIntersects is the operator eIntersects of TPCPoint, MEOS eintersects_tpcpoint_geo.
+func (x *TPCPoint) EIntersects(gs *Geo) (bool, error) {
 	return x.op_eintersects_tpcpoint_geo(gs)
 }
 
@@ -481,10 +481,10 @@ func (x *TPCPoint) EverNe(other any) (int, error) {
 }
 
 // op_ever_overlaps_tpcpoint_tpcbox is MEOS ever_overlaps_tpcpoint_tpcbox.
-func (x *TPCPoint) op_ever_overlaps_tpcpoint_tpcbox(box *TPCBox) (int, error) {
+func (x *TPCPoint) op_ever_overlaps_tpcpoint_tpcbox(bbox *TPCBox) (int, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.EverOverlapsTpcpointTpcbox(functions.TemporalFromPointer(x.Pointer()), functions.TPCBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.EverOverlapsTpcpointTpcbox(functions.TemporalFromPointer(x.Pointer()), functions.TPCBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return 0, _err
 	}

@@ -252,40 +252,11 @@ func (x *TS2Cell) String() string {
 	return s
 }
 
-// TS2CellEverEq is MEOS ever_eq_s2cell_ts2cell.
-func TS2CellEverEq(cell S2Cell, temp *Temporal) (int, error) {
-	defer runtime.KeepAlive(temp)
-	_r0, _err := functions.EverEqS2cellTs2cell(functions.S2CellId(cell), functions.TemporalFromPointer(temp.Pointer()))
-	if _err != nil {
-		return 0, _err
-	}
-	return _r0, nil
-}
-
-// TS2CellEverNe is MEOS ever_ne_s2cell_ts2cell.
-func TS2CellEverNe(cell S2Cell, temp *Temporal) (int, error) {
-	defer runtime.KeepAlive(temp)
-	_r0, _err := functions.EverNeS2cellTs2cell(functions.S2CellId(cell), functions.TemporalFromPointer(temp.Pointer()))
-	if _err != nil {
-		return 0, _err
-	}
-	return _r0, nil
-}
-
-// TS2CellAlwaysEq is MEOS always_eq_s2cell_ts2cell.
-func TS2CellAlwaysEq(cell S2Cell, temp *Temporal) (int, error) {
-	defer runtime.KeepAlive(temp)
-	_r0, _err := functions.AlwaysEqS2cellTs2cell(functions.S2CellId(cell), functions.TemporalFromPointer(temp.Pointer()))
-	if _err != nil {
-		return 0, _err
-	}
-	return _r0, nil
-}
-
-// TS2CellAlwaysNe is MEOS always_ne_s2cell_ts2cell.
-func TS2CellAlwaysNe(cell S2Cell, temp *Temporal) (int, error) {
-	defer runtime.KeepAlive(temp)
-	_r0, _err := functions.AlwaysNeS2cellTs2cell(functions.S2CellId(cell), functions.TemporalFromPointer(temp.Pointer()))
+// op_always_eq_ts2cell_s2cellset is MEOS always_eq_ts2cell_s2cellset.
+func (x *TS2Cell) op_always_eq_ts2cell_s2cellset(cells *Set) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(cells)
+	_r0, _err := functions.AlwaysEqTs2cellS2cellset(functions.TemporalFromPointer(x.Pointer()), functions.SetFromPointer(cells.Pointer()))
 	if _err != nil {
 		return 0, _err
 	}
@@ -316,6 +287,8 @@ func (x *TS2Cell) op_always_eq_ts2cell_ts2cell(temp2 *Temporal) (int, error) {
 // AlwaysEq is the operator alwaysEq of TS2Cell: it calls the MEOS function whose second operand has the type of other.
 func (x *TS2Cell) AlwaysEq(other any) (int, error) {
 	switch v := other.(type) {
+	case *Set:
+		return x.op_always_eq_ts2cell_s2cellset(v)
 	case *Temporal:
 		return x.op_always_eq_ts2cell_ts2cell(v)
 	case S2Cell:
@@ -431,96 +404,6 @@ func (x *TS2Cell) EverNe(other any) (int, error) {
 		return x.op_ever_ne_ts2cell_s2cell(v)
 	}
 	return 0, fmt.Errorf("EverNe of TS2Cell takes no %T", other)
-}
-
-// op_always_eq_s2cell_ts2cell is MEOS always_eq_s2cell_ts2cell.
-func (x *TS2Cell) op_always_eq_s2cell_ts2cell(cell S2Cell) (int, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.AlwaysEqS2cellTs2cell(functions.S2CellId(cell), functions.TemporalFromPointer(x.Pointer()))
-	if _err != nil {
-		return 0, _err
-	}
-	return _r0, nil
-}
-
-// RalwaysEq is the operator ralwaysEq of TS2Cell, MEOS always_eq_s2cell_ts2cell.
-func (x *TS2Cell) RalwaysEq(cell S2Cell) (int, error) {
-	return x.op_always_eq_s2cell_ts2cell(cell)
-}
-
-// op_always_ne_s2cell_ts2cell is MEOS always_ne_s2cell_ts2cell.
-func (x *TS2Cell) op_always_ne_s2cell_ts2cell(cell S2Cell) (int, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.AlwaysNeS2cellTs2cell(functions.S2CellId(cell), functions.TemporalFromPointer(x.Pointer()))
-	if _err != nil {
-		return 0, _err
-	}
-	return _r0, nil
-}
-
-// RalwaysNe is the operator ralwaysNe of TS2Cell, MEOS always_ne_s2cell_ts2cell.
-func (x *TS2Cell) RalwaysNe(cell S2Cell) (int, error) {
-	return x.op_always_ne_s2cell_ts2cell(cell)
-}
-
-// op_ever_eq_s2cell_ts2cell is MEOS ever_eq_s2cell_ts2cell.
-func (x *TS2Cell) op_ever_eq_s2cell_ts2cell(cell S2Cell) (int, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.EverEqS2cellTs2cell(functions.S2CellId(cell), functions.TemporalFromPointer(x.Pointer()))
-	if _err != nil {
-		return 0, _err
-	}
-	return _r0, nil
-}
-
-// ReverEq is the operator reverEq of TS2Cell, MEOS ever_eq_s2cell_ts2cell.
-func (x *TS2Cell) ReverEq(cell S2Cell) (int, error) {
-	return x.op_ever_eq_s2cell_ts2cell(cell)
-}
-
-// op_ever_ne_s2cell_ts2cell is MEOS ever_ne_s2cell_ts2cell.
-func (x *TS2Cell) op_ever_ne_s2cell_ts2cell(cell S2Cell) (int, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.EverNeS2cellTs2cell(functions.S2CellId(cell), functions.TemporalFromPointer(x.Pointer()))
-	if _err != nil {
-		return 0, _err
-	}
-	return _r0, nil
-}
-
-// ReverNe is the operator reverNe of TS2Cell, MEOS ever_ne_s2cell_ts2cell.
-func (x *TS2Cell) ReverNe(cell S2Cell) (int, error) {
-	return x.op_ever_ne_s2cell_ts2cell(cell)
-}
-
-// op_teq_s2cell_ts2cell is MEOS teq_s2cell_ts2cell.
-func (x *TS2Cell) op_teq_s2cell_ts2cell(cell S2Cell) (*Temporal, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.TeqS2cellTs2cell(functions.S2CellId(cell), functions.TemporalFromPointer(x.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return TemporalFromPointer(_r0.Pointer()), nil
-}
-
-// Rteq is the operator rteq of TS2Cell, MEOS teq_s2cell_ts2cell.
-func (x *TS2Cell) Rteq(cell S2Cell) (*Temporal, error) {
-	return x.op_teq_s2cell_ts2cell(cell)
-}
-
-// op_tne_s2cell_ts2cell is MEOS tne_s2cell_ts2cell.
-func (x *TS2Cell) op_tne_s2cell_ts2cell(cell S2Cell) (*Temporal, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.TneS2cellTs2cell(functions.S2CellId(cell), functions.TemporalFromPointer(x.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return TemporalFromPointer(_r0.Pointer()), nil
-}
-
-// Rtne is the operator rtne of TS2Cell, MEOS tne_s2cell_ts2cell.
-func (x *TS2Cell) Rtne(cell S2Cell) (*Temporal, error) {
-	return x.op_tne_s2cell_ts2cell(cell)
 }
 
 // op_teq_ts2cell_s2cell is MEOS teq_ts2cell_s2cell.

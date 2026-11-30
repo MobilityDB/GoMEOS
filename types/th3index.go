@@ -457,46 +457,6 @@ func (x *TH3Index) String() string {
 	return s
 }
 
-// TH3IndexEverEq is MEOS ever_eq_h3index_th3index.
-func TH3IndexEverEq(cell H3Index, temp *Temporal) (int, error) {
-	defer runtime.KeepAlive(temp)
-	_r0, _err := functions.EverEqH3indexTh3index(functions.H3Index(cell), functions.TemporalFromPointer(temp.Pointer()))
-	if _err != nil {
-		return 0, _err
-	}
-	return _r0, nil
-}
-
-// TH3IndexEverNe is MEOS ever_ne_h3index_th3index.
-func TH3IndexEverNe(cell H3Index, temp *Temporal) (int, error) {
-	defer runtime.KeepAlive(temp)
-	_r0, _err := functions.EverNeH3indexTh3index(functions.H3Index(cell), functions.TemporalFromPointer(temp.Pointer()))
-	if _err != nil {
-		return 0, _err
-	}
-	return _r0, nil
-}
-
-// TH3IndexAlwaysEq is MEOS always_eq_h3index_th3index.
-func TH3IndexAlwaysEq(cell H3Index, temp *Temporal) (int, error) {
-	defer runtime.KeepAlive(temp)
-	_r0, _err := functions.AlwaysEqH3indexTh3index(functions.H3Index(cell), functions.TemporalFromPointer(temp.Pointer()))
-	if _err != nil {
-		return 0, _err
-	}
-	return _r0, nil
-}
-
-// TH3IndexAlwaysNe is MEOS always_ne_h3index_th3index.
-func TH3IndexAlwaysNe(cell H3Index, temp *Temporal) (int, error) {
-	defer runtime.KeepAlive(temp)
-	_r0, _err := functions.AlwaysNeH3indexTh3index(functions.H3Index(cell), functions.TemporalFromPointer(temp.Pointer()))
-	if _err != nil {
-		return 0, _err
-	}
-	return _r0, nil
-}
-
 // op_always_eq_th3index_h3index is MEOS always_eq_th3index_h3index.
 func (x *TH3Index) op_always_eq_th3index_h3index(cell H3Index) (int, error) {
 	defer runtime.KeepAlive(x)
@@ -518,9 +478,22 @@ func (x *TH3Index) op_always_eq_th3index_th3index(temp2 *Temporal) (int, error) 
 	return _r0, nil
 }
 
+// op_always_eq_th3index_h3indexset is MEOS always_eq_th3index_h3indexset.
+func (x *TH3Index) op_always_eq_th3index_h3indexset(cells *Set) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(cells)
+	_r0, _err := functions.AlwaysEqTh3indexH3indexset(functions.TemporalFromPointer(x.Pointer()), functions.SetFromPointer(cells.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
 // AlwaysEq is the operator alwaysEq of TH3Index: it calls the MEOS function whose second operand has the type of other.
 func (x *TH3Index) AlwaysEq(other any) (int, error) {
 	switch v := other.(type) {
+	case *Set:
+		return x.op_always_eq_th3index_h3indexset(v)
 	case *Temporal:
 		return x.op_always_eq_th3index_th3index(v)
 	case H3Index:
@@ -636,96 +609,6 @@ func (x *TH3Index) EverNe(other any) (int, error) {
 		return x.op_ever_ne_th3index_h3index(v)
 	}
 	return 0, fmt.Errorf("EverNe of TH3Index takes no %T", other)
-}
-
-// op_always_eq_h3index_th3index is MEOS always_eq_h3index_th3index.
-func (x *TH3Index) op_always_eq_h3index_th3index(cell H3Index) (int, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.AlwaysEqH3indexTh3index(functions.H3Index(cell), functions.TemporalFromPointer(x.Pointer()))
-	if _err != nil {
-		return 0, _err
-	}
-	return _r0, nil
-}
-
-// RalwaysEq is the operator ralwaysEq of TH3Index, MEOS always_eq_h3index_th3index.
-func (x *TH3Index) RalwaysEq(cell H3Index) (int, error) {
-	return x.op_always_eq_h3index_th3index(cell)
-}
-
-// op_always_ne_h3index_th3index is MEOS always_ne_h3index_th3index.
-func (x *TH3Index) op_always_ne_h3index_th3index(cell H3Index) (int, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.AlwaysNeH3indexTh3index(functions.H3Index(cell), functions.TemporalFromPointer(x.Pointer()))
-	if _err != nil {
-		return 0, _err
-	}
-	return _r0, nil
-}
-
-// RalwaysNe is the operator ralwaysNe of TH3Index, MEOS always_ne_h3index_th3index.
-func (x *TH3Index) RalwaysNe(cell H3Index) (int, error) {
-	return x.op_always_ne_h3index_th3index(cell)
-}
-
-// op_ever_eq_h3index_th3index is MEOS ever_eq_h3index_th3index.
-func (x *TH3Index) op_ever_eq_h3index_th3index(cell H3Index) (int, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.EverEqH3indexTh3index(functions.H3Index(cell), functions.TemporalFromPointer(x.Pointer()))
-	if _err != nil {
-		return 0, _err
-	}
-	return _r0, nil
-}
-
-// ReverEq is the operator reverEq of TH3Index, MEOS ever_eq_h3index_th3index.
-func (x *TH3Index) ReverEq(cell H3Index) (int, error) {
-	return x.op_ever_eq_h3index_th3index(cell)
-}
-
-// op_ever_ne_h3index_th3index is MEOS ever_ne_h3index_th3index.
-func (x *TH3Index) op_ever_ne_h3index_th3index(cell H3Index) (int, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.EverNeH3indexTh3index(functions.H3Index(cell), functions.TemporalFromPointer(x.Pointer()))
-	if _err != nil {
-		return 0, _err
-	}
-	return _r0, nil
-}
-
-// ReverNe is the operator reverNe of TH3Index, MEOS ever_ne_h3index_th3index.
-func (x *TH3Index) ReverNe(cell H3Index) (int, error) {
-	return x.op_ever_ne_h3index_th3index(cell)
-}
-
-// op_teq_h3index_th3index is MEOS teq_h3index_th3index.
-func (x *TH3Index) op_teq_h3index_th3index(cell H3Index) (*Temporal, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.TeqH3indexTh3index(functions.H3Index(cell), functions.TemporalFromPointer(x.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return TemporalFromPointer(_r0.Pointer()), nil
-}
-
-// Rteq is the operator rteq of TH3Index, MEOS teq_h3index_th3index.
-func (x *TH3Index) Rteq(cell H3Index) (*Temporal, error) {
-	return x.op_teq_h3index_th3index(cell)
-}
-
-// op_tne_h3index_th3index is MEOS tne_h3index_th3index.
-func (x *TH3Index) op_tne_h3index_th3index(cell H3Index) (*Temporal, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.TneH3indexTh3index(functions.H3Index(cell), functions.TemporalFromPointer(x.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return TemporalFromPointer(_r0.Pointer()), nil
-}
-
-// Rtne is the operator rtne of TH3Index, MEOS tne_h3index_th3index.
-func (x *TH3Index) Rtne(cell H3Index) (*Temporal, error) {
-	return x.op_tne_h3index_th3index(cell)
 }
 
 // op_teq_th3index_h3index is MEOS teq_th3index_h3index.

@@ -619,10 +619,10 @@ func (x *CBuffer) op_distance_cbuffer_geo(gs *Geo) (float64, error) {
 }
 
 // op_distance_cbuffer_stbox is MEOS distance_cbuffer_stbox.
-func (x *CBuffer) op_distance_cbuffer_stbox(box *STBox) (float64, error) {
+func (x *CBuffer) op_distance_cbuffer_stbox(bbox *STBox) (float64, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.DistanceCbufferSTBOX(functions.CbufferFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.DistanceCbufferSTBOX(functions.CbufferFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return 0, _err
 	}
@@ -835,10 +835,10 @@ func (x *CBuffer) Minus(s *Set) (*Set, error) {
 }
 
 // op_nad_cbuffer_stbox is MEOS nad_cbuffer_stbox.
-func (x *CBuffer) op_nad_cbuffer_stbox(box *STBox) (float64, error) {
+func (x *CBuffer) op_nad_cbuffer_stbox(bbox *STBox) (float64, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.NadCbufferSTBOX(functions.CbufferFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.NadCbufferSTBOX(functions.CbufferFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return 0, _err
 	}
@@ -846,8 +846,8 @@ func (x *CBuffer) op_nad_cbuffer_stbox(box *STBox) (float64, error) {
 }
 
 // Nad is the operator nad of CBuffer, MEOS nad_cbuffer_stbox.
-func (x *CBuffer) Nad(box *STBox) (float64, error) {
-	return x.op_nad_cbuffer_stbox(box)
+func (x *CBuffer) Nad(bbox *STBox) (float64, error) {
+	return x.op_nad_cbuffer_stbox(bbox)
 }
 
 // op_tcontains_cbuffer_tcbuffer is MEOS tcontains_cbuffer_tcbuffer.

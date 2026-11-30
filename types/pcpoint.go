@@ -149,9 +149,9 @@ func (x *PCPoint) MemSize() (int, error) {
 }
 
 // GetX is MEOS pcpoint_get_x.
-func (x *PCPoint) GetX(out unsafe.Pointer) (bool, error) {
+func (x *PCPoint) GetX(output unsafe.Pointer) (bool, error) {
 	defer runtime.KeepAlive(x)
-	_r0, _err := functions.PcpointGetX(functions.PcpointFromPointer(x.Pointer()), out)
+	_r0, _err := functions.PcpointGetX(functions.PcpointFromPointer(x.Pointer()), output)
 	if _err != nil {
 		return false, _err
 	}
@@ -159,9 +159,9 @@ func (x *PCPoint) GetX(out unsafe.Pointer) (bool, error) {
 }
 
 // GetY is MEOS pcpoint_get_y.
-func (x *PCPoint) GetY(out unsafe.Pointer) (bool, error) {
+func (x *PCPoint) GetY(output unsafe.Pointer) (bool, error) {
 	defer runtime.KeepAlive(x)
-	_r0, _err := functions.PcpointGetY(functions.PcpointFromPointer(x.Pointer()), out)
+	_r0, _err := functions.PcpointGetY(functions.PcpointFromPointer(x.Pointer()), output)
 	if _err != nil {
 		return false, _err
 	}
@@ -169,9 +169,9 @@ func (x *PCPoint) GetY(out unsafe.Pointer) (bool, error) {
 }
 
 // GetZ is MEOS pcpoint_get_z.
-func (x *PCPoint) GetZ(out unsafe.Pointer) (bool, error) {
+func (x *PCPoint) GetZ(output unsafe.Pointer) (bool, error) {
 	defer runtime.KeepAlive(x)
-	_r0, _err := functions.PcpointGetZ(functions.PcpointFromPointer(x.Pointer()), out)
+	_r0, _err := functions.PcpointGetZ(functions.PcpointFromPointer(x.Pointer()), output)
 	if _err != nil {
 		return false, _err
 	}
@@ -179,9 +179,9 @@ func (x *PCPoint) GetZ(out unsafe.Pointer) (bool, error) {
 }
 
 // GetDim is MEOS pcpoint_get_dim.
-func (x *PCPoint) GetDim(name string, out unsafe.Pointer) (bool, error) {
+func (x *PCPoint) GetDim(name string, output unsafe.Pointer) (bool, error) {
 	defer runtime.KeepAlive(x)
-	_r0, _err := functions.PcpointGetDim(functions.PcpointFromPointer(x.Pointer()), name, out)
+	_r0, _err := functions.PcpointGetDim(functions.PcpointFromPointer(x.Pointer()), name, output)
 	if _err != nil {
 		return false, _err
 	}

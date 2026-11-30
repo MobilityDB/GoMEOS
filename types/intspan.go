@@ -209,6 +209,16 @@ func IntSpanOverright(i int, s *Span) (bool, error) {
 	return _r0, nil
 }
 
+// IntSpanMinus is MEOS minus_int_span.
+func IntSpanMinus(i int, s *Span) (*SpanSet, error) {
+	defer runtime.KeepAlive(s)
+	_r0, _err := functions.MinusIntSpan(i, functions.SpanFromPointer(s.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return SpanSetFromPointer(_r0.Pointer()), nil
+}
+
 // op_adjacent_span_int is MEOS adjacent_span_int.
 func (x *IntSpan) op_adjacent_span_int(i int) (bool, error) {
 	defer runtime.KeepAlive(x)
@@ -349,10 +359,10 @@ func (x *IntSpan) Minus(other any) (*SpanSet, error) {
 }
 
 // op_nad_intspan_tbox is MEOS nad_intspan_tbox.
-func (x *IntSpan) op_nad_intspan_tbox(box *TBox) (int, error) {
+func (x *IntSpan) op_nad_intspan_tbox(bbox *TBox) (int, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.NadIntspanTBOX(functions.SpanFromPointer(x.Pointer()), functions.TBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.NadIntspanTBOX(functions.SpanFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return 0, _err
 	}
@@ -360,8 +370,8 @@ func (x *IntSpan) op_nad_intspan_tbox(box *TBox) (int, error) {
 }
 
 // Nad is the operator nad of IntSpan, MEOS nad_intspan_tbox.
-func (x *IntSpan) Nad(box *TBox) (int, error) {
-	return x.op_nad_intspan_tbox(box)
+func (x *IntSpan) Nad(bbox *TBox) (int, error) {
+	return x.op_nad_intspan_tbox(bbox)
 }
 
 // op_overleft_span_int is MEOS overleft_span_int.
@@ -410,36 +420,6 @@ func (x *IntSpan) Overright(other any) (bool, error) {
 	return false, fmt.Errorf("Overright of IntSpan takes no %T", other)
 }
 
-// op_adjacent_int_span is MEOS adjacent_int_span.
-func (x *IntSpan) op_adjacent_int_span(i int) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.AdjacentIntSpan(i, functions.SpanFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Radjacent is the operator radjacent of IntSpan, MEOS adjacent_int_span.
-func (x *IntSpan) Radjacent(i int) (bool, error) {
-	return x.op_adjacent_int_span(i)
-}
-
-// op_contained_int_span is MEOS contained_int_span.
-func (x *IntSpan) op_contained_int_span(i int) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.ContainedIntSpan(i, functions.SpanFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Rcontained is the operator rcontained of IntSpan, MEOS contained_int_span.
-func (x *IntSpan) Rcontained(i int) (bool, error) {
-	return x.op_contained_int_span(i)
-}
-
 // op_right_span_int is MEOS right_span_int.
 func (x *IntSpan) op_right_span_int(i int) (bool, error) {
 	defer runtime.KeepAlive(x)
@@ -461,111 +441,6 @@ func (x *IntSpan) Right(other any) (bool, error) {
 		return x.op_right_span_int(v)
 	}
 	return false, fmt.Errorf("Right of IntSpan takes no %T", other)
-}
-
-// op_intersection_int_span is MEOS intersection_int_span.
-func (x *IntSpan) op_intersection_int_span(i int) (*Span, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.IntersectionIntSpan(i, functions.SpanFromPointer(x.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return SpanFromPointer(_r0.Pointer()), nil
-}
-
-// Rintersection is the operator rintersection of IntSpan, MEOS intersection_int_span.
-func (x *IntSpan) Rintersection(i int) (*Span, error) {
-	return x.op_intersection_int_span(i)
-}
-
-// op_left_int_span is MEOS left_int_span.
-func (x *IntSpan) op_left_int_span(i int) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.LeftIntSpan(i, functions.SpanFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Rleft is the operator rleft of IntSpan, MEOS left_int_span.
-func (x *IntSpan) Rleft(i int) (bool, error) {
-	return x.op_left_int_span(i)
-}
-
-// op_minus_int_span is MEOS minus_int_span.
-func (x *IntSpan) op_minus_int_span(i int) (*SpanSet, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.MinusIntSpan(i, functions.SpanFromPointer(x.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return SpanSetFromPointer(_r0.Pointer()), nil
-}
-
-// Rminus is the operator rminus of IntSpan, MEOS minus_int_span.
-func (x *IntSpan) Rminus(i int) (*SpanSet, error) {
-	return x.op_minus_int_span(i)
-}
-
-// op_overleft_int_span is MEOS overleft_int_span.
-func (x *IntSpan) op_overleft_int_span(i int) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.OverleftIntSpan(i, functions.SpanFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Roverleft is the operator roverleft of IntSpan, MEOS overleft_int_span.
-func (x *IntSpan) Roverleft(i int) (bool, error) {
-	return x.op_overleft_int_span(i)
-}
-
-// op_overright_int_span is MEOS overright_int_span.
-func (x *IntSpan) op_overright_int_span(i int) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.OverrightIntSpan(i, functions.SpanFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Roverright is the operator roverright of IntSpan, MEOS overright_int_span.
-func (x *IntSpan) Roverright(i int) (bool, error) {
-	return x.op_overright_int_span(i)
-}
-
-// op_right_int_span is MEOS right_int_span.
-func (x *IntSpan) op_right_int_span(i int) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.RightIntSpan(i, functions.SpanFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Rright is the operator rright of IntSpan, MEOS right_int_span.
-func (x *IntSpan) Rright(i int) (bool, error) {
-	return x.op_right_int_span(i)
-}
-
-// op_union_int_span is MEOS union_int_span.
-func (x *IntSpan) op_union_int_span(i int) (*SpanSet, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.UnionIntSpan(i, functions.SpanFromPointer(x.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return SpanSetFromPointer(_r0.Pointer()), nil
-}
-
-// Runion is the operator runion of IntSpan, MEOS union_int_span.
-func (x *IntSpan) Runion(i int) (*SpanSet, error) {
-	return x.op_union_int_span(i)
 }
 
 // op_union_span_int is MEOS union_span_int.

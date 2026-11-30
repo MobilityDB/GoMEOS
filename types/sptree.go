@@ -156,9 +156,9 @@ func (x *SPTree) Height() (int, error) {
 }
 
 // Insert is MEOS sptree_insert.
-func (x *SPTree) Insert(box unsafe.Pointer, id int64) (bool, error) {
+func (x *SPTree) Insert(bbox unsafe.Pointer, id int64) (bool, error) {
 	defer runtime.KeepAlive(x)
-	_r0, _err := functions.SptreeInsert(x.Pointer(), box, id)
+	_r0, _err := functions.SptreeInsert(x.Pointer(), bbox, id)
 	if _err != nil {
 		return false, _err
 	}

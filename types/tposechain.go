@@ -230,10 +230,10 @@ func (x *TPoseChain) Translate(deltax float64, deltay float64, deltaz float64) (
 }
 
 // AtStbox is MEOS tposechain_at_stbox.
-func (x *TPoseChain) AtStbox(box *STBox, border_inc bool) (*Temporal, error) {
+func (x *TPoseChain) AtStbox(bbox *STBox, border_inc bool) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.TposechainAtSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()), border_inc)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.TposechainAtSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()), border_inc)
 	if _err != nil {
 		return nil, _err
 	}
@@ -252,10 +252,10 @@ func (x *TPoseChain) AtValue(pc *PoseChain) (*Temporal, error) {
 }
 
 // MinusStbox is MEOS tposechain_minus_stbox.
-func (x *TPoseChain) MinusStbox(box *STBox, border_inc bool) (*Temporal, error) {
+func (x *TPoseChain) MinusStbox(bbox *STBox, border_inc bool) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.TposechainMinusSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()), border_inc)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.TposechainMinusSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()), border_inc)
 	if _err != nil {
 		return nil, _err
 	}
@@ -390,10 +390,10 @@ func (x *TPoseChain) AlwaysNe(other any) (int, error) {
 }
 
 // op_always_overlaps_tposechain_stbox is MEOS always_overlaps_tposechain_stbox.
-func (x *TPoseChain) op_always_overlaps_tposechain_stbox(box *STBox) (int, error) {
+func (x *TPoseChain) op_always_overlaps_tposechain_stbox(bbox *STBox) (int, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.AlwaysOverlapsTposechainSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.AlwaysOverlapsTposechainSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return 0, _err
 	}
@@ -478,10 +478,10 @@ func (x *TPoseChain) EverNe(other any) (int, error) {
 }
 
 // op_ever_overlaps_tposechain_stbox is MEOS ever_overlaps_tposechain_stbox.
-func (x *TPoseChain) op_ever_overlaps_tposechain_stbox(box *STBox) (int, error) {
+func (x *TPoseChain) op_ever_overlaps_tposechain_stbox(bbox *STBox) (int, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.EverOverlapsTposechainSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.EverOverlapsTposechainSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return 0, _err
 	}
@@ -522,10 +522,10 @@ func (x *TPoseChain) op_nad_tposechain_posechain(pc *PoseChain) (float64, error)
 }
 
 // op_nad_tposechain_stbox is MEOS nad_tposechain_stbox.
-func (x *TPoseChain) op_nad_tposechain_stbox(box *STBox) (float64, error) {
+func (x *TPoseChain) op_nad_tposechain_stbox(bbox *STBox) (float64, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.NadTposechainSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.NadTposechainSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return 0, _err
 	}

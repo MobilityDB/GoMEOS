@@ -209,6 +209,16 @@ func BigIntSpanOverright(i int64, s *Span) (bool, error) {
 	return _r0, nil
 }
 
+// BigIntSpanMinus is MEOS minus_bigint_span.
+func BigIntSpanMinus(i int64, s *Span) (*SpanSet, error) {
+	defer runtime.KeepAlive(s)
+	_r0, _err := functions.MinusBigintSpan(i, functions.SpanFromPointer(s.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return SpanSetFromPointer(_r0.Pointer()), nil
+}
+
 // op_adjacent_span_bigint is MEOS adjacent_span_bigint.
 func (x *BigIntSpan) op_adjacent_span_bigint(i int64) (bool, error) {
 	defer runtime.KeepAlive(x)
@@ -349,10 +359,10 @@ func (x *BigIntSpan) Minus(other any) (*SpanSet, error) {
 }
 
 // op_nad_bigintspan_tbox is MEOS nad_bigintspan_tbox.
-func (x *BigIntSpan) op_nad_bigintspan_tbox(box *TBox) (int64, error) {
+func (x *BigIntSpan) op_nad_bigintspan_tbox(bbox *TBox) (int64, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.NadBigintspanTBOX(functions.SpanFromPointer(x.Pointer()), functions.TBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.NadBigintspanTBOX(functions.SpanFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return 0, _err
 	}
@@ -360,8 +370,8 @@ func (x *BigIntSpan) op_nad_bigintspan_tbox(box *TBox) (int64, error) {
 }
 
 // Nad is the operator nad of BigIntSpan, MEOS nad_bigintspan_tbox.
-func (x *BigIntSpan) Nad(box *TBox) (int64, error) {
-	return x.op_nad_bigintspan_tbox(box)
+func (x *BigIntSpan) Nad(bbox *TBox) (int64, error) {
+	return x.op_nad_bigintspan_tbox(bbox)
 }
 
 // op_overleft_span_bigint is MEOS overleft_span_bigint.
@@ -410,36 +420,6 @@ func (x *BigIntSpan) Overright(other any) (bool, error) {
 	return false, fmt.Errorf("Overright of BigIntSpan takes no %T", other)
 }
 
-// op_adjacent_bigint_span is MEOS adjacent_bigint_span.
-func (x *BigIntSpan) op_adjacent_bigint_span(i int64) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.AdjacentBigintSpan(i, functions.SpanFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Radjacent is the operator radjacent of BigIntSpan, MEOS adjacent_bigint_span.
-func (x *BigIntSpan) Radjacent(i int64) (bool, error) {
-	return x.op_adjacent_bigint_span(i)
-}
-
-// op_contained_bigint_span is MEOS contained_bigint_span.
-func (x *BigIntSpan) op_contained_bigint_span(i int64) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.ContainedBigintSpan(i, functions.SpanFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Rcontained is the operator rcontained of BigIntSpan, MEOS contained_bigint_span.
-func (x *BigIntSpan) Rcontained(i int64) (bool, error) {
-	return x.op_contained_bigint_span(i)
-}
-
 // op_right_span_bigint is MEOS right_span_bigint.
 func (x *BigIntSpan) op_right_span_bigint(i int64) (bool, error) {
 	defer runtime.KeepAlive(x)
@@ -461,111 +441,6 @@ func (x *BigIntSpan) Right(other any) (bool, error) {
 		return x.op_right_span_bigint(v)
 	}
 	return false, fmt.Errorf("Right of BigIntSpan takes no %T", other)
-}
-
-// op_intersection_bigint_span is MEOS intersection_bigint_span.
-func (x *BigIntSpan) op_intersection_bigint_span(i int64) (*Span, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.IntersectionBigintSpan(i, functions.SpanFromPointer(x.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return SpanFromPointer(_r0.Pointer()), nil
-}
-
-// Rintersection is the operator rintersection of BigIntSpan, MEOS intersection_bigint_span.
-func (x *BigIntSpan) Rintersection(i int64) (*Span, error) {
-	return x.op_intersection_bigint_span(i)
-}
-
-// op_left_bigint_span is MEOS left_bigint_span.
-func (x *BigIntSpan) op_left_bigint_span(i int64) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.LeftBigintSpan(i, functions.SpanFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Rleft is the operator rleft of BigIntSpan, MEOS left_bigint_span.
-func (x *BigIntSpan) Rleft(i int64) (bool, error) {
-	return x.op_left_bigint_span(i)
-}
-
-// op_minus_bigint_span is MEOS minus_bigint_span.
-func (x *BigIntSpan) op_minus_bigint_span(i int64) (*SpanSet, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.MinusBigintSpan(i, functions.SpanFromPointer(x.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return SpanSetFromPointer(_r0.Pointer()), nil
-}
-
-// Rminus is the operator rminus of BigIntSpan, MEOS minus_bigint_span.
-func (x *BigIntSpan) Rminus(i int64) (*SpanSet, error) {
-	return x.op_minus_bigint_span(i)
-}
-
-// op_overleft_bigint_span is MEOS overleft_bigint_span.
-func (x *BigIntSpan) op_overleft_bigint_span(i int64) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.OverleftBigintSpan(i, functions.SpanFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Roverleft is the operator roverleft of BigIntSpan, MEOS overleft_bigint_span.
-func (x *BigIntSpan) Roverleft(i int64) (bool, error) {
-	return x.op_overleft_bigint_span(i)
-}
-
-// op_overright_bigint_span is MEOS overright_bigint_span.
-func (x *BigIntSpan) op_overright_bigint_span(i int64) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.OverrightBigintSpan(i, functions.SpanFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Roverright is the operator roverright of BigIntSpan, MEOS overright_bigint_span.
-func (x *BigIntSpan) Roverright(i int64) (bool, error) {
-	return x.op_overright_bigint_span(i)
-}
-
-// op_right_bigint_span is MEOS right_bigint_span.
-func (x *BigIntSpan) op_right_bigint_span(i int64) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.RightBigintSpan(i, functions.SpanFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Rright is the operator rright of BigIntSpan, MEOS right_bigint_span.
-func (x *BigIntSpan) Rright(i int64) (bool, error) {
-	return x.op_right_bigint_span(i)
-}
-
-// op_union_bigint_span is MEOS union_bigint_span.
-func (x *BigIntSpan) op_union_bigint_span(i int64) (*SpanSet, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.UnionBigintSpan(i, functions.SpanFromPointer(x.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return SpanSetFromPointer(_r0.Pointer()), nil
-}
-
-// Runion is the operator runion of BigIntSpan, MEOS union_bigint_span.
-func (x *BigIntSpan) Runion(i int64) (*SpanSet, error) {
-	return x.op_union_bigint_span(i)
 }
 
 // op_union_span_bigint is MEOS union_span_bigint.

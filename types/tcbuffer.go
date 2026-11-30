@@ -300,10 +300,10 @@ func (x *TCBuffer) AtGeom(gs *Geo) (*Temporal, error) {
 }
 
 // AtStbox is MEOS tcbuffer_at_stbox.
-func (x *TCBuffer) AtStbox(box *STBox, border_inc bool) (*Temporal, error) {
+func (x *TCBuffer) AtStbox(bbox *STBox, border_inc bool) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.TcbufferAtSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()), border_inc)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.TcbufferAtSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()), border_inc)
 	if _err != nil {
 		return nil, _err
 	}
@@ -333,10 +333,10 @@ func (x *TCBuffer) MinusGeom(gs *Geo) (*Temporal, error) {
 }
 
 // MinusStbox is MEOS tcbuffer_minus_stbox.
-func (x *TCBuffer) MinusStbox(box *STBox, border_inc bool) (*Temporal, error) {
+func (x *TCBuffer) MinusStbox(bbox *STBox, border_inc bool) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.TcbufferMinusSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()), border_inc)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.TcbufferMinusSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()), border_inc)
 	if _err != nil {
 		return nil, _err
 	}
@@ -690,10 +690,10 @@ func (x *TCBuffer) AlwaysNe(other any) (int, error) {
 }
 
 // op_always_overlaps_tcbuffer_stbox is MEOS always_overlaps_tcbuffer_stbox.
-func (x *TCBuffer) op_always_overlaps_tcbuffer_stbox(box *STBox) (int, error) {
+func (x *TCBuffer) op_always_overlaps_tcbuffer_stbox(bbox *STBox) (int, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.AlwaysOverlapsTcbufferSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.AlwaysOverlapsTcbufferSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return 0, _err
 	}
@@ -1019,10 +1019,10 @@ func (x *TCBuffer) EverNe(other any) (int, error) {
 }
 
 // op_ever_overlaps_tcbuffer_stbox is MEOS ever_overlaps_tcbuffer_stbox.
-func (x *TCBuffer) op_ever_overlaps_tcbuffer_stbox(box *STBox) (int, error) {
+func (x *TCBuffer) op_ever_overlaps_tcbuffer_stbox(bbox *STBox) (int, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.EverOverlapsTcbufferSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.EverOverlapsTcbufferSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return 0, _err
 	}
@@ -1090,10 +1090,10 @@ func (x *TCBuffer) op_nad_tcbuffer_geo(gs *Geo) (float64, error) {
 }
 
 // op_nad_tcbuffer_stbox is MEOS nad_tcbuffer_stbox.
-func (x *TCBuffer) op_nad_tcbuffer_stbox(box *STBox) (float64, error) {
+func (x *TCBuffer) op_nad_tcbuffer_stbox(bbox *STBox) (float64, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.NadTcbufferSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.NadTcbufferSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return 0, _err
 	}

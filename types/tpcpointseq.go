@@ -39,10 +39,14 @@ func TPCPointSeqFromBaseTstzset(pt *PCPoint, s *Set) (*Temporal, error) {
 }
 
 // TPCPointSeqFromBaseTstzspan is MEOS tpcpointseq_from_base_tstzspan.
-func TPCPointSeqFromBaseTstzspan(pt *PCPoint, sp *Span) (*Temporal, error) {
+func TPCPointSeqFromBaseTstzspan(pt *PCPoint, sp *Span, interp string) (*Temporal, error) {
 	defer runtime.KeepAlive(pt)
 	defer runtime.KeepAlive(sp)
-	_r0, _err := functions.TpcpointseqFromBaseTstzspan(functions.PcpointFromPointer(pt.Pointer()), functions.SpanFromPointer(sp.Pointer()))
+	_e_interp, _err := functions.InterptypeFromString(interp)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TpcpointseqFromBaseTstzspan(functions.PcpointFromPointer(pt.Pointer()), functions.SpanFromPointer(sp.Pointer()), _e_interp)
 	if _err != nil {
 		return nil, _err
 	}

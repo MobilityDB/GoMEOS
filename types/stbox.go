@@ -751,9 +751,9 @@ func STBoxFromTimestamptz(t int64) (*STBox, error) {
 }
 
 // STBoxFromBox3d is MEOS box3d_to_stbox.
-func STBoxFromBox3d(box *functions.Box3D) (*STBox, error) {
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.Box3dToSTBOX(box)
+func STBoxFromBox3d(bbox *functions.Box3D) (*STBox, error) {
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.Box3dToSTBOX(bbox)
 	if _err != nil {
 		return nil, _err
 	}
@@ -761,9 +761,9 @@ func STBoxFromBox3d(box *functions.Box3D) (*STBox, error) {
 }
 
 // STBoxFromGbox is MEOS gbox_to_stbox.
-func STBoxFromGbox(box *functions.GBox) (*STBox, error) {
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.GboxToSTBOX(box)
+func STBoxFromGbox(bbox *functions.GBox) (*STBox, error) {
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.GboxToSTBOX(bbox)
 	if _err != nil {
 		return nil, _err
 	}

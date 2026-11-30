@@ -550,10 +550,10 @@ func (x *PoseChain) op_distance_posechain_posechain(pc2 *PoseChain) (float64, er
 }
 
 // op_distance_posechain_stbox is MEOS distance_posechain_stbox.
-func (x *PoseChain) op_distance_posechain_stbox(box *STBox) (float64, error) {
+func (x *PoseChain) op_distance_posechain_stbox(bbox *STBox) (float64, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.DistancePosechainSTBOX(x.Pointer(), functions.STBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.DistancePosechainSTBOX(x.Pointer(), functions.STBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return 0, _err
 	}

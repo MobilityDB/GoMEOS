@@ -640,10 +640,10 @@ func (x *Pose) op_distance_pose_pose(pose2 *Pose) (float64, error) {
 }
 
 // op_distance_pose_stbox is MEOS distance_pose_stbox.
-func (x *Pose) op_distance_pose_stbox(box *STBox) (float64, error) {
+func (x *Pose) op_distance_pose_stbox(bbox *STBox) (float64, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.DistancePoseSTBOX(functions.PoseFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.DistancePoseSTBOX(functions.PoseFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return 0, _err
 	}

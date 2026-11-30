@@ -449,9 +449,9 @@ func (x *Temporal) Valueset() (*Set, error) {
 }
 
 // Occurrence is MEOS temporal_occurrence.
-func (x *Temporal) Occurrence(ref int64, origin int64) (*Temporal, error) {
+func (x *Temporal) Occurrence(reference int64, origin int64) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
-	_r0, _err := functions.TemporalOccurrence(functions.TemporalFromPointer(x.Pointer()), ref, origin)
+	_r0, _err := functions.TemporalOccurrence(functions.TemporalFromPointer(x.Pointer()), reference, origin)
 	if _err != nil {
 		return nil, _err
 	}
@@ -459,11 +459,11 @@ func (x *Temporal) Occurrence(ref int64, origin int64) (*Temporal, error) {
 }
 
 // OccurrenceOrigins is MEOS temporal_occurrence_origins.
-func (x *Temporal) OccurrenceOrigins(ref int64, origins *Set, s *Span) (*Set, error) {
+func (x *Temporal) OccurrenceOrigins(reference int64, origins *Set, s *Span) (*Set, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(origins)
 	defer runtime.KeepAlive(s)
-	_r0, _err := functions.TemporalOccurrenceOrigins(functions.TemporalFromPointer(x.Pointer()), ref, functions.SetFromPointer(origins.Pointer()), functions.SpanFromPointer(s.Pointer()))
+	_r0, _err := functions.TemporalOccurrenceOrigins(functions.TemporalFromPointer(x.Pointer()), reference, functions.SetFromPointer(origins.Pointer()), functions.SpanFromPointer(s.Pointer()))
 	if _err != nil {
 		return nil, _err
 	}
@@ -471,12 +471,12 @@ func (x *Temporal) OccurrenceOrigins(ref int64, origins *Set, s *Span) (*Set, er
 }
 
 // Occurrences is MEOS temporal_occurrences.
-func (x *Temporal) Occurrences(ref int64, origins *Set, s *Span, occ_origins unsafe.Pointer) ([]*Temporal, error) {
+func (x *Temporal) Occurrences(reference int64, origins *Set, s *Span, occ_origins unsafe.Pointer) ([]*Temporal, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(origins)
 	defer runtime.KeepAlive(s)
 	var _count int32
-	_r0, _err := functions.TemporalOccurrences(functions.TemporalFromPointer(x.Pointer()), ref, functions.SetFromPointer(origins.Pointer()), functions.SpanFromPointer(s.Pointer()), occ_origins, unsafe.Pointer(&_count))
+	_r0, _err := functions.TemporalOccurrences(functions.TemporalFromPointer(x.Pointer()), reference, functions.SetFromPointer(origins.Pointer()), functions.SpanFromPointer(s.Pointer()), occ_origins, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
@@ -1083,9 +1083,9 @@ func (x *Temporal) ToTaggstate() (*SkipList, error) {
 }
 
 // SimplifyDp is MEOS temporal_simplify_dp.
-func (x *Temporal) SimplifyDp(dist float64, synchronized bool) (*Temporal, error) {
+func (x *Temporal) SimplifyDp(dist float64, syncdist bool) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
-	_r0, _err := functions.TemporalSimplifyDp(functions.TemporalFromPointer(x.Pointer()), dist, synchronized)
+	_r0, _err := functions.TemporalSimplifyDp(functions.TemporalFromPointer(x.Pointer()), dist, syncdist)
 	if _err != nil {
 		return nil, _err
 	}
@@ -1093,9 +1093,9 @@ func (x *Temporal) SimplifyDp(dist float64, synchronized bool) (*Temporal, error
 }
 
 // SimplifyMaxDist is MEOS temporal_simplify_max_dist.
-func (x *Temporal) SimplifyMaxDist(dist float64, synchronized bool) (*Temporal, error) {
+func (x *Temporal) SimplifyMaxDist(dist float64, syncdist bool) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
-	_r0, _err := functions.TemporalSimplifyMaxDist(functions.TemporalFromPointer(x.Pointer()), dist, synchronized)
+	_r0, _err := functions.TemporalSimplifyMaxDist(functions.TemporalFromPointer(x.Pointer()), dist, syncdist)
 	if _err != nil {
 		return nil, _err
 	}

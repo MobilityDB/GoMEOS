@@ -114,10 +114,10 @@ func (x *TNumber) AtSpanset(ss *SpanSet) (*Temporal, error) {
 }
 
 // AtTbox is MEOS tnumber_at_tbox.
-func (x *TNumber) AtTbox(box *TBox) (*Temporal, error) {
+func (x *TNumber) AtTbox(bbox *TBox) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.TnumberAtTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.TnumberAtTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return nil, _err
 	}
@@ -147,10 +147,10 @@ func (x *TNumber) MinusSpanset(ss *SpanSet) (*Temporal, error) {
 }
 
 // MinusTbox is MEOS tnumber_minus_tbox.
-func (x *TNumber) MinusTbox(box *TBox) (*Temporal, error) {
+func (x *TNumber) MinusTbox(bbox *TBox) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.TnumberMinusTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.TnumberMinusTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return nil, _err
 	}
@@ -322,10 +322,10 @@ func (x *TNumber) op_adjacent_tnumber_numspan(s *Span) (bool, error) {
 }
 
 // op_adjacent_tnumber_tbox is MEOS adjacent_tnumber_tbox.
-func (x *TNumber) op_adjacent_tnumber_tbox(box *TBox) (bool, error) {
+func (x *TNumber) op_adjacent_tnumber_tbox(bbox *TBox) (bool, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.AdjacentTnumberTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.AdjacentTnumberTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return false, _err
 	}
@@ -357,10 +357,10 @@ func (x *TNumber) Adjacent(other any) (bool, error) {
 }
 
 // op_after_tnumber_tbox is MEOS after_tnumber_tbox.
-func (x *TNumber) op_after_tnumber_tbox(box *TBox) (bool, error) {
+func (x *TNumber) op_after_tnumber_tbox(bbox *TBox) (bool, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.AfterTnumberTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.AfterTnumberTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return false, _err
 	}
@@ -392,10 +392,10 @@ func (x *TNumber) After(other any) (bool, error) {
 }
 
 // op_always_overlaps_tnumber_tbox is MEOS always_overlaps_tnumber_tbox.
-func (x *TNumber) op_always_overlaps_tnumber_tbox(box *TBox) (int, error) {
+func (x *TNumber) op_always_overlaps_tnumber_tbox(bbox *TBox) (int, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.AlwaysOverlapsTnumberTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.AlwaysOverlapsTnumberTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return 0, _err
 	}
@@ -414,10 +414,10 @@ func (x *TNumber) AlwaysOverlaps(other any) (int, error) {
 }
 
 // op_before_tnumber_tbox is MEOS before_tnumber_tbox.
-func (x *TNumber) op_before_tnumber_tbox(box *TBox) (bool, error) {
+func (x *TNumber) op_before_tnumber_tbox(bbox *TBox) (bool, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.BeforeTnumberTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.BeforeTnumberTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return false, _err
 	}
@@ -460,10 +460,10 @@ func (x *TNumber) op_contained_tnumber_numspan(s *Span) (bool, error) {
 }
 
 // op_contained_tnumber_tbox is MEOS contained_tnumber_tbox.
-func (x *TNumber) op_contained_tnumber_tbox(box *TBox) (bool, error) {
+func (x *TNumber) op_contained_tnumber_tbox(bbox *TBox) (bool, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.ContainedTnumberTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.ContainedTnumberTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return false, _err
 	}
@@ -506,10 +506,10 @@ func (x *TNumber) op_contains_tnumber_numspan(s *Span) (bool, error) {
 }
 
 // op_contains_tnumber_tbox is MEOS contains_tnumber_tbox.
-func (x *TNumber) op_contains_tnumber_tbox(box *TBox) (bool, error) {
+func (x *TNumber) op_contains_tnumber_tbox(bbox *TBox) (bool, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.ContainsTnumberTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.ContainsTnumberTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return false, _err
 	}
@@ -557,10 +557,10 @@ func (x *TNumber) Div(tnumber2 *Temporal) (*Temporal, error) {
 }
 
 // op_ever_overlaps_tnumber_tbox is MEOS ever_overlaps_tnumber_tbox.
-func (x *TNumber) op_ever_overlaps_tnumber_tbox(box *TBox) (int, error) {
+func (x *TNumber) op_ever_overlaps_tnumber_tbox(bbox *TBox) (int, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.EverOverlapsTnumberTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.EverOverlapsTnumberTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return 0, _err
 	}
@@ -590,10 +590,10 @@ func (x *TNumber) op_left_tnumber_numspan(s *Span) (bool, error) {
 }
 
 // op_left_tnumber_tbox is MEOS left_tnumber_tbox.
-func (x *TNumber) op_left_tnumber_tbox(box *TBox) (bool, error) {
+func (x *TNumber) op_left_tnumber_tbox(bbox *TBox) (bool, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.LeftTnumberTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.LeftTnumberTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return false, _err
 	}
@@ -641,10 +641,10 @@ func (x *TNumber) Mul(tnumber2 *Temporal) (*Temporal, error) {
 }
 
 // op_overafter_tnumber_tbox is MEOS overafter_tnumber_tbox.
-func (x *TNumber) op_overafter_tnumber_tbox(box *TBox) (bool, error) {
+func (x *TNumber) op_overafter_tnumber_tbox(bbox *TBox) (bool, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.OverafterTnumberTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.OverafterTnumberTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return false, _err
 	}
@@ -676,10 +676,10 @@ func (x *TNumber) Overafter(other any) (bool, error) {
 }
 
 // op_overbefore_tnumber_tbox is MEOS overbefore_tnumber_tbox.
-func (x *TNumber) op_overbefore_tnumber_tbox(box *TBox) (bool, error) {
+func (x *TNumber) op_overbefore_tnumber_tbox(bbox *TBox) (bool, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.OverbeforeTnumberTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.OverbeforeTnumberTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return false, _err
 	}
@@ -722,10 +722,10 @@ func (x *TNumber) op_overlaps_tnumber_numspan(s *Span) (bool, error) {
 }
 
 // op_overlaps_tnumber_tbox is MEOS overlaps_tnumber_tbox.
-func (x *TNumber) op_overlaps_tnumber_tbox(box *TBox) (bool, error) {
+func (x *TNumber) op_overlaps_tnumber_tbox(bbox *TBox) (bool, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.OverlapsTnumberTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.OverlapsTnumberTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return false, _err
 	}
@@ -768,10 +768,10 @@ func (x *TNumber) op_overleft_tnumber_numspan(s *Span) (bool, error) {
 }
 
 // op_overleft_tnumber_tbox is MEOS overleft_tnumber_tbox.
-func (x *TNumber) op_overleft_tnumber_tbox(box *TBox) (bool, error) {
+func (x *TNumber) op_overleft_tnumber_tbox(bbox *TBox) (bool, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.OverleftTnumberTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.OverleftTnumberTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return false, _err
 	}
@@ -814,10 +814,10 @@ func (x *TNumber) op_overright_tnumber_numspan(s *Span) (bool, error) {
 }
 
 // op_overright_tnumber_tbox is MEOS overright_tnumber_tbox.
-func (x *TNumber) op_overright_tnumber_tbox(box *TBox) (bool, error) {
+func (x *TNumber) op_overright_tnumber_tbox(bbox *TBox) (bool, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.OverrightTnumberTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.OverrightTnumberTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return false, _err
 	}
@@ -860,10 +860,10 @@ func (x *TNumber) op_right_tnumber_numspan(s *Span) (bool, error) {
 }
 
 // op_right_tnumber_tbox is MEOS right_tnumber_tbox.
-func (x *TNumber) op_right_tnumber_tbox(box *TBox) (bool, error) {
+func (x *TNumber) op_right_tnumber_tbox(bbox *TBox) (bool, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.RightTnumberTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.RightTnumberTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return false, _err
 	}
@@ -906,10 +906,10 @@ func (x *TNumber) op_same_tnumber_numspan(s *Span) (bool, error) {
 }
 
 // op_same_tnumber_tbox is MEOS same_tnumber_tbox.
-func (x *TNumber) op_same_tnumber_tbox(box *TBox) (bool, error) {
+func (x *TNumber) op_same_tnumber_tbox(bbox *TBox) (bool, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.SameTnumberTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.SameTnumberTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return false, _err
 	}

@@ -618,9 +618,9 @@ func EnsureIndexOp(bboxtype MeosType, op IndexSearchOp) (_r0 bool, _err error) {
 }
 
 // IndexOpIsValid wraps MEOS C function index_op_is_valid.
-func IndexOpIsValid(bboxtype MeosType, op IndexSearchOp, box unsafe.Pointer, query unsafe.Pointer) (_r0 bool, _err error) {
+func IndexOpIsValid(bboxtype MeosType, op IndexSearchOp, bbox unsafe.Pointer, query unsafe.Pointer) (_r0 bool, _err error) {
 	C.meos_errno_reset()
-	_cret := C.index_op_is_valid(C.MeosType(bboxtype), C.IndexSearchOp(op), unsafe.Pointer(box), unsafe.Pointer(query))
+	_cret := C.index_op_is_valid(C.MeosType(bboxtype), C.IndexSearchOp(op), unsafe.Pointer(bbox), unsafe.Pointer(query))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -628,9 +628,9 @@ func IndexOpIsValid(bboxtype MeosType, op IndexSearchOp, box unsafe.Pointer, que
 }
 
 // IndexOpApply wraps MEOS C function index_op_apply.
-func IndexOpApply(bboxtype MeosType, op IndexSearchOp, box unsafe.Pointer, query unsafe.Pointer) (_r0 bool, _err error) {
+func IndexOpApply(bboxtype MeosType, op IndexSearchOp, bbox unsafe.Pointer, query unsafe.Pointer) (_r0 bool, _err error) {
 	C.meos_errno_reset()
-	_cret := C.index_op_apply(C.MeosType(bboxtype), C.IndexSearchOp(op), unsafe.Pointer(box), unsafe.Pointer(query))
+	_cret := C.index_op_apply(C.MeosType(bboxtype), C.IndexSearchOp(op), unsafe.Pointer(bbox), unsafe.Pointer(query))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -638,9 +638,9 @@ func IndexOpApply(bboxtype MeosType, op IndexSearchOp, box unsafe.Pointer, query
 }
 
 // IndexQueryProject wraps MEOS C function index_query_project.
-func IndexQueryProject(bboxtype MeosType, query unsafe.Pointer, box unsafe.Pointer, result unsafe.Pointer) (_err error) {
+func IndexQueryProject(bboxtype MeosType, query unsafe.Pointer, bbox unsafe.Pointer, result unsafe.Pointer) (_err error) {
 	C.meos_errno_reset()
-	C.index_query_project(C.MeosType(bboxtype), unsafe.Pointer(query), unsafe.Pointer(box), unsafe.Pointer(result))
+	C.index_query_project(C.MeosType(bboxtype), unsafe.Pointer(query), unsafe.Pointer(bbox), unsafe.Pointer(result))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -648,9 +648,9 @@ func IndexQueryProject(bboxtype MeosType, query unsafe.Pointer, box unsafe.Point
 }
 
 // IndexDistanceIsValid wraps MEOS C function index_distance_is_valid.
-func IndexDistanceIsValid(bboxtype MeosType, box unsafe.Pointer, query unsafe.Pointer) (_r0 bool, _err error) {
+func IndexDistanceIsValid(bboxtype MeosType, bbox unsafe.Pointer, query unsafe.Pointer) (_r0 bool, _err error) {
 	C.meos_errno_reset()
-	_cret := C.index_distance_is_valid(C.MeosType(bboxtype), unsafe.Pointer(box), unsafe.Pointer(query))
+	_cret := C.index_distance_is_valid(C.MeosType(bboxtype), unsafe.Pointer(bbox), unsafe.Pointer(query))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -658,9 +658,9 @@ func IndexDistanceIsValid(bboxtype MeosType, box unsafe.Pointer, query unsafe.Po
 }
 
 // IndexDistanceApply wraps MEOS C function index_distance_apply.
-func IndexDistanceApply(bboxtype MeosType, box unsafe.Pointer, query unsafe.Pointer) (_r0 float64, _err error) {
+func IndexDistanceApply(bboxtype MeosType, bbox unsafe.Pointer, query unsafe.Pointer) (_r0 float64, _err error) {
 	C.meos_errno_reset()
-	_cret := C.index_distance_apply(C.MeosType(bboxtype), unsafe.Pointer(box), unsafe.Pointer(query))
+	_cret := C.index_distance_apply(C.MeosType(bboxtype), unsafe.Pointer(bbox), unsafe.Pointer(query))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -854,9 +854,9 @@ func MiSpanSpan(s1 *Span, s2 *Span) (_r0 int, _r1 *Span, _err error) {
 }
 
 // TBOXSet wraps MEOS C function tbox_set.
-func TBOXSet(s *Span, p *Span, box *TBox) (_err error) {
+func TBOXSet(s *Span, p *Span, bbox *TBox) (_err error) {
 	C.meos_errno_reset()
-	C.tbox_set(s._inner, p._inner, box._inner)
+	C.tbox_set(s._inner, p._inner, bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -864,9 +864,9 @@ func TBOXSet(s *Span, p *Span, box *TBox) (_err error) {
 }
 
 // FloatSetTBOX wraps MEOS C function float_set_tbox.
-func FloatSetTBOX(d float64, box *TBox) (_err error) {
+func FloatSetTBOX(d float64, bbox *TBox) (_err error) {
 	C.meos_errno_reset()
-	C.float_set_tbox(C.double(d), box._inner)
+	C.float_set_tbox(C.double(d), bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -874,9 +874,9 @@ func FloatSetTBOX(d float64, box *TBox) (_err error) {
 }
 
 // IntSetTBOX wraps MEOS C function int_set_tbox.
-func IntSetTBOX(i int, box *TBox) (_err error) {
+func IntSetTBOX(i int, bbox *TBox) (_err error) {
 	C.meos_errno_reset()
-	C.int_set_tbox(C.int(i), box._inner)
+	C.int_set_tbox(C.int(i), bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -884,9 +884,9 @@ func IntSetTBOX(i int, box *TBox) (_err error) {
 }
 
 // NumsetSetTBOX wraps MEOS C function numset_set_tbox.
-func NumsetSetTBOX(s *Set, box *TBox) (_err error) {
+func NumsetSetTBOX(s *Set, bbox *TBox) (_err error) {
 	C.meos_errno_reset()
-	C.numset_set_tbox(s._inner, box._inner)
+	C.numset_set_tbox(s._inner, bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -894,9 +894,9 @@ func NumsetSetTBOX(s *Set, box *TBox) (_err error) {
 }
 
 // NumspanSetTBOX wraps MEOS C function numspan_set_tbox.
-func NumspanSetTBOX(span *Span, box *TBox) (_err error) {
+func NumspanSetTBOX(span *Span, bbox *TBox) (_err error) {
 	C.meos_errno_reset()
-	C.numspan_set_tbox(span._inner, box._inner)
+	C.numspan_set_tbox(span._inner, bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -904,9 +904,9 @@ func NumspanSetTBOX(span *Span, box *TBox) (_err error) {
 }
 
 // TimestamptzSetTBOX wraps MEOS C function timestamptz_set_tbox.
-func TimestamptzSetTBOX(t int64, box *TBox) (_err error) {
+func TimestamptzSetTBOX(t int64, bbox *TBox) (_err error) {
 	C.meos_errno_reset()
-	C.timestamptz_set_tbox(C.TimestampTz(t), box._inner)
+	C.timestamptz_set_tbox(C.TimestampTz(t), bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -914,9 +914,9 @@ func TimestamptzSetTBOX(t int64, box *TBox) (_err error) {
 }
 
 // TstzsetSetTBOX wraps MEOS C function tstzset_set_tbox.
-func TstzsetSetTBOX(s *Set, box *TBox) (_err error) {
+func TstzsetSetTBOX(s *Set, bbox *TBox) (_err error) {
 	C.meos_errno_reset()
-	C.tstzset_set_tbox(s._inner, box._inner)
+	C.tstzset_set_tbox(s._inner, bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -924,9 +924,9 @@ func TstzsetSetTBOX(s *Set, box *TBox) (_err error) {
 }
 
 // TstzspanSetTBOX wraps MEOS C function tstzspan_set_tbox.
-func TstzspanSetTBOX(s *Span, box *TBox) (_err error) {
+func TstzspanSetTBOX(s *Span, bbox *TBox) (_err error) {
 	C.meos_errno_reset()
-	C.tstzspan_set_tbox(s._inner, box._inner)
+	C.tstzspan_set_tbox(s._inner, bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -934,9 +934,9 @@ func TstzspanSetTBOX(s *Span, box *TBox) (_err error) {
 }
 
 // TBOXShiftScaleTimeIntl wraps MEOS C function tbox_shift_scale_time_intl.
-func TBOXShiftScaleTimeIntl(box *TBox, shift *Interval, duration *Interval) (_r0 *TBox, _err error) {
+func TBOXShiftScaleTimeIntl(bbox *TBox, shift *Interval, duration *Interval) (_r0 *TBox, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tbox_shift_scale_time_intl(box._inner, shift._inner, duration._inner)
+	_cret := C.tbox_shift_scale_time_intl(bbox._inner, shift._inner, duration._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1095,9 +1095,9 @@ func InterTBOXTBOX(box1 *TBox, box2 *TBox) (_r0 bool, _r1 *TBox, _err error) {
 }
 
 // TBOXSortkeyIntl wraps MEOS C function tbox_sortkey_intl.
-func TBOXSortkeyIntl(box *TBox, size unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
+func TBOXSortkeyIntl(bbox *TBox, size unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tbox_sortkey_intl(box._inner, (*C.size_t)(unsafe.Pointer(size)))
+	_cret := C.tbox_sortkey_intl(bbox._inner, (*C.size_t)(unsafe.Pointer(size)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1501,9 +1501,9 @@ func TinstantSetTstzspan(inst *TInstant, s *Span) (_err error) {
 }
 
 // TnumberSetTBOX wraps MEOS C function tnumber_set_tbox.
-func TnumberSetTBOX(temp *Temporal, box *TBox) (_err error) {
+func TnumberSetTBOX(temp *Temporal, bbox *TBox) (_err error) {
 	C.meos_errno_reset()
-	C.tnumber_set_tbox(temp._inner, box._inner)
+	C.tnumber_set_tbox(temp._inner, bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1511,9 +1511,9 @@ func TnumberSetTBOX(temp *Temporal, box *TBox) (_err error) {
 }
 
 // TnumberinstSetTBOX wraps MEOS C function tnumberinst_set_tbox.
-func TnumberinstSetTBOX(inst *TInstant, box *TBox) (_err error) {
+func TnumberinstSetTBOX(inst *TInstant, bbox *TBox) (_err error) {
 	C.meos_errno_reset()
-	C.tnumberinst_set_tbox(inst._inner, box._inner)
+	C.tnumberinst_set_tbox(inst._inner, bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1521,9 +1521,9 @@ func TnumberinstSetTBOX(inst *TInstant, box *TBox) (_err error) {
 }
 
 // TnumberseqSetTBOX wraps MEOS C function tnumberseq_set_tbox.
-func TnumberseqSetTBOX(seq *TSequence, box *TBox) (_err error) {
+func TnumberseqSetTBOX(seq *TSequence, bbox *TBox) (_err error) {
 	C.meos_errno_reset()
-	C.tnumberseq_set_tbox(seq._inner, box._inner)
+	C.tnumberseq_set_tbox(seq._inner, bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1531,9 +1531,9 @@ func TnumberseqSetTBOX(seq *TSequence, box *TBox) (_err error) {
 }
 
 // TnumberseqsetSetTBOX wraps MEOS C function tnumberseqset_set_tbox.
-func TnumberseqsetSetTBOX(ss *TSequenceSet, box *TBox) (_err error) {
+func TnumberseqsetSetTBOX(ss *TSequenceSet, bbox *TBox) (_err error) {
 	C.meos_errno_reset()
-	C.tnumberseqset_set_tbox(ss._inner, box._inner)
+	C.tnumberseqset_set_tbox(ss._inner, bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1881,9 +1881,9 @@ func TemporalSequencesP(temp *Temporal, count unsafe.Pointer) (_r0 unsafe.Pointe
 }
 
 // TemporalSetBbox wraps MEOS C function temporal_set_bbox.
-func TemporalSetBbox(temp *Temporal, box unsafe.Pointer) (_err error) {
+func TemporalSetBbox(temp *Temporal, bbox unsafe.Pointer) (_err error) {
 	C.meos_errno_reset()
-	C.temporal_set_bbox(temp._inner, unsafe.Pointer(box))
+	C.temporal_set_bbox(temp._inner, unsafe.Pointer(bbox))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1931,9 +1931,9 @@ func TinstantInsts(inst *TInstant, count unsafe.Pointer) (_r0 unsafe.Pointer, _e
 }
 
 // TinstantSetBbox wraps MEOS C function tinstant_set_bbox.
-func TinstantSetBbox(inst *TInstant, box unsafe.Pointer) (_err error) {
+func TinstantSetBbox(inst *TInstant, bbox unsafe.Pointer) (_err error) {
 	C.meos_errno_reset()
-	C.tinstant_set_bbox(inst._inner, unsafe.Pointer(box))
+	C.tinstant_set_bbox(inst._inner, unsafe.Pointer(bbox))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2412,9 +2412,9 @@ func TsequenceShiftScaleTime(seq *TSequence, shift *Interval, duration *Interval
 }
 
 // TsequenceSubseq wraps MEOS C function tsequence_subseq.
-func TsequenceSubseq(seq *TSequence, from int, to int, lower_inc bool, upper_inc bool) (_r0 *TSequence, _err error) {
+func TsequenceSubseq(seq *TSequence, origin int, to int, lower_inc bool, upper_inc bool) (_r0 *TSequence, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tsequence_subseq(seq._inner, C.int(from), C.int(to), C.bool(lower_inc), C.bool(upper_inc))
+	_cret := C.tsequence_subseq(seq._inner, C.int(origin), C.int(to), C.bool(lower_inc), C.bool(upper_inc))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2752,9 +2752,9 @@ func TsequenceExpandBbox(seq *TSequence, inst *TInstant) (_err error) {
 }
 
 // TsequenceSetBbox wraps MEOS C function tsequence_set_bbox.
-func TsequenceSetBbox(seq *TSequence, box unsafe.Pointer) (_err error) {
+func TsequenceSetBbox(seq *TSequence, bbox unsafe.Pointer) (_err error) {
 	C.meos_errno_reset()
-	C.tsequence_set_bbox(seq._inner, unsafe.Pointer(box))
+	C.tsequence_set_bbox(seq._inner, unsafe.Pointer(bbox))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2772,9 +2772,9 @@ func TsequencesetExpandBbox(ss *TSequenceSet, seq *TSequence) (_err error) {
 }
 
 // TsequencesetSetBbox wraps MEOS C function tsequenceset_set_bbox.
-func TsequencesetSetBbox(ss *TSequenceSet, box unsafe.Pointer) (_err error) {
+func TsequencesetSetBbox(ss *TSequenceSet, bbox unsafe.Pointer) (_err error) {
 	C.meos_errno_reset()
-	C.tsequenceset_set_bbox(ss._inner, unsafe.Pointer(box))
+	C.tsequenceset_set_bbox(ss._inner, unsafe.Pointer(bbox))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -3412,9 +3412,9 @@ func SkiplistFree(list *SkipList) (_err error) {
 }
 
 // SkiplistSplice wraps MEOS C function skiplist_splice.
-func SkiplistSplice(list *SkipList, keys unsafe.Pointer, values unsafe.Pointer, count int, func_ unsafe.Pointer, crossings bool, sktype SkipListType) (_err error) {
+func SkiplistSplice(list *SkipList, keys unsafe.Pointer, values unsafe.Pointer, count int, aggfunc unsafe.Pointer, crossings bool, sktype SkipListType) (_err error) {
 	C.meos_errno_reset()
-	C.skiplist_splice(list._inner, (*unsafe.Pointer)(unsafe.Pointer(keys)), (*unsafe.Pointer)(unsafe.Pointer(values)), C.int(count), (*[0]byte)(func_), C.bool(crossings), C.SkipListType(sktype))
+	C.skiplist_splice(list._inner, (*unsafe.Pointer)(unsafe.Pointer(keys)), (*unsafe.Pointer)(unsafe.Pointer(values)), C.int(count), (*[0]byte)(aggfunc), C.bool(crossings), C.SkipListType(sktype))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -3422,9 +3422,9 @@ func SkiplistSplice(list *SkipList, keys unsafe.Pointer, values unsafe.Pointer, 
 }
 
 // TemporalSkiplistSplice wraps MEOS C function temporal_skiplist_splice.
-func TemporalSkiplistSplice(list *SkipList, values unsafe.Pointer, count int, func_ unsafe.Pointer, crossings bool) (_err error) {
+func TemporalSkiplistSplice(list *SkipList, values unsafe.Pointer, count int, aggfunc unsafe.Pointer, crossings bool) (_err error) {
 	C.meos_errno_reset()
-	C.temporal_skiplist_splice(list._inner, (*unsafe.Pointer)(unsafe.Pointer(values)), C.int(count), (*[0]byte)(func_), C.bool(crossings))
+	C.temporal_skiplist_splice(list._inner, (*unsafe.Pointer)(unsafe.Pointer(values)), C.int(count), (*[0]byte)(aggfunc), C.bool(crossings))
 	if _err = meosError(); _err != nil {
 		return
 	}

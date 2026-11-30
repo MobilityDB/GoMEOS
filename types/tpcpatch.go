@@ -189,10 +189,10 @@ func (x *TPCPatch) MinusValue(pa *PCPatch) (*Temporal, error) {
 }
 
 // AtTpcbox is MEOS tpcpatch_at_tpcbox.
-func (x *TPCPatch) AtTpcbox(box *TPCBox, border_inc bool) (*Temporal, error) {
+func (x *TPCPatch) AtTpcbox(bbox *TPCBox, border_inc bool) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.TpcpatchAtTpcbox(functions.TemporalFromPointer(x.Pointer()), functions.TPCBoxFromPointer(box.Pointer()), border_inc)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.TpcpatchAtTpcbox(functions.TemporalFromPointer(x.Pointer()), functions.TPCBoxFromPointer(bbox.Pointer()), border_inc)
 	if _err != nil {
 		return nil, _err
 	}
@@ -200,10 +200,10 @@ func (x *TPCPatch) AtTpcbox(box *TPCBox, border_inc bool) (*Temporal, error) {
 }
 
 // MinusTpcbox is MEOS tpcpatch_minus_tpcbox.
-func (x *TPCPatch) MinusTpcbox(box *TPCBox, border_inc bool) (*Temporal, error) {
+func (x *TPCPatch) MinusTpcbox(bbox *TPCBox, border_inc bool) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.TpcpatchMinusTpcbox(functions.TemporalFromPointer(x.Pointer()), functions.TPCBoxFromPointer(box.Pointer()), border_inc)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.TpcpatchMinusTpcbox(functions.TemporalFromPointer(x.Pointer()), functions.TPCBoxFromPointer(bbox.Pointer()), border_inc)
 	if _err != nil {
 		return nil, _err
 	}
@@ -211,10 +211,10 @@ func (x *TPCPatch) MinusTpcbox(box *TPCBox, border_inc bool) (*Temporal, error) 
 }
 
 // AtTpcboxFine is MEOS tpcpatch_at_tpcbox_fine.
-func (x *TPCPatch) AtTpcboxFine(box *TPCBox, border_inc bool) (*Temporal, error) {
+func (x *TPCPatch) AtTpcboxFine(bbox *TPCBox, border_inc bool) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.TpcpatchAtTpcboxFine(functions.TemporalFromPointer(x.Pointer()), functions.TPCBoxFromPointer(box.Pointer()), border_inc)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.TpcpatchAtTpcboxFine(functions.TemporalFromPointer(x.Pointer()), functions.TPCBoxFromPointer(bbox.Pointer()), border_inc)
 	if _err != nil {
 		return nil, _err
 	}
@@ -222,10 +222,10 @@ func (x *TPCPatch) AtTpcboxFine(box *TPCBox, border_inc bool) (*Temporal, error)
 }
 
 // MinusTpcboxFine is MEOS tpcpatch_minus_tpcbox_fine.
-func (x *TPCPatch) MinusTpcboxFine(box *TPCBox, border_inc bool) (*Temporal, error) {
+func (x *TPCPatch) MinusTpcboxFine(bbox *TPCBox, border_inc bool) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.TpcpatchMinusTpcboxFine(functions.TemporalFromPointer(x.Pointer()), functions.TPCBoxFromPointer(box.Pointer()), border_inc)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.TpcpatchMinusTpcboxFine(functions.TemporalFromPointer(x.Pointer()), functions.TPCBoxFromPointer(bbox.Pointer()), border_inc)
 	if _err != nil {
 		return nil, _err
 	}
@@ -400,10 +400,10 @@ func (x *TPCPatch) AlwaysNe(other any) (int, error) {
 }
 
 // op_always_overlaps_tpcpatch_tpcbox is MEOS always_overlaps_tpcpatch_tpcbox.
-func (x *TPCPatch) op_always_overlaps_tpcpatch_tpcbox(box *TPCBox) (int, error) {
+func (x *TPCPatch) op_always_overlaps_tpcpatch_tpcbox(bbox *TPCBox) (int, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.AlwaysOverlapsTpcpatchTpcbox(functions.TemporalFromPointer(x.Pointer()), functions.TPCBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.AlwaysOverlapsTpcpatchTpcbox(functions.TemporalFromPointer(x.Pointer()), functions.TPCBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return 0, _err
 	}
@@ -488,10 +488,10 @@ func (x *TPCPatch) EverNe(other any) (int, error) {
 }
 
 // op_ever_overlaps_tpcpatch_tpcbox is MEOS ever_overlaps_tpcpatch_tpcbox.
-func (x *TPCPatch) op_ever_overlaps_tpcpatch_tpcbox(box *TPCBox) (int, error) {
+func (x *TPCPatch) op_ever_overlaps_tpcpatch_tpcbox(bbox *TPCBox) (int, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.EverOverlapsTpcpatchTpcbox(functions.TemporalFromPointer(x.Pointer()), functions.TPCBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.EverOverlapsTpcpatchTpcbox(functions.TemporalFromPointer(x.Pointer()), functions.TPCBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return 0, _err
 	}

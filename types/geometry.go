@@ -100,9 +100,9 @@ func (x *Geometry) Boundary() (*Geo, error) {
 }
 
 // Buffer is MEOS geom_buffer.
-func (x *Geometry) Buffer(size float64, params string) (*Geo, error) {
+func (x *Geometry) Buffer(size float64, options string) (*Geo, error) {
 	defer runtime.KeepAlive(x)
-	_r0, _err := functions.GeomBuffer(functions.GeomFromPointer(x.Pointer()), size, params)
+	_r0, _err := functions.GeomBuffer(functions.GeomFromPointer(x.Pointer()), size, options)
 	if _err != nil {
 		return nil, _err
 	}

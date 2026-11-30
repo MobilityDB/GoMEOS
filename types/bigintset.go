@@ -394,21 +394,6 @@ func (x *BigIntSet) Overright(other any) (bool, error) {
 	return false, fmt.Errorf("Overright of BigIntSet takes no %T", other)
 }
 
-// op_contained_bigint_set is MEOS contained_bigint_set.
-func (x *BigIntSet) op_contained_bigint_set(i int64) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.ContainedBigintSet(i, functions.SetFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Rcontained is the operator rcontained of BigIntSet, MEOS contained_bigint_set.
-func (x *BigIntSet) Rcontained(i int64) (bool, error) {
-	return x.op_contained_bigint_set(i)
-}
-
 // op_right_set_bigint is MEOS right_set_bigint.
 func (x *BigIntSet) op_right_set_bigint(i int64) (bool, error) {
 	defer runtime.KeepAlive(x)
@@ -428,111 +413,6 @@ func (x *BigIntSet) Right(other any) (bool, error) {
 		return x.op_right_set_bigint(v)
 	}
 	return false, fmt.Errorf("Right of BigIntSet takes no %T", other)
-}
-
-// op_intersection_bigint_set is MEOS intersection_bigint_set.
-func (x *BigIntSet) op_intersection_bigint_set(i int64) (*Set, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.IntersectionBigintSet(i, functions.SetFromPointer(x.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return SetFromPointer(_r0.Pointer()), nil
-}
-
-// Rintersection is the operator rintersection of BigIntSet, MEOS intersection_bigint_set.
-func (x *BigIntSet) Rintersection(i int64) (*Set, error) {
-	return x.op_intersection_bigint_set(i)
-}
-
-// op_left_bigint_set is MEOS left_bigint_set.
-func (x *BigIntSet) op_left_bigint_set(i int64) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.LeftBigintSet(i, functions.SetFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Rleft is the operator rleft of BigIntSet, MEOS left_bigint_set.
-func (x *BigIntSet) Rleft(i int64) (bool, error) {
-	return x.op_left_bigint_set(i)
-}
-
-// op_minus_bigint_set is MEOS minus_bigint_set.
-func (x *BigIntSet) op_minus_bigint_set(i int64) (*Set, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.MinusBigintSet(i, functions.SetFromPointer(x.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return SetFromPointer(_r0.Pointer()), nil
-}
-
-// Rminus is the operator rminus of BigIntSet, MEOS minus_bigint_set.
-func (x *BigIntSet) Rminus(i int64) (*Set, error) {
-	return x.op_minus_bigint_set(i)
-}
-
-// op_overleft_bigint_set is MEOS overleft_bigint_set.
-func (x *BigIntSet) op_overleft_bigint_set(i int64) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.OverleftBigintSet(i, functions.SetFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Roverleft is the operator roverleft of BigIntSet, MEOS overleft_bigint_set.
-func (x *BigIntSet) Roverleft(i int64) (bool, error) {
-	return x.op_overleft_bigint_set(i)
-}
-
-// op_overright_bigint_set is MEOS overright_bigint_set.
-func (x *BigIntSet) op_overright_bigint_set(i int64) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.OverrightBigintSet(i, functions.SetFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Roverright is the operator roverright of BigIntSet, MEOS overright_bigint_set.
-func (x *BigIntSet) Roverright(i int64) (bool, error) {
-	return x.op_overright_bigint_set(i)
-}
-
-// op_right_bigint_set is MEOS right_bigint_set.
-func (x *BigIntSet) op_right_bigint_set(i int64) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.RightBigintSet(i, functions.SetFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Rright is the operator rright of BigIntSet, MEOS right_bigint_set.
-func (x *BigIntSet) Rright(i int64) (bool, error) {
-	return x.op_right_bigint_set(i)
-}
-
-// op_union_bigint_set is MEOS union_bigint_set.
-func (x *BigIntSet) op_union_bigint_set(i int64) (*Set, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.UnionBigintSet(i, functions.SetFromPointer(x.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return SetFromPointer(_r0.Pointer()), nil
-}
-
-// Runion is the operator runion of BigIntSet, MEOS union_bigint_set.
-func (x *BigIntSet) Runion(i int64) (*Set, error) {
-	return x.op_union_bigint_set(i)
 }
 
 // op_same_rid_bigintset_tnpoint is MEOS same_rid_bigintset_tnpoint.

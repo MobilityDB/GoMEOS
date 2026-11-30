@@ -248,10 +248,10 @@ func (x *TsTzSpan) op_adjacent_span_timestamptz(t int64) (bool, error) {
 }
 
 // op_adjacent_tstzspan_tbox is MEOS adjacent_tstzspan_tbox.
-func (x *TsTzSpan) op_adjacent_tstzspan_tbox(box *TBox) (bool, error) {
+func (x *TsTzSpan) op_adjacent_tstzspan_tbox(bbox *TBox) (bool, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.AdjacentTstzspanTBOX(functions.SpanFromPointer(x.Pointer()), functions.TBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.AdjacentTstzspanTBOX(functions.SpanFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return false, _err
 	}
@@ -297,10 +297,10 @@ func (x *TsTzSpan) op_after_span_timestamptz(t int64) (bool, error) {
 }
 
 // op_after_tstzspan_tbox is MEOS after_tstzspan_tbox.
-func (x *TsTzSpan) op_after_tstzspan_tbox(box *TBox) (bool, error) {
+func (x *TsTzSpan) op_after_tstzspan_tbox(bbox *TBox) (bool, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.AfterTstzspanTBOX(functions.SpanFromPointer(x.Pointer()), functions.TBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.AfterTstzspanTBOX(functions.SpanFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return false, _err
 	}
@@ -358,10 +358,10 @@ func (x *TsTzSpan) op_before_span_timestamptz(t int64) (bool, error) {
 }
 
 // op_before_tstzspan_tbox is MEOS before_tstzspan_tbox.
-func (x *TsTzSpan) op_before_tstzspan_tbox(box *TBox) (bool, error) {
+func (x *TsTzSpan) op_before_tstzspan_tbox(bbox *TBox) (bool, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.BeforeTstzspanTBOX(functions.SpanFromPointer(x.Pointer()), functions.TBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.BeforeTstzspanTBOX(functions.SpanFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return false, _err
 	}
@@ -393,10 +393,10 @@ func (x *TsTzSpan) Before(other any) (bool, error) {
 }
 
 // op_contained_tstzspan_tbox is MEOS contained_tstzspan_tbox.
-func (x *TsTzSpan) op_contained_tstzspan_tbox(box *TBox) (bool, error) {
+func (x *TsTzSpan) op_contained_tstzspan_tbox(bbox *TBox) (bool, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.ContainedTstzspanTBOX(functions.SpanFromPointer(x.Pointer()), functions.TBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.ContainedTstzspanTBOX(functions.SpanFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return false, _err
 	}
@@ -440,10 +440,10 @@ func (x *TsTzSpan) op_contains_span_timestamptz(t int64) (bool, error) {
 }
 
 // op_contains_tstzspan_tbox is MEOS contains_tstzspan_tbox.
-func (x *TsTzSpan) op_contains_tstzspan_tbox(box *TBox) (bool, error) {
+func (x *TsTzSpan) op_contains_tstzspan_tbox(bbox *TBox) (bool, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.ContainsTstzspanTBOX(functions.SpanFromPointer(x.Pointer()), functions.TBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.ContainsTstzspanTBOX(functions.SpanFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return false, _err
 	}
@@ -575,10 +575,10 @@ func (x *TsTzSpan) op_overafter_span_timestamptz(t int64) (bool, error) {
 }
 
 // op_overafter_tstzspan_tbox is MEOS overafter_tstzspan_tbox.
-func (x *TsTzSpan) op_overafter_tstzspan_tbox(box *TBox) (bool, error) {
+func (x *TsTzSpan) op_overafter_tstzspan_tbox(bbox *TBox) (bool, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.OverafterTstzspanTBOX(functions.SpanFromPointer(x.Pointer()), functions.TBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.OverafterTstzspanTBOX(functions.SpanFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return false, _err
 	}
@@ -620,10 +620,10 @@ func (x *TsTzSpan) op_overbefore_span_timestamptz(t int64) (bool, error) {
 }
 
 // op_overbefore_tstzspan_tbox is MEOS overbefore_tstzspan_tbox.
-func (x *TsTzSpan) op_overbefore_tstzspan_tbox(box *TBox) (bool, error) {
+func (x *TsTzSpan) op_overbefore_tstzspan_tbox(bbox *TBox) (bool, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.OverbeforeTstzspanTBOX(functions.SpanFromPointer(x.Pointer()), functions.TBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.OverbeforeTstzspanTBOX(functions.SpanFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return false, _err
 	}
@@ -655,10 +655,10 @@ func (x *TsTzSpan) Overbefore(other any) (bool, error) {
 }
 
 // op_overlaps_tstzspan_tbox is MEOS overlaps_tstzspan_tbox.
-func (x *TsTzSpan) op_overlaps_tstzspan_tbox(box *TBox) (bool, error) {
+func (x *TsTzSpan) op_overlaps_tstzspan_tbox(bbox *TBox) (bool, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.OverlapsTstzspanTBOX(functions.SpanFromPointer(x.Pointer()), functions.TBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.OverlapsTstzspanTBOX(functions.SpanFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return false, _err
 	}
@@ -691,146 +691,11 @@ func (x *TsTzSpan) Overlaps(other any) (bool, error) {
 	return false, fmt.Errorf("Overlaps of TsTzSpan takes no %T", other)
 }
 
-// op_adjacent_timestamptz_span is MEOS adjacent_timestamptz_span.
-func (x *TsTzSpan) op_adjacent_timestamptz_span(t int64) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.AdjacentTimestamptzSpan(t, functions.SpanFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Radjacent is the operator radjacent of TsTzSpan, MEOS adjacent_timestamptz_span.
-func (x *TsTzSpan) Radjacent(t int64) (bool, error) {
-	return x.op_adjacent_timestamptz_span(t)
-}
-
-// op_after_timestamptz_span is MEOS after_timestamptz_span.
-func (x *TsTzSpan) op_after_timestamptz_span(t int64) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.AfterTimestamptzSpan(t, functions.SpanFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Rafter is the operator rafter of TsTzSpan, MEOS after_timestamptz_span.
-func (x *TsTzSpan) Rafter(t int64) (bool, error) {
-	return x.op_after_timestamptz_span(t)
-}
-
-// op_before_timestamptz_span is MEOS before_timestamptz_span.
-func (x *TsTzSpan) op_before_timestamptz_span(t int64) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.BeforeTimestamptzSpan(t, functions.SpanFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Rbefore is the operator rbefore of TsTzSpan, MEOS before_timestamptz_span.
-func (x *TsTzSpan) Rbefore(t int64) (bool, error) {
-	return x.op_before_timestamptz_span(t)
-}
-
-// op_contained_timestamptz_span is MEOS contained_timestamptz_span.
-func (x *TsTzSpan) op_contained_timestamptz_span(t int64) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.ContainedTimestamptzSpan(t, functions.SpanFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Rcontained is the operator rcontained of TsTzSpan, MEOS contained_timestamptz_span.
-func (x *TsTzSpan) Rcontained(t int64) (bool, error) {
-	return x.op_contained_timestamptz_span(t)
-}
-
-// op_intersection_timestamptz_span is MEOS intersection_timestamptz_span.
-func (x *TsTzSpan) op_intersection_timestamptz_span(t int64) (*Span, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.IntersectionTimestamptzSpan(t, functions.SpanFromPointer(x.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return SpanFromPointer(_r0.Pointer()), nil
-}
-
-// Rintersection is the operator rintersection of TsTzSpan, MEOS intersection_timestamptz_span.
-func (x *TsTzSpan) Rintersection(t int64) (*Span, error) {
-	return x.op_intersection_timestamptz_span(t)
-}
-
-// op_minus_timestamptz_span is MEOS minus_timestamptz_span.
-func (x *TsTzSpan) op_minus_timestamptz_span(t int64) (*SpanSet, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.MinusTimestamptzSpan(t, functions.SpanFromPointer(x.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return SpanSetFromPointer(_r0.Pointer()), nil
-}
-
-// Rminus is the operator rminus of TsTzSpan, MEOS minus_timestamptz_span.
-func (x *TsTzSpan) Rminus(t int64) (*SpanSet, error) {
-	return x.op_minus_timestamptz_span(t)
-}
-
-// op_overafter_timestamptz_span is MEOS overafter_timestamptz_span.
-func (x *TsTzSpan) op_overafter_timestamptz_span(t int64) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.OverafterTimestamptzSpan(t, functions.SpanFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Roverafter is the operator roverafter of TsTzSpan, MEOS overafter_timestamptz_span.
-func (x *TsTzSpan) Roverafter(t int64) (bool, error) {
-	return x.op_overafter_timestamptz_span(t)
-}
-
-// op_overbefore_timestamptz_span is MEOS overbefore_timestamptz_span.
-func (x *TsTzSpan) op_overbefore_timestamptz_span(t int64) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.OverbeforeTimestamptzSpan(t, functions.SpanFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Roverbefore is the operator roverbefore of TsTzSpan, MEOS overbefore_timestamptz_span.
-func (x *TsTzSpan) Roverbefore(t int64) (bool, error) {
-	return x.op_overbefore_timestamptz_span(t)
-}
-
-// op_union_timestamptz_span is MEOS union_timestamptz_span.
-func (x *TsTzSpan) op_union_timestamptz_span(t int64) (*SpanSet, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.UnionTimestamptzSpan(t, functions.SpanFromPointer(x.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return SpanSetFromPointer(_r0.Pointer()), nil
-}
-
-// Runion is the operator runion of TsTzSpan, MEOS union_timestamptz_span.
-func (x *TsTzSpan) Runion(t int64) (*SpanSet, error) {
-	return x.op_union_timestamptz_span(t)
-}
-
 // op_same_tstzspan_tbox is MEOS same_tstzspan_tbox.
-func (x *TsTzSpan) op_same_tstzspan_tbox(box *TBox) (bool, error) {
+func (x *TsTzSpan) op_same_tstzspan_tbox(bbox *TBox) (bool, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.SameTstzspanTBOX(functions.SpanFromPointer(x.Pointer()), functions.TBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.SameTstzspanTBOX(functions.SpanFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return false, _err
 	}

@@ -426,10 +426,30 @@ func EverEqQuadbinsetTquadbin(cells *Set, tqb *Temporal) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
+// AlwaysEqQuadbinsetTquadbin wraps MEOS C function always_eq_quadbinset_tquadbin.
+func AlwaysEqQuadbinsetTquadbin(cells *Set, tqb *Temporal) (_r0 int, _err error) {
+	C.meos_errno_reset()
+	_cret := C.always_eq_quadbinset_tquadbin(cells._inner, tqb._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return int(_cret), nil
+}
+
 // EverEqTquadbinQuadbinset wraps MEOS C function ever_eq_tquadbin_quadbinset.
 func EverEqTquadbinQuadbinset(tqb *Temporal, cells *Set) (_r0 int, _err error) {
 	C.meos_errno_reset()
 	_cret := C.ever_eq_tquadbin_quadbinset(tqb._inner, cells._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return int(_cret), nil
+}
+
+// AlwaysEqTquadbinQuadbinset wraps MEOS C function always_eq_tquadbin_quadbinset.
+func AlwaysEqTquadbinQuadbinset(tqb *Temporal, cells *Set) (_r0 int, _err error) {
+	C.meos_errno_reset()
+	_cret := C.always_eq_tquadbin_quadbinset(tqb._inner, cells._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}

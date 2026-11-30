@@ -182,6 +182,22 @@ func S2CellSetMinus(cell S2Cell, s *Set) (*Set, error) {
 	return SetFromPointer(_r0.Pointer()), nil
 }
 
+// op_always_eq_s2cellset_ts2cell is MEOS always_eq_s2cellset_ts2cell.
+func (x *S2CellSet) op_always_eq_s2cellset_ts2cell(temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.AlwaysEqS2cellsetTs2cell(functions.SetFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// AlwaysEq is the operator alwaysEq of S2CellSet, MEOS always_eq_s2cellset_ts2cell.
+func (x *S2CellSet) AlwaysEq(temp *Temporal) (int, error) {
+	return x.op_always_eq_s2cellset_ts2cell(temp)
+}
+
 // op_contains_set_s2cell is MEOS contains_set_s2cell.
 func (x *S2CellSet) op_contains_set_s2cell(cell S2Cell) (bool, error) {
 	defer runtime.KeepAlive(x)
@@ -259,66 +275,6 @@ func (x *S2CellSet) Minus(other any) (*Set, error) {
 		return x.op_minus_set_s2cell(v)
 	}
 	return nil, fmt.Errorf("Minus of S2CellSet takes no %T", other)
-}
-
-// op_contained_s2cell_set is MEOS contained_s2cell_set.
-func (x *S2CellSet) op_contained_s2cell_set(cell S2Cell) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.ContainedS2cellSet(functions.S2CellId(cell), functions.SetFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Rcontained is the operator rcontained of S2CellSet, MEOS contained_s2cell_set.
-func (x *S2CellSet) Rcontained(cell S2Cell) (bool, error) {
-	return x.op_contained_s2cell_set(cell)
-}
-
-// op_intersection_s2cell_set is MEOS intersection_s2cell_set.
-func (x *S2CellSet) op_intersection_s2cell_set(cell S2Cell) (*Set, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.IntersectionS2cellSet(functions.S2CellId(cell), functions.SetFromPointer(x.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return SetFromPointer(_r0.Pointer()), nil
-}
-
-// Rintersection is the operator rintersection of S2CellSet, MEOS intersection_s2cell_set.
-func (x *S2CellSet) Rintersection(cell S2Cell) (*Set, error) {
-	return x.op_intersection_s2cell_set(cell)
-}
-
-// op_minus_s2cell_set is MEOS minus_s2cell_set.
-func (x *S2CellSet) op_minus_s2cell_set(cell S2Cell) (*Set, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.MinusS2cellSet(functions.S2CellId(cell), functions.SetFromPointer(x.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return SetFromPointer(_r0.Pointer()), nil
-}
-
-// Rminus is the operator rminus of S2CellSet, MEOS minus_s2cell_set.
-func (x *S2CellSet) Rminus(cell S2Cell) (*Set, error) {
-	return x.op_minus_s2cell_set(cell)
-}
-
-// op_union_s2cell_set is MEOS union_s2cell_set.
-func (x *S2CellSet) op_union_s2cell_set(cell S2Cell) (*Set, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.UnionS2cellSet(functions.S2CellId(cell), functions.SetFromPointer(x.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return SetFromPointer(_r0.Pointer()), nil
-}
-
-// Runion is the operator runion of S2CellSet, MEOS union_s2cell_set.
-func (x *S2CellSet) Runion(cell S2Cell) (*Set, error) {
-	return x.op_union_s2cell_set(cell)
 }
 
 // op_union_set_s2cell is MEOS union_set_s2cell.
