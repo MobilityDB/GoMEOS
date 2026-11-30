@@ -487,23 +487,7 @@ class Generator:
         # The enumerations taken as their text (#enum_text_of): each is read
         # through its from-string function at the top of the body.
         enum_reads: list[tuple[str, str, str]] = []
-        # A flag the catalog binds for a member taking a value of a class MEOS may
-        # change in place (`shape.boundArgs`, temporal_append_tinstant's expand
-        # false) is bound to that value, so the method takes no such flag; the
-        # flat layer keeps it. Who owns the value after the call is the
-        # catalog's `params[].ownership` (#taken_params).
-        mutable = any(
-            not p["cType"].lstrip().startswith("const")
-            and self.class_of_pointer("unsafe.Pointer", p.get("canonical") or p["cType"])
-            for p in f.get("params", []))
-        bound = {codegen._go_param_name(n): v
-                 for n, v in (shape.get("boundArgs") or {}).items()
-                 if mutable and v in ("true", "false")
-                 and any(q["name"] == n and q["cType"] == "bool" for q in f.get("params", []))}
         for pname, ptype in params:
-            if pname in bound:
-                args.append(bound[pname])
-                continue
             if pname == length_out:
                 prelude.append("\tvar _size uint64")
                 args.append("unsafe.Pointer(&_size)")

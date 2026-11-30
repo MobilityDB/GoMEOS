@@ -585,7 +585,7 @@ func (x *Temporal) AsTsequenceset(interp string) (*Temporal, error) {
 }
 
 // AppendTinstant is MEOS temporal_append_tinstant.
-func (x *Temporal) AppendTinstant(inst *Temporal, interp string, maxdist float64, maxt *functions.Interval) (*Temporal, error) {
+func (x *Temporal) AppendTinstant(inst *Temporal, interp string, maxdist float64, maxt *functions.Interval, expand bool) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(inst)
 	defer runtime.KeepAlive(maxt)
@@ -593,7 +593,7 @@ func (x *Temporal) AppendTinstant(inst *Temporal, interp string, maxdist float64
 	if _err != nil {
 		return nil, _err
 	}
-	_r0, _err := functions.TemporalAppendTinstant(functions.TemporalFromPointer(x.Pointer()), functions.TInstantFromPointer(inst.Pointer()), _e_interp, maxdist, maxt, false)
+	_r0, _err := functions.TemporalAppendTinstant(functions.TemporalFromPointer(x.Pointer()), functions.TInstantFromPointer(inst.Pointer()), _e_interp, maxdist, maxt, expand)
 	if _err != nil {
 		return nil, _err
 	}
@@ -603,10 +603,10 @@ func (x *Temporal) AppendTinstant(inst *Temporal, interp string, maxdist float64
 }
 
 // AppendTsequence is MEOS temporal_append_tsequence.
-func (x *Temporal) AppendTsequence(seq *Temporal) (*Temporal, error) {
+func (x *Temporal) AppendTsequence(seq *Temporal, expand bool) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(seq)
-	_r0, _err := functions.TemporalAppendTsequence(functions.TemporalFromPointer(x.Pointer()), functions.TSequenceFromPointer(seq.Pointer()), false)
+	_r0, _err := functions.TemporalAppendTsequence(functions.TemporalFromPointer(x.Pointer()), functions.TSequenceFromPointer(seq.Pointer()), expand)
 	if _err != nil {
 		return nil, _err
 	}
