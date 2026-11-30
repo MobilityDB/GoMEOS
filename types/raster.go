@@ -25,7 +25,7 @@ func RasterFromPointer(p unsafe.Pointer) *Raster {
 		return nil
 	}
 	v := &Raster{}
-	v.own(p, functions.Free)
+	v.own(p, nil)
 	return v
 }
 

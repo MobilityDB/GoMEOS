@@ -23,7 +23,7 @@ func PcschemaFromPointer(p unsafe.Pointer) *Pcschema {
 		return nil
 	}
 	v := &Pcschema{}
-	v.own(p, functions.Free)
+	v.own(p, nil)
 	return v
 }
 

@@ -1,9 +1,11 @@
 package types
 
 import (
+	"fmt"
 	"runtime"
 	"testing"
 	"time"
+	"unsafe"
 )
 
 // TestUnreachableValuesAreReleased reads #freed, the count of values an owner
@@ -69,5 +71,100 @@ func TestCastSharesTheValue(t *testing.T) {
 	}
 	if got := freed.Load() - before; got != n {
 		t.Fatalf("%d cast pairs released %d values, want %d", n, got, n)
+	}
+}
+
+// releasedAtLeast collects until #freed has grown by n since before, or ten
+// seconds pass, and answers how much it grew: the wait
+// #TestUnreachableValuesAreReleased and #TestCastSharesTheValue write inline.
+func releasedAtLeast(before, n uint64) uint64 {
+	deadline := time.Now().Add(10 * time.Second)
+	for freed.Load()-before < n && time.Now().Before(deadline) {
+		runtime.GC()
+		time.Sleep(10 * time.Millisecond)
+	}
+	return freed.Load() - before
+}
+
+// TestCursorKeepsItsTree reads #freed: rtree_nn_cursor_open stores the tree in
+// the cursor (`params[].ownership` borrowed), so the cursor's owner holds the
+// tree's (#keepAlive). The tree, unreachable but through the cursor, outlives
+// the collections that release the spans, and the cursor still walks it.
+func TestCursorKeepsItsTree(t *testing.T) {
+	before := freed.Load()
+	cursor := func() *RTreeNNCursor {
+		tree, err := RTreeCreateIntspan()
+		if err != nil {
+			t.Fatal(err)
+		}
+		for i := 0; i < 3; i++ {
+			s, err := IntSpanFromText(fmt.Sprintf("[%d, %d)", i, i+1))
+			if err != nil {
+				t.Fatal(err)
+			}
+			if _, err := tree.Insert(s.Pointer(), int64(i+1)); err != nil {
+				t.Fatal(err)
+			}
+			runtime.KeepAlive(s)
+		}
+		q, err := IntSpanFromText("[0, 1)")
+		if err != nil {
+			t.Fatal(err)
+		}
+		c, err := RTreeNNCursorOpen(tree, q.Pointer())
+		if err != nil {
+			t.Fatal(err)
+		}
+		runtime.KeepAlive(q)
+		return c
+	}()
+	// The three spans and the query, each once; not the tree.
+	if got := releasedAtLeast(before, 4); got != 4 {
+		t.Fatalf("%d values released before the cursor closes, want 4", got)
+	}
+	var id int64
+	var dist float64
+	for want := int64(1); want <= 2; want++ {
+		found, err := cursor.Next(unsafe.Pointer(&id), unsafe.Pointer(&dist))
+		if err != nil || !found || id != want {
+			t.Fatalf("cursor answered %d (found %v, %v), want %d", id, found, err, want)
+		}
+	}
+	cursor.Free()
+	// The cursor, then the tree it held.
+	if got := releasedAtLeast(before, 6); got != 6 {
+		t.Fatalf("%d values released after the cursor closes, want 6", got)
+	}
+}
+
+// TestAppendGivesUpTheSequence reads #freed: the answer of
+// temporal_append_tinstant replaces the sequence it is handed
+// (`params[].ownership` replaced), so the sequence's owner gives it up
+// (#giveUp) and only the instant and the answer are released, once each.
+func TestAppendGivesUpTheSequence(t *testing.T) {
+	const n = 100
+	before := freed.Load()
+	for i := 0; i < n; i++ {
+		seq, err := TFloatFromText("[1@2022-10-01, 2@2022-10-02]")
+		if err != nil {
+			t.Fatal(err)
+		}
+		inst, err := TFloatFromText("5@2022-10-03")
+		if err != nil {
+			t.Fatal(err)
+		}
+		appended, err := seq.AppendTinstant(&inst.Temporal, "linear", 0, nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if seq.Pointer() != nil {
+			t.Fatal("a replaced sequence still holds its pointer")
+		}
+		if k, _ := appended.NumInstants(); k != 3 {
+			t.Fatalf("appended %d instants, want 3", k)
+		}
+	}
+	if got := releasedAtLeast(before, 2*n); got != 2*n {
+		t.Fatalf("%d appends released %d values, want %d", n, got, 2*n)
 	}
 }

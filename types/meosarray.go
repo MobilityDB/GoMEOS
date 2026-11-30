@@ -23,7 +23,7 @@ func MeosArrayFromPointer(p unsafe.Pointer) *MeosArray {
 		return nil
 	}
 	v := &MeosArray{}
-	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosArrayDestroy(functions.MeosArrayFromPointer(p)) })
+	v.own(p, nil)
 	return v
 }
 
@@ -68,9 +68,28 @@ func (x *MeosArray) Reset() error {
 	return functions.MeosArrayReset(functions.MeosArrayFromPointer(x.Pointer()))
 }
 
-// Destroy is MEOS meos_array_destroy: it releases the value now,
-// as Free does.
+// ResetFree is MEOS meos_array_reset_free.
+func (x *MeosArray) ResetFree() error {
+	defer runtime.KeepAlive(x)
+	return functions.MeosArrayResetFree(functions.MeosArrayFromPointer(x.Pointer()))
+}
+
+// Destroy is MEOS meos_array_destroy.
 func (x *MeosArray) Destroy() error {
-	x.handle.Free()
+	defer runtime.KeepAlive(x)
+	if _err := functions.MeosArrayDestroy(functions.MeosArrayFromPointer(x.Pointer())); _err != nil {
+		return _err
+	}
+	giveUp(x)
+	return nil
+}
+
+// DestroyFree is MEOS meos_array_destroy_free.
+func (x *MeosArray) DestroyFree() error {
+	defer runtime.KeepAlive(x)
+	if _err := functions.MeosArrayDestroyFree(functions.MeosArrayFromPointer(x.Pointer())); _err != nil {
+		return _err
+	}
+	giveUp(x)
 	return nil
 }

@@ -24,10 +24,14 @@ type handle struct {
 	o *owner
 }
 
-// owner holds a MEOS value and the release its class states (#own).
+// owner holds a MEOS value and the release the catalog states for its class
+// (#own): nil releases nothing, for a value the catalog states no release
+// of. kept holds the owners of the values it reads until it is released
+// (#keepAlive), so the collector cannot release them first.
 type owner struct {
 	ptr     unsafe.Pointer
 	release func(unsafe.Pointer)
+	kept    []*owner
 }
 
 // Pointer answers the MEOS value this handle stands for, or nil.
@@ -46,10 +50,39 @@ func (h *handle) own(p unsafe.Pointer, release func(unsafe.Pointer)) {
 }
 
 func (o *owner) free() {
-	if o.ptr != nil {
+	if o.ptr != nil && o.release != nil {
 		o.release(o.ptr)
-		o.ptr = nil
 		freed.Add(1)
+	}
+	o.ptr = nil
+	o.kept = nil
+}
+
+// giveUp hands values a MEOS call took to MEOS (`params[].ownership` freed
+// or replaced): their owners release nothing, and every value sharing one
+// (#Cast) answers a nil Pointer afterwards.
+func giveUp(taken ...value) {
+	for _, v := range taken {
+		if o := v.base().o; o != nil {
+			runtime.SetFinalizer(o, nil)
+			o.ptr = nil
+			o.kept = nil
+		}
+	}
+}
+
+// keepAlive makes the owner of answer hold the owners of the values it reads
+// until it is released (`params[].ownership` borrowed): a cursor holds the
+// tree it walks.
+func keepAlive(answer value, kept ...value) {
+	o := answer.base().o
+	if o == nil {
+		return
+	}
+	for _, k := range kept {
+		if ko := k.base().o; ko != nil {
+			o.kept = append(o.kept, ko)
+		}
 	}
 }
 
