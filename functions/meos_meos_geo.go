@@ -175,14 +175,9 @@ func GboxOut(bbox *GBox, maxdd int) (_r0 string, _err error) {
 }
 
 // GeoAsEWKB wraps MEOS C function geo_as_ewkb.
-func GeoAsEWKB(gs *Geom, endian *string, size unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
-	var _c_endian *C.char
-	if endian != nil {
-		_c_endian = C.CString(*endian)
-		defer C.free(unsafe.Pointer(_c_endian))
-	}
+func GeoAsEWKB(gs *Geom, variant uint8, size unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
-	_cret := C.geo_as_ewkb(gs._inner, _c_endian, (*C.size_t)(unsafe.Pointer(size)))
+	_cret := C.geo_as_ewkb(gs._inner, C.uint8_t(variant), (*C.size_t)(unsafe.Pointer(size)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -239,15 +234,10 @@ func GeoAsGeojson(gs *Geom, option int, precision int, srs *string) (_r0 string,
 }
 
 // GeoAsHexewkb wraps MEOS C function geo_as_hexewkb.
-func GeoAsHexewkb(gs *Geom, endian *string) (_r0 string, _err error) {
-	var _c_endian *C.char
-	if endian != nil {
-		_c_endian = C.CString(*endian)
-		defer C.free(unsafe.Pointer(_c_endian))
-	}
+func GeoAsHexewkb(gs *Geom, variant uint8) (_r0 string, _err error) {
 	var _size C.size_t
 	C.meos_errno_reset()
-	_cret := C.geo_as_hexewkb(gs._inner, _c_endian, &_size)
+	_cret := C.geo_as_hexewkb(gs._inner, C.uint8_t(variant), &_size)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -256,15 +246,10 @@ func GeoAsHexewkb(gs *Geom, endian *string) (_r0 string, _err error) {
 }
 
 // GeoAsHexwkb wraps MEOS C function geo_as_hexwkb.
-func GeoAsHexwkb(gs *Geom, endian *string) (_r0 string, _err error) {
-	var _c_endian *C.char
-	if endian != nil {
-		_c_endian = C.CString(*endian)
-		defer C.free(unsafe.Pointer(_c_endian))
-	}
+func GeoAsHexwkb(gs *Geom, variant uint8) (_r0 string, _err error) {
 	var _size C.size_t
 	C.meos_errno_reset()
-	_cret := C.geo_as_hexwkb(gs._inner, _c_endian, &_size)
+	_cret := C.geo_as_hexwkb(gs._inner, C.uint8_t(variant), &_size)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -285,14 +270,9 @@ func GeoAsText(gs *Geom, precision int) (_r0 string, _err error) {
 }
 
 // GeoAsWKB wraps MEOS C function geo_as_wkb.
-func GeoAsWKB(gs *Geom, endian *string, size unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
-	var _c_endian *C.char
-	if endian != nil {
-		_c_endian = C.CString(*endian)
-		defer C.free(unsafe.Pointer(_c_endian))
-	}
+func GeoAsWKB(gs *Geom, variant uint8, size unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
-	_cret := C.geo_as_wkb(gs._inner, _c_endian, (*C.size_t)(unsafe.Pointer(size)))
+	_cret := C.geo_as_wkb(gs._inner, C.uint8_t(variant), (*C.size_t)(unsafe.Pointer(size)))
 	if _err = meosError(); _err != nil {
 		return
 	}

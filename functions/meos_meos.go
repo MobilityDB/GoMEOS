@@ -15323,6 +15323,16 @@ func NadTintTint(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
+// SkiplistFree wraps MEOS C function skiplist_free.
+func SkiplistFree(list *SkipList) (_err error) {
+	C.meos_errno_reset()
+	C.skiplist_free(list.Inner())
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return nil
+}
+
 // TaggstateDeserialize wraps MEOS C function taggstate_deserialize.
 func TaggstateDeserialize(bytes unsafe.Pointer, size uint) (_r0 *SkipList, _err error) {
 	C.meos_errno_reset()

@@ -8,6 +8,7 @@ package types_test
 import (
 	"fmt"
 
+	"github.com/MobilityDB/GoMEOS/functions"
 	"github.com/MobilityDB/GoMEOS/types"
 )
 
@@ -70,9 +71,13 @@ func ExampleGeo_AsGeoJSON() {
 	// {"type":"Polygon","crs":{"type":"name","properties":{"name":"EPSG:4326"}},"bbox":[1.000000,1.000000,2.000000,2.000000],"coordinates":[[[1,1],[1,2],[2,2],[2,1],[1,1]]]}
 }
 
+// The writer takes the WKB variant, as #ExampleTemporal_AsHexWKB passes it, read
+// from the endian text as the SQL asHexEWKB(geometry, 'XDR') reads it, through
+// wkb_variant_from_endian.
 func ExampleGeo_AsHexEWKB() {
 	endian := "XDR"
-	fmt.Println(text(polygon().AsHexEWKB(&endian)))
+	variant, _ := functions.WKBVariantFromEndian(&endian)
+	fmt.Println(text(polygon().AsHexEWKB(variant)))
 	// Output:
 	// 000000000300000001000000053FF00000000000003FF00000000000003FF000000000000040000000000000004000000000000000400000000000000040000000000000003FF00000000000003FF00000000000003FF0000000000000
 }

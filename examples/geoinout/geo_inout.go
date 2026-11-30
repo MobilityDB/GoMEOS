@@ -74,11 +74,13 @@ func main() {
 		fmt.Printf("ERROR: Distinct input and output geometries in GeoJSON\n%s\n%s", polygonWKT, polygonGeoJSON)
 	}
 
-	// Convert geometries to HexEWKB
+	// Convert geometries to HexEWKB, the WKB variant read from the endian text as
+	// the SQL asHexEWKB(geometry, 'XDR') reads it
 	endian := "XDR"
-	pointHexEWKB, _ := point.AsHexEWKB(&endian)
-	linestringHexEWKB, _ := linestring.AsHexEWKB(&endian)
-	polygonHexEWKB, _ := polygon.AsHexEWKB(&endian)
+	variant, _ := functions.WKBVariantFromEndian(&endian)
+	pointHexEWKB, _ := point.AsHexEWKB(variant)
+	linestringHexEWKB, _ := linestring.AsHexEWKB(variant)
+	polygonHexEWKB, _ := polygon.AsHexEWKB(variant)
 
 	// Read the HexEWKB strings back into geometries
 	point3, _ := types.GeometryFromHexEWKB(pointHexEWKB)

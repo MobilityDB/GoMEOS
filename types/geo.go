@@ -28,11 +28,10 @@ func GeoFromPointer(p unsafe.Pointer) *Geo {
 }
 
 // AsEWKB is MEOS geo_as_ewkb.
-func (x *Geo) AsEWKB(endian *string) ([]byte, error) {
+func (x *Geo) AsEWKB(variant uint8) ([]byte, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(endian)
 	var _size uint64
-	_r0, _err := functions.GeoAsEWKB(functions.GeomFromPointer(x.Pointer()), endian, unsafe.Pointer(&_size))
+	_r0, _err := functions.GeoAsEWKB(functions.GeomFromPointer(x.Pointer()), variant, unsafe.Pointer(&_size))
 	if _err != nil {
 		return nil, _err
 	}
@@ -61,10 +60,9 @@ func (x *Geo) AsGeoJSON(option int, precision int, srs *string) (string, error) 
 }
 
 // AsHexEWKB is MEOS geo_as_hexewkb.
-func (x *Geo) AsHexEWKB(endian *string) (string, error) {
+func (x *Geo) AsHexEWKB(variant uint8) (string, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(endian)
-	_r0, _err := functions.GeoAsHexewkb(functions.GeomFromPointer(x.Pointer()), endian)
+	_r0, _err := functions.GeoAsHexewkb(functions.GeomFromPointer(x.Pointer()), variant)
 	if _err != nil {
 		return "", _err
 	}
@@ -72,10 +70,9 @@ func (x *Geo) AsHexEWKB(endian *string) (string, error) {
 }
 
 // AsHexWKB is MEOS geo_as_hexwkb.
-func (x *Geo) AsHexWKB(endian *string) (string, error) {
+func (x *Geo) AsHexWKB(variant uint8) (string, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(endian)
-	_r0, _err := functions.GeoAsHexwkb(functions.GeomFromPointer(x.Pointer()), endian)
+	_r0, _err := functions.GeoAsHexwkb(functions.GeomFromPointer(x.Pointer()), variant)
 	if _err != nil {
 		return "", _err
 	}
@@ -93,11 +90,10 @@ func (x *Geo) AsText(precision int) (string, error) {
 }
 
 // AsBinary is MEOS geo_as_wkb.
-func (x *Geo) AsBinary(endian *string) ([]byte, error) {
+func (x *Geo) AsBinary(variant uint8) ([]byte, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(endian)
 	var _size uint64
-	_r0, _err := functions.GeoAsWKB(functions.GeomFromPointer(x.Pointer()), endian, unsafe.Pointer(&_size))
+	_r0, _err := functions.GeoAsWKB(functions.GeomFromPointer(x.Pointer()), variant, unsafe.Pointer(&_size))
 	if _err != nil {
 		return nil, _err
 	}

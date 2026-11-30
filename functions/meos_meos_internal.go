@@ -3401,16 +3401,6 @@ func SkiplistSearch(list *SkipList, key unsafe.Pointer, value unsafe.Pointer) (_
 	return int(_cret), nil
 }
 
-// SkiplistFree wraps MEOS C function skiplist_free.
-func SkiplistFree(list *SkipList) (_err error) {
-	C.meos_errno_reset()
-	C.skiplist_free(list._inner)
-	if _err = meosError(); _err != nil {
-		return
-	}
-	return nil
-}
-
 // SkiplistSplice wraps MEOS C function skiplist_splice.
 func SkiplistSplice(list *SkipList, keys unsafe.Pointer, values unsafe.Pointer, count int, aggfunc unsafe.Pointer, crossings bool, sktype SkipListType) (_err error) {
 	C.meos_errno_reset()

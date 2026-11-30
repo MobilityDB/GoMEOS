@@ -27,6 +27,13 @@ func SkipListFromPointer(p unsafe.Pointer) *SkipList {
 	return v
 }
 
+// Free is MEOS skiplist_free: it releases the value now,
+// as Free does.
+func (x *SkipList) Free() error {
+	x.handle.Free()
+	return nil
+}
+
 // SkipListDeserialize is MEOS taggstate_deserialize.
 func SkipListDeserialize(bytes []byte) (*SkipList, error) {
 	var _p_bytes unsafe.Pointer
