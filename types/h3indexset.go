@@ -114,7 +114,7 @@ func (x *H3IndexSet) CoverCells(resolution int32) (*Set, error) {
 
 // H3IndexSetFromEWKB is the portable fromEWKB of MEOS set_from_wkb.
 func H3IndexSetFromEWKB(wkb []byte) (*H3IndexSet, error) {
-	r, err := SetFromWKB(wkb)
+	r, err := SetFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}
@@ -144,9 +144,9 @@ func H3IndexSetFromHexWKB(hexwkb string) (*H3IndexSet, error) {
 	return Cast[H3IndexSet](r), nil
 }
 
-// H3IndexSetFromWKB is the portable fromWKB of MEOS set_from_wkb.
-func H3IndexSetFromWKB(wkb []byte) (*H3IndexSet, error) {
-	r, err := SetFromWKB(wkb)
+// H3IndexSetFromBinary is the portable fromBinary of MEOS set_from_wkb.
+func H3IndexSetFromBinary(wkb []byte) (*H3IndexSet, error) {
+	r, err := SetFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}
@@ -170,6 +170,22 @@ func H3IndexSetMinus(cell H3Index, s *Set) (*Set, error) {
 		return nil, _err
 	}
 	return SetFromPointer(_r0.Pointer()), nil
+}
+
+// op_always_eq_h3indexset_th3index is MEOS always_eq_h3indexset_th3index.
+func (x *H3IndexSet) op_always_eq_h3indexset_th3index(th3idx *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(th3idx)
+	_r0, _err := functions.AlwaysEqH3indexsetTh3index(functions.SetFromPointer(x.Pointer()), functions.TemporalFromPointer(th3idx.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// AlwaysEq is the operator alwaysEq of H3IndexSet, MEOS always_eq_h3indexset_th3index.
+func (x *H3IndexSet) AlwaysEq(th3idx *Temporal) (int, error) {
+	return x.op_always_eq_h3indexset_th3index(th3idx)
 }
 
 // op_contains_set_h3index is MEOS contains_set_h3index.
@@ -249,66 +265,6 @@ func (x *H3IndexSet) Minus(other any) (*Set, error) {
 		return x.op_minus_set_h3index(v)
 	}
 	return nil, fmt.Errorf("Minus of H3IndexSet takes no %T", other)
-}
-
-// op_contained_h3index_set is MEOS contained_h3index_set.
-func (x *H3IndexSet) op_contained_h3index_set(cell H3Index) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.ContainedH3indexSet(functions.H3Index(cell), functions.SetFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Rcontained is the operator rcontained of H3IndexSet, MEOS contained_h3index_set.
-func (x *H3IndexSet) Rcontained(cell H3Index) (bool, error) {
-	return x.op_contained_h3index_set(cell)
-}
-
-// op_intersection_h3index_set is MEOS intersection_h3index_set.
-func (x *H3IndexSet) op_intersection_h3index_set(cell H3Index) (*Set, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.IntersectionH3indexSet(functions.H3Index(cell), functions.SetFromPointer(x.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return SetFromPointer(_r0.Pointer()), nil
-}
-
-// Rintersection is the operator rintersection of H3IndexSet, MEOS intersection_h3index_set.
-func (x *H3IndexSet) Rintersection(cell H3Index) (*Set, error) {
-	return x.op_intersection_h3index_set(cell)
-}
-
-// op_minus_h3index_set is MEOS minus_h3index_set.
-func (x *H3IndexSet) op_minus_h3index_set(cell H3Index) (*Set, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.MinusH3indexSet(functions.H3Index(cell), functions.SetFromPointer(x.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return SetFromPointer(_r0.Pointer()), nil
-}
-
-// Rminus is the operator rminus of H3IndexSet, MEOS minus_h3index_set.
-func (x *H3IndexSet) Rminus(cell H3Index) (*Set, error) {
-	return x.op_minus_h3index_set(cell)
-}
-
-// op_union_h3index_set is MEOS union_h3index_set.
-func (x *H3IndexSet) op_union_h3index_set(cell H3Index) (*Set, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.UnionH3indexSet(functions.H3Index(cell), functions.SetFromPointer(x.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return SetFromPointer(_r0.Pointer()), nil
-}
-
-// Runion is the operator runion of H3IndexSet, MEOS union_h3index_set.
-func (x *H3IndexSet) Runion(cell H3Index) (*Set, error) {
-	return x.op_union_h3index_set(cell)
 }
 
 // op_union_set_h3index is MEOS union_set_h3index.

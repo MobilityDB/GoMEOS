@@ -48,7 +48,7 @@ func (x *GeomSet) ToGeogset() (*Set, error) {
 
 // GeomSetFromEWKB is the portable fromEWKB of MEOS set_from_wkb.
 func GeomSetFromEWKB(wkb []byte) (*GeomSet, error) {
-	r, err := SetFromWKB(wkb)
+	r, err := SetFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}
@@ -78,9 +78,9 @@ func GeomSetFromHexWKB(hexwkb string) (*GeomSet, error) {
 	return Cast[GeomSet](r), nil
 }
 
-// GeomSetFromWKB is the portable fromWKB of MEOS set_from_wkb.
-func GeomSetFromWKB(wkb []byte) (*GeomSet, error) {
-	r, err := SetFromWKB(wkb)
+// GeomSetFromBinary is the portable fromBinary of MEOS set_from_wkb.
+func GeomSetFromBinary(wkb []byte) (*GeomSet, error) {
+	r, err := SetFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}

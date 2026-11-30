@@ -129,10 +129,10 @@ func Box3dIn(str string) (_r0 *Box3D, _err error) {
 }
 
 // Box3dOut wraps MEOS C function box3d_out.
-func Box3dOut(box *Box3D, maxdd int) (_r0 string, _err error) {
+func Box3dOut(bbox *Box3D, maxdd int) (_r0 string, _err error) {
 	var _size C.size_t
 	C.meos_errno_reset()
-	_cret := C.box3d_out(box._inner, C.int(maxdd), &_size)
+	_cret := C.box3d_out(bbox._inner, C.int(maxdd), &_size)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -163,10 +163,10 @@ func GboxIn(str string) (_r0 *GBox, _err error) {
 }
 
 // GboxOut wraps MEOS C function gbox_out.
-func GboxOut(box *GBox, maxdd int) (_r0 string, _err error) {
+func GboxOut(bbox *GBox, maxdd int) (_r0 string, _err error) {
 	var _size C.size_t
 	C.meos_errno_reset()
-	_cret := C.gbox_out(box._inner, C.int(maxdd), &_size)
+	_cret := C.gbox_out(bbox._inner, C.int(maxdd), &_size)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -580,9 +580,9 @@ func GeoPerimeter(gs *Geom, spheroid bool) (_r0 float64, _err error) {
 }
 
 // GeoTypename wraps MEOS C function geo_typename.
-func GeoTypename(type_ int) (_r0 string, _err error) {
+func GeoTypename(geotype int) (_r0 string, _err error) {
 	C.meos_errno_reset()
-	_cret := C.geo_typename(C.int(type_))
+	_cret := C.geo_typename(C.int(geotype))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -903,11 +903,11 @@ func GeomBoundary(gs *Geom) (_r0 *Geom, _err error) {
 }
 
 // GeomBuffer wraps MEOS C function geom_buffer.
-func GeomBuffer(gs *Geom, size float64, params string) (_r0 *Geom, _err error) {
-	_c_params := C.CString(params)
-	defer C.free(unsafe.Pointer(_c_params))
+func GeomBuffer(gs *Geom, size float64, options string) (_r0 *Geom, _err error) {
+	_c_options := C.CString(options)
+	defer C.free(unsafe.Pointer(_c_options))
 	C.meos_errno_reset()
-	_cret := C.geom_buffer(gs._inner, C.double(size), _c_params)
+	_cret := C.geom_buffer(gs._inner, C.double(size), _c_options)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1055,9 +1055,9 @@ func LineLocatePoint(gs1 *Geom, gs2 *Geom) (_r0 float64, _err error) {
 }
 
 // LineSubstring wraps MEOS C function line_substring.
-func LineSubstring(gs *Geom, from float64, to float64) (_r0 *Geom, _err error) {
+func LineSubstring(gs *Geom, origin float64, to float64) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
-	_cret := C.line_substring(gs._inner, C.double(from), C.double(to))
+	_cret := C.line_substring(gs._inner, C.double(origin), C.double(to))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1652,9 +1652,9 @@ func SpatialsetTransformPipeline(s *Set, pipelinestr string, srid int32, is_forw
 }
 
 // STBOXAsEWKB wraps MEOS C function stbox_as_ewkb.
-func STBOXAsEWKB(box *STBox, variant uint8, size_out unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
+func STBOXAsEWKB(bbox *STBox, variant uint8, size_out unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
-	_cret := C.stbox_as_ewkb(box._inner, C.uint8_t(variant), (*C.size_t)(unsafe.Pointer(size_out)))
+	_cret := C.stbox_as_ewkb(bbox._inner, C.uint8_t(variant), (*C.size_t)(unsafe.Pointer(size_out)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1662,10 +1662,10 @@ func STBOXAsEWKB(box *STBox, variant uint8, size_out unsafe.Pointer) (_r0 unsafe
 }
 
 // STBOXAsHexewkb wraps MEOS C function stbox_as_hexewkb.
-func STBOXAsHexewkb(box *STBox, variant uint8) (_r0 string, _err error) {
+func STBOXAsHexewkb(bbox *STBox, variant uint8) (_r0 string, _err error) {
 	var _size C.size_t
 	C.meos_errno_reset()
-	_cret := C.stbox_as_hexewkb(box._inner, C.uint8_t(variant), &_size)
+	_cret := C.stbox_as_hexewkb(bbox._inner, C.uint8_t(variant), &_size)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1674,10 +1674,10 @@ func STBOXAsHexewkb(box *STBox, variant uint8) (_r0 string, _err error) {
 }
 
 // STBOXAsHexwkb wraps MEOS C function stbox_as_hexwkb.
-func STBOXAsHexwkb(box *STBox, variant uint8) (_r0 string, _err error) {
+func STBOXAsHexwkb(bbox *STBox, variant uint8) (_r0 string, _err error) {
 	var _size C.size_t
 	C.meos_errno_reset()
-	_cret := C.stbox_as_hexwkb(box._inner, C.uint8_t(variant), &_size)
+	_cret := C.stbox_as_hexwkb(bbox._inner, C.uint8_t(variant), &_size)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1686,10 +1686,10 @@ func STBOXAsHexwkb(box *STBox, variant uint8) (_r0 string, _err error) {
 }
 
 // STBOXAsText wraps MEOS C function stbox_as_text.
-func STBOXAsText(box *STBox, maxdd int) (_r0 string, _err error) {
+func STBOXAsText(bbox *STBox, maxdd int) (_r0 string, _err error) {
 	var _size C.size_t
 	C.meos_errno_reset()
-	_cret := C.stbox_as_text(box._inner, C.int(maxdd), &_size)
+	_cret := C.stbox_as_text(bbox._inner, C.int(maxdd), &_size)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1698,9 +1698,9 @@ func STBOXAsText(box *STBox, maxdd int) (_r0 string, _err error) {
 }
 
 // STBOXAsWKB wraps MEOS C function stbox_as_wkb.
-func STBOXAsWKB(box *STBox, variant uint8, size_out unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
+func STBOXAsWKB(bbox *STBox, variant uint8, size_out unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
-	_cret := C.stbox_as_wkb(box._inner, C.uint8_t(variant), (*C.size_t)(unsafe.Pointer(size_out)))
+	_cret := C.stbox_as_wkb(bbox._inner, C.uint8_t(variant), (*C.size_t)(unsafe.Pointer(size_out)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1742,10 +1742,10 @@ func STBOXIn(str string) (_r0 *STBox, _err error) {
 }
 
 // STBOXOut wraps MEOS C function stbox_out.
-func STBOXOut(box *STBox, maxdd int) (_r0 string, _err error) {
+func STBOXOut(bbox *STBox, maxdd int) (_r0 string, _err error) {
 	var _size C.size_t
 	C.meos_errno_reset()
-	_cret := C.stbox_out(box._inner, C.int(maxdd), &_size)
+	_cret := C.stbox_out(bbox._inner, C.int(maxdd), &_size)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1774,9 +1774,9 @@ func GeoTstzspanToSTBOX(gs *Geom, s *Span) (_r0 *STBox, _err error) {
 }
 
 // STBOXCopy wraps MEOS C function stbox_copy.
-func STBOXCopy(box *STBox) (_r0 *STBox, _err error) {
+func STBOXCopy(bbox *STBox) (_r0 *STBox, _err error) {
 	C.meos_errno_reset()
-	_cret := C.stbox_copy(box._inner)
+	_cret := C.stbox_copy(bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1814,9 +1814,9 @@ func SpatialsetToSTBOX(s *Set) (_r0 *STBox, _err error) {
 }
 
 // STBOXToBox3d wraps MEOS C function stbox_to_box3d.
-func STBOXToBox3d(box *STBox) (_r0 *Box3D, _err error) {
+func STBOXToBox3d(bbox *STBox) (_r0 *Box3D, _err error) {
 	C.meos_errno_reset()
-	_cret := C.stbox_to_box3d(box._inner)
+	_cret := C.stbox_to_box3d(bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1824,9 +1824,9 @@ func STBOXToBox3d(box *STBox) (_r0 *Box3D, _err error) {
 }
 
 // STBOXToGbox wraps MEOS C function stbox_to_gbox.
-func STBOXToGbox(box *STBox) (_r0 *GBox, _err error) {
+func STBOXToGbox(bbox *STBox) (_r0 *GBox, _err error) {
 	C.meos_errno_reset()
-	_cret := C.stbox_to_gbox(box._inner)
+	_cret := C.stbox_to_gbox(bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1834,9 +1834,9 @@ func STBOXToGbox(box *STBox) (_r0 *GBox, _err error) {
 }
 
 // STBOXToGeo wraps MEOS C function stbox_to_geo.
-func STBOXToGeo(box *STBox) (_r0 *Geom, _err error) {
+func STBOXToGeo(bbox *STBox) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
-	_cret := C.stbox_to_geo(box._inner)
+	_cret := C.stbox_to_geo(bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1844,9 +1844,9 @@ func STBOXToGeo(box *STBox) (_r0 *Geom, _err error) {
 }
 
 // STBOXToGeom wraps MEOS C function stbox_to_geom.
-func STBOXToGeom(box *STBox) (_r0 *Geom, _err error) {
+func STBOXToGeom(bbox *STBox) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
-	_cret := C.stbox_to_geom(box._inner)
+	_cret := C.stbox_to_geom(bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1854,9 +1854,9 @@ func STBOXToGeom(box *STBox) (_r0 *Geom, _err error) {
 }
 
 // STBOXToGeog wraps MEOS C function stbox_to_geog.
-func STBOXToGeog(box *STBox) (_r0 *Geom, _err error) {
+func STBOXToGeog(bbox *STBox) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
-	_cret := C.stbox_to_geog(box._inner)
+	_cret := C.stbox_to_geog(bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1864,9 +1864,9 @@ func STBOXToGeog(box *STBox) (_r0 *Geom, _err error) {
 }
 
 // STBOXToTstzspan wraps MEOS C function stbox_to_tstzspan.
-func STBOXToTstzspan(box *STBox) (_r0 *Span, _err error) {
+func STBOXToTstzspan(bbox *STBox) (_r0 *Span, _err error) {
 	C.meos_errno_reset()
-	_cret := C.stbox_to_tstzspan(box._inner)
+	_cret := C.stbox_to_tstzspan(bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1914,9 +1914,9 @@ func TstzspansetToSTBOX(ss *SpanSet) (_r0 *STBox, _err error) {
 }
 
 // STBOXArea wraps MEOS C function stbox_area.
-func STBOXArea(box *STBox, spheroid bool) (_r0 float64, _err error) {
+func STBOXArea(bbox *STBox, spheroid bool) (_r0 float64, _err error) {
 	C.meos_errno_reset()
-	_cret := C.stbox_area(box._inner, C.bool(spheroid))
+	_cret := C.stbox_area(bbox._inner, C.bool(spheroid))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1924,9 +1924,9 @@ func STBOXArea(box *STBox, spheroid bool) (_r0 float64, _err error) {
 }
 
 // STBOXHash wraps MEOS C function stbox_hash.
-func STBOXHash(box *STBox) (_r0 uint32, _err error) {
+func STBOXHash(bbox *STBox) (_r0 uint32, _err error) {
 	C.meos_errno_reset()
-	_cret := C.stbox_hash(box._inner)
+	_cret := C.stbox_hash(bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1934,9 +1934,9 @@ func STBOXHash(box *STBox) (_r0 uint32, _err error) {
 }
 
 // STBOXHashExtended wraps MEOS C function stbox_hash_extended.
-func STBOXHashExtended(box *STBox, seed uint64) (_r0 uint64, _err error) {
+func STBOXHashExtended(bbox *STBox, seed uint64) (_r0 uint64, _err error) {
 	C.meos_errno_reset()
-	_cret := C.stbox_hash_extended(box._inner, C.uint64_t(seed))
+	_cret := C.stbox_hash_extended(bbox._inner, C.uint64_t(seed))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1944,9 +1944,9 @@ func STBOXHashExtended(box *STBox, seed uint64) (_r0 uint64, _err error) {
 }
 
 // STBOXHast wraps MEOS C function stbox_hast.
-func STBOXHast(box *STBox) (_r0 bool, _err error) {
+func STBOXHast(bbox *STBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
-	_cret := C.stbox_hast(box._inner)
+	_cret := C.stbox_hast(bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1954,9 +1954,9 @@ func STBOXHast(box *STBox) (_r0 bool, _err error) {
 }
 
 // STBOXHasx wraps MEOS C function stbox_hasx.
-func STBOXHasx(box *STBox) (_r0 bool, _err error) {
+func STBOXHasx(bbox *STBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
-	_cret := C.stbox_hasx(box._inner)
+	_cret := C.stbox_hasx(bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1964,9 +1964,9 @@ func STBOXHasx(box *STBox) (_r0 bool, _err error) {
 }
 
 // STBOXHasz wraps MEOS C function stbox_hasz.
-func STBOXHasz(box *STBox) (_r0 bool, _err error) {
+func STBOXHasz(bbox *STBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
-	_cret := C.stbox_hasz(box._inner)
+	_cret := C.stbox_hasz(bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1974,9 +1974,9 @@ func STBOXHasz(box *STBox) (_r0 bool, _err error) {
 }
 
 // STBOXIsgeodetic wraps MEOS C function stbox_isgeodetic.
-func STBOXIsgeodetic(box *STBox) (_r0 bool, _err error) {
+func STBOXIsgeodetic(bbox *STBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
-	_cret := C.stbox_isgeodetic(box._inner)
+	_cret := C.stbox_isgeodetic(bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1984,9 +1984,9 @@ func STBOXIsgeodetic(box *STBox) (_r0 bool, _err error) {
 }
 
 // STBOXPerimeter wraps MEOS C function stbox_perimeter.
-func STBOXPerimeter(box *STBox, spheroid bool) (_r0 float64, _err error) {
+func STBOXPerimeter(bbox *STBox, spheroid bool) (_r0 float64, _err error) {
 	C.meos_errno_reset()
-	_cret := C.stbox_perimeter(box._inner, C.bool(spheroid))
+	_cret := C.stbox_perimeter(bbox._inner, C.bool(spheroid))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1994,10 +1994,10 @@ func STBOXPerimeter(box *STBox, spheroid bool) (_r0 float64, _err error) {
 }
 
 // STBOXTmax wraps MEOS C function stbox_tmax.
-func STBOXTmax(box *STBox) (_r0 bool, _r1 int64, _err error) {
+func STBOXTmax(bbox *STBox) (_r0 bool, _r1 int64, _err error) {
 	var _out_result C.TimestampTz
 	C.meos_errno_reset()
-	_cret := C.stbox_tmax(box._inner, &_out_result)
+	_cret := C.stbox_tmax(bbox._inner, &_out_result)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2005,10 +2005,10 @@ func STBOXTmax(box *STBox) (_r0 bool, _r1 int64, _err error) {
 }
 
 // STBOXTmaxInc wraps MEOS C function stbox_tmax_inc.
-func STBOXTmaxInc(box *STBox) (_r0 bool, _r1 bool, _err error) {
+func STBOXTmaxInc(bbox *STBox) (_r0 bool, _r1 bool, _err error) {
 	var _out_result C.bool
 	C.meos_errno_reset()
-	_cret := C.stbox_tmax_inc(box._inner, &_out_result)
+	_cret := C.stbox_tmax_inc(bbox._inner, &_out_result)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2016,10 +2016,10 @@ func STBOXTmaxInc(box *STBox) (_r0 bool, _r1 bool, _err error) {
 }
 
 // STBOXTmin wraps MEOS C function stbox_tmin.
-func STBOXTmin(box *STBox) (_r0 bool, _r1 int64, _err error) {
+func STBOXTmin(bbox *STBox) (_r0 bool, _r1 int64, _err error) {
 	var _out_result C.TimestampTz
 	C.meos_errno_reset()
-	_cret := C.stbox_tmin(box._inner, &_out_result)
+	_cret := C.stbox_tmin(bbox._inner, &_out_result)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2027,10 +2027,10 @@ func STBOXTmin(box *STBox) (_r0 bool, _r1 int64, _err error) {
 }
 
 // STBOXTminInc wraps MEOS C function stbox_tmin_inc.
-func STBOXTminInc(box *STBox) (_r0 bool, _r1 bool, _err error) {
+func STBOXTminInc(bbox *STBox) (_r0 bool, _r1 bool, _err error) {
 	var _out_result C.bool
 	C.meos_errno_reset()
-	_cret := C.stbox_tmin_inc(box._inner, &_out_result)
+	_cret := C.stbox_tmin_inc(bbox._inner, &_out_result)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2038,9 +2038,9 @@ func STBOXTminInc(box *STBox) (_r0 bool, _r1 bool, _err error) {
 }
 
 // STBOXVolume wraps MEOS C function stbox_volume.
-func STBOXVolume(box *STBox) (_r0 float64, _err error) {
+func STBOXVolume(bbox *STBox) (_r0 float64, _err error) {
 	C.meos_errno_reset()
-	_cret := C.stbox_volume(box._inner)
+	_cret := C.stbox_volume(bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2048,10 +2048,10 @@ func STBOXVolume(box *STBox) (_r0 float64, _err error) {
 }
 
 // STBOXXmax wraps MEOS C function stbox_xmax.
-func STBOXXmax(box *STBox) (_r0 bool, _r1 float64, _err error) {
+func STBOXXmax(bbox *STBox) (_r0 bool, _r1 float64, _err error) {
 	var _out_result C.double
 	C.meos_errno_reset()
-	_cret := C.stbox_xmax(box._inner, &_out_result)
+	_cret := C.stbox_xmax(bbox._inner, &_out_result)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2059,10 +2059,10 @@ func STBOXXmax(box *STBox) (_r0 bool, _r1 float64, _err error) {
 }
 
 // STBOXXmin wraps MEOS C function stbox_xmin.
-func STBOXXmin(box *STBox) (_r0 bool, _r1 float64, _err error) {
+func STBOXXmin(bbox *STBox) (_r0 bool, _r1 float64, _err error) {
 	var _out_result C.double
 	C.meos_errno_reset()
-	_cret := C.stbox_xmin(box._inner, &_out_result)
+	_cret := C.stbox_xmin(bbox._inner, &_out_result)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2070,10 +2070,10 @@ func STBOXXmin(box *STBox) (_r0 bool, _r1 float64, _err error) {
 }
 
 // STBOXYmax wraps MEOS C function stbox_ymax.
-func STBOXYmax(box *STBox) (_r0 bool, _r1 float64, _err error) {
+func STBOXYmax(bbox *STBox) (_r0 bool, _r1 float64, _err error) {
 	var _out_result C.double
 	C.meos_errno_reset()
-	_cret := C.stbox_ymax(box._inner, &_out_result)
+	_cret := C.stbox_ymax(bbox._inner, &_out_result)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2081,10 +2081,10 @@ func STBOXYmax(box *STBox) (_r0 bool, _r1 float64, _err error) {
 }
 
 // STBOXYmin wraps MEOS C function stbox_ymin.
-func STBOXYmin(box *STBox) (_r0 bool, _r1 float64, _err error) {
+func STBOXYmin(bbox *STBox) (_r0 bool, _r1 float64, _err error) {
 	var _out_result C.double
 	C.meos_errno_reset()
-	_cret := C.stbox_ymin(box._inner, &_out_result)
+	_cret := C.stbox_ymin(bbox._inner, &_out_result)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2092,10 +2092,10 @@ func STBOXYmin(box *STBox) (_r0 bool, _r1 float64, _err error) {
 }
 
 // STBOXZmax wraps MEOS C function stbox_zmax.
-func STBOXZmax(box *STBox) (_r0 bool, _r1 float64, _err error) {
+func STBOXZmax(bbox *STBox) (_r0 bool, _r1 float64, _err error) {
 	var _out_result C.double
 	C.meos_errno_reset()
-	_cret := C.stbox_zmax(box._inner, &_out_result)
+	_cret := C.stbox_zmax(bbox._inner, &_out_result)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2103,10 +2103,10 @@ func STBOXZmax(box *STBox) (_r0 bool, _r1 float64, _err error) {
 }
 
 // STBOXZmin wraps MEOS C function stbox_zmin.
-func STBOXZmin(box *STBox) (_r0 bool, _r1 float64, _err error) {
+func STBOXZmin(bbox *STBox) (_r0 bool, _r1 float64, _err error) {
 	var _out_result C.double
 	C.meos_errno_reset()
-	_cret := C.stbox_zmin(box._inner, &_out_result)
+	_cret := C.stbox_zmin(bbox._inner, &_out_result)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2114,9 +2114,9 @@ func STBOXZmin(box *STBox) (_r0 bool, _r1 float64, _err error) {
 }
 
 // STBOXExpandSpace wraps MEOS C function stbox_expand_space.
-func STBOXExpandSpace(box *STBox, d float64) (_r0 *STBox, _err error) {
+func STBOXExpandSpace(bbox *STBox, d float64) (_r0 *STBox, _err error) {
 	C.meos_errno_reset()
-	_cret := C.stbox_expand_space(box._inner, C.double(d))
+	_cret := C.stbox_expand_space(bbox._inner, C.double(d))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2124,9 +2124,9 @@ func STBOXExpandSpace(box *STBox, d float64) (_r0 *STBox, _err error) {
 }
 
 // STBOXExpandTime wraps MEOS C function stbox_expand_time.
-func STBOXExpandTime(box *STBox, interv *Interval) (_r0 *STBox, _err error) {
+func STBOXExpandTime(bbox *STBox, interv *Interval) (_r0 *STBox, _err error) {
 	C.meos_errno_reset()
-	_cret := C.stbox_expand_time(box._inner, interv._inner)
+	_cret := C.stbox_expand_time(bbox._inner, interv._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2134,9 +2134,9 @@ func STBOXExpandTime(box *STBox, interv *Interval) (_r0 *STBox, _err error) {
 }
 
 // STBOXGetSpace wraps MEOS C function stbox_get_space.
-func STBOXGetSpace(box *STBox) (_r0 *STBox, _err error) {
+func STBOXGetSpace(bbox *STBox) (_r0 *STBox, _err error) {
 	C.meos_errno_reset()
-	_cret := C.stbox_get_space(box._inner)
+	_cret := C.stbox_get_space(bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2144,9 +2144,9 @@ func STBOXGetSpace(box *STBox) (_r0 *STBox, _err error) {
 }
 
 // STBOXQuadSplit wraps MEOS C function stbox_quad_split.
-func STBOXQuadSplit(box *STBox, count unsafe.Pointer) (_r0 *STBox, _err error) {
+func STBOXQuadSplit(bbox *STBox, count unsafe.Pointer) (_r0 *STBox, _err error) {
 	C.meos_errno_reset()
-	_cret := C.stbox_quad_split(box._inner, (*C.int)(unsafe.Pointer(count)))
+	_cret := C.stbox_quad_split(bbox._inner, (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2154,9 +2154,9 @@ func STBOXQuadSplit(box *STBox, count unsafe.Pointer) (_r0 *STBox, _err error) {
 }
 
 // STBOXRound wraps MEOS C function stbox_round.
-func STBOXRound(box *STBox, maxdd int) (_r0 *STBox, _err error) {
+func STBOXRound(bbox *STBox, maxdd int) (_r0 *STBox, _err error) {
 	C.meos_errno_reset()
-	_cret := C.stbox_round(box._inner, C.int(maxdd))
+	_cret := C.stbox_round(bbox._inner, C.int(maxdd))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2164,9 +2164,9 @@ func STBOXRound(box *STBox, maxdd int) (_r0 *STBox, _err error) {
 }
 
 // STBOXScaleTime wraps MEOS C function stbox_scale_time.
-func STBOXScaleTime(box *STBox, duration *Interval) (_r0 *STBox, _err error) {
+func STBOXScaleTime(bbox *STBox, duration *Interval) (_r0 *STBox, _err error) {
 	C.meos_errno_reset()
-	_cret := C.stbox_scale_time(box._inner, duration._inner)
+	_cret := C.stbox_scale_time(bbox._inner, duration._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2174,9 +2174,9 @@ func STBOXScaleTime(box *STBox, duration *Interval) (_r0 *STBox, _err error) {
 }
 
 // STBOXShiftScaleTime wraps MEOS C function stbox_shift_scale_time.
-func STBOXShiftScaleTime(box *STBox, shift *Interval, duration *Interval) (_r0 *STBox, _err error) {
+func STBOXShiftScaleTime(bbox *STBox, shift *Interval, duration *Interval) (_r0 *STBox, _err error) {
 	C.meos_errno_reset()
-	_cret := C.stbox_shift_scale_time(box._inner, shift._inner, duration._inner)
+	_cret := C.stbox_shift_scale_time(bbox._inner, shift._inner, duration._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2184,9 +2184,9 @@ func STBOXShiftScaleTime(box *STBox, shift *Interval, duration *Interval) (_r0 *
 }
 
 // STBOXShiftTime wraps MEOS C function stbox_shift_time.
-func STBOXShiftTime(box *STBox, shift *Interval) (_r0 *STBox, _err error) {
+func STBOXShiftTime(bbox *STBox, shift *Interval) (_r0 *STBox, _err error) {
 	C.meos_errno_reset()
-	_cret := C.stbox_shift_time(box._inner, shift._inner)
+	_cret := C.stbox_shift_time(bbox._inner, shift._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2204,9 +2204,9 @@ func StboxarrRound(boxarr *STBox, count int, maxdd int) (_r0 *STBox, _err error)
 }
 
 // STBOXSetSRID wraps MEOS C function stbox_set_srid.
-func STBOXSetSRID(box *STBox, srid int32) (_r0 *STBox, _err error) {
+func STBOXSetSRID(bbox *STBox, srid int32) (_r0 *STBox, _err error) {
 	C.meos_errno_reset()
-	_cret := C.stbox_set_srid(box._inner, C.int32_t(srid))
+	_cret := C.stbox_set_srid(bbox._inner, C.int32_t(srid))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2214,9 +2214,9 @@ func STBOXSetSRID(box *STBox, srid int32) (_r0 *STBox, _err error) {
 }
 
 // STBOXSRID wraps MEOS C function stbox_srid.
-func STBOXSRID(box *STBox) (_r0 int32, _err error) {
+func STBOXSRID(bbox *STBox) (_r0 int32, _err error) {
 	C.meos_errno_reset()
-	_cret := C.stbox_srid(box._inner)
+	_cret := C.stbox_srid(bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2224,9 +2224,9 @@ func STBOXSRID(box *STBox) (_r0 int32, _err error) {
 }
 
 // STBOXTransform wraps MEOS C function stbox_transform.
-func STBOXTransform(box *STBox, srid int32) (_r0 *STBox, _err error) {
+func STBOXTransform(bbox *STBox, srid int32) (_r0 *STBox, _err error) {
 	C.meos_errno_reset()
-	_cret := C.stbox_transform(box._inner, C.int32_t(srid))
+	_cret := C.stbox_transform(bbox._inner, C.int32_t(srid))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2234,11 +2234,11 @@ func STBOXTransform(box *STBox, srid int32) (_r0 *STBox, _err error) {
 }
 
 // STBOXTransformPipeline wraps MEOS C function stbox_transform_pipeline.
-func STBOXTransformPipeline(box *STBox, pipelinestr string, srid int32, is_forward bool) (_r0 *STBox, _err error) {
+func STBOXTransformPipeline(bbox *STBox, pipelinestr string, srid int32, is_forward bool) (_r0 *STBox, _err error) {
 	_c_pipelinestr := C.CString(pipelinestr)
 	defer C.free(unsafe.Pointer(_c_pipelinestr))
 	C.meos_errno_reset()
-	_cret := C.stbox_transform_pipeline(box._inner, _c_pipelinestr, C.int32_t(srid), C.bool(is_forward))
+	_cret := C.stbox_transform_pipeline(bbox._inner, _c_pipelinestr, C.int32_t(srid), C.bool(is_forward))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2546,9 +2546,9 @@ func STBOXNe(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
 }
 
 // STBOXSortkey wraps MEOS C function stbox_sortkey.
-func STBOXSortkey(box *STBox, size unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
+func STBOXSortkey(bbox *STBox, size unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
-	_cret := C.stbox_sortkey(box._inner, (*C.size_t)(unsafe.Pointer(size)))
+	_cret := C.stbox_sortkey(bbox._inner, (*C.size_t)(unsafe.Pointer(size)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2828,9 +2828,9 @@ func TpointseqsetFromBaseTstzspanset(gs *Geom, ss *SpanSet, interp Interpolation
 }
 
 // Box3dToSTBOX wraps MEOS C function box3d_to_stbox.
-func Box3dToSTBOX(box *Box3D) (_r0 *STBox, _err error) {
+func Box3dToSTBOX(bbox *Box3D) (_r0 *STBox, _err error) {
 	C.meos_errno_reset()
-	_cret := C.box3d_to_stbox(box._inner)
+	_cret := C.box3d_to_stbox(bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2838,9 +2838,9 @@ func Box3dToSTBOX(box *Box3D) (_r0 *STBox, _err error) {
 }
 
 // GboxToSTBOX wraps MEOS C function gbox_to_stbox.
-func GboxToSTBOX(box *GBox) (_r0 *STBox, _err error) {
+func GboxToSTBOX(bbox *GBox) (_r0 *STBox, _err error) {
 	C.meos_errno_reset()
-	_cret := C.gbox_to_stbox(box._inner)
+	_cret := C.gbox_to_stbox(bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -3455,9 +3455,9 @@ func TgeoAtGeom(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
 }
 
 // TgeoAtSTBOX wraps MEOS C function tgeo_at_stbox.
-func TgeoAtSTBOX(temp *Temporal, box *STBox, border_inc bool) (_r0 *Temporal, _err error) {
+func TgeoAtSTBOX(temp *Temporal, bbox *STBox, border_inc bool) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tgeo_at_stbox(temp._inner, box._inner, C.bool(border_inc))
+	_cret := C.tgeo_at_stbox(temp._inner, bbox._inner, C.bool(border_inc))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -3485,9 +3485,9 @@ func TgeoMinusGeom(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
 }
 
 // TgeoMinusSTBOX wraps MEOS C function tgeo_minus_stbox.
-func TgeoMinusSTBOX(temp *Temporal, box *STBox, border_inc bool) (_r0 *Temporal, _err error) {
+func TgeoMinusSTBOX(temp *Temporal, bbox *STBox, border_inc bool) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tgeo_minus_stbox(temp._inner, box._inner, C.bool(border_inc))
+	_cret := C.tgeo_minus_stbox(temp._inner, bbox._inner, C.bool(border_inc))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -3585,9 +3585,9 @@ func AlwaysNeTgeoTgeo(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
 }
 
 // AlwaysOverlapsSTBOXTgeo wraps MEOS C function always_overlaps_stbox_tgeo.
-func AlwaysOverlapsSTBOXTgeo(box *STBox, temp *Temporal) (_r0 int, _err error) {
+func AlwaysOverlapsSTBOXTgeo(bbox *STBox, temp *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
-	_cret := C.always_overlaps_stbox_tgeo(box._inner, temp._inner)
+	_cret := C.always_overlaps_stbox_tgeo(bbox._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -3595,9 +3595,9 @@ func AlwaysOverlapsSTBOXTgeo(box *STBox, temp *Temporal) (_r0 int, _err error) {
 }
 
 // AlwaysOverlapsTgeoSTBOX wraps MEOS C function always_overlaps_tgeo_stbox.
-func AlwaysOverlapsTgeoSTBOX(temp *Temporal, box *STBox) (_r0 int, _err error) {
+func AlwaysOverlapsTgeoSTBOX(temp *Temporal, bbox *STBox) (_r0 int, _err error) {
 	C.meos_errno_reset()
-	_cret := C.always_overlaps_tgeo_stbox(temp._inner, box._inner)
+	_cret := C.always_overlaps_tgeo_stbox(temp._inner, bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -3675,9 +3675,9 @@ func EverNeTgeoTgeo(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
 }
 
 // EverOverlapsSTBOXTgeo wraps MEOS C function ever_overlaps_stbox_tgeo.
-func EverOverlapsSTBOXTgeo(box *STBox, temp *Temporal) (_r0 int, _err error) {
+func EverOverlapsSTBOXTgeo(bbox *STBox, temp *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
-	_cret := C.ever_overlaps_stbox_tgeo(box._inner, temp._inner)
+	_cret := C.ever_overlaps_stbox_tgeo(bbox._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -3685,9 +3685,9 @@ func EverOverlapsSTBOXTgeo(box *STBox, temp *Temporal) (_r0 int, _err error) {
 }
 
 // EverOverlapsTgeoSTBOX wraps MEOS C function ever_overlaps_tgeo_stbox.
-func EverOverlapsTgeoSTBOX(temp *Temporal, box *STBox) (_r0 int, _err error) {
+func EverOverlapsTgeoSTBOX(temp *Temporal, bbox *STBox) (_r0 int, _err error) {
 	C.meos_errno_reset()
-	_cret := C.ever_overlaps_tgeo_stbox(temp._inner, box._inner)
+	_cret := C.ever_overlaps_tgeo_stbox(temp._inner, bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -3835,9 +3835,9 @@ func TgeoSplitNStboxes(temp *Temporal, box_count int, count unsafe.Pointer) (_r0
 }
 
 // AdjacentSTBOXTspatial wraps MEOS C function adjacent_stbox_tspatial.
-func AdjacentSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
+func AdjacentSTBOXTspatial(bbox *STBox, temp *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
-	_cret := C.adjacent_stbox_tspatial(box._inner, temp._inner)
+	_cret := C.adjacent_stbox_tspatial(bbox._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -3845,9 +3845,9 @@ func AdjacentSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
 }
 
 // AdjacentTspatialSTBOX wraps MEOS C function adjacent_tspatial_stbox.
-func AdjacentTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
+func AdjacentTspatialSTBOX(temp *Temporal, bbox *STBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
-	_cret := C.adjacent_tspatial_stbox(temp._inner, box._inner)
+	_cret := C.adjacent_tspatial_stbox(temp._inner, bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -3865,9 +3865,9 @@ func AdjacentTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err 
 }
 
 // ContainedSTBOXTspatial wraps MEOS C function contained_stbox_tspatial.
-func ContainedSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
+func ContainedSTBOXTspatial(bbox *STBox, temp *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
-	_cret := C.contained_stbox_tspatial(box._inner, temp._inner)
+	_cret := C.contained_stbox_tspatial(bbox._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -3875,9 +3875,9 @@ func ContainedSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
 }
 
 // ContainedTspatialSTBOX wraps MEOS C function contained_tspatial_stbox.
-func ContainedTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
+func ContainedTspatialSTBOX(temp *Temporal, bbox *STBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
-	_cret := C.contained_tspatial_stbox(temp._inner, box._inner)
+	_cret := C.contained_tspatial_stbox(temp._inner, bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -3895,9 +3895,9 @@ func ContainedTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err
 }
 
 // ContainsSTBOXTspatial wraps MEOS C function contains_stbox_tspatial.
-func ContainsSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
+func ContainsSTBOXTspatial(bbox *STBox, temp *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
-	_cret := C.contains_stbox_tspatial(box._inner, temp._inner)
+	_cret := C.contains_stbox_tspatial(bbox._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -3905,9 +3905,9 @@ func ContainsSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
 }
 
 // ContainsTspatialSTBOX wraps MEOS C function contains_tspatial_stbox.
-func ContainsTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
+func ContainsTspatialSTBOX(temp *Temporal, bbox *STBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
-	_cret := C.contains_tspatial_stbox(temp._inner, box._inner)
+	_cret := C.contains_tspatial_stbox(temp._inner, bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -3925,9 +3925,9 @@ func ContainsTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err 
 }
 
 // OverlapsSTBOXTspatial wraps MEOS C function overlaps_stbox_tspatial.
-func OverlapsSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
+func OverlapsSTBOXTspatial(bbox *STBox, temp *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
-	_cret := C.overlaps_stbox_tspatial(box._inner, temp._inner)
+	_cret := C.overlaps_stbox_tspatial(bbox._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -3935,9 +3935,9 @@ func OverlapsSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
 }
 
 // OverlapsTspatialSTBOX wraps MEOS C function overlaps_tspatial_stbox.
-func OverlapsTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
+func OverlapsTspatialSTBOX(temp *Temporal, bbox *STBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
-	_cret := C.overlaps_tspatial_stbox(temp._inner, box._inner)
+	_cret := C.overlaps_tspatial_stbox(temp._inner, bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -3955,9 +3955,9 @@ func OverlapsTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err 
 }
 
 // SameSTBOXTspatial wraps MEOS C function same_stbox_tspatial.
-func SameSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
+func SameSTBOXTspatial(bbox *STBox, temp *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
-	_cret := C.same_stbox_tspatial(box._inner, temp._inner)
+	_cret := C.same_stbox_tspatial(bbox._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -3965,9 +3965,9 @@ func SameSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
 }
 
 // SameTspatialSTBOX wraps MEOS C function same_tspatial_stbox.
-func SameTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
+func SameTspatialSTBOX(temp *Temporal, bbox *STBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
-	_cret := C.same_tspatial_stbox(temp._inner, box._inner)
+	_cret := C.same_tspatial_stbox(temp._inner, bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -3985,9 +3985,9 @@ func SameTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err erro
 }
 
 // AboveSTBOXTspatial wraps MEOS C function above_stbox_tspatial.
-func AboveSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
+func AboveSTBOXTspatial(bbox *STBox, temp *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
-	_cret := C.above_stbox_tspatial(box._inner, temp._inner)
+	_cret := C.above_stbox_tspatial(bbox._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -3995,9 +3995,9 @@ func AboveSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
 }
 
 // AboveTspatialSTBOX wraps MEOS C function above_tspatial_stbox.
-func AboveTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
+func AboveTspatialSTBOX(temp *Temporal, bbox *STBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
-	_cret := C.above_tspatial_stbox(temp._inner, box._inner)
+	_cret := C.above_tspatial_stbox(temp._inner, bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -4015,9 +4015,9 @@ func AboveTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err err
 }
 
 // AfterSTBOXTspatial wraps MEOS C function after_stbox_tspatial.
-func AfterSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
+func AfterSTBOXTspatial(bbox *STBox, temp *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
-	_cret := C.after_stbox_tspatial(box._inner, temp._inner)
+	_cret := C.after_stbox_tspatial(bbox._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -4025,9 +4025,9 @@ func AfterSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
 }
 
 // AfterTspatialSTBOX wraps MEOS C function after_tspatial_stbox.
-func AfterTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
+func AfterTspatialSTBOX(temp *Temporal, bbox *STBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
-	_cret := C.after_tspatial_stbox(temp._inner, box._inner)
+	_cret := C.after_tspatial_stbox(temp._inner, bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -4045,9 +4045,9 @@ func AfterTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err err
 }
 
 // BackSTBOXTspatial wraps MEOS C function back_stbox_tspatial.
-func BackSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
+func BackSTBOXTspatial(bbox *STBox, temp *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
-	_cret := C.back_stbox_tspatial(box._inner, temp._inner)
+	_cret := C.back_stbox_tspatial(bbox._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -4055,9 +4055,9 @@ func BackSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
 }
 
 // BackTspatialSTBOX wraps MEOS C function back_tspatial_stbox.
-func BackTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
+func BackTspatialSTBOX(temp *Temporal, bbox *STBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
-	_cret := C.back_tspatial_stbox(temp._inner, box._inner)
+	_cret := C.back_tspatial_stbox(temp._inner, bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -4075,9 +4075,9 @@ func BackTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err erro
 }
 
 // BeforeSTBOXTspatial wraps MEOS C function before_stbox_tspatial.
-func BeforeSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
+func BeforeSTBOXTspatial(bbox *STBox, temp *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
-	_cret := C.before_stbox_tspatial(box._inner, temp._inner)
+	_cret := C.before_stbox_tspatial(bbox._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -4085,9 +4085,9 @@ func BeforeSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
 }
 
 // BeforeTspatialSTBOX wraps MEOS C function before_tspatial_stbox.
-func BeforeTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
+func BeforeTspatialSTBOX(temp *Temporal, bbox *STBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
-	_cret := C.before_tspatial_stbox(temp._inner, box._inner)
+	_cret := C.before_tspatial_stbox(temp._inner, bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -4105,9 +4105,9 @@ func BeforeTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err er
 }
 
 // BelowSTBOXTspatial wraps MEOS C function below_stbox_tspatial.
-func BelowSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
+func BelowSTBOXTspatial(bbox *STBox, temp *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
-	_cret := C.below_stbox_tspatial(box._inner, temp._inner)
+	_cret := C.below_stbox_tspatial(bbox._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -4115,9 +4115,9 @@ func BelowSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
 }
 
 // BelowTspatialSTBOX wraps MEOS C function below_tspatial_stbox.
-func BelowTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
+func BelowTspatialSTBOX(temp *Temporal, bbox *STBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
-	_cret := C.below_tspatial_stbox(temp._inner, box._inner)
+	_cret := C.below_tspatial_stbox(temp._inner, bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -4135,9 +4135,9 @@ func BelowTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err err
 }
 
 // FrontSTBOXTspatial wraps MEOS C function front_stbox_tspatial.
-func FrontSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
+func FrontSTBOXTspatial(bbox *STBox, temp *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
-	_cret := C.front_stbox_tspatial(box._inner, temp._inner)
+	_cret := C.front_stbox_tspatial(bbox._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -4145,9 +4145,9 @@ func FrontSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
 }
 
 // FrontTspatialSTBOX wraps MEOS C function front_tspatial_stbox.
-func FrontTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
+func FrontTspatialSTBOX(temp *Temporal, bbox *STBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
-	_cret := C.front_tspatial_stbox(temp._inner, box._inner)
+	_cret := C.front_tspatial_stbox(temp._inner, bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -4165,9 +4165,9 @@ func FrontTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err err
 }
 
 // LeftSTBOXTspatial wraps MEOS C function left_stbox_tspatial.
-func LeftSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
+func LeftSTBOXTspatial(bbox *STBox, temp *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
-	_cret := C.left_stbox_tspatial(box._inner, temp._inner)
+	_cret := C.left_stbox_tspatial(bbox._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -4175,9 +4175,9 @@ func LeftSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
 }
 
 // LeftTspatialSTBOX wraps MEOS C function left_tspatial_stbox.
-func LeftTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
+func LeftTspatialSTBOX(temp *Temporal, bbox *STBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
-	_cret := C.left_tspatial_stbox(temp._inner, box._inner)
+	_cret := C.left_tspatial_stbox(temp._inner, bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -4195,9 +4195,9 @@ func LeftTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err erro
 }
 
 // OveraboveSTBOXTspatial wraps MEOS C function overabove_stbox_tspatial.
-func OveraboveSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
+func OveraboveSTBOXTspatial(bbox *STBox, temp *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
-	_cret := C.overabove_stbox_tspatial(box._inner, temp._inner)
+	_cret := C.overabove_stbox_tspatial(bbox._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -4205,9 +4205,9 @@ func OveraboveSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
 }
 
 // OveraboveTspatialSTBOX wraps MEOS C function overabove_tspatial_stbox.
-func OveraboveTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
+func OveraboveTspatialSTBOX(temp *Temporal, bbox *STBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
-	_cret := C.overabove_tspatial_stbox(temp._inner, box._inner)
+	_cret := C.overabove_tspatial_stbox(temp._inner, bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -4225,9 +4225,9 @@ func OveraboveTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err
 }
 
 // OverafterSTBOXTspatial wraps MEOS C function overafter_stbox_tspatial.
-func OverafterSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
+func OverafterSTBOXTspatial(bbox *STBox, temp *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
-	_cret := C.overafter_stbox_tspatial(box._inner, temp._inner)
+	_cret := C.overafter_stbox_tspatial(bbox._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -4235,9 +4235,9 @@ func OverafterSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
 }
 
 // OverafterTspatialSTBOX wraps MEOS C function overafter_tspatial_stbox.
-func OverafterTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
+func OverafterTspatialSTBOX(temp *Temporal, bbox *STBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
-	_cret := C.overafter_tspatial_stbox(temp._inner, box._inner)
+	_cret := C.overafter_tspatial_stbox(temp._inner, bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -4255,9 +4255,9 @@ func OverafterTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err
 }
 
 // OverbackSTBOXTspatial wraps MEOS C function overback_stbox_tspatial.
-func OverbackSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
+func OverbackSTBOXTspatial(bbox *STBox, temp *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
-	_cret := C.overback_stbox_tspatial(box._inner, temp._inner)
+	_cret := C.overback_stbox_tspatial(bbox._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -4265,9 +4265,9 @@ func OverbackSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
 }
 
 // OverbackTspatialSTBOX wraps MEOS C function overback_tspatial_stbox.
-func OverbackTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
+func OverbackTspatialSTBOX(temp *Temporal, bbox *STBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
-	_cret := C.overback_tspatial_stbox(temp._inner, box._inner)
+	_cret := C.overback_tspatial_stbox(temp._inner, bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -4285,9 +4285,9 @@ func OverbackTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err 
 }
 
 // OverbeforeSTBOXTspatial wraps MEOS C function overbefore_stbox_tspatial.
-func OverbeforeSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
+func OverbeforeSTBOXTspatial(bbox *STBox, temp *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
-	_cret := C.overbefore_stbox_tspatial(box._inner, temp._inner)
+	_cret := C.overbefore_stbox_tspatial(bbox._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -4295,9 +4295,9 @@ func OverbeforeSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) 
 }
 
 // OverbeforeTspatialSTBOX wraps MEOS C function overbefore_tspatial_stbox.
-func OverbeforeTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
+func OverbeforeTspatialSTBOX(temp *Temporal, bbox *STBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
-	_cret := C.overbefore_tspatial_stbox(temp._inner, box._inner)
+	_cret := C.overbefore_tspatial_stbox(temp._inner, bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -4315,9 +4315,9 @@ func OverbeforeTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _er
 }
 
 // OverbelowSTBOXTspatial wraps MEOS C function overbelow_stbox_tspatial.
-func OverbelowSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
+func OverbelowSTBOXTspatial(bbox *STBox, temp *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
-	_cret := C.overbelow_stbox_tspatial(box._inner, temp._inner)
+	_cret := C.overbelow_stbox_tspatial(bbox._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -4325,9 +4325,9 @@ func OverbelowSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
 }
 
 // OverbelowTspatialSTBOX wraps MEOS C function overbelow_tspatial_stbox.
-func OverbelowTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
+func OverbelowTspatialSTBOX(temp *Temporal, bbox *STBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
-	_cret := C.overbelow_tspatial_stbox(temp._inner, box._inner)
+	_cret := C.overbelow_tspatial_stbox(temp._inner, bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -4345,9 +4345,9 @@ func OverbelowTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err
 }
 
 // OverfrontSTBOXTspatial wraps MEOS C function overfront_stbox_tspatial.
-func OverfrontSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
+func OverfrontSTBOXTspatial(bbox *STBox, temp *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
-	_cret := C.overfront_stbox_tspatial(box._inner, temp._inner)
+	_cret := C.overfront_stbox_tspatial(bbox._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -4355,9 +4355,9 @@ func OverfrontSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
 }
 
 // OverfrontTspatialSTBOX wraps MEOS C function overfront_tspatial_stbox.
-func OverfrontTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
+func OverfrontTspatialSTBOX(temp *Temporal, bbox *STBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
-	_cret := C.overfront_tspatial_stbox(temp._inner, box._inner)
+	_cret := C.overfront_tspatial_stbox(temp._inner, bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -4375,9 +4375,9 @@ func OverfrontTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err
 }
 
 // OverleftSTBOXTspatial wraps MEOS C function overleft_stbox_tspatial.
-func OverleftSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
+func OverleftSTBOXTspatial(bbox *STBox, temp *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
-	_cret := C.overleft_stbox_tspatial(box._inner, temp._inner)
+	_cret := C.overleft_stbox_tspatial(bbox._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -4385,9 +4385,9 @@ func OverleftSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
 }
 
 // OverleftTspatialSTBOX wraps MEOS C function overleft_tspatial_stbox.
-func OverleftTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
+func OverleftTspatialSTBOX(temp *Temporal, bbox *STBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
-	_cret := C.overleft_tspatial_stbox(temp._inner, box._inner)
+	_cret := C.overleft_tspatial_stbox(temp._inner, bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -4405,9 +4405,9 @@ func OverleftTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err 
 }
 
 // OverrightSTBOXTspatial wraps MEOS C function overright_stbox_tspatial.
-func OverrightSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
+func OverrightSTBOXTspatial(bbox *STBox, temp *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
-	_cret := C.overright_stbox_tspatial(box._inner, temp._inner)
+	_cret := C.overright_stbox_tspatial(bbox._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -4415,9 +4415,9 @@ func OverrightSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
 }
 
 // OverrightTspatialSTBOX wraps MEOS C function overright_tspatial_stbox.
-func OverrightTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
+func OverrightTspatialSTBOX(temp *Temporal, bbox *STBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
-	_cret := C.overright_tspatial_stbox(temp._inner, box._inner)
+	_cret := C.overright_tspatial_stbox(temp._inner, bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -4435,9 +4435,9 @@ func OverrightTspatialTspatial(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err
 }
 
 // RightSTBOXTspatial wraps MEOS C function right_stbox_tspatial.
-func RightSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
+func RightSTBOXTspatial(bbox *STBox, temp *Temporal) (_r0 bool, _err error) {
 	C.meos_errno_reset()
-	_cret := C.right_stbox_tspatial(box._inner, temp._inner)
+	_cret := C.right_stbox_tspatial(bbox._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -4445,9 +4445,9 @@ func RightSTBOXTspatial(box *STBox, temp *Temporal) (_r0 bool, _err error) {
 }
 
 // RightTspatialSTBOX wraps MEOS C function right_tspatial_stbox.
-func RightTspatialSTBOX(temp *Temporal, box *STBox) (_r0 bool, _err error) {
+func RightTspatialSTBOX(temp *Temporal, bbox *STBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
-	_cret := C.right_tspatial_stbox(temp._inner, box._inner)
+	_cret := C.right_tspatial_stbox(temp._inner, bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -5245,9 +5245,9 @@ func TdistanceTgeoTgeo(temp1 *Temporal, temp2 *Temporal, spheroid bool) (_r0 *Te
 }
 
 // NadSTBOXGeo wraps MEOS C function nad_stbox_geo.
-func NadSTBOXGeo(box *STBox, gs *Geom, spheroid bool) (_r0 float64, _err error) {
+func NadSTBOXGeo(bbox *STBox, gs *Geom, spheroid bool) (_r0 float64, _err error) {
 	C.meos_errno_reset()
-	_cret := C.nad_stbox_geo(box._inner, gs._inner, C.bool(spheroid))
+	_cret := C.nad_stbox_geo(bbox._inner, gs._inner, C.bool(spheroid))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -5285,9 +5285,9 @@ func NadTgeoGeo(temp *Temporal, gs *Geom, spheroid bool) (_r0 float64, _err erro
 }
 
 // NadTgeoSTBOX wraps MEOS C function nad_tgeo_stbox.
-func NadTgeoSTBOX(temp *Temporal, box *STBox, spheroid bool) (_r0 float64, _err error) {
+func NadTgeoSTBOX(temp *Temporal, bbox *STBox, spheroid bool) (_r0 float64, _err error) {
 	C.meos_errno_reset()
-	_cret := C.nad_tgeo_stbox(temp._inner, box._inner, C.bool(spheroid))
+	_cret := C.nad_tgeo_stbox(temp._inner, bbox._inner, C.bool(spheroid))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -5385,9 +5385,9 @@ func TpointTcentroidTransfn(state *SkipList, temp *Temporal) (_r0 *SkipList, _er
 }
 
 // STBOXExtentTransfn wraps MEOS C function stbox_extent_transfn.
-func STBOXExtentTransfn(state *STBox, box *STBox) (_r0 *STBox, _err error) {
+func STBOXExtentTransfn(state *STBox, bbox *STBox) (_r0 *STBox, _err error) {
 	C.meos_errno_reset()
-	_cret := C.stbox_extent_transfn(state.Inner(), box.Inner())
+	_cret := C.stbox_extent_transfn(state.Inner(), bbox.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}

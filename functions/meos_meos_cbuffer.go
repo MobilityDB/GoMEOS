@@ -523,9 +523,9 @@ func DistanceCbufferGeo(cb *Cbuffer, gs *Geom) (_r0 float64, _err error) {
 }
 
 // DistanceCbufferSTBOX wraps MEOS C function distance_cbuffer_stbox.
-func DistanceCbufferSTBOX(cb *Cbuffer, box *STBox) (_r0 float64, _err error) {
+func DistanceCbufferSTBOX(cb *Cbuffer, bbox *STBox) (_r0 float64, _err error) {
 	C.meos_errno_reset()
-	_cret := C.distance_cbuffer_stbox(cb._inner, box._inner)
+	_cret := C.distance_cbuffer_stbox(cb._inner, bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -533,9 +533,9 @@ func DistanceCbufferSTBOX(cb *Cbuffer, box *STBox) (_r0 float64, _err error) {
 }
 
 // NadCbufferSTBOX wraps MEOS C function nad_cbuffer_stbox.
-func NadCbufferSTBOX(cb *Cbuffer, box *STBox) (_r0 float64, _err error) {
+func NadCbufferSTBOX(cb *Cbuffer, bbox *STBox) (_r0 float64, _err error) {
 	C.meos_errno_reset()
-	_cret := C.nad_cbuffer_stbox(cb._inner, box._inner)
+	_cret := C.nad_cbuffer_stbox(cb._inner, bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1092,9 +1092,9 @@ func TcbufferAtGeom(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
 }
 
 // TcbufferAtSTBOX wraps MEOS C function tcbuffer_at_stbox.
-func TcbufferAtSTBOX(temp *Temporal, box *STBox, border_inc bool) (_r0 *Temporal, _err error) {
+func TcbufferAtSTBOX(temp *Temporal, bbox *STBox, border_inc bool) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tcbuffer_at_stbox(temp._inner, box._inner, C.bool(border_inc))
+	_cret := C.tcbuffer_at_stbox(temp._inner, bbox._inner, C.bool(border_inc))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1122,9 +1122,9 @@ func TcbufferMinusGeom(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
 }
 
 // TcbufferMinusSTBOX wraps MEOS C function tcbuffer_minus_stbox.
-func TcbufferMinusSTBOX(temp *Temporal, box *STBox, border_inc bool) (_r0 *Temporal, _err error) {
+func TcbufferMinusSTBOX(temp *Temporal, bbox *STBox, border_inc bool) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tcbuffer_minus_stbox(temp._inner, box._inner, C.bool(border_inc))
+	_cret := C.tcbuffer_minus_stbox(temp._inner, bbox._inner, C.bool(border_inc))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1182,9 +1182,9 @@ func NadTcbufferGeo(temp *Temporal, gs *Geom) (_r0 float64, _err error) {
 }
 
 // NadTcbufferSTBOX wraps MEOS C function nad_tcbuffer_stbox.
-func NadTcbufferSTBOX(temp *Temporal, box *STBox) (_r0 float64, _err error) {
+func NadTcbufferSTBOX(temp *Temporal, bbox *STBox) (_r0 float64, _err error) {
 	C.meos_errno_reset()
-	_cret := C.nad_tcbuffer_stbox(temp._inner, box._inner)
+	_cret := C.nad_tcbuffer_stbox(temp._inner, bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1342,9 +1342,9 @@ func AlwaysNeTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err e
 }
 
 // AlwaysOverlapsSTBOXTcbuffer wraps MEOS C function always_overlaps_stbox_tcbuffer.
-func AlwaysOverlapsSTBOXTcbuffer(box *STBox, temp *Temporal) (_r0 int, _err error) {
+func AlwaysOverlapsSTBOXTcbuffer(bbox *STBox, temp *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
-	_cret := C.always_overlaps_stbox_tcbuffer(box._inner, temp._inner)
+	_cret := C.always_overlaps_stbox_tcbuffer(bbox._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1352,9 +1352,9 @@ func AlwaysOverlapsSTBOXTcbuffer(box *STBox, temp *Temporal) (_r0 int, _err erro
 }
 
 // AlwaysOverlapsTcbufferSTBOX wraps MEOS C function always_overlaps_tcbuffer_stbox.
-func AlwaysOverlapsTcbufferSTBOX(temp *Temporal, box *STBox) (_r0 int, _err error) {
+func AlwaysOverlapsTcbufferSTBOX(temp *Temporal, bbox *STBox) (_r0 int, _err error) {
 	C.meos_errno_reset()
-	_cret := C.always_overlaps_tcbuffer_stbox(temp._inner, box._inner)
+	_cret := C.always_overlaps_tcbuffer_stbox(temp._inner, bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1432,9 +1432,9 @@ func EverNeTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err err
 }
 
 // EverOverlapsSTBOXTcbuffer wraps MEOS C function ever_overlaps_stbox_tcbuffer.
-func EverOverlapsSTBOXTcbuffer(box *STBox, temp *Temporal) (_r0 int, _err error) {
+func EverOverlapsSTBOXTcbuffer(bbox *STBox, temp *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
-	_cret := C.ever_overlaps_stbox_tcbuffer(box._inner, temp._inner)
+	_cret := C.ever_overlaps_stbox_tcbuffer(bbox._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1442,9 +1442,9 @@ func EverOverlapsSTBOXTcbuffer(box *STBox, temp *Temporal) (_r0 int, _err error)
 }
 
 // EverOverlapsTcbufferSTBOX wraps MEOS C function ever_overlaps_tcbuffer_stbox.
-func EverOverlapsTcbufferSTBOX(temp *Temporal, box *STBox) (_r0 int, _err error) {
+func EverOverlapsTcbufferSTBOX(temp *Temporal, bbox *STBox) (_r0 int, _err error) {
 	C.meos_errno_reset()
-	_cret := C.ever_overlaps_tcbuffer_stbox(temp._inner, box._inner)
+	_cret := C.ever_overlaps_tcbuffer_stbox(temp._inner, bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}

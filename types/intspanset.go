@@ -142,9 +142,9 @@ func IntSpanSetFromHexWKB(hexwkb string) (*IntSpanSet, error) {
 	return Cast[IntSpanSet](r), nil
 }
 
-// IntSpanSetFromWKB is the portable fromWKB of MEOS spanset_from_wkb.
-func IntSpanSetFromWKB(wkb []byte) (*IntSpanSet, error) {
-	r, err := SpanSetFromWKB(wkb)
+// IntSpanSetFromBinary is the portable fromBinary of MEOS spanset_from_wkb.
+func IntSpanSetFromBinary(wkb []byte) (*IntSpanSet, error) {
+	r, err := SpanSetFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}
@@ -387,36 +387,6 @@ func (x *IntSpanSet) Overright(other any) (bool, error) {
 	return false, fmt.Errorf("Overright of IntSpanSet takes no %T", other)
 }
 
-// op_adjacent_int_spanset is MEOS adjacent_int_spanset.
-func (x *IntSpanSet) op_adjacent_int_spanset(i int) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.AdjacentIntSpanset(i, functions.SpanSetFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Radjacent is the operator radjacent of IntSpanSet, MEOS adjacent_int_spanset.
-func (x *IntSpanSet) Radjacent(i int) (bool, error) {
-	return x.op_adjacent_int_spanset(i)
-}
-
-// op_contained_int_spanset is MEOS contained_int_spanset.
-func (x *IntSpanSet) op_contained_int_spanset(i int) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.ContainedIntSpanset(i, functions.SpanSetFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Rcontained is the operator rcontained of IntSpanSet, MEOS contained_int_spanset.
-func (x *IntSpanSet) Rcontained(i int) (bool, error) {
-	return x.op_contained_int_spanset(i)
-}
-
 // op_right_spanset_int is MEOS right_spanset_int.
 func (x *IntSpanSet) op_right_spanset_int(i int) (bool, error) {
 	defer runtime.KeepAlive(x)
@@ -438,111 +408,6 @@ func (x *IntSpanSet) Right(other any) (bool, error) {
 		return x.op_right_spanset_int(v)
 	}
 	return false, fmt.Errorf("Right of IntSpanSet takes no %T", other)
-}
-
-// op_intersection_int_spanset is MEOS intersection_int_spanset.
-func (x *IntSpanSet) op_intersection_int_spanset(i int) (*SpanSet, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.IntersectionIntSpanset(i, functions.SpanSetFromPointer(x.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return SpanSetFromPointer(_r0.Pointer()), nil
-}
-
-// Rintersection is the operator rintersection of IntSpanSet, MEOS intersection_int_spanset.
-func (x *IntSpanSet) Rintersection(i int) (*SpanSet, error) {
-	return x.op_intersection_int_spanset(i)
-}
-
-// op_left_int_spanset is MEOS left_int_spanset.
-func (x *IntSpanSet) op_left_int_spanset(i int) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.LeftIntSpanset(i, functions.SpanSetFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Rleft is the operator rleft of IntSpanSet, MEOS left_int_spanset.
-func (x *IntSpanSet) Rleft(i int) (bool, error) {
-	return x.op_left_int_spanset(i)
-}
-
-// op_minus_int_spanset is MEOS minus_int_spanset.
-func (x *IntSpanSet) op_minus_int_spanset(i int) (*SpanSet, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.MinusIntSpanset(i, functions.SpanSetFromPointer(x.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return SpanSetFromPointer(_r0.Pointer()), nil
-}
-
-// Rminus is the operator rminus of IntSpanSet, MEOS minus_int_spanset.
-func (x *IntSpanSet) Rminus(i int) (*SpanSet, error) {
-	return x.op_minus_int_spanset(i)
-}
-
-// op_overleft_int_spanset is MEOS overleft_int_spanset.
-func (x *IntSpanSet) op_overleft_int_spanset(i int) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.OverleftIntSpanset(i, functions.SpanSetFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Roverleft is the operator roverleft of IntSpanSet, MEOS overleft_int_spanset.
-func (x *IntSpanSet) Roverleft(i int) (bool, error) {
-	return x.op_overleft_int_spanset(i)
-}
-
-// op_overright_int_spanset is MEOS overright_int_spanset.
-func (x *IntSpanSet) op_overright_int_spanset(i int) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.OverrightIntSpanset(i, functions.SpanSetFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Roverright is the operator roverright of IntSpanSet, MEOS overright_int_spanset.
-func (x *IntSpanSet) Roverright(i int) (bool, error) {
-	return x.op_overright_int_spanset(i)
-}
-
-// op_right_int_spanset is MEOS right_int_spanset.
-func (x *IntSpanSet) op_right_int_spanset(i int) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.RightIntSpanset(i, functions.SpanSetFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Rright is the operator rright of IntSpanSet, MEOS right_int_spanset.
-func (x *IntSpanSet) Rright(i int) (bool, error) {
-	return x.op_right_int_spanset(i)
-}
-
-// op_union_int_spanset is MEOS union_int_spanset.
-func (x *IntSpanSet) op_union_int_spanset(i int) (*SpanSet, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.UnionIntSpanset(i, functions.SpanSetFromPointer(x.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return SpanSetFromPointer(_r0.Pointer()), nil
-}
-
-// Runion is the operator runion of IntSpanSet, MEOS union_int_spanset.
-func (x *IntSpanSet) Runion(i int) (*SpanSet, error) {
-	return x.op_union_int_spanset(i)
 }
 
 // op_union_spanset_int is MEOS union_spanset_int.

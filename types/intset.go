@@ -150,9 +150,9 @@ func IntSetFromHexWKB(hexwkb string) (*IntSet, error) {
 	return Cast[IntSet](r), nil
 }
 
-// IntSetFromWKB is the portable fromWKB of MEOS set_from_wkb.
-func IntSetFromWKB(wkb []byte) (*IntSet, error) {
-	r, err := SetFromWKB(wkb)
+// IntSetFromBinary is the portable fromBinary of MEOS set_from_wkb.
+func IntSetFromBinary(wkb []byte) (*IntSet, error) {
+	r, err := SetFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}
@@ -356,21 +356,6 @@ func (x *IntSet) Overright(other any) (bool, error) {
 	return false, fmt.Errorf("Overright of IntSet takes no %T", other)
 }
 
-// op_contained_int_set is MEOS contained_int_set.
-func (x *IntSet) op_contained_int_set(i int) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.ContainedIntSet(i, functions.SetFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Rcontained is the operator rcontained of IntSet, MEOS contained_int_set.
-func (x *IntSet) Rcontained(i int) (bool, error) {
-	return x.op_contained_int_set(i)
-}
-
 // op_right_set_int is MEOS right_set_int.
 func (x *IntSet) op_right_set_int(i int) (bool, error) {
 	defer runtime.KeepAlive(x)
@@ -390,111 +375,6 @@ func (x *IntSet) Right(other any) (bool, error) {
 		return x.op_right_set_int(v)
 	}
 	return false, fmt.Errorf("Right of IntSet takes no %T", other)
-}
-
-// op_intersection_int_set is MEOS intersection_int_set.
-func (x *IntSet) op_intersection_int_set(i int) (*Set, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.IntersectionIntSet(i, functions.SetFromPointer(x.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return SetFromPointer(_r0.Pointer()), nil
-}
-
-// Rintersection is the operator rintersection of IntSet, MEOS intersection_int_set.
-func (x *IntSet) Rintersection(i int) (*Set, error) {
-	return x.op_intersection_int_set(i)
-}
-
-// op_left_int_set is MEOS left_int_set.
-func (x *IntSet) op_left_int_set(i int) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.LeftIntSet(i, functions.SetFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Rleft is the operator rleft of IntSet, MEOS left_int_set.
-func (x *IntSet) Rleft(i int) (bool, error) {
-	return x.op_left_int_set(i)
-}
-
-// op_minus_int_set is MEOS minus_int_set.
-func (x *IntSet) op_minus_int_set(i int) (*Set, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.MinusIntSet(i, functions.SetFromPointer(x.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return SetFromPointer(_r0.Pointer()), nil
-}
-
-// Rminus is the operator rminus of IntSet, MEOS minus_int_set.
-func (x *IntSet) Rminus(i int) (*Set, error) {
-	return x.op_minus_int_set(i)
-}
-
-// op_overleft_int_set is MEOS overleft_int_set.
-func (x *IntSet) op_overleft_int_set(i int) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.OverleftIntSet(i, functions.SetFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Roverleft is the operator roverleft of IntSet, MEOS overleft_int_set.
-func (x *IntSet) Roverleft(i int) (bool, error) {
-	return x.op_overleft_int_set(i)
-}
-
-// op_overright_int_set is MEOS overright_int_set.
-func (x *IntSet) op_overright_int_set(i int) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.OverrightIntSet(i, functions.SetFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Roverright is the operator roverright of IntSet, MEOS overright_int_set.
-func (x *IntSet) Roverright(i int) (bool, error) {
-	return x.op_overright_int_set(i)
-}
-
-// op_right_int_set is MEOS right_int_set.
-func (x *IntSet) op_right_int_set(i int) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.RightIntSet(i, functions.SetFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Rright is the operator rright of IntSet, MEOS right_int_set.
-func (x *IntSet) Rright(i int) (bool, error) {
-	return x.op_right_int_set(i)
-}
-
-// op_union_int_set is MEOS union_int_set.
-func (x *IntSet) op_union_int_set(i int) (*Set, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.UnionIntSet(i, functions.SetFromPointer(x.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return SetFromPointer(_r0.Pointer()), nil
-}
-
-// Runion is the operator runion of IntSet, MEOS union_int_set.
-func (x *IntSet) Runion(i int) (*Set, error) {
-	return x.op_union_int_set(i)
 }
 
 // op_union_set_int is MEOS union_set_int.

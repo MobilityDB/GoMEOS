@@ -40,8 +40,8 @@ func RaQuetPixtypeSize(pixtype string) (uint, error) {
 	return _r0, nil
 }
 
-// RaQuetFromWKB is MEOS raquet_from_wkb.
-func RaQuetFromWKB(wkb []byte) (*RaQuet, error) {
+// RaQuetFromBinary is MEOS raquet_from_wkb.
+func RaQuetFromBinary(wkb []byte) (*RaQuet, error) {
 	var _p_wkb unsafe.Pointer
 	if len(wkb) > 0 {
 		_p_wkb = unsafe.Pointer(&wkb[0])
@@ -62,8 +62,8 @@ func RaQuetFromHexWKB(hexwkb string) (*RaQuet, error) {
 	return RaQuetFromPointer(_r0), nil
 }
 
-// AsWKB is MEOS raquet_as_wkb.
-func (x *RaQuet) AsWKB(variant uint8) ([]byte, error) {
+// AsBinary is MEOS raquet_as_wkb.
+func (x *RaQuet) AsBinary(variant uint8) ([]byte, error) {
 	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.RaquetAsWKB(x.Pointer(), variant, unsafe.Pointer(&_size))

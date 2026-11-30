@@ -160,9 +160,9 @@ func DateSetFromHexWKB(hexwkb string) (*DateSet, error) {
 	return Cast[DateSet](r), nil
 }
 
-// DateSetFromWKB is the portable fromWKB of MEOS set_from_wkb.
-func DateSetFromWKB(wkb []byte) (*DateSet, error) {
-	r, err := SetFromWKB(wkb)
+// DateSetFromBinary is the portable fromBinary of MEOS set_from_wkb.
+func DateSetFromBinary(wkb []byte) (*DateSet, error) {
+	r, err := SetFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}
@@ -361,126 +361,6 @@ func (x *DateSet) op_overbefore_set_date(d int32) (bool, error) {
 // Overbefore is the operator overbefore of DateSet, MEOS overbefore_set_date.
 func (x *DateSet) Overbefore(d int32) (bool, error) {
 	return x.op_overbefore_set_date(d)
-}
-
-// op_after_date_set is MEOS after_date_set.
-func (x *DateSet) op_after_date_set(d int32) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.AfterDateSet(d, functions.SetFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Rafter is the operator rafter of DateSet, MEOS after_date_set.
-func (x *DateSet) Rafter(d int32) (bool, error) {
-	return x.op_after_date_set(d)
-}
-
-// op_before_date_set is MEOS before_date_set.
-func (x *DateSet) op_before_date_set(d int32) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.BeforeDateSet(d, functions.SetFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Rbefore is the operator rbefore of DateSet, MEOS before_date_set.
-func (x *DateSet) Rbefore(d int32) (bool, error) {
-	return x.op_before_date_set(d)
-}
-
-// op_contained_date_set is MEOS contained_date_set.
-func (x *DateSet) op_contained_date_set(d int32) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.ContainedDateSet(d, functions.SetFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Rcontained is the operator rcontained of DateSet, MEOS contained_date_set.
-func (x *DateSet) Rcontained(d int32) (bool, error) {
-	return x.op_contained_date_set(d)
-}
-
-// op_intersection_date_set is MEOS intersection_date_set.
-func (x *DateSet) op_intersection_date_set(d int32) (*Set, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.IntersectionDateSet(d, functions.SetFromPointer(x.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return SetFromPointer(_r0.Pointer()), nil
-}
-
-// Rintersection is the operator rintersection of DateSet, MEOS intersection_date_set.
-func (x *DateSet) Rintersection(d int32) (*Set, error) {
-	return x.op_intersection_date_set(d)
-}
-
-// op_minus_date_set is MEOS minus_date_set.
-func (x *DateSet) op_minus_date_set(d int32) (*Set, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.MinusDateSet(d, functions.SetFromPointer(x.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return SetFromPointer(_r0.Pointer()), nil
-}
-
-// Rminus is the operator rminus of DateSet, MEOS minus_date_set.
-func (x *DateSet) Rminus(d int32) (*Set, error) {
-	return x.op_minus_date_set(d)
-}
-
-// op_overafter_date_set is MEOS overafter_date_set.
-func (x *DateSet) op_overafter_date_set(d int32) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.OverafterDateSet(d, functions.SetFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Roverafter is the operator roverafter of DateSet, MEOS overafter_date_set.
-func (x *DateSet) Roverafter(d int32) (bool, error) {
-	return x.op_overafter_date_set(d)
-}
-
-// op_overbefore_date_set is MEOS overbefore_date_set.
-func (x *DateSet) op_overbefore_date_set(d int32) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.OverbeforeDateSet(d, functions.SetFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Roverbefore is the operator roverbefore of DateSet, MEOS overbefore_date_set.
-func (x *DateSet) Roverbefore(d int32) (bool, error) {
-	return x.op_overbefore_date_set(d)
-}
-
-// op_union_date_set is MEOS union_date_set.
-func (x *DateSet) op_union_date_set(d int32) (*Set, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.UnionDateSet(d, functions.SetFromPointer(x.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return SetFromPointer(_r0.Pointer()), nil
-}
-
-// Runion is the operator runion of DateSet, MEOS union_date_set.
-func (x *DateSet) Runion(d int32) (*Set, error) {
-	return x.op_union_date_set(d)
 }
 
 // op_union_set_date is MEOS union_set_date.

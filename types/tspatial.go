@@ -123,10 +123,10 @@ func (x *TSpatial) TransformPipeline(pipelinestr string, srid int32, is_forward 
 }
 
 // op_above_tspatial_stbox is MEOS above_tspatial_stbox.
-func (x *TSpatial) op_above_tspatial_stbox(box *STBox) (bool, error) {
+func (x *TSpatial) op_above_tspatial_stbox(bbox *STBox) (bool, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.AboveTspatialSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.AboveTspatialSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return false, _err
 	}
@@ -156,10 +156,10 @@ func (x *TSpatial) Above(other any) (bool, error) {
 }
 
 // op_adjacent_tspatial_stbox is MEOS adjacent_tspatial_stbox.
-func (x *TSpatial) op_adjacent_tspatial_stbox(box *STBox) (bool, error) {
+func (x *TSpatial) op_adjacent_tspatial_stbox(bbox *STBox) (bool, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.AdjacentTspatialSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.AdjacentTspatialSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return false, _err
 	}
@@ -191,10 +191,10 @@ func (x *TSpatial) Adjacent(other any) (bool, error) {
 }
 
 // op_after_tspatial_stbox is MEOS after_tspatial_stbox.
-func (x *TSpatial) op_after_tspatial_stbox(box *STBox) (bool, error) {
+func (x *TSpatial) op_after_tspatial_stbox(bbox *STBox) (bool, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.AfterTspatialSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.AfterTspatialSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return false, _err
 	}
@@ -226,10 +226,10 @@ func (x *TSpatial) After(other any) (bool, error) {
 }
 
 // op_back_tspatial_stbox is MEOS back_tspatial_stbox.
-func (x *TSpatial) op_back_tspatial_stbox(box *STBox) (bool, error) {
+func (x *TSpatial) op_back_tspatial_stbox(bbox *STBox) (bool, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.BackTspatialSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.BackTspatialSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return false, _err
 	}
@@ -259,10 +259,10 @@ func (x *TSpatial) Back(other any) (bool, error) {
 }
 
 // op_before_tspatial_stbox is MEOS before_tspatial_stbox.
-func (x *TSpatial) op_before_tspatial_stbox(box *STBox) (bool, error) {
+func (x *TSpatial) op_before_tspatial_stbox(bbox *STBox) (bool, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.BeforeTspatialSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.BeforeTspatialSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return false, _err
 	}
@@ -294,10 +294,10 @@ func (x *TSpatial) Before(other any) (bool, error) {
 }
 
 // op_below_tspatial_stbox is MEOS below_tspatial_stbox.
-func (x *TSpatial) op_below_tspatial_stbox(box *STBox) (bool, error) {
+func (x *TSpatial) op_below_tspatial_stbox(bbox *STBox) (bool, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.BelowTspatialSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.BelowTspatialSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return false, _err
 	}
@@ -327,10 +327,10 @@ func (x *TSpatial) Below(other any) (bool, error) {
 }
 
 // op_contained_tspatial_stbox is MEOS contained_tspatial_stbox.
-func (x *TSpatial) op_contained_tspatial_stbox(box *STBox) (bool, error) {
+func (x *TSpatial) op_contained_tspatial_stbox(bbox *STBox) (bool, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.ContainedTspatialSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.ContainedTspatialSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return false, _err
 	}
@@ -362,10 +362,10 @@ func (x *TSpatial) Contained(other any) (bool, error) {
 }
 
 // op_contains_tspatial_stbox is MEOS contains_tspatial_stbox.
-func (x *TSpatial) op_contains_tspatial_stbox(box *STBox) (bool, error) {
+func (x *TSpatial) op_contains_tspatial_stbox(bbox *STBox) (bool, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.ContainsTspatialSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.ContainsTspatialSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return false, _err
 	}
@@ -397,10 +397,10 @@ func (x *TSpatial) Contains(other any) (bool, error) {
 }
 
 // op_front_tspatial_stbox is MEOS front_tspatial_stbox.
-func (x *TSpatial) op_front_tspatial_stbox(box *STBox) (bool, error) {
+func (x *TSpatial) op_front_tspatial_stbox(bbox *STBox) (bool, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.FrontTspatialSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.FrontTspatialSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return false, _err
 	}
@@ -430,10 +430,10 @@ func (x *TSpatial) Front(other any) (bool, error) {
 }
 
 // op_left_tspatial_stbox is MEOS left_tspatial_stbox.
-func (x *TSpatial) op_left_tspatial_stbox(box *STBox) (bool, error) {
+func (x *TSpatial) op_left_tspatial_stbox(bbox *STBox) (bool, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.LeftTspatialSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.LeftTspatialSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return false, _err
 	}
@@ -463,10 +463,10 @@ func (x *TSpatial) Left(other any) (bool, error) {
 }
 
 // op_overabove_tspatial_stbox is MEOS overabove_tspatial_stbox.
-func (x *TSpatial) op_overabove_tspatial_stbox(box *STBox) (bool, error) {
+func (x *TSpatial) op_overabove_tspatial_stbox(bbox *STBox) (bool, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.OveraboveTspatialSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.OveraboveTspatialSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return false, _err
 	}
@@ -496,10 +496,10 @@ func (x *TSpatial) Overabove(other any) (bool, error) {
 }
 
 // op_overafter_tspatial_stbox is MEOS overafter_tspatial_stbox.
-func (x *TSpatial) op_overafter_tspatial_stbox(box *STBox) (bool, error) {
+func (x *TSpatial) op_overafter_tspatial_stbox(bbox *STBox) (bool, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.OverafterTspatialSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.OverafterTspatialSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return false, _err
 	}
@@ -531,10 +531,10 @@ func (x *TSpatial) Overafter(other any) (bool, error) {
 }
 
 // op_overback_tspatial_stbox is MEOS overback_tspatial_stbox.
-func (x *TSpatial) op_overback_tspatial_stbox(box *STBox) (bool, error) {
+func (x *TSpatial) op_overback_tspatial_stbox(bbox *STBox) (bool, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.OverbackTspatialSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.OverbackTspatialSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return false, _err
 	}
@@ -564,10 +564,10 @@ func (x *TSpatial) Overback(other any) (bool, error) {
 }
 
 // op_overbefore_tspatial_stbox is MEOS overbefore_tspatial_stbox.
-func (x *TSpatial) op_overbefore_tspatial_stbox(box *STBox) (bool, error) {
+func (x *TSpatial) op_overbefore_tspatial_stbox(bbox *STBox) (bool, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.OverbeforeTspatialSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.OverbeforeTspatialSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return false, _err
 	}
@@ -599,10 +599,10 @@ func (x *TSpatial) Overbefore(other any) (bool, error) {
 }
 
 // op_overbelow_tspatial_stbox is MEOS overbelow_tspatial_stbox.
-func (x *TSpatial) op_overbelow_tspatial_stbox(box *STBox) (bool, error) {
+func (x *TSpatial) op_overbelow_tspatial_stbox(bbox *STBox) (bool, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.OverbelowTspatialSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.OverbelowTspatialSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return false, _err
 	}
@@ -632,10 +632,10 @@ func (x *TSpatial) Overbelow(other any) (bool, error) {
 }
 
 // op_overfront_tspatial_stbox is MEOS overfront_tspatial_stbox.
-func (x *TSpatial) op_overfront_tspatial_stbox(box *STBox) (bool, error) {
+func (x *TSpatial) op_overfront_tspatial_stbox(bbox *STBox) (bool, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.OverfrontTspatialSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.OverfrontTspatialSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return false, _err
 	}
@@ -665,10 +665,10 @@ func (x *TSpatial) Overfront(other any) (bool, error) {
 }
 
 // op_overlaps_tspatial_stbox is MEOS overlaps_tspatial_stbox.
-func (x *TSpatial) op_overlaps_tspatial_stbox(box *STBox) (bool, error) {
+func (x *TSpatial) op_overlaps_tspatial_stbox(bbox *STBox) (bool, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.OverlapsTspatialSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.OverlapsTspatialSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return false, _err
 	}
@@ -700,10 +700,10 @@ func (x *TSpatial) Overlaps(other any) (bool, error) {
 }
 
 // op_overleft_tspatial_stbox is MEOS overleft_tspatial_stbox.
-func (x *TSpatial) op_overleft_tspatial_stbox(box *STBox) (bool, error) {
+func (x *TSpatial) op_overleft_tspatial_stbox(bbox *STBox) (bool, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.OverleftTspatialSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.OverleftTspatialSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return false, _err
 	}
@@ -733,10 +733,10 @@ func (x *TSpatial) Overleft(other any) (bool, error) {
 }
 
 // op_overright_tspatial_stbox is MEOS overright_tspatial_stbox.
-func (x *TSpatial) op_overright_tspatial_stbox(box *STBox) (bool, error) {
+func (x *TSpatial) op_overright_tspatial_stbox(bbox *STBox) (bool, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.OverrightTspatialSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.OverrightTspatialSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return false, _err
 	}
@@ -766,10 +766,10 @@ func (x *TSpatial) Overright(other any) (bool, error) {
 }
 
 // op_right_tspatial_stbox is MEOS right_tspatial_stbox.
-func (x *TSpatial) op_right_tspatial_stbox(box *STBox) (bool, error) {
+func (x *TSpatial) op_right_tspatial_stbox(bbox *STBox) (bool, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.RightTspatialSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.RightTspatialSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return false, _err
 	}
@@ -799,10 +799,10 @@ func (x *TSpatial) Right(other any) (bool, error) {
 }
 
 // op_same_tspatial_stbox is MEOS same_tspatial_stbox.
-func (x *TSpatial) op_same_tspatial_stbox(box *STBox) (bool, error) {
+func (x *TSpatial) op_same_tspatial_stbox(bbox *STBox) (bool, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.SameTspatialSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.SameTspatialSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return false, _err
 	}

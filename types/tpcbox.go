@@ -60,8 +60,8 @@ func (x *TPCBox) AsHexWKB(variant uint8) (string, error) {
 	return _r0, nil
 }
 
-// AsWKB is MEOS tpcbox_as_wkb.
-func (x *TPCBox) AsWKB(variant uint8) ([]byte, error) {
+// AsBinary is MEOS tpcbox_as_wkb.
+func (x *TPCBox) AsBinary(variant uint8) ([]byte, error) {
 	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.TpcboxAsWKB(functions.TPCBoxFromPointer(x.Pointer()), variant, unsafe.Pointer(&_size))
@@ -80,8 +80,8 @@ func TPCBoxFromHexWKB(hexwkb string) (*TPCBox, error) {
 	return TPCBoxFromPointer(_r0.Pointer()), nil
 }
 
-// TPCBoxFromWKB is MEOS tpcbox_from_wkb.
-func TPCBoxFromWKB(wkb []byte) (*TPCBox, error) {
+// TPCBoxFromBinary is MEOS tpcbox_from_wkb.
+func TPCBoxFromBinary(wkb []byte) (*TPCBox, error) {
 	var _p_wkb unsafe.Pointer
 	if len(wkb) > 0 {
 		_p_wkb = unsafe.Pointer(&wkb[0])
@@ -466,7 +466,7 @@ func TPCBoxFromTpointcloud(temp *Temporal) (*TPCBox, error) {
 
 // TPCBoxFromEWKB is the portable fromEWKB of MEOS tpcbox_from_wkb.
 func TPCBoxFromEWKB(wkb []byte) (*TPCBox, error) {
-	return TPCBoxFromWKB(wkb)
+	return TPCBoxFromBinary(wkb)
 }
 
 // TPCBoxFromEWKT is the portable fromEWKT of MEOS tpcbox_in.

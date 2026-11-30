@@ -92,8 +92,8 @@ func (x *Geo) AsText(precision int) (string, error) {
 	return _r0, nil
 }
 
-// AsWKB is MEOS geo_as_wkb.
-func (x *Geo) AsWKB(endian *string) ([]byte, error) {
+// AsBinary is MEOS geo_as_wkb.
+func (x *Geo) AsBinary(endian *string) ([]byte, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(endian)
 	var _size uint64
@@ -216,8 +216,8 @@ func (x *Geo) Perimeter(spheroid bool) (float64, error) {
 }
 
 // GeoTypename is MEOS geo_typename.
-func GeoTypename(type_ int) (string, error) {
-	_r0, _err := functions.GeoTypename(type_)
+func GeoTypename(geotype int) (string, error) {
+	_r0, _err := functions.GeoTypename(geotype)
 	if _err != nil {
 		return "", _err
 	}

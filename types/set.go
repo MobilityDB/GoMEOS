@@ -37,8 +37,8 @@ func (x *Set) AsHexWKB(variant uint8) (string, error) {
 	return _r0, nil
 }
 
-// AsWKB is MEOS set_as_wkb.
-func (x *Set) AsWKB(variant uint8) ([]byte, error) {
+// AsBinary is MEOS set_as_wkb.
+func (x *Set) AsBinary(variant uint8) ([]byte, error) {
 	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.SetAsWKB(functions.SetFromPointer(x.Pointer()), variant, unsafe.Pointer(&_size))
@@ -57,8 +57,8 @@ func SetFromHexWKB(hexwkb string) (*Set, error) {
 	return SetFromPointer(_r0.Pointer()), nil
 }
 
-// SetFromWKB is MEOS set_from_wkb.
-func SetFromWKB(wkb []byte) (*Set, error) {
+// SetFromBinary is MEOS set_from_wkb.
+func SetFromBinary(wkb []byte) (*Set, error) {
 	var _p_wkb unsafe.Pointer
 	if len(wkb) > 0 {
 		_p_wkb = unsafe.Pointer(&wkb[0])

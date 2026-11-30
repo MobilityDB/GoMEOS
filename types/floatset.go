@@ -190,9 +190,9 @@ func FloatSetFromHexWKB(hexwkb string) (*FloatSet, error) {
 	return Cast[FloatSet](r), nil
 }
 
-// FloatSetFromWKB is the portable fromWKB of MEOS set_from_wkb.
-func FloatSetFromWKB(wkb []byte) (*FloatSet, error) {
-	r, err := SetFromWKB(wkb)
+// FloatSetFromBinary is the portable fromBinary of MEOS set_from_wkb.
+func FloatSetFromBinary(wkb []byte) (*FloatSet, error) {
+	r, err := SetFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}
@@ -396,21 +396,6 @@ func (x *FloatSet) Overright(other any) (bool, error) {
 	return false, fmt.Errorf("Overright of FloatSet takes no %T", other)
 }
 
-// op_contained_float_set is MEOS contained_float_set.
-func (x *FloatSet) op_contained_float_set(d float64) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.ContainedFloatSet(d, functions.SetFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Rcontained is the operator rcontained of FloatSet, MEOS contained_float_set.
-func (x *FloatSet) Rcontained(d float64) (bool, error) {
-	return x.op_contained_float_set(d)
-}
-
 // op_right_set_float is MEOS right_set_float.
 func (x *FloatSet) op_right_set_float(d float64) (bool, error) {
 	defer runtime.KeepAlive(x)
@@ -430,111 +415,6 @@ func (x *FloatSet) Right(other any) (bool, error) {
 		return x.op_right_set_float(v)
 	}
 	return false, fmt.Errorf("Right of FloatSet takes no %T", other)
-}
-
-// op_intersection_float_set is MEOS intersection_float_set.
-func (x *FloatSet) op_intersection_float_set(d float64) (*Set, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.IntersectionFloatSet(d, functions.SetFromPointer(x.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return SetFromPointer(_r0.Pointer()), nil
-}
-
-// Rintersection is the operator rintersection of FloatSet, MEOS intersection_float_set.
-func (x *FloatSet) Rintersection(d float64) (*Set, error) {
-	return x.op_intersection_float_set(d)
-}
-
-// op_left_float_set is MEOS left_float_set.
-func (x *FloatSet) op_left_float_set(d float64) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.LeftFloatSet(d, functions.SetFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Rleft is the operator rleft of FloatSet, MEOS left_float_set.
-func (x *FloatSet) Rleft(d float64) (bool, error) {
-	return x.op_left_float_set(d)
-}
-
-// op_minus_float_set is MEOS minus_float_set.
-func (x *FloatSet) op_minus_float_set(d float64) (*Set, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.MinusFloatSet(d, functions.SetFromPointer(x.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return SetFromPointer(_r0.Pointer()), nil
-}
-
-// Rminus is the operator rminus of FloatSet, MEOS minus_float_set.
-func (x *FloatSet) Rminus(d float64) (*Set, error) {
-	return x.op_minus_float_set(d)
-}
-
-// op_overleft_float_set is MEOS overleft_float_set.
-func (x *FloatSet) op_overleft_float_set(d float64) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.OverleftFloatSet(d, functions.SetFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Roverleft is the operator roverleft of FloatSet, MEOS overleft_float_set.
-func (x *FloatSet) Roverleft(d float64) (bool, error) {
-	return x.op_overleft_float_set(d)
-}
-
-// op_overright_float_set is MEOS overright_float_set.
-func (x *FloatSet) op_overright_float_set(d float64) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.OverrightFloatSet(d, functions.SetFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Roverright is the operator roverright of FloatSet, MEOS overright_float_set.
-func (x *FloatSet) Roverright(d float64) (bool, error) {
-	return x.op_overright_float_set(d)
-}
-
-// op_right_float_set is MEOS right_float_set.
-func (x *FloatSet) op_right_float_set(d float64) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.RightFloatSet(d, functions.SetFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Rright is the operator rright of FloatSet, MEOS right_float_set.
-func (x *FloatSet) Rright(d float64) (bool, error) {
-	return x.op_right_float_set(d)
-}
-
-// op_union_float_set is MEOS union_float_set.
-func (x *FloatSet) op_union_float_set(d float64) (*Set, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.UnionFloatSet(d, functions.SetFromPointer(x.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return SetFromPointer(_r0.Pointer()), nil
-}
-
-// Runion is the operator runion of FloatSet, MEOS union_float_set.
-func (x *FloatSet) Runion(d float64) (*Set, error) {
-	return x.op_union_float_set(d)
 }
 
 // op_union_set_float is MEOS union_set_float.

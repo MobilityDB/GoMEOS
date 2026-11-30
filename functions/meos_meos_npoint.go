@@ -1274,9 +1274,9 @@ func TnpointAtNpointset(temp *Temporal, s *Set) (_r0 *Temporal, _err error) {
 }
 
 // TnpointAtSTBOX wraps MEOS C function tnpoint_at_stbox.
-func TnpointAtSTBOX(temp *Temporal, box *STBox, border_inc bool) (_r0 *Temporal, _err error) {
+func TnpointAtSTBOX(temp *Temporal, bbox *STBox, border_inc bool) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tnpoint_at_stbox(temp._inner, box._inner, C.bool(border_inc))
+	_cret := C.tnpoint_at_stbox(temp._inner, bbox._inner, C.bool(border_inc))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1314,9 +1314,9 @@ func TnpointMinusNpointset(temp *Temporal, s *Set) (_r0 *Temporal, _err error) {
 }
 
 // TnpointMinusSTBOX wraps MEOS C function tnpoint_minus_stbox.
-func TnpointMinusSTBOX(temp *Temporal, box *STBox, border_inc bool) (_r0 *Temporal, _err error) {
+func TnpointMinusSTBOX(temp *Temporal, bbox *STBox, border_inc bool) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tnpoint_minus_stbox(temp._inner, box._inner, C.bool(border_inc))
+	_cret := C.tnpoint_minus_stbox(temp._inner, bbox._inner, C.bool(border_inc))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1374,9 +1374,9 @@ func NadTnpointNpoint(temp *Temporal, np *Npoint) (_r0 float64, _err error) {
 }
 
 // NadTnpointSTBOX wraps MEOS C function nad_tnpoint_stbox.
-func NadTnpointSTBOX(temp *Temporal, box *STBox) (_r0 float64, _err error) {
+func NadTnpointSTBOX(temp *Temporal, bbox *STBox) (_r0 float64, _err error) {
 	C.meos_errno_reset()
-	_cret := C.nad_tnpoint_stbox(temp._inner, box._inner)
+	_cret := C.nad_tnpoint_stbox(temp._inner, bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1524,9 +1524,9 @@ func AlwaysNeTnpointTnpoint(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err err
 }
 
 // AlwaysOverlapsSTBOXTnpoint wraps MEOS C function always_overlaps_stbox_tnpoint.
-func AlwaysOverlapsSTBOXTnpoint(box *STBox, temp *Temporal) (_r0 int, _err error) {
+func AlwaysOverlapsSTBOXTnpoint(bbox *STBox, temp *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
-	_cret := C.always_overlaps_stbox_tnpoint(box._inner, temp._inner)
+	_cret := C.always_overlaps_stbox_tnpoint(bbox._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1534,9 +1534,9 @@ func AlwaysOverlapsSTBOXTnpoint(box *STBox, temp *Temporal) (_r0 int, _err error
 }
 
 // AlwaysOverlapsTnpointSTBOX wraps MEOS C function always_overlaps_tnpoint_stbox.
-func AlwaysOverlapsTnpointSTBOX(temp *Temporal, box *STBox) (_r0 int, _err error) {
+func AlwaysOverlapsTnpointSTBOX(temp *Temporal, bbox *STBox) (_r0 int, _err error) {
 	C.meos_errno_reset()
-	_cret := C.always_overlaps_tnpoint_stbox(temp._inner, box._inner)
+	_cret := C.always_overlaps_tnpoint_stbox(temp._inner, bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1614,9 +1614,9 @@ func EverNeTnpointTnpoint(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error
 }
 
 // EverOverlapsSTBOXTnpoint wraps MEOS C function ever_overlaps_stbox_tnpoint.
-func EverOverlapsSTBOXTnpoint(box *STBox, temp *Temporal) (_r0 int, _err error) {
+func EverOverlapsSTBOXTnpoint(bbox *STBox, temp *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
-	_cret := C.ever_overlaps_stbox_tnpoint(box._inner, temp._inner)
+	_cret := C.ever_overlaps_stbox_tnpoint(bbox._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1624,9 +1624,9 @@ func EverOverlapsSTBOXTnpoint(box *STBox, temp *Temporal) (_r0 int, _err error) 
 }
 
 // EverOverlapsTnpointSTBOX wraps MEOS C function ever_overlaps_tnpoint_stbox.
-func EverOverlapsTnpointSTBOX(temp *Temporal, box *STBox) (_r0 int, _err error) {
+func EverOverlapsTnpointSTBOX(temp *Temporal, bbox *STBox) (_r0 int, _err error) {
 	C.meos_errno_reset()
-	_cret := C.ever_overlaps_tnpoint_stbox(temp._inner, box._inner)
+	_cret := C.ever_overlaps_tnpoint_stbox(temp._inner, bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}

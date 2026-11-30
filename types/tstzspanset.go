@@ -221,9 +221,9 @@ func TsTzSpanSetFromHexWKB(hexwkb string) (*TsTzSpanSet, error) {
 	return Cast[TsTzSpanSet](r), nil
 }
 
-// TsTzSpanSetFromWKB is the portable fromWKB of MEOS spanset_from_wkb.
-func TsTzSpanSetFromWKB(wkb []byte) (*TsTzSpanSet, error) {
-	r, err := SpanSetFromWKB(wkb)
+// TsTzSpanSetFromBinary is the portable fromBinary of MEOS spanset_from_wkb.
+func TsTzSpanSetFromBinary(wkb []byte) (*TsTzSpanSet, error) {
+	r, err := SpanSetFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}
@@ -455,141 +455,6 @@ func (x *TsTzSpanSet) op_overbefore_spanset_timestamptz(t int64) (bool, error) {
 // Overbefore is the operator overbefore of TsTzSpanSet, MEOS overbefore_spanset_timestamptz.
 func (x *TsTzSpanSet) Overbefore(t int64) (bool, error) {
 	return x.op_overbefore_spanset_timestamptz(t)
-}
-
-// op_adjacent_timestamptz_spanset is MEOS adjacent_timestamptz_spanset.
-func (x *TsTzSpanSet) op_adjacent_timestamptz_spanset(t int64) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.AdjacentTimestamptzSpanset(t, functions.SpanSetFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Radjacent is the operator radjacent of TsTzSpanSet, MEOS adjacent_timestamptz_spanset.
-func (x *TsTzSpanSet) Radjacent(t int64) (bool, error) {
-	return x.op_adjacent_timestamptz_spanset(t)
-}
-
-// op_after_timestamptz_spanset is MEOS after_timestamptz_spanset.
-func (x *TsTzSpanSet) op_after_timestamptz_spanset(t int64) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.AfterTimestamptzSpanset(t, functions.SpanSetFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Rafter is the operator rafter of TsTzSpanSet, MEOS after_timestamptz_spanset.
-func (x *TsTzSpanSet) Rafter(t int64) (bool, error) {
-	return x.op_after_timestamptz_spanset(t)
-}
-
-// op_before_timestamptz_spanset is MEOS before_timestamptz_spanset.
-func (x *TsTzSpanSet) op_before_timestamptz_spanset(t int64) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.BeforeTimestamptzSpanset(t, functions.SpanSetFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Rbefore is the operator rbefore of TsTzSpanSet, MEOS before_timestamptz_spanset.
-func (x *TsTzSpanSet) Rbefore(t int64) (bool, error) {
-	return x.op_before_timestamptz_spanset(t)
-}
-
-// op_contained_timestamptz_spanset is MEOS contained_timestamptz_spanset.
-func (x *TsTzSpanSet) op_contained_timestamptz_spanset(t int64) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.ContainedTimestamptzSpanset(t, functions.SpanSetFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Rcontained is the operator rcontained of TsTzSpanSet, MEOS contained_timestamptz_spanset.
-func (x *TsTzSpanSet) Rcontained(t int64) (bool, error) {
-	return x.op_contained_timestamptz_spanset(t)
-}
-
-// op_intersection_timestamptz_spanset is MEOS intersection_timestamptz_spanset.
-func (x *TsTzSpanSet) op_intersection_timestamptz_spanset(t int64) (*SpanSet, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.IntersectionTimestamptzSpanset(t, functions.SpanSetFromPointer(x.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return SpanSetFromPointer(_r0.Pointer()), nil
-}
-
-// Rintersection is the operator rintersection of TsTzSpanSet, MEOS intersection_timestamptz_spanset.
-func (x *TsTzSpanSet) Rintersection(t int64) (*SpanSet, error) {
-	return x.op_intersection_timestamptz_spanset(t)
-}
-
-// op_minus_timestamptz_spanset is MEOS minus_timestamptz_spanset.
-func (x *TsTzSpanSet) op_minus_timestamptz_spanset(t int64) (*SpanSet, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.MinusTimestamptzSpanset(t, functions.SpanSetFromPointer(x.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return SpanSetFromPointer(_r0.Pointer()), nil
-}
-
-// Rminus is the operator rminus of TsTzSpanSet, MEOS minus_timestamptz_spanset.
-func (x *TsTzSpanSet) Rminus(t int64) (*SpanSet, error) {
-	return x.op_minus_timestamptz_spanset(t)
-}
-
-// op_overafter_timestamptz_spanset is MEOS overafter_timestamptz_spanset.
-func (x *TsTzSpanSet) op_overafter_timestamptz_spanset(t int64) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.OverafterTimestamptzSpanset(t, functions.SpanSetFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Roverafter is the operator roverafter of TsTzSpanSet, MEOS overafter_timestamptz_spanset.
-func (x *TsTzSpanSet) Roverafter(t int64) (bool, error) {
-	return x.op_overafter_timestamptz_spanset(t)
-}
-
-// op_overbefore_timestamptz_spanset is MEOS overbefore_timestamptz_spanset.
-func (x *TsTzSpanSet) op_overbefore_timestamptz_spanset(t int64) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.OverbeforeTimestamptzSpanset(t, functions.SpanSetFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Roverbefore is the operator roverbefore of TsTzSpanSet, MEOS overbefore_timestamptz_spanset.
-func (x *TsTzSpanSet) Roverbefore(t int64) (bool, error) {
-	return x.op_overbefore_timestamptz_spanset(t)
-}
-
-// op_union_timestamptz_spanset is MEOS union_timestamptz_spanset.
-func (x *TsTzSpanSet) op_union_timestamptz_spanset(t int64) (*SpanSet, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.UnionTimestamptzSpanset(t, functions.SpanSetFromPointer(x.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return SpanSetFromPointer(_r0.Pointer()), nil
-}
-
-// Runion is the operator runion of TsTzSpanSet, MEOS union_timestamptz_spanset.
-func (x *TsTzSpanSet) Runion(t int64) (*SpanSet, error) {
-	return x.op_union_timestamptz_spanset(t)
 }
 
 // op_union_spanset_timestamptz is MEOS union_spanset_timestamptz.

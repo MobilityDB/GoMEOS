@@ -40,6 +40,70 @@ func TPointFromBaseTemp(gs *Geo, temp *Temporal) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
+// TPointMake is MEOS tpointinst_make.
+func TPointMake(gs *Geo, t int64) (*Temporal, error) {
+	defer runtime.KeepAlive(gs)
+	_r0, _err := functions.TpointinstMake(functions.GeomFromPointer(gs.Pointer()), t)
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// TPointFromBaseTstzset is MEOS tpointseq_from_base_tstzset.
+func TPointFromBaseTstzset(gs *Geo, s *Set) (*Temporal, error) {
+	defer runtime.KeepAlive(gs)
+	defer runtime.KeepAlive(s)
+	_r0, _err := functions.TpointseqFromBaseTstzset(functions.GeomFromPointer(gs.Pointer()), functions.SetFromPointer(s.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// TPointFromBaseTstzspan is MEOS tpointseq_from_base_tstzspan.
+func TPointFromBaseTstzspan(gs *Geo, s *Span, interp string) (*Temporal, error) {
+	defer runtime.KeepAlive(gs)
+	defer runtime.KeepAlive(s)
+	_e_interp, _err := functions.InterptypeFromString(interp)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TpointseqFromBaseTstzspan(functions.GeomFromPointer(gs.Pointer()), functions.SpanFromPointer(s.Pointer()), _e_interp)
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// TPointMakeCoords is MEOS tpointseq_make_coords.
+func TPointMakeCoords(xcoords unsafe.Pointer, ycoords unsafe.Pointer, zcoords unsafe.Pointer, times unsafe.Pointer, count int, srid int32, geodetic bool, lower_inc bool, upper_inc bool, interp string, normalize bool) (*Temporal, error) {
+	_e_interp, _err := functions.InterptypeFromString(interp)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TpointseqMakeCoords(xcoords, ycoords, zcoords, times, count, srid, geodetic, lower_inc, upper_inc, _e_interp, normalize)
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// TPointFromBaseTstzspanset is MEOS tpointseqset_from_base_tstzspanset.
+func TPointFromBaseTstzspanset(gs *Geo, ss *SpanSet, interp string) (*Temporal, error) {
+	defer runtime.KeepAlive(gs)
+	defer runtime.KeepAlive(ss)
+	_e_interp, _err := functions.InterptypeFromString(interp)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TpointseqsetFromBaseTstzspanset(functions.GeomFromPointer(gs.Pointer()), functions.SpanSetFromPointer(ss.Pointer()), _e_interp)
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
 // AsMVTGeom is MEOS tpoint_as_mvtgeom.
 func (x *TPoint) AsMVTGeom(bounds *STBox, extent int32, buffer int32, clip_geom bool, timesarr unsafe.Pointer, count unsafe.Pointer) (*Geo, error) {
 	defer runtime.KeepAlive(x)

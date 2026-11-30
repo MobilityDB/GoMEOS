@@ -230,9 +230,9 @@ func FloatSpanFromHexWKB(hexwkb string) (*FloatSpan, error) {
 	return Cast[FloatSpan](r), nil
 }
 
-// FloatSpanFromWKB is the portable fromWKB of MEOS span_from_wkb.
-func FloatSpanFromWKB(wkb []byte) (*FloatSpan, error) {
-	r, err := SpanFromWKB(wkb)
+// FloatSpanFromBinary is the portable fromBinary of MEOS span_from_wkb.
+func FloatSpanFromBinary(wkb []byte) (*FloatSpan, error) {
+	r, err := SpanFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}
@@ -257,6 +257,16 @@ func FloatSpanOverright(d float64, s *Span) (bool, error) {
 		return false, _err
 	}
 	return _r0, nil
+}
+
+// FloatSpanMinus is MEOS minus_float_span.
+func FloatSpanMinus(d float64, s *Span) (*SpanSet, error) {
+	defer runtime.KeepAlive(s)
+	_r0, _err := functions.MinusFloatSpan(d, functions.SpanFromPointer(s.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return SpanSetFromPointer(_r0.Pointer()), nil
 }
 
 // op_adjacent_span_float is MEOS adjacent_span_float.
@@ -399,10 +409,10 @@ func (x *FloatSpan) Minus(other any) (*SpanSet, error) {
 }
 
 // op_nad_floatspan_tbox is MEOS nad_floatspan_tbox.
-func (x *FloatSpan) op_nad_floatspan_tbox(box *TBox) (float64, error) {
+func (x *FloatSpan) op_nad_floatspan_tbox(bbox *TBox) (float64, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.NadFloatspanTBOX(functions.SpanFromPointer(x.Pointer()), functions.TBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.NadFloatspanTBOX(functions.SpanFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return 0, _err
 	}
@@ -410,8 +420,8 @@ func (x *FloatSpan) op_nad_floatspan_tbox(box *TBox) (float64, error) {
 }
 
 // Nad is the operator nad of FloatSpan, MEOS nad_floatspan_tbox.
-func (x *FloatSpan) Nad(box *TBox) (float64, error) {
-	return x.op_nad_floatspan_tbox(box)
+func (x *FloatSpan) Nad(bbox *TBox) (float64, error) {
+	return x.op_nad_floatspan_tbox(bbox)
 }
 
 // op_overleft_span_float is MEOS overleft_span_float.
@@ -460,36 +470,6 @@ func (x *FloatSpan) Overright(other any) (bool, error) {
 	return false, fmt.Errorf("Overright of FloatSpan takes no %T", other)
 }
 
-// op_adjacent_float_span is MEOS adjacent_float_span.
-func (x *FloatSpan) op_adjacent_float_span(d float64) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.AdjacentFloatSpan(d, functions.SpanFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Radjacent is the operator radjacent of FloatSpan, MEOS adjacent_float_span.
-func (x *FloatSpan) Radjacent(d float64) (bool, error) {
-	return x.op_adjacent_float_span(d)
-}
-
-// op_contained_float_span is MEOS contained_float_span.
-func (x *FloatSpan) op_contained_float_span(d float64) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.ContainedFloatSpan(d, functions.SpanFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Rcontained is the operator rcontained of FloatSpan, MEOS contained_float_span.
-func (x *FloatSpan) Rcontained(d float64) (bool, error) {
-	return x.op_contained_float_span(d)
-}
-
 // op_right_span_float is MEOS right_span_float.
 func (x *FloatSpan) op_right_span_float(d float64) (bool, error) {
 	defer runtime.KeepAlive(x)
@@ -511,111 +491,6 @@ func (x *FloatSpan) Right(other any) (bool, error) {
 		return x.op_right_span_float(v)
 	}
 	return false, fmt.Errorf("Right of FloatSpan takes no %T", other)
-}
-
-// op_intersection_float_span is MEOS intersection_float_span.
-func (x *FloatSpan) op_intersection_float_span(d float64) (*Span, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.IntersectionFloatSpan(d, functions.SpanFromPointer(x.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return SpanFromPointer(_r0.Pointer()), nil
-}
-
-// Rintersection is the operator rintersection of FloatSpan, MEOS intersection_float_span.
-func (x *FloatSpan) Rintersection(d float64) (*Span, error) {
-	return x.op_intersection_float_span(d)
-}
-
-// op_left_float_span is MEOS left_float_span.
-func (x *FloatSpan) op_left_float_span(d float64) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.LeftFloatSpan(d, functions.SpanFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Rleft is the operator rleft of FloatSpan, MEOS left_float_span.
-func (x *FloatSpan) Rleft(d float64) (bool, error) {
-	return x.op_left_float_span(d)
-}
-
-// op_minus_float_span is MEOS minus_float_span.
-func (x *FloatSpan) op_minus_float_span(d float64) (*SpanSet, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.MinusFloatSpan(d, functions.SpanFromPointer(x.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return SpanSetFromPointer(_r0.Pointer()), nil
-}
-
-// Rminus is the operator rminus of FloatSpan, MEOS minus_float_span.
-func (x *FloatSpan) Rminus(d float64) (*SpanSet, error) {
-	return x.op_minus_float_span(d)
-}
-
-// op_overleft_float_span is MEOS overleft_float_span.
-func (x *FloatSpan) op_overleft_float_span(d float64) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.OverleftFloatSpan(d, functions.SpanFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Roverleft is the operator roverleft of FloatSpan, MEOS overleft_float_span.
-func (x *FloatSpan) Roverleft(d float64) (bool, error) {
-	return x.op_overleft_float_span(d)
-}
-
-// op_overright_float_span is MEOS overright_float_span.
-func (x *FloatSpan) op_overright_float_span(d float64) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.OverrightFloatSpan(d, functions.SpanFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Roverright is the operator roverright of FloatSpan, MEOS overright_float_span.
-func (x *FloatSpan) Roverright(d float64) (bool, error) {
-	return x.op_overright_float_span(d)
-}
-
-// op_right_float_span is MEOS right_float_span.
-func (x *FloatSpan) op_right_float_span(d float64) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.RightFloatSpan(d, functions.SpanFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Rright is the operator rright of FloatSpan, MEOS right_float_span.
-func (x *FloatSpan) Rright(d float64) (bool, error) {
-	return x.op_right_float_span(d)
-}
-
-// op_union_float_span is MEOS union_float_span.
-func (x *FloatSpan) op_union_float_span(d float64) (*SpanSet, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.UnionFloatSpan(d, functions.SpanFromPointer(x.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return SpanSetFromPointer(_r0.Pointer()), nil
-}
-
-// Runion is the operator runion of FloatSpan, MEOS union_float_span.
-func (x *FloatSpan) Runion(d float64) (*SpanSet, error) {
-	return x.op_union_float_span(d)
 }
 
 // op_union_span_float is MEOS union_span_float.

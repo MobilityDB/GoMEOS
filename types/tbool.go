@@ -190,9 +190,9 @@ func TBoolFromHexWKB(hexwkb string) (*TBool, error) {
 	return Cast[TBool](r), nil
 }
 
-// TBoolFromWKB is the portable fromWKB of MEOS temporal_from_wkb.
-func TBoolFromWKB(wkb []byte) (*TBool, error) {
-	r, err := TemporalFromWKB(wkb)
+// TBoolFromBinary is the portable fromBinary of MEOS temporal_from_wkb.
+func TBoolFromBinary(wkb []byte) (*TBool, error) {
+	r, err := TemporalFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}
@@ -206,46 +206,6 @@ func (x *TBool) String() string {
 		return "%!s(MEOS error: " + err.Error() + ")"
 	}
 	return s
-}
-
-// TBoolAlwaysEq is MEOS always_eq_bool_tbool.
-func TBoolAlwaysEq(b bool, temp *Temporal) (int, error) {
-	defer runtime.KeepAlive(temp)
-	_r0, _err := functions.AlwaysEqBoolTbool(b, functions.TemporalFromPointer(temp.Pointer()))
-	if _err != nil {
-		return 0, _err
-	}
-	return _r0, nil
-}
-
-// TBoolAlwaysNe is MEOS always_ne_bool_tbool.
-func TBoolAlwaysNe(b bool, temp *Temporal) (int, error) {
-	defer runtime.KeepAlive(temp)
-	_r0, _err := functions.AlwaysNeBoolTbool(b, functions.TemporalFromPointer(temp.Pointer()))
-	if _err != nil {
-		return 0, _err
-	}
-	return _r0, nil
-}
-
-// TBoolEverEq is MEOS ever_eq_bool_tbool.
-func TBoolEverEq(b bool, temp *Temporal) (int, error) {
-	defer runtime.KeepAlive(temp)
-	_r0, _err := functions.EverEqBoolTbool(b, functions.TemporalFromPointer(temp.Pointer()))
-	if _err != nil {
-		return 0, _err
-	}
-	return _r0, nil
-}
-
-// TBoolEverNe is MEOS ever_ne_bool_tbool.
-func TBoolEverNe(b bool, temp *Temporal) (int, error) {
-	defer runtime.KeepAlive(temp)
-	_r0, _err := functions.EverNeBoolTbool(b, functions.TemporalFromPointer(temp.Pointer()))
-	if _err != nil {
-		return 0, _err
-	}
-	return _r0, nil
 }
 
 // op_always_eq_tbool_bool is MEOS always_eq_tbool_bool.
@@ -330,126 +290,6 @@ func (x *TBool) EverNe(other any) (int, error) {
 		return x.op_ever_ne_tbool_bool(v)
 	}
 	return 0, fmt.Errorf("EverNe of TBool takes no %T", other)
-}
-
-// op_always_eq_bool_tbool is MEOS always_eq_bool_tbool.
-func (x *TBool) op_always_eq_bool_tbool(b bool) (int, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.AlwaysEqBoolTbool(b, functions.TemporalFromPointer(x.Pointer()))
-	if _err != nil {
-		return 0, _err
-	}
-	return _r0, nil
-}
-
-// RalwaysEq is the operator ralwaysEq of TBool, MEOS always_eq_bool_tbool.
-func (x *TBool) RalwaysEq(b bool) (int, error) {
-	return x.op_always_eq_bool_tbool(b)
-}
-
-// op_always_ne_bool_tbool is MEOS always_ne_bool_tbool.
-func (x *TBool) op_always_ne_bool_tbool(b bool) (int, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.AlwaysNeBoolTbool(b, functions.TemporalFromPointer(x.Pointer()))
-	if _err != nil {
-		return 0, _err
-	}
-	return _r0, nil
-}
-
-// RalwaysNe is the operator ralwaysNe of TBool, MEOS always_ne_bool_tbool.
-func (x *TBool) RalwaysNe(b bool) (int, error) {
-	return x.op_always_ne_bool_tbool(b)
-}
-
-// op_ever_eq_bool_tbool is MEOS ever_eq_bool_tbool.
-func (x *TBool) op_ever_eq_bool_tbool(b bool) (int, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.EverEqBoolTbool(b, functions.TemporalFromPointer(x.Pointer()))
-	if _err != nil {
-		return 0, _err
-	}
-	return _r0, nil
-}
-
-// ReverEq is the operator reverEq of TBool, MEOS ever_eq_bool_tbool.
-func (x *TBool) ReverEq(b bool) (int, error) {
-	return x.op_ever_eq_bool_tbool(b)
-}
-
-// op_ever_ne_bool_tbool is MEOS ever_ne_bool_tbool.
-func (x *TBool) op_ever_ne_bool_tbool(b bool) (int, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.EverNeBoolTbool(b, functions.TemporalFromPointer(x.Pointer()))
-	if _err != nil {
-		return 0, _err
-	}
-	return _r0, nil
-}
-
-// ReverNe is the operator reverNe of TBool, MEOS ever_ne_bool_tbool.
-func (x *TBool) ReverNe(b bool) (int, error) {
-	return x.op_ever_ne_bool_tbool(b)
-}
-
-// op_tand_bool_tbool is MEOS tand_bool_tbool.
-func (x *TBool) op_tand_bool_tbool(b bool) (*Temporal, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.TandBoolTbool(b, functions.TemporalFromPointer(x.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return TemporalFromPointer(_r0.Pointer()), nil
-}
-
-// Rtand is the operator rtand of TBool, MEOS tand_bool_tbool.
-func (x *TBool) Rtand(b bool) (*Temporal, error) {
-	return x.op_tand_bool_tbool(b)
-}
-
-// op_teq_bool_tbool is MEOS teq_bool_tbool.
-func (x *TBool) op_teq_bool_tbool(b bool) (*Temporal, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.TeqBoolTbool(b, functions.TemporalFromPointer(x.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return TemporalFromPointer(_r0.Pointer()), nil
-}
-
-// Rteq is the operator rteq of TBool, MEOS teq_bool_tbool.
-func (x *TBool) Rteq(b bool) (*Temporal, error) {
-	return x.op_teq_bool_tbool(b)
-}
-
-// op_tne_bool_tbool is MEOS tne_bool_tbool.
-func (x *TBool) op_tne_bool_tbool(b bool) (*Temporal, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.TneBoolTbool(b, functions.TemporalFromPointer(x.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return TemporalFromPointer(_r0.Pointer()), nil
-}
-
-// Rtne is the operator rtne of TBool, MEOS tne_bool_tbool.
-func (x *TBool) Rtne(b bool) (*Temporal, error) {
-	return x.op_tne_bool_tbool(b)
-}
-
-// op_tor_bool_tbool is MEOS tor_bool_tbool.
-func (x *TBool) op_tor_bool_tbool(b bool) (*Temporal, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.TorBoolTbool(b, functions.TemporalFromPointer(x.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return TemporalFromPointer(_r0.Pointer()), nil
-}
-
-// Rtor is the operator rtor of TBool, MEOS tor_bool_tbool.
-func (x *TBool) Rtor(b bool) (*Temporal, error) {
-	return x.op_tor_bool_tbool(b)
 }
 
 // op_tand_tbool_bool is MEOS tand_tbool_bool.

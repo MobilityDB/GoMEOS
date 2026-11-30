@@ -488,10 +488,30 @@ func EverEqS2cellsetTs2cell(cells *Set, temp *Temporal) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
+// AlwaysEqS2cellsetTs2cell wraps MEOS C function always_eq_s2cellset_ts2cell.
+func AlwaysEqS2cellsetTs2cell(cells *Set, temp *Temporal) (_r0 int, _err error) {
+	C.meos_errno_reset()
+	_cret := C.always_eq_s2cellset_ts2cell(cells._inner, temp._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return int(_cret), nil
+}
+
 // EverEqTs2cellS2cellset wraps MEOS C function ever_eq_ts2cell_s2cellset.
 func EverEqTs2cellS2cellset(temp *Temporal, cells *Set) (_r0 int, _err error) {
 	C.meos_errno_reset()
 	_cret := C.ever_eq_ts2cell_s2cellset(temp._inner, cells._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return int(_cret), nil
+}
+
+// AlwaysEqTs2cellS2cellset wraps MEOS C function always_eq_ts2cell_s2cellset.
+func AlwaysEqTs2cellS2cellset(temp *Temporal, cells *Set) (_r0 int, _err error) {
+	C.meos_errno_reset()
+	_cret := C.always_eq_ts2cell_s2cellset(temp._inner, cells._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}

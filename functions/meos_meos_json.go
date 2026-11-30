@@ -1796,9 +1796,9 @@ func ContainsTjsonbTjsonb(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _err
 }
 
 // NullhandletypeName wraps MEOS C function nullhandletype_name.
-func NullhandletypeName(type_ NullHandleType) (_r0 string, _err error) {
+func NullhandletypeName(handletype NullHandleType) (_r0 string, _err error) {
 	C.meos_errno_reset()
-	_cret := C.nullhandletype_name(C.nullHandleType(type_))
+	_cret := C.nullhandletype_name(C.nullHandleType(handletype))
 	if _err = meosError(); _err != nil {
 		return
 	}

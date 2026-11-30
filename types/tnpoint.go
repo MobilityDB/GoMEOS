@@ -286,10 +286,10 @@ func (x *TNPoint) AtNpointset(s *Set) (*Temporal, error) {
 }
 
 // AtStbox is MEOS tnpoint_at_stbox.
-func (x *TNPoint) AtStbox(box *STBox, border_inc bool) (*Temporal, error) {
+func (x *TNPoint) AtStbox(bbox *STBox, border_inc bool) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.TnpointAtSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()), border_inc)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.TnpointAtSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()), border_inc)
 	if _err != nil {
 		return nil, _err
 	}
@@ -330,10 +330,10 @@ func (x *TNPoint) MinusNpointset(s *Set) (*Temporal, error) {
 }
 
 // MinusStbox is MEOS tnpoint_minus_stbox.
-func (x *TNPoint) MinusStbox(box *STBox, border_inc bool) (*Temporal, error) {
+func (x *TNPoint) MinusStbox(bbox *STBox, border_inc bool) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.TnpointMinusSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()), border_inc)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.TnpointMinusSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()), border_inc)
 	if _err != nil {
 		return nil, _err
 	}
@@ -342,7 +342,7 @@ func (x *TNPoint) MinusStbox(box *STBox, border_inc bool) (*Temporal, error) {
 
 // TNPointFromEWKB is the portable fromEWKB of MEOS temporal_from_wkb.
 func TNPointFromEWKB(wkb []byte) (*TNPoint, error) {
-	r, err := TemporalFromWKB(wkb)
+	r, err := TemporalFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}
@@ -372,9 +372,9 @@ func TNPointFromHexWKB(hexwkb string) (*TNPoint, error) {
 	return Cast[TNPoint](r), nil
 }
 
-// TNPointFromWKB is the portable fromWKB of MEOS temporal_from_wkb.
-func TNPointFromWKB(wkb []byte) (*TNPoint, error) {
-	r, err := TemporalFromWKB(wkb)
+// TNPointFromBinary is the portable fromBinary of MEOS temporal_from_wkb.
+func TNPointFromBinary(wkb []byte) (*TNPoint, error) {
+	r, err := TemporalFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}
@@ -457,10 +457,10 @@ func (x *TNPoint) AlwaysNe(other any) (int, error) {
 }
 
 // op_always_overlaps_tnpoint_stbox is MEOS always_overlaps_tnpoint_stbox.
-func (x *TNPoint) op_always_overlaps_tnpoint_stbox(box *STBox) (int, error) {
+func (x *TNPoint) op_always_overlaps_tnpoint_stbox(bbox *STBox) (int, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.AlwaysOverlapsTnpointSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.AlwaysOverlapsTnpointSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return 0, _err
 	}
@@ -647,10 +647,10 @@ func (x *TNPoint) EverNe(other any) (int, error) {
 }
 
 // op_ever_overlaps_tnpoint_stbox is MEOS ever_overlaps_tnpoint_stbox.
-func (x *TNPoint) op_ever_overlaps_tnpoint_stbox(box *STBox) (int, error) {
+func (x *TNPoint) op_ever_overlaps_tnpoint_stbox(bbox *STBox) (int, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.EverOverlapsTnpointSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.EverOverlapsTnpointSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return 0, _err
 	}
@@ -702,10 +702,10 @@ func (x *TNPoint) op_nad_tnpoint_npoint(np *NPoint) (float64, error) {
 }
 
 // op_nad_tnpoint_stbox is MEOS nad_tnpoint_stbox.
-func (x *TNPoint) op_nad_tnpoint_stbox(box *STBox) (float64, error) {
+func (x *TNPoint) op_nad_tnpoint_stbox(bbox *STBox) (float64, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.NadTnpointSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.NadTnpointSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return 0, _err
 	}
@@ -815,36 +815,6 @@ func (x *TNPoint) OverlapsRid(other any) (bool, error) {
 		return x.op_overlaps_rid_tnpoint_tnpoint(v)
 	}
 	return false, fmt.Errorf("OverlapsRid of TNPoint takes no %T", other)
-}
-
-// op_contained_rid_bigint_tnpoint is MEOS contained_rid_bigint_tnpoint.
-func (x *TNPoint) op_contained_rid_bigint_tnpoint(rid int64) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.ContainedRidBigintTnpoint(rid, functions.TemporalFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// RcontainedRid is the operator rcontainedRid of TNPoint, MEOS contained_rid_bigint_tnpoint.
-func (x *TNPoint) RcontainedRid(rid int64) (bool, error) {
-	return x.op_contained_rid_bigint_tnpoint(rid)
-}
-
-// op_same_rid_bigint_tnpoint is MEOS same_rid_bigint_tnpoint.
-func (x *TNPoint) op_same_rid_bigint_tnpoint(rid int64) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.SameRidBigintTnpoint(rid, functions.TemporalFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// RsameRid is the operator rsameRid of TNPoint, MEOS same_rid_bigint_tnpoint.
-func (x *TNPoint) RsameRid(rid int64) (bool, error) {
-	return x.op_same_rid_bigint_tnpoint(rid)
 }
 
 // op_same_rid_tnpoint_bigint is MEOS same_rid_tnpoint_bigint.

@@ -689,9 +689,9 @@ func TrgeometryMinusGeom(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
 }
 
 // TrgeometryAtSTBOX wraps MEOS C function trgeometry_at_stbox.
-func TrgeometryAtSTBOX(temp *Temporal, box *STBox, border_inc bool) (_r0 *Temporal, _err error) {
+func TrgeometryAtSTBOX(temp *Temporal, bbox *STBox, border_inc bool) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
-	_cret := C.trgeometry_at_stbox(temp._inner, box._inner, C.bool(border_inc))
+	_cret := C.trgeometry_at_stbox(temp._inner, bbox._inner, C.bool(border_inc))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -699,9 +699,9 @@ func TrgeometryAtSTBOX(temp *Temporal, box *STBox, border_inc bool) (_r0 *Tempor
 }
 
 // TrgeometryMinusSTBOX wraps MEOS C function trgeometry_minus_stbox.
-func TrgeometryMinusSTBOX(temp *Temporal, box *STBox, border_inc bool) (_r0 *Temporal, _err error) {
+func TrgeometryMinusSTBOX(temp *Temporal, bbox *STBox, border_inc bool) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
-	_cret := C.trgeometry_minus_stbox(temp._inner, box._inner, C.bool(border_inc))
+	_cret := C.trgeometry_minus_stbox(temp._inner, bbox._inner, C.bool(border_inc))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -759,9 +759,9 @@ func TdistanceTrgeometryTrgeometry(temp1 *Temporal, temp2 *Temporal) (_r0 *Tempo
 }
 
 // NadSTBOXTrgeometry wraps MEOS C function nad_stbox_trgeometry.
-func NadSTBOXTrgeometry(box *STBox, temp *Temporal) (_r0 float64, _err error) {
+func NadSTBOXTrgeometry(bbox *STBox, temp *Temporal) (_r0 float64, _err error) {
 	C.meos_errno_reset()
-	_cret := C.nad_stbox_trgeometry(box._inner, temp._inner)
+	_cret := C.nad_stbox_trgeometry(bbox._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -779,9 +779,9 @@ func NadTrgeometryGeo(temp *Temporal, gs *Geom) (_r0 float64, _err error) {
 }
 
 // NadTrgeometrySTBOX wraps MEOS C function nad_trgeometry_stbox.
-func NadTrgeometrySTBOX(temp *Temporal, box *STBox) (_r0 float64, _err error) {
+func NadTrgeometrySTBOX(temp *Temporal, bbox *STBox) (_r0 float64, _err error) {
 	C.meos_errno_reset()
-	_cret := C.nad_trgeometry_stbox(temp._inner, box._inner)
+	_cret := C.nad_trgeometry_stbox(temp._inner, bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1019,9 +1019,9 @@ func AlwaysNeTrgeometryTrgeometry(temp1 *Temporal, temp2 *Temporal) (_r0 int, _e
 }
 
 // AlwaysOverlapsSTBOXTrgeometry wraps MEOS C function always_overlaps_stbox_trgeometry.
-func AlwaysOverlapsSTBOXTrgeometry(box *STBox, temp *Temporal) (_r0 int, _err error) {
+func AlwaysOverlapsSTBOXTrgeometry(bbox *STBox, temp *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
-	_cret := C.always_overlaps_stbox_trgeometry(box._inner, temp._inner)
+	_cret := C.always_overlaps_stbox_trgeometry(bbox._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1029,9 +1029,9 @@ func AlwaysOverlapsSTBOXTrgeometry(box *STBox, temp *Temporal) (_r0 int, _err er
 }
 
 // AlwaysOverlapsTrgeometrySTBOX wraps MEOS C function always_overlaps_trgeometry_stbox.
-func AlwaysOverlapsTrgeometrySTBOX(temp *Temporal, box *STBox) (_r0 int, _err error) {
+func AlwaysOverlapsTrgeometrySTBOX(temp *Temporal, bbox *STBox) (_r0 int, _err error) {
 	C.meos_errno_reset()
-	_cret := C.always_overlaps_trgeometry_stbox(temp._inner, box._inner)
+	_cret := C.always_overlaps_trgeometry_stbox(temp._inner, bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1099,9 +1099,9 @@ func EverNeTrgeometryTrgeometry(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err
 }
 
 // EverOverlapsSTBOXTrgeometry wraps MEOS C function ever_overlaps_stbox_trgeometry.
-func EverOverlapsSTBOXTrgeometry(box *STBox, temp *Temporal) (_r0 int, _err error) {
+func EverOverlapsSTBOXTrgeometry(bbox *STBox, temp *Temporal) (_r0 int, _err error) {
 	C.meos_errno_reset()
-	_cret := C.ever_overlaps_stbox_trgeometry(box._inner, temp._inner)
+	_cret := C.ever_overlaps_stbox_trgeometry(bbox._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1109,9 +1109,9 @@ func EverOverlapsSTBOXTrgeometry(box *STBox, temp *Temporal) (_r0 int, _err erro
 }
 
 // EverOverlapsTrgeometrySTBOX wraps MEOS C function ever_overlaps_trgeometry_stbox.
-func EverOverlapsTrgeometrySTBOX(temp *Temporal, box *STBox) (_r0 int, _err error) {
+func EverOverlapsTrgeometrySTBOX(temp *Temporal, bbox *STBox) (_r0 int, _err error) {
 	C.meos_errno_reset()
-	_cret := C.ever_overlaps_trgeometry_stbox(temp._inner, box._inner)
+	_cret := C.ever_overlaps_trgeometry_stbox(temp._inner, bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}

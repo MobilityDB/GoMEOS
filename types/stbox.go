@@ -70,8 +70,8 @@ func (x *STBox) AsText(maxdd int) (string, error) {
 	return _r0, nil
 }
 
-// AsWKB is MEOS stbox_as_wkb.
-func (x *STBox) AsWKB(variant uint8) ([]byte, error) {
+// AsBinary is MEOS stbox_as_wkb.
+func (x *STBox) AsBinary(variant uint8) ([]byte, error) {
 	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.STBOXAsWKB(functions.STBoxFromPointer(x.Pointer()), variant, unsafe.Pointer(&_size))
@@ -90,8 +90,8 @@ func STBoxFromHexWKB(hexwkb string) (*STBox, error) {
 	return STBoxFromPointer(_r0.Pointer()), nil
 }
 
-// STBoxFromWKB is MEOS stbox_from_wkb.
-func STBoxFromWKB(wkb []byte) (*STBox, error) {
+// STBoxFromBinary is MEOS stbox_from_wkb.
+func STBoxFromBinary(wkb []byte) (*STBox, error) {
 	var _p_wkb unsafe.Pointer
 	if len(wkb) > 0 {
 		_p_wkb = unsafe.Pointer(&wkb[0])
@@ -751,9 +751,9 @@ func STBoxFromTimestamptz(t int64) (*STBox, error) {
 }
 
 // STBoxFromBox3d is MEOS box3d_to_stbox.
-func STBoxFromBox3d(box *functions.Box3D) (*STBox, error) {
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.Box3dToSTBOX(box)
+func STBoxFromBox3d(bbox *functions.Box3D) (*STBox, error) {
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.Box3dToSTBOX(bbox)
 	if _err != nil {
 		return nil, _err
 	}
@@ -761,9 +761,9 @@ func STBoxFromBox3d(box *functions.Box3D) (*STBox, error) {
 }
 
 // STBoxFromGbox is MEOS gbox_to_stbox.
-func STBoxFromGbox(box *functions.GBox) (*STBox, error) {
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.GboxToSTBOX(box)
+func STBoxFromGbox(bbox *functions.GBox) (*STBox, error) {
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.GboxToSTBOX(bbox)
 	if _err != nil {
 		return nil, _err
 	}
@@ -772,7 +772,7 @@ func STBoxFromGbox(box *functions.GBox) (*STBox, error) {
 
 // STBoxFromEWKB is the portable fromEWKB of MEOS stbox_from_wkb.
 func STBoxFromEWKB(wkb []byte) (*STBox, error) {
-	return STBoxFromWKB(wkb)
+	return STBoxFromBinary(wkb)
 }
 
 // STBoxFromEWKT is the portable fromEWKT of MEOS stbox_in.

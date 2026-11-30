@@ -128,9 +128,9 @@ func (x *RTree) Height() (int, error) {
 }
 
 // Insert is MEOS rtree_insert.
-func (x *RTree) Insert(box unsafe.Pointer, id int64) (bool, error) {
+func (x *RTree) Insert(bbox unsafe.Pointer, id int64) (bool, error) {
 	defer runtime.KeepAlive(x)
-	_r0, _err := functions.RtreeInsert(functions.RTreeFromPointer(x.Pointer()), box, id)
+	_r0, _err := functions.RtreeInsert(functions.RTreeFromPointer(x.Pointer()), bbox, id)
 	if _err != nil {
 		return false, _err
 	}

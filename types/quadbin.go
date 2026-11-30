@@ -22,8 +22,8 @@ func (x Quadbin) AsHexWKB(variant uint8) (string, error) {
 	return _r0, nil
 }
 
-// AsWKB is MEOS quadbin_as_wkb.
-func (x Quadbin) AsWKB(variant uint8) ([]byte, error) {
+// AsBinary is MEOS quadbin_as_wkb.
+func (x Quadbin) AsBinary(variant uint8) ([]byte, error) {
 	var _size uint64
 	_r0, _err := functions.QuadbinAsWKB(functions.Quadbin(x), variant, unsafe.Pointer(&_size))
 	if _err != nil {
@@ -41,8 +41,8 @@ func QuadbinFromHexWKB(hexwkb string) (Quadbin, error) {
 	return Quadbin(_r0), nil
 }
 
-// QuadbinFromWKB is MEOS quadbin_from_wkb.
-func QuadbinFromWKB(wkb []byte) (Quadbin, error) {
+// QuadbinFromBinary is MEOS quadbin_from_wkb.
+func QuadbinFromBinary(wkb []byte) (Quadbin, error) {
 	var _p_wkb unsafe.Pointer
 	if len(wkb) > 0 {
 		_p_wkb = unsafe.Pointer(&wkb[0])

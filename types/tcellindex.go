@@ -90,10 +90,10 @@ func (x *TCellIndex) CellArea() (*Temporal, error) {
 }
 
 // AtStbox is MEOS tcellindex_at_stbox.
-func (x *TCellIndex) AtStbox(box *STBox, border_inc bool) (*Temporal, error) {
+func (x *TCellIndex) AtStbox(bbox *STBox, border_inc bool) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.TcellindexAtSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()), border_inc)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.TcellindexAtSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()), border_inc)
 	if _err != nil {
 		return nil, _err
 	}
@@ -101,10 +101,10 @@ func (x *TCellIndex) AtStbox(box *STBox, border_inc bool) (*Temporal, error) {
 }
 
 // MinusStbox is MEOS tcellindex_minus_stbox.
-func (x *TCellIndex) MinusStbox(box *STBox, border_inc bool) (*Temporal, error) {
+func (x *TCellIndex) MinusStbox(bbox *STBox, border_inc bool) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.TcellindexMinusSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()), border_inc)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.TcellindexMinusSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()), border_inc)
 	if _err != nil {
 		return nil, _err
 	}

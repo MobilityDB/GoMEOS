@@ -69,8 +69,8 @@ func (x *PoseChain) AsEWKT(maxdd int) (string, error) {
 	return _r0, nil
 }
 
-// AsWKB is MEOS posechain_as_wkb.
-func (x *PoseChain) AsWKB(variant uint8) ([]byte, error) {
+// AsBinary is MEOS posechain_as_wkb.
+func (x *PoseChain) AsBinary(variant uint8) ([]byte, error) {
 	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.PosechainAsWKB(x.Pointer(), variant, unsafe.Pointer(&_size))
@@ -100,8 +100,8 @@ func (x *PoseChain) AsHexWKB(variant uint8) (string, error) {
 	return _r0, nil
 }
 
-// PoseChainFromWKB is MEOS posechain_from_wkb.
-func PoseChainFromWKB(wkb []byte) (*PoseChain, error) {
+// PoseChainFromBinary is MEOS posechain_from_wkb.
+func PoseChainFromBinary(wkb []byte) (*PoseChain, error) {
 	var _p_wkb unsafe.Pointer
 	if len(wkb) > 0 {
 		_p_wkb = unsafe.Pointer(&wkb[0])
@@ -457,7 +457,7 @@ func (x *PoseChain) ToSet() (*Set, error) {
 
 // PoseChainFromEWKB is the portable fromEWKB of MEOS posechain_from_wkb.
 func PoseChainFromEWKB(wkb []byte) (*PoseChain, error) {
-	return PoseChainFromWKB(wkb)
+	return PoseChainFromBinary(wkb)
 }
 
 // PoseChainFromEWKT is the portable fromEWKT of MEOS posechain_in.
@@ -550,10 +550,10 @@ func (x *PoseChain) op_distance_posechain_posechain(pc2 *PoseChain) (float64, er
 }
 
 // op_distance_posechain_stbox is MEOS distance_posechain_stbox.
-func (x *PoseChain) op_distance_posechain_stbox(box *STBox) (float64, error) {
+func (x *PoseChain) op_distance_posechain_stbox(bbox *STBox) (float64, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.DistancePosechainSTBOX(x.Pointer(), functions.STBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.DistancePosechainSTBOX(x.Pointer(), functions.STBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return 0, _err
 	}

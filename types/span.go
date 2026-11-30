@@ -39,8 +39,8 @@ func (x *Span) AsHexWKB(variant uint8) (string, error) {
 	return _r0, nil
 }
 
-// AsWKB is MEOS span_as_wkb.
-func (x *Span) AsWKB(variant uint8) ([]byte, error) {
+// AsBinary is MEOS span_as_wkb.
+func (x *Span) AsBinary(variant uint8) ([]byte, error) {
 	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.SpanAsWKB(functions.SpanFromPointer(x.Pointer()), variant, unsafe.Pointer(&_size))
@@ -59,8 +59,8 @@ func SpanFromHexWKB(hexwkb string) (*Span, error) {
 	return SpanFromPointer(_r0.Pointer()), nil
 }
 
-// SpanFromWKB is MEOS span_from_wkb.
-func SpanFromWKB(wkb []byte) (*Span, error) {
+// SpanFromBinary is MEOS span_from_wkb.
+func SpanFromBinary(wkb []byte) (*Span, error) {
 	var _p_wkb unsafe.Pointer
 	if len(wkb) > 0 {
 		_p_wkb = unsafe.Pointer(&wkb[0])

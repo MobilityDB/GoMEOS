@@ -107,7 +107,7 @@ func (x *PCPointSet) Values() ([]*PCPoint, error) {
 
 // PCPointSetFromEWKB is the portable fromEWKB of MEOS set_from_wkb.
 func PCPointSetFromEWKB(wkb []byte) (*PCPointSet, error) {
-	r, err := SetFromWKB(wkb)
+	r, err := SetFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}
@@ -137,9 +137,9 @@ func PCPointSetFromHexWKB(hexwkb string) (*PCPointSet, error) {
 	return Cast[PCPointSet](r), nil
 }
 
-// PCPointSetFromWKB is the portable fromWKB of MEOS set_from_wkb.
-func PCPointSetFromWKB(wkb []byte) (*PCPointSet, error) {
-	r, err := SetFromWKB(wkb)
+// PCPointSetFromBinary is the portable fromBinary of MEOS set_from_wkb.
+func PCPointSetFromBinary(wkb []byte) (*PCPointSet, error) {
+	r, err := SetFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}

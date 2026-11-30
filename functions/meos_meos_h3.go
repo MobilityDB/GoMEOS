@@ -1259,10 +1259,30 @@ func EverEqH3indexsetTh3index(cells *Set, th3idx *Temporal) (_r0 int, _err error
 	return int(_cret), nil
 }
 
+// AlwaysEqH3indexsetTh3index wraps MEOS C function always_eq_h3indexset_th3index.
+func AlwaysEqH3indexsetTh3index(cells *Set, th3idx *Temporal) (_r0 int, _err error) {
+	C.meos_errno_reset()
+	_cret := C.always_eq_h3indexset_th3index(cells._inner, th3idx._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return int(_cret), nil
+}
+
 // EverEqTh3indexH3indexset wraps MEOS C function ever_eq_th3index_h3indexset.
 func EverEqTh3indexH3indexset(th3idx *Temporal, cells *Set) (_r0 int, _err error) {
 	C.meos_errno_reset()
 	_cret := C.ever_eq_th3index_h3indexset(th3idx._inner, cells._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return int(_cret), nil
+}
+
+// AlwaysEqTh3indexH3indexset wraps MEOS C function always_eq_th3index_h3indexset.
+func AlwaysEqTh3indexH3indexset(th3idx *Temporal, cells *Set) (_r0 int, _err error) {
+	C.meos_errno_reset()
+	_cret := C.always_eq_th3index_h3indexset(th3idx._inner, cells._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}

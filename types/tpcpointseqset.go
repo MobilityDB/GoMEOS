@@ -28,10 +28,14 @@ func TPCPointSeqSetFromPointer(p unsafe.Pointer) *TPCPointSeqSet {
 }
 
 // TPCPointSeqSetFromBaseTstzspanset is MEOS tpcpointseqset_from_base_tstzspanset.
-func TPCPointSeqSetFromBaseTstzspanset(pt *PCPoint, ss *SpanSet) (*Temporal, error) {
+func TPCPointSeqSetFromBaseTstzspanset(pt *PCPoint, ss *SpanSet, interp string) (*Temporal, error) {
 	defer runtime.KeepAlive(pt)
 	defer runtime.KeepAlive(ss)
-	_r0, _err := functions.TpcpointseqsetFromBaseTstzspanset(functions.PcpointFromPointer(pt.Pointer()), functions.SpanSetFromPointer(ss.Pointer()))
+	_e_interp, _err := functions.InterptypeFromString(interp)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TpcpointseqsetFromBaseTstzspanset(functions.PcpointFromPointer(pt.Pointer()), functions.SpanSetFromPointer(ss.Pointer()), _e_interp)
 	if _err != nil {
 		return nil, _err
 	}

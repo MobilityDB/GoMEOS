@@ -134,7 +134,7 @@ func (x *QuadbinSet) Values() ([]uint64, error) {
 
 // QuadbinSetFromEWKB is the portable fromEWKB of MEOS set_from_wkb.
 func QuadbinSetFromEWKB(wkb []byte) (*QuadbinSet, error) {
-	r, err := SetFromWKB(wkb)
+	r, err := SetFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}
@@ -164,9 +164,9 @@ func QuadbinSetFromHexWKB(hexwkb string) (*QuadbinSet, error) {
 	return Cast[QuadbinSet](r), nil
 }
 
-// QuadbinSetFromWKB is the portable fromWKB of MEOS set_from_wkb.
-func QuadbinSetFromWKB(wkb []byte) (*QuadbinSet, error) {
-	r, err := SetFromWKB(wkb)
+// QuadbinSetFromBinary is the portable fromBinary of MEOS set_from_wkb.
+func QuadbinSetFromBinary(wkb []byte) (*QuadbinSet, error) {
+	r, err := SetFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}
@@ -190,6 +190,22 @@ func QuadbinSetMinus(cell Quadbin, s *Set) (*Set, error) {
 		return nil, _err
 	}
 	return SetFromPointer(_r0.Pointer()), nil
+}
+
+// op_always_eq_quadbinset_tquadbin is MEOS always_eq_quadbinset_tquadbin.
+func (x *QuadbinSet) op_always_eq_quadbinset_tquadbin(tqb *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(tqb)
+	_r0, _err := functions.AlwaysEqQuadbinsetTquadbin(functions.SetFromPointer(x.Pointer()), functions.TemporalFromPointer(tqb.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// AlwaysEq is the operator alwaysEq of QuadbinSet, MEOS always_eq_quadbinset_tquadbin.
+func (x *QuadbinSet) AlwaysEq(tqb *Temporal) (int, error) {
+	return x.op_always_eq_quadbinset_tquadbin(tqb)
 }
 
 // op_contains_set_quadbin is MEOS contains_set_quadbin.
@@ -269,66 +285,6 @@ func (x *QuadbinSet) Minus(other any) (*Set, error) {
 		return x.op_minus_set_quadbin(v)
 	}
 	return nil, fmt.Errorf("Minus of QuadbinSet takes no %T", other)
-}
-
-// op_contained_quadbin_set is MEOS contained_quadbin_set.
-func (x *QuadbinSet) op_contained_quadbin_set(cell Quadbin) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.ContainedQuadbinSet(functions.Quadbin(cell), functions.SetFromPointer(x.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Rcontained is the operator rcontained of QuadbinSet, MEOS contained_quadbin_set.
-func (x *QuadbinSet) Rcontained(cell Quadbin) (bool, error) {
-	return x.op_contained_quadbin_set(cell)
-}
-
-// op_intersection_quadbin_set is MEOS intersection_quadbin_set.
-func (x *QuadbinSet) op_intersection_quadbin_set(cell Quadbin) (*Set, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.IntersectionQuadbinSet(functions.Quadbin(cell), functions.SetFromPointer(x.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return SetFromPointer(_r0.Pointer()), nil
-}
-
-// Rintersection is the operator rintersection of QuadbinSet, MEOS intersection_quadbin_set.
-func (x *QuadbinSet) Rintersection(cell Quadbin) (*Set, error) {
-	return x.op_intersection_quadbin_set(cell)
-}
-
-// op_minus_quadbin_set is MEOS minus_quadbin_set.
-func (x *QuadbinSet) op_minus_quadbin_set(cell Quadbin) (*Set, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.MinusQuadbinSet(functions.Quadbin(cell), functions.SetFromPointer(x.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return SetFromPointer(_r0.Pointer()), nil
-}
-
-// Rminus is the operator rminus of QuadbinSet, MEOS minus_quadbin_set.
-func (x *QuadbinSet) Rminus(cell Quadbin) (*Set, error) {
-	return x.op_minus_quadbin_set(cell)
-}
-
-// op_union_quadbin_set is MEOS union_quadbin_set.
-func (x *QuadbinSet) op_union_quadbin_set(cell Quadbin) (*Set, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.UnionQuadbinSet(functions.Quadbin(cell), functions.SetFromPointer(x.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return SetFromPointer(_r0.Pointer()), nil
-}
-
-// Runion is the operator runion of QuadbinSet, MEOS union_quadbin_set.
-func (x *QuadbinSet) Runion(cell Quadbin) (*Set, error) {
-	return x.op_union_quadbin_set(cell)
 }
 
 // op_union_set_quadbin is MEOS union_set_quadbin.

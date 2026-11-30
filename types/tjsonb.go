@@ -694,9 +694,9 @@ func TJsonbFromHexWKB(hexwkb string) (*TJsonb, error) {
 	return Cast[TJsonb](r), nil
 }
 
-// TJsonbFromWKB is the portable fromWKB of MEOS temporal_from_wkb.
-func TJsonbFromWKB(wkb []byte) (*TJsonb, error) {
-	r, err := TemporalFromWKB(wkb)
+// TJsonbFromBinary is the portable fromBinary of MEOS temporal_from_wkb.
+func TJsonbFromBinary(wkb []byte) (*TJsonb, error) {
+	r, err := TemporalFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}

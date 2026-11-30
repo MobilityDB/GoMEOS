@@ -29,8 +29,8 @@ func RasterFromPointer(p unsafe.Pointer) *Raster {
 	return v
 }
 
-// RasterFromWKB is MEOS raster_from_wkb.
-func RasterFromWKB(wkb []byte) (*Raster, error) {
+// RasterFromBinary is MEOS raster_from_wkb.
+func RasterFromBinary(wkb []byte) (*Raster, error) {
 	var _p_wkb unsafe.Pointer
 	if len(wkb) > 0 {
 		_p_wkb = unsafe.Pointer(&wkb[0])
@@ -154,8 +154,8 @@ func RasterFromHexWKB(hexwkb string) (*Raster, error) {
 	return RasterFromPointer(_r0), nil
 }
 
-// AsWKB is MEOS raster_as_wkb.
-func (x *Raster) AsWKB(variant uint8) ([]byte, error) {
+// AsBinary is MEOS raster_as_wkb.
+func (x *Raster) AsBinary(variant uint8) ([]byte, error) {
 	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.RasterAsWKB(x.Pointer(), variant, unsafe.Pointer(&_size))
@@ -1231,66 +1231,6 @@ func (x *Raster) Mul(other any) (*Raster, error) {
 		return x.op_mul_raster_float(v)
 	}
 	return nil, fmt.Errorf("Mul of Raster takes no %T", other)
-}
-
-// op_add_float_raster is MEOS add_float_raster.
-func (x *Raster) op_add_float_raster(d float64) (*Raster, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.AddFloatRaster(d, x.Pointer())
-	if _err != nil {
-		return nil, _err
-	}
-	return RasterFromPointer(_r0), nil
-}
-
-// RAdd is the operator rAdd of Raster, MEOS add_float_raster.
-func (x *Raster) RAdd(d float64) (*Raster, error) {
-	return x.op_add_float_raster(d)
-}
-
-// op_div_float_raster is MEOS div_float_raster.
-func (x *Raster) op_div_float_raster(d float64) (*Raster, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.DivFloatRaster(d, x.Pointer())
-	if _err != nil {
-		return nil, _err
-	}
-	return RasterFromPointer(_r0), nil
-}
-
-// RDiv is the operator rDiv of Raster, MEOS div_float_raster.
-func (x *Raster) RDiv(d float64) (*Raster, error) {
-	return x.op_div_float_raster(d)
-}
-
-// op_mul_float_raster is MEOS mul_float_raster.
-func (x *Raster) op_mul_float_raster(d float64) (*Raster, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.MulFloatRaster(d, x.Pointer())
-	if _err != nil {
-		return nil, _err
-	}
-	return RasterFromPointer(_r0), nil
-}
-
-// RMul is the operator rMul of Raster, MEOS mul_float_raster.
-func (x *Raster) RMul(d float64) (*Raster, error) {
-	return x.op_mul_float_raster(d)
-}
-
-// op_sub_float_raster is MEOS sub_float_raster.
-func (x *Raster) op_sub_float_raster(d float64) (*Raster, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.SubFloatRaster(d, x.Pointer())
-	if _err != nil {
-		return nil, _err
-	}
-	return RasterFromPointer(_r0), nil
-}
-
-// RSub is the operator rSub of Raster, MEOS sub_float_raster.
-func (x *Raster) RSub(d float64) (*Raster, error) {
-	return x.op_sub_float_raster(d)
 }
 
 // op_sub_raster_float is MEOS sub_raster_float.

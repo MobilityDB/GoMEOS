@@ -112,8 +112,8 @@ func (x H3Index) HashExtended(seed uint64) (uint64, error) {
 	return _r0, nil
 }
 
-// H3IndexFromWKB is MEOS h3index_from_wkb.
-func H3IndexFromWKB(wkb []byte) (H3Index, error) {
+// H3IndexFromBinary is MEOS h3index_from_wkb.
+func H3IndexFromBinary(wkb []byte) (H3Index, error) {
 	var _p_wkb unsafe.Pointer
 	if len(wkb) > 0 {
 		_p_wkb = unsafe.Pointer(&wkb[0])
@@ -134,8 +134,8 @@ func H3IndexFromHexWKB(hexwkb string) (H3Index, error) {
 	return H3Index(_r0), nil
 }
 
-// AsWKB is MEOS h3index_as_wkb.
-func (x H3Index) AsWKB(variant uint8) ([]byte, error) {
+// AsBinary is MEOS h3index_as_wkb.
+func (x H3Index) AsBinary(variant uint8) ([]byte, error) {
 	var _size uint64
 	_r0, _err := functions.H3indexAsWKB(functions.H3Index(x), variant, unsafe.Pointer(&_size))
 	if _err != nil {

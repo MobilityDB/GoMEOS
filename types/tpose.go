@@ -433,10 +433,10 @@ func (x *TPose) AtGeom(gs *Geo) (*Temporal, error) {
 }
 
 // AtStbox is MEOS tpose_at_stbox.
-func (x *TPose) AtStbox(box *STBox, border_inc bool) (*Temporal, error) {
+func (x *TPose) AtStbox(bbox *STBox, border_inc bool) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.TposeAtSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()), border_inc)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.TposeAtSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()), border_inc)
 	if _err != nil {
 		return nil, _err
 	}
@@ -488,10 +488,10 @@ func (x *TPose) MinusPose(pose *Pose) (*Temporal, error) {
 }
 
 // MinusStbox is MEOS tpose_minus_stbox.
-func (x *TPose) MinusStbox(box *STBox, border_inc bool) (*Temporal, error) {
+func (x *TPose) MinusStbox(bbox *STBox, border_inc bool) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.TposeMinusSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()), border_inc)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.TposeMinusSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()), border_inc)
 	if _err != nil {
 		return nil, _err
 	}
@@ -500,7 +500,7 @@ func (x *TPose) MinusStbox(box *STBox, border_inc bool) (*Temporal, error) {
 
 // TPoseFromEWKB is the portable fromEWKB of MEOS temporal_from_wkb.
 func TPoseFromEWKB(wkb []byte) (*TPose, error) {
-	r, err := TemporalFromWKB(wkb)
+	r, err := TemporalFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}
@@ -530,9 +530,9 @@ func TPoseFromHexWKB(hexwkb string) (*TPose, error) {
 	return Cast[TPose](r), nil
 }
 
-// TPoseFromWKB is the portable fromWKB of MEOS temporal_from_wkb.
-func TPoseFromWKB(wkb []byte) (*TPose, error) {
-	r, err := TemporalFromWKB(wkb)
+// TPoseFromBinary is the portable fromBinary of MEOS temporal_from_wkb.
+func TPoseFromBinary(wkb []byte) (*TPose, error) {
+	r, err := TemporalFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}
@@ -615,10 +615,10 @@ func (x *TPose) AlwaysNe(other any) (int, error) {
 }
 
 // op_always_overlaps_tpose_stbox is MEOS always_overlaps_tpose_stbox.
-func (x *TPose) op_always_overlaps_tpose_stbox(box *STBox) (int, error) {
+func (x *TPose) op_always_overlaps_tpose_stbox(bbox *STBox) (int, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.AlwaysOverlapsTposeSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.AlwaysOverlapsTposeSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return 0, _err
 	}
@@ -714,10 +714,10 @@ func (x *TPose) EverNe(other any) (int, error) {
 }
 
 // op_ever_overlaps_tpose_stbox is MEOS ever_overlaps_tpose_stbox.
-func (x *TPose) op_ever_overlaps_tpose_stbox(box *STBox) (int, error) {
+func (x *TPose) op_ever_overlaps_tpose_stbox(bbox *STBox) (int, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.EverOverlapsTposeSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.EverOverlapsTposeSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return 0, _err
 	}
@@ -769,10 +769,10 @@ func (x *TPose) op_nad_tpose_pose(pose *Pose) (float64, error) {
 }
 
 // op_nad_tpose_stbox is MEOS nad_tpose_stbox.
-func (x *TPose) op_nad_tpose_stbox(box *STBox) (float64, error) {
+func (x *TPose) op_nad_tpose_stbox(bbox *STBox) (float64, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(box)
-	_r0, _err := functions.NadTposeSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(box.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.NadTposeSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
 		return 0, _err
 	}
