@@ -34,7 +34,11 @@ func SPNNCursorOpen(sptree *SPTree, query unsafe.Pointer) (*SPNNCursor, error) {
 	if _err != nil {
 		return nil, _err
 	}
-	return SPNNCursorFromPointer(_r0), nil
+	_res := SPNNCursorFromPointer(_r0)
+	if _res != nil {
+		keepAlive(_res, sptree)
+	}
+	return _res, nil
 }
 
 // Next is MEOS sptree_nn_cursor_next.

@@ -34,7 +34,11 @@ func RTreeNNCursorOpen(rtree *RTree, query unsafe.Pointer) (*RTreeNNCursor, erro
 	if _err != nil {
 		return nil, _err
 	}
-	return RTreeNNCursorFromPointer(_r0), nil
+	_res := RTreeNNCursorFromPointer(_r0)
+	if _res != nil {
+		keepAlive(_res, rtree)
+	}
+	return _res, nil
 }
 
 // Next is MEOS rtree_nn_cursor_next.

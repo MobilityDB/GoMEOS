@@ -597,7 +597,9 @@ func (x *Temporal) AppendTinstant(inst *Temporal, interp string, maxdist float64
 	if _err != nil {
 		return nil, _err
 	}
-	return TemporalFromPointer(_r0.Pointer()), nil
+	_res := TemporalFromPointer(_r0.Pointer())
+	giveUp(x)
+	return _res, nil
 }
 
 // AppendTsequence is MEOS temporal_append_tsequence.
@@ -608,7 +610,9 @@ func (x *Temporal) AppendTsequence(seq *Temporal) (*Temporal, error) {
 	if _err != nil {
 		return nil, _err
 	}
-	return TemporalFromPointer(_r0.Pointer()), nil
+	_res := TemporalFromPointer(_r0.Pointer())
+	giveUp(x)
+	return _res, nil
 }
 
 // DeleteTimestamptz is MEOS temporal_delete_timestamptz.
