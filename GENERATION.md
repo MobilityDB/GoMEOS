@@ -44,16 +44,27 @@ This document states the rule every MobilityDB binding follows, as MobilityDB's
 ## Who releases a value
 
 MEOS allocates every value it answers, and the Go collector cannot see that memory, so the object
-layer owns it. `XFromPointer` makes a new owner of the pointer it is given, which then releases it
-once no value refers to it, through the release the class states in the object model (`rtree_free`
-for an `RTree`, `rtree_nn_cursor_close` for a cursor, `meos_array_destroy` for a `MeosArray`) or
-the C allocator's `free` (`functions.Free`) otherwise. `Free()` releases it at once; each method
-keeps the values it hands MEOS alive until MEOS returns (`runtime.KeepAlive`). A value read as
-another class shares its owner through `Cast[T](v)`, never a second `FromPointer` of the same
-pointer, which would release it twice. A member that lets MEOS free a value it is handed stays in
-the flat layer (the `*_free` functions), and the flag that lets MEOS consume a value
-(`temporal_append_tinstant`'s `expand`) is bound to the value the SQL function binds it to
-(`shape.boundArgs`).
+layer owns it. `XFromPointer` makes a new owner of the pointer it is given, which releases it once no
+value refers to it, and `Free()` releases it at once; each method keeps the values it hands MEOS
+alive until MEOS returns (`runtime.KeepAlive`). A value read as another class shares its owner
+through `Cast[T](v)`, never a second `FromPointer` of the same pointer, which would release it twice.
+
+What the owner does is read from the catalog (MEOS-API's `parser/ownership.py`), as every binding
+reads it:
+
+- `release`: the releaser every function answering one value of a class's C type states. `free`
+  releases with `functions.Free`; a named releaser (`rtree_free`, `sptree_free`, `skiplist_free`, a
+  cursor's `close`) is the class's release. A class the catalog states no release of (`MeosArray`,
+  `Pcschema`, `Raster`) is left unreleased.
+- `params[].ownership` `freed` or `replaced`: the call frees the argument or its answer replaces it
+  (`temporal_append_tinstant`'s `temp`), so after the call its owner gives it up (`giveUp`) and its
+  `Pointer()` answers nil. A member taking the values of an array argument stays in the flat layer.
+- `params[].ownership` `borrowed`: the answer reads the argument until it is released, so its owner
+  holds the argument's (`keepAlive`): a cursor holds the tree it walks.
+- `ownership` `borrowed` on a result: MEOS keeps it, so a member answering one as a class stays in
+  the flat layer.
+
+A method takes every argument of its MEOS function (`AppendTinstant` takes `expand`).
 
 ## What is open
 

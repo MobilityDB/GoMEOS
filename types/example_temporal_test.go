@@ -98,7 +98,7 @@ func ExampleTBoxMake_nil() {
 func ExampleTemporal_AppendTinstant_nil() {
 	seq, _ := types.TFloatFromText("[1@2022-10-01, 2@2022-10-02]")
 	inst, _ := types.TFloatFromText("5@2022-10-03")
-	appended, _ := seq.AppendTinstant(&inst.Temporal, "linear", 0, nil)
+	appended, _ := seq.AppendTinstant(&inst.Temporal, "linear", 0, nil, false)
 	n, _ := appended.NumInstants()
 	fmt.Println(n)
 	// Output:

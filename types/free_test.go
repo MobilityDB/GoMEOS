@@ -153,7 +153,7 @@ func TestAppendGivesUpTheSequence(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		appended, err := seq.AppendTinstant(&inst.Temporal, "linear", 0, nil)
+		appended, err := seq.AppendTinstant(&inst.Temporal, "linear", 0, nil, true)
 		if err != nil {
 			t.Fatal(err)
 		}
