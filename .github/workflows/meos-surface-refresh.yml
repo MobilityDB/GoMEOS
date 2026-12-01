@@ -1,0 +1,46 @@
+name: Refresh the generated packages from MobilityDB master
+
+# On a schedule (and on demand) MEOS-API's refresh-binding action derives the MEOS catalog at
+# MobilityDB master, regenerates functions/ and types/ by tools/refresh.conf's GEN_CMD, and opens
+# a pull request when they drifted, so a MEOS change reaches GoMEOS as a pull request rather than
+# as a build that breaks. This workflow sets up the toolchain the generator runs with, as
+# build.yml does; every other fact is the recipe's.
+
+on:
+  schedule:
+    # Daily, after the MobilityDB master of the night.
+    - cron: '23 6 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: meos-surface-refresh
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - name: Setup Go
+        uses: actions/setup-go@v7
+        with:
+          go-version: "1.23"
+
+      # A pull request opened with GITHUB_TOKEN starts no workflow, so MEOS_AUTOBUMP_TOKEN, a
+      # personal access token, gives the refresh its CI; without it the pull request opens and its
+      # CI is started by hand.
+      - name: Refresh from MobilityDB master
+        uses: MobilityDB/MEOS-API/.github/actions/refresh-binding@master
+        with:
+          token: ${{ secrets.MEOS_AUTOBUMP_TOKEN || secrets.GITHUB_TOKEN }}
+          title: Regenerate the functions and types packages from the catalog of MobilityDB master
