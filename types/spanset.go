@@ -820,3 +820,21 @@ func SpanSetTCount(values []*SpanSet) (*Temporal, error) {
 	}
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
+
+// SpanSetSpanUnionAgg is the aggregate spanUnionAgg: MEOS spanset_union_transfn over the values, then spanset_union_finalfn.
+func SpanSetSpanUnionAgg(values []*SpanSet) (*SpanSet, error) {
+	defer runtime.KeepAlive(values)
+	_state := &functions.SpanSet{}
+	for _, _v := range values {
+		_s, _err := functions.SpansetUnionTransfn(_state, functions.SpanSetFromPointer(_v.Pointer()))
+		if _err != nil {
+			return nil, _err
+		}
+		_state = _s
+	}
+	_r0, _err := functions.SpansetUnionFinalfn(_state)
+	if _err != nil {
+		return nil, _err
+	}
+	return SpanSetFromPointer(_r0.Pointer()), nil
+}
