@@ -3441,6 +3441,16 @@ func SkiplistKeysValues(list *SkipList, values unsafe.Pointer) (_r0 unsafe.Point
 	return unsafe.Pointer(_cret), nil
 }
 
+// SkiplistCopy wraps MEOS C function skiplist_copy.
+func SkiplistCopy(list *SkipList) (_r0 *SkipList, _err error) {
+	C.meos_errno_reset()
+	_cret := C.skiplist_copy(list.Inner())
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &SkipList{_inner: _cret}, nil
+}
+
 // TemporalTimeBinsIntl wraps MEOS C function temporal_time_bins_intl.
 func TemporalTimeBinsIntl(temp *Temporal, duration *Interval, torigin int64, border_inc bool, count unsafe.Pointer) (_r0 *Span, _err error) {
 	C.meos_errno_reset()
