@@ -48,11 +48,9 @@ jobs:
 
       # The committed functions package is what a `go get` consumer compiles, and
       # every step below overwrites it, so its own compilability is decided HERE
-      # or nowhere. Drift against the freshly derived catalog is expected and
-      # constant, because MobilityDB master moves independently of this repo --
-      # but a snapshot that no longer BUILDS is a consumer breakage, and it is
-      # invisible to a job that regenerates first. A retired spelling (mult_*,
-      # RTreeSearchOp) reaches consumers exactly this way.
+      # or nowhere: a snapshot that no longer BUILDS is a consumer breakage, and
+      # it is invisible to a job that regenerates first. A retired spelling
+      # (mult_*, RTreeSearchOp) reaches consumers exactly this way.
       - name: Build the COMMITTED functions package (what a `go get` consumer compiles)
         env:
           CGO_CFLAGS: -I/usr/local/include -I/usr/include/h3
@@ -75,21 +73,19 @@ jobs:
       - name: Regenerate the functions and types packages from the catalog
         run: python3 tools/objectgen.py
 
-      - name: Report drift between the committed and freshly derived functions package
+      # The committed packages are what the catalog of MobilityDB master declares:
+      # meos-surface-refresh.yml opens the pull request that brings them there
+      # each day MobilityDB moves, so a difference here fails rather than lets a
+      # snapshot fall behind MEOS until the build above breaks.
+      - name: The committed packages are what the catalog declares
         run: |
-          # Informational only, and deliberately so: MobilityDB master moves
-          # independently of this repo, so a difference here is ordinary and a
-          # contributor cannot act on it. What a stale snapshot COSTS is caught
-          # by the committed-snapshot build above, which fails.
-          # The committed functions/ is a convenience snapshot for `go get`
-          # consumers; refresh it by running 'python3 tools/codegen.py' against a
-          # freshly derived meos-idl.json and committing the result.
-          if ! git diff --quiet -- functions/ types/; then
-            echo "::notice::the generated packages differ from the freshly derived catalog (snapshot lags MobilityDB master):"
-            git diff --stat -- functions/ types/
-          else
-            echo "functions/ and types/ snapshots are in sync with the derived catalog."
+          if [ -n "$(git status --porcelain -- functions/ types/)" ]; then
+            echo "::error::the committed functions/ and types/ are not what the catalog of MobilityDB master declares. Regenerate them: tools/refresh-from-master.sh"
+            git status --short -- functions/ types/
+            git --no-pager diff --stat -- functions/ types/
+            exit 1
           fi
+          echo "the committed functions/ and types/ are what the catalog of MobilityDB master declares"
 
       - name: Build the generated functions and types packages against the all-families libmeos
         env:
