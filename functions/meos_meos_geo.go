@@ -580,10 +580,10 @@ func GeomAzimuth(gs1 *Geom, gs2 *Geom) (_r0 bool, _r1 float64, _err error) {
 	return bool(_cret), float64(_out_result), nil
 }
 
-// LineNumpoints wraps MEOS C function line_numpoints.
-func LineNumpoints(gs *Geom) (_r0 int, _err error) {
+// LineNumPoints wraps MEOS C function line_num_points.
+func LineNumPoints(gs *Geom) (_r0 int, _err error) {
 	C.meos_errno_reset()
-	_cret := C.line_numpoints(gs._inner)
+	_cret := C.line_num_points(gs._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -630,10 +630,10 @@ func GeoRotate(gs *Geom, angle float64, x0 float64, y0 float64) (_r0 *Geom, _err
 	return &Geom{_inner: _cret}, nil
 }
 
-// GeoRotateGeo wraps MEOS C function geo_rotate_geo.
-func GeoRotateGeo(gs *Geom, angle float64, origin *Geom) (_r0 *Geom, _err error) {
+// GeoRotateOrigin wraps MEOS C function geo_rotate_origin.
+func GeoRotateOrigin(gs *Geom, angle float64, origin *Geom) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
-	_cret := C.geo_rotate_geo(gs._inner, C.double(angle), origin._inner)
+	_cret := C.geo_rotate_origin(gs._inner, C.double(angle), origin._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -812,20 +812,20 @@ func GeoNumPoints(gs *Geom) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
-// GeoNumGeos wraps MEOS C function geo_num_geos.
-func GeoNumGeos(gs *Geom) (_r0 int, _err error) {
+// GeoNumGeometries wraps MEOS C function geo_num_geometries.
+func GeoNumGeometries(gs *Geom) (_r0 int, _err error) {
 	C.meos_errno_reset()
-	_cret := C.geo_num_geos(gs._inner)
+	_cret := C.geo_num_geometries(gs._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
 	return int(_cret), nil
 }
 
-// GeoGeoN wraps MEOS C function geo_geo_n.
-func GeoGeoN(geom *Geom, n int) (_r0 *Geom, _err error) {
+// GeoGeometryN wraps MEOS C function geo_geometry_n.
+func GeoGeometryN(geom *Geom, n int) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
-	_cret := C.geo_geo_n(geom._inner, C.int(n))
+	_cret := C.geo_geometry_n(geom._inner, C.int(n))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -3282,10 +3282,10 @@ func TgeoRotate(temp *Temporal, angle float64, x0 float64, y0 float64) (_r0 *Tem
 	return &Temporal{_inner: _cret}, nil
 }
 
-// TgeoRotateGeo wraps MEOS C function tgeo_rotate_geo.
-func TgeoRotateGeo(temp *Temporal, angle float64, origin *Geom) (_r0 *Temporal, _err error) {
+// TgeoRotateOrigin wraps MEOS C function tgeo_rotate_origin.
+func TgeoRotateOrigin(temp *Temporal, angle float64, origin *Geom) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tgeo_rotate_geo(temp._inner, C.double(angle), origin._inner)
+	_cret := C.tgeo_rotate_origin(temp._inner, C.double(angle), origin._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}

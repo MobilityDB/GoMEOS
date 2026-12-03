@@ -136,10 +136,10 @@ func (x *PCPatch) GetPcid() (uint32, error) {
 	return _r0, nil
 }
 
-// Npoints is MEOS pcpatch_npoints.
-func (x *PCPatch) Npoints() (uint32, error) {
+// NumPoints is MEOS pcpatch_num_points.
+func (x *PCPatch) NumPoints() (uint32, error) {
 	defer runtime.KeepAlive(x)
-	_r0, _err := functions.PcpatchNpoints(functions.PcpatchFromPointer(x.Pointer()))
+	_r0, _err := functions.PcpatchNumPoints(functions.PcpatchFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
 	}

@@ -628,10 +628,10 @@ func PcpatchGetPcid(pa *Pcpatch) (_r0 uint32, _err error) {
 	return uint32(_cret), nil
 }
 
-// PcpatchNpoints wraps MEOS C function pcpatch_npoints.
-func PcpatchNpoints(pa *Pcpatch) (_r0 uint32, _err error) {
+// PcpatchNumPoints wraps MEOS C function pcpatch_num_points.
+func PcpatchNumPoints(pa *Pcpatch) (_r0 uint32, _err error) {
 	C.meos_errno_reset()
-	_cret := C.pcpatch_npoints(pa._inner)
+	_cret := C.pcpatch_num_points(pa._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2423,30 +2423,30 @@ func TpcpatchPcid(temp *Temporal) (_r0 uint32, _err error) {
 	return uint32(_cret), nil
 }
 
-// TpcpatchStartNpoints wraps MEOS C function tpcpatch_start_npoints.
-func TpcpatchStartNpoints(temp *Temporal) (_r0 uint32, _err error) {
+// TpcpatchStartNumPoints wraps MEOS C function tpcpatch_start_num_points.
+func TpcpatchStartNumPoints(temp *Temporal) (_r0 uint32, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tpcpatch_start_npoints(temp._inner)
+	_cret := C.tpcpatch_start_num_points(temp._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
 	return uint32(_cret), nil
 }
 
-// TpcpatchEndNpoints wraps MEOS C function tpcpatch_end_npoints.
-func TpcpatchEndNpoints(temp *Temporal) (_r0 uint32, _err error) {
+// TpcpatchEndNumPoints wraps MEOS C function tpcpatch_end_num_points.
+func TpcpatchEndNumPoints(temp *Temporal) (_r0 uint32, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tpcpatch_end_npoints(temp._inner)
+	_cret := C.tpcpatch_end_num_points(temp._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
 	return uint32(_cret), nil
 }
 
-// TpcpatchNpoints wraps MEOS C function tpcpatch_npoints.
-func TpcpatchNpoints(temp *Temporal) (_r0 int64, _err error) {
+// TpcpatchNumPoints wraps MEOS C function tpcpatch_num_points.
+func TpcpatchNumPoints(temp *Temporal) (_r0 int64, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tpcpatch_npoints(temp._inner)
+	_cret := C.tpcpatch_num_points(temp._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -3553,10 +3553,10 @@ func TpcpatchTdensityTransfn(state *SkipList, temp *Temporal) (_r0 *SkipList, _e
 	return &SkipList{_inner: _cret}, nil
 }
 
-// TpcpatchTnpointsTransfn wraps MEOS C function tpcpatch_tnpoints_transfn.
-func TpcpatchTnpointsTransfn(state *SkipList, temp *Temporal) (_r0 *SkipList, _err error) {
+// TpcpatchTnumPointsTransfn wraps MEOS C function tpcpatch_tnum_points_transfn.
+func TpcpatchTnumPointsTransfn(state *SkipList, temp *Temporal) (_r0 *SkipList, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tpcpatch_tnpoints_transfn(state.Inner(), temp.Inner())
+	_cret := C.tpcpatch_tnum_points_transfn(state.Inner(), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}

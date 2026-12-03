@@ -97,8 +97,8 @@ func main() {
 
 	for i := 0; i < recordsIn; i++ {
 		// Simplify the trip using the DP and SED algorithms
-		tripsDP[i], _ = trips[i].Trip.SimplifyDp(2, false)
-		tripsSED[i], _ = trips[i].Trip.SimplifyDp(2, true)
+		tripsDP[i], _ = trips[i].Trip.DouglasPeuckerSimplify(2, false)
+		tripsSED[i], _ = trips[i].Trip.DouglasPeuckerSimplify(2, true)
 
 		// Convert the day to a string
 		dayStr := trips[i].Day.Format("2006-01-02")
