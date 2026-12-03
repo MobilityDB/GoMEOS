@@ -261,11 +261,11 @@ func (x *TGeo) Rotate(angle float64, x0 float64, y0 float64) (*Temporal, error) 
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// RotateGeo is MEOS tgeo_rotate_geo.
-func (x *TGeo) RotateGeo(angle float64, origin *Geo) (*Temporal, error) {
+// RotateOrigin is MEOS tgeo_rotate_origin.
+func (x *TGeo) RotateOrigin(angle float64, origin *Geo) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(origin)
-	_r0, _err := functions.TgeoRotateGeo(functions.TemporalFromPointer(x.Pointer()), angle, functions.GeomFromPointer(origin.Pointer()))
+	_r0, _err := functions.TgeoRotateOrigin(functions.TemporalFromPointer(x.Pointer()), angle, functions.GeomFromPointer(origin.Pointer()))
 	if _err != nil {
 		return nil, _err
 	}

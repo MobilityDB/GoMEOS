@@ -279,11 +279,22 @@ func (x *Temporal) NumTimestamps() (int, error) {
 	return _r0, nil
 }
 
-// SegmDuration is MEOS temporal_segm_duration.
-func (x *Temporal) SegmDuration(duration *functions.Interval, atleast bool, strict bool) (*Temporal, error) {
+// SegmentMaxDuration is MEOS temporal_segment_max_duration.
+func (x *Temporal) SegmentMaxDuration(duration *functions.Interval, strict bool) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(duration)
-	_r0, _err := functions.TemporalSegmDuration(functions.TemporalFromPointer(x.Pointer()), duration, atleast, strict)
+	_r0, _err := functions.TemporalSegmentMaxDuration(functions.TemporalFromPointer(x.Pointer()), duration, strict)
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// SegmentMinDuration is MEOS temporal_segment_min_duration.
+func (x *Temporal) SegmentMinDuration(duration *functions.Interval, strict bool) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(duration)
+	_r0, _err := functions.TemporalSegmentMinDuration(functions.TemporalFromPointer(x.Pointer()), duration, strict)
 	if _err != nil {
 		return nil, _err
 	}
@@ -486,6 +497,16 @@ func (x *Temporal) Occurrences(reference int64, origins *Set, s *Span, occ_origi
 		_out[_i] = TemporalFromPointer(_e)
 	}
 	return _out, nil
+}
+
+// TemporalOccurrencesRows is MEOS temporal_occurrences_rows.
+func TemporalOccurrencesRows(origins float64, origins_length float64, duration float64, s *Span) (float64, error) {
+	defer runtime.KeepAlive(s)
+	_r0, _err := functions.TemporalOccurrencesRows(origins, origins_length, duration, functions.SpanFromPointer(s.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
 }
 
 // Round is MEOS temporal_round.
@@ -1086,41 +1107,41 @@ func (x *Temporal) ToTaggstate() (*SkipList, error) {
 	return SkipListFromPointer(_r0.Pointer()), nil
 }
 
-// SimplifyDp is MEOS temporal_simplify_dp.
-func (x *Temporal) SimplifyDp(dist float64, syncdist bool) (*Temporal, error) {
+// DouglasPeuckerSimplify is MEOS temporal_douglas_peucker_simplify.
+func (x *Temporal) DouglasPeuckerSimplify(dist float64, syncdist bool) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
-	_r0, _err := functions.TemporalSimplifyDp(functions.TemporalFromPointer(x.Pointer()), dist, syncdist)
+	_r0, _err := functions.TemporalDouglasPeuckerSimplify(functions.TemporalFromPointer(x.Pointer()), dist, syncdist)
 	if _err != nil {
 		return nil, _err
 	}
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// SimplifyMaxDist is MEOS temporal_simplify_max_dist.
-func (x *Temporal) SimplifyMaxDist(dist float64, syncdist bool) (*Temporal, error) {
+// MaxDistSimplify is MEOS temporal_max_dist_simplify.
+func (x *Temporal) MaxDistSimplify(dist float64, syncdist bool) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
-	_r0, _err := functions.TemporalSimplifyMaxDist(functions.TemporalFromPointer(x.Pointer()), dist, syncdist)
+	_r0, _err := functions.TemporalMaxDistSimplify(functions.TemporalFromPointer(x.Pointer()), dist, syncdist)
 	if _err != nil {
 		return nil, _err
 	}
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// SimplifyMinDist is MEOS temporal_simplify_min_dist.
-func (x *Temporal) SimplifyMinDist(dist float64) (*Temporal, error) {
+// MinDistSimplify is MEOS temporal_min_dist_simplify.
+func (x *Temporal) MinDistSimplify(dist float64) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
-	_r0, _err := functions.TemporalSimplifyMinDist(functions.TemporalFromPointer(x.Pointer()), dist)
+	_r0, _err := functions.TemporalMinDistSimplify(functions.TemporalFromPointer(x.Pointer()), dist)
 	if _err != nil {
 		return nil, _err
 	}
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// SimplifyMinTdelta is MEOS temporal_simplify_min_tdelta.
-func (x *Temporal) SimplifyMinTdelta(mint *functions.Interval) (*Temporal, error) {
+// MinTimeDeltaSimplify is MEOS temporal_min_time_delta_simplify.
+func (x *Temporal) MinTimeDeltaSimplify(mint *functions.Interval) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(mint)
-	_r0, _err := functions.TemporalSimplifyMinTdelta(functions.TemporalFromPointer(x.Pointer()), mint)
+	_r0, _err := functions.TemporalMinTimeDeltaSimplify(functions.TemporalFromPointer(x.Pointer()), mint)
 	if _err != nil {
 		return nil, _err
 	}
@@ -1153,22 +1174,22 @@ func (x *Temporal) Tsample(duration *functions.Interval, torigin int64, interp s
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// DynTimeWarpDistance is MEOS temporal_dyntimewarp_distance.
+// DynTimeWarpDistance is MEOS temporal_dyn_time_warp_distance.
 func (x *Temporal) DynTimeWarpDistance(temp2 *Temporal, spheroid bool) (float64, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp2)
-	_r0, _err := functions.TemporalDyntimewarpDistance(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()), spheroid)
+	_r0, _err := functions.TemporalDynTimeWarpDistance(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()), spheroid)
 	if _err != nil {
 		return 0, _err
 	}
 	return _r0, nil
 }
 
-// DynTimeWarpPath is MEOS temporal_dyntimewarp_path.
+// DynTimeWarpPath is MEOS temporal_dyn_time_warp_path.
 func (x *Temporal) DynTimeWarpPath(temp2 *Temporal, spheroid bool, count unsafe.Pointer) (*functions.Match, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp2)
-	_r0, _err := functions.TemporalDyntimewarpPath(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()), spheroid, count)
+	_r0, _err := functions.TemporalDynTimeWarpPath(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()), spheroid, count)
 	if _err != nil {
 		return nil, _err
 	}
@@ -1186,11 +1207,11 @@ func (x *Temporal) FrechetDistance(temp2 *Temporal, spheroid bool) (float64, err
 	return _r0, nil
 }
 
-// FrechetPath is MEOS temporal_frechet_path.
-func (x *Temporal) FrechetPath(temp2 *Temporal, spheroid bool, count unsafe.Pointer) (*functions.Match, error) {
+// FrechetDistancePath is MEOS temporal_frechet_distance_path.
+func (x *Temporal) FrechetDistancePath(temp2 *Temporal, spheroid bool, count unsafe.Pointer) (*functions.Match, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp2)
-	_r0, _err := functions.TemporalFrechetPath(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()), spheroid, count)
+	_r0, _err := functions.TemporalFrechetDistancePath(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()), spheroid, count)
 	if _err != nil {
 		return nil, _err
 	}
@@ -1230,10 +1251,10 @@ func (x *Temporal) LcssDistance(temp2 *Temporal, epsilon float64, spheroid bool)
 	return _r0, nil
 }
 
-// ExtKalmanFilter is MEOS temporal_ext_kalman_filter.
-func (x *Temporal) ExtKalmanFilter(gate float64, q float64, variance float64, to_drop bool) (*Temporal, error) {
+// ExtendedKalmanFilter is MEOS temporal_extended_kalman_filter.
+func (x *Temporal) ExtendedKalmanFilter(gate float64, q float64, variance float64, to_drop bool) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
-	_r0, _err := functions.TemporalExtKalmanFilter(functions.TemporalFromPointer(x.Pointer()), gate, q, variance, to_drop)
+	_r0, _err := functions.TemporalExtendedKalmanFilter(functions.TemporalFromPointer(x.Pointer()), gate, q, variance, to_drop)
 	if _err != nil {
 		return nil, _err
 	}

@@ -250,11 +250,11 @@ func (x *Geo) Rotate(angle float64, x0 float64, y0 float64) (*Geo, error) {
 	return GeoFromPointer(_r0.Pointer()), nil
 }
 
-// RotateGeo is MEOS geo_rotate_geo.
-func (x *Geo) RotateGeo(angle float64, origin *Geo) (*Geo, error) {
+// RotateOrigin is MEOS geo_rotate_origin.
+func (x *Geo) RotateOrigin(angle float64, origin *Geo) (*Geo, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(origin)
-	_r0, _err := functions.GeoRotateGeo(functions.GeomFromPointer(x.Pointer()), angle, functions.GeomFromPointer(origin.Pointer()))
+	_r0, _err := functions.GeoRotateOrigin(functions.GeomFromPointer(x.Pointer()), angle, functions.GeomFromPointer(origin.Pointer()))
 	if _err != nil {
 		return nil, _err
 	}
@@ -450,20 +450,20 @@ func (x *Geo) NumPoints() (int, error) {
 	return _r0, nil
 }
 
-// NumGeos is MEOS geo_num_geos.
-func (x *Geo) NumGeos() (int, error) {
+// NumGeometries is MEOS geo_num_geometries.
+func (x *Geo) NumGeometries() (int, error) {
 	defer runtime.KeepAlive(x)
-	_r0, _err := functions.GeoNumGeos(functions.GeomFromPointer(x.Pointer()))
+	_r0, _err := functions.GeoNumGeometries(functions.GeomFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
 	}
 	return _r0, nil
 }
 
-// GeoN is MEOS geo_geo_n.
-func (x *Geo) GeoN(n int) (*Geo, error) {
+// GeometryN is MEOS geo_geometry_n.
+func (x *Geo) GeometryN(n int) (*Geo, error) {
 	defer runtime.KeepAlive(x)
-	_r0, _err := functions.GeoGeoN(functions.GeomFromPointer(x.Pointer()), n)
+	_r0, _err := functions.GeoGeometryN(functions.GeomFromPointer(x.Pointer()), n)
 	if _err != nil {
 		return nil, _err
 	}

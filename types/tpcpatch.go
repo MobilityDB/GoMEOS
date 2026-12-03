@@ -242,30 +242,30 @@ func (x *TPCPatch) Pcid() (uint32, error) {
 	return _r0, nil
 }
 
-// StartNpoints is MEOS tpcpatch_start_npoints.
-func (x *TPCPatch) StartNpoints() (uint32, error) {
+// StartNumPoints is MEOS tpcpatch_start_num_points.
+func (x *TPCPatch) StartNumPoints() (uint32, error) {
 	defer runtime.KeepAlive(x)
-	_r0, _err := functions.TpcpatchStartNpoints(functions.TemporalFromPointer(x.Pointer()))
+	_r0, _err := functions.TpcpatchStartNumPoints(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
 	}
 	return _r0, nil
 }
 
-// EndNpoints is MEOS tpcpatch_end_npoints.
-func (x *TPCPatch) EndNpoints() (uint32, error) {
+// EndNumPoints is MEOS tpcpatch_end_num_points.
+func (x *TPCPatch) EndNumPoints() (uint32, error) {
 	defer runtime.KeepAlive(x)
-	_r0, _err := functions.TpcpatchEndNpoints(functions.TemporalFromPointer(x.Pointer()))
+	_r0, _err := functions.TpcpatchEndNumPoints(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
 	}
 	return _r0, nil
 }
 
-// Npoints is MEOS tpcpatch_npoints.
-func (x *TPCPatch) Npoints() (int64, error) {
+// NumPoints is MEOS tpcpatch_num_points.
+func (x *TPCPatch) NumPoints() (int64, error) {
 	defer runtime.KeepAlive(x)
-	_r0, _err := functions.TpcpatchNpoints(functions.TemporalFromPointer(x.Pointer()))
+	_r0, _err := functions.TpcpatchNumPoints(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
 	}
@@ -571,12 +571,12 @@ func TPCPatchTCount(values []*TPCPatch) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// TPCPatchTnpoints is the aggregate tnpoints: MEOS tpcpatch_tnpoints_transfn over the values, then temporal_tagg_finalfn.
-func TPCPatchTnpoints(values []*TPCPatch) (*Temporal, error) {
+// TPCPatchTNumPoints is the aggregate tNumPoints: MEOS tpcpatch_tnum_points_transfn over the values, then temporal_tagg_finalfn.
+func TPCPatchTNumPoints(values []*TPCPatch) (*Temporal, error) {
 	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
-		_s, _err := functions.TpcpatchTnpointsTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
+		_s, _err := functions.TpcpatchTnumPointsTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
 		if _err != nil {
 			return nil, _err
 		}
@@ -589,8 +589,8 @@ func TPCPatchTnpoints(values []*TPCPatch) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// TPCPatchTdensity is the aggregate tdensity: MEOS tpcpatch_tdensity_transfn over the values, then temporal_tagg_finalfn.
-func TPCPatchTdensity(values []*TPCPatch) (*Temporal, error) {
+// TPCPatchTDensity is the aggregate tDensity: MEOS tpcpatch_tdensity_transfn over the values, then temporal_tagg_finalfn.
+func TPCPatchTDensity(values []*TPCPatch) (*Temporal, error) {
 	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {

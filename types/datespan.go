@@ -57,6 +57,16 @@ func (x *DateSpan) ToTstzspan() (*Span, error) {
 	return SpanFromPointer(_r0.Pointer()), nil
 }
 
+// Weekdays is MEOS datespan_weekdays.
+func (x *DateSpan) Weekdays(weekdays int) (*Set, error) {
+	defer runtime.KeepAlive(x)
+	_r0, _err := functions.DatespanWeekdays(functions.SpanFromPointer(x.Pointer()), weekdays)
+	if _err != nil {
+		return nil, _err
+	}
+	return SetFromPointer(_r0.Pointer()), nil
+}
+
 // Duration is MEOS datespan_duration.
 func (x *DateSpan) Duration() (*functions.Interval, error) {
 	defer runtime.KeepAlive(x)

@@ -1852,6 +1852,16 @@ func DatespanToTstzspan(s *Span) (_r0 *Span, _err error) {
 	return &Span{_inner: _cret}, nil
 }
 
+// DatespanWeekdays wraps MEOS C function datespan_weekdays.
+func DatespanWeekdays(s *Span, weekdays int) (_r0 *Set, _err error) {
+	C.meos_errno_reset()
+	_cret := C.datespan_weekdays(s._inner, C.int(weekdays))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Set{_inner: _cret}, nil
+}
+
 // DatespansetToTstzspanset wraps MEOS C function datespanset_to_tstzspanset.
 func DatespansetToTstzspanset(ss *SpanSet) (_r0 *SpanSet, _err error) {
 	C.meos_errno_reset()
@@ -10364,10 +10374,20 @@ func TemporalNumTimestamps(temp *Temporal) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
-// TemporalSegmDuration wraps MEOS C function temporal_segm_duration.
-func TemporalSegmDuration(temp *Temporal, duration *Interval, atleast bool, strict bool) (_r0 *TSequenceSet, _err error) {
+// TemporalSegmentMaxDuration wraps MEOS C function temporal_segment_max_duration.
+func TemporalSegmentMaxDuration(temp *Temporal, duration *Interval, strict bool) (_r0 *TSequenceSet, _err error) {
 	C.meos_errno_reset()
-	_cret := C.temporal_segm_duration(temp._inner, duration._inner, C.bool(atleast), C.bool(strict))
+	_cret := C.temporal_segment_max_duration(temp._inner, duration._inner, C.bool(strict))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &TSequenceSet{_inner: _cret}, nil
+}
+
+// TemporalSegmentMinDuration wraps MEOS C function temporal_segment_min_duration.
+func TemporalSegmentMinDuration(temp *Temporal, duration *Interval, strict bool) (_r0 *TSequenceSet, _err error) {
+	C.meos_errno_reset()
+	_cret := C.temporal_segment_min_duration(temp._inner, duration._inner, C.bool(strict))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -10991,6 +11011,16 @@ func TemporalOccurrences(temp *Temporal, reference int64, origins *Set, s *Span,
 		return
 	}
 	return unsafe.Pointer(_cret), nil
+}
+
+// TemporalOccurrencesRows wraps MEOS C function temporal_occurrences_rows.
+func TemporalOccurrencesRows(origins float64, origins_length float64, duration float64, s *Span) (_r0 float64, _err error) {
+	C.meos_errno_reset()
+	_cret := C.temporal_occurrences_rows(C.double(origins), C.double(origins_length), C.double(duration), s._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return float64(_cret), nil
 }
 
 // TemporalRound wraps MEOS C function temporal_round.
@@ -15833,40 +15863,40 @@ func TtextTminTransfn(state *SkipList, temp *Temporal) (_r0 *SkipList, _err erro
 	return &SkipList{_inner: _cret}, nil
 }
 
-// TemporalSimplifyDp wraps MEOS C function temporal_simplify_dp.
-func TemporalSimplifyDp(temp *Temporal, dist float64, syncdist bool) (_r0 *Temporal, _err error) {
+// TemporalDouglasPeuckerSimplify wraps MEOS C function temporal_douglas_peucker_simplify.
+func TemporalDouglasPeuckerSimplify(temp *Temporal, dist float64, syncdist bool) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
-	_cret := C.temporal_simplify_dp(temp._inner, C.double(dist), C.bool(syncdist))
+	_cret := C.temporal_douglas_peucker_simplify(temp._inner, C.double(dist), C.bool(syncdist))
 	if _err = meosError(); _err != nil {
 		return
 	}
 	return &Temporal{_inner: _cret}, nil
 }
 
-// TemporalSimplifyMaxDist wraps MEOS C function temporal_simplify_max_dist.
-func TemporalSimplifyMaxDist(temp *Temporal, dist float64, syncdist bool) (_r0 *Temporal, _err error) {
+// TemporalMaxDistSimplify wraps MEOS C function temporal_max_dist_simplify.
+func TemporalMaxDistSimplify(temp *Temporal, dist float64, syncdist bool) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
-	_cret := C.temporal_simplify_max_dist(temp._inner, C.double(dist), C.bool(syncdist))
+	_cret := C.temporal_max_dist_simplify(temp._inner, C.double(dist), C.bool(syncdist))
 	if _err = meosError(); _err != nil {
 		return
 	}
 	return &Temporal{_inner: _cret}, nil
 }
 
-// TemporalSimplifyMinDist wraps MEOS C function temporal_simplify_min_dist.
-func TemporalSimplifyMinDist(temp *Temporal, dist float64) (_r0 *Temporal, _err error) {
+// TemporalMinDistSimplify wraps MEOS C function temporal_min_dist_simplify.
+func TemporalMinDistSimplify(temp *Temporal, dist float64) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
-	_cret := C.temporal_simplify_min_dist(temp._inner, C.double(dist))
+	_cret := C.temporal_min_dist_simplify(temp._inner, C.double(dist))
 	if _err = meosError(); _err != nil {
 		return
 	}
 	return &Temporal{_inner: _cret}, nil
 }
 
-// TemporalSimplifyMinTdelta wraps MEOS C function temporal_simplify_min_tdelta.
-func TemporalSimplifyMinTdelta(temp *Temporal, mint *Interval) (_r0 *Temporal, _err error) {
+// TemporalMinTimeDeltaSimplify wraps MEOS C function temporal_min_time_delta_simplify.
+func TemporalMinTimeDeltaSimplify(temp *Temporal, mint *Interval) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
-	_cret := C.temporal_simplify_min_tdelta(temp._inner, mint._inner)
+	_cret := C.temporal_min_time_delta_simplify(temp._inner, mint._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -15893,20 +15923,20 @@ func TemporalTsample(temp *Temporal, duration *Interval, torigin int64, interp I
 	return &Temporal{_inner: _cret}, nil
 }
 
-// TemporalDyntimewarpDistance wraps MEOS C function temporal_dyntimewarp_distance.
-func TemporalDyntimewarpDistance(temp1 *Temporal, temp2 *Temporal, spheroid bool) (_r0 float64, _err error) {
+// TemporalDynTimeWarpDistance wraps MEOS C function temporal_dyn_time_warp_distance.
+func TemporalDynTimeWarpDistance(temp1 *Temporal, temp2 *Temporal, spheroid bool) (_r0 float64, _err error) {
 	C.meos_errno_reset()
-	_cret := C.temporal_dyntimewarp_distance(temp1._inner, temp2._inner, C.bool(spheroid))
+	_cret := C.temporal_dyn_time_warp_distance(temp1._inner, temp2._inner, C.bool(spheroid))
 	if _err = meosError(); _err != nil {
 		return
 	}
 	return float64(_cret), nil
 }
 
-// TemporalDyntimewarpPath wraps MEOS C function temporal_dyntimewarp_path.
-func TemporalDyntimewarpPath(temp1 *Temporal, temp2 *Temporal, spheroid bool, count unsafe.Pointer) (_r0 *Match, _err error) {
+// TemporalDynTimeWarpPath wraps MEOS C function temporal_dyn_time_warp_path.
+func TemporalDynTimeWarpPath(temp1 *Temporal, temp2 *Temporal, spheroid bool, count unsafe.Pointer) (_r0 *Match, _err error) {
 	C.meos_errno_reset()
-	_cret := C.temporal_dyntimewarp_path(temp1._inner, temp2._inner, C.bool(spheroid), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.temporal_dyn_time_warp_path(temp1._inner, temp2._inner, C.bool(spheroid), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -15923,10 +15953,10 @@ func TemporalFrechetDistance(temp1 *Temporal, temp2 *Temporal, spheroid bool) (_
 	return float64(_cret), nil
 }
 
-// TemporalFrechetPath wraps MEOS C function temporal_frechet_path.
-func TemporalFrechetPath(temp1 *Temporal, temp2 *Temporal, spheroid bool, count unsafe.Pointer) (_r0 *Match, _err error) {
+// TemporalFrechetDistancePath wraps MEOS C function temporal_frechet_distance_path.
+func TemporalFrechetDistancePath(temp1 *Temporal, temp2 *Temporal, spheroid bool, count unsafe.Pointer) (_r0 *Match, _err error) {
 	C.meos_errno_reset()
-	_cret := C.temporal_frechet_path(temp1._inner, temp2._inner, C.bool(spheroid), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.temporal_frechet_distance_path(temp1._inner, temp2._inner, C.bool(spheroid), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -15963,10 +15993,10 @@ func TemporalLcssDistance(temp1 *Temporal, temp2 *Temporal, epsilon float64, sph
 	return float64(_cret), nil
 }
 
-// TemporalExtKalmanFilter wraps MEOS C function temporal_ext_kalman_filter.
-func TemporalExtKalmanFilter(temp *Temporal, gate float64, q float64, variance float64, to_drop bool) (_r0 *Temporal, _err error) {
+// TemporalExtendedKalmanFilter wraps MEOS C function temporal_extended_kalman_filter.
+func TemporalExtendedKalmanFilter(temp *Temporal, gate float64, q float64, variance float64, to_drop bool) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
-	_cret := C.temporal_ext_kalman_filter(temp._inner, C.double(gate), C.double(q), C.double(variance), C.bool(to_drop))
+	_cret := C.temporal_extended_kalman_filter(temp._inner, C.double(gate), C.double(q), C.double(variance), C.bool(to_drop))
 	if _err = meosError(); _err != nil {
 		return
 	}
