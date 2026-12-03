@@ -1,0 +1,113 @@
+name: Release
+
+# A Go consumer compiles the source committed at a tag of this repository: the
+# module version is that tag, and nothing is packed. A run therefore proves that
+# the committed functions/ and types/ are what the catalog of the MobilityDB ref
+# it is given declares, and that they build and pass the suite against the
+# libmeos of that ref. A release of the ecosystem is a tag of MobilityDB, and
+# every binding releases from that tag, so the tag is the one statement of the
+# commit a release binds. Given a release, the run creates it on the commit it
+# proved; without one it proves the commit and creates nothing, so the path is
+# exercisable without cutting a release.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mobilitydb-ref:
+        description: MobilityDB tag the release binds (a branch or SHA for a trial)
+        required: true
+        default: master
+      release:
+        description: Tag of the release of this repository to create on the proven commit (empty creates none)
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Prove the committed packages and create the release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # The catalog and the all-families libmeos, from one MobilityDB ref, through
+      # the shared composite action build.yml uses.
+      - name: Provision MEOS (catalog + all-families libmeos)
+        id: provision
+        uses: MobilityDB/MEOS-API/.github/actions/provision-meos@master
+        with:
+          mobilitydb-ref: ${{ inputs.mobilitydb-ref }}
+          build-libmeos: "true"
+
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - name: Setup Go
+        uses: actions/setup-go@v7
+        with:
+          go-version: "1.23"
+
+      - name: Stage the derived catalog for the generator
+        run: cp "${{ steps.provision.outputs.catalog-path }}" tools/meos-idl.json
+
+      - name: Regenerate the functions and types packages from the catalog
+        run: python3 tools/objectgen.py
+
+      # What a tag releases is the committed source, so the committed packages
+      # must be what the catalog of the ref declares.
+      - name: The committed packages are what the catalog declares
+        run: |
+          if [ -n "$(git status --porcelain -- functions/ types/)" ]; then
+            echo "::error::the committed functions/ and types/ are not what the catalog of MobilityDB ${{ inputs.mobilitydb-ref }} declares. Regenerate them against that ref and commit them before the release."
+            git status --short -- functions/ types/
+            git --no-pager diff --stat -- functions/ types/
+            exit 1
+          fi
+          echo "the committed functions/ and types/ are what the catalog of MobilityDB ${{ inputs.mobilitydb-ref }} declares"
+
+      - name: Build the functions and types packages against the all-families libmeos
+        env:
+          CGO_CFLAGS: -I/usr/local/include -I/usr/include/h3
+          CGO_LDFLAGS: -L/usr/local/lib -lmeos
+          LD_LIBRARY_PATH: /usr/local/lib
+        run: go build ./functions ./types ./examples/...
+
+      - name: Run the portable-parity gate
+        env:
+          CGO_ENABLED: "0"
+        run: go test ./tools/parity/
+
+      - name: Run the types and functions tests against the all-families libmeos
+        env:
+          PKG_CONFIG_PATH: /usr/local/lib/pkgconfig
+          LD_LIBRARY_PATH: /usr/local/lib
+          TZ: UTC
+        run: go test -v ./types ./functions 2>&1 | tee test.log
+
+      - name: Refuse a skipped test, and hold the test count
+        uses: MobilityDB/MEOS-API/.github/actions/check-test-outcome@master
+        with:
+          log: test.log
+          min-tests: "143"
+
+      # The catalog stamps the MobilityDB commit it was derived from, so the run
+      # states which surface the release carries.
+      - name: Name the surface the release carries
+        run: |
+          echo "MobilityDB ref: ${{ inputs.mobilitydb-ref }}"
+          python3 -c "import json;print('MobilityDB commit:', json.load(open('tools/meos-idl.json'))['sourceCommit'])"
+          echo "GoMEOS commit: ${GITHUB_SHA}"
+
+      - name: Create the release on the proven commit
+        if: inputs.release != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${{ inputs.release }}" --target "${GITHUB_SHA}" \
+            --title "${{ inputs.release }}" \
+            --notes "Built and tested against MobilityDB ${{ inputs.mobilitydb-ref }}."
