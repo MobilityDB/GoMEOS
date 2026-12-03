@@ -16,6 +16,9 @@ name: portable-aliases parity
 on:
   push:
   pull_request:
+  # The refresh-binding action dispatches this workflow on its refresh branch (tools/refresh.conf's
+  # CHECKS) when it opens the pull request with GITHUB_TOKEN.
+  workflow_dispatch:
 
 jobs:
   parity:
