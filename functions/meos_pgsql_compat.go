@@ -106,6 +106,16 @@ import (
 
 var _ = unsafe.Pointer(nil)
 
+// MeosPcPointEnsureFinite wraps MEOS C function meos_pc_point_ensure_finite.
+func MeosPcPointEnsureFinite(pcpt unsafe.Pointer) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.meos_pc_point_ensure_finite((*C.PCPOINT)(unsafe.Pointer(pcpt)))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
 // MeosPcPointSerialize wraps MEOS C function meos_pc_point_serialize.
 func MeosPcPointSerialize(pcpt unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
