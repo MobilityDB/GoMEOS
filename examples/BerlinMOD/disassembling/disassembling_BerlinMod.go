@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"sort"
 	"strconv"
 	"time"
 
@@ -104,7 +105,13 @@ func main() {
 	// Write the header line
 	writer.Write([]string{"tripid", "vehid", "day", "seqno", "geom", "t"})
 
-	recordsOut := 0
+	// The instants of all trips in timestamp order, the earlier trip first on a tie, as
+	// the C program merges them: gathered trip by trip, then sorted stably
+	type instantRow struct {
+		t      int64
+		record []string
+	}
+	var rows []instantRow
 	for i := 0; i < len(trips); i++ {
 		insts, _ := trips[i].Trip.Instants()
 		for _, inst := range insts {
@@ -113,17 +120,21 @@ func main() {
 			geomStr, _ := traj.AsEWKT(6)
 			t, _ := inst.StartTimestamptz()
 			timeStr, _ := functions.TimestamptzOut(t)
-			writer.Write([]string{
-				strconv.Itoa(trips[i].VehID),
+			rows = append(rows, instantRow{t, []string{
+				strconv.Itoa(trips[i].TripID),
 				strconv.Itoa(trips[i].VehID),
 				dateStr,
 				strconv.Itoa(trips[i].Seq),
 				geomStr,
 				timeStr,
-			})
-			recordsOut++
+			}})
 		}
 	}
+	sort.SliceStable(rows, func(a, b int) bool { return rows[a].t < rows[b].t })
+	for _, row := range rows {
+		writer.Write(row.record)
+	}
+	recordsOut := len(rows)
 	fmt.Printf("%d trip records read from file 'berlimod_trips.csv'.\n", recordsIn)
 	fmt.Printf("%d observation records written in file 'berlimod_instants.csv'.\n", recordsOut)
 
