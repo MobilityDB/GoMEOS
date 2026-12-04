@@ -97,6 +97,14 @@ jobs:
           LD_LIBRARY_PATH: /usr/local/lib
         run: go build ./functions ./types ./examples/...
 
+      # Each program under examples/ ports a C program of meos/examples, from the MobilityDB
+      # checkout the catalog was derived from: both run in UTC, and their output must be the same.
+      - name: The examples print what the C programs they port print
+        env:
+          PKG_CONFIG_PATH: /usr/local/lib/pkgconfig
+          LD_LIBRARY_PATH: /usr/local/lib
+        run: tools/compare-examples.sh "${{ steps.provision.outputs.mobilitydb-src }}"
+
       - name: Run the portable-parity gate
         env:
           CGO_ENABLED: "0"
