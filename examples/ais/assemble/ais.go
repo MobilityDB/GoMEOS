@@ -37,7 +37,7 @@ type TripRecord struct {
 
 const (
 	MAX_TRIPS         = 5
-	NO_INSTANTS_BATCH = 1000
+	NO_INSTANTS_BATCH = 10000
 )
 
 func main() {
@@ -57,11 +57,9 @@ func main() {
 	reader := csv.NewReader(file)
 
 	// Read the header
-	header, err := reader.Read()
-	if err != nil {
+	if _, err := reader.Read(); err != nil {
 		log.Fatalf("Error reading header: %v", err)
 	}
-	fmt.Println("Header:", header)
 
 	// Initialize variables
 	var trips [MAX_TRIPS]TripRecord
@@ -71,6 +69,7 @@ func main() {
 
 	// Process CSV records
 	recordCount := 0
+	nullCount := 0
 	for {
 		record, err := reader.Read()
 		if err != nil {
@@ -81,30 +80,35 @@ func main() {
 		timestamp, err := time.Parse("2006-01-02 15:04:05", record[0])
 		if err != nil {
 			log.Printf("Error parsing timestamp: %v", err)
+			nullCount++
 			continue
 		}
 
 		mmsi, err := strconv.ParseInt(record[1], 10, 64)
 		if err != nil {
 			log.Printf("Error parsing MMSI: %v", err)
+			nullCount++
 			continue
 		}
 
 		latitude, err := strconv.ParseFloat(record[2], 64)
 		if err != nil {
 			log.Printf("Error parsing Latitude: %v", err)
+			nullCount++
 			continue
 		}
 
 		longitude, err := strconv.ParseFloat(record[3], 64)
 		if err != nil {
 			log.Printf("Error parsing Longitude: %v", err)
+			nullCount++
 			continue
 		}
 
 		sog, err := strconv.ParseFloat(record[4], 64)
 		if err != nil {
 			log.Printf("Error parsing SOG: %v", err)
+			nullCount++
 			continue
 		}
 
@@ -154,15 +158,8 @@ func main() {
 		}
 	}
 
-	fmt.Printf("\n%d records read.\n", recordCount)
+	fmt.Printf("\n%d records read.\n%d incomplete records ignored.\n", recordCount, nullCount)
 	fmt.Printf("%d trips read.\n", numships)
-
-	// Print the results
-	for i := 0; i < numships; i++ {
-		trip := trips[i]
-		fmt.Printf("MMSI: %d, Number of input instants: %d\n", trip.MMSI, len(trip.SOG_instants))
-		// Process further as needed, e.g., calculate distance traveled, time-weighted average SOG, etc.
-	}
 
 	// Write the output to a new CSV file
 	outputFile, err := os.Create("data/ais_trips_instants.csv")
@@ -191,6 +188,7 @@ func main() {
 	for i := 0; i < numships; i++ {
 		seq, _ := types.TSequenceMake(trips[i].trip_instants, true, true, "linear", true)
 		trips[i].trip = types.Cast[types.TGeogPoint](seq)
+		fmt.Printf("MMSI: %d, Number of input instants: %d\n", trips[i].MMSI, len(trips[i].SOG_instants))
 		n, _ := trips[i].trip.NumInstants()
 		d, _ := trips[i].trip.Length(true)
 		fmt.Printf("  Trip -> Number of instants: %d, Distance travelled %f\n", n, d)
@@ -214,7 +212,7 @@ func main() {
 	writer2.Write([]string{"mmsi", "trip", "sog"})
 	for i := 0; i < numships; i++ {
 		writer2.Write([]string{
-			strconv.FormatInt(trips[i].MMSI, 6),
+			strconv.FormatInt(trips[i].MMSI, 10),
 			text(trips[i].trip.AsText(6)),
 			text(trips[i].SOG.AsText(6)),
 		})

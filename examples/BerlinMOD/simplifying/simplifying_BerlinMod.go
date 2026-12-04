@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"slices"
 	"strconv"
 	"time"
 
@@ -52,6 +53,7 @@ func main() {
 	}
 
 	i := 0
+	nulls := 0
 	for {
 		record, err := reader.Read()
 		if err != nil {
@@ -59,6 +61,13 @@ func main() {
 				break
 			}
 			log.Fatalf("Error reading record: %v\n", err)
+		}
+
+		// A record with a missing value is ignored, as the C program ignores it
+		if slices.Contains(record, "") {
+			fmt.Println("Record with missing values ignored")
+			nulls++
+			continue
 		}
 
 		// Extract values
@@ -93,7 +102,7 @@ func main() {
 	tripsDP := make([]*types.Temporal, recordsIn)
 	tripsSED := make([]*types.Temporal, recordsIn)
 
-	fmt.Println("finish reading csv")
+	fmt.Printf("\n%d records read.\n%d incomplete records ignored.\n", recordsIn, nulls)
 
 	for i := 0; i < recordsIn; i++ {
 		// Simplify the trip using the DP and SED algorithms

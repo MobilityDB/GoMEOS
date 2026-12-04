@@ -48,8 +48,6 @@ func main() {
 		return
 	}
 
-	fmt.Println("Processing records (one marker per span set)")
-
 	noRecords := 0
 	noNulls := 0
 
