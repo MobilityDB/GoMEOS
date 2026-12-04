@@ -328,7 +328,7 @@ func main() {
 	}
 
 	fmt.Printf("\n%d trip records read.\n\n", noRecords)
-	matrixPrint(distance, true)
+	matrixPrint(distance, false)
 }
 
 // length is the length of the trajectory of a temporal point, in the units of its

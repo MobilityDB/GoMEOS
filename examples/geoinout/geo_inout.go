@@ -23,40 +23,39 @@ func main() {
 
 	// Input geometries in WKT format
 	pointWKT := "POINT(1 1)"
-	linestringWKT := "LINESTRING(1 1,2 2,1 1)"
-	polygonWKT := "POLYGON((1 1,1 2,2 2,2 1,1 1))"
+	linestringWKT := "Linestring(1 1,2 2,1 1)"
+	polygonWKT := "Polygon((1 1,1 2,2 2,2 1,1 1))"
 
-	// Read WKT into geometries
-	point, _ := types.GeoFromText(pointWKT, -1)
-	linestring, _ := types.GeoFromText(linestringWKT, -1)
-	polygon, _ := types.GeoFromText(polygonWKT, -1)
+	// Read WKT into geometries in SRID 4326, the one a GeoJSON geometry is in
+	point, _ := types.GeoFromText(pointWKT, 4326)
+	linestring, _ := types.GeoFromText(linestringWKT, 4326)
+	polygon, _ := types.GeoFromText(polygonWKT, 4326)
 
 	// Convert geometries to WKT
 	pointText, _ := point.AsText(6)
 	linestringText, _ := linestring.AsText(6)
 	polygonText, _ := polygon.AsText(6)
 
-	// Read the WKT strings back into geometries
-	point1, _ := types.GeoFromText(pointText, -1)
-	linestring1, _ := types.GeoFromText(linestringText, -1)
-	polygon1, _ := types.GeoFromText(polygonText, -1)
+	// Read the WKT strings back into geometries, in the SRID WKT does not state
+	point1, _ := types.GeoFromText(pointText, 4326)
+	linestring1, _ := types.GeoFromText(linestringText, 4326)
+	polygon1, _ := types.GeoFromText(polygonText, 4326)
 
 	// Each geometry read back is the same as the one written
 	if !same(point, point1) {
-		fmt.Printf("ERROR: Distinct input and output geometries in WKT\n%s\n%s", pointWKT, pointText)
+		fmt.Printf("ERROR: Distinct input and output geometries in WKT\n%s\n%s\n", pointWKT, pointText)
 	}
 	if !same(linestring, linestring1) {
-		fmt.Printf("ERROR: Distinct input and output geometries in WKT\n%s\n%s", linestringWKT, linestringText)
+		fmt.Printf("ERROR: Distinct input and output geometries in WKT\n%s\n%s\n", linestringWKT, linestringText)
 	}
 	if !same(polygon, polygon1) {
-		fmt.Printf("ERROR: Distinct input and output geometries in WKT\n%s\n%s", polygonWKT, polygonText)
+		fmt.Printf("ERROR: Distinct input and output geometries in WKT\n%s\n%s\n", polygonWKT, polygonText)
 	}
 
 	// Convert geometries to GeoJSON
-	srs := "EPSG:4326"
-	pointGeoJSON, _ := point.AsGeoJSON(1, 6, &srs)
-	linestringGeoJSON, _ := linestring.AsGeoJSON(1, 6, &srs)
-	polygonGeoJSON, _ := polygon.AsGeoJSON(1, 6, &srs)
+	pointGeoJSON, _ := point.AsGeoJSON(1, 6, nil)
+	linestringGeoJSON, _ := linestring.AsGeoJSON(1, 6, nil)
+	polygonGeoJSON, _ := polygon.AsGeoJSON(1, 6, nil)
 
 	// Read the GeoJSON strings back into geometries
 	point2, _ := types.GeoFromGeoJSON(pointGeoJSON)
@@ -65,13 +64,13 @@ func main() {
 
 	// Each geometry read back is the same as the one written
 	if !same(point, point2) {
-		fmt.Printf("ERROR: Distinct input and output geometries in GeoJSON\n%s\n%s", pointWKT, pointGeoJSON)
+		fmt.Printf("ERROR: Distinct input and output geometries in GeoJSON\n%s\n%s\n", pointWKT, pointGeoJSON)
 	}
 	if !same(linestring, linestring2) {
-		fmt.Printf("ERROR: Distinct input and output geometries in GeoJSON\n%s\n%s", linestringWKT, linestringGeoJSON)
+		fmt.Printf("ERROR: Distinct input and output geometries in GeoJSON\n%s\n%s\n", linestringWKT, linestringGeoJSON)
 	}
 	if !same(polygon, polygon2) {
-		fmt.Printf("ERROR: Distinct input and output geometries in GeoJSON\n%s\n%s", polygonWKT, polygonGeoJSON)
+		fmt.Printf("ERROR: Distinct input and output geometries in GeoJSON\n%s\n%s\n", polygonWKT, polygonGeoJSON)
 	}
 
 	// Convert geometries to HexEWKB, the WKB variant read from the endian text as
@@ -89,13 +88,13 @@ func main() {
 
 	// Each geometry read back is the same as the one written
 	if !same(point, point3) {
-		fmt.Printf("ERROR: Distinct input and output geometries in HexEWKB\n%s\n%s", pointWKT, pointText)
+		fmt.Printf("ERROR: Distinct input and output geometries in HexEWKB\n%s\n%s\n", pointWKT, pointHexEWKB)
 	}
 	if !same(linestring, linestring3) {
-		fmt.Printf("ERROR: Distinct input and output geometries in HexEWKB\n%s\n%s", linestringWKT, linestringText)
+		fmt.Printf("ERROR: Distinct input and output geometries in HexEWKB\n%s\n%s\n", linestringWKT, linestringHexEWKB)
 	}
 	if !same(polygon, polygon3) {
-		fmt.Printf("ERROR: Distinct input and output geometries in HexEWKB\n%s\n%s", polygonWKT, polygonText)
+		fmt.Printf("ERROR: Distinct input and output geometries in HexEWKB\n%s\n%s\n", polygonWKT, polygonHexEWKB)
 	}
 
 	// Print results

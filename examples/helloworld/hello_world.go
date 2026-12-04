@@ -1,7 +1,8 @@
 package main
 
 // MEOS example: meos/examples/01_hello_world.c, each temporal point read from its
-// text as #ExampleTGeomPointFromText of types/example_types_io_test.go reads one.
+// text as #ExampleTGeomPointFromText of types/example_types_io_test.go reads one,
+// and printed as its WKT and its MF-JSON.
 import (
 	"fmt"
 
@@ -18,8 +19,10 @@ func main() {
 	seq_disc_wkt := "{POINT(1 1)@2000-01-01, POINT(2 2)@2000-01-02}"
 	seq_linear_wkt := "[POINT(1 1)@2000-01-01, POINT(2 2)@2000-01-02]"
 	seq_step_wkt := "Interp=Step;[POINT(1 1)@2000-01-01, POINT(2 2)@2000-01-02]"
-	ss_linear_wkt := "{[POINT(1 1)@2000-01-01, POINT(2 2)@2000-01-02],[POINT(3 3)@2000-01-03, POINT(3 3)@2000-01-04]}"
-	ss_step_wkt := "Interp=Step;{[POINT(1 1)@2000-01-01, POINT(2 2)@2000-01-02],[POINT(3 3)@2000-01-03, POINT(3 3)@2000-01-04]}"
+	ss_linear_wkt := "{[POINT(1 1)@2000-01-01, POINT(2 2)@2000-01-02]," +
+		"[POINT(3 3)@2000-01-03, POINT(3 3)@2000-01-04]}"
+	ss_step_wkt := "Interp=Step;{[POINT(1 1)@2000-01-01, POINT(2 2)@2000-01-02]," +
+		"[POINT(3 3)@2000-01-03, POINT(3 3)@2000-01-04]}"
 
 	/* Read WKT into temporal point object */
 	inst, _ := types.TGeomPointFromText(inst_wkt)
@@ -29,21 +32,59 @@ func main() {
 	ss_linear, _ := types.TGeomPointFromText(ss_linear_wkt)
 	ss_step, _ := types.TGeomPointFromText(ss_step_wkt)
 
-	out := func(p *types.TGeomPoint) string {
-		s, _ := p.AsText(5)
+	/* Convert result to MF-JSON */
+	mfjson := func(p *types.TGeomPoint) string {
+		s, _ := p.AsMFJSON(1, 3, 6, nil)
 		return s
 	}
-	fmt.Println("--------------------Temporal Instant--------------------")
-	fmt.Println(out(inst))
-	fmt.Println("--------------------Temporal Sequence with Discrete Interpolation--------------------")
-	fmt.Println(out(seq_disc))
-	fmt.Println("--------------------Temporal Sequence with Linear Interpolation--------------------")
-	fmt.Println(out(seq_linear))
-	fmt.Println("--------------------Temporal Sequence with Step Interpolation--------------------")
-	fmt.Println(out(seq_step))
-	fmt.Println("--------------------Temporal Sequence Set with Linear Interpolation--------------------")
-	fmt.Println(out(ss_linear))
-	fmt.Println("--------------------Temporal Sequence Set with Step Interpolation--------------------")
-	fmt.Println(out(ss_step))
+	fmt.Printf("\n"+
+		"--------------------\n"+
+		"| Temporal Instant |\n"+
+		"--------------------\n\n"+
+		"WKT:\n"+
+		"----\n%s\n\n"+
+		"MF-JSON:\n"+
+		"--------\n%s\n", inst_wkt, mfjson(inst))
+	fmt.Printf("\n"+
+		"-------------------------------------------------\n"+
+		"| Temporal Sequence with Discrete Interpolation |\n"+
+		"-------------------------------------------------\n"+
+		"WKT:\n"+
+		"----\n%s\n\n"+
+		"MF-JSON:\n"+
+		"--------\n%s\n", seq_disc_wkt, mfjson(seq_disc))
+	fmt.Printf("\n"+
+		"-----------------------------------------------\n"+
+		"| Temporal Sequence with Linear Interpolation |\n"+
+		"-----------------------------------------------\n"+
+		"WKT:\n"+
+		"----\n%s\n\n"+
+		"MF-JSON:\n"+
+		"--------\n%s\n", seq_linear_wkt, mfjson(seq_linear))
+	fmt.Printf("\n"+
+		"--------------------------------------------\n"+
+		"| Temporal Sequence with Step Interpolation |\n"+
+		"--------------------------------------------\n"+
+		"WKT:\n"+
+		"----\n%s\n\n"+
+		"MF-JSON:\n"+
+		"--------\n%s\n", seq_step_wkt, mfjson(seq_step))
+	fmt.Printf("\n"+
+		"---------------------------------------------------\n"+
+		"| Temporal Sequence Set with Linear Interpolation |\n"+
+		"---------------------------------------------------\n"+
+		"WKT:\n"+
+		"----\n%s\n\n"+
+		"MF-JSON:\n"+
+		"--------\n%s\n", ss_linear_wkt, mfjson(ss_linear))
+	fmt.Printf("\n"+
+		"------------------------------------------------\n"+
+		"| Temporal Sequence Set with Step Interpolation |\n"+
+		"------------------------------------------------\n"+
+		"WKT:\n"+
+		"----\n%s\n\n"+
+		"MF-JSON:\n"+
+		"--------\n%s\n", ss_step_wkt, mfjson(ss_step))
+
 	functions.MeosFinalize()
 }

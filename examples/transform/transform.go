@@ -21,7 +21,7 @@ func main() {
 
 	transformed, _ := seq.Transform(25832)
 	transformed_output, _ := types.Cast[types.TGeomPoint](transformed).AsEWKT(6)
-	fmt.Printf("----------------------------\n")
-	fmt.Printf(" Original trip in SRID 4326\n")
-	fmt.Printf("----------------------------\n%s\n", transformed_output)
+	fmt.Printf("--------------------------------\n")
+	fmt.Printf(" Transformed trip in SRID 25832\n")
+	fmt.Printf("--------------------------------\n%s\n", transformed_output)
 }
