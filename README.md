@@ -111,11 +111,18 @@ Interp=Step;{[POINT(1 1)@2000-01-01 00:00:00+00, POINT(2 2)@2000-01-02 00:00:00+
 
 For more examples, you can see the [examples](https://github.com/MobilityDB/GoMEOS/tree/main/examples).
 
+Each example ports a C program of MobilityDB's
+[meos/examples](https://github.com/MobilityDB/MobilityDB/tree/master/meos/examples) and reads
+and writes the files of its `data` directory, the data every binding's examples share. Build
+an example, then run it from that directory:
+
 ```shell
-// Run ais.go example
-git clone git@github.com:MobilityDB/GoMEOS.git
+git clone https://github.com/MobilityDB/MobilityDB.git
+git clone https://github.com/MobilityDB/GoMEOS.git
 cd GoMEOS
-go run examples/ais/assemble/ais.go
+go build -o ais ./examples/ais/assemble
+cd ../MobilityDB/meos/examples
+../../../GoMEOS/ais
 ```
 
 # Documentation
