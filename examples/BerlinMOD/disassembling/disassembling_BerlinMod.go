@@ -91,7 +91,6 @@ func main() {
 
 	recordsIn := i
 
-	fmt.Println("finish reading csv")
 	// Open the output CSV file
 	outputFile, err := os.Create("data/berlinmod_instants.csv")
 	if err != nil {
@@ -103,16 +102,9 @@ func main() {
 	defer writer.Flush()
 
 	// Write the header line
-	fmt.Println("start writing csv")
 	writer.Write([]string{"tripid", "vehid", "day", "seqno", "geom", "t"})
 
 	recordsOut := 0
-	sum_nums := 0
-	for i := 0; i < len(trips)-1; i++ {
-		n, _ := trips[i].Trip.NumInstants()
-		sum_nums += n
-	}
-	fmt.Println(sum_nums)
 	for i := 0; i < len(trips); i++ {
 		insts, _ := trips[i].Trip.Instants()
 		for _, inst := range insts {
