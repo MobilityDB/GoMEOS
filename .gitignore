@@ -7,3 +7,6 @@ tools/meos-idl.json
 
 # tools/refresh-from-master.sh scratch (sibling clones + libmeos prefix).
 .meos-chain/
+
+# The example programs read and write the data of MobilityDB's meos/examples, never a copy here.
+/data/
