@@ -416,11 +416,22 @@ func (x *TS2Cell) op_teq_ts2cell_s2cell(cell S2Cell) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
+// op_teq_ts2cell_ts2cell is MEOS teq_ts2cell_ts2cell.
+func (x *TS2Cell) op_teq_ts2cell_ts2cell(temp2 *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
+	_r0, _err := functions.TeqTs2cellTs2cell(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
 // TEqual is the operator tEqual of TS2Cell: it calls the MEOS function whose second operand has the type of other.
 func (x *TS2Cell) TEqual(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *Temporal:
-		return x.op_teq_temporal_temporal(v)
+		return x.op_teq_ts2cell_ts2cell(v)
 	case S2Cell:
 		return x.op_teq_ts2cell_s2cell(v)
 	}
@@ -437,33 +448,6 @@ func (x *TS2Cell) op_tne_ts2cell_s2cell(cell S2Cell) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// TNotEqual is the operator tNotEqual of TS2Cell: it calls the MEOS function whose second operand has the type of other.
-func (x *TS2Cell) TNotEqual(other any) (*Temporal, error) {
-	switch v := other.(type) {
-	case *Temporal:
-		return x.op_tne_temporal_temporal(v)
-	case S2Cell:
-		return x.op_tne_ts2cell_s2cell(v)
-	}
-	return nil, fmt.Errorf("TNotEqual of TS2Cell takes no %T", other)
-}
-
-// op_teq_ts2cell_ts2cell is MEOS teq_ts2cell_ts2cell.
-func (x *TS2Cell) op_teq_ts2cell_ts2cell(temp2 *Temporal) (*Temporal, error) {
-	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(temp2)
-	_r0, _err := functions.TeqTs2cellTs2cell(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return TemporalFromPointer(_r0.Pointer()), nil
-}
-
-// Teq is the operator teq of TS2Cell, MEOS teq_ts2cell_ts2cell.
-func (x *TS2Cell) Teq(temp2 *Temporal) (*Temporal, error) {
-	return x.op_teq_ts2cell_ts2cell(temp2)
-}
-
 // op_tne_ts2cell_ts2cell is MEOS tne_ts2cell_ts2cell.
 func (x *TS2Cell) op_tne_ts2cell_ts2cell(temp2 *Temporal) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
@@ -475,9 +459,15 @@ func (x *TS2Cell) op_tne_ts2cell_ts2cell(temp2 *Temporal) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// Tne is the operator tne of TS2Cell, MEOS tne_ts2cell_ts2cell.
-func (x *TS2Cell) Tne(temp2 *Temporal) (*Temporal, error) {
-	return x.op_tne_ts2cell_ts2cell(temp2)
+// TNotEqual is the operator tNotEqual of TS2Cell: it calls the MEOS function whose second operand has the type of other.
+func (x *TS2Cell) TNotEqual(other any) (*Temporal, error) {
+	switch v := other.(type) {
+	case *Temporal:
+		return x.op_tne_ts2cell_ts2cell(v)
+	case S2Cell:
+		return x.op_tne_ts2cell_s2cell(v)
+	}
+	return nil, fmt.Errorf("TNotEqual of TS2Cell takes no %T", other)
 }
 
 // TS2CellTCount is the aggregate tCount: MEOS temporal_tcount_transfn over the values, then temporal_tagg_finalfn.

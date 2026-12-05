@@ -621,11 +621,22 @@ func (x *TH3Index) op_teq_th3index_h3index(cell H3Index) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
+// op_teq_th3index_th3index is MEOS teq_th3index_th3index.
+func (x *TH3Index) op_teq_th3index_th3index(temp2 *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
+	_r0, _err := functions.TeqTh3indexTh3index(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
 // TEqual is the operator tEqual of TH3Index: it calls the MEOS function whose second operand has the type of other.
 func (x *TH3Index) TEqual(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *Temporal:
-		return x.op_teq_temporal_temporal(v)
+		return x.op_teq_th3index_th3index(v)
 	case H3Index:
 		return x.op_teq_th3index_h3index(v)
 	}
@@ -642,33 +653,6 @@ func (x *TH3Index) op_tne_th3index_h3index(cell H3Index) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// TNotEqual is the operator tNotEqual of TH3Index: it calls the MEOS function whose second operand has the type of other.
-func (x *TH3Index) TNotEqual(other any) (*Temporal, error) {
-	switch v := other.(type) {
-	case *Temporal:
-		return x.op_tne_temporal_temporal(v)
-	case H3Index:
-		return x.op_tne_th3index_h3index(v)
-	}
-	return nil, fmt.Errorf("TNotEqual of TH3Index takes no %T", other)
-}
-
-// op_teq_th3index_th3index is MEOS teq_th3index_th3index.
-func (x *TH3Index) op_teq_th3index_th3index(temp2 *Temporal) (*Temporal, error) {
-	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(temp2)
-	_r0, _err := functions.TeqTh3indexTh3index(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return TemporalFromPointer(_r0.Pointer()), nil
-}
-
-// Teq is the operator teq of TH3Index, MEOS teq_th3index_th3index.
-func (x *TH3Index) Teq(temp2 *Temporal) (*Temporal, error) {
-	return x.op_teq_th3index_th3index(temp2)
-}
-
 // op_tne_th3index_th3index is MEOS tne_th3index_th3index.
 func (x *TH3Index) op_tne_th3index_th3index(temp2 *Temporal) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
@@ -680,9 +664,15 @@ func (x *TH3Index) op_tne_th3index_th3index(temp2 *Temporal) (*Temporal, error) 
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// Tne is the operator tne of TH3Index, MEOS tne_th3index_th3index.
-func (x *TH3Index) Tne(temp2 *Temporal) (*Temporal, error) {
-	return x.op_tne_th3index_th3index(temp2)
+// TNotEqual is the operator tNotEqual of TH3Index: it calls the MEOS function whose second operand has the type of other.
+func (x *TH3Index) TNotEqual(other any) (*Temporal, error) {
+	switch v := other.(type) {
+	case *Temporal:
+		return x.op_tne_th3index_th3index(v)
+	case H3Index:
+		return x.op_tne_th3index_h3index(v)
+	}
+	return nil, fmt.Errorf("TNotEqual of TH3Index takes no %T", other)
 }
 
 // TH3IndexTCount is the aggregate tCount: MEOS temporal_tcount_transfn over the values, then temporal_tagg_finalfn.
