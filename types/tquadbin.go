@@ -460,11 +460,22 @@ func (x *TQuadbin) op_teq_tquadbin_quadbin(cell Quadbin) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
+// op_teq_tquadbin_tquadbin is MEOS teq_tquadbin_tquadbin.
+func (x *TQuadbin) op_teq_tquadbin_tquadbin(temp2 *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
+	_r0, _err := functions.TeqTquadbinTquadbin(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
 // TEqual is the operator tEqual of TQuadbin: it calls the MEOS function whose second operand has the type of other.
 func (x *TQuadbin) TEqual(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *Temporal:
-		return x.op_teq_temporal_temporal(v)
+		return x.op_teq_tquadbin_tquadbin(v)
 	case Quadbin:
 		return x.op_teq_tquadbin_quadbin(v)
 	}
@@ -481,33 +492,6 @@ func (x *TQuadbin) op_tne_tquadbin_quadbin(cell Quadbin) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// TNotEqual is the operator tNotEqual of TQuadbin: it calls the MEOS function whose second operand has the type of other.
-func (x *TQuadbin) TNotEqual(other any) (*Temporal, error) {
-	switch v := other.(type) {
-	case *Temporal:
-		return x.op_tne_temporal_temporal(v)
-	case Quadbin:
-		return x.op_tne_tquadbin_quadbin(v)
-	}
-	return nil, fmt.Errorf("TNotEqual of TQuadbin takes no %T", other)
-}
-
-// op_teq_tquadbin_tquadbin is MEOS teq_tquadbin_tquadbin.
-func (x *TQuadbin) op_teq_tquadbin_tquadbin(temp2 *Temporal) (*Temporal, error) {
-	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(temp2)
-	_r0, _err := functions.TeqTquadbinTquadbin(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return TemporalFromPointer(_r0.Pointer()), nil
-}
-
-// Teq is the operator teq of TQuadbin, MEOS teq_tquadbin_tquadbin.
-func (x *TQuadbin) Teq(temp2 *Temporal) (*Temporal, error) {
-	return x.op_teq_tquadbin_tquadbin(temp2)
-}
-
 // op_tne_tquadbin_tquadbin is MEOS tne_tquadbin_tquadbin.
 func (x *TQuadbin) op_tne_tquadbin_tquadbin(temp2 *Temporal) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
@@ -519,9 +503,15 @@ func (x *TQuadbin) op_tne_tquadbin_tquadbin(temp2 *Temporal) (*Temporal, error) 
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// Tne is the operator tne of TQuadbin, MEOS tne_tquadbin_tquadbin.
-func (x *TQuadbin) Tne(temp2 *Temporal) (*Temporal, error) {
-	return x.op_tne_tquadbin_tquadbin(temp2)
+// TNotEqual is the operator tNotEqual of TQuadbin: it calls the MEOS function whose second operand has the type of other.
+func (x *TQuadbin) TNotEqual(other any) (*Temporal, error) {
+	switch v := other.(type) {
+	case *Temporal:
+		return x.op_tne_tquadbin_tquadbin(v)
+	case Quadbin:
+		return x.op_tne_tquadbin_quadbin(v)
+	}
+	return nil, fmt.Errorf("TNotEqual of TQuadbin takes no %T", other)
 }
 
 // TQuadbinTCount is the aggregate tCount: MEOS temporal_tcount_transfn over the values, then temporal_tagg_finalfn.
