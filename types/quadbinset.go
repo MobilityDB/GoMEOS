@@ -203,8 +203,8 @@ func (x *QuadbinSet) op_always_eq_quadbinset_tquadbin(tqb *Temporal) (int, error
 	return _r0, nil
 }
 
-// AlwaysEq is the operator alwaysEq of QuadbinSet, MEOS always_eq_quadbinset_tquadbin.
-func (x *QuadbinSet) AlwaysEq(tqb *Temporal) (int, error) {
+// AEqual is the operator aEqual of QuadbinSet, MEOS always_eq_quadbinset_tquadbin.
+func (x *QuadbinSet) AEqual(tqb *Temporal) (int, error) {
 	return x.op_always_eq_quadbinset_tquadbin(tqb)
 }
 
@@ -240,8 +240,8 @@ func (x *QuadbinSet) op_ever_eq_quadbinset_tquadbin(tqb *Temporal) (int, error) 
 	return _r0, nil
 }
 
-// EverEq is the operator everEq of QuadbinSet, MEOS ever_eq_quadbinset_tquadbin.
-func (x *QuadbinSet) EverEq(tqb *Temporal) (int, error) {
+// EEqual is the operator eEqual of QuadbinSet, MEOS ever_eq_quadbinset_tquadbin.
+func (x *QuadbinSet) EEqual(tqb *Temporal) (int, error) {
 	return x.op_ever_eq_quadbinset_tquadbin(tqb)
 }
 

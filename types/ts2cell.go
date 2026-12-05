@@ -284,8 +284,8 @@ func (x *TS2Cell) op_always_eq_ts2cell_ts2cell(temp2 *Temporal) (int, error) {
 	return _r0, nil
 }
 
-// AlwaysEq is the operator alwaysEq of TS2Cell: it calls the MEOS function whose second operand has the type of other.
-func (x *TS2Cell) AlwaysEq(other any) (int, error) {
+// AEqual is the operator aEqual of TS2Cell: it calls the MEOS function whose second operand has the type of other.
+func (x *TS2Cell) AEqual(other any) (int, error) {
 	switch v := other.(type) {
 	case *Set:
 		return x.op_always_eq_ts2cell_s2cellset(v)
@@ -294,7 +294,7 @@ func (x *TS2Cell) AlwaysEq(other any) (int, error) {
 	case S2Cell:
 		return x.op_always_eq_ts2cell_s2cell(v)
 	}
-	return 0, fmt.Errorf("AlwaysEq of TS2Cell takes no %T", other)
+	return 0, fmt.Errorf("AEqual of TS2Cell takes no %T", other)
 }
 
 // op_always_ne_ts2cell_s2cell is MEOS always_ne_ts2cell_s2cell.
@@ -318,15 +318,15 @@ func (x *TS2Cell) op_always_ne_ts2cell_ts2cell(temp2 *Temporal) (int, error) {
 	return _r0, nil
 }
 
-// AlwaysNe is the operator alwaysNe of TS2Cell: it calls the MEOS function whose second operand has the type of other.
-func (x *TS2Cell) AlwaysNe(other any) (int, error) {
+// ANotEqual is the operator aNotEqual of TS2Cell: it calls the MEOS function whose second operand has the type of other.
+func (x *TS2Cell) ANotEqual(other any) (int, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_ne_ts2cell_ts2cell(v)
 	case S2Cell:
 		return x.op_always_ne_ts2cell_s2cell(v)
 	}
-	return 0, fmt.Errorf("AlwaysNe of TS2Cell takes no %T", other)
+	return 0, fmt.Errorf("ANotEqual of TS2Cell takes no %T", other)
 }
 
 // op_ever_eq_ts2cell_s2cellset is MEOS ever_eq_ts2cell_s2cellset.
@@ -361,8 +361,8 @@ func (x *TS2Cell) op_ever_eq_ts2cell_ts2cell(temp2 *Temporal) (int, error) {
 	return _r0, nil
 }
 
-// EverEq is the operator everEq of TS2Cell: it calls the MEOS function whose second operand has the type of other.
-func (x *TS2Cell) EverEq(other any) (int, error) {
+// EEqual is the operator eEqual of TS2Cell: it calls the MEOS function whose second operand has the type of other.
+func (x *TS2Cell) EEqual(other any) (int, error) {
 	switch v := other.(type) {
 	case *Set:
 		return x.op_ever_eq_ts2cell_s2cellset(v)
@@ -371,7 +371,7 @@ func (x *TS2Cell) EverEq(other any) (int, error) {
 	case S2Cell:
 		return x.op_ever_eq_ts2cell_s2cell(v)
 	}
-	return 0, fmt.Errorf("EverEq of TS2Cell takes no %T", other)
+	return 0, fmt.Errorf("EEqual of TS2Cell takes no %T", other)
 }
 
 // op_ever_ne_ts2cell_s2cell is MEOS ever_ne_ts2cell_s2cell.
@@ -395,15 +395,15 @@ func (x *TS2Cell) op_ever_ne_ts2cell_ts2cell(temp2 *Temporal) (int, error) {
 	return _r0, nil
 }
 
-// EverNe is the operator everNe of TS2Cell: it calls the MEOS function whose second operand has the type of other.
-func (x *TS2Cell) EverNe(other any) (int, error) {
+// ENotEqual is the operator eNotEqual of TS2Cell: it calls the MEOS function whose second operand has the type of other.
+func (x *TS2Cell) ENotEqual(other any) (int, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_ne_ts2cell_ts2cell(v)
 	case S2Cell:
 		return x.op_ever_ne_ts2cell_s2cell(v)
 	}
-	return 0, fmt.Errorf("EverNe of TS2Cell takes no %T", other)
+	return 0, fmt.Errorf("ENotEqual of TS2Cell takes no %T", other)
 }
 
 // op_teq_ts2cell_s2cell is MEOS teq_ts2cell_s2cell.
@@ -414,6 +414,38 @@ func (x *TS2Cell) op_teq_ts2cell_s2cell(cell S2Cell) (*Temporal, error) {
 		return nil, _err
 	}
 	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// TEqual is the operator tEqual of TS2Cell: it calls the MEOS function whose second operand has the type of other.
+func (x *TS2Cell) TEqual(other any) (*Temporal, error) {
+	switch v := other.(type) {
+	case *Temporal:
+		return x.op_teq_temporal_temporal(v)
+	case S2Cell:
+		return x.op_teq_ts2cell_s2cell(v)
+	}
+	return nil, fmt.Errorf("TEqual of TS2Cell takes no %T", other)
+}
+
+// op_tne_ts2cell_s2cell is MEOS tne_ts2cell_s2cell.
+func (x *TS2Cell) op_tne_ts2cell_s2cell(cell S2Cell) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	_r0, _err := functions.TneTs2cellS2cell(functions.TemporalFromPointer(x.Pointer()), functions.S2CellId(cell))
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// TNotEqual is the operator tNotEqual of TS2Cell: it calls the MEOS function whose second operand has the type of other.
+func (x *TS2Cell) TNotEqual(other any) (*Temporal, error) {
+	switch v := other.(type) {
+	case *Temporal:
+		return x.op_tne_temporal_temporal(v)
+	case S2Cell:
+		return x.op_tne_ts2cell_s2cell(v)
+	}
+	return nil, fmt.Errorf("TNotEqual of TS2Cell takes no %T", other)
 }
 
 // op_teq_ts2cell_ts2cell is MEOS teq_ts2cell_ts2cell.
@@ -427,25 +459,9 @@ func (x *TS2Cell) op_teq_ts2cell_ts2cell(temp2 *Temporal) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// Teq is the operator teq of TS2Cell: it calls the MEOS function whose second operand has the type of other.
-func (x *TS2Cell) Teq(other any) (*Temporal, error) {
-	switch v := other.(type) {
-	case *Temporal:
-		return x.op_teq_ts2cell_ts2cell(v)
-	case S2Cell:
-		return x.op_teq_ts2cell_s2cell(v)
-	}
-	return nil, fmt.Errorf("Teq of TS2Cell takes no %T", other)
-}
-
-// op_tne_ts2cell_s2cell is MEOS tne_ts2cell_s2cell.
-func (x *TS2Cell) op_tne_ts2cell_s2cell(cell S2Cell) (*Temporal, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.TneTs2cellS2cell(functions.TemporalFromPointer(x.Pointer()), functions.S2CellId(cell))
-	if _err != nil {
-		return nil, _err
-	}
-	return TemporalFromPointer(_r0.Pointer()), nil
+// Teq is the operator teq of TS2Cell, MEOS teq_ts2cell_ts2cell.
+func (x *TS2Cell) Teq(temp2 *Temporal) (*Temporal, error) {
+	return x.op_teq_ts2cell_ts2cell(temp2)
 }
 
 // op_tne_ts2cell_ts2cell is MEOS tne_ts2cell_ts2cell.
@@ -459,15 +475,9 @@ func (x *TS2Cell) op_tne_ts2cell_ts2cell(temp2 *Temporal) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// Tne is the operator tne of TS2Cell: it calls the MEOS function whose second operand has the type of other.
-func (x *TS2Cell) Tne(other any) (*Temporal, error) {
-	switch v := other.(type) {
-	case *Temporal:
-		return x.op_tne_ts2cell_ts2cell(v)
-	case S2Cell:
-		return x.op_tne_ts2cell_s2cell(v)
-	}
-	return nil, fmt.Errorf("Tne of TS2Cell takes no %T", other)
+// Tne is the operator tne of TS2Cell, MEOS tne_ts2cell_ts2cell.
+func (x *TS2Cell) Tne(temp2 *Temporal) (*Temporal, error) {
+	return x.op_tne_ts2cell_ts2cell(temp2)
 }
 
 // TS2CellTCount is the aggregate tCount: MEOS temporal_tcount_transfn over the values, then temporal_tagg_finalfn.

@@ -315,8 +315,8 @@ func (x *PCPoint) op_always_eq_pcpoint_tpcpoint(temp *Temporal) (int, error) {
 	return _r0, nil
 }
 
-// AlwaysEq is the operator alwaysEq of PCPoint, MEOS always_eq_pcpoint_tpcpoint.
-func (x *PCPoint) AlwaysEq(temp *Temporal) (int, error) {
+// AEqual is the operator aEqual of PCPoint, MEOS always_eq_pcpoint_tpcpoint.
+func (x *PCPoint) AEqual(temp *Temporal) (int, error) {
 	return x.op_always_eq_pcpoint_tpcpoint(temp)
 }
 
@@ -331,8 +331,8 @@ func (x *PCPoint) op_always_ne_pcpoint_tpcpoint(temp *Temporal) (int, error) {
 	return _r0, nil
 }
 
-// AlwaysNe is the operator alwaysNe of PCPoint, MEOS always_ne_pcpoint_tpcpoint.
-func (x *PCPoint) AlwaysNe(temp *Temporal) (int, error) {
+// ANotEqual is the operator aNotEqual of PCPoint, MEOS always_ne_pcpoint_tpcpoint.
+func (x *PCPoint) ANotEqual(temp *Temporal) (int, error) {
 	return x.op_always_ne_pcpoint_tpcpoint(temp)
 }
 
@@ -363,8 +363,8 @@ func (x *PCPoint) op_ever_eq_pcpoint_tpcpoint(temp *Temporal) (int, error) {
 	return _r0, nil
 }
 
-// EverEq is the operator everEq of PCPoint, MEOS ever_eq_pcpoint_tpcpoint.
-func (x *PCPoint) EverEq(temp *Temporal) (int, error) {
+// EEqual is the operator eEqual of PCPoint, MEOS ever_eq_pcpoint_tpcpoint.
+func (x *PCPoint) EEqual(temp *Temporal) (int, error) {
 	return x.op_ever_eq_pcpoint_tpcpoint(temp)
 }
 
@@ -379,8 +379,8 @@ func (x *PCPoint) op_ever_ne_pcpoint_tpcpoint(temp *Temporal) (int, error) {
 	return _r0, nil
 }
 
-// EverNe is the operator everNe of PCPoint, MEOS ever_ne_pcpoint_tpcpoint.
-func (x *PCPoint) EverNe(temp *Temporal) (int, error) {
+// ENotEqual is the operator eNotEqual of PCPoint, MEOS ever_ne_pcpoint_tpcpoint.
+func (x *PCPoint) ENotEqual(temp *Temporal) (int, error) {
 	return x.op_ever_ne_pcpoint_tpcpoint(temp)
 }
 
@@ -427,8 +427,8 @@ func (x *PCPoint) op_teq_pcpoint_tpcpoint(temp *Temporal) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// Teq is the operator teq of PCPoint, MEOS teq_pcpoint_tpcpoint.
-func (x *PCPoint) Teq(temp *Temporal) (*Temporal, error) {
+// TEqual is the operator tEqual of PCPoint, MEOS teq_pcpoint_tpcpoint.
+func (x *PCPoint) TEqual(temp *Temporal) (*Temporal, error) {
 	return x.op_teq_pcpoint_tpcpoint(temp)
 }
 
@@ -443,8 +443,8 @@ func (x *PCPoint) op_tne_pcpoint_tpcpoint(temp *Temporal) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// Tne is the operator tne of PCPoint, MEOS tne_pcpoint_tpcpoint.
-func (x *PCPoint) Tne(temp *Temporal) (*Temporal, error) {
+// TNotEqual is the operator tNotEqual of PCPoint, MEOS tne_pcpoint_tpcpoint.
+func (x *PCPoint) TNotEqual(temp *Temporal) (*Temporal, error) {
 	return x.op_tne_pcpoint_tpcpoint(temp)
 }
 

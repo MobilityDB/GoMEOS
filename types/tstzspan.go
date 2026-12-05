@@ -237,6 +237,22 @@ func TsTzSpanMinus(t int64, s *Span) (*SpanSet, error) {
 	return SpanSetFromPointer(_r0.Pointer()), nil
 }
 
+// op_always_overlaps_tstzspan_temporal is MEOS always_overlaps_tstzspan_temporal.
+func (x *TsTzSpan) op_always_overlaps_tstzspan_temporal(temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.AlwaysOverlapsTstzspanTemporal(functions.SpanFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// AOverlaps is the operator aOverlaps of TsTzSpan, MEOS always_overlaps_tstzspan_temporal.
+func (x *TsTzSpan) AOverlaps(temp *Temporal) (int, error) {
+	return x.op_always_overlaps_tstzspan_temporal(temp)
+}
+
 // op_adjacent_span_timestamptz is MEOS adjacent_span_timestamptz.
 func (x *TsTzSpan) op_adjacent_span_timestamptz(t int64) (bool, error) {
 	defer runtime.KeepAlive(x)
@@ -329,22 +345,6 @@ func (x *TsTzSpan) After(other any) (bool, error) {
 		return x.op_after_span_timestamptz(v)
 	}
 	return false, fmt.Errorf("After of TsTzSpan takes no %T", other)
-}
-
-// op_always_overlaps_tstzspan_temporal is MEOS always_overlaps_tstzspan_temporal.
-func (x *TsTzSpan) op_always_overlaps_tstzspan_temporal(temp *Temporal) (int, error) {
-	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(temp)
-	_r0, _err := functions.AlwaysOverlapsTstzspanTemporal(functions.SpanFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
-	if _err != nil {
-		return 0, _err
-	}
-	return _r0, nil
-}
-
-// AlwaysOverlaps is the operator alwaysOverlaps of TsTzSpan, MEOS always_overlaps_tstzspan_temporal.
-func (x *TsTzSpan) AlwaysOverlaps(temp *Temporal) (int, error) {
-	return x.op_always_overlaps_tstzspan_temporal(temp)
 }
 
 // op_before_span_timestamptz is MEOS before_span_timestamptz.
@@ -521,8 +521,8 @@ func (x *TsTzSpan) op_ever_overlaps_tstzspan_temporal(temp *Temporal) (int, erro
 	return _r0, nil
 }
 
-// EverOverlaps is the operator everOverlaps of TsTzSpan, MEOS ever_overlaps_tstzspan_temporal.
-func (x *TsTzSpan) EverOverlaps(temp *Temporal) (int, error) {
+// EOverlaps is the operator eOverlaps of TsTzSpan, MEOS ever_overlaps_tstzspan_temporal.
+func (x *TsTzSpan) EOverlaps(temp *Temporal) (int, error) {
 	return x.op_ever_overlaps_tstzspan_temporal(temp)
 }
 

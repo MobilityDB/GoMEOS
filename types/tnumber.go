@@ -294,20 +294,26 @@ func (x *TNumber) DeltaValue() (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// op_add_tnumber_tnumber is MEOS add_tnumber_tnumber.
-func (x *TNumber) op_add_tnumber_tnumber(tnumber2 *Temporal) (*Temporal, error) {
+// op_always_overlaps_tnumber_tbox is MEOS always_overlaps_tnumber_tbox.
+func (x *TNumber) op_always_overlaps_tnumber_tbox(bbox *TBox) (int, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(tnumber2)
-	_r0, _err := functions.AddTnumberTnumber(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(tnumber2.Pointer()))
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.AlwaysOverlapsTnumberTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
-		return nil, _err
+		return 0, _err
 	}
-	return TemporalFromPointer(_r0.Pointer()), nil
+	return _r0, nil
 }
 
-// Add is the operator add of TNumber, MEOS add_tnumber_tnumber.
-func (x *TNumber) Add(tnumber2 *Temporal) (*Temporal, error) {
-	return x.op_add_tnumber_tnumber(tnumber2)
+// AOverlaps is the operator aOverlaps of TNumber: it calls the MEOS function whose second operand has the type of other.
+func (x *TNumber) AOverlaps(other any) (int, error) {
+	switch v := other.(type) {
+	case *TBox:
+		return x.op_always_overlaps_tnumber_tbox(v)
+	case *Temporal:
+		return x.op_always_overlaps_temporal_temporal(v)
+	}
+	return 0, fmt.Errorf("AOverlaps of TNumber takes no %T", other)
 }
 
 // op_adjacent_tnumber_numspan is MEOS adjacent_tnumber_numspan.
@@ -389,28 +395,6 @@ func (x *TNumber) After(other any) (bool, error) {
 		return x.op_after_tnumber_tnumber(v)
 	}
 	return false, fmt.Errorf("After of TNumber takes no %T", other)
-}
-
-// op_always_overlaps_tnumber_tbox is MEOS always_overlaps_tnumber_tbox.
-func (x *TNumber) op_always_overlaps_tnumber_tbox(bbox *TBox) (int, error) {
-	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(bbox)
-	_r0, _err := functions.AlwaysOverlapsTnumberTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()))
-	if _err != nil {
-		return 0, _err
-	}
-	return _r0, nil
-}
-
-// AlwaysOverlaps is the operator alwaysOverlaps of TNumber: it calls the MEOS function whose second operand has the type of other.
-func (x *TNumber) AlwaysOverlaps(other any) (int, error) {
-	switch v := other.(type) {
-	case *TBox:
-		return x.op_always_overlaps_tnumber_tbox(v)
-	case *Temporal:
-		return x.op_always_overlaps_temporal_temporal(v)
-	}
-	return 0, fmt.Errorf("AlwaysOverlaps of TNumber takes no %T", other)
 }
 
 // op_before_tnumber_tbox is MEOS before_tnumber_tbox.
@@ -540,22 +524,6 @@ func (x *TNumber) Contains(other any) (bool, error) {
 	return false, fmt.Errorf("Contains of TNumber takes no %T", other)
 }
 
-// op_div_tnumber_tnumber is MEOS div_tnumber_tnumber.
-func (x *TNumber) op_div_tnumber_tnumber(tnumber2 *Temporal) (*Temporal, error) {
-	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(tnumber2)
-	_r0, _err := functions.DivTnumberTnumber(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(tnumber2.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return TemporalFromPointer(_r0.Pointer()), nil
-}
-
-// Div is the operator div of TNumber, MEOS div_tnumber_tnumber.
-func (x *TNumber) Div(tnumber2 *Temporal) (*Temporal, error) {
-	return x.op_div_tnumber_tnumber(tnumber2)
-}
-
 // op_ever_overlaps_tnumber_tbox is MEOS ever_overlaps_tnumber_tbox.
 func (x *TNumber) op_ever_overlaps_tnumber_tbox(bbox *TBox) (int, error) {
 	defer runtime.KeepAlive(x)
@@ -567,15 +535,15 @@ func (x *TNumber) op_ever_overlaps_tnumber_tbox(bbox *TBox) (int, error) {
 	return _r0, nil
 }
 
-// EverOverlaps is the operator everOverlaps of TNumber: it calls the MEOS function whose second operand has the type of other.
-func (x *TNumber) EverOverlaps(other any) (int, error) {
+// EOverlaps is the operator eOverlaps of TNumber: it calls the MEOS function whose second operand has the type of other.
+func (x *TNumber) EOverlaps(other any) (int, error) {
 	switch v := other.(type) {
 	case *TBox:
 		return x.op_ever_overlaps_tnumber_tbox(v)
 	case *Temporal:
 		return x.op_ever_overlaps_temporal_temporal(v)
 	}
-	return 0, fmt.Errorf("EverOverlaps of TNumber takes no %T", other)
+	return 0, fmt.Errorf("EOverlaps of TNumber takes no %T", other)
 }
 
 // op_left_tnumber_numspan is MEOS left_tnumber_numspan.
@@ -622,22 +590,6 @@ func (x *TNumber) Left(other any) (bool, error) {
 		return x.op_left_tnumber_tnumber(v)
 	}
 	return false, fmt.Errorf("Left of TNumber takes no %T", other)
-}
-
-// op_mul_tnumber_tnumber is MEOS mul_tnumber_tnumber.
-func (x *TNumber) op_mul_tnumber_tnumber(tnumber2 *Temporal) (*Temporal, error) {
-	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(tnumber2)
-	_r0, _err := functions.MulTnumberTnumber(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(tnumber2.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return TemporalFromPointer(_r0.Pointer()), nil
-}
-
-// Mul is the operator mul of TNumber, MEOS mul_tnumber_tnumber.
-func (x *TNumber) Mul(tnumber2 *Temporal) (*Temporal, error) {
-	return x.op_mul_tnumber_tnumber(tnumber2)
 }
 
 // op_overafter_tnumber_tbox is MEOS overafter_tnumber_tbox.
@@ -940,20 +892,20 @@ func (x *TNumber) Same(other any) (bool, error) {
 	return false, fmt.Errorf("Same of TNumber takes no %T", other)
 }
 
-// op_sub_tnumber_tnumber is MEOS sub_tnumber_tnumber.
-func (x *TNumber) op_sub_tnumber_tnumber(tnumber2 *Temporal) (*Temporal, error) {
+// op_add_tnumber_tnumber is MEOS add_tnumber_tnumber.
+func (x *TNumber) op_add_tnumber_tnumber(tnumber2 *Temporal) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(tnumber2)
-	_r0, _err := functions.SubTnumberTnumber(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(tnumber2.Pointer()))
+	_r0, _err := functions.AddTnumberTnumber(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(tnumber2.Pointer()))
 	if _err != nil {
 		return nil, _err
 	}
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// Sub is the operator sub of TNumber, MEOS sub_tnumber_tnumber.
-func (x *TNumber) Sub(tnumber2 *Temporal) (*Temporal, error) {
-	return x.op_sub_tnumber_tnumber(tnumber2)
+// TAdd is the operator tAdd of TNumber, MEOS add_tnumber_tnumber.
+func (x *TNumber) TAdd(tnumber2 *Temporal) (*Temporal, error) {
+	return x.op_add_tnumber_tnumber(tnumber2)
 }
 
 // op_tdistance_tnumber_tnumber is MEOS tdistance_tnumber_tnumber.
@@ -970,4 +922,52 @@ func (x *TNumber) op_tdistance_tnumber_tnumber(temp2 *Temporal) (*Temporal, erro
 // TDistance is the operator tDistance of TNumber, MEOS tdistance_tnumber_tnumber.
 func (x *TNumber) TDistance(temp2 *Temporal) (*Temporal, error) {
 	return x.op_tdistance_tnumber_tnumber(temp2)
+}
+
+// op_div_tnumber_tnumber is MEOS div_tnumber_tnumber.
+func (x *TNumber) op_div_tnumber_tnumber(tnumber2 *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(tnumber2)
+	_r0, _err := functions.DivTnumberTnumber(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(tnumber2.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// TDiv is the operator tDiv of TNumber, MEOS div_tnumber_tnumber.
+func (x *TNumber) TDiv(tnumber2 *Temporal) (*Temporal, error) {
+	return x.op_div_tnumber_tnumber(tnumber2)
+}
+
+// op_mul_tnumber_tnumber is MEOS mul_tnumber_tnumber.
+func (x *TNumber) op_mul_tnumber_tnumber(tnumber2 *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(tnumber2)
+	_r0, _err := functions.MulTnumberTnumber(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(tnumber2.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// TMul is the operator tMul of TNumber, MEOS mul_tnumber_tnumber.
+func (x *TNumber) TMul(tnumber2 *Temporal) (*Temporal, error) {
+	return x.op_mul_tnumber_tnumber(tnumber2)
+}
+
+// op_sub_tnumber_tnumber is MEOS sub_tnumber_tnumber.
+func (x *TNumber) op_sub_tnumber_tnumber(tnumber2 *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(tnumber2)
+	_r0, _err := functions.SubTnumberTnumber(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(tnumber2.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// TSub is the operator tSub of TNumber, MEOS sub_tnumber_tnumber.
+func (x *TNumber) TSub(tnumber2 *Temporal) (*Temporal, error) {
+	return x.op_sub_tnumber_tnumber(tnumber2)
 }

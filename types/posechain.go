@@ -490,8 +490,8 @@ func (x *PoseChain) op_always_eq_posechain_tposechain(temp *Temporal) (int, erro
 	return _r0, nil
 }
 
-// AlwaysEq is the operator alwaysEq of PoseChain, MEOS always_eq_posechain_tposechain.
-func (x *PoseChain) AlwaysEq(temp *Temporal) (int, error) {
+// AEqual is the operator aEqual of PoseChain, MEOS always_eq_posechain_tposechain.
+func (x *PoseChain) AEqual(temp *Temporal) (int, error) {
 	return x.op_always_eq_posechain_tposechain(temp)
 }
 
@@ -506,8 +506,8 @@ func (x *PoseChain) op_always_ne_posechain_tposechain(temp *Temporal) (int, erro
 	return _r0, nil
 }
 
-// AlwaysNe is the operator alwaysNe of PoseChain, MEOS always_ne_posechain_tposechain.
-func (x *PoseChain) AlwaysNe(temp *Temporal) (int, error) {
+// ANotEqual is the operator aNotEqual of PoseChain, MEOS always_ne_posechain_tposechain.
+func (x *PoseChain) ANotEqual(temp *Temporal) (int, error) {
 	return x.op_always_ne_posechain_tposechain(temp)
 }
 
@@ -584,8 +584,8 @@ func (x *PoseChain) op_ever_eq_posechain_tposechain(temp *Temporal) (int, error)
 	return _r0, nil
 }
 
-// EverEq is the operator everEq of PoseChain, MEOS ever_eq_posechain_tposechain.
-func (x *PoseChain) EverEq(temp *Temporal) (int, error) {
+// EEqual is the operator eEqual of PoseChain, MEOS ever_eq_posechain_tposechain.
+func (x *PoseChain) EEqual(temp *Temporal) (int, error) {
 	return x.op_ever_eq_posechain_tposechain(temp)
 }
 
@@ -600,8 +600,8 @@ func (x *PoseChain) op_ever_ne_posechain_tposechain(temp *Temporal) (int, error)
 	return _r0, nil
 }
 
-// EverNe is the operator everNe of PoseChain, MEOS ever_ne_posechain_tposechain.
-func (x *PoseChain) EverNe(temp *Temporal) (int, error) {
+// ENotEqual is the operator eNotEqual of PoseChain, MEOS ever_ne_posechain_tposechain.
+func (x *PoseChain) ENotEqual(temp *Temporal) (int, error) {
 	return x.op_ever_ne_posechain_tposechain(temp)
 }
 
@@ -648,8 +648,8 @@ func (x *PoseChain) op_teq_posechain_tposechain(temp *Temporal) (*Temporal, erro
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// Teq is the operator teq of PoseChain, MEOS teq_posechain_tposechain.
-func (x *PoseChain) Teq(temp *Temporal) (*Temporal, error) {
+// TEqual is the operator tEqual of PoseChain, MEOS teq_posechain_tposechain.
+func (x *PoseChain) TEqual(temp *Temporal) (*Temporal, error) {
 	return x.op_teq_posechain_tposechain(temp)
 }
 
@@ -664,8 +664,8 @@ func (x *PoseChain) op_tne_posechain_tposechain(temp *Temporal) (*Temporal, erro
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// Tne is the operator tne of PoseChain, MEOS tne_posechain_tposechain.
-func (x *PoseChain) Tne(temp *Temporal) (*Temporal, error) {
+// TNotEqual is the operator tNotEqual of PoseChain, MEOS tne_posechain_tposechain.
+func (x *PoseChain) TNotEqual(temp *Temporal) (*Temporal, error) {
 	return x.op_tne_posechain_tposechain(temp)
 }
 

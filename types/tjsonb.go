@@ -734,15 +734,15 @@ func (x *TJsonb) op_always_eq_tjsonb_tjsonb(temp2 *Temporal) (int, error) {
 	return _r0, nil
 }
 
-// AlwaysEq is the operator alwaysEq of TJsonb: it calls the MEOS function whose second operand has the type of other.
-func (x *TJsonb) AlwaysEq(other any) (int, error) {
+// AEqual is the operator aEqual of TJsonb: it calls the MEOS function whose second operand has the type of other.
+func (x *TJsonb) AEqual(other any) (int, error) {
 	switch v := other.(type) {
 	case *Jsonb:
 		return x.op_always_eq_tjsonb_jsonb(v)
 	case *Temporal:
 		return x.op_always_eq_tjsonb_tjsonb(v)
 	}
-	return 0, fmt.Errorf("AlwaysEq of TJsonb takes no %T", other)
+	return 0, fmt.Errorf("AEqual of TJsonb takes no %T", other)
 }
 
 // op_always_ne_tjsonb_jsonb is MEOS always_ne_tjsonb_jsonb.
@@ -767,48 +767,15 @@ func (x *TJsonb) op_always_ne_tjsonb_tjsonb(temp2 *Temporal) (int, error) {
 	return _r0, nil
 }
 
-// AlwaysNe is the operator alwaysNe of TJsonb: it calls the MEOS function whose second operand has the type of other.
-func (x *TJsonb) AlwaysNe(other any) (int, error) {
+// ANotEqual is the operator aNotEqual of TJsonb: it calls the MEOS function whose second operand has the type of other.
+func (x *TJsonb) ANotEqual(other any) (int, error) {
 	switch v := other.(type) {
 	case *Jsonb:
 		return x.op_always_ne_tjsonb_jsonb(v)
 	case *Temporal:
 		return x.op_always_ne_tjsonb_tjsonb(v)
 	}
-	return 0, fmt.Errorf("AlwaysNe of TJsonb takes no %T", other)
-}
-
-// op_concat_tjsonb_jsonb is MEOS concat_tjsonb_jsonb.
-func (x *TJsonb) op_concat_tjsonb_jsonb(jb *Jsonb) (*Temporal, error) {
-	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(jb)
-	_r0, _err := functions.ConcatTjsonbJsonb(functions.TemporalFromPointer(x.Pointer()), functions.JsonbFromPointer(jb.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return TemporalFromPointer(_r0.Pointer()), nil
-}
-
-// op_concat_tjsonb_tjsonb is MEOS concat_tjsonb_tjsonb.
-func (x *TJsonb) op_concat_tjsonb_tjsonb(temp2 *Temporal) (*Temporal, error) {
-	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(temp2)
-	_r0, _err := functions.ConcatTjsonbTjsonb(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return TemporalFromPointer(_r0.Pointer()), nil
-}
-
-// Concat is the operator concat of TJsonb: it calls the MEOS function whose second operand has the type of other.
-func (x *TJsonb) Concat(other any) (*Temporal, error) {
-	switch v := other.(type) {
-	case *Jsonb:
-		return x.op_concat_tjsonb_jsonb(v)
-	case *Temporal:
-		return x.op_concat_tjsonb_tjsonb(v)
-	}
-	return nil, fmt.Errorf("Concat of TJsonb takes no %T", other)
+	return 0, fmt.Errorf("ANotEqual of TJsonb takes no %T", other)
 }
 
 // op_ever_eq_tjsonb_jsonb is MEOS ever_eq_tjsonb_jsonb.
@@ -833,15 +800,15 @@ func (x *TJsonb) op_ever_eq_tjsonb_tjsonb(temp2 *Temporal) (int, error) {
 	return _r0, nil
 }
 
-// EverEq is the operator everEq of TJsonb: it calls the MEOS function whose second operand has the type of other.
-func (x *TJsonb) EverEq(other any) (int, error) {
+// EEqual is the operator eEqual of TJsonb: it calls the MEOS function whose second operand has the type of other.
+func (x *TJsonb) EEqual(other any) (int, error) {
 	switch v := other.(type) {
 	case *Jsonb:
 		return x.op_ever_eq_tjsonb_jsonb(v)
 	case *Temporal:
 		return x.op_ever_eq_tjsonb_tjsonb(v)
 	}
-	return 0, fmt.Errorf("EverEq of TJsonb takes no %T", other)
+	return 0, fmt.Errorf("EEqual of TJsonb takes no %T", other)
 }
 
 // op_ever_ne_tjsonb_jsonb is MEOS ever_ne_tjsonb_jsonb.
@@ -866,15 +833,48 @@ func (x *TJsonb) op_ever_ne_tjsonb_tjsonb(temp2 *Temporal) (int, error) {
 	return _r0, nil
 }
 
-// EverNe is the operator everNe of TJsonb: it calls the MEOS function whose second operand has the type of other.
-func (x *TJsonb) EverNe(other any) (int, error) {
+// ENotEqual is the operator eNotEqual of TJsonb: it calls the MEOS function whose second operand has the type of other.
+func (x *TJsonb) ENotEqual(other any) (int, error) {
 	switch v := other.(type) {
 	case *Jsonb:
 		return x.op_ever_ne_tjsonb_jsonb(v)
 	case *Temporal:
 		return x.op_ever_ne_tjsonb_tjsonb(v)
 	}
-	return 0, fmt.Errorf("EverNe of TJsonb takes no %T", other)
+	return 0, fmt.Errorf("ENotEqual of TJsonb takes no %T", other)
+}
+
+// op_concat_tjsonb_jsonb is MEOS concat_tjsonb_jsonb.
+func (x *TJsonb) op_concat_tjsonb_jsonb(jb *Jsonb) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(jb)
+	_r0, _err := functions.ConcatTjsonbJsonb(functions.TemporalFromPointer(x.Pointer()), functions.JsonbFromPointer(jb.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// op_concat_tjsonb_tjsonb is MEOS concat_tjsonb_tjsonb.
+func (x *TJsonb) op_concat_tjsonb_tjsonb(temp2 *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
+	_r0, _err := functions.ConcatTjsonbTjsonb(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// TConcat is the operator tConcat of TJsonb: it calls the MEOS function whose second operand has the type of other.
+func (x *TJsonb) TConcat(other any) (*Temporal, error) {
+	switch v := other.(type) {
+	case *Jsonb:
+		return x.op_concat_tjsonb_jsonb(v)
+	case *Temporal:
+		return x.op_concat_tjsonb_tjsonb(v)
+	}
+	return nil, fmt.Errorf("TConcat of TJsonb takes no %T", other)
 }
 
 // op_teq_tjsonb_jsonb is MEOS teq_tjsonb_jsonb.
@@ -888,15 +888,37 @@ func (x *TJsonb) op_teq_tjsonb_jsonb(jb *Jsonb) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// Teq is the operator teq of TJsonb: it calls the MEOS function whose second operand has the type of other.
-func (x *TJsonb) Teq(other any) (*Temporal, error) {
+// TEqual is the operator tEqual of TJsonb: it calls the MEOS function whose second operand has the type of other.
+func (x *TJsonb) TEqual(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *Jsonb:
 		return x.op_teq_tjsonb_jsonb(v)
 	case *Temporal:
 		return x.op_teq_temporal_temporal(v)
 	}
-	return nil, fmt.Errorf("Teq of TJsonb takes no %T", other)
+	return nil, fmt.Errorf("TEqual of TJsonb takes no %T", other)
+}
+
+// op_tne_tjsonb_jsonb is MEOS tne_tjsonb_jsonb.
+func (x *TJsonb) op_tne_tjsonb_jsonb(jb *Jsonb) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(jb)
+	_r0, _err := functions.TneTjsonbJsonb(functions.TemporalFromPointer(x.Pointer()), functions.JsonbFromPointer(jb.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// TNotEqual is the operator tNotEqual of TJsonb: it calls the MEOS function whose second operand has the type of other.
+func (x *TJsonb) TNotEqual(other any) (*Temporal, error) {
+	switch v := other.(type) {
+	case *Jsonb:
+		return x.op_tne_tjsonb_jsonb(v)
+	case *Temporal:
+		return x.op_tne_temporal_temporal(v)
+	}
+	return nil, fmt.Errorf("TNotEqual of TJsonb takes no %T", other)
 }
 
 // op_contained_tjsonb_jsonb is MEOS contained_tjsonb_jsonb.
@@ -963,28 +985,6 @@ func (x *TJsonb) TjsonbContains(other any) (*Temporal, error) {
 		return x.op_contains_tjsonb_tjsonb(v)
 	}
 	return nil, fmt.Errorf("TjsonbContains of TJsonb takes no %T", other)
-}
-
-// op_tne_tjsonb_jsonb is MEOS tne_tjsonb_jsonb.
-func (x *TJsonb) op_tne_tjsonb_jsonb(jb *Jsonb) (*Temporal, error) {
-	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(jb)
-	_r0, _err := functions.TneTjsonbJsonb(functions.TemporalFromPointer(x.Pointer()), functions.JsonbFromPointer(jb.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return TemporalFromPointer(_r0.Pointer()), nil
-}
-
-// Tne is the operator tne of TJsonb: it calls the MEOS function whose second operand has the type of other.
-func (x *TJsonb) Tne(other any) (*Temporal, error) {
-	switch v := other.(type) {
-	case *Jsonb:
-		return x.op_tne_tjsonb_jsonb(v)
-	case *Temporal:
-		return x.op_tne_temporal_temporal(v)
-	}
-	return nil, fmt.Errorf("Tne of TJsonb takes no %T", other)
 }
 
 // TJsonbTCount is the aggregate tCount: MEOS temporal_tcount_transfn over the values, then temporal_tagg_finalfn.

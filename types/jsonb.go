@@ -756,8 +756,8 @@ func (x *Jsonb) op_always_eq_jsonb_tjsonb(temp *Temporal) (int, error) {
 	return _r0, nil
 }
 
-// AlwaysEq is the operator alwaysEq of Jsonb, MEOS always_eq_jsonb_tjsonb.
-func (x *Jsonb) AlwaysEq(temp *Temporal) (int, error) {
+// AEqual is the operator aEqual of Jsonb, MEOS always_eq_jsonb_tjsonb.
+func (x *Jsonb) AEqual(temp *Temporal) (int, error) {
 	return x.op_always_eq_jsonb_tjsonb(temp)
 }
 
@@ -772,8 +772,8 @@ func (x *Jsonb) op_always_ne_jsonb_tjsonb(temp *Temporal) (int, error) {
 	return _r0, nil
 }
 
-// AlwaysNe is the operator alwaysNe of Jsonb, MEOS always_ne_jsonb_tjsonb.
-func (x *Jsonb) AlwaysNe(temp *Temporal) (int, error) {
+// ANotEqual is the operator aNotEqual of Jsonb, MEOS always_ne_jsonb_tjsonb.
+func (x *Jsonb) ANotEqual(temp *Temporal) (int, error) {
 	return x.op_always_ne_jsonb_tjsonb(temp)
 }
 
@@ -788,8 +788,8 @@ func (x *Jsonb) op_ever_eq_jsonb_tjsonb(temp *Temporal) (int, error) {
 	return _r0, nil
 }
 
-// EverEq is the operator everEq of Jsonb, MEOS ever_eq_jsonb_tjsonb.
-func (x *Jsonb) EverEq(temp *Temporal) (int, error) {
+// EEqual is the operator eEqual of Jsonb, MEOS ever_eq_jsonb_tjsonb.
+func (x *Jsonb) EEqual(temp *Temporal) (int, error) {
 	return x.op_ever_eq_jsonb_tjsonb(temp)
 }
 
@@ -804,8 +804,8 @@ func (x *Jsonb) op_ever_ne_jsonb_tjsonb(temp *Temporal) (int, error) {
 	return _r0, nil
 }
 
-// EverNe is the operator everNe of Jsonb, MEOS ever_ne_jsonb_tjsonb.
-func (x *Jsonb) EverNe(temp *Temporal) (int, error) {
+// ENotEqual is the operator eNotEqual of Jsonb, MEOS ever_ne_jsonb_tjsonb.
+func (x *Jsonb) ENotEqual(temp *Temporal) (int, error) {
 	return x.op_ever_ne_jsonb_tjsonb(temp)
 }
 
@@ -884,9 +884,25 @@ func (x *Jsonb) op_teq_jsonb_tjsonb(temp *Temporal) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// Teq is the operator teq of Jsonb, MEOS teq_jsonb_tjsonb.
-func (x *Jsonb) Teq(temp *Temporal) (*Temporal, error) {
+// TEqual is the operator tEqual of Jsonb, MEOS teq_jsonb_tjsonb.
+func (x *Jsonb) TEqual(temp *Temporal) (*Temporal, error) {
 	return x.op_teq_jsonb_tjsonb(temp)
+}
+
+// op_tne_jsonb_tjsonb is MEOS tne_jsonb_tjsonb.
+func (x *Jsonb) op_tne_jsonb_tjsonb(temp *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.TneJsonbTjsonb(functions.JsonbFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// TNotEqual is the operator tNotEqual of Jsonb, MEOS tne_jsonb_tjsonb.
+func (x *Jsonb) TNotEqual(temp *Temporal) (*Temporal, error) {
+	return x.op_tne_jsonb_tjsonb(temp)
 }
 
 // op_contained_jsonb_tjsonb is MEOS contained_jsonb_tjsonb.
@@ -919,22 +935,6 @@ func (x *Jsonb) op_contains_jsonb_tjsonb(temp *Temporal) (*Temporal, error) {
 // TjsonbContains is the operator tjsonbContains of Jsonb, MEOS contains_jsonb_tjsonb.
 func (x *Jsonb) TjsonbContains(temp *Temporal) (*Temporal, error) {
 	return x.op_contains_jsonb_tjsonb(temp)
-}
-
-// op_tne_jsonb_tjsonb is MEOS tne_jsonb_tjsonb.
-func (x *Jsonb) op_tne_jsonb_tjsonb(temp *Temporal) (*Temporal, error) {
-	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(temp)
-	_r0, _err := functions.TneJsonbTjsonb(functions.JsonbFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return TemporalFromPointer(_r0.Pointer()), nil
-}
-
-// Tne is the operator tne of Jsonb, MEOS tne_jsonb_tjsonb.
-func (x *Jsonb) Tne(temp *Temporal) (*Temporal, error) {
-	return x.op_tne_jsonb_tjsonb(temp)
 }
 
 // op_union_jsonb_set is MEOS union_jsonb_set.
