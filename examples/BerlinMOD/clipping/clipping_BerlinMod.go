@@ -169,7 +169,7 @@ func matrixPrint(distance [NoVehicles + 1][NoCommunes + 3]float64, allCommunes b
 			buf.WriteString("---------")
 		}
 	}
-	buf.WriteString("\n                | Commmunes\n    --------------")
+	buf.WriteString("\n                | Communes\n    --------------")
 	for j := 1; j < NoCommunes+2; j++ {
 		if allCommunes || distance[NoVehicles][j] != 0 {
 			buf.WriteString("---------")
