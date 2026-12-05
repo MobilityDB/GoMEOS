@@ -172,6 +172,21 @@ func (x *TextSet) String() string {
 	return s
 }
 
+// op_textcat_textset_text is MEOS textcat_textset_text.
+func (x *TextSet) op_textcat_textset_text(txt string) (*Set, error) {
+	defer runtime.KeepAlive(x)
+	_r0, _err := functions.TextcatTextsetText(functions.SetFromPointer(x.Pointer()), txt)
+	if _err != nil {
+		return nil, _err
+	}
+	return SetFromPointer(_r0.Pointer()), nil
+}
+
+// Concat is the operator concat of TextSet, MEOS textcat_textset_text.
+func (x *TextSet) Concat(txt string) (*Set, error) {
+	return x.op_textcat_textset_text(txt)
+}
+
 // op_contains_set_text is MEOS contains_set_text.
 func (x *TextSet) op_contains_set_text(t string) (bool, error) {
 	defer runtime.KeepAlive(x)
@@ -317,21 +332,6 @@ func (x *TextSet) Right(other any) (bool, error) {
 		return x.op_right_set_text(v)
 	}
 	return false, fmt.Errorf("Right of TextSet takes no %T", other)
-}
-
-// op_textcat_textset_text is MEOS textcat_textset_text.
-func (x *TextSet) op_textcat_textset_text(txt string) (*Set, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.TextcatTextsetText(functions.SetFromPointer(x.Pointer()), txt)
-	if _err != nil {
-		return nil, _err
-	}
-	return SetFromPointer(_r0.Pointer()), nil
-}
-
-// Textcat is the operator textcat of TextSet, MEOS textcat_textset_text.
-func (x *TextSet) Textcat(txt string) (*Set, error) {
-	return x.op_textcat_textset_text(txt)
 }
 
 // op_union_set_text is MEOS union_set_text.
