@@ -135,8 +135,8 @@ func main() {
 		writer.Write(row.record)
 	}
 	recordsOut := len(rows)
-	fmt.Printf("%d trip records read from file 'berlimod_trips.csv'.\n", recordsIn)
-	fmt.Printf("%d observation records written in file 'berlimod_instants.csv'.\n", recordsOut)
+	fmt.Printf("%d trip records read from file 'berlinmod_trips.csv'.\n", recordsIn)
+	fmt.Printf("%d observation records written in file 'berlinmod_instants.csv'.\n", recordsOut)
 
 	// Calculate the elapsed time
 	elapsedTime := time.Since(startTime)
