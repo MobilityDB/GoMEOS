@@ -262,15 +262,15 @@ func (x *TText) op_always_eq_ttext_text(txt string) (int, error) {
 	return _r0, nil
 }
 
-// AlwaysEq is the operator alwaysEq of TText: it calls the MEOS function whose second operand has the type of other.
-func (x *TText) AlwaysEq(other any) (int, error) {
+// AEqual is the operator aEqual of TText: it calls the MEOS function whose second operand has the type of other.
+func (x *TText) AEqual(other any) (int, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_eq_temporal_temporal(v)
 	case string:
 		return x.op_always_eq_ttext_text(v)
 	}
-	return 0, fmt.Errorf("AlwaysEq of TText takes no %T", other)
+	return 0, fmt.Errorf("AEqual of TText takes no %T", other)
 }
 
 // op_always_ge_ttext_text is MEOS always_ge_ttext_text.
@@ -283,15 +283,15 @@ func (x *TText) op_always_ge_ttext_text(txt string) (int, error) {
 	return _r0, nil
 }
 
-// AlwaysGe is the operator alwaysGe of TText: it calls the MEOS function whose second operand has the type of other.
-func (x *TText) AlwaysGe(other any) (int, error) {
+// AGreaterEqual is the operator aGreaterEqual of TText: it calls the MEOS function whose second operand has the type of other.
+func (x *TText) AGreaterEqual(other any) (int, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_ge_temporal_temporal(v)
 	case string:
 		return x.op_always_ge_ttext_text(v)
 	}
-	return 0, fmt.Errorf("AlwaysGe of TText takes no %T", other)
+	return 0, fmt.Errorf("AGreaterEqual of TText takes no %T", other)
 }
 
 // op_always_gt_ttext_text is MEOS always_gt_ttext_text.
@@ -304,15 +304,15 @@ func (x *TText) op_always_gt_ttext_text(txt string) (int, error) {
 	return _r0, nil
 }
 
-// AlwaysGt is the operator alwaysGt of TText: it calls the MEOS function whose second operand has the type of other.
-func (x *TText) AlwaysGt(other any) (int, error) {
+// AGreaterThan is the operator aGreaterThan of TText: it calls the MEOS function whose second operand has the type of other.
+func (x *TText) AGreaterThan(other any) (int, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_gt_temporal_temporal(v)
 	case string:
 		return x.op_always_gt_ttext_text(v)
 	}
-	return 0, fmt.Errorf("AlwaysGt of TText takes no %T", other)
+	return 0, fmt.Errorf("AGreaterThan of TText takes no %T", other)
 }
 
 // op_always_le_ttext_text is MEOS always_le_ttext_text.
@@ -325,15 +325,15 @@ func (x *TText) op_always_le_ttext_text(txt string) (int, error) {
 	return _r0, nil
 }
 
-// AlwaysLe is the operator alwaysLe of TText: it calls the MEOS function whose second operand has the type of other.
-func (x *TText) AlwaysLe(other any) (int, error) {
+// ALessEqual is the operator aLessEqual of TText: it calls the MEOS function whose second operand has the type of other.
+func (x *TText) ALessEqual(other any) (int, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_le_temporal_temporal(v)
 	case string:
 		return x.op_always_le_ttext_text(v)
 	}
-	return 0, fmt.Errorf("AlwaysLe of TText takes no %T", other)
+	return 0, fmt.Errorf("ALessEqual of TText takes no %T", other)
 }
 
 // op_always_lt_ttext_text is MEOS always_lt_ttext_text.
@@ -346,15 +346,15 @@ func (x *TText) op_always_lt_ttext_text(txt string) (int, error) {
 	return _r0, nil
 }
 
-// AlwaysLt is the operator alwaysLt of TText: it calls the MEOS function whose second operand has the type of other.
-func (x *TText) AlwaysLt(other any) (int, error) {
+// ALessThan is the operator aLessThan of TText: it calls the MEOS function whose second operand has the type of other.
+func (x *TText) ALessThan(other any) (int, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_lt_temporal_temporal(v)
 	case string:
 		return x.op_always_lt_ttext_text(v)
 	}
-	return 0, fmt.Errorf("AlwaysLt of TText takes no %T", other)
+	return 0, fmt.Errorf("ALessThan of TText takes no %T", other)
 }
 
 // op_always_ne_ttext_text is MEOS always_ne_ttext_text.
@@ -367,15 +367,15 @@ func (x *TText) op_always_ne_ttext_text(txt string) (int, error) {
 	return _r0, nil
 }
 
-// AlwaysNe is the operator alwaysNe of TText: it calls the MEOS function whose second operand has the type of other.
-func (x *TText) AlwaysNe(other any) (int, error) {
+// ANotEqual is the operator aNotEqual of TText: it calls the MEOS function whose second operand has the type of other.
+func (x *TText) ANotEqual(other any) (int, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_ne_temporal_temporal(v)
 	case string:
 		return x.op_always_ne_ttext_text(v)
 	}
-	return 0, fmt.Errorf("AlwaysNe of TText takes no %T", other)
+	return 0, fmt.Errorf("ANotEqual of TText takes no %T", other)
 }
 
 // op_ever_eq_ttext_text is MEOS ever_eq_ttext_text.
@@ -388,15 +388,15 @@ func (x *TText) op_ever_eq_ttext_text(txt string) (int, error) {
 	return _r0, nil
 }
 
-// EverEq is the operator everEq of TText: it calls the MEOS function whose second operand has the type of other.
-func (x *TText) EverEq(other any) (int, error) {
+// EEqual is the operator eEqual of TText: it calls the MEOS function whose second operand has the type of other.
+func (x *TText) EEqual(other any) (int, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_eq_temporal_temporal(v)
 	case string:
 		return x.op_ever_eq_ttext_text(v)
 	}
-	return 0, fmt.Errorf("EverEq of TText takes no %T", other)
+	return 0, fmt.Errorf("EEqual of TText takes no %T", other)
 }
 
 // op_ever_ge_ttext_text is MEOS ever_ge_ttext_text.
@@ -409,15 +409,15 @@ func (x *TText) op_ever_ge_ttext_text(txt string) (int, error) {
 	return _r0, nil
 }
 
-// EverGe is the operator everGe of TText: it calls the MEOS function whose second operand has the type of other.
-func (x *TText) EverGe(other any) (int, error) {
+// EGreaterEqual is the operator eGreaterEqual of TText: it calls the MEOS function whose second operand has the type of other.
+func (x *TText) EGreaterEqual(other any) (int, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_ge_temporal_temporal(v)
 	case string:
 		return x.op_ever_ge_ttext_text(v)
 	}
-	return 0, fmt.Errorf("EverGe of TText takes no %T", other)
+	return 0, fmt.Errorf("EGreaterEqual of TText takes no %T", other)
 }
 
 // op_ever_gt_ttext_text is MEOS ever_gt_ttext_text.
@@ -430,15 +430,15 @@ func (x *TText) op_ever_gt_ttext_text(txt string) (int, error) {
 	return _r0, nil
 }
 
-// EverGt is the operator everGt of TText: it calls the MEOS function whose second operand has the type of other.
-func (x *TText) EverGt(other any) (int, error) {
+// EGreaterThan is the operator eGreaterThan of TText: it calls the MEOS function whose second operand has the type of other.
+func (x *TText) EGreaterThan(other any) (int, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_gt_temporal_temporal(v)
 	case string:
 		return x.op_ever_gt_ttext_text(v)
 	}
-	return 0, fmt.Errorf("EverGt of TText takes no %T", other)
+	return 0, fmt.Errorf("EGreaterThan of TText takes no %T", other)
 }
 
 // op_ever_le_ttext_text is MEOS ever_le_ttext_text.
@@ -451,15 +451,15 @@ func (x *TText) op_ever_le_ttext_text(txt string) (int, error) {
 	return _r0, nil
 }
 
-// EverLe is the operator everLe of TText: it calls the MEOS function whose second operand has the type of other.
-func (x *TText) EverLe(other any) (int, error) {
+// ELessEqual is the operator eLessEqual of TText: it calls the MEOS function whose second operand has the type of other.
+func (x *TText) ELessEqual(other any) (int, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_le_temporal_temporal(v)
 	case string:
 		return x.op_ever_le_ttext_text(v)
 	}
-	return 0, fmt.Errorf("EverLe of TText takes no %T", other)
+	return 0, fmt.Errorf("ELessEqual of TText takes no %T", other)
 }
 
 // op_ever_lt_ttext_text is MEOS ever_lt_ttext_text.
@@ -472,15 +472,15 @@ func (x *TText) op_ever_lt_ttext_text(txt string) (int, error) {
 	return _r0, nil
 }
 
-// EverLt is the operator everLt of TText: it calls the MEOS function whose second operand has the type of other.
-func (x *TText) EverLt(other any) (int, error) {
+// ELessThan is the operator eLessThan of TText: it calls the MEOS function whose second operand has the type of other.
+func (x *TText) ELessThan(other any) (int, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_lt_temporal_temporal(v)
 	case string:
 		return x.op_ever_lt_ttext_text(v)
 	}
-	return 0, fmt.Errorf("EverLt of TText takes no %T", other)
+	return 0, fmt.Errorf("ELessThan of TText takes no %T", other)
 }
 
 // op_ever_ne_ttext_text is MEOS ever_ne_ttext_text.
@@ -493,36 +493,15 @@ func (x *TText) op_ever_ne_ttext_text(txt string) (int, error) {
 	return _r0, nil
 }
 
-// EverNe is the operator everNe of TText: it calls the MEOS function whose second operand has the type of other.
-func (x *TText) EverNe(other any) (int, error) {
+// ENotEqual is the operator eNotEqual of TText: it calls the MEOS function whose second operand has the type of other.
+func (x *TText) ENotEqual(other any) (int, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_ne_temporal_temporal(v)
 	case string:
 		return x.op_ever_ne_ttext_text(v)
 	}
-	return 0, fmt.Errorf("EverNe of TText takes no %T", other)
-}
-
-// op_teq_ttext_text is MEOS teq_ttext_text.
-func (x *TText) op_teq_ttext_text(txt string) (*Temporal, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.TeqTtextText(functions.TemporalFromPointer(x.Pointer()), txt)
-	if _err != nil {
-		return nil, _err
-	}
-	return TemporalFromPointer(_r0.Pointer()), nil
-}
-
-// Teq is the operator teq of TText: it calls the MEOS function whose second operand has the type of other.
-func (x *TText) Teq(other any) (*Temporal, error) {
-	switch v := other.(type) {
-	case *Temporal:
-		return x.op_teq_temporal_temporal(v)
-	case string:
-		return x.op_teq_ttext_text(v)
-	}
-	return nil, fmt.Errorf("Teq of TText takes no %T", other)
+	return 0, fmt.Errorf("ENotEqual of TText takes no %T", other)
 }
 
 // op_textcat_ttext_text is MEOS textcat_ttext_text.
@@ -546,15 +525,36 @@ func (x *TText) op_textcat_ttext_ttext(temp2 *Temporal) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// Textcat is the operator textcat of TText: it calls the MEOS function whose second operand has the type of other.
-func (x *TText) Textcat(other any) (*Temporal, error) {
+// TConcat is the operator tConcat of TText: it calls the MEOS function whose second operand has the type of other.
+func (x *TText) TConcat(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_textcat_ttext_ttext(v)
 	case string:
 		return x.op_textcat_ttext_text(v)
 	}
-	return nil, fmt.Errorf("Textcat of TText takes no %T", other)
+	return nil, fmt.Errorf("TConcat of TText takes no %T", other)
+}
+
+// op_teq_ttext_text is MEOS teq_ttext_text.
+func (x *TText) op_teq_ttext_text(txt string) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	_r0, _err := functions.TeqTtextText(functions.TemporalFromPointer(x.Pointer()), txt)
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// TEqual is the operator tEqual of TText: it calls the MEOS function whose second operand has the type of other.
+func (x *TText) TEqual(other any) (*Temporal, error) {
+	switch v := other.(type) {
+	case *Temporal:
+		return x.op_teq_temporal_temporal(v)
+	case string:
+		return x.op_teq_ttext_text(v)
+	}
+	return nil, fmt.Errorf("TEqual of TText takes no %T", other)
 }
 
 // op_tge_ttext_text is MEOS tge_ttext_text.
@@ -567,15 +567,15 @@ func (x *TText) op_tge_ttext_text(txt string) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// Tge is the operator tge of TText: it calls the MEOS function whose second operand has the type of other.
-func (x *TText) Tge(other any) (*Temporal, error) {
+// TGreaterEqual is the operator tGreaterEqual of TText: it calls the MEOS function whose second operand has the type of other.
+func (x *TText) TGreaterEqual(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_tge_temporal_temporal(v)
 	case string:
 		return x.op_tge_ttext_text(v)
 	}
-	return nil, fmt.Errorf("Tge of TText takes no %T", other)
+	return nil, fmt.Errorf("TGreaterEqual of TText takes no %T", other)
 }
 
 // op_tgt_ttext_text is MEOS tgt_ttext_text.
@@ -588,15 +588,15 @@ func (x *TText) op_tgt_ttext_text(txt string) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// Tgt is the operator tgt of TText: it calls the MEOS function whose second operand has the type of other.
-func (x *TText) Tgt(other any) (*Temporal, error) {
+// TGreaterThan is the operator tGreaterThan of TText: it calls the MEOS function whose second operand has the type of other.
+func (x *TText) TGreaterThan(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_tgt_temporal_temporal(v)
 	case string:
 		return x.op_tgt_ttext_text(v)
 	}
-	return nil, fmt.Errorf("Tgt of TText takes no %T", other)
+	return nil, fmt.Errorf("TGreaterThan of TText takes no %T", other)
 }
 
 // op_tle_ttext_text is MEOS tle_ttext_text.
@@ -609,15 +609,15 @@ func (x *TText) op_tle_ttext_text(txt string) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// Tle is the operator tle of TText: it calls the MEOS function whose second operand has the type of other.
-func (x *TText) Tle(other any) (*Temporal, error) {
+// TLessEqual is the operator tLessEqual of TText: it calls the MEOS function whose second operand has the type of other.
+func (x *TText) TLessEqual(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_tle_temporal_temporal(v)
 	case string:
 		return x.op_tle_ttext_text(v)
 	}
-	return nil, fmt.Errorf("Tle of TText takes no %T", other)
+	return nil, fmt.Errorf("TLessEqual of TText takes no %T", other)
 }
 
 // op_tlt_ttext_text is MEOS tlt_ttext_text.
@@ -630,15 +630,15 @@ func (x *TText) op_tlt_ttext_text(txt string) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// Tlt is the operator tlt of TText: it calls the MEOS function whose second operand has the type of other.
-func (x *TText) Tlt(other any) (*Temporal, error) {
+// TLessThan is the operator tLessThan of TText: it calls the MEOS function whose second operand has the type of other.
+func (x *TText) TLessThan(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_tlt_temporal_temporal(v)
 	case string:
 		return x.op_tlt_ttext_text(v)
 	}
-	return nil, fmt.Errorf("Tlt of TText takes no %T", other)
+	return nil, fmt.Errorf("TLessThan of TText takes no %T", other)
 }
 
 // op_tne_ttext_text is MEOS tne_ttext_text.
@@ -651,15 +651,15 @@ func (x *TText) op_tne_ttext_text(txt string) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// Tne is the operator tne of TText: it calls the MEOS function whose second operand has the type of other.
-func (x *TText) Tne(other any) (*Temporal, error) {
+// TNotEqual is the operator tNotEqual of TText: it calls the MEOS function whose second operand has the type of other.
+func (x *TText) TNotEqual(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_tne_temporal_temporal(v)
 	case string:
 		return x.op_tne_ttext_text(v)
 	}
-	return nil, fmt.Errorf("Tne of TText takes no %T", other)
+	return nil, fmt.Errorf("TNotEqual of TText takes no %T", other)
 }
 
 // TTextTCount is the aggregate tCount: MEOS temporal_tcount_transfn over the values, then temporal_tagg_finalfn.

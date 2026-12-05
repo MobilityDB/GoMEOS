@@ -218,15 +218,15 @@ func (x *TBool) op_always_eq_tbool_bool(b bool) (int, error) {
 	return _r0, nil
 }
 
-// AlwaysEq is the operator alwaysEq of TBool: it calls the MEOS function whose second operand has the type of other.
-func (x *TBool) AlwaysEq(other any) (int, error) {
+// AEqual is the operator aEqual of TBool: it calls the MEOS function whose second operand has the type of other.
+func (x *TBool) AEqual(other any) (int, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_eq_temporal_temporal(v)
 	case bool:
 		return x.op_always_eq_tbool_bool(v)
 	}
-	return 0, fmt.Errorf("AlwaysEq of TBool takes no %T", other)
+	return 0, fmt.Errorf("AEqual of TBool takes no %T", other)
 }
 
 // op_always_ne_tbool_bool is MEOS always_ne_tbool_bool.
@@ -239,15 +239,15 @@ func (x *TBool) op_always_ne_tbool_bool(b bool) (int, error) {
 	return _r0, nil
 }
 
-// AlwaysNe is the operator alwaysNe of TBool: it calls the MEOS function whose second operand has the type of other.
-func (x *TBool) AlwaysNe(other any) (int, error) {
+// ANotEqual is the operator aNotEqual of TBool: it calls the MEOS function whose second operand has the type of other.
+func (x *TBool) ANotEqual(other any) (int, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_ne_temporal_temporal(v)
 	case bool:
 		return x.op_always_ne_tbool_bool(v)
 	}
-	return 0, fmt.Errorf("AlwaysNe of TBool takes no %T", other)
+	return 0, fmt.Errorf("ANotEqual of TBool takes no %T", other)
 }
 
 // op_ever_eq_tbool_bool is MEOS ever_eq_tbool_bool.
@@ -260,15 +260,15 @@ func (x *TBool) op_ever_eq_tbool_bool(b bool) (int, error) {
 	return _r0, nil
 }
 
-// EverEq is the operator everEq of TBool: it calls the MEOS function whose second operand has the type of other.
-func (x *TBool) EverEq(other any) (int, error) {
+// EEqual is the operator eEqual of TBool: it calls the MEOS function whose second operand has the type of other.
+func (x *TBool) EEqual(other any) (int, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_eq_temporal_temporal(v)
 	case bool:
 		return x.op_ever_eq_tbool_bool(v)
 	}
-	return 0, fmt.Errorf("EverEq of TBool takes no %T", other)
+	return 0, fmt.Errorf("EEqual of TBool takes no %T", other)
 }
 
 // op_ever_ne_tbool_bool is MEOS ever_ne_tbool_bool.
@@ -281,15 +281,15 @@ func (x *TBool) op_ever_ne_tbool_bool(b bool) (int, error) {
 	return _r0, nil
 }
 
-// EverNe is the operator everNe of TBool: it calls the MEOS function whose second operand has the type of other.
-func (x *TBool) EverNe(other any) (int, error) {
+// ENotEqual is the operator eNotEqual of TBool: it calls the MEOS function whose second operand has the type of other.
+func (x *TBool) ENotEqual(other any) (int, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_ne_temporal_temporal(v)
 	case bool:
 		return x.op_ever_ne_tbool_bool(v)
 	}
-	return 0, fmt.Errorf("EverNe of TBool takes no %T", other)
+	return 0, fmt.Errorf("ENotEqual of TBool takes no %T", other)
 }
 
 // op_tand_tbool_bool is MEOS tand_tbool_bool.
@@ -324,6 +324,27 @@ func (x *TBool) TAnd(other any) (*Temporal, error) {
 	return nil, fmt.Errorf("TAnd of TBool takes no %T", other)
 }
 
+// op_teq_tbool_bool is MEOS teq_tbool_bool.
+func (x *TBool) op_teq_tbool_bool(b bool) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	_r0, _err := functions.TeqTboolBool(functions.TemporalFromPointer(x.Pointer()), b)
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// TEqual is the operator tEqual of TBool: it calls the MEOS function whose second operand has the type of other.
+func (x *TBool) TEqual(other any) (*Temporal, error) {
+	switch v := other.(type) {
+	case *Temporal:
+		return x.op_teq_temporal_temporal(v)
+	case bool:
+		return x.op_teq_tbool_bool(v)
+	}
+	return nil, fmt.Errorf("TEqual of TBool takes no %T", other)
+}
+
 // op_tnot_tbool is MEOS tnot_tbool.
 func (x *TBool) op_tnot_tbool() (*Temporal, error) {
 	defer runtime.KeepAlive(x)
@@ -337,6 +358,27 @@ func (x *TBool) op_tnot_tbool() (*Temporal, error) {
 // TNot is the operator tNot of TBool, MEOS tnot_tbool.
 func (x *TBool) TNot() (*Temporal, error) {
 	return x.op_tnot_tbool()
+}
+
+// op_tne_tbool_bool is MEOS tne_tbool_bool.
+func (x *TBool) op_tne_tbool_bool(b bool) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	_r0, _err := functions.TneTboolBool(functions.TemporalFromPointer(x.Pointer()), b)
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// TNotEqual is the operator tNotEqual of TBool: it calls the MEOS function whose second operand has the type of other.
+func (x *TBool) TNotEqual(other any) (*Temporal, error) {
+	switch v := other.(type) {
+	case *Temporal:
+		return x.op_tne_temporal_temporal(v)
+	case bool:
+		return x.op_tne_tbool_bool(v)
+	}
+	return nil, fmt.Errorf("TNotEqual of TBool takes no %T", other)
 }
 
 // op_tor_tbool_bool is MEOS tor_tbool_bool.
@@ -369,48 +411,6 @@ func (x *TBool) TOr(other any) (*Temporal, error) {
 		return x.op_tor_tbool_bool(v)
 	}
 	return nil, fmt.Errorf("TOr of TBool takes no %T", other)
-}
-
-// op_teq_tbool_bool is MEOS teq_tbool_bool.
-func (x *TBool) op_teq_tbool_bool(b bool) (*Temporal, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.TeqTboolBool(functions.TemporalFromPointer(x.Pointer()), b)
-	if _err != nil {
-		return nil, _err
-	}
-	return TemporalFromPointer(_r0.Pointer()), nil
-}
-
-// Teq is the operator teq of TBool: it calls the MEOS function whose second operand has the type of other.
-func (x *TBool) Teq(other any) (*Temporal, error) {
-	switch v := other.(type) {
-	case *Temporal:
-		return x.op_teq_temporal_temporal(v)
-	case bool:
-		return x.op_teq_tbool_bool(v)
-	}
-	return nil, fmt.Errorf("Teq of TBool takes no %T", other)
-}
-
-// op_tne_tbool_bool is MEOS tne_tbool_bool.
-func (x *TBool) op_tne_tbool_bool(b bool) (*Temporal, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.TneTboolBool(functions.TemporalFromPointer(x.Pointer()), b)
-	if _err != nil {
-		return nil, _err
-	}
-	return TemporalFromPointer(_r0.Pointer()), nil
-}
-
-// Tne is the operator tne of TBool: it calls the MEOS function whose second operand has the type of other.
-func (x *TBool) Tne(other any) (*Temporal, error) {
-	switch v := other.(type) {
-	case *Temporal:
-		return x.op_tne_temporal_temporal(v)
-	case bool:
-		return x.op_tne_tbool_bool(v)
-	}
-	return nil, fmt.Errorf("Tne of TBool takes no %T", other)
 }
 
 // TBoolTCount is the aggregate tCount: MEOS temporal_tcount_transfn over the values, then temporal_tagg_finalfn.

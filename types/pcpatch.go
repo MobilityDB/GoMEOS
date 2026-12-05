@@ -349,8 +349,8 @@ func (x *PCPatch) op_always_eq_pcpatch_tpcpatch(temp *Temporal) (int, error) {
 	return _r0, nil
 }
 
-// AlwaysEq is the operator alwaysEq of PCPatch, MEOS always_eq_pcpatch_tpcpatch.
-func (x *PCPatch) AlwaysEq(temp *Temporal) (int, error) {
+// AEqual is the operator aEqual of PCPatch, MEOS always_eq_pcpatch_tpcpatch.
+func (x *PCPatch) AEqual(temp *Temporal) (int, error) {
 	return x.op_always_eq_pcpatch_tpcpatch(temp)
 }
 
@@ -365,8 +365,8 @@ func (x *PCPatch) op_always_ne_pcpatch_tpcpatch(temp *Temporal) (int, error) {
 	return _r0, nil
 }
 
-// AlwaysNe is the operator alwaysNe of PCPatch, MEOS always_ne_pcpatch_tpcpatch.
-func (x *PCPatch) AlwaysNe(temp *Temporal) (int, error) {
+// ANotEqual is the operator aNotEqual of PCPatch, MEOS always_ne_pcpatch_tpcpatch.
+func (x *PCPatch) ANotEqual(temp *Temporal) (int, error) {
 	return x.op_always_ne_pcpatch_tpcpatch(temp)
 }
 
@@ -397,8 +397,8 @@ func (x *PCPatch) op_ever_eq_pcpatch_tpcpatch(temp *Temporal) (int, error) {
 	return _r0, nil
 }
 
-// EverEq is the operator everEq of PCPatch, MEOS ever_eq_pcpatch_tpcpatch.
-func (x *PCPatch) EverEq(temp *Temporal) (int, error) {
+// EEqual is the operator eEqual of PCPatch, MEOS ever_eq_pcpatch_tpcpatch.
+func (x *PCPatch) EEqual(temp *Temporal) (int, error) {
 	return x.op_ever_eq_pcpatch_tpcpatch(temp)
 }
 
@@ -413,8 +413,8 @@ func (x *PCPatch) op_ever_ne_pcpatch_tpcpatch(temp *Temporal) (int, error) {
 	return _r0, nil
 }
 
-// EverNe is the operator everNe of PCPatch, MEOS ever_ne_pcpatch_tpcpatch.
-func (x *PCPatch) EverNe(temp *Temporal) (int, error) {
+// ENotEqual is the operator eNotEqual of PCPatch, MEOS ever_ne_pcpatch_tpcpatch.
+func (x *PCPatch) ENotEqual(temp *Temporal) (int, error) {
 	return x.op_ever_ne_pcpatch_tpcpatch(temp)
 }
 
@@ -461,8 +461,8 @@ func (x *PCPatch) op_teq_pcpatch_tpcpatch(temp *Temporal) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// Teq is the operator teq of PCPatch, MEOS teq_pcpatch_tpcpatch.
-func (x *PCPatch) Teq(temp *Temporal) (*Temporal, error) {
+// TEqual is the operator tEqual of PCPatch, MEOS teq_pcpatch_tpcpatch.
+func (x *PCPatch) TEqual(temp *Temporal) (*Temporal, error) {
 	return x.op_teq_pcpatch_tpcpatch(temp)
 }
 
@@ -477,8 +477,8 @@ func (x *PCPatch) op_tne_pcpatch_tpcpatch(temp *Temporal) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// Tne is the operator tne of PCPatch, MEOS tne_pcpatch_tpcpatch.
-func (x *PCPatch) Tne(temp *Temporal) (*Temporal, error) {
+// TNotEqual is the operator tNotEqual of PCPatch, MEOS tne_pcpatch_tpcpatch.
+func (x *PCPatch) TNotEqual(temp *Temporal) (*Temporal, error) {
 	return x.op_tne_pcpatch_tpcpatch(temp)
 }
 

@@ -355,15 +355,15 @@ func (x *TPCPatch) op_always_eq_tpcpatch_tpcpatch(temp2 *Temporal) (int, error) 
 	return _r0, nil
 }
 
-// AlwaysEq is the operator alwaysEq of TPCPatch: it calls the MEOS function whose second operand has the type of other.
-func (x *TPCPatch) AlwaysEq(other any) (int, error) {
+// AEqual is the operator aEqual of TPCPatch: it calls the MEOS function whose second operand has the type of other.
+func (x *TPCPatch) AEqual(other any) (int, error) {
 	switch v := other.(type) {
 	case *PCPatch:
 		return x.op_always_eq_tpcpatch_pcpatch(v)
 	case *Temporal:
 		return x.op_always_eq_tpcpatch_tpcpatch(v)
 	}
-	return 0, fmt.Errorf("AlwaysEq of TPCPatch takes no %T", other)
+	return 0, fmt.Errorf("AEqual of TPCPatch takes no %T", other)
 }
 
 // op_always_ne_tpcpatch_pcpatch is MEOS always_ne_tpcpatch_pcpatch.
@@ -388,15 +388,15 @@ func (x *TPCPatch) op_always_ne_tpcpatch_tpcpatch(temp2 *Temporal) (int, error) 
 	return _r0, nil
 }
 
-// AlwaysNe is the operator alwaysNe of TPCPatch: it calls the MEOS function whose second operand has the type of other.
-func (x *TPCPatch) AlwaysNe(other any) (int, error) {
+// ANotEqual is the operator aNotEqual of TPCPatch: it calls the MEOS function whose second operand has the type of other.
+func (x *TPCPatch) ANotEqual(other any) (int, error) {
 	switch v := other.(type) {
 	case *PCPatch:
 		return x.op_always_ne_tpcpatch_pcpatch(v)
 	case *Temporal:
 		return x.op_always_ne_tpcpatch_tpcpatch(v)
 	}
-	return 0, fmt.Errorf("AlwaysNe of TPCPatch takes no %T", other)
+	return 0, fmt.Errorf("ANotEqual of TPCPatch takes no %T", other)
 }
 
 // op_always_overlaps_tpcpatch_tpcbox is MEOS always_overlaps_tpcpatch_tpcbox.
@@ -410,15 +410,15 @@ func (x *TPCPatch) op_always_overlaps_tpcpatch_tpcbox(bbox *TPCBox) (int, error)
 	return _r0, nil
 }
 
-// AlwaysOverlaps is the operator alwaysOverlaps of TPCPatch: it calls the MEOS function whose second operand has the type of other.
-func (x *TPCPatch) AlwaysOverlaps(other any) (int, error) {
+// AOverlaps is the operator aOverlaps of TPCPatch: it calls the MEOS function whose second operand has the type of other.
+func (x *TPCPatch) AOverlaps(other any) (int, error) {
 	switch v := other.(type) {
 	case *TPCBox:
 		return x.op_always_overlaps_tpcpatch_tpcbox(v)
 	case *Temporal:
 		return x.op_always_overlaps_temporal_temporal(v)
 	}
-	return 0, fmt.Errorf("AlwaysOverlaps of TPCPatch takes no %T", other)
+	return 0, fmt.Errorf("AOverlaps of TPCPatch takes no %T", other)
 }
 
 // op_ever_eq_tpcpatch_pcpatch is MEOS ever_eq_tpcpatch_pcpatch.
@@ -443,15 +443,15 @@ func (x *TPCPatch) op_ever_eq_tpcpatch_tpcpatch(temp2 *Temporal) (int, error) {
 	return _r0, nil
 }
 
-// EverEq is the operator everEq of TPCPatch: it calls the MEOS function whose second operand has the type of other.
-func (x *TPCPatch) EverEq(other any) (int, error) {
+// EEqual is the operator eEqual of TPCPatch: it calls the MEOS function whose second operand has the type of other.
+func (x *TPCPatch) EEqual(other any) (int, error) {
 	switch v := other.(type) {
 	case *PCPatch:
 		return x.op_ever_eq_tpcpatch_pcpatch(v)
 	case *Temporal:
 		return x.op_ever_eq_tpcpatch_tpcpatch(v)
 	}
-	return 0, fmt.Errorf("EverEq of TPCPatch takes no %T", other)
+	return 0, fmt.Errorf("EEqual of TPCPatch takes no %T", other)
 }
 
 // op_ever_ne_tpcpatch_pcpatch is MEOS ever_ne_tpcpatch_pcpatch.
@@ -476,15 +476,15 @@ func (x *TPCPatch) op_ever_ne_tpcpatch_tpcpatch(temp2 *Temporal) (int, error) {
 	return _r0, nil
 }
 
-// EverNe is the operator everNe of TPCPatch: it calls the MEOS function whose second operand has the type of other.
-func (x *TPCPatch) EverNe(other any) (int, error) {
+// ENotEqual is the operator eNotEqual of TPCPatch: it calls the MEOS function whose second operand has the type of other.
+func (x *TPCPatch) ENotEqual(other any) (int, error) {
 	switch v := other.(type) {
 	case *PCPatch:
 		return x.op_ever_ne_tpcpatch_pcpatch(v)
 	case *Temporal:
 		return x.op_ever_ne_tpcpatch_tpcpatch(v)
 	}
-	return 0, fmt.Errorf("EverNe of TPCPatch takes no %T", other)
+	return 0, fmt.Errorf("ENotEqual of TPCPatch takes no %T", other)
 }
 
 // op_ever_overlaps_tpcpatch_tpcbox is MEOS ever_overlaps_tpcpatch_tpcbox.
@@ -498,15 +498,15 @@ func (x *TPCPatch) op_ever_overlaps_tpcpatch_tpcbox(bbox *TPCBox) (int, error) {
 	return _r0, nil
 }
 
-// EverOverlaps is the operator everOverlaps of TPCPatch: it calls the MEOS function whose second operand has the type of other.
-func (x *TPCPatch) EverOverlaps(other any) (int, error) {
+// EOverlaps is the operator eOverlaps of TPCPatch: it calls the MEOS function whose second operand has the type of other.
+func (x *TPCPatch) EOverlaps(other any) (int, error) {
 	switch v := other.(type) {
 	case *TPCBox:
 		return x.op_ever_overlaps_tpcpatch_tpcbox(v)
 	case *Temporal:
 		return x.op_ever_overlaps_temporal_temporal(v)
 	}
-	return 0, fmt.Errorf("EverOverlaps of TPCPatch takes no %T", other)
+	return 0, fmt.Errorf("EOverlaps of TPCPatch takes no %T", other)
 }
 
 // op_teq_tpcpatch_pcpatch is MEOS teq_tpcpatch_pcpatch.
@@ -520,15 +520,15 @@ func (x *TPCPatch) op_teq_tpcpatch_pcpatch(pa *PCPatch) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// Teq is the operator teq of TPCPatch: it calls the MEOS function whose second operand has the type of other.
-func (x *TPCPatch) Teq(other any) (*Temporal, error) {
+// TEqual is the operator tEqual of TPCPatch: it calls the MEOS function whose second operand has the type of other.
+func (x *TPCPatch) TEqual(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *PCPatch:
 		return x.op_teq_tpcpatch_pcpatch(v)
 	case *Temporal:
 		return x.op_teq_temporal_temporal(v)
 	}
-	return nil, fmt.Errorf("Teq of TPCPatch takes no %T", other)
+	return nil, fmt.Errorf("TEqual of TPCPatch takes no %T", other)
 }
 
 // op_tne_tpcpatch_pcpatch is MEOS tne_tpcpatch_pcpatch.
@@ -542,15 +542,15 @@ func (x *TPCPatch) op_tne_tpcpatch_pcpatch(pa *PCPatch) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// Tne is the operator tne of TPCPatch: it calls the MEOS function whose second operand has the type of other.
-func (x *TPCPatch) Tne(other any) (*Temporal, error) {
+// TNotEqual is the operator tNotEqual of TPCPatch: it calls the MEOS function whose second operand has the type of other.
+func (x *TPCPatch) TNotEqual(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *PCPatch:
 		return x.op_tne_tpcpatch_pcpatch(v)
 	case *Temporal:
 		return x.op_tne_temporal_temporal(v)
 	}
-	return nil, fmt.Errorf("Tne of TPCPatch takes no %T", other)
+	return nil, fmt.Errorf("TNotEqual of TPCPatch takes no %T", other)
 }
 
 // TPCPatchTCount is the aggregate tCount: MEOS temporal_tcount_transfn over the values, then temporal_tagg_finalfn.

@@ -345,15 +345,15 @@ func (x *TPoseChain) op_always_eq_tposechain_tposechain(temp2 *Temporal) (int, e
 	return _r0, nil
 }
 
-// AlwaysEq is the operator alwaysEq of TPoseChain: it calls the MEOS function whose second operand has the type of other.
-func (x *TPoseChain) AlwaysEq(other any) (int, error) {
+// AEqual is the operator aEqual of TPoseChain: it calls the MEOS function whose second operand has the type of other.
+func (x *TPoseChain) AEqual(other any) (int, error) {
 	switch v := other.(type) {
 	case *PoseChain:
 		return x.op_always_eq_tposechain_posechain(v)
 	case *Temporal:
 		return x.op_always_eq_tposechain_tposechain(v)
 	}
-	return 0, fmt.Errorf("AlwaysEq of TPoseChain takes no %T", other)
+	return 0, fmt.Errorf("AEqual of TPoseChain takes no %T", other)
 }
 
 // op_always_ne_tposechain_posechain is MEOS always_ne_tposechain_posechain.
@@ -378,15 +378,15 @@ func (x *TPoseChain) op_always_ne_tposechain_tposechain(temp2 *Temporal) (int, e
 	return _r0, nil
 }
 
-// AlwaysNe is the operator alwaysNe of TPoseChain: it calls the MEOS function whose second operand has the type of other.
-func (x *TPoseChain) AlwaysNe(other any) (int, error) {
+// ANotEqual is the operator aNotEqual of TPoseChain: it calls the MEOS function whose second operand has the type of other.
+func (x *TPoseChain) ANotEqual(other any) (int, error) {
 	switch v := other.(type) {
 	case *PoseChain:
 		return x.op_always_ne_tposechain_posechain(v)
 	case *Temporal:
 		return x.op_always_ne_tposechain_tposechain(v)
 	}
-	return 0, fmt.Errorf("AlwaysNe of TPoseChain takes no %T", other)
+	return 0, fmt.Errorf("ANotEqual of TPoseChain takes no %T", other)
 }
 
 // op_always_overlaps_tposechain_stbox is MEOS always_overlaps_tposechain_stbox.
@@ -400,15 +400,15 @@ func (x *TPoseChain) op_always_overlaps_tposechain_stbox(bbox *STBox) (int, erro
 	return _r0, nil
 }
 
-// AlwaysOverlaps is the operator alwaysOverlaps of TPoseChain: it calls the MEOS function whose second operand has the type of other.
-func (x *TPoseChain) AlwaysOverlaps(other any) (int, error) {
+// AOverlaps is the operator aOverlaps of TPoseChain: it calls the MEOS function whose second operand has the type of other.
+func (x *TPoseChain) AOverlaps(other any) (int, error) {
 	switch v := other.(type) {
 	case *STBox:
 		return x.op_always_overlaps_tposechain_stbox(v)
 	case *Temporal:
 		return x.op_always_overlaps_temporal_temporal(v)
 	}
-	return 0, fmt.Errorf("AlwaysOverlaps of TPoseChain takes no %T", other)
+	return 0, fmt.Errorf("AOverlaps of TPoseChain takes no %T", other)
 }
 
 // op_ever_eq_tposechain_posechain is MEOS ever_eq_tposechain_posechain.
@@ -433,15 +433,15 @@ func (x *TPoseChain) op_ever_eq_tposechain_tposechain(temp2 *Temporal) (int, err
 	return _r0, nil
 }
 
-// EverEq is the operator everEq of TPoseChain: it calls the MEOS function whose second operand has the type of other.
-func (x *TPoseChain) EverEq(other any) (int, error) {
+// EEqual is the operator eEqual of TPoseChain: it calls the MEOS function whose second operand has the type of other.
+func (x *TPoseChain) EEqual(other any) (int, error) {
 	switch v := other.(type) {
 	case *PoseChain:
 		return x.op_ever_eq_tposechain_posechain(v)
 	case *Temporal:
 		return x.op_ever_eq_tposechain_tposechain(v)
 	}
-	return 0, fmt.Errorf("EverEq of TPoseChain takes no %T", other)
+	return 0, fmt.Errorf("EEqual of TPoseChain takes no %T", other)
 }
 
 // op_ever_ne_tposechain_posechain is MEOS ever_ne_tposechain_posechain.
@@ -466,15 +466,15 @@ func (x *TPoseChain) op_ever_ne_tposechain_tposechain(temp2 *Temporal) (int, err
 	return _r0, nil
 }
 
-// EverNe is the operator everNe of TPoseChain: it calls the MEOS function whose second operand has the type of other.
-func (x *TPoseChain) EverNe(other any) (int, error) {
+// ENotEqual is the operator eNotEqual of TPoseChain: it calls the MEOS function whose second operand has the type of other.
+func (x *TPoseChain) ENotEqual(other any) (int, error) {
 	switch v := other.(type) {
 	case *PoseChain:
 		return x.op_ever_ne_tposechain_posechain(v)
 	case *Temporal:
 		return x.op_ever_ne_tposechain_tposechain(v)
 	}
-	return 0, fmt.Errorf("EverNe of TPoseChain takes no %T", other)
+	return 0, fmt.Errorf("ENotEqual of TPoseChain takes no %T", other)
 }
 
 // op_ever_overlaps_tposechain_stbox is MEOS ever_overlaps_tposechain_stbox.
@@ -488,15 +488,15 @@ func (x *TPoseChain) op_ever_overlaps_tposechain_stbox(bbox *STBox) (int, error)
 	return _r0, nil
 }
 
-// EverOverlaps is the operator everOverlaps of TPoseChain: it calls the MEOS function whose second operand has the type of other.
-func (x *TPoseChain) EverOverlaps(other any) (int, error) {
+// EOverlaps is the operator eOverlaps of TPoseChain: it calls the MEOS function whose second operand has the type of other.
+func (x *TPoseChain) EOverlaps(other any) (int, error) {
 	switch v := other.(type) {
 	case *STBox:
 		return x.op_ever_overlaps_tposechain_stbox(v)
 	case *Temporal:
 		return x.op_ever_overlaps_temporal_temporal(v)
 	}
-	return 0, fmt.Errorf("EverOverlaps of TPoseChain takes no %T", other)
+	return 0, fmt.Errorf("EOverlaps of TPoseChain takes no %T", other)
 }
 
 // op_nad_tposechain_geo is MEOS nad_tposechain_geo.
@@ -707,15 +707,15 @@ func (x *TPoseChain) op_teq_tposechain_posechain(posechain *PoseChain) (*Tempora
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// Teq is the operator teq of TPoseChain: it calls the MEOS function whose second operand has the type of other.
-func (x *TPoseChain) Teq(other any) (*Temporal, error) {
+// TEqual is the operator tEqual of TPoseChain: it calls the MEOS function whose second operand has the type of other.
+func (x *TPoseChain) TEqual(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *PoseChain:
 		return x.op_teq_tposechain_posechain(v)
 	case *Temporal:
 		return x.op_teq_temporal_temporal(v)
 	}
-	return nil, fmt.Errorf("Teq of TPoseChain takes no %T", other)
+	return nil, fmt.Errorf("TEqual of TPoseChain takes no %T", other)
 }
 
 // op_tne_tposechain_posechain is MEOS tne_tposechain_posechain.
@@ -729,15 +729,15 @@ func (x *TPoseChain) op_tne_tposechain_posechain(posechain *PoseChain) (*Tempora
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// Tne is the operator tne of TPoseChain: it calls the MEOS function whose second operand has the type of other.
-func (x *TPoseChain) Tne(other any) (*Temporal, error) {
+// TNotEqual is the operator tNotEqual of TPoseChain: it calls the MEOS function whose second operand has the type of other.
+func (x *TPoseChain) TNotEqual(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *PoseChain:
 		return x.op_tne_tposechain_posechain(v)
 	case *Temporal:
 		return x.op_tne_temporal_temporal(v)
 	}
-	return nil, fmt.Errorf("Tne of TPoseChain takes no %T", other)
+	return nil, fmt.Errorf("TNotEqual of TPoseChain takes no %T", other)
 }
 
 // TPoseChainTCount is the aggregate tCount: MEOS temporal_tcount_transfn over the values, then temporal_tagg_finalfn.

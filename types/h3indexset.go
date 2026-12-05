@@ -183,8 +183,8 @@ func (x *H3IndexSet) op_always_eq_h3indexset_th3index(th3idx *Temporal) (int, er
 	return _r0, nil
 }
 
-// AlwaysEq is the operator alwaysEq of H3IndexSet, MEOS always_eq_h3indexset_th3index.
-func (x *H3IndexSet) AlwaysEq(th3idx *Temporal) (int, error) {
+// AEqual is the operator aEqual of H3IndexSet, MEOS always_eq_h3indexset_th3index.
+func (x *H3IndexSet) AEqual(th3idx *Temporal) (int, error) {
 	return x.op_always_eq_h3indexset_th3index(th3idx)
 }
 
@@ -220,8 +220,8 @@ func (x *H3IndexSet) op_ever_eq_h3indexset_th3index(th3idx *Temporal) (int, erro
 	return _r0, nil
 }
 
-// EverEq is the operator everEq of H3IndexSet, MEOS ever_eq_h3indexset_th3index.
-func (x *H3IndexSet) EverEq(th3idx *Temporal) (int, error) {
+// EEqual is the operator eEqual of H3IndexSet, MEOS ever_eq_h3indexset_th3index.
+func (x *H3IndexSet) EEqual(th3idx *Temporal) (int, error) {
 	return x.op_ever_eq_h3indexset_th3index(th3idx)
 }
 

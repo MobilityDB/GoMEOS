@@ -47,25 +47,25 @@ func ExampleTBool_ValueAtTimestamptz() {
 	// false true <nil>
 }
 
-func ExampleTBool_EverEq() {
+func ExampleTBool_EEqual() {
 	seq, _ := types.TBoolFromText("{FALSE@2022-10-01, FALSE@2022-10-02,FALSE@2022-10-03}")
-	res, _ := seq.EverEq(true)
+	res, _ := seq.EEqual(true)
 	fmt.Println(res == 1)
 	// Output:
 	// false
 }
 
-func ExampleTBool_Teq() {
+func ExampleTBool_TEqual() {
 	seq, _ := types.TBoolFromText("{FALSE@2022-10-01, FALSE@2022-10-02,FALSE@2022-10-03}")
-	res, _ := seq.Teq(false)
+	res, _ := seq.TEqual(false)
 	fmt.Println(text(res.AsText(15)))
 	// Output:
 	// {t@2022-10-01 00:00:00+00, t@2022-10-02 00:00:00+00, t@2022-10-03 00:00:00+00}
 }
 
-func ExampleTBool_Tne() {
+func ExampleTBool_TNotEqual() {
 	seq, _ := types.TBoolFromText("{FALSE@2022-10-01, FALSE@2022-10-02,FALSE@2022-10-03}")
-	res, _ := seq.Tne(false)
+	res, _ := seq.TNotEqual(false)
 	fmt.Println(text(res.AsText(15)))
 	// Output:
 	// {f@2022-10-01 00:00:00+00, f@2022-10-02 00:00:00+00, f@2022-10-03 00:00:00+00}

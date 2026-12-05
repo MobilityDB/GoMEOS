@@ -193,8 +193,8 @@ func (x *S2CellSet) op_always_eq_s2cellset_ts2cell(temp *Temporal) (int, error) 
 	return _r0, nil
 }
 
-// AlwaysEq is the operator alwaysEq of S2CellSet, MEOS always_eq_s2cellset_ts2cell.
-func (x *S2CellSet) AlwaysEq(temp *Temporal) (int, error) {
+// AEqual is the operator aEqual of S2CellSet, MEOS always_eq_s2cellset_ts2cell.
+func (x *S2CellSet) AEqual(temp *Temporal) (int, error) {
 	return x.op_always_eq_s2cellset_ts2cell(temp)
 }
 
@@ -230,8 +230,8 @@ func (x *S2CellSet) op_ever_eq_s2cellset_ts2cell(temp *Temporal) (int, error) {
 	return _r0, nil
 }
 
-// EverEq is the operator everEq of S2CellSet, MEOS ever_eq_s2cellset_ts2cell.
-func (x *S2CellSet) EverEq(temp *Temporal) (int, error) {
+// EEqual is the operator eEqual of S2CellSet, MEOS ever_eq_s2cellset_ts2cell.
+func (x *S2CellSet) EEqual(temp *Temporal) (int, error) {
 	return x.op_ever_eq_s2cellset_ts2cell(temp)
 }
 

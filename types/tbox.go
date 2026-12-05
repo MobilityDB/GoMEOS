@@ -886,6 +886,22 @@ func (x *TBox) String() string {
 	return s
 }
 
+// op_always_overlaps_tbox_tnumber is MEOS always_overlaps_tbox_tnumber.
+func (x *TBox) op_always_overlaps_tbox_tnumber(temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.AlwaysOverlapsTBOXTnumber(functions.TBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// AOverlaps is the operator aOverlaps of TBox, MEOS always_overlaps_tbox_tnumber.
+func (x *TBox) AOverlaps(temp *Temporal) (int, error) {
+	return x.op_always_overlaps_tbox_tnumber(temp)
+}
+
 // op_after_tbox_tbox is MEOS after_tbox_tbox.
 func (x *TBox) op_after_tbox_tbox(box2 *TBox) (bool, error) {
 	defer runtime.KeepAlive(x)
@@ -930,22 +946,6 @@ func (x *TBox) After(other any) (bool, error) {
 		return x.op_after_tbox_tnumber(v)
 	}
 	return false, fmt.Errorf("After of TBox takes no %T", other)
-}
-
-// op_always_overlaps_tbox_tnumber is MEOS always_overlaps_tbox_tnumber.
-func (x *TBox) op_always_overlaps_tbox_tnumber(temp *Temporal) (int, error) {
-	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(temp)
-	_r0, _err := functions.AlwaysOverlapsTBOXTnumber(functions.TBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
-	if _err != nil {
-		return 0, _err
-	}
-	return _r0, nil
-}
-
-// AlwaysOverlaps is the operator alwaysOverlaps of TBox, MEOS always_overlaps_tbox_tnumber.
-func (x *TBox) AlwaysOverlaps(temp *Temporal) (int, error) {
-	return x.op_always_overlaps_tbox_tnumber(temp)
 }
 
 // op_before_tbox_tbox is MEOS before_tbox_tbox.
@@ -1005,8 +1005,8 @@ func (x *TBox) op_ever_overlaps_tbox_tnumber(temp *Temporal) (int, error) {
 	return _r0, nil
 }
 
-// EverOverlaps is the operator everOverlaps of TBox, MEOS ever_overlaps_tbox_tnumber.
-func (x *TBox) EverOverlaps(temp *Temporal) (int, error) {
+// EOverlaps is the operator eOverlaps of TBox, MEOS ever_overlaps_tbox_tnumber.
+func (x *TBox) EOverlaps(temp *Temporal) (int, error) {
 	return x.op_ever_overlaps_tbox_tnumber(temp)
 }
 

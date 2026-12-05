@@ -31,6 +31,28 @@ func TAlphaFromPointer(p unsafe.Pointer) *TAlpha {
 	return v
 }
 
+// op_always_overlaps_temporal_tstzspan is MEOS always_overlaps_temporal_tstzspan.
+func (x *TAlpha) op_always_overlaps_temporal_tstzspan(s *Span) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
+	_r0, _err := functions.AlwaysOverlapsTemporalTstzspan(functions.TemporalFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// AOverlaps is the operator aOverlaps of TAlpha: it calls the MEOS function whose second operand has the type of other.
+func (x *TAlpha) AOverlaps(other any) (int, error) {
+	switch v := other.(type) {
+	case *Span:
+		return x.op_always_overlaps_temporal_tstzspan(v)
+	case *Temporal:
+		return x.op_always_overlaps_temporal_temporal(v)
+	}
+	return 0, fmt.Errorf("AOverlaps of TAlpha takes no %T", other)
+}
+
 // op_adjacent_temporal_temporal is MEOS adjacent_temporal_temporal.
 func (x *TAlpha) op_adjacent_temporal_temporal(temp2 *Temporal) (bool, error) {
 	defer runtime.KeepAlive(x)
@@ -73,28 +95,6 @@ func (x *TAlpha) After(other any) (bool, error) {
 		return x.op_after_temporal_temporal(v)
 	}
 	return false, fmt.Errorf("After of TAlpha takes no %T", other)
-}
-
-// op_always_overlaps_temporal_tstzspan is MEOS always_overlaps_temporal_tstzspan.
-func (x *TAlpha) op_always_overlaps_temporal_tstzspan(s *Span) (int, error) {
-	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(s)
-	_r0, _err := functions.AlwaysOverlapsTemporalTstzspan(functions.TemporalFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
-	if _err != nil {
-		return 0, _err
-	}
-	return _r0, nil
-}
-
-// AlwaysOverlaps is the operator alwaysOverlaps of TAlpha: it calls the MEOS function whose second operand has the type of other.
-func (x *TAlpha) AlwaysOverlaps(other any) (int, error) {
-	switch v := other.(type) {
-	case *Span:
-		return x.op_always_overlaps_temporal_tstzspan(v)
-	case *Temporal:
-		return x.op_always_overlaps_temporal_temporal(v)
-	}
-	return 0, fmt.Errorf("AlwaysOverlaps of TAlpha takes no %T", other)
 }
 
 // op_before_temporal_temporal is MEOS before_temporal_temporal.
@@ -174,15 +174,15 @@ func (x *TAlpha) op_ever_overlaps_temporal_tstzspan(s *Span) (int, error) {
 	return _r0, nil
 }
 
-// EverOverlaps is the operator everOverlaps of TAlpha: it calls the MEOS function whose second operand has the type of other.
-func (x *TAlpha) EverOverlaps(other any) (int, error) {
+// EOverlaps is the operator eOverlaps of TAlpha: it calls the MEOS function whose second operand has the type of other.
+func (x *TAlpha) EOverlaps(other any) (int, error) {
 	switch v := other.(type) {
 	case *Span:
 		return x.op_ever_overlaps_temporal_tstzspan(v)
 	case *Temporal:
 		return x.op_ever_overlaps_temporal_temporal(v)
 	}
-	return 0, fmt.Errorf("EverOverlaps of TAlpha takes no %T", other)
+	return 0, fmt.Errorf("EOverlaps of TAlpha takes no %T", other)
 }
 
 // op_overafter_temporal_temporal is MEOS overafter_temporal_temporal.

@@ -580,8 +580,8 @@ func (x *Pose) op_always_eq_pose_tpose(temp *Temporal) (int, error) {
 	return _r0, nil
 }
 
-// AlwaysEq is the operator alwaysEq of Pose, MEOS always_eq_pose_tpose.
-func (x *Pose) AlwaysEq(temp *Temporal) (int, error) {
+// AEqual is the operator aEqual of Pose, MEOS always_eq_pose_tpose.
+func (x *Pose) AEqual(temp *Temporal) (int, error) {
 	return x.op_always_eq_pose_tpose(temp)
 }
 
@@ -596,8 +596,8 @@ func (x *Pose) op_always_ne_pose_tpose(temp *Temporal) (int, error) {
 	return _r0, nil
 }
 
-// AlwaysNe is the operator alwaysNe of Pose, MEOS always_ne_pose_tpose.
-func (x *Pose) AlwaysNe(temp *Temporal) (int, error) {
+// ANotEqual is the operator aNotEqual of Pose, MEOS always_ne_pose_tpose.
+func (x *Pose) ANotEqual(temp *Temporal) (int, error) {
 	return x.op_always_ne_pose_tpose(temp)
 }
 
@@ -674,8 +674,8 @@ func (x *Pose) op_ever_eq_pose_tpose(temp *Temporal) (int, error) {
 	return _r0, nil
 }
 
-// EverEq is the operator everEq of Pose, MEOS ever_eq_pose_tpose.
-func (x *Pose) EverEq(temp *Temporal) (int, error) {
+// EEqual is the operator eEqual of Pose, MEOS ever_eq_pose_tpose.
+func (x *Pose) EEqual(temp *Temporal) (int, error) {
 	return x.op_ever_eq_pose_tpose(temp)
 }
 
@@ -690,8 +690,8 @@ func (x *Pose) op_ever_ne_pose_tpose(temp *Temporal) (int, error) {
 	return _r0, nil
 }
 
-// EverNe is the operator everNe of Pose, MEOS ever_ne_pose_tpose.
-func (x *Pose) EverNe(temp *Temporal) (int, error) {
+// ENotEqual is the operator eNotEqual of Pose, MEOS ever_ne_pose_tpose.
+func (x *Pose) ENotEqual(temp *Temporal) (int, error) {
 	return x.op_ever_ne_pose_tpose(temp)
 }
 
@@ -738,8 +738,8 @@ func (x *Pose) op_teq_pose_tpose(temp *Temporal) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// Teq is the operator teq of Pose, MEOS teq_pose_tpose.
-func (x *Pose) Teq(temp *Temporal) (*Temporal, error) {
+// TEqual is the operator tEqual of Pose, MEOS teq_pose_tpose.
+func (x *Pose) TEqual(temp *Temporal) (*Temporal, error) {
 	return x.op_teq_pose_tpose(temp)
 }
 
@@ -754,8 +754,8 @@ func (x *Pose) op_tne_pose_tpose(temp *Temporal) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// Tne is the operator tne of Pose, MEOS tne_pose_tpose.
-func (x *Pose) Tne(temp *Temporal) (*Temporal, error) {
+// TNotEqual is the operator tNotEqual of Pose, MEOS tne_pose_tpose.
+func (x *Pose) TNotEqual(temp *Temporal) (*Temporal, error) {
 	return x.op_tne_pose_tpose(temp)
 }
 

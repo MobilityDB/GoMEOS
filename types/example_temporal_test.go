@@ -11,28 +11,28 @@ import (
 	"github.com/MobilityDB/GoMEOS/types"
 )
 
-func ExampleTemporal_EverEq() {
+func ExampleTemporal_EEqual() {
 	seq, _ := types.TBoolFromText("{FALSE@2022-10-01, FALSE@2022-10-02,FALSE@2022-10-03}")
 	inst, _ := types.TBoolFromText("TRUE@2022-10-01")
-	res, _ := seq.Temporal.EverEq(&inst.Temporal)
+	res, _ := seq.Temporal.EEqual(&inst.Temporal)
 	fmt.Println(res == 1)
 	// Output:
 	// false
 }
 
-func ExampleTBool_Teq_temporal() {
+func ExampleTBool_TEqual_temporal() {
 	seq, _ := types.TBoolFromText("{FALSE@2022-10-01, FALSE@2022-10-02,FALSE@2022-10-03}")
 	inst, _ := types.TBoolFromText("TRUE@2022-10-01")
-	res, _ := seq.Teq(&inst.Temporal)
+	res, _ := seq.TEqual(&inst.Temporal)
 	fmt.Println(text(res.AsText(15)))
 	// Output:
 	// f@2022-10-01 00:00:00+00
 }
 
-func ExampleTBool_Tne_temporal() {
+func ExampleTBool_TNotEqual_temporal() {
 	seq, _ := types.TBoolFromText("{FALSE@2022-10-01, FALSE@2022-10-02,FALSE@2022-10-03}")
 	inst, _ := types.TBoolFromText("TRUE@2022-10-01")
-	res, _ := seq.Tne(&inst.Temporal)
+	res, _ := seq.TNotEqual(&inst.Temporal)
 	fmt.Println(text(res.AsText(15)))
 	// Output:
 	// t@2022-10-01 00:00:00+00

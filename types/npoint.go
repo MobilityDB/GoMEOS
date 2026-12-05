@@ -392,8 +392,8 @@ func (x *NPoint) op_always_eq_npoint_tnpoint(temp *Temporal) (int, error) {
 	return _r0, nil
 }
 
-// AlwaysEq is the operator alwaysEq of NPoint, MEOS always_eq_npoint_tnpoint.
-func (x *NPoint) AlwaysEq(temp *Temporal) (int, error) {
+// AEqual is the operator aEqual of NPoint, MEOS always_eq_npoint_tnpoint.
+func (x *NPoint) AEqual(temp *Temporal) (int, error) {
 	return x.op_always_eq_npoint_tnpoint(temp)
 }
 
@@ -408,8 +408,8 @@ func (x *NPoint) op_always_ne_npoint_tnpoint(temp *Temporal) (int, error) {
 	return _r0, nil
 }
 
-// AlwaysNe is the operator alwaysNe of NPoint, MEOS always_ne_npoint_tnpoint.
-func (x *NPoint) AlwaysNe(temp *Temporal) (int, error) {
+// ANotEqual is the operator aNotEqual of NPoint, MEOS always_ne_npoint_tnpoint.
+func (x *NPoint) ANotEqual(temp *Temporal) (int, error) {
 	return x.op_always_ne_npoint_tnpoint(temp)
 }
 
@@ -456,8 +456,8 @@ func (x *NPoint) op_ever_eq_npoint_tnpoint(temp *Temporal) (int, error) {
 	return _r0, nil
 }
 
-// EverEq is the operator everEq of NPoint, MEOS ever_eq_npoint_tnpoint.
-func (x *NPoint) EverEq(temp *Temporal) (int, error) {
+// EEqual is the operator eEqual of NPoint, MEOS ever_eq_npoint_tnpoint.
+func (x *NPoint) EEqual(temp *Temporal) (int, error) {
 	return x.op_ever_eq_npoint_tnpoint(temp)
 }
 
@@ -472,8 +472,8 @@ func (x *NPoint) op_ever_ne_npoint_tnpoint(temp *Temporal) (int, error) {
 	return _r0, nil
 }
 
-// EverNe is the operator everNe of NPoint, MEOS ever_ne_npoint_tnpoint.
-func (x *NPoint) EverNe(temp *Temporal) (int, error) {
+// ENotEqual is the operator eNotEqual of NPoint, MEOS ever_ne_npoint_tnpoint.
+func (x *NPoint) ENotEqual(temp *Temporal) (int, error) {
 	return x.op_ever_ne_npoint_tnpoint(temp)
 }
 
