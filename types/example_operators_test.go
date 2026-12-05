@@ -39,18 +39,18 @@ func Example_tfloatAddReachesItsAncestor() {
 	other, _ := types.TFloatFromText("[10@2024-01-01, 20@2024-01-02]")
 	plusWant, _ := types.TFloatFromText("[2.5@2024-01-01, 3.5@2024-01-02]")
 	sumWant, _ := types.TFloatFromText("[11@2024-01-01, 22@2024-01-02]")
-	plus, err := temp.Add(1.5)
+	plus, err := temp.TAdd(1.5)
 	fmt.Println(types.Cast[types.TFloat](plus).String() == plusWant.String(), err)
-	sum, err := temp.Add(&other.Temporal)
+	sum, err := temp.TAdd(&other.Temporal)
 	fmt.Println(types.Cast[types.TFloat](sum).String() == sumWant.String(), err)
 	fmt.Println(types.Cast[types.TFloat](sum).String() == plusWant.String())
-	_, err = temp.Add(1)
+	_, err = temp.TAdd(1)
 	fmt.Println(err)
 	// Output:
 	// true <nil>
 	// true <nil>
 	// false
-	// Add of TFloat takes no int
+	// TAdd of TFloat takes no int
 }
 
 // As #Example_spanContainsByOperand, for a class whose functions the flat layer
