@@ -40,10 +40,10 @@ func (x *Temporal) AsHexWKB(variant uint8) (string, error) {
 }
 
 // AsMFJSON is MEOS temporal_as_mfjson.
-func (x *Temporal) AsMFJSON(option int, flags int, precision int, srs *string) (string, error) {
+func (x *Temporal) AsMFJSON(option int, flags int, maxdd int, srs *string) (string, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(srs)
-	_r0, _err := functions.TemporalAsMFJSON(functions.TemporalFromPointer(x.Pointer()), option, flags, precision, srs)
+	_r0, _err := functions.TemporalAsMFJSON(functions.TemporalFromPointer(x.Pointer()), option, flags, maxdd, srs)
 	if _err != nil {
 		return "", _err
 	}

@@ -132,9 +132,9 @@ func PoseFromGeoPose(json string) (*Pose, error) {
 }
 
 // AsGeoPose is MEOS pose_as_geopose.
-func (x *Pose) AsGeoPose(conformance int, precision int) (string, error) {
+func (x *Pose) AsGeoPose(conformance int, maxdd int) (string, error) {
 	defer runtime.KeepAlive(x)
-	_r0, _err := functions.PoseAsGeopose(functions.PoseFromPointer(x.Pointer()), conformance, precision)
+	_r0, _err := functions.PoseAsGeopose(functions.PoseFromPointer(x.Pointer()), conformance, maxdd)
 	if _err != nil {
 		return "", _err
 	}

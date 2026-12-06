@@ -9539,7 +9539,7 @@ func TemporalAsHexwkb(temp *Temporal, variant uint8) (_r0 string, _err error) {
 }
 
 // TemporalAsMFJSON wraps MEOS C function temporal_as_mfjson.
-func TemporalAsMFJSON(temp *Temporal, option int, flags int, precision int, srs *string) (_r0 string, _err error) {
+func TemporalAsMFJSON(temp *Temporal, option int, flags int, maxdd int, srs *string) (_r0 string, _err error) {
 	var _c_srs *C.char
 	if srs != nil {
 		_c_srs = C.CString(*srs)
@@ -9547,7 +9547,7 @@ func TemporalAsMFJSON(temp *Temporal, option int, flags int, precision int, srs 
 	}
 	var _size C.size_t
 	C.meos_errno_reset()
-	_cret := C.temporal_as_mfjson(temp._inner, C.int(option), C.int(flags), C.int(precision), _c_srs, &_size)
+	_cret := C.temporal_as_mfjson(temp._inner, C.int(option), C.int(flags), C.int(maxdd), _c_srs, &_size)
 	if _err = meosError(); _err != nil {
 		return
 	}

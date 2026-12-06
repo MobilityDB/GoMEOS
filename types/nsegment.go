@@ -263,6 +263,26 @@ func (x *NSegment) Gt(ns2 *NSegment) (bool, error) {
 	return _r0, nil
 }
 
+// Hash is MEOS nsegment_hash.
+func (x *NSegment) Hash() (uint32, error) {
+	defer runtime.KeepAlive(x)
+	_r0, _err := functions.NsegmentHash(functions.NsegmentFromPointer(x.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// HashExtended is MEOS nsegment_hash_extended.
+func (x *NSegment) HashExtended(seed uint64) (uint64, error) {
+	defer runtime.KeepAlive(x)
+	_r0, _err := functions.NsegmentHashExtended(functions.NsegmentFromPointer(x.Pointer()), seed)
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
 // Le is MEOS nsegment_le.
 func (x *NSegment) Le(ns2 *NSegment) (bool, error) {
 	defer runtime.KeepAlive(x)

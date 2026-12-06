@@ -348,9 +348,19 @@ func (x *NPoint) ToSet() (*Set, error) {
 }
 
 // NPointFromGeompoint is MEOS geompoint_to_npoint.
-func NPointFromGeompoint(gs *Geo, tolerance float64) (*NPoint, error) {
+func NPointFromGeompoint(gs *Geo) (*NPoint, error) {
 	defer runtime.KeepAlive(gs)
-	_r0, _err := functions.GeompointToNpoint(functions.GeomFromPointer(gs.Pointer()), tolerance)
+	_r0, _err := functions.GeompointToNpoint(functions.GeomFromPointer(gs.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return NPointFromPointer(_r0.Pointer()), nil
+}
+
+// NPointFromGeompointTolerance is MEOS geompoint_to_npoint_tolerance.
+func NPointFromGeompointTolerance(gs *Geo, tolerance float64) (*NPoint, error) {
+	defer runtime.KeepAlive(gs)
+	_r0, _err := functions.GeompointToNpointTolerance(functions.GeomFromPointer(gs.Pointer()), tolerance)
 	if _err != nil {
 		return nil, _err
 	}

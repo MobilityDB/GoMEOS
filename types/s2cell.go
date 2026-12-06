@@ -199,8 +199,8 @@ func (x S2Cell) GetFace() (uint32, error) {
 }
 
 // CellToParent is MEOS s2cell_cell_to_parent.
-func (x S2Cell) CellToParent(level uint32) (S2Cell, error) {
-	_r0, _err := functions.S2cellCellToParent(functions.S2CellId(x), level)
+func (x S2Cell) CellToParent(resolution uint32) (S2Cell, error) {
+	_r0, _err := functions.S2cellCellToParent(functions.S2CellId(x), resolution)
 	if _err != nil {
 		return 0, _err
 	}
@@ -208,8 +208,8 @@ func (x S2Cell) CellToParent(level uint32) (S2Cell, error) {
 }
 
 // CellToChild is MEOS s2cell_cell_to_child.
-func (x S2Cell) CellToChild(level uint32, position uint32) (S2Cell, error) {
-	_r0, _err := functions.S2cellCellToChild(functions.S2CellId(x), level, position)
+func (x S2Cell) CellToChild(resolution uint32, position uint32) (S2Cell, error) {
+	_r0, _err := functions.S2cellCellToChild(functions.S2CellId(x), resolution, position)
 	if _err != nil {
 		return 0, _err
 	}
@@ -217,9 +217,9 @@ func (x S2Cell) CellToChild(level uint32, position uint32) (S2Cell, error) {
 }
 
 // CellToChildren is MEOS s2cell_cell_to_children.
-func (x S2Cell) CellToChildren(level uint32) ([]uint64, error) {
+func (x S2Cell) CellToChildren(resolution uint32) ([]uint64, error) {
 	var _count int32
-	_r0, _err := functions.S2cellCellToChildren(functions.S2CellId(x), level, unsafe.Pointer(&_count))
+	_r0, _err := functions.S2cellCellToChildren(functions.S2CellId(x), resolution, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
@@ -275,8 +275,8 @@ func (x S2Cell) EdgeNeighbors() ([]uint64, error) {
 }
 
 // S2CellPointToCell is MEOS s2cell_point_to_cell.
-func S2CellPointToCell(longitude float64, latitude float64, level uint32) (S2Cell, error) {
-	_r0, _err := functions.S2cellPointToCell(longitude, latitude, level)
+func S2CellPointToCell(longitude float64, latitude float64, resolution uint32) (S2Cell, error) {
+	_r0, _err := functions.S2cellPointToCell(longitude, latitude, resolution)
 	if _err != nil {
 		return 0, _err
 	}
@@ -357,8 +357,8 @@ func (x S2Cell) EdgeNeighborsSet() (*Set, error) {
 }
 
 // CellToChildrenSet is MEOS s2cell_cell_to_children_set.
-func (x S2Cell) CellToChildrenSet(children_level int) (*Set, error) {
-	_r0, _err := functions.S2cellCellToChildrenSet(functions.S2CellId(x), children_level)
+func (x S2Cell) CellToChildrenSet(resolution int) (*Set, error) {
+	_r0, _err := functions.S2cellCellToChildrenSet(functions.S2CellId(x), resolution)
 	if _err != nil {
 		return nil, _err
 	}

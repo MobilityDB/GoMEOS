@@ -39,9 +39,9 @@ func (x *Geo) AsEWKB(variant uint8) ([]byte, error) {
 }
 
 // AsEWKT is MEOS geo_as_ewkt.
-func (x *Geo) AsEWKT(precision int) (string, error) {
+func (x *Geo) AsEWKT(maxdd int) (string, error) {
 	defer runtime.KeepAlive(x)
-	_r0, _err := functions.GeoAsEWKT(functions.GeomFromPointer(x.Pointer()), precision)
+	_r0, _err := functions.GeoAsEWKT(functions.GeomFromPointer(x.Pointer()), maxdd)
 	if _err != nil {
 		return "", _err
 	}
@@ -49,10 +49,10 @@ func (x *Geo) AsEWKT(precision int) (string, error) {
 }
 
 // AsGeoJSON is MEOS geo_as_geojson.
-func (x *Geo) AsGeoJSON(option int, precision int, srs *string) (string, error) {
+func (x *Geo) AsGeoJSON(option int, maxdd int, srs *string) (string, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(srs)
-	_r0, _err := functions.GeoAsGeojson(functions.GeomFromPointer(x.Pointer()), option, precision, srs)
+	_r0, _err := functions.GeoAsGeojson(functions.GeomFromPointer(x.Pointer()), option, maxdd, srs)
 	if _err != nil {
 		return "", _err
 	}
@@ -80,9 +80,9 @@ func (x *Geo) AsHexWKB(variant uint8) (string, error) {
 }
 
 // AsText is MEOS geo_as_text.
-func (x *Geo) AsText(precision int) (string, error) {
+func (x *Geo) AsText(maxdd int) (string, error) {
 	defer runtime.KeepAlive(x)
-	_r0, _err := functions.GeoAsText(functions.GeomFromPointer(x.Pointer()), precision)
+	_r0, _err := functions.GeoAsText(functions.GeomFromPointer(x.Pointer()), maxdd)
 	if _err != nil {
 		return "", _err
 	}
@@ -807,9 +807,9 @@ func (x *Geo) ToQuadbinSet(resolution int32) (*Set, error) {
 }
 
 // ToS2cellCell is MEOS geo_to_s2cell_cell.
-func (x *Geo) ToS2cellCell(level int32) (S2Cell, error) {
+func (x *Geo) ToS2cellCell(resolution int32) (S2Cell, error) {
 	defer runtime.KeepAlive(x)
-	_r0, _err := functions.GeoToS2cellCell(functions.GeomFromPointer(x.Pointer()), level)
+	_r0, _err := functions.GeoToS2cellCell(functions.GeomFromPointer(x.Pointer()), resolution)
 	if _err != nil {
 		return 0, _err
 	}
@@ -817,9 +817,9 @@ func (x *Geo) ToS2cellCell(level int32) (S2Cell, error) {
 }
 
 // ToS2cellSet is MEOS geo_to_s2cell_set.
-func (x *Geo) ToS2cellSet(level int32) (*Set, error) {
+func (x *Geo) ToS2cellSet(resolution int32) (*Set, error) {
 	defer runtime.KeepAlive(x)
-	_r0, _err := functions.GeoToS2cellSet(functions.GeomFromPointer(x.Pointer()), level)
+	_r0, _err := functions.GeoToS2cellSet(functions.GeomFromPointer(x.Pointer()), resolution)
 	if _err != nil {
 		return nil, _err
 	}

@@ -149,8 +149,8 @@ func GeographyFromHexWKB(hexwkb string) (*Geography, error) {
 }
 
 // AsMFJSON is the portable asMFJSON of MEOS geo_as_geojson.
-func (x *Geography) AsMFJSON(option int, precision int, srs *string) (string, error) {
-	return x.AsGeoJSON(option, precision, srs)
+func (x *Geography) AsMFJSON(option int, maxdd int, srs *string) (string, error) {
+	return x.AsGeoJSON(option, maxdd, srs)
 }
 
 // GeographyFromMFJSON is the portable fromMFJSON of MEOS geog_from_geojson.

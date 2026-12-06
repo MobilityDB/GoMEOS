@@ -395,9 +395,19 @@ func NsegmentMake(rid int64, pos1 float64, pos2 float64) (_r0 *Nsegment, _err er
 }
 
 // GeompointToNpoint wraps MEOS C function geompoint_to_npoint.
-func GeompointToNpoint(gs *Geom, tolerance float64) (_r0 *Npoint, _err error) {
+func GeompointToNpoint(gs *Geom) (_r0 *Npoint, _err error) {
 	C.meos_errno_reset()
-	_cret := C.geompoint_to_npoint(gs._inner, C.double(tolerance))
+	_cret := C.geompoint_to_npoint(gs._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Npoint{_inner: _cret}, nil
+}
+
+// GeompointToNpointTolerance wraps MEOS C function geompoint_to_npoint_tolerance.
+func GeompointToNpointTolerance(gs *Geom, tolerance float64) (_r0 *Npoint, _err error) {
+	C.meos_errno_reset()
+	_cret := C.geompoint_to_npoint_tolerance(gs._inner, C.double(tolerance))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -762,6 +772,26 @@ func NsegmentGt(ns1 *Nsegment, ns2 *Nsegment) (_r0 bool, _err error) {
 		return
 	}
 	return bool(_cret), nil
+}
+
+// NsegmentHash wraps MEOS C function nsegment_hash.
+func NsegmentHash(ns *Nsegment) (_r0 uint32, _err error) {
+	C.meos_errno_reset()
+	_cret := C.nsegment_hash(ns._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return uint32(_cret), nil
+}
+
+// NsegmentHashExtended wraps MEOS C function nsegment_hash_extended.
+func NsegmentHashExtended(ns *Nsegment, seed uint64) (_r0 uint64, _err error) {
+	C.meos_errno_reset()
+	_cret := C.nsegment_hash_extended(ns._inner, C.uint64_t(seed))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return uint64(_cret), nil
 }
 
 // NsegmentLe wraps MEOS C function nsegment_le.

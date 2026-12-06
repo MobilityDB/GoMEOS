@@ -129,9 +129,9 @@ func (x *TGeogPoint) QuadbinSplit(resolution int32, border_inc bool, cells unsaf
 }
 
 // ToTs2cell is MEOS tgeogpoint_to_ts2cell.
-func (x *TGeogPoint) ToTs2cell(level int32, border_inc bool) (*Temporal, error) {
+func (x *TGeogPoint) ToTs2cell(resolution int32, border_inc bool) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
-	_r0, _err := functions.TgeogpointToTs2cell(functions.TemporalFromPointer(x.Pointer()), level, border_inc)
+	_r0, _err := functions.TgeogpointToTs2cell(functions.TemporalFromPointer(x.Pointer()), resolution, border_inc)
 	if _err != nil {
 		return nil, _err
 	}
@@ -139,10 +139,10 @@ func (x *TGeogPoint) ToTs2cell(level int32, border_inc bool) (*Temporal, error) 
 }
 
 // S2cellSplit is MEOS tgeogpoint_s2cell_split.
-func (x *TGeogPoint) S2cellSplit(level int32, border_inc bool, cells unsafe.Pointer) ([]*Temporal, error) {
+func (x *TGeogPoint) S2cellSplit(resolution int32, border_inc bool, cells unsafe.Pointer) ([]*Temporal, error) {
 	defer runtime.KeepAlive(x)
 	var _count int32
-	_r0, _err := functions.TgeogpointS2cellSplit(functions.TemporalFromPointer(x.Pointer()), level, border_inc, cells, unsafe.Pointer(&_count))
+	_r0, _err := functions.TgeogpointS2cellSplit(functions.TemporalFromPointer(x.Pointer()), resolution, border_inc, cells, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}

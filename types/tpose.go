@@ -39,9 +39,9 @@ func TPoseFromGeoPose(json string) (*Temporal, error) {
 }
 
 // AsGeoPose is MEOS tpose_as_geopose.
-func (x *TPose) AsGeoPose(conformance int, precision int) (string, error) {
+func (x *TPose) AsGeoPose(conformance int, maxdd int) (string, error) {
 	defer runtime.KeepAlive(x)
-	_r0, _err := functions.TposeAsGeopose(functions.TemporalFromPointer(x.Pointer()), conformance, precision)
+	_r0, _err := functions.TposeAsGeopose(functions.TemporalFromPointer(x.Pointer()), conformance, maxdd)
 	if _err != nil {
 		return "", _err
 	}
@@ -49,9 +49,9 @@ func (x *TPose) AsGeoPose(conformance int, precision int) (string, error) {
 }
 
 // AsGeoPoseStreamHeader is MEOS tpose_as_geopose_stream_header.
-func (x *TPose) AsGeoPoseStreamHeader(precision int) (string, error) {
+func (x *TPose) AsGeoPoseStreamHeader(maxdd int) (string, error) {
 	defer runtime.KeepAlive(x)
-	_r0, _err := functions.TposeAsGeoposeStreamHeader(functions.TemporalFromPointer(x.Pointer()), precision)
+	_r0, _err := functions.TposeAsGeoposeStreamHeader(functions.TemporalFromPointer(x.Pointer()), maxdd)
 	if _err != nil {
 		return "", _err
 	}
@@ -59,10 +59,10 @@ func (x *TPose) AsGeoPoseStreamHeader(precision int) (string, error) {
 }
 
 // AsGeoPoseStreamElement is MEOS tpose_as_geopose_stream_element.
-func (x *TPose) AsGeoPoseStreamElement(inst *Temporal, precision int) (string, error) {
+func (x *TPose) AsGeoPoseStreamElement(inst *Temporal, maxdd int) (string, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(inst)
-	_r0, _err := functions.TposeAsGeoposeStreamElement(functions.TemporalFromPointer(x.Pointer()), functions.TInstantFromPointer(inst.Pointer()), precision)
+	_r0, _err := functions.TposeAsGeoposeStreamElement(functions.TemporalFromPointer(x.Pointer()), functions.TInstantFromPointer(inst.Pointer()), maxdd)
 	if _err != nil {
 		return "", _err
 	}
@@ -70,9 +70,9 @@ func (x *TPose) AsGeoPoseStreamElement(inst *Temporal, precision int) (string, e
 }
 
 // AsGeoPoseStream is MEOS tpose_as_geopose_stream.
-func (x *TPose) AsGeoPoseStream(precision int) (string, error) {
+func (x *TPose) AsGeoPoseStream(maxdd int) (string, error) {
 	defer runtime.KeepAlive(x)
-	_r0, _err := functions.TposeAsGeoposeStream(functions.TemporalFromPointer(x.Pointer()), precision)
+	_r0, _err := functions.TposeAsGeoposeStream(functions.TemporalFromPointer(x.Pointer()), maxdd)
 	if _err != nil {
 		return "", _err
 	}
