@@ -352,6 +352,22 @@ func TakeValueCountArray(p unsafe.Pointer, n int32) []unsafe.Pointer {
 	return out
 }
 
+// TakeDatumArray copies the n elements of C type Datum of the array a MEOS
+// function answered at p into a Go slice and frees MEOS's array, as
+// #TakeBytes copies a byte buffer. A nil array answers nil.
+func TakeDatumArray(p unsafe.Pointer, n int32) []uintptr {
+	if p == nil {
+		return nil
+	}
+	defer C.free(p)
+	elems := unsafe.Slice((*C.Datum)(p), int(n))
+	out := make([]uintptr, len(elems))
+	for i, e := range elems {
+		out[i] = uintptr(e)
+	}
+	return out
+}
+
 // TakeTBoxArray copies each of the n elements of C type TBox of the array
 // a MEOS function answered at p into a block of its own, which the pointer
 // answered addresses, and frees MEOS's array, as #TakeBytes copies a byte

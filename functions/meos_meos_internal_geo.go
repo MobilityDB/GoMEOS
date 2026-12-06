@@ -116,6 +116,16 @@ func MeosProjGetContext() (_r0 *PJContext, _err error) {
 	return &PJContext{_inner: _cret}, nil
 }
 
+// DatumGeoRound wraps MEOS C function datum_geo_round.
+func DatumGeoRound(value uintptr, size uintptr) (_r0 uintptr, _err error) {
+	C.meos_errno_reset()
+	_cret := C.datum_geo_round(C.Datum(value), C.Datum(size))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return uintptr(_cret), nil
+}
+
 // PointRound wraps MEOS C function point_round.
 func PointRound(gs *Geom, maxdd int) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
@@ -329,6 +339,28 @@ func GeoSetSTBOX(gs *Geom) (_r0 bool, _r1 *STBox, _err error) {
 	return bool(_cret), &STBox{_inner: &_out_result}, nil
 }
 
+// GeoarrSetSTBOX wraps MEOS C function geoarr_set_stbox.
+func GeoarrSetSTBOX(values unsafe.Pointer, count int) (_r0 *STBox, _err error) {
+	var _out_result C.STBox
+	C.meos_errno_reset()
+	C.geoarr_set_stbox((*C.Datum)(unsafe.Pointer(values)), C.int(count), &_out_result)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &STBox{_inner: &_out_result}, nil
+}
+
+// SpatialSetSTBOX wraps MEOS C function spatial_set_stbox.
+func SpatialSetSTBOX(d uintptr, basetype MeosType) (_r0 bool, _r1 *STBox, _err error) {
+	var _out_result C.STBox
+	C.meos_errno_reset()
+	_cret := C.spatial_set_stbox(C.Datum(d), C.MeosType(basetype), &_out_result)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), &STBox{_inner: &_out_result}, nil
+}
+
 // SpatialsetSetSTBOX wraps MEOS C function spatialset_set_stbox.
 func SpatialsetSetSTBOX(set *Set) (_r0 *STBox, _err error) {
 	var _out_result C.STBox
@@ -338,6 +370,26 @@ func SpatialsetSetSTBOX(set *Set) (_r0 *STBox, _err error) {
 		return
 	}
 	return &STBox{_inner: &_out_result}, nil
+}
+
+// DistanceSpatialsetValue wraps MEOS C function distance_spatialset_value.
+func DistanceSpatialsetValue(s *Set, value uintptr, spheroid bool) (_r0 uintptr, _err error) {
+	C.meos_errno_reset()
+	_cret := C.distance_spatialset_value(s._inner, C.Datum(value), C.bool(spheroid))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return uintptr(_cret), nil
+}
+
+// DistanceSpatialsetSpatialset wraps MEOS C function distance_spatialset_spatialset.
+func DistanceSpatialsetSpatialset(s1 *Set, s2 *Set, spheroid bool) (_r0 uintptr, _err error) {
+	C.meos_errno_reset()
+	_cret := C.distance_spatialset_spatialset(s1._inner, s2._inner, C.bool(spheroid))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return uintptr(_cret), nil
 }
 
 // STBOXSetBox3d wraps MEOS C function stbox_set_box3d.
@@ -1192,6 +1244,26 @@ func STBOXNad(box1 *STBox, box2 *STBox, spheroid bool) (_r0 float64, _err error)
 		return
 	}
 	return float64(_cret), nil
+}
+
+// SpatialSRID wraps MEOS C function spatial_srid.
+func SpatialSRID(d uintptr, basetype MeosType) (_r0 int32, _err error) {
+	C.meos_errno_reset()
+	_cret := C.spatial_srid(C.Datum(d), C.MeosType(basetype))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return int32(_cret), nil
+}
+
+// SpatialSetSRID wraps MEOS C function spatial_set_srid.
+func SpatialSetSRID(d uintptr, basetype MeosType, srid int32) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.spatial_set_srid(C.Datum(d), C.MeosType(basetype), C.int32_t(srid))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
 }
 
 // TspatialinstSRID wraps MEOS C function tspatialinst_srid.

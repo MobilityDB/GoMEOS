@@ -218,6 +218,7 @@ TYPE_MAP: dict[str, TypeMapping] = {
     "float":             TypeMapping("float32",  "C.float({})",                       "float32({})"),
     "double":            TypeMapping("float64",  "C.double({})",                      "float64({})"),
     "size_t":            TypeMapping("uint",     "C.size_t({})",                      "uint({})"),
+    "uintptr_t":         TypeMapping("uintptr",  "C.uintptr_t({})",                   "uintptr({})"),
     # Opaque pointer family.  Every binding that consumes meos-idl.json
     # (PyMEOS-CFFI as `_ffi.CData`, MEOS.NET as `IntPtr`, meos-rs as
     # `*mut c_void`) surfaces these as raw pointers and lets the caller
@@ -527,19 +528,6 @@ def _references_opaque(entry: dict) -> bool:
     if any(t in entry["returnType"]["canonical"] for t in OPAQUE_TYPES):
         return True
     return any(any(t in p["canonical"] for t in OPAQUE_TYPES) for p in entry["params"])
-
-
-def _is_datum_internal(entry: dict) -> bool:
-    """Functions that take or return a raw Datum are MEOS-internal helpers
-    that the hand-written surface re-exposes through typed overloads.  The
-    codegen cannot produce those overloads automatically and reporting them
-    as TODO would conflate metadata work with real shape gaps."""
-    if "Datum" in entry["returnType"]["canonical"].split():
-        return True
-    for p in entry["params"]:
-        if "Datum" in p["canonical"].split():
-            return True
-    return False
 
 
 def _strip_qualifiers(c_type: str) -> tuple[str, int]:
@@ -902,6 +890,13 @@ def _emit_array_input_group(entry: dict, group: dict) -> EmittedFunc:
     return EmittedFunc(go_name, code, False)
 
 
+def _declared_type_names() -> set[str]:
+    """The Go types #emit_types may declare: the handles, the enums and the aliases of
+    a width."""
+    return ({go_type.lstrip("*") for go_type, _ctor in WRAPPER_TYPES.values()}
+            | {TYPE_MAP[e].go_type for e in ENUM_TYPES} | set(TYPEDEF_ALIASES))
+
+
 def emit_function(entry: dict) -> EmittedFunc:
     c_name = entry["name"]
     go_name = _go_name(c_name)
@@ -913,6 +908,14 @@ def emit_function(entry: dict) -> EmittedFunc:
     # is told to omit entirely (function-pointer args, void ** internals).
     if "skip" in shape:
         return EmittedFunc(go_name, _todo_stub(c_name, "skip: " + shape["skip"]), True)
+
+    # A Go package declares a name once, so a wrapper named as a type the package
+    # declares (``span_set`` is ``SpanSet``, the handle of ``SpanSet *``) is left out
+    # with its reason, as objectgen.py defers an aggregate whose name is taken in the
+    # package.
+    if go_name in _declared_type_names():
+        return EmittedFunc(go_name, _todo_stub(
+            c_name, f"{go_name} is taken in the package by a type"), True)
 
     # Every slot is mapped from its catalog type; ``generate`` stops on one that
     # cannot be, so the code returned here is never written.
@@ -1501,7 +1504,7 @@ def generate(idl_path: Path, out_dir: Path) -> dict:
         if entry["file"] in entries_by_file:
             entries_by_file[entry["file"]].append(entry)
 
-    stats = {"emitted": 0, "skipped": 0, "explicit_skip": 0, "datum": 0, "by_header": {}}
+    stats = {"emitted": 0, "skipped": 0, "explicit_skip": 0, "by_header": {}}
     corpus_parts: list[str] = []
     pending: dict[Path, str] = {}
     # The shared per-file cgo preamble, with the union-operator aliases spliced
@@ -1510,14 +1513,11 @@ def generate(idl_path: Path, out_dir: Path) -> dict:
     preamble = preamble.replace("*/", _union_alias_block(idl) + "\n*/", 1)
     for header in groups:
         emitted_funcs = []
-        local_emit = local_skip = local_explicit = local_datum = 0
+        local_emit = local_skip = local_explicit = 0
         for entry in entries_by_file[header]:
             if entry["name"] in SKIPPED_FUNCTIONS:
                 continue
             if _references_opaque(entry):
-                continue
-            if _is_datum_internal(entry):
-                local_datum += 1
                 continue
             ef = emit_function(entry)
             emitted_funcs.append(ef)
@@ -1531,11 +1531,10 @@ def generate(idl_path: Path, out_dir: Path) -> dict:
                     local_skip += 1
             else:
                 local_emit += 1
-        stats["by_header"][header] = (local_emit, local_skip, local_explicit, local_datum)
+        stats["by_header"][header] = (local_emit, local_skip, local_explicit)
         stats["emitted"] += local_emit
         stats["skipped"] += local_skip
         stats["explicit_skip"] += local_explicit
-        stats["datum"] += local_datum
 
         out_file = out_dir / f"meos_{header.replace('.h', '')}.go"
         # One blank line between two wrappers and none after the last, as gofmt writes a
@@ -1591,6 +1590,5 @@ if __name__ == "__main__":
     print(f"Emitted {stats['emitted']} idiomatic wrappers")
     print(f"Skipped {stats['skipped']} as TODO (unresolved signature shape)")
     print(f"Excluded {stats['explicit_skip']} via meta/meos-meta.json shape.skip declarations")
-    print(f"Excluded {stats['datum']} as Datum-bearing internal helpers")
-    for h, (e, s, sk, d) in stats["by_header"].items():
-        print(f"  {h}: {e} emitted, {s} TODO, {sk} explicit-skip, {d} Datum")
+    for h, (e, s, sk) in stats["by_header"].items():
+        print(f"  {h}: {e} emitted, {s} TODO, {sk} explicit-skip")

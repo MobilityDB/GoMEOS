@@ -25,12 +25,14 @@ resolved through its `typedefs` (`TimestampTz` is `int64_t`), the names a
 slot's `typedef` gives a width (`H3Index`, `Quadbin`, `S2CellId`) as Go
 aliases of that width, and the catalog's structures, enums and callbacks.
 A slot of any other type stops the generation, naming the function and the
-type.  Against MobilityDB master it emits 4850 wrappers; 3 shapes stay
-unresolved, 193 are excluded as `Datum`-bearing internal helpers (the
-hand-written surface exposes those through typed overloads which the
-codegen cannot synthesise from the IDL).  Each header is included by the
-path the catalog's `include` field states, `pointcloud/pgsql_compat.h` for a
-header installed in a subdirectory, so the generator lists no install prefix.
+type.  A `Datum` is the `uintptr_t` the catalog's `typedefs` define it as,
+so a function over one is bound as any other, as MEOS.NET binds it as the
+`ulong` of that width.  Against MobilityDB master it emits 5300 wrappers;
+3 shapes stay unresolved, `span_set` is left out since its Go name is the
+handle type `SpanSet`, and the 33 functions over a `json_object`, a
+structure the catalog does not state, stay out (`OPAQUE_TYPES`).  Each
+header is included by the path the catalog's `include` field states,
+`pointcloud/pgsql_compat.h` for a header installed in a subdirectory, so the generator lists no install prefix.
 The skiplist primitives that take
 function-pointer arguments (`comp_fn`, `merge_fn`, `datum_func2`) or
 operate on `void **` element arrays surface as `unsafe.Pointer`,
