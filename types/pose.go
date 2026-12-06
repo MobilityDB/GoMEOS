@@ -601,6 +601,16 @@ func (x *Pose) ANotEqual(temp *Temporal) (int, error) {
 	return x.op_always_ne_pose_tpose(temp)
 }
 
+// AlwaysEqual is the operator alwaysEqual of Pose, MEOS always_eq_pose_tpose.
+func (x *Pose) AlwaysEqual(temp *Temporal) (int, error) {
+	return x.op_always_eq_pose_tpose(temp)
+}
+
+// AlwaysNotEqual is the operator alwaysNotEqual of Pose, MEOS always_ne_pose_tpose.
+func (x *Pose) AlwaysNotEqual(temp *Temporal) (int, error) {
+	return x.op_always_ne_pose_tpose(temp)
+}
+
 // op_contained_pose_set is MEOS contained_pose_set.
 func (x *Pose) op_contained_pose_set(s *Set) (bool, error) {
 	defer runtime.KeepAlive(x)
@@ -695,6 +705,16 @@ func (x *Pose) ENotEqual(temp *Temporal) (int, error) {
 	return x.op_ever_ne_pose_tpose(temp)
 }
 
+// EverEqual is the operator everEqual of Pose, MEOS ever_eq_pose_tpose.
+func (x *Pose) EverEqual(temp *Temporal) (int, error) {
+	return x.op_ever_eq_pose_tpose(temp)
+}
+
+// EverNotEqual is the operator everNotEqual of Pose, MEOS ever_ne_pose_tpose.
+func (x *Pose) EverNotEqual(temp *Temporal) (int, error) {
+	return x.op_ever_ne_pose_tpose(temp)
+}
+
 // op_intersection_pose_set is MEOS intersection_pose_set.
 func (x *Pose) op_intersection_pose_set(s *Set) (*Set, error) {
 	defer runtime.KeepAlive(x)
@@ -756,6 +776,16 @@ func (x *Pose) op_tne_pose_tpose(temp *Temporal) (*Temporal, error) {
 
 // TNotEqual is the operator tNotEqual of Pose, MEOS tne_pose_tpose.
 func (x *Pose) TNotEqual(temp *Temporal) (*Temporal, error) {
+	return x.op_tne_pose_tpose(temp)
+}
+
+// TemporalEqual is the operator temporalEqual of Pose, MEOS teq_pose_tpose.
+func (x *Pose) TemporalEqual(temp *Temporal) (*Temporal, error) {
+	return x.op_teq_pose_tpose(temp)
+}
+
+// TemporalNotEqual is the operator temporalNotEqual of Pose, MEOS tne_pose_tpose.
+func (x *Pose) TemporalNotEqual(temp *Temporal) (*Temporal, error) {
 	return x.op_tne_pose_tpose(temp)
 }
 

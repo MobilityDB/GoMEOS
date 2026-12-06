@@ -533,6 +533,72 @@ func (x *TBigInt) ANotEqual(other any) (int, error) {
 	return 0, fmt.Errorf("ANotEqual of TBigInt takes no %T", other)
 }
 
+// AlwaysEqual is the operator alwaysEqual of TBigInt: it calls the MEOS function whose second operand has the type of other.
+func (x *TBigInt) AlwaysEqual(other any) (int, error) {
+	switch v := other.(type) {
+	case *Temporal:
+		return x.op_always_eq_temporal_temporal(v)
+	case int64:
+		return x.op_always_eq_tbigint_bigint(v)
+	}
+	return 0, fmt.Errorf("AlwaysEqual of TBigInt takes no %T", other)
+}
+
+// AlwaysGreaterEqual is the operator alwaysGreaterEqual of TBigInt: it calls the MEOS function whose second operand has the type of other.
+func (x *TBigInt) AlwaysGreaterEqual(other any) (int, error) {
+	switch v := other.(type) {
+	case *Temporal:
+		return x.op_always_ge_temporal_temporal(v)
+	case int64:
+		return x.op_always_ge_tbigint_bigint(v)
+	}
+	return 0, fmt.Errorf("AlwaysGreaterEqual of TBigInt takes no %T", other)
+}
+
+// AlwaysGreaterThan is the operator alwaysGreaterThan of TBigInt: it calls the MEOS function whose second operand has the type of other.
+func (x *TBigInt) AlwaysGreaterThan(other any) (int, error) {
+	switch v := other.(type) {
+	case *Temporal:
+		return x.op_always_gt_temporal_temporal(v)
+	case int64:
+		return x.op_always_gt_tbigint_bigint(v)
+	}
+	return 0, fmt.Errorf("AlwaysGreaterThan of TBigInt takes no %T", other)
+}
+
+// AlwaysLessEqual is the operator alwaysLessEqual of TBigInt: it calls the MEOS function whose second operand has the type of other.
+func (x *TBigInt) AlwaysLessEqual(other any) (int, error) {
+	switch v := other.(type) {
+	case *Temporal:
+		return x.op_always_le_temporal_temporal(v)
+	case int64:
+		return x.op_always_le_tbigint_bigint(v)
+	}
+	return 0, fmt.Errorf("AlwaysLessEqual of TBigInt takes no %T", other)
+}
+
+// AlwaysLessThan is the operator alwaysLessThan of TBigInt: it calls the MEOS function whose second operand has the type of other.
+func (x *TBigInt) AlwaysLessThan(other any) (int, error) {
+	switch v := other.(type) {
+	case *Temporal:
+		return x.op_always_lt_temporal_temporal(v)
+	case int64:
+		return x.op_always_lt_tbigint_bigint(v)
+	}
+	return 0, fmt.Errorf("AlwaysLessThan of TBigInt takes no %T", other)
+}
+
+// AlwaysNotEqual is the operator alwaysNotEqual of TBigInt: it calls the MEOS function whose second operand has the type of other.
+func (x *TBigInt) AlwaysNotEqual(other any) (int, error) {
+	switch v := other.(type) {
+	case *Temporal:
+		return x.op_always_ne_temporal_temporal(v)
+	case int64:
+		return x.op_always_ne_tbigint_bigint(v)
+	}
+	return 0, fmt.Errorf("AlwaysNotEqual of TBigInt takes no %T", other)
+}
+
 // op_ever_eq_tbigint_bigint is MEOS ever_eq_tbigint_bigint.
 func (x *TBigInt) op_ever_eq_tbigint_bigint(i int64) (int, error) {
 	defer runtime.KeepAlive(x)
@@ -657,6 +723,72 @@ func (x *TBigInt) ENotEqual(other any) (int, error) {
 		return x.op_ever_ne_tbigint_bigint(v)
 	}
 	return 0, fmt.Errorf("ENotEqual of TBigInt takes no %T", other)
+}
+
+// EverEqual is the operator everEqual of TBigInt: it calls the MEOS function whose second operand has the type of other.
+func (x *TBigInt) EverEqual(other any) (int, error) {
+	switch v := other.(type) {
+	case *Temporal:
+		return x.op_ever_eq_temporal_temporal(v)
+	case int64:
+		return x.op_ever_eq_tbigint_bigint(v)
+	}
+	return 0, fmt.Errorf("EverEqual of TBigInt takes no %T", other)
+}
+
+// EverGreaterEqual is the operator everGreaterEqual of TBigInt: it calls the MEOS function whose second operand has the type of other.
+func (x *TBigInt) EverGreaterEqual(other any) (int, error) {
+	switch v := other.(type) {
+	case *Temporal:
+		return x.op_ever_ge_temporal_temporal(v)
+	case int64:
+		return x.op_ever_ge_tbigint_bigint(v)
+	}
+	return 0, fmt.Errorf("EverGreaterEqual of TBigInt takes no %T", other)
+}
+
+// EverGreaterThan is the operator everGreaterThan of TBigInt: it calls the MEOS function whose second operand has the type of other.
+func (x *TBigInt) EverGreaterThan(other any) (int, error) {
+	switch v := other.(type) {
+	case *Temporal:
+		return x.op_ever_gt_temporal_temporal(v)
+	case int64:
+		return x.op_ever_gt_tbigint_bigint(v)
+	}
+	return 0, fmt.Errorf("EverGreaterThan of TBigInt takes no %T", other)
+}
+
+// EverLessEqual is the operator everLessEqual of TBigInt: it calls the MEOS function whose second operand has the type of other.
+func (x *TBigInt) EverLessEqual(other any) (int, error) {
+	switch v := other.(type) {
+	case *Temporal:
+		return x.op_ever_le_temporal_temporal(v)
+	case int64:
+		return x.op_ever_le_tbigint_bigint(v)
+	}
+	return 0, fmt.Errorf("EverLessEqual of TBigInt takes no %T", other)
+}
+
+// EverLessThan is the operator everLessThan of TBigInt: it calls the MEOS function whose second operand has the type of other.
+func (x *TBigInt) EverLessThan(other any) (int, error) {
+	switch v := other.(type) {
+	case *Temporal:
+		return x.op_ever_lt_temporal_temporal(v)
+	case int64:
+		return x.op_ever_lt_tbigint_bigint(v)
+	}
+	return 0, fmt.Errorf("EverLessThan of TBigInt takes no %T", other)
+}
+
+// EverNotEqual is the operator everNotEqual of TBigInt: it calls the MEOS function whose second operand has the type of other.
+func (x *TBigInt) EverNotEqual(other any) (int, error) {
+	switch v := other.(type) {
+	case *Temporal:
+		return x.op_ever_ne_temporal_temporal(v)
+	case int64:
+		return x.op_ever_ne_tbigint_bigint(v)
+	}
+	return 0, fmt.Errorf("EverNotEqual of TBigInt takes no %T", other)
 }
 
 // op_nad_tbigint_bigint is MEOS nad_tbigint_bigint.
@@ -925,6 +1057,72 @@ func (x *TBigInt) TSub(other any) (*Temporal, error) {
 		return x.op_sub_tbigint_bigint(v)
 	}
 	return nil, fmt.Errorf("TSub of TBigInt takes no %T", other)
+}
+
+// TemporalEqual is the operator temporalEqual of TBigInt: it calls the MEOS function whose second operand has the type of other.
+func (x *TBigInt) TemporalEqual(other any) (*Temporal, error) {
+	switch v := other.(type) {
+	case *Temporal:
+		return x.op_teq_temporal_temporal(v)
+	case int64:
+		return x.op_teq_tbigint_bigint(v)
+	}
+	return nil, fmt.Errorf("TemporalEqual of TBigInt takes no %T", other)
+}
+
+// TemporalGreaterEqual is the operator temporalGreaterEqual of TBigInt: it calls the MEOS function whose second operand has the type of other.
+func (x *TBigInt) TemporalGreaterEqual(other any) (*Temporal, error) {
+	switch v := other.(type) {
+	case *Temporal:
+		return x.op_tge_temporal_temporal(v)
+	case int64:
+		return x.op_tge_tbigint_bigint(v)
+	}
+	return nil, fmt.Errorf("TemporalGreaterEqual of TBigInt takes no %T", other)
+}
+
+// TemporalGreaterThan is the operator temporalGreaterThan of TBigInt: it calls the MEOS function whose second operand has the type of other.
+func (x *TBigInt) TemporalGreaterThan(other any) (*Temporal, error) {
+	switch v := other.(type) {
+	case *Temporal:
+		return x.op_tgt_temporal_temporal(v)
+	case int64:
+		return x.op_tgt_tbigint_bigint(v)
+	}
+	return nil, fmt.Errorf("TemporalGreaterThan of TBigInt takes no %T", other)
+}
+
+// TemporalLessEqual is the operator temporalLessEqual of TBigInt: it calls the MEOS function whose second operand has the type of other.
+func (x *TBigInt) TemporalLessEqual(other any) (*Temporal, error) {
+	switch v := other.(type) {
+	case *Temporal:
+		return x.op_tle_temporal_temporal(v)
+	case int64:
+		return x.op_tle_tbigint_bigint(v)
+	}
+	return nil, fmt.Errorf("TemporalLessEqual of TBigInt takes no %T", other)
+}
+
+// TemporalLessThan is the operator temporalLessThan of TBigInt: it calls the MEOS function whose second operand has the type of other.
+func (x *TBigInt) TemporalLessThan(other any) (*Temporal, error) {
+	switch v := other.(type) {
+	case *Temporal:
+		return x.op_tlt_temporal_temporal(v)
+	case int64:
+		return x.op_tlt_tbigint_bigint(v)
+	}
+	return nil, fmt.Errorf("TemporalLessThan of TBigInt takes no %T", other)
+}
+
+// TemporalNotEqual is the operator temporalNotEqual of TBigInt: it calls the MEOS function whose second operand has the type of other.
+func (x *TBigInt) TemporalNotEqual(other any) (*Temporal, error) {
+	switch v := other.(type) {
+	case *Temporal:
+		return x.op_tne_temporal_temporal(v)
+	case int64:
+		return x.op_tne_tbigint_bigint(v)
+	}
+	return nil, fmt.Errorf("TemporalNotEqual of TBigInt takes no %T", other)
 }
 
 // TBigIntTCount is the aggregate tCount: MEOS temporal_tcount_transfn over the values, then temporal_tagg_finalfn.

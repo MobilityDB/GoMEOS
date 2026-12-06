@@ -336,6 +336,16 @@ func (x *PCPoint) ANotEqual(temp *Temporal) (int, error) {
 	return x.op_always_ne_pcpoint_tpcpoint(temp)
 }
 
+// AlwaysEqual is the operator alwaysEqual of PCPoint, MEOS always_eq_pcpoint_tpcpoint.
+func (x *PCPoint) AlwaysEqual(temp *Temporal) (int, error) {
+	return x.op_always_eq_pcpoint_tpcpoint(temp)
+}
+
+// AlwaysNotEqual is the operator alwaysNotEqual of PCPoint, MEOS always_ne_pcpoint_tpcpoint.
+func (x *PCPoint) AlwaysNotEqual(temp *Temporal) (int, error) {
+	return x.op_always_ne_pcpoint_tpcpoint(temp)
+}
+
 // op_contained_pcpoint_set is MEOS contained_pcpoint_set.
 func (x *PCPoint) op_contained_pcpoint_set(s *Set) (bool, error) {
 	defer runtime.KeepAlive(x)
@@ -381,6 +391,16 @@ func (x *PCPoint) op_ever_ne_pcpoint_tpcpoint(temp *Temporal) (int, error) {
 
 // ENotEqual is the operator eNotEqual of PCPoint, MEOS ever_ne_pcpoint_tpcpoint.
 func (x *PCPoint) ENotEqual(temp *Temporal) (int, error) {
+	return x.op_ever_ne_pcpoint_tpcpoint(temp)
+}
+
+// EverEqual is the operator everEqual of PCPoint, MEOS ever_eq_pcpoint_tpcpoint.
+func (x *PCPoint) EverEqual(temp *Temporal) (int, error) {
+	return x.op_ever_eq_pcpoint_tpcpoint(temp)
+}
+
+// EverNotEqual is the operator everNotEqual of PCPoint, MEOS ever_ne_pcpoint_tpcpoint.
+func (x *PCPoint) EverNotEqual(temp *Temporal) (int, error) {
 	return x.op_ever_ne_pcpoint_tpcpoint(temp)
 }
 
@@ -445,6 +465,16 @@ func (x *PCPoint) op_tne_pcpoint_tpcpoint(temp *Temporal) (*Temporal, error) {
 
 // TNotEqual is the operator tNotEqual of PCPoint, MEOS tne_pcpoint_tpcpoint.
 func (x *PCPoint) TNotEqual(temp *Temporal) (*Temporal, error) {
+	return x.op_tne_pcpoint_tpcpoint(temp)
+}
+
+// TemporalEqual is the operator temporalEqual of PCPoint, MEOS teq_pcpoint_tpcpoint.
+func (x *PCPoint) TemporalEqual(temp *Temporal) (*Temporal, error) {
+	return x.op_teq_pcpoint_tpcpoint(temp)
+}
+
+// TemporalNotEqual is the operator temporalNotEqual of PCPoint, MEOS tne_pcpoint_tpcpoint.
+func (x *PCPoint) TemporalNotEqual(temp *Temporal) (*Temporal, error) {
 	return x.op_tne_pcpoint_tpcpoint(temp)
 }
 

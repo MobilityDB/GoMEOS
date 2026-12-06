@@ -188,6 +188,11 @@ func (x *H3IndexSet) AEqual(th3idx *Temporal) (int, error) {
 	return x.op_always_eq_h3indexset_th3index(th3idx)
 }
 
+// AlwaysEqual is the operator alwaysEqual of H3IndexSet, MEOS always_eq_h3indexset_th3index.
+func (x *H3IndexSet) AlwaysEqual(th3idx *Temporal) (int, error) {
+	return x.op_always_eq_h3indexset_th3index(th3idx)
+}
+
 // op_contains_set_h3index is MEOS contains_set_h3index.
 func (x *H3IndexSet) op_contains_set_h3index(cell H3Index) (bool, error) {
 	defer runtime.KeepAlive(x)
@@ -222,6 +227,11 @@ func (x *H3IndexSet) op_ever_eq_h3indexset_th3index(th3idx *Temporal) (int, erro
 
 // EEqual is the operator eEqual of H3IndexSet, MEOS ever_eq_h3indexset_th3index.
 func (x *H3IndexSet) EEqual(th3idx *Temporal) (int, error) {
+	return x.op_ever_eq_h3indexset_th3index(th3idx)
+}
+
+// EverEqual is the operator everEqual of H3IndexSet, MEOS ever_eq_h3indexset_th3index.
+func (x *H3IndexSet) EverEqual(th3idx *Temporal) (int, error) {
 	return x.op_ever_eq_h3indexset_th3index(th3idx)
 }
 

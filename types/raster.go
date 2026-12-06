@@ -1117,6 +1117,200 @@ func RasterATileValueSeries(traj *Temporal, rqarr []*RaQuet, spans *Span, vspan 
 	return _r0, nil
 }
 
+// RasterEverValue is MEOS eraster_value.
+func RasterEverValue(traj *Temporal, rast *Raster, band int, vspan *Span) (int, error) {
+	defer runtime.KeepAlive(traj)
+	defer runtime.KeepAlive(rast)
+	defer runtime.KeepAlive(vspan)
+	_r0, _err := functions.ErasterValue(functions.TemporalFromPointer(traj.Pointer()), rast.Pointer(), band, functions.SpanFromPointer(vspan.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// RasterAlwaysValue is MEOS araster_value.
+func RasterAlwaysValue(traj *Temporal, rast *Raster, band int, vspan *Span) (int, error) {
+	defer runtime.KeepAlive(traj)
+	defer runtime.KeepAlive(rast)
+	defer runtime.KeepAlive(vspan)
+	_r0, _err := functions.ArasterValue(functions.TemporalFromPointer(traj.Pointer()), rast.Pointer(), band, functions.SpanFromPointer(vspan.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// RasterEverValueGdal is MEOS eraster_value_gdal.
+func RasterEverValueGdal(traj *Temporal, path string, band int, vspan *Span) (int, error) {
+	defer runtime.KeepAlive(traj)
+	defer runtime.KeepAlive(vspan)
+	_r0, _err := functions.ErasterValueGdal(functions.TemporalFromPointer(traj.Pointer()), path, band, functions.SpanFromPointer(vspan.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// RasterAlwaysValueGdal is MEOS araster_value_gdal.
+func RasterAlwaysValueGdal(traj *Temporal, path string, band int, vspan *Span) (int, error) {
+	defer runtime.KeepAlive(traj)
+	defer runtime.KeepAlive(vspan)
+	_r0, _err := functions.ArasterValueGdal(functions.TemporalFromPointer(traj.Pointer()), path, band, functions.SpanFromPointer(vspan.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// RasterEverTileValue is MEOS eraster_tile_value.
+func RasterEverTileValue(traj *Temporal, rq *RaQuet, vspan *Span) (int, error) {
+	defer runtime.KeepAlive(traj)
+	defer runtime.KeepAlive(rq)
+	defer runtime.KeepAlive(vspan)
+	_r0, _err := functions.ErasterTileValue(functions.TemporalFromPointer(traj.Pointer()), rq.Pointer(), functions.SpanFromPointer(vspan.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// RasterAlwaysTileValue is MEOS araster_tile_value.
+func RasterAlwaysTileValue(traj *Temporal, rq *RaQuet, vspan *Span) (int, error) {
+	defer runtime.KeepAlive(traj)
+	defer runtime.KeepAlive(rq)
+	defer runtime.KeepAlive(vspan)
+	_r0, _err := functions.ArasterTileValue(functions.TemporalFromPointer(traj.Pointer()), rq.Pointer(), functions.SpanFromPointer(vspan.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// RasterEverTileValueArray is MEOS eraster_tile_value_array.
+func RasterEverTileValueArray(traj *Temporal, rqarr []*RaQuet, vspan *Span) (int, error) {
+	defer runtime.KeepAlive(traj)
+	defer runtime.KeepAlive(rqarr)
+	defer runtime.KeepAlive(vspan)
+	_ptrs_rqarr := make([]unsafe.Pointer, len(rqarr))
+	for _i, _v := range rqarr {
+		_ptrs_rqarr[_i] = _v.Pointer()
+	}
+	var _p_rqarr unsafe.Pointer
+	if len(_ptrs_rqarr) > 0 {
+		_p_rqarr = unsafe.Pointer(&_ptrs_rqarr[0])
+	}
+	_r0, _err := functions.ErasterTileValueArray(functions.TemporalFromPointer(traj.Pointer()), _p_rqarr, int(len(rqarr)), functions.SpanFromPointer(vspan.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// RasterAlwaysTileValueArray is MEOS araster_tile_value_array.
+func RasterAlwaysTileValueArray(traj *Temporal, rqarr []*RaQuet, vspan *Span) (int, error) {
+	defer runtime.KeepAlive(traj)
+	defer runtime.KeepAlive(rqarr)
+	defer runtime.KeepAlive(vspan)
+	_ptrs_rqarr := make([]unsafe.Pointer, len(rqarr))
+	for _i, _v := range rqarr {
+		_ptrs_rqarr[_i] = _v.Pointer()
+	}
+	var _p_rqarr unsafe.Pointer
+	if len(_ptrs_rqarr) > 0 {
+		_p_rqarr = unsafe.Pointer(&_ptrs_rqarr[0])
+	}
+	_r0, _err := functions.ArasterTileValueArray(functions.TemporalFromPointer(traj.Pointer()), _p_rqarr, int(len(rqarr)), functions.SpanFromPointer(vspan.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// RasterEverValueSeries is MEOS eraster_value_series.
+func RasterEverValueSeries(traj *Temporal, rasts []*Raster, spans *Span, band int, vspan *Span) (int, error) {
+	defer runtime.KeepAlive(traj)
+	defer runtime.KeepAlive(rasts)
+	defer runtime.KeepAlive(spans)
+	defer runtime.KeepAlive(vspan)
+	_ptrs_rasts := make([]unsafe.Pointer, len(rasts))
+	for _i, _v := range rasts {
+		_ptrs_rasts[_i] = _v.Pointer()
+	}
+	var _p_rasts unsafe.Pointer
+	if len(_ptrs_rasts) > 0 {
+		_p_rasts = unsafe.Pointer(&_ptrs_rasts[0])
+	}
+	_r0, _err := functions.ErasterValueSeries(functions.TemporalFromPointer(traj.Pointer()), _p_rasts, functions.SpanFromPointer(spans.Pointer()), int(len(rasts)), band, functions.SpanFromPointer(vspan.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// RasterAlwaysValueSeries is MEOS araster_value_series.
+func RasterAlwaysValueSeries(traj *Temporal, rasts []*Raster, spans *Span, band int, vspan *Span) (int, error) {
+	defer runtime.KeepAlive(traj)
+	defer runtime.KeepAlive(rasts)
+	defer runtime.KeepAlive(spans)
+	defer runtime.KeepAlive(vspan)
+	_ptrs_rasts := make([]unsafe.Pointer, len(rasts))
+	for _i, _v := range rasts {
+		_ptrs_rasts[_i] = _v.Pointer()
+	}
+	var _p_rasts unsafe.Pointer
+	if len(_ptrs_rasts) > 0 {
+		_p_rasts = unsafe.Pointer(&_ptrs_rasts[0])
+	}
+	_r0, _err := functions.ArasterValueSeries(functions.TemporalFromPointer(traj.Pointer()), _p_rasts, functions.SpanFromPointer(spans.Pointer()), int(len(rasts)), band, functions.SpanFromPointer(vspan.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// RasterEverTileValueSeries is MEOS eraster_tile_value_series.
+func RasterEverTileValueSeries(traj *Temporal, rqarr []*RaQuet, spans *Span, vspan *Span) (int, error) {
+	defer runtime.KeepAlive(traj)
+	defer runtime.KeepAlive(rqarr)
+	defer runtime.KeepAlive(spans)
+	defer runtime.KeepAlive(vspan)
+	_ptrs_rqarr := make([]unsafe.Pointer, len(rqarr))
+	for _i, _v := range rqarr {
+		_ptrs_rqarr[_i] = _v.Pointer()
+	}
+	var _p_rqarr unsafe.Pointer
+	if len(_ptrs_rqarr) > 0 {
+		_p_rqarr = unsafe.Pointer(&_ptrs_rqarr[0])
+	}
+	_r0, _err := functions.ErasterTileValueSeries(functions.TemporalFromPointer(traj.Pointer()), _p_rqarr, functions.SpanFromPointer(spans.Pointer()), int(len(rqarr)), functions.SpanFromPointer(vspan.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// RasterAlwaysTileValueSeries is MEOS araster_tile_value_series.
+func RasterAlwaysTileValueSeries(traj *Temporal, rqarr []*RaQuet, spans *Span, vspan *Span) (int, error) {
+	defer runtime.KeepAlive(traj)
+	defer runtime.KeepAlive(rqarr)
+	defer runtime.KeepAlive(spans)
+	defer runtime.KeepAlive(vspan)
+	_ptrs_rqarr := make([]unsafe.Pointer, len(rqarr))
+	for _i, _v := range rqarr {
+		_ptrs_rqarr[_i] = _v.Pointer()
+	}
+	var _p_rqarr unsafe.Pointer
+	if len(_ptrs_rqarr) > 0 {
+		_p_rqarr = unsafe.Pointer(&_ptrs_rqarr[0])
+	}
+	_r0, _err := functions.ArasterTileValueSeries(functions.TemporalFromPointer(traj.Pointer()), _p_rqarr, functions.SpanFromPointer(spans.Pointer()), int(len(rqarr)), functions.SpanFromPointer(vspan.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
 // RasterDiv is MEOS div_float_raster.
 func RasterDiv(d float64, rast *Raster) (*Raster, error) {
 	defer runtime.KeepAlive(rast)

@@ -489,6 +489,39 @@ func (x *TNPoint) AOverlaps(other any) (int, error) {
 	return 0, fmt.Errorf("AOverlaps of TNPoint takes no %T", other)
 }
 
+// AlwaysEqual is the operator alwaysEqual of TNPoint: it calls the MEOS function whose second operand has the type of other.
+func (x *TNPoint) AlwaysEqual(other any) (int, error) {
+	switch v := other.(type) {
+	case *NPoint:
+		return x.op_always_eq_tnpoint_npoint(v)
+	case *Temporal:
+		return x.op_always_eq_tnpoint_tnpoint(v)
+	}
+	return 0, fmt.Errorf("AlwaysEqual of TNPoint takes no %T", other)
+}
+
+// AlwaysNotEqual is the operator alwaysNotEqual of TNPoint: it calls the MEOS function whose second operand has the type of other.
+func (x *TNPoint) AlwaysNotEqual(other any) (int, error) {
+	switch v := other.(type) {
+	case *NPoint:
+		return x.op_always_ne_tnpoint_npoint(v)
+	case *Temporal:
+		return x.op_always_ne_tnpoint_tnpoint(v)
+	}
+	return 0, fmt.Errorf("AlwaysNotEqual of TNPoint takes no %T", other)
+}
+
+// AlwaysOverlaps is the operator alwaysOverlaps of TNPoint: it calls the MEOS function whose second operand has the type of other.
+func (x *TNPoint) AlwaysOverlaps(other any) (int, error) {
+	switch v := other.(type) {
+	case *STBox:
+		return x.op_always_overlaps_tnpoint_stbox(v)
+	case *Temporal:
+		return x.op_always_overlaps_tnpoint_tnpoint(v)
+	}
+	return 0, fmt.Errorf("AlwaysOverlaps of TNPoint takes no %T", other)
+}
+
 // op_contained_rid_tnpoint_bigintset is MEOS contained_rid_tnpoint_bigintset.
 func (x *TNPoint) op_contained_rid_tnpoint_bigintset(s *Set) (bool, error) {
 	defer runtime.KeepAlive(x)
@@ -677,6 +710,39 @@ func (x *TNPoint) EOverlaps(other any) (int, error) {
 		return x.op_ever_overlaps_tnpoint_tnpoint(v)
 	}
 	return 0, fmt.Errorf("EOverlaps of TNPoint takes no %T", other)
+}
+
+// EverEqual is the operator everEqual of TNPoint: it calls the MEOS function whose second operand has the type of other.
+func (x *TNPoint) EverEqual(other any) (int, error) {
+	switch v := other.(type) {
+	case *NPoint:
+		return x.op_ever_eq_tnpoint_npoint(v)
+	case *Temporal:
+		return x.op_ever_eq_tnpoint_tnpoint(v)
+	}
+	return 0, fmt.Errorf("EverEqual of TNPoint takes no %T", other)
+}
+
+// EverNotEqual is the operator everNotEqual of TNPoint: it calls the MEOS function whose second operand has the type of other.
+func (x *TNPoint) EverNotEqual(other any) (int, error) {
+	switch v := other.(type) {
+	case *NPoint:
+		return x.op_ever_ne_tnpoint_npoint(v)
+	case *Temporal:
+		return x.op_ever_ne_tnpoint_tnpoint(v)
+	}
+	return 0, fmt.Errorf("EverNotEqual of TNPoint takes no %T", other)
+}
+
+// EverOverlaps is the operator everOverlaps of TNPoint: it calls the MEOS function whose second operand has the type of other.
+func (x *TNPoint) EverOverlaps(other any) (int, error) {
+	switch v := other.(type) {
+	case *STBox:
+		return x.op_ever_overlaps_tnpoint_stbox(v)
+	case *Temporal:
+		return x.op_ever_overlaps_tnpoint_tnpoint(v)
+	}
+	return 0, fmt.Errorf("EverOverlaps of TNPoint takes no %T", other)
 }
 
 // op_nad_tnpoint_geo is MEOS nad_tnpoint_geo.
@@ -1009,6 +1075,28 @@ func (x *TNPoint) TNotEqual(other any) (*Temporal, error) {
 		return x.op_tne_temporal_temporal(v)
 	}
 	return nil, fmt.Errorf("TNotEqual of TNPoint takes no %T", other)
+}
+
+// TemporalEqual is the operator temporalEqual of TNPoint: it calls the MEOS function whose second operand has the type of other.
+func (x *TNPoint) TemporalEqual(other any) (*Temporal, error) {
+	switch v := other.(type) {
+	case *NPoint:
+		return x.op_teq_tnpoint_npoint(v)
+	case *Temporal:
+		return x.op_teq_temporal_temporal(v)
+	}
+	return nil, fmt.Errorf("TemporalEqual of TNPoint takes no %T", other)
+}
+
+// TemporalNotEqual is the operator temporalNotEqual of TNPoint: it calls the MEOS function whose second operand has the type of other.
+func (x *TNPoint) TemporalNotEqual(other any) (*Temporal, error) {
+	switch v := other.(type) {
+	case *NPoint:
+		return x.op_tne_tnpoint_npoint(v)
+	case *Temporal:
+		return x.op_tne_temporal_temporal(v)
+	}
+	return nil, fmt.Errorf("TemporalNotEqual of TNPoint takes no %T", other)
 }
 
 // TNPointTCount is the aggregate tCount: MEOS temporal_tcount_transfn over the values, then temporal_tagg_finalfn.

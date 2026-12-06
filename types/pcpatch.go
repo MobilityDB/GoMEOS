@@ -370,6 +370,16 @@ func (x *PCPatch) ANotEqual(temp *Temporal) (int, error) {
 	return x.op_always_ne_pcpatch_tpcpatch(temp)
 }
 
+// AlwaysEqual is the operator alwaysEqual of PCPatch, MEOS always_eq_pcpatch_tpcpatch.
+func (x *PCPatch) AlwaysEqual(temp *Temporal) (int, error) {
+	return x.op_always_eq_pcpatch_tpcpatch(temp)
+}
+
+// AlwaysNotEqual is the operator alwaysNotEqual of PCPatch, MEOS always_ne_pcpatch_tpcpatch.
+func (x *PCPatch) AlwaysNotEqual(temp *Temporal) (int, error) {
+	return x.op_always_ne_pcpatch_tpcpatch(temp)
+}
+
 // op_contained_pcpatch_set is MEOS contained_pcpatch_set.
 func (x *PCPatch) op_contained_pcpatch_set(s *Set) (bool, error) {
 	defer runtime.KeepAlive(x)
@@ -415,6 +425,16 @@ func (x *PCPatch) op_ever_ne_pcpatch_tpcpatch(temp *Temporal) (int, error) {
 
 // ENotEqual is the operator eNotEqual of PCPatch, MEOS ever_ne_pcpatch_tpcpatch.
 func (x *PCPatch) ENotEqual(temp *Temporal) (int, error) {
+	return x.op_ever_ne_pcpatch_tpcpatch(temp)
+}
+
+// EverEqual is the operator everEqual of PCPatch, MEOS ever_eq_pcpatch_tpcpatch.
+func (x *PCPatch) EverEqual(temp *Temporal) (int, error) {
+	return x.op_ever_eq_pcpatch_tpcpatch(temp)
+}
+
+// EverNotEqual is the operator everNotEqual of PCPatch, MEOS ever_ne_pcpatch_tpcpatch.
+func (x *PCPatch) EverNotEqual(temp *Temporal) (int, error) {
 	return x.op_ever_ne_pcpatch_tpcpatch(temp)
 }
 
@@ -479,6 +499,16 @@ func (x *PCPatch) op_tne_pcpatch_tpcpatch(temp *Temporal) (*Temporal, error) {
 
 // TNotEqual is the operator tNotEqual of PCPatch, MEOS tne_pcpatch_tpcpatch.
 func (x *PCPatch) TNotEqual(temp *Temporal) (*Temporal, error) {
+	return x.op_tne_pcpatch_tpcpatch(temp)
+}
+
+// TemporalEqual is the operator temporalEqual of PCPatch, MEOS teq_pcpatch_tpcpatch.
+func (x *PCPatch) TemporalEqual(temp *Temporal) (*Temporal, error) {
+	return x.op_teq_pcpatch_tpcpatch(temp)
+}
+
+// TemporalNotEqual is the operator temporalNotEqual of PCPatch, MEOS tne_pcpatch_tpcpatch.
+func (x *PCPatch) TemporalNotEqual(temp *Temporal) (*Temporal, error) {
 	return x.op_tne_pcpatch_tpcpatch(temp)
 }
 

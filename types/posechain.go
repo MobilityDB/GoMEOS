@@ -511,6 +511,16 @@ func (x *PoseChain) ANotEqual(temp *Temporal) (int, error) {
 	return x.op_always_ne_posechain_tposechain(temp)
 }
 
+// AlwaysEqual is the operator alwaysEqual of PoseChain, MEOS always_eq_posechain_tposechain.
+func (x *PoseChain) AlwaysEqual(temp *Temporal) (int, error) {
+	return x.op_always_eq_posechain_tposechain(temp)
+}
+
+// AlwaysNotEqual is the operator alwaysNotEqual of PoseChain, MEOS always_ne_posechain_tposechain.
+func (x *PoseChain) AlwaysNotEqual(temp *Temporal) (int, error) {
+	return x.op_always_ne_posechain_tposechain(temp)
+}
+
 // op_contained_posechain_set is MEOS contained_posechain_set.
 func (x *PoseChain) op_contained_posechain_set(s *Set) (bool, error) {
 	defer runtime.KeepAlive(x)
@@ -605,6 +615,16 @@ func (x *PoseChain) ENotEqual(temp *Temporal) (int, error) {
 	return x.op_ever_ne_posechain_tposechain(temp)
 }
 
+// EverEqual is the operator everEqual of PoseChain, MEOS ever_eq_posechain_tposechain.
+func (x *PoseChain) EverEqual(temp *Temporal) (int, error) {
+	return x.op_ever_eq_posechain_tposechain(temp)
+}
+
+// EverNotEqual is the operator everNotEqual of PoseChain, MEOS ever_ne_posechain_tposechain.
+func (x *PoseChain) EverNotEqual(temp *Temporal) (int, error) {
+	return x.op_ever_ne_posechain_tposechain(temp)
+}
+
 // op_intersection_posechain_set is MEOS intersection_posechain_set.
 func (x *PoseChain) op_intersection_posechain_set(s *Set) (*Set, error) {
 	defer runtime.KeepAlive(x)
@@ -666,6 +686,16 @@ func (x *PoseChain) op_tne_posechain_tposechain(temp *Temporal) (*Temporal, erro
 
 // TNotEqual is the operator tNotEqual of PoseChain, MEOS tne_posechain_tposechain.
 func (x *PoseChain) TNotEqual(temp *Temporal) (*Temporal, error) {
+	return x.op_tne_posechain_tposechain(temp)
+}
+
+// TemporalEqual is the operator temporalEqual of PoseChain, MEOS teq_posechain_tposechain.
+func (x *PoseChain) TemporalEqual(temp *Temporal) (*Temporal, error) {
+	return x.op_teq_posechain_tposechain(temp)
+}
+
+// TemporalNotEqual is the operator temporalNotEqual of PoseChain, MEOS tne_posechain_tposechain.
+func (x *PoseChain) TemporalNotEqual(temp *Temporal) (*Temporal, error) {
 	return x.op_tne_posechain_tposechain(temp)
 }
 

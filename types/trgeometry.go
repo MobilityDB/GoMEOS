@@ -905,6 +905,71 @@ func (x *TRGeometry) ATouches(gs *Geo) (int, error) {
 	return x.op_atouches_trgeometry_geo(gs)
 }
 
+// AlwaysCovers is the operator alwaysCovers of TRGeometry, MEOS acovers_trgeometry_geo.
+func (x *TRGeometry) AlwaysCovers(gs *Geo) (int, error) {
+	return x.op_acovers_trgeometry_geo(gs)
+}
+
+// AlwaysDisjoint is the operator alwaysDisjoint of TRGeometry: it calls the MEOS function whose second operand has the type of other.
+func (x *TRGeometry) AlwaysDisjoint(other any) (int, error) {
+	switch v := other.(type) {
+	case *Geo:
+		return x.op_adisjoint_trgeometry_geo(v)
+	case *Temporal:
+		return x.op_adisjoint_trgeometry_trgeometry(v)
+	}
+	return 0, fmt.Errorf("AlwaysDisjoint of TRGeometry takes no %T", other)
+}
+
+// AlwaysEqual is the operator alwaysEqual of TRGeometry: it calls the MEOS function whose second operand has the type of other.
+func (x *TRGeometry) AlwaysEqual(other any) (int, error) {
+	switch v := other.(type) {
+	case *Geo:
+		return x.op_always_eq_trgeometry_geo(v)
+	case *Temporal:
+		return x.op_always_eq_trgeometry_trgeometry(v)
+	}
+	return 0, fmt.Errorf("AlwaysEqual of TRGeometry takes no %T", other)
+}
+
+// AlwaysIntersects is the operator alwaysIntersects of TRGeometry: it calls the MEOS function whose second operand has the type of other.
+func (x *TRGeometry) AlwaysIntersects(other any) (int, error) {
+	switch v := other.(type) {
+	case *Geo:
+		return x.op_aintersects_trgeometry_geo(v)
+	case *Temporal:
+		return x.op_aintersects_trgeometry_trgeometry(v)
+	}
+	return 0, fmt.Errorf("AlwaysIntersects of TRGeometry takes no %T", other)
+}
+
+// AlwaysNotEqual is the operator alwaysNotEqual of TRGeometry: it calls the MEOS function whose second operand has the type of other.
+func (x *TRGeometry) AlwaysNotEqual(other any) (int, error) {
+	switch v := other.(type) {
+	case *Geo:
+		return x.op_always_ne_trgeometry_geo(v)
+	case *Temporal:
+		return x.op_always_ne_trgeometry_trgeometry(v)
+	}
+	return 0, fmt.Errorf("AlwaysNotEqual of TRGeometry takes no %T", other)
+}
+
+// AlwaysOverlaps is the operator alwaysOverlaps of TRGeometry: it calls the MEOS function whose second operand has the type of other.
+func (x *TRGeometry) AlwaysOverlaps(other any) (int, error) {
+	switch v := other.(type) {
+	case *STBox:
+		return x.op_always_overlaps_trgeometry_stbox(v)
+	case *Temporal:
+		return x.op_always_overlaps_temporal_temporal(v)
+	}
+	return 0, fmt.Errorf("AlwaysOverlaps of TRGeometry takes no %T", other)
+}
+
+// AlwaysTouches is the operator alwaysTouches of TRGeometry, MEOS atouches_trgeometry_geo.
+func (x *TRGeometry) AlwaysTouches(gs *Geo) (int, error) {
+	return x.op_atouches_trgeometry_geo(gs)
+}
+
 // op_ecovers_trgeometry_geo is MEOS ecovers_trgeometry_geo.
 func (x *TRGeometry) op_ecovers_trgeometry_geo(gs *Geo) (int, error) {
 	defer runtime.KeepAlive(x)
@@ -1091,6 +1156,71 @@ func (x *TRGeometry) ETouches(gs *Geo) (int, error) {
 	return x.op_etouches_trgeometry_geo(gs)
 }
 
+// EverCovers is the operator everCovers of TRGeometry, MEOS ecovers_trgeometry_geo.
+func (x *TRGeometry) EverCovers(gs *Geo) (int, error) {
+	return x.op_ecovers_trgeometry_geo(gs)
+}
+
+// EverDisjoint is the operator everDisjoint of TRGeometry: it calls the MEOS function whose second operand has the type of other.
+func (x *TRGeometry) EverDisjoint(other any) (int, error) {
+	switch v := other.(type) {
+	case *Geo:
+		return x.op_edisjoint_trgeometry_geo(v)
+	case *Temporal:
+		return x.op_edisjoint_trgeometry_trgeometry(v)
+	}
+	return 0, fmt.Errorf("EverDisjoint of TRGeometry takes no %T", other)
+}
+
+// EverEqual is the operator everEqual of TRGeometry: it calls the MEOS function whose second operand has the type of other.
+func (x *TRGeometry) EverEqual(other any) (int, error) {
+	switch v := other.(type) {
+	case *Geo:
+		return x.op_ever_eq_trgeometry_geo(v)
+	case *Temporal:
+		return x.op_ever_eq_trgeometry_trgeometry(v)
+	}
+	return 0, fmt.Errorf("EverEqual of TRGeometry takes no %T", other)
+}
+
+// EverIntersects is the operator everIntersects of TRGeometry: it calls the MEOS function whose second operand has the type of other.
+func (x *TRGeometry) EverIntersects(other any) (int, error) {
+	switch v := other.(type) {
+	case *Geo:
+		return x.op_eintersects_trgeometry_geo(v)
+	case *Temporal:
+		return x.op_eintersects_trgeometry_trgeometry(v)
+	}
+	return 0, fmt.Errorf("EverIntersects of TRGeometry takes no %T", other)
+}
+
+// EverNotEqual is the operator everNotEqual of TRGeometry: it calls the MEOS function whose second operand has the type of other.
+func (x *TRGeometry) EverNotEqual(other any) (int, error) {
+	switch v := other.(type) {
+	case *Geo:
+		return x.op_ever_ne_trgeometry_geo(v)
+	case *Temporal:
+		return x.op_ever_ne_trgeometry_trgeometry(v)
+	}
+	return 0, fmt.Errorf("EverNotEqual of TRGeometry takes no %T", other)
+}
+
+// EverOverlaps is the operator everOverlaps of TRGeometry: it calls the MEOS function whose second operand has the type of other.
+func (x *TRGeometry) EverOverlaps(other any) (int, error) {
+	switch v := other.(type) {
+	case *STBox:
+		return x.op_ever_overlaps_trgeometry_stbox(v)
+	case *Temporal:
+		return x.op_ever_overlaps_temporal_temporal(v)
+	}
+	return 0, fmt.Errorf("EverOverlaps of TRGeometry takes no %T", other)
+}
+
+// EverTouches is the operator everTouches of TRGeometry, MEOS etouches_trgeometry_geo.
+func (x *TRGeometry) EverTouches(gs *Geo) (int, error) {
+	return x.op_etouches_trgeometry_geo(gs)
+}
+
 // op_tdisjoint_trgeometry_geo is MEOS tdisjoint_trgeometry_geo.
 func (x *TRGeometry) op_tdisjoint_trgeometry_geo(gs *Geo) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
@@ -1199,6 +1329,50 @@ func (x *TRGeometry) TNotEqual(other any) (*Temporal, error) {
 		return x.op_tne_temporal_temporal(v)
 	}
 	return nil, fmt.Errorf("TNotEqual of TRGeometry takes no %T", other)
+}
+
+// TemporalDisjoint is the operator temporalDisjoint of TRGeometry: it calls the MEOS function whose second operand has the type of other.
+func (x *TRGeometry) TemporalDisjoint(other any) (*Temporal, error) {
+	switch v := other.(type) {
+	case *Geo:
+		return x.op_tdisjoint_trgeometry_geo(v)
+	case *Temporal:
+		return x.op_tdisjoint_trgeometry_trgeometry(v)
+	}
+	return nil, fmt.Errorf("TemporalDisjoint of TRGeometry takes no %T", other)
+}
+
+// TemporalEqual is the operator temporalEqual of TRGeometry: it calls the MEOS function whose second operand has the type of other.
+func (x *TRGeometry) TemporalEqual(other any) (*Temporal, error) {
+	switch v := other.(type) {
+	case *Geo:
+		return x.op_teq_trgeometry_geo(v)
+	case *Temporal:
+		return x.op_teq_temporal_temporal(v)
+	}
+	return nil, fmt.Errorf("TemporalEqual of TRGeometry takes no %T", other)
+}
+
+// TemporalIntersects is the operator temporalIntersects of TRGeometry: it calls the MEOS function whose second operand has the type of other.
+func (x *TRGeometry) TemporalIntersects(other any) (*Temporal, error) {
+	switch v := other.(type) {
+	case *Geo:
+		return x.op_tintersects_trgeometry_geo(v)
+	case *Temporal:
+		return x.op_tintersects_trgeometry_trgeometry(v)
+	}
+	return nil, fmt.Errorf("TemporalIntersects of TRGeometry takes no %T", other)
+}
+
+// TemporalNotEqual is the operator temporalNotEqual of TRGeometry: it calls the MEOS function whose second operand has the type of other.
+func (x *TRGeometry) TemporalNotEqual(other any) (*Temporal, error) {
+	switch v := other.(type) {
+	case *Geo:
+		return x.op_tne_trgeometry_geo(v)
+	case *Temporal:
+		return x.op_tne_temporal_temporal(v)
+	}
+	return nil, fmt.Errorf("TemporalNotEqual of TRGeometry takes no %T", other)
 }
 
 // TRGeometryTCount is the aggregate tCount: MEOS temporal_tcount_transfn over the values, then temporal_tagg_finalfn.

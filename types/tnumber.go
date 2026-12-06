@@ -397,6 +397,17 @@ func (x *TNumber) After(other any) (bool, error) {
 	return false, fmt.Errorf("After of TNumber takes no %T", other)
 }
 
+// AlwaysOverlaps is the operator alwaysOverlaps of TNumber: it calls the MEOS function whose second operand has the type of other.
+func (x *TNumber) AlwaysOverlaps(other any) (int, error) {
+	switch v := other.(type) {
+	case *TBox:
+		return x.op_always_overlaps_tnumber_tbox(v)
+	case *Temporal:
+		return x.op_always_overlaps_temporal_temporal(v)
+	}
+	return 0, fmt.Errorf("AlwaysOverlaps of TNumber takes no %T", other)
+}
+
 // op_before_tnumber_tbox is MEOS before_tnumber_tbox.
 func (x *TNumber) op_before_tnumber_tbox(bbox *TBox) (bool, error) {
 	defer runtime.KeepAlive(x)
@@ -544,6 +555,17 @@ func (x *TNumber) EOverlaps(other any) (int, error) {
 		return x.op_ever_overlaps_temporal_temporal(v)
 	}
 	return 0, fmt.Errorf("EOverlaps of TNumber takes no %T", other)
+}
+
+// EverOverlaps is the operator everOverlaps of TNumber: it calls the MEOS function whose second operand has the type of other.
+func (x *TNumber) EverOverlaps(other any) (int, error) {
+	switch v := other.(type) {
+	case *TBox:
+		return x.op_ever_overlaps_tnumber_tbox(v)
+	case *Temporal:
+		return x.op_ever_overlaps_temporal_temporal(v)
+	}
+	return 0, fmt.Errorf("EverOverlaps of TNumber takes no %T", other)
 }
 
 // op_left_tnumber_numspan is MEOS left_tnumber_numspan.

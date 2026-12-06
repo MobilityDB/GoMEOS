@@ -221,6 +221,11 @@ func (x *TGeomPoint) ATouches(gs *Geo) (int, error) {
 	return x.op_atouches_tpoint_geo(gs)
 }
 
+// AlwaysTouches is the operator alwaysTouches of TGeomPoint, MEOS atouches_tpoint_geo.
+func (x *TGeomPoint) AlwaysTouches(gs *Geo) (int, error) {
+	return x.op_atouches_tpoint_geo(gs)
+}
+
 // op_bearing_tpoint_tpoint is MEOS bearing_tpoint_tpoint.
 func (x *TGeomPoint) op_bearing_tpoint_tpoint(temp2 *Temporal) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
@@ -256,6 +261,11 @@ func (x *TGeomPoint) op_etouches_tpoint_geo(gs *Geo) (int, error) {
 
 // ETouches is the operator eTouches of TGeomPoint, MEOS etouches_tpoint_geo.
 func (x *TGeomPoint) ETouches(gs *Geo) (int, error) {
+	return x.op_etouches_tpoint_geo(gs)
+}
+
+// EverTouches is the operator everTouches of TGeomPoint, MEOS etouches_tpoint_geo.
+func (x *TGeomPoint) EverTouches(gs *Geo) (int, error) {
 	return x.op_etouches_tpoint_geo(gs)
 }
 

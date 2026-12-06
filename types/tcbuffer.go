@@ -722,6 +722,104 @@ func (x *TCBuffer) ATouches(other any) (int, error) {
 	return 0, fmt.Errorf("ATouches of TCBuffer takes no %T", other)
 }
 
+// AlwaysContains is the operator alwaysContains of TCBuffer: it calls the MEOS function whose second operand has the type of other.
+func (x *TCBuffer) AlwaysContains(other any) (int, error) {
+	switch v := other.(type) {
+	case *CBuffer:
+		return x.op_acontains_tcbuffer_cbuffer(v)
+	case *Geo:
+		return x.op_acontains_tcbuffer_geo(v)
+	case *Temporal:
+		return x.op_acontains_tcbuffer_tcbuffer(v)
+	}
+	return 0, fmt.Errorf("AlwaysContains of TCBuffer takes no %T", other)
+}
+
+// AlwaysCovers is the operator alwaysCovers of TCBuffer: it calls the MEOS function whose second operand has the type of other.
+func (x *TCBuffer) AlwaysCovers(other any) (int, error) {
+	switch v := other.(type) {
+	case *CBuffer:
+		return x.op_acovers_tcbuffer_cbuffer(v)
+	case *Geo:
+		return x.op_acovers_tcbuffer_geo(v)
+	case *Temporal:
+		return x.op_acovers_tcbuffer_tcbuffer(v)
+	}
+	return 0, fmt.Errorf("AlwaysCovers of TCBuffer takes no %T", other)
+}
+
+// AlwaysDisjoint is the operator alwaysDisjoint of TCBuffer: it calls the MEOS function whose second operand has the type of other.
+func (x *TCBuffer) AlwaysDisjoint(other any) (int, error) {
+	switch v := other.(type) {
+	case *CBuffer:
+		return x.op_adisjoint_tcbuffer_cbuffer(v)
+	case *Geo:
+		return x.op_adisjoint_tcbuffer_geo(v)
+	case *Temporal:
+		return x.op_adisjoint_tcbuffer_tcbuffer(v)
+	}
+	return 0, fmt.Errorf("AlwaysDisjoint of TCBuffer takes no %T", other)
+}
+
+// AlwaysEqual is the operator alwaysEqual of TCBuffer: it calls the MEOS function whose second operand has the type of other.
+func (x *TCBuffer) AlwaysEqual(other any) (int, error) {
+	switch v := other.(type) {
+	case *CBuffer:
+		return x.op_always_eq_tcbuffer_cbuffer(v)
+	case *Temporal:
+		return x.op_always_eq_tcbuffer_tcbuffer(v)
+	}
+	return 0, fmt.Errorf("AlwaysEqual of TCBuffer takes no %T", other)
+}
+
+// AlwaysIntersects is the operator alwaysIntersects of TCBuffer: it calls the MEOS function whose second operand has the type of other.
+func (x *TCBuffer) AlwaysIntersects(other any) (int, error) {
+	switch v := other.(type) {
+	case *CBuffer:
+		return x.op_aintersects_tcbuffer_cbuffer(v)
+	case *Geo:
+		return x.op_aintersects_tcbuffer_geo(v)
+	case *Temporal:
+		return x.op_aintersects_tcbuffer_tcbuffer(v)
+	}
+	return 0, fmt.Errorf("AlwaysIntersects of TCBuffer takes no %T", other)
+}
+
+// AlwaysNotEqual is the operator alwaysNotEqual of TCBuffer: it calls the MEOS function whose second operand has the type of other.
+func (x *TCBuffer) AlwaysNotEqual(other any) (int, error) {
+	switch v := other.(type) {
+	case *CBuffer:
+		return x.op_always_ne_tcbuffer_cbuffer(v)
+	case *Temporal:
+		return x.op_always_ne_tcbuffer_tcbuffer(v)
+	}
+	return 0, fmt.Errorf("AlwaysNotEqual of TCBuffer takes no %T", other)
+}
+
+// AlwaysOverlaps is the operator alwaysOverlaps of TCBuffer: it calls the MEOS function whose second operand has the type of other.
+func (x *TCBuffer) AlwaysOverlaps(other any) (int, error) {
+	switch v := other.(type) {
+	case *STBox:
+		return x.op_always_overlaps_tcbuffer_stbox(v)
+	case *Temporal:
+		return x.op_always_overlaps_tcbuffer_tcbuffer(v)
+	}
+	return 0, fmt.Errorf("AlwaysOverlaps of TCBuffer takes no %T", other)
+}
+
+// AlwaysTouches is the operator alwaysTouches of TCBuffer: it calls the MEOS function whose second operand has the type of other.
+func (x *TCBuffer) AlwaysTouches(other any) (int, error) {
+	switch v := other.(type) {
+	case *CBuffer:
+		return x.op_atouches_tcbuffer_cbuffer(v)
+	case *Geo:
+		return x.op_atouches_tcbuffer_geo(v)
+	case *Temporal:
+		return x.op_atouches_tcbuffer_tcbuffer(v)
+	}
+	return 0, fmt.Errorf("AlwaysTouches of TCBuffer takes no %T", other)
+}
+
 // op_econtains_tcbuffer_cbuffer is MEOS econtains_tcbuffer_cbuffer.
 func (x *TCBuffer) op_econtains_tcbuffer_cbuffer(cb *CBuffer) (int, error) {
 	defer runtime.KeepAlive(x)
@@ -1049,6 +1147,104 @@ func (x *TCBuffer) ETouches(other any) (int, error) {
 		return x.op_etouches_tcbuffer_tcbuffer(v)
 	}
 	return 0, fmt.Errorf("ETouches of TCBuffer takes no %T", other)
+}
+
+// EverContains is the operator everContains of TCBuffer: it calls the MEOS function whose second operand has the type of other.
+func (x *TCBuffer) EverContains(other any) (int, error) {
+	switch v := other.(type) {
+	case *CBuffer:
+		return x.op_econtains_tcbuffer_cbuffer(v)
+	case *Geo:
+		return x.op_econtains_tcbuffer_geo(v)
+	case *Temporal:
+		return x.op_econtains_tcbuffer_tcbuffer(v)
+	}
+	return 0, fmt.Errorf("EverContains of TCBuffer takes no %T", other)
+}
+
+// EverCovers is the operator everCovers of TCBuffer: it calls the MEOS function whose second operand has the type of other.
+func (x *TCBuffer) EverCovers(other any) (int, error) {
+	switch v := other.(type) {
+	case *CBuffer:
+		return x.op_ecovers_tcbuffer_cbuffer(v)
+	case *Geo:
+		return x.op_ecovers_tcbuffer_geo(v)
+	case *Temporal:
+		return x.op_ecovers_tcbuffer_tcbuffer(v)
+	}
+	return 0, fmt.Errorf("EverCovers of TCBuffer takes no %T", other)
+}
+
+// EverDisjoint is the operator everDisjoint of TCBuffer: it calls the MEOS function whose second operand has the type of other.
+func (x *TCBuffer) EverDisjoint(other any) (int, error) {
+	switch v := other.(type) {
+	case *CBuffer:
+		return x.op_edisjoint_tcbuffer_cbuffer(v)
+	case *Geo:
+		return x.op_edisjoint_tcbuffer_geo(v)
+	case *Temporal:
+		return x.op_edisjoint_tcbuffer_tcbuffer(v)
+	}
+	return 0, fmt.Errorf("EverDisjoint of TCBuffer takes no %T", other)
+}
+
+// EverEqual is the operator everEqual of TCBuffer: it calls the MEOS function whose second operand has the type of other.
+func (x *TCBuffer) EverEqual(other any) (int, error) {
+	switch v := other.(type) {
+	case *CBuffer:
+		return x.op_ever_eq_tcbuffer_cbuffer(v)
+	case *Temporal:
+		return x.op_ever_eq_tcbuffer_tcbuffer(v)
+	}
+	return 0, fmt.Errorf("EverEqual of TCBuffer takes no %T", other)
+}
+
+// EverIntersects is the operator everIntersects of TCBuffer: it calls the MEOS function whose second operand has the type of other.
+func (x *TCBuffer) EverIntersects(other any) (int, error) {
+	switch v := other.(type) {
+	case *CBuffer:
+		return x.op_eintersects_tcbuffer_cbuffer(v)
+	case *Geo:
+		return x.op_eintersects_tcbuffer_geo(v)
+	case *Temporal:
+		return x.op_eintersects_tcbuffer_tcbuffer(v)
+	}
+	return 0, fmt.Errorf("EverIntersects of TCBuffer takes no %T", other)
+}
+
+// EverNotEqual is the operator everNotEqual of TCBuffer: it calls the MEOS function whose second operand has the type of other.
+func (x *TCBuffer) EverNotEqual(other any) (int, error) {
+	switch v := other.(type) {
+	case *CBuffer:
+		return x.op_ever_ne_tcbuffer_cbuffer(v)
+	case *Temporal:
+		return x.op_ever_ne_tcbuffer_tcbuffer(v)
+	}
+	return 0, fmt.Errorf("EverNotEqual of TCBuffer takes no %T", other)
+}
+
+// EverOverlaps is the operator everOverlaps of TCBuffer: it calls the MEOS function whose second operand has the type of other.
+func (x *TCBuffer) EverOverlaps(other any) (int, error) {
+	switch v := other.(type) {
+	case *STBox:
+		return x.op_ever_overlaps_tcbuffer_stbox(v)
+	case *Temporal:
+		return x.op_ever_overlaps_tcbuffer_tcbuffer(v)
+	}
+	return 0, fmt.Errorf("EverOverlaps of TCBuffer takes no %T", other)
+}
+
+// EverTouches is the operator everTouches of TCBuffer: it calls the MEOS function whose second operand has the type of other.
+func (x *TCBuffer) EverTouches(other any) (int, error) {
+	switch v := other.(type) {
+	case *CBuffer:
+		return x.op_etouches_tcbuffer_cbuffer(v)
+	case *Geo:
+		return x.op_etouches_tcbuffer_geo(v)
+	case *Temporal:
+		return x.op_etouches_tcbuffer_tcbuffer(v)
+	}
+	return 0, fmt.Errorf("EverTouches of TCBuffer takes no %T", other)
 }
 
 // op_mindistance_tcbuffer_tcbuffer is MEOS mindistance_tcbuffer_tcbuffer.
@@ -1536,6 +1732,93 @@ func (x *TCBuffer) TTouches(other any) (*Temporal, error) {
 		return x.op_ttouches_tcbuffer_tcbuffer(v)
 	}
 	return nil, fmt.Errorf("TTouches of TCBuffer takes no %T", other)
+}
+
+// TemporalContains is the operator temporalContains of TCBuffer: it calls the MEOS function whose second operand has the type of other.
+func (x *TCBuffer) TemporalContains(other any) (*Temporal, error) {
+	switch v := other.(type) {
+	case *CBuffer:
+		return x.op_tcontains_tcbuffer_cbuffer(v)
+	case *Geo:
+		return x.op_tcontains_tcbuffer_geo(v)
+	case *Temporal:
+		return x.op_tcontains_tcbuffer_tcbuffer(v)
+	}
+	return nil, fmt.Errorf("TemporalContains of TCBuffer takes no %T", other)
+}
+
+// TemporalCovers is the operator temporalCovers of TCBuffer: it calls the MEOS function whose second operand has the type of other.
+func (x *TCBuffer) TemporalCovers(other any) (*Temporal, error) {
+	switch v := other.(type) {
+	case *CBuffer:
+		return x.op_tcovers_tcbuffer_cbuffer(v)
+	case *Geo:
+		return x.op_tcovers_tcbuffer_geo(v)
+	case *Temporal:
+		return x.op_tcovers_tcbuffer_tcbuffer(v)
+	}
+	return nil, fmt.Errorf("TemporalCovers of TCBuffer takes no %T", other)
+}
+
+// TemporalDisjoint is the operator temporalDisjoint of TCBuffer: it calls the MEOS function whose second operand has the type of other.
+func (x *TCBuffer) TemporalDisjoint(other any) (*Temporal, error) {
+	switch v := other.(type) {
+	case *CBuffer:
+		return x.op_tdisjoint_tcbuffer_cbuffer(v)
+	case *Geo:
+		return x.op_tdisjoint_tcbuffer_geo(v)
+	case *Temporal:
+		return x.op_tdisjoint_tcbuffer_tcbuffer(v)
+	}
+	return nil, fmt.Errorf("TemporalDisjoint of TCBuffer takes no %T", other)
+}
+
+// TemporalEqual is the operator temporalEqual of TCBuffer: it calls the MEOS function whose second operand has the type of other.
+func (x *TCBuffer) TemporalEqual(other any) (*Temporal, error) {
+	switch v := other.(type) {
+	case *CBuffer:
+		return x.op_teq_tcbuffer_cbuffer(v)
+	case *Temporal:
+		return x.op_teq_temporal_temporal(v)
+	}
+	return nil, fmt.Errorf("TemporalEqual of TCBuffer takes no %T", other)
+}
+
+// TemporalIntersects is the operator temporalIntersects of TCBuffer: it calls the MEOS function whose second operand has the type of other.
+func (x *TCBuffer) TemporalIntersects(other any) (*Temporal, error) {
+	switch v := other.(type) {
+	case *CBuffer:
+		return x.op_tintersects_tcbuffer_cbuffer(v)
+	case *Geo:
+		return x.op_tintersects_tcbuffer_geo(v)
+	case *Temporal:
+		return x.op_tintersects_tcbuffer_tcbuffer(v)
+	}
+	return nil, fmt.Errorf("TemporalIntersects of TCBuffer takes no %T", other)
+}
+
+// TemporalNotEqual is the operator temporalNotEqual of TCBuffer: it calls the MEOS function whose second operand has the type of other.
+func (x *TCBuffer) TemporalNotEqual(other any) (*Temporal, error) {
+	switch v := other.(type) {
+	case *CBuffer:
+		return x.op_tne_tcbuffer_cbuffer(v)
+	case *Temporal:
+		return x.op_tne_temporal_temporal(v)
+	}
+	return nil, fmt.Errorf("TemporalNotEqual of TCBuffer takes no %T", other)
+}
+
+// TemporalTouches is the operator temporalTouches of TCBuffer: it calls the MEOS function whose second operand has the type of other.
+func (x *TCBuffer) TemporalTouches(other any) (*Temporal, error) {
+	switch v := other.(type) {
+	case *CBuffer:
+		return x.op_ttouches_tcbuffer_cbuffer(v)
+	case *Geo:
+		return x.op_ttouches_tcbuffer_geo(v)
+	case *Temporal:
+		return x.op_ttouches_tcbuffer_tcbuffer(v)
+	}
+	return nil, fmt.Errorf("TemporalTouches of TCBuffer takes no %T", other)
 }
 
 // TCBufferTCount is the aggregate tCount: MEOS temporal_tcount_transfn over the values, then temporal_tagg_finalfn.

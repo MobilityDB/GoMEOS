@@ -107,12 +107,30 @@ def zero(go_type: str) -> str:
 SUBTYPE_SUFFIX = {"TInstant": "Inst", "TSequence": "Seq", "TSequenceSet": "SeqSet"}
 
 
+def with_readable_names(om: dict) -> dict:
+    """The object model with each member the catalog gives a `readableName`
+    (`everLessThan` on `eLessThan`, `temporalDwithin` on `tDwithin`) also stated
+    under that name, so the class carries the method of each name, built as
+    #method_for builds every member and grouped with the overloads of its name.
+    The catalog states the names (parser/readable.py of MEOS-API); the binding
+    keeps no rule of its own, as #Model reads `enums[].text`."""
+    classes = {}
+    for cls, spec in (om.get("classes") or {}).items():
+        spec = dict(spec)
+        for kind in ("methods", "operators"):
+            members = spec.get(kind) or []
+            spec[kind] = members + [dict(e, ooName=e["readableName"])
+                                    for e in members if e.get("readableName")]
+        classes[cls] = spec
+    return dict(om, classes=classes)
+
+
 class Model:
     """The class hierarchy the catalog defines, indexed for emission."""
 
     def __init__(self, idl: dict):
         self.idl = idl
-        self.om = idl["objectModel"]
+        self.om = with_readable_names(idl["objectModel"])
         self.functions = {f["name"]: f for f in idl["functions"]}
         # The text pair of each enumeration the catalog gives one (`enums[].text`:
         # `interptype_name` and `interptype_from_string` for interpType), as
@@ -1062,6 +1080,10 @@ class Generator:
         for a in reversed(self.m.ancestors(cls)):
             inherited.update(self.operator_cases.get(a, {}))
         cases_of_cls = {}
+        # A function two names of the object model state (`eLessThan` and its
+        # readable name `everLessThan`) has one helper, which the method of each
+        # name calls
+        helpers: set[str] = set()
         for oo in sorted(groups):
             name = pascal(oo)
             if name in taken or name == self.m.parent.get(cls):
@@ -1083,8 +1105,10 @@ class Generator:
                 # call of the method itself would reach the descendant's own
                 code, em = built[0]
                 helper = "op_" + em.function
-                out.append(code.replace(f"// {em.name} is MEOS", f"// {helper} is MEOS", 1)
-                               .replace(f") {em.name}(", f") {helper}(", 1))
+                if helper not in helpers:
+                    helpers.add(helper)
+                    out.append(code.replace(f"// {em.name} is MEOS", f"// {helper} is MEOS", 1)
+                                   .replace(f") {em.name}(", f") {helper}(", 1))
                 call = f"x.{helper}({', '.join(em.args)})"
                 out.append(f"// {name} is the operator {oo} of {cls}, MEOS {em.function}.\n"
                            f"func ({self.receiver(cls)}) {name}({', '.join(em.decl)}) "
@@ -1104,8 +1128,10 @@ class Generator:
                 continue
             for (code, em), gotype in zip(built, own_types):
                 helper = "op_" + em.function
-                out.append(code.replace(f"// {em.name} is MEOS", f"// {helper} is MEOS", 1)
-                               .replace(f") {em.name}(", f") {helper}(", 1))
+                if helper not in helpers:
+                    helpers.add(helper)
+                    out.append(code.replace(f"// {em.name} is MEOS", f"// {helper} is MEOS", 1)
+                                   .replace(f") {em.name}(", f") {helper}(", 1))
                 cases[gotype] = helper
             result = results.pop()
             rets = ([r.strip() for r in result.strip("()").split(",")][:-1]

@@ -347,6 +347,11 @@ func (x *TsTzSpan) After(other any) (bool, error) {
 	return false, fmt.Errorf("After of TsTzSpan takes no %T", other)
 }
 
+// AlwaysOverlaps is the operator alwaysOverlaps of TsTzSpan, MEOS always_overlaps_tstzspan_temporal.
+func (x *TsTzSpan) AlwaysOverlaps(temp *Temporal) (int, error) {
+	return x.op_always_overlaps_tstzspan_temporal(temp)
+}
+
 // op_before_span_timestamptz is MEOS before_span_timestamptz.
 func (x *TsTzSpan) op_before_span_timestamptz(t int64) (bool, error) {
 	defer runtime.KeepAlive(x)
@@ -523,6 +528,11 @@ func (x *TsTzSpan) op_ever_overlaps_tstzspan_temporal(temp *Temporal) (int, erro
 
 // EOverlaps is the operator eOverlaps of TsTzSpan, MEOS ever_overlaps_tstzspan_temporal.
 func (x *TsTzSpan) EOverlaps(temp *Temporal) (int, error) {
+	return x.op_ever_overlaps_tstzspan_temporal(temp)
+}
+
+// EverOverlaps is the operator everOverlaps of TsTzSpan, MEOS ever_overlaps_tstzspan_temporal.
+func (x *TsTzSpan) EverOverlaps(temp *Temporal) (int, error) {
 	return x.op_ever_overlaps_tstzspan_temporal(temp)
 }
 
