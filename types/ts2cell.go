@@ -329,6 +329,30 @@ func (x *TS2Cell) ANotEqual(other any) (int, error) {
 	return 0, fmt.Errorf("ANotEqual of TS2Cell takes no %T", other)
 }
 
+// AlwaysEqual is the operator alwaysEqual of TS2Cell: it calls the MEOS function whose second operand has the type of other.
+func (x *TS2Cell) AlwaysEqual(other any) (int, error) {
+	switch v := other.(type) {
+	case *Set:
+		return x.op_always_eq_ts2cell_s2cellset(v)
+	case *Temporal:
+		return x.op_always_eq_ts2cell_ts2cell(v)
+	case S2Cell:
+		return x.op_always_eq_ts2cell_s2cell(v)
+	}
+	return 0, fmt.Errorf("AlwaysEqual of TS2Cell takes no %T", other)
+}
+
+// AlwaysNotEqual is the operator alwaysNotEqual of TS2Cell: it calls the MEOS function whose second operand has the type of other.
+func (x *TS2Cell) AlwaysNotEqual(other any) (int, error) {
+	switch v := other.(type) {
+	case *Temporal:
+		return x.op_always_ne_ts2cell_ts2cell(v)
+	case S2Cell:
+		return x.op_always_ne_ts2cell_s2cell(v)
+	}
+	return 0, fmt.Errorf("AlwaysNotEqual of TS2Cell takes no %T", other)
+}
+
 // op_ever_eq_ts2cell_s2cellset is MEOS ever_eq_ts2cell_s2cellset.
 func (x *TS2Cell) op_ever_eq_ts2cell_s2cellset(cells *Set) (int, error) {
 	defer runtime.KeepAlive(x)
@@ -406,6 +430,30 @@ func (x *TS2Cell) ENotEqual(other any) (int, error) {
 	return 0, fmt.Errorf("ENotEqual of TS2Cell takes no %T", other)
 }
 
+// EverEqual is the operator everEqual of TS2Cell: it calls the MEOS function whose second operand has the type of other.
+func (x *TS2Cell) EverEqual(other any) (int, error) {
+	switch v := other.(type) {
+	case *Set:
+		return x.op_ever_eq_ts2cell_s2cellset(v)
+	case *Temporal:
+		return x.op_ever_eq_ts2cell_ts2cell(v)
+	case S2Cell:
+		return x.op_ever_eq_ts2cell_s2cell(v)
+	}
+	return 0, fmt.Errorf("EverEqual of TS2Cell takes no %T", other)
+}
+
+// EverNotEqual is the operator everNotEqual of TS2Cell: it calls the MEOS function whose second operand has the type of other.
+func (x *TS2Cell) EverNotEqual(other any) (int, error) {
+	switch v := other.(type) {
+	case *Temporal:
+		return x.op_ever_ne_ts2cell_ts2cell(v)
+	case S2Cell:
+		return x.op_ever_ne_ts2cell_s2cell(v)
+	}
+	return 0, fmt.Errorf("EverNotEqual of TS2Cell takes no %T", other)
+}
+
 // op_teq_ts2cell_s2cell is MEOS teq_ts2cell_s2cell.
 func (x *TS2Cell) op_teq_ts2cell_s2cell(cell S2Cell) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
@@ -468,6 +516,28 @@ func (x *TS2Cell) TNotEqual(other any) (*Temporal, error) {
 		return x.op_tne_ts2cell_s2cell(v)
 	}
 	return nil, fmt.Errorf("TNotEqual of TS2Cell takes no %T", other)
+}
+
+// TemporalEqual is the operator temporalEqual of TS2Cell: it calls the MEOS function whose second operand has the type of other.
+func (x *TS2Cell) TemporalEqual(other any) (*Temporal, error) {
+	switch v := other.(type) {
+	case *Temporal:
+		return x.op_teq_ts2cell_ts2cell(v)
+	case S2Cell:
+		return x.op_teq_ts2cell_s2cell(v)
+	}
+	return nil, fmt.Errorf("TemporalEqual of TS2Cell takes no %T", other)
+}
+
+// TemporalNotEqual is the operator temporalNotEqual of TS2Cell: it calls the MEOS function whose second operand has the type of other.
+func (x *TS2Cell) TemporalNotEqual(other any) (*Temporal, error) {
+	switch v := other.(type) {
+	case *Temporal:
+		return x.op_tne_ts2cell_ts2cell(v)
+	case S2Cell:
+		return x.op_tne_ts2cell_s2cell(v)
+	}
+	return nil, fmt.Errorf("TemporalNotEqual of TS2Cell takes no %T", other)
 }
 
 // TS2CellTCount is the aggregate tCount: MEOS temporal_tcount_transfn over the values, then temporal_tagg_finalfn.

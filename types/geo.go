@@ -915,6 +915,31 @@ func (x *Geo) ANotEqual(temp *Temporal) (int, error) {
 	return x.op_always_ne_geo_tgeo(temp)
 }
 
+// AlwaysDisjoint is the operator alwaysDisjoint of Geo, MEOS adisjoint_geo_tgeo.
+func (x *Geo) AlwaysDisjoint(temp *Temporal) (int, error) {
+	return x.op_adisjoint_geo_tgeo(temp)
+}
+
+// AlwaysDwithin is the operator alwaysDwithin of Geo, MEOS adwithin_geo_tgeo.
+func (x *Geo) AlwaysDwithin(temp *Temporal, dist float64, spheroid bool) (int, error) {
+	return x.op_adwithin_geo_tgeo(temp, dist, spheroid)
+}
+
+// AlwaysEqual is the operator alwaysEqual of Geo, MEOS always_eq_geo_tgeo.
+func (x *Geo) AlwaysEqual(temp *Temporal) (int, error) {
+	return x.op_always_eq_geo_tgeo(temp)
+}
+
+// AlwaysIntersects is the operator alwaysIntersects of Geo, MEOS aintersects_geo_tgeo.
+func (x *Geo) AlwaysIntersects(temp *Temporal) (int, error) {
+	return x.op_aintersects_geo_tgeo(temp)
+}
+
+// AlwaysNotEqual is the operator alwaysNotEqual of Geo, MEOS always_ne_geo_tgeo.
+func (x *Geo) AlwaysNotEqual(temp *Temporal) (int, error) {
+	return x.op_always_ne_geo_tgeo(temp)
+}
+
 // op_contained_geo_set is MEOS contained_geo_set.
 func (x *Geo) op_contained_geo_set(s *Set) (bool, error) {
 	defer runtime.KeepAlive(x)
@@ -1008,6 +1033,31 @@ func (x *Geo) op_ever_ne_geo_tgeo(temp *Temporal) (int, error) {
 
 // ENotEqual is the operator eNotEqual of Geo, MEOS ever_ne_geo_tgeo.
 func (x *Geo) ENotEqual(temp *Temporal) (int, error) {
+	return x.op_ever_ne_geo_tgeo(temp)
+}
+
+// EverDisjoint is the operator everDisjoint of Geo, MEOS edisjoint_geo_tgeo.
+func (x *Geo) EverDisjoint(temp *Temporal) (int, error) {
+	return x.op_edisjoint_geo_tgeo(temp)
+}
+
+// EverDwithin is the operator everDwithin of Geo, MEOS edwithin_geo_tgeo.
+func (x *Geo) EverDwithin(temp *Temporal, dist float64, spheroid bool) (int, error) {
+	return x.op_edwithin_geo_tgeo(temp, dist, spheroid)
+}
+
+// EverEqual is the operator everEqual of Geo, MEOS ever_eq_geo_tgeo.
+func (x *Geo) EverEqual(temp *Temporal) (int, error) {
+	return x.op_ever_eq_geo_tgeo(temp)
+}
+
+// EverIntersects is the operator everIntersects of Geo, MEOS eintersects_geo_tgeo.
+func (x *Geo) EverIntersects(temp *Temporal) (int, error) {
+	return x.op_eintersects_geo_tgeo(temp)
+}
+
+// EverNotEqual is the operator everNotEqual of Geo, MEOS ever_ne_geo_tgeo.
+func (x *Geo) EverNotEqual(temp *Temporal) (int, error) {
 	return x.op_ever_ne_geo_tgeo(temp)
 }
 
@@ -1120,6 +1170,31 @@ func (x *Geo) op_tne_geo_tgeo(temp *Temporal) (*Temporal, error) {
 
 // TNotEqual is the operator tNotEqual of Geo, MEOS tne_geo_tgeo.
 func (x *Geo) TNotEqual(temp *Temporal) (*Temporal, error) {
+	return x.op_tne_geo_tgeo(temp)
+}
+
+// TemporalDisjoint is the operator temporalDisjoint of Geo, MEOS tdisjoint_geo_tgeo.
+func (x *Geo) TemporalDisjoint(temp *Temporal) (*Temporal, error) {
+	return x.op_tdisjoint_geo_tgeo(temp)
+}
+
+// TemporalDwithin is the operator temporalDwithin of Geo, MEOS tdwithin_geo_tgeo.
+func (x *Geo) TemporalDwithin(temp *Temporal, dist float64, spheroid bool) (*Temporal, error) {
+	return x.op_tdwithin_geo_tgeo(temp, dist, spheroid)
+}
+
+// TemporalEqual is the operator temporalEqual of Geo, MEOS teq_geo_tgeo.
+func (x *Geo) TemporalEqual(temp *Temporal) (*Temporal, error) {
+	return x.op_teq_geo_tgeo(temp)
+}
+
+// TemporalIntersects is the operator temporalIntersects of Geo, MEOS tintersects_geo_tgeo.
+func (x *Geo) TemporalIntersects(temp *Temporal) (*Temporal, error) {
+	return x.op_tintersects_geo_tgeo(temp)
+}
+
+// TemporalNotEqual is the operator temporalNotEqual of Geo, MEOS tne_geo_tgeo.
+func (x *Geo) TemporalNotEqual(temp *Temporal) (*Temporal, error) {
 	return x.op_tne_geo_tgeo(temp)
 }
 

@@ -778,6 +778,28 @@ func (x *TJsonb) ANotEqual(other any) (int, error) {
 	return 0, fmt.Errorf("ANotEqual of TJsonb takes no %T", other)
 }
 
+// AlwaysEqual is the operator alwaysEqual of TJsonb: it calls the MEOS function whose second operand has the type of other.
+func (x *TJsonb) AlwaysEqual(other any) (int, error) {
+	switch v := other.(type) {
+	case *Jsonb:
+		return x.op_always_eq_tjsonb_jsonb(v)
+	case *Temporal:
+		return x.op_always_eq_tjsonb_tjsonb(v)
+	}
+	return 0, fmt.Errorf("AlwaysEqual of TJsonb takes no %T", other)
+}
+
+// AlwaysNotEqual is the operator alwaysNotEqual of TJsonb: it calls the MEOS function whose second operand has the type of other.
+func (x *TJsonb) AlwaysNotEqual(other any) (int, error) {
+	switch v := other.(type) {
+	case *Jsonb:
+		return x.op_always_ne_tjsonb_jsonb(v)
+	case *Temporal:
+		return x.op_always_ne_tjsonb_tjsonb(v)
+	}
+	return 0, fmt.Errorf("AlwaysNotEqual of TJsonb takes no %T", other)
+}
+
 // op_ever_eq_tjsonb_jsonb is MEOS ever_eq_tjsonb_jsonb.
 func (x *TJsonb) op_ever_eq_tjsonb_jsonb(jb *Jsonb) (int, error) {
 	defer runtime.KeepAlive(x)
@@ -842,6 +864,28 @@ func (x *TJsonb) ENotEqual(other any) (int, error) {
 		return x.op_ever_ne_tjsonb_tjsonb(v)
 	}
 	return 0, fmt.Errorf("ENotEqual of TJsonb takes no %T", other)
+}
+
+// EverEqual is the operator everEqual of TJsonb: it calls the MEOS function whose second operand has the type of other.
+func (x *TJsonb) EverEqual(other any) (int, error) {
+	switch v := other.(type) {
+	case *Jsonb:
+		return x.op_ever_eq_tjsonb_jsonb(v)
+	case *Temporal:
+		return x.op_ever_eq_tjsonb_tjsonb(v)
+	}
+	return 0, fmt.Errorf("EverEqual of TJsonb takes no %T", other)
+}
+
+// EverNotEqual is the operator everNotEqual of TJsonb: it calls the MEOS function whose second operand has the type of other.
+func (x *TJsonb) EverNotEqual(other any) (int, error) {
+	switch v := other.(type) {
+	case *Jsonb:
+		return x.op_ever_ne_tjsonb_jsonb(v)
+	case *Temporal:
+		return x.op_ever_ne_tjsonb_tjsonb(v)
+	}
+	return 0, fmt.Errorf("EverNotEqual of TJsonb takes no %T", other)
 }
 
 // op_concat_tjsonb_jsonb is MEOS concat_tjsonb_jsonb.
@@ -919,6 +963,28 @@ func (x *TJsonb) TNotEqual(other any) (*Temporal, error) {
 		return x.op_tne_temporal_temporal(v)
 	}
 	return nil, fmt.Errorf("TNotEqual of TJsonb takes no %T", other)
+}
+
+// TemporalEqual is the operator temporalEqual of TJsonb: it calls the MEOS function whose second operand has the type of other.
+func (x *TJsonb) TemporalEqual(other any) (*Temporal, error) {
+	switch v := other.(type) {
+	case *Jsonb:
+		return x.op_teq_tjsonb_jsonb(v)
+	case *Temporal:
+		return x.op_teq_temporal_temporal(v)
+	}
+	return nil, fmt.Errorf("TemporalEqual of TJsonb takes no %T", other)
+}
+
+// TemporalNotEqual is the operator temporalNotEqual of TJsonb: it calls the MEOS function whose second operand has the type of other.
+func (x *TJsonb) TemporalNotEqual(other any) (*Temporal, error) {
+	switch v := other.(type) {
+	case *Jsonb:
+		return x.op_tne_tjsonb_jsonb(v)
+	case *Temporal:
+		return x.op_tne_temporal_temporal(v)
+	}
+	return nil, fmt.Errorf("TemporalNotEqual of TJsonb takes no %T", other)
 }
 
 // op_contained_tjsonb_jsonb is MEOS contained_tjsonb_jsonb.

@@ -413,6 +413,16 @@ func (x *NPoint) ANotEqual(temp *Temporal) (int, error) {
 	return x.op_always_ne_npoint_tnpoint(temp)
 }
 
+// AlwaysEqual is the operator alwaysEqual of NPoint, MEOS always_eq_npoint_tnpoint.
+func (x *NPoint) AlwaysEqual(temp *Temporal) (int, error) {
+	return x.op_always_eq_npoint_tnpoint(temp)
+}
+
+// AlwaysNotEqual is the operator alwaysNotEqual of NPoint, MEOS always_ne_npoint_tnpoint.
+func (x *NPoint) AlwaysNotEqual(temp *Temporal) (int, error) {
+	return x.op_always_ne_npoint_tnpoint(temp)
+}
+
 // op_contained_npoint_set is MEOS contained_npoint_set.
 func (x *NPoint) op_contained_npoint_set(s *Set) (bool, error) {
 	defer runtime.KeepAlive(x)
@@ -474,6 +484,16 @@ func (x *NPoint) op_ever_ne_npoint_tnpoint(temp *Temporal) (int, error) {
 
 // ENotEqual is the operator eNotEqual of NPoint, MEOS ever_ne_npoint_tnpoint.
 func (x *NPoint) ENotEqual(temp *Temporal) (int, error) {
+	return x.op_ever_ne_npoint_tnpoint(temp)
+}
+
+// EverEqual is the operator everEqual of NPoint, MEOS ever_eq_npoint_tnpoint.
+func (x *NPoint) EverEqual(temp *Temporal) (int, error) {
+	return x.op_ever_eq_npoint_tnpoint(temp)
+}
+
+// EverNotEqual is the operator everNotEqual of NPoint, MEOS ever_ne_npoint_tnpoint.
+func (x *NPoint) EverNotEqual(temp *Temporal) (int, error) {
 	return x.op_ever_ne_npoint_tnpoint(temp)
 }
 

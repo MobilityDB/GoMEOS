@@ -532,6 +532,46 @@ func (x *CBuffer) ATouches(temp *Temporal) (int, error) {
 	return x.op_atouches_cbuffer_tcbuffer(temp)
 }
 
+// AlwaysContains is the operator alwaysContains of CBuffer, MEOS acontains_cbuffer_tcbuffer.
+func (x *CBuffer) AlwaysContains(temp *Temporal) (int, error) {
+	return x.op_acontains_cbuffer_tcbuffer(temp)
+}
+
+// AlwaysCovers is the operator alwaysCovers of CBuffer, MEOS acovers_cbuffer_tcbuffer.
+func (x *CBuffer) AlwaysCovers(temp *Temporal) (int, error) {
+	return x.op_acovers_cbuffer_tcbuffer(temp)
+}
+
+// AlwaysDisjoint is the operator alwaysDisjoint of CBuffer, MEOS adisjoint_cbuffer_tcbuffer.
+func (x *CBuffer) AlwaysDisjoint(temp *Temporal) (int, error) {
+	return x.op_adisjoint_cbuffer_tcbuffer(temp)
+}
+
+// AlwaysDwithin is the operator alwaysDwithin of CBuffer, MEOS adwithin_cbuffer_tcbuffer.
+func (x *CBuffer) AlwaysDwithin(temp *Temporal, dist float64) (int, error) {
+	return x.op_adwithin_cbuffer_tcbuffer(temp, dist)
+}
+
+// AlwaysEqual is the operator alwaysEqual of CBuffer, MEOS always_eq_cbuffer_tcbuffer.
+func (x *CBuffer) AlwaysEqual(temp *Temporal) (int, error) {
+	return x.op_always_eq_cbuffer_tcbuffer(temp)
+}
+
+// AlwaysIntersects is the operator alwaysIntersects of CBuffer, MEOS aintersects_cbuffer_tcbuffer.
+func (x *CBuffer) AlwaysIntersects(temp *Temporal) (int, error) {
+	return x.op_aintersects_cbuffer_tcbuffer(temp)
+}
+
+// AlwaysNotEqual is the operator alwaysNotEqual of CBuffer, MEOS always_ne_cbuffer_tcbuffer.
+func (x *CBuffer) AlwaysNotEqual(temp *Temporal) (int, error) {
+	return x.op_always_ne_cbuffer_tcbuffer(temp)
+}
+
+// AlwaysTouches is the operator alwaysTouches of CBuffer, MEOS atouches_cbuffer_tcbuffer.
+func (x *CBuffer) AlwaysTouches(temp *Temporal) (int, error) {
+	return x.op_atouches_cbuffer_tcbuffer(temp)
+}
+
 // op_contained_cbuffer_set is MEOS contained_cbuffer_set.
 func (x *CBuffer) op_contained_cbuffer_set(s *Set) (bool, error) {
 	defer runtime.KeepAlive(x)
@@ -786,6 +826,46 @@ func (x *CBuffer) ETouches(temp *Temporal) (int, error) {
 	return x.op_etouches_cbuffer_tcbuffer(temp)
 }
 
+// EverContains is the operator everContains of CBuffer, MEOS econtains_cbuffer_tcbuffer.
+func (x *CBuffer) EverContains(temp *Temporal) (int, error) {
+	return x.op_econtains_cbuffer_tcbuffer(temp)
+}
+
+// EverCovers is the operator everCovers of CBuffer, MEOS ecovers_cbuffer_tcbuffer.
+func (x *CBuffer) EverCovers(temp *Temporal) (int, error) {
+	return x.op_ecovers_cbuffer_tcbuffer(temp)
+}
+
+// EverDisjoint is the operator everDisjoint of CBuffer, MEOS edisjoint_cbuffer_tcbuffer.
+func (x *CBuffer) EverDisjoint(temp *Temporal) (int, error) {
+	return x.op_edisjoint_cbuffer_tcbuffer(temp)
+}
+
+// EverDwithin is the operator everDwithin of CBuffer, MEOS edwithin_cbuffer_tcbuffer.
+func (x *CBuffer) EverDwithin(temp *Temporal, dist float64) (int, error) {
+	return x.op_edwithin_cbuffer_tcbuffer(temp, dist)
+}
+
+// EverEqual is the operator everEqual of CBuffer, MEOS ever_eq_cbuffer_tcbuffer.
+func (x *CBuffer) EverEqual(temp *Temporal) (int, error) {
+	return x.op_ever_eq_cbuffer_tcbuffer(temp)
+}
+
+// EverIntersects is the operator everIntersects of CBuffer, MEOS eintersects_cbuffer_tcbuffer.
+func (x *CBuffer) EverIntersects(temp *Temporal) (int, error) {
+	return x.op_eintersects_cbuffer_tcbuffer(temp)
+}
+
+// EverNotEqual is the operator everNotEqual of CBuffer, MEOS ever_ne_cbuffer_tcbuffer.
+func (x *CBuffer) EverNotEqual(temp *Temporal) (int, error) {
+	return x.op_ever_ne_cbuffer_tcbuffer(temp)
+}
+
+// EverTouches is the operator everTouches of CBuffer, MEOS etouches_cbuffer_tcbuffer.
+func (x *CBuffer) EverTouches(temp *Temporal) (int, error) {
+	return x.op_etouches_cbuffer_tcbuffer(temp)
+}
+
 // op_intersection_cbuffer_set is MEOS intersection_cbuffer_set.
 func (x *CBuffer) op_intersection_cbuffer_set(s *Set) (*Set, error) {
 	defer runtime.KeepAlive(x)
@@ -975,6 +1055,46 @@ func (x *CBuffer) op_ttouches_cbuffer_tcbuffer(temp *Temporal) (*Temporal, error
 
 // TTouches is the operator tTouches of CBuffer, MEOS ttouches_cbuffer_tcbuffer.
 func (x *CBuffer) TTouches(temp *Temporal) (*Temporal, error) {
+	return x.op_ttouches_cbuffer_tcbuffer(temp)
+}
+
+// TemporalContains is the operator temporalContains of CBuffer, MEOS tcontains_cbuffer_tcbuffer.
+func (x *CBuffer) TemporalContains(temp *Temporal) (*Temporal, error) {
+	return x.op_tcontains_cbuffer_tcbuffer(temp)
+}
+
+// TemporalCovers is the operator temporalCovers of CBuffer, MEOS tcovers_cbuffer_tcbuffer.
+func (x *CBuffer) TemporalCovers(temp *Temporal) (*Temporal, error) {
+	return x.op_tcovers_cbuffer_tcbuffer(temp)
+}
+
+// TemporalDisjoint is the operator temporalDisjoint of CBuffer, MEOS tdisjoint_cbuffer_tcbuffer.
+func (x *CBuffer) TemporalDisjoint(temp *Temporal) (*Temporal, error) {
+	return x.op_tdisjoint_cbuffer_tcbuffer(temp)
+}
+
+// TemporalDwithin is the operator temporalDwithin of CBuffer, MEOS tdwithin_cbuffer_tcbuffer.
+func (x *CBuffer) TemporalDwithin(temp *Temporal, dist float64) (*Temporal, error) {
+	return x.op_tdwithin_cbuffer_tcbuffer(temp, dist)
+}
+
+// TemporalEqual is the operator temporalEqual of CBuffer, MEOS teq_cbuffer_tcbuffer.
+func (x *CBuffer) TemporalEqual(temp *Temporal) (*Temporal, error) {
+	return x.op_teq_cbuffer_tcbuffer(temp)
+}
+
+// TemporalIntersects is the operator temporalIntersects of CBuffer, MEOS tintersects_cbuffer_tcbuffer.
+func (x *CBuffer) TemporalIntersects(temp *Temporal) (*Temporal, error) {
+	return x.op_tintersects_cbuffer_tcbuffer(temp)
+}
+
+// TemporalNotEqual is the operator temporalNotEqual of CBuffer, MEOS tne_cbuffer_tcbuffer.
+func (x *CBuffer) TemporalNotEqual(temp *Temporal) (*Temporal, error) {
+	return x.op_tne_cbuffer_tcbuffer(temp)
+}
+
+// TemporalTouches is the operator temporalTouches of CBuffer, MEOS ttouches_cbuffer_tcbuffer.
+func (x *CBuffer) TemporalTouches(temp *Temporal) (*Temporal, error) {
 	return x.op_ttouches_cbuffer_tcbuffer(temp)
 }
 

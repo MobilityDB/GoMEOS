@@ -226,6 +226,39 @@ func (x *TGeometry) ATouches(other any) (int, error) {
 	return 0, fmt.Errorf("ATouches of TGeometry takes no %T", other)
 }
 
+// AlwaysContains is the operator alwaysContains of TGeometry: it calls the MEOS function whose second operand has the type of other.
+func (x *TGeometry) AlwaysContains(other any) (int, error) {
+	switch v := other.(type) {
+	case *Geo:
+		return x.op_acontains_tgeo_geo(v)
+	case *Temporal:
+		return x.op_acontains_tgeo_tgeo(v)
+	}
+	return 0, fmt.Errorf("AlwaysContains of TGeometry takes no %T", other)
+}
+
+// AlwaysCovers is the operator alwaysCovers of TGeometry: it calls the MEOS function whose second operand has the type of other.
+func (x *TGeometry) AlwaysCovers(other any) (int, error) {
+	switch v := other.(type) {
+	case *Geo:
+		return x.op_acovers_tgeo_geo(v)
+	case *Temporal:
+		return x.op_acovers_tgeo_tgeo(v)
+	}
+	return 0, fmt.Errorf("AlwaysCovers of TGeometry takes no %T", other)
+}
+
+// AlwaysTouches is the operator alwaysTouches of TGeometry: it calls the MEOS function whose second operand has the type of other.
+func (x *TGeometry) AlwaysTouches(other any) (int, error) {
+	switch v := other.(type) {
+	case *Geo:
+		return x.op_atouches_tgeo_geo(v)
+	case *Temporal:
+		return x.op_atouches_tgeo_tgeo(v)
+	}
+	return 0, fmt.Errorf("AlwaysTouches of TGeometry takes no %T", other)
+}
+
 // op_econtains_tgeo_geo is MEOS econtains_tgeo_geo.
 func (x *TGeometry) op_econtains_tgeo_geo(gs *Geo) (int, error) {
 	defer runtime.KeepAlive(x)
@@ -325,6 +358,39 @@ func (x *TGeometry) ETouches(other any) (int, error) {
 	return 0, fmt.Errorf("ETouches of TGeometry takes no %T", other)
 }
 
+// EverContains is the operator everContains of TGeometry: it calls the MEOS function whose second operand has the type of other.
+func (x *TGeometry) EverContains(other any) (int, error) {
+	switch v := other.(type) {
+	case *Geo:
+		return x.op_econtains_tgeo_geo(v)
+	case *Temporal:
+		return x.op_econtains_tgeo_tgeo(v)
+	}
+	return 0, fmt.Errorf("EverContains of TGeometry takes no %T", other)
+}
+
+// EverCovers is the operator everCovers of TGeometry: it calls the MEOS function whose second operand has the type of other.
+func (x *TGeometry) EverCovers(other any) (int, error) {
+	switch v := other.(type) {
+	case *Geo:
+		return x.op_ecovers_tgeo_geo(v)
+	case *Temporal:
+		return x.op_ecovers_tgeo_tgeo(v)
+	}
+	return 0, fmt.Errorf("EverCovers of TGeometry takes no %T", other)
+}
+
+// EverTouches is the operator everTouches of TGeometry: it calls the MEOS function whose second operand has the type of other.
+func (x *TGeometry) EverTouches(other any) (int, error) {
+	switch v := other.(type) {
+	case *Geo:
+		return x.op_etouches_tgeo_geo(v)
+	case *Temporal:
+		return x.op_etouches_tgeo_tgeo(v)
+	}
+	return 0, fmt.Errorf("EverTouches of TGeometry takes no %T", other)
+}
+
 // op_tcontains_tgeo_geo is MEOS tcontains_tgeo_geo.
 func (x *TGeometry) op_tcontains_tgeo_geo(gs *Geo) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
@@ -411,6 +477,39 @@ func (x *TGeometry) TTouches(other any) (*Temporal, error) {
 		return x.op_ttouches_tgeo_tgeo(v)
 	}
 	return nil, fmt.Errorf("TTouches of TGeometry takes no %T", other)
+}
+
+// TemporalContains is the operator temporalContains of TGeometry: it calls the MEOS function whose second operand has the type of other.
+func (x *TGeometry) TemporalContains(other any) (*Temporal, error) {
+	switch v := other.(type) {
+	case *Geo:
+		return x.op_tcontains_tgeo_geo(v)
+	case *Temporal:
+		return x.op_tcontains_tgeo_tgeo(v)
+	}
+	return nil, fmt.Errorf("TemporalContains of TGeometry takes no %T", other)
+}
+
+// TemporalCovers is the operator temporalCovers of TGeometry: it calls the MEOS function whose second operand has the type of other.
+func (x *TGeometry) TemporalCovers(other any) (*Temporal, error) {
+	switch v := other.(type) {
+	case *Geo:
+		return x.op_tcovers_tgeo_geo(v)
+	case *Temporal:
+		return x.op_tcovers_tgeo_tgeo(v)
+	}
+	return nil, fmt.Errorf("TemporalCovers of TGeometry takes no %T", other)
+}
+
+// TemporalTouches is the operator temporalTouches of TGeometry: it calls the MEOS function whose second operand has the type of other.
+func (x *TGeometry) TemporalTouches(other any) (*Temporal, error) {
+	switch v := other.(type) {
+	case *Geo:
+		return x.op_ttouches_tgeo_geo(v)
+	case *Temporal:
+		return x.op_ttouches_tgeo_tgeo(v)
+	}
+	return nil, fmt.Errorf("TemporalTouches of TGeometry takes no %T", other)
 }
 
 // TGeometryTCount is the aggregate tCount: MEOS temporal_tcount_transfn over the values, then temporal_tagg_finalfn.
