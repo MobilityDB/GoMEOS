@@ -265,10 +265,10 @@ func PoseFromGeopose(json string) (_r0 *Pose, _err error) {
 }
 
 // PoseAsGeopose wraps MEOS C function pose_as_geopose.
-func PoseAsGeopose(pose *Pose, conformance int, precision int) (_r0 string, _err error) {
+func PoseAsGeopose(pose *Pose, conformance int, maxdd int) (_r0 string, _err error) {
 	var _size C.size_t
 	C.meos_errno_reset()
-	_cret := C.pose_as_geopose(pose._inner, C.int(conformance), C.int(precision), &_size)
+	_cret := C.pose_as_geopose(pose._inner, C.int(conformance), C.int(maxdd), &_size)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -289,10 +289,10 @@ func TposeFromGeopose(json string) (_r0 *Temporal, _err error) {
 }
 
 // TposeAsGeopose wraps MEOS C function tpose_as_geopose.
-func TposeAsGeopose(temp *Temporal, conformance int, precision int) (_r0 string, _err error) {
+func TposeAsGeopose(temp *Temporal, conformance int, maxdd int) (_r0 string, _err error) {
 	var _size C.size_t
 	C.meos_errno_reset()
-	_cret := C.tpose_as_geopose(temp._inner, C.int(conformance), C.int(precision), &_size)
+	_cret := C.tpose_as_geopose(temp._inner, C.int(conformance), C.int(maxdd), &_size)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -301,10 +301,10 @@ func TposeAsGeopose(temp *Temporal, conformance int, precision int) (_r0 string,
 }
 
 // TposeAsGeoposeStreamHeader wraps MEOS C function tpose_as_geopose_stream_header.
-func TposeAsGeoposeStreamHeader(temp *Temporal, precision int) (_r0 string, _err error) {
+func TposeAsGeoposeStreamHeader(temp *Temporal, maxdd int) (_r0 string, _err error) {
 	var _size C.size_t
 	C.meos_errno_reset()
-	_cret := C.tpose_as_geopose_stream_header(temp._inner, C.int(precision), &_size)
+	_cret := C.tpose_as_geopose_stream_header(temp._inner, C.int(maxdd), &_size)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -313,10 +313,10 @@ func TposeAsGeoposeStreamHeader(temp *Temporal, precision int) (_r0 string, _err
 }
 
 // TposeAsGeoposeStreamElement wraps MEOS C function tpose_as_geopose_stream_element.
-func TposeAsGeoposeStreamElement(temp *Temporal, inst *TInstant, precision int) (_r0 string, _err error) {
+func TposeAsGeoposeStreamElement(temp *Temporal, inst *TInstant, maxdd int) (_r0 string, _err error) {
 	var _size C.size_t
 	C.meos_errno_reset()
-	_cret := C.tpose_as_geopose_stream_element(temp._inner, inst._inner, C.int(precision), &_size)
+	_cret := C.tpose_as_geopose_stream_element(temp._inner, inst._inner, C.int(maxdd), &_size)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -325,10 +325,10 @@ func TposeAsGeoposeStreamElement(temp *Temporal, inst *TInstant, precision int) 
 }
 
 // TposeAsGeoposeStream wraps MEOS C function tpose_as_geopose_stream.
-func TposeAsGeoposeStream(temp *Temporal, precision int) (_r0 string, _err error) {
+func TposeAsGeoposeStream(temp *Temporal, maxdd int) (_r0 string, _err error) {
 	var _size C.size_t
 	C.meos_errno_reset()
-	_cret := C.tpose_as_geopose_stream(temp._inner, C.int(precision), &_size)
+	_cret := C.tpose_as_geopose_stream(temp._inner, C.int(maxdd), &_size)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2148,10 +2148,10 @@ func TposechainFromGeopose(json string) (_r0 *Temporal, _err error) {
 }
 
 // TposechainAsGeopose wraps MEOS C function tposechain_as_geopose.
-func TposechainAsGeopose(temp *Temporal, precision int) (_r0 string, _err error) {
+func TposechainAsGeopose(temp *Temporal, maxdd int) (_r0 string, _err error) {
 	var _size C.size_t
 	C.meos_errno_reset()
-	_cret := C.tposechain_as_geopose(temp._inner, C.int(precision), &_size)
+	_cret := C.tposechain_as_geopose(temp._inner, C.int(maxdd), &_size)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2160,10 +2160,10 @@ func TposechainAsGeopose(temp *Temporal, precision int) (_r0 string, _err error)
 }
 
 // TposechainarrAsGeopose wraps MEOS C function tposechainarr_as_geopose.
-func TposechainarrAsGeopose(temparr unsafe.Pointer, count int, precision int) (_r0 string, _err error) {
+func TposechainarrAsGeopose(temparr unsafe.Pointer, count int, maxdd int) (_r0 string, _err error) {
 	var _size C.size_t
 	C.meos_errno_reset()
-	_cret := C.tposechainarr_as_geopose((**C.Temporal)(unsafe.Pointer(temparr)), C.int(count), C.int(precision), &_size)
+	_cret := C.tposechainarr_as_geopose((**C.Temporal)(unsafe.Pointer(temparr)), C.int(count), C.int(maxdd), &_size)
 	if _err = meosError(); _err != nil {
 		return
 	}

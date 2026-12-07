@@ -201,8 +201,8 @@ func (x Quadbin) GetResolution() (uint32, error) {
 }
 
 // CellToParent is MEOS quadbin_cell_to_parent.
-func (x Quadbin) CellToParent(parent_resolution uint32) (Quadbin, error) {
-	_r0, _err := functions.QuadbinCellToParent(functions.Quadbin(x), parent_resolution)
+func (x Quadbin) CellToParent(resolution uint32) (Quadbin, error) {
+	_r0, _err := functions.QuadbinCellToParent(functions.Quadbin(x), resolution)
 	if _err != nil {
 		return 0, _err
 	}
@@ -210,9 +210,9 @@ func (x Quadbin) CellToParent(parent_resolution uint32) (Quadbin, error) {
 }
 
 // CellToChildren is MEOS quadbin_cell_to_children.
-func (x Quadbin) CellToChildren(children_resolution uint32) ([]uint64, error) {
+func (x Quadbin) CellToChildren(resolution uint32) ([]uint64, error) {
 	var _count int32
-	_r0, _err := functions.QuadbinCellToChildren(functions.Quadbin(x), children_resolution, unsafe.Pointer(&_count))
+	_r0, _err := functions.QuadbinCellToChildren(functions.Quadbin(x), resolution, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
@@ -341,8 +341,8 @@ func (x Quadbin) GridDisk(k int) (*Set, error) {
 }
 
 // CellToChildrenSet is MEOS quadbin_cell_to_children_set.
-func (x Quadbin) CellToChildrenSet(children_resolution int) (*Set, error) {
-	_r0, _err := functions.QuadbinCellToChildrenSet(functions.Quadbin(x), children_resolution)
+func (x Quadbin) CellToChildrenSet(resolution int) (*Set, error) {
+	_r0, _err := functions.QuadbinCellToChildrenSet(functions.Quadbin(x), resolution)
 	if _err != nil {
 		return nil, _err
 	}

@@ -232,9 +232,9 @@ func (x *TH3Index) CellToCenterChildNext() (*Temporal, error) {
 }
 
 // CellToChildPos is MEOS th3index_cell_to_child_pos.
-func (x *TH3Index) CellToChildPos(parent_res int32) (*Temporal, error) {
+func (x *TH3Index) CellToChildPos(resolution int32) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
-	_r0, _err := functions.Th3indexCellToChildPos(functions.TemporalFromPointer(x.Pointer()), parent_res)
+	_r0, _err := functions.Th3indexCellToChildPos(functions.TemporalFromPointer(x.Pointer()), resolution)
 	if _err != nil {
 		return nil, _err
 	}
@@ -242,10 +242,10 @@ func (x *TH3Index) CellToChildPos(parent_res int32) (*Temporal, error) {
 }
 
 // ChildPosToCell is MEOS th3index_child_pos_to_cell.
-func (x *TH3Index) ChildPosToCell(parent *Temporal, child_res int32) (*Temporal, error) {
+func (x *TH3Index) ChildPosToCell(parent *Temporal, resolution int32) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(parent)
-	_r0, _err := functions.Th3indexChildPosToCell(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(parent.Pointer()), child_res)
+	_r0, _err := functions.Th3indexChildPosToCell(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(parent.Pointer()), resolution)
 	if _err != nil {
 		return nil, _err
 	}

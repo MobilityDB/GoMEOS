@@ -163,8 +163,8 @@ func (x H3Index) GetResolution() (uint32, error) {
 }
 
 // CellToParent is MEOS h3index_cell_to_parent.
-func (x H3Index) CellToParent(parent_resolution uint32) (H3Index, error) {
-	_r0, _err := functions.H3indexCellToParent(functions.H3Index(x), parent_resolution)
+func (x H3Index) CellToParent(resolution uint32) (H3Index, error) {
+	_r0, _err := functions.H3indexCellToParent(functions.H3Index(x), resolution)
 	if _err != nil {
 		return 0, _err
 	}

@@ -325,9 +325,9 @@ func QuadbinGetResolution(cell Quadbin) (_r0 uint32, _err error) {
 }
 
 // QuadbinCellToParent wraps MEOS C function quadbin_cell_to_parent.
-func QuadbinCellToParent(cell Quadbin, parent_resolution uint32) (_r0 Quadbin, _err error) {
+func QuadbinCellToParent(cell Quadbin, resolution uint32) (_r0 Quadbin, _err error) {
 	C.meos_errno_reset()
-	_cret := C.quadbin_cell_to_parent(C.Quadbin(cell), C.uint32_t(parent_resolution))
+	_cret := C.quadbin_cell_to_parent(C.Quadbin(cell), C.uint32_t(resolution))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -335,9 +335,9 @@ func QuadbinCellToParent(cell Quadbin, parent_resolution uint32) (_r0 Quadbin, _
 }
 
 // QuadbinCellToChildren wraps MEOS C function quadbin_cell_to_children.
-func QuadbinCellToChildren(cell Quadbin, children_resolution uint32, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
+func QuadbinCellToChildren(cell Quadbin, resolution uint32, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
-	_cret := C.quadbin_cell_to_children(C.Quadbin(cell), C.uint32_t(children_resolution), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.quadbin_cell_to_children(C.Quadbin(cell), C.uint32_t(resolution), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -553,9 +553,9 @@ func QuadbinsetGridDisk(cells *Set, k int) (_r0 *Set, _err error) {
 }
 
 // QuadbinCellToChildrenSet wraps MEOS C function quadbin_cell_to_children_set.
-func QuadbinCellToChildrenSet(origin Quadbin, children_resolution int) (_r0 *Set, _err error) {
+func QuadbinCellToChildrenSet(origin Quadbin, resolution int) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
-	_cret := C.quadbin_cell_to_children_set(C.Quadbin(origin), C.int(children_resolution))
+	_cret := C.quadbin_cell_to_children_set(C.Quadbin(origin), C.int(resolution))
 	if _err = meosError(); _err != nil {
 		return
 	}

@@ -271,9 +271,9 @@ func H3GridDisk(origin H3Index, k int) (_r0 *Set, _err error) {
 }
 
 // H3CellToChildren wraps MEOS C function h3_cell_to_children.
-func H3CellToChildren(origin H3Index, childRes int) (_r0 *Set, _err error) {
+func H3CellToChildren(origin H3Index, resolution int) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
-	_cret := C.h3_cell_to_children(C.H3Index(origin), C.int(childRes))
+	_cret := C.h3_cell_to_children(C.H3Index(origin), C.int(resolution))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -291,9 +291,9 @@ func H3CompactCells(cells *Set) (_r0 *Set, _err error) {
 }
 
 // H3UncompactCells wraps MEOS C function h3_uncompact_cells.
-func H3UncompactCells(cells *Set, res int) (_r0 *Set, _err error) {
+func H3UncompactCells(cells *Set, resolution int) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
-	_cret := C.h3_uncompact_cells(cells._inner, C.int(res))
+	_cret := C.h3_uncompact_cells(cells._inner, C.int(resolution))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -405,9 +405,9 @@ func H3indexGetResolution(cell H3Index) (_r0 uint32, _err error) {
 }
 
 // H3indexCellToParent wraps MEOS C function h3index_cell_to_parent.
-func H3indexCellToParent(cell H3Index, parent_resolution uint32) (_r0 H3Index, _err error) {
+func H3indexCellToParent(cell H3Index, resolution uint32) (_r0 H3Index, _err error) {
 	C.meos_errno_reset()
-	_cret := C.h3index_cell_to_parent(C.H3Index(cell), C.uint32_t(parent_resolution))
+	_cret := C.h3index_cell_to_parent(C.H3Index(cell), C.uint32_t(resolution))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -927,9 +927,9 @@ func Th3indexCellToCenterChildNext(temp *Temporal) (_r0 *Temporal, _err error) {
 }
 
 // Th3indexCellToChildPos wraps MEOS C function th3index_cell_to_child_pos.
-func Th3indexCellToChildPos(temp *Temporal, parent_res int32) (_r0 *Temporal, _err error) {
+func Th3indexCellToChildPos(temp *Temporal, resolution int32) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
-	_cret := C.th3index_cell_to_child_pos(temp._inner, C.int32_t(parent_res))
+	_cret := C.th3index_cell_to_child_pos(temp._inner, C.int32_t(resolution))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -937,9 +937,9 @@ func Th3indexCellToChildPos(temp *Temporal, parent_res int32) (_r0 *Temporal, _e
 }
 
 // Th3indexChildPosToCell wraps MEOS C function th3index_child_pos_to_cell.
-func Th3indexChildPosToCell(child_pos *Temporal, parent *Temporal, child_res int32) (_r0 *Temporal, _err error) {
+func Th3indexChildPosToCell(child_pos *Temporal, parent *Temporal, resolution int32) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
-	_cret := C.th3index_child_pos_to_cell(child_pos._inner, parent._inner, C.int32_t(child_res))
+	_cret := C.th3index_child_pos_to_cell(child_pos._inner, parent._inner, C.int32_t(resolution))
 	if _err = meosError(); _err != nil {
 		return
 	}

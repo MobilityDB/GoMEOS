@@ -39,9 +39,9 @@ func TPoseChainFromGeoPose(json string) (*Temporal, error) {
 }
 
 // AsGeoPose is MEOS tposechain_as_geopose.
-func (x *TPoseChain) AsGeoPose(precision int) (string, error) {
+func (x *TPoseChain) AsGeoPose(maxdd int) (string, error) {
 	defer runtime.KeepAlive(x)
-	_r0, _err := functions.TposechainAsGeopose(functions.TemporalFromPointer(x.Pointer()), precision)
+	_r0, _err := functions.TposechainAsGeopose(functions.TemporalFromPointer(x.Pointer()), maxdd)
 	if _err != nil {
 		return "", _err
 	}

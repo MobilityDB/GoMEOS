@@ -329,9 +329,9 @@ func S2cellGetFace(cell S2CellId) (_r0 uint32, _err error) {
 }
 
 // S2cellCellToParent wraps MEOS C function s2cell_cell_to_parent.
-func S2cellCellToParent(cell S2CellId, level uint32) (_r0 S2CellId, _err error) {
+func S2cellCellToParent(cell S2CellId, resolution uint32) (_r0 S2CellId, _err error) {
 	C.meos_errno_reset()
-	_cret := C.s2cell_cell_to_parent(C.S2CellId(cell), C.uint32_t(level))
+	_cret := C.s2cell_cell_to_parent(C.S2CellId(cell), C.uint32_t(resolution))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -339,9 +339,9 @@ func S2cellCellToParent(cell S2CellId, level uint32) (_r0 S2CellId, _err error) 
 }
 
 // S2cellCellToChild wraps MEOS C function s2cell_cell_to_child.
-func S2cellCellToChild(cell S2CellId, level uint32, position uint32) (_r0 S2CellId, _err error) {
+func S2cellCellToChild(cell S2CellId, resolution uint32, position uint32) (_r0 S2CellId, _err error) {
 	C.meos_errno_reset()
-	_cret := C.s2cell_cell_to_child(C.S2CellId(cell), C.uint32_t(level), C.uint32_t(position))
+	_cret := C.s2cell_cell_to_child(C.S2CellId(cell), C.uint32_t(resolution), C.uint32_t(position))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -349,9 +349,9 @@ func S2cellCellToChild(cell S2CellId, level uint32, position uint32) (_r0 S2Cell
 }
 
 // S2cellCellToChildren wraps MEOS C function s2cell_cell_to_children.
-func S2cellCellToChildren(cell S2CellId, level uint32, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
+func S2cellCellToChildren(cell S2CellId, resolution uint32, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
-	_cret := C.s2cell_cell_to_children(C.S2CellId(cell), C.uint32_t(level), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.s2cell_cell_to_children(C.S2CellId(cell), C.uint32_t(resolution), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -409,9 +409,9 @@ func S2cellEdgeNeighbors(cell S2CellId, count unsafe.Pointer) (_r0 unsafe.Pointe
 }
 
 // S2cellPointToCell wraps MEOS C function s2cell_point_to_cell.
-func S2cellPointToCell(longitude float64, latitude float64, level uint32) (_r0 S2CellId, _err error) {
+func S2cellPointToCell(longitude float64, latitude float64, resolution uint32) (_r0 S2CellId, _err error) {
 	C.meos_errno_reset()
-	_cret := C.s2cell_point_to_cell(C.double(longitude), C.double(latitude), C.uint32_t(level))
+	_cret := C.s2cell_point_to_cell(C.double(longitude), C.double(latitude), C.uint32_t(resolution))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -439,9 +439,9 @@ func S2cellEdgeLength(cell S2CellId, edge uint32) (_r0 float64, _err error) {
 }
 
 // GeoToS2cellCell wraps MEOS C function geo_to_s2cell_cell.
-func GeoToS2cellCell(point *Geom, level int32) (_r0 S2CellId, _err error) {
+func GeoToS2cellCell(point *Geom, resolution int32) (_r0 S2CellId, _err error) {
 	C.meos_errno_reset()
-	_cret := C.geo_to_s2cell_cell(point._inner, C.int32_t(level))
+	_cret := C.geo_to_s2cell_cell(point._inner, C.int32_t(resolution))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -449,9 +449,9 @@ func GeoToS2cellCell(point *Geom, level int32) (_r0 S2CellId, _err error) {
 }
 
 // GeoToS2cellSet wraps MEOS C function geo_to_s2cell_set.
-func GeoToS2cellSet(gs *Geom, level int32) (_r0 *Set, _err error) {
+func GeoToS2cellSet(gs *Geom, resolution int32) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
-	_cret := C.geo_to_s2cell_set(gs._inner, C.int32_t(level))
+	_cret := C.geo_to_s2cell_set(gs._inner, C.int32_t(resolution))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -559,9 +559,9 @@ func S2cellEdgeNeighborsSet(cell S2CellId) (_r0 *Set, _err error) {
 }
 
 // S2cellCellToChildrenSet wraps MEOS C function s2cell_cell_to_children_set.
-func S2cellCellToChildrenSet(cell S2CellId, children_level int) (_r0 *Set, _err error) {
+func S2cellCellToChildrenSet(cell S2CellId, resolution int) (_r0 *Set, _err error) {
 	C.meos_errno_reset()
-	_cret := C.s2cell_cell_to_children_set(C.S2CellId(cell), C.int(children_level))
+	_cret := C.s2cell_cell_to_children_set(C.S2CellId(cell), C.int(resolution))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1004,9 +1004,9 @@ func Ts2cellToTgeompoint(temp *Temporal) (_r0 *Temporal, _err error) {
 }
 
 // TgeogpointToTs2cell wraps MEOS C function tgeogpoint_to_ts2cell.
-func TgeogpointToTs2cell(temp *Temporal, level int32, border_inc bool) (_r0 *Temporal, _err error) {
+func TgeogpointToTs2cell(temp *Temporal, resolution int32, border_inc bool) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tgeogpoint_to_ts2cell(temp._inner, C.int32_t(level), C.bool(border_inc))
+	_cret := C.tgeogpoint_to_ts2cell(temp._inner, C.int32_t(resolution), C.bool(border_inc))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1014,9 +1014,9 @@ func TgeogpointToTs2cell(temp *Temporal, level int32, border_inc bool) (_r0 *Tem
 }
 
 // TgeompointToTs2cell wraps MEOS C function tgeompoint_to_ts2cell.
-func TgeompointToTs2cell(temp *Temporal, level int32, border_inc bool) (_r0 *Temporal, _err error) {
+func TgeompointToTs2cell(temp *Temporal, resolution int32, border_inc bool) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tgeompoint_to_ts2cell(temp._inner, C.int32_t(level), C.bool(border_inc))
+	_cret := C.tgeompoint_to_ts2cell(temp._inner, C.int32_t(resolution), C.bool(border_inc))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1024,9 +1024,9 @@ func TgeompointToTs2cell(temp *Temporal, level int32, border_inc bool) (_r0 *Tem
 }
 
 // TgeogpointS2cellSplit wraps MEOS C function tgeogpoint_s2cell_split.
-func TgeogpointS2cellSplit(temp *Temporal, level int32, border_inc bool, cells unsafe.Pointer, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
+func TgeogpointS2cellSplit(temp *Temporal, resolution int32, border_inc bool, cells unsafe.Pointer, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tgeogpoint_s2cell_split(temp._inner, C.int32_t(level), C.bool(border_inc), (**C.S2CellId)(unsafe.Pointer(cells)), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.tgeogpoint_s2cell_split(temp._inner, C.int32_t(resolution), C.bool(border_inc), (**C.S2CellId)(unsafe.Pointer(cells)), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1034,9 +1034,9 @@ func TgeogpointS2cellSplit(temp *Temporal, level int32, border_inc bool, cells u
 }
 
 // TgeompointS2cellSplit wraps MEOS C function tgeompoint_s2cell_split.
-func TgeompointS2cellSplit(temp *Temporal, level int32, border_inc bool, cells unsafe.Pointer, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
+func TgeompointS2cellSplit(temp *Temporal, resolution int32, border_inc bool, cells unsafe.Pointer, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
-	_cret := C.tgeompoint_s2cell_split(temp._inner, C.int32_t(level), C.bool(border_inc), (**C.S2CellId)(unsafe.Pointer(cells)), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.tgeompoint_s2cell_split(temp._inner, C.int32_t(resolution), C.bool(border_inc), (**C.S2CellId)(unsafe.Pointer(cells)), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}

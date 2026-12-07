@@ -447,8 +447,8 @@ func GeometryFromHexWKB(hexwkb string) (*Geometry, error) {
 }
 
 // AsMFJSON is the portable asMFJSON of MEOS geo_as_geojson.
-func (x *Geometry) AsMFJSON(option int, precision int, srs *string) (string, error) {
-	return x.AsGeoJSON(option, precision, srs)
+func (x *Geometry) AsMFJSON(option int, maxdd int, srs *string) (string, error) {
+	return x.AsGeoJSON(option, maxdd, srs)
 }
 
 // GeometryFromMFJSON is the portable fromMFJSON of MEOS geo_from_geojson.

@@ -185,9 +185,9 @@ func GeoAsEWKB(gs *Geom, variant uint8, size unsafe.Pointer) (_r0 unsafe.Pointer
 }
 
 // GeoarrAsEWKT wraps MEOS C function geoarr_as_ewkt.
-func GeoarrAsEWKT(geoarr unsafe.Pointer, count int, precision int) (_r0 unsafe.Pointer, _err error) {
+func GeoarrAsEWKT(geoarr unsafe.Pointer, count int, maxdd int) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
-	_cret := C.geoarr_as_ewkt((**C.GSERIALIZED)(unsafe.Pointer(geoarr)), C.int(count), C.int(precision))
+	_cret := C.geoarr_as_ewkt((**C.GSERIALIZED)(unsafe.Pointer(geoarr)), C.int(count), C.int(maxdd))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -195,9 +195,9 @@ func GeoarrAsEWKT(geoarr unsafe.Pointer, count int, precision int) (_r0 unsafe.P
 }
 
 // GeoarrAsText wraps MEOS C function geoarr_as_text.
-func GeoarrAsText(geoarr unsafe.Pointer, count int, precision int) (_r0 unsafe.Pointer, _err error) {
+func GeoarrAsText(geoarr unsafe.Pointer, count int, maxdd int) (_r0 unsafe.Pointer, _err error) {
 	C.meos_errno_reset()
-	_cret := C.geoarr_as_text((**C.GSERIALIZED)(unsafe.Pointer(geoarr)), C.int(count), C.int(precision))
+	_cret := C.geoarr_as_text((**C.GSERIALIZED)(unsafe.Pointer(geoarr)), C.int(count), C.int(maxdd))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -205,10 +205,10 @@ func GeoarrAsText(geoarr unsafe.Pointer, count int, precision int) (_r0 unsafe.P
 }
 
 // GeoAsEWKT wraps MEOS C function geo_as_ewkt.
-func GeoAsEWKT(gs *Geom, precision int) (_r0 string, _err error) {
+func GeoAsEWKT(gs *Geom, maxdd int) (_r0 string, _err error) {
 	var _size C.size_t
 	C.meos_errno_reset()
-	_cret := C.geo_as_ewkt(gs._inner, C.int(precision), &_size)
+	_cret := C.geo_as_ewkt(gs._inner, C.int(maxdd), &_size)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -217,7 +217,7 @@ func GeoAsEWKT(gs *Geom, precision int) (_r0 string, _err error) {
 }
 
 // GeoAsGeojson wraps MEOS C function geo_as_geojson.
-func GeoAsGeojson(gs *Geom, option int, precision int, srs *string) (_r0 string, _err error) {
+func GeoAsGeojson(gs *Geom, option int, maxdd int, srs *string) (_r0 string, _err error) {
 	var _c_srs *C.char
 	if srs != nil {
 		_c_srs = C.CString(*srs)
@@ -225,7 +225,7 @@ func GeoAsGeojson(gs *Geom, option int, precision int, srs *string) (_r0 string,
 	}
 	var _size C.size_t
 	C.meos_errno_reset()
-	_cret := C.geo_as_geojson(gs._inner, C.int(option), C.int(precision), _c_srs, &_size)
+	_cret := C.geo_as_geojson(gs._inner, C.int(option), C.int(maxdd), _c_srs, &_size)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -258,10 +258,10 @@ func GeoAsHexwkb(gs *Geom, variant uint8) (_r0 string, _err error) {
 }
 
 // GeoAsText wraps MEOS C function geo_as_text.
-func GeoAsText(gs *Geom, precision int) (_r0 string, _err error) {
+func GeoAsText(gs *Geom, maxdd int) (_r0 string, _err error) {
 	var _size C.size_t
 	C.meos_errno_reset()
-	_cret := C.geo_as_text(gs._inner, C.int(precision), &_size)
+	_cret := C.geo_as_text(gs._inner, C.int(maxdd), &_size)
 	if _err = meosError(); _err != nil {
 		return
 	}
