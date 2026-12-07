@@ -21,7 +21,7 @@ This document states the rule every MobilityDB binding follows, as MobilityDB's
    headers or families is kept: a new family reaches `functions/` with the next catalog.
 2. **A binding has two layers.** `functions/` binds every function rule 1 selects, the internal ones
    included. `types/` leaves out the functions of the `meos_internal` group: over `main` it calls
-   3523 distinct flat functions and none of the 470 that `functions/meos_meos_internal*.go` wraps.
+   3523 distinct flat functions and none of the 663 that `functions/meos_meos_internal*.go` wraps.
 3. **A function is declared from its catalog signature.** GoMEOS departs from this part. Each Go
    wrapper is written from the catalog signature, but cgo takes the C prototype it calls through
    from the MEOS headers, which every cgo preamble includes (`functions/cgo.go`). A header is
