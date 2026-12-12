@@ -305,44 +305,50 @@ func (x *PCPoint) String() string {
 }
 
 // op_always_eq_pcpoint_tpcpoint is MEOS always_eq_pcpoint_tpcpoint.
-func (x *PCPoint) op_always_eq_pcpoint_tpcpoint(temp *Temporal) (int, error) {
+func (x *PCPoint) op_always_eq_pcpoint_tpcpoint(temp *Temporal) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.AlwaysEqPcpointTpcpoint(functions.PcpointFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // AEqual is the operator aEqual of PCPoint, MEOS always_eq_pcpoint_tpcpoint.
-func (x *PCPoint) AEqual(temp *Temporal) (int, error) {
+func (x *PCPoint) AEqual(temp *Temporal) (int, bool, error) {
 	return x.op_always_eq_pcpoint_tpcpoint(temp)
 }
 
 // op_always_ne_pcpoint_tpcpoint is MEOS always_ne_pcpoint_tpcpoint.
-func (x *PCPoint) op_always_ne_pcpoint_tpcpoint(temp *Temporal) (int, error) {
+func (x *PCPoint) op_always_ne_pcpoint_tpcpoint(temp *Temporal) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.AlwaysNePcpointTpcpoint(functions.PcpointFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // ANotEqual is the operator aNotEqual of PCPoint, MEOS always_ne_pcpoint_tpcpoint.
-func (x *PCPoint) ANotEqual(temp *Temporal) (int, error) {
+func (x *PCPoint) ANotEqual(temp *Temporal) (int, bool, error) {
 	return x.op_always_ne_pcpoint_tpcpoint(temp)
 }
 
 // AlwaysEqual is the operator alwaysEqual of PCPoint, MEOS always_eq_pcpoint_tpcpoint.
-func (x *PCPoint) AlwaysEqual(temp *Temporal) (int, error) {
+func (x *PCPoint) AlwaysEqual(temp *Temporal) (int, bool, error) {
 	return x.op_always_eq_pcpoint_tpcpoint(temp)
 }
 
 // AlwaysNotEqual is the operator alwaysNotEqual of PCPoint, MEOS always_ne_pcpoint_tpcpoint.
-func (x *PCPoint) AlwaysNotEqual(temp *Temporal) (int, error) {
+func (x *PCPoint) AlwaysNotEqual(temp *Temporal) (int, bool, error) {
 	return x.op_always_ne_pcpoint_tpcpoint(temp)
 }
 
@@ -363,44 +369,50 @@ func (x *PCPoint) Contained(s *Set) (bool, error) {
 }
 
 // op_ever_eq_pcpoint_tpcpoint is MEOS ever_eq_pcpoint_tpcpoint.
-func (x *PCPoint) op_ever_eq_pcpoint_tpcpoint(temp *Temporal) (int, error) {
+func (x *PCPoint) op_ever_eq_pcpoint_tpcpoint(temp *Temporal) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.EverEqPcpointTpcpoint(functions.PcpointFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // EEqual is the operator eEqual of PCPoint, MEOS ever_eq_pcpoint_tpcpoint.
-func (x *PCPoint) EEqual(temp *Temporal) (int, error) {
+func (x *PCPoint) EEqual(temp *Temporal) (int, bool, error) {
 	return x.op_ever_eq_pcpoint_tpcpoint(temp)
 }
 
 // op_ever_ne_pcpoint_tpcpoint is MEOS ever_ne_pcpoint_tpcpoint.
-func (x *PCPoint) op_ever_ne_pcpoint_tpcpoint(temp *Temporal) (int, error) {
+func (x *PCPoint) op_ever_ne_pcpoint_tpcpoint(temp *Temporal) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.EverNePcpointTpcpoint(functions.PcpointFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // ENotEqual is the operator eNotEqual of PCPoint, MEOS ever_ne_pcpoint_tpcpoint.
-func (x *PCPoint) ENotEqual(temp *Temporal) (int, error) {
+func (x *PCPoint) ENotEqual(temp *Temporal) (int, bool, error) {
 	return x.op_ever_ne_pcpoint_tpcpoint(temp)
 }
 
 // EverEqual is the operator everEqual of PCPoint, MEOS ever_eq_pcpoint_tpcpoint.
-func (x *PCPoint) EverEqual(temp *Temporal) (int, error) {
+func (x *PCPoint) EverEqual(temp *Temporal) (int, bool, error) {
 	return x.op_ever_eq_pcpoint_tpcpoint(temp)
 }
 
 // EverNotEqual is the operator everNotEqual of PCPoint, MEOS ever_ne_pcpoint_tpcpoint.
-func (x *PCPoint) EverNotEqual(temp *Temporal) (int, error) {
+func (x *PCPoint) EverNotEqual(temp *Temporal) (int, bool, error) {
 	return x.op_ever_ne_pcpoint_tpcpoint(temp)
 }
 

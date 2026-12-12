@@ -14,10 +14,10 @@ import (
 func ExampleTemporal_EEqual() {
 	seq, _ := types.TBoolFromText("{FALSE@2022-10-01, FALSE@2022-10-02,FALSE@2022-10-03}")
 	inst, _ := types.TBoolFromText("TRUE@2022-10-01")
-	res, _ := seq.Temporal.EEqual(&inst.Temporal)
-	fmt.Println(res == 1)
+	res, ok, _ := seq.Temporal.EEqual(&inst.Temporal)
+	fmt.Println(res == 1, ok)
 	// Output:
-	// false
+	// false true
 }
 
 func ExampleTBool_TEqual_temporal() {

@@ -661,27 +661,33 @@ func (x *Jsonb) Ne(jb2 *Jsonb) (bool, error) {
 }
 
 // PathExists is MEOS jsonb_path_exists.
-func (x *Jsonb) PathExists(jp *JsonPath, vars *Jsonb, silent bool, tz bool) (int, error) {
+func (x *Jsonb) PathExists(jp *JsonPath, vars *Jsonb, silent bool, tz bool) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(jp)
 	defer runtime.KeepAlive(vars)
 	_r0, _err := functions.JsonbPathExists(functions.JsonbFromPointer(x.Pointer()), functions.JsonPathFromPointer(jp.Pointer()), functions.JsonbFromPointer(vars.Pointer()), silent, tz)
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // PathMatch is MEOS jsonb_path_match.
-func (x *Jsonb) PathMatch(jp *JsonPath, vars *Jsonb, silent bool, tz bool) (int, error) {
+func (x *Jsonb) PathMatch(jp *JsonPath, vars *Jsonb, silent bool, tz bool) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(jp)
 	defer runtime.KeepAlive(vars)
 	_r0, _err := functions.JsonbPathMatch(functions.JsonbFromPointer(x.Pointer()), functions.JsonPathFromPointer(jp.Pointer()), functions.JsonbFromPointer(vars.Pointer()), silent, tz)
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // PathQueryAll is MEOS jsonb_path_query_all.
@@ -746,86 +752,98 @@ func (x *Jsonb) String() string {
 }
 
 // op_always_eq_jsonb_tjsonb is MEOS always_eq_jsonb_tjsonb.
-func (x *Jsonb) op_always_eq_jsonb_tjsonb(temp *Temporal) (int, error) {
+func (x *Jsonb) op_always_eq_jsonb_tjsonb(temp *Temporal) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.AlwaysEqJsonbTjsonb(functions.JsonbFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // AEqual is the operator aEqual of Jsonb, MEOS always_eq_jsonb_tjsonb.
-func (x *Jsonb) AEqual(temp *Temporal) (int, error) {
+func (x *Jsonb) AEqual(temp *Temporal) (int, bool, error) {
 	return x.op_always_eq_jsonb_tjsonb(temp)
 }
 
 // op_always_ne_jsonb_tjsonb is MEOS always_ne_jsonb_tjsonb.
-func (x *Jsonb) op_always_ne_jsonb_tjsonb(temp *Temporal) (int, error) {
+func (x *Jsonb) op_always_ne_jsonb_tjsonb(temp *Temporal) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.AlwaysNeJsonbTjsonb(functions.JsonbFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // ANotEqual is the operator aNotEqual of Jsonb, MEOS always_ne_jsonb_tjsonb.
-func (x *Jsonb) ANotEqual(temp *Temporal) (int, error) {
+func (x *Jsonb) ANotEqual(temp *Temporal) (int, bool, error) {
 	return x.op_always_ne_jsonb_tjsonb(temp)
 }
 
 // AlwaysEqual is the operator alwaysEqual of Jsonb, MEOS always_eq_jsonb_tjsonb.
-func (x *Jsonb) AlwaysEqual(temp *Temporal) (int, error) {
+func (x *Jsonb) AlwaysEqual(temp *Temporal) (int, bool, error) {
 	return x.op_always_eq_jsonb_tjsonb(temp)
 }
 
 // AlwaysNotEqual is the operator alwaysNotEqual of Jsonb, MEOS always_ne_jsonb_tjsonb.
-func (x *Jsonb) AlwaysNotEqual(temp *Temporal) (int, error) {
+func (x *Jsonb) AlwaysNotEqual(temp *Temporal) (int, bool, error) {
 	return x.op_always_ne_jsonb_tjsonb(temp)
 }
 
 // op_ever_eq_jsonb_tjsonb is MEOS ever_eq_jsonb_tjsonb.
-func (x *Jsonb) op_ever_eq_jsonb_tjsonb(temp *Temporal) (int, error) {
+func (x *Jsonb) op_ever_eq_jsonb_tjsonb(temp *Temporal) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.EverEqJsonbTjsonb(functions.JsonbFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // EEqual is the operator eEqual of Jsonb, MEOS ever_eq_jsonb_tjsonb.
-func (x *Jsonb) EEqual(temp *Temporal) (int, error) {
+func (x *Jsonb) EEqual(temp *Temporal) (int, bool, error) {
 	return x.op_ever_eq_jsonb_tjsonb(temp)
 }
 
 // op_ever_ne_jsonb_tjsonb is MEOS ever_ne_jsonb_tjsonb.
-func (x *Jsonb) op_ever_ne_jsonb_tjsonb(temp *Temporal) (int, error) {
+func (x *Jsonb) op_ever_ne_jsonb_tjsonb(temp *Temporal) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.EverNeJsonbTjsonb(functions.JsonbFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // ENotEqual is the operator eNotEqual of Jsonb, MEOS ever_ne_jsonb_tjsonb.
-func (x *Jsonb) ENotEqual(temp *Temporal) (int, error) {
+func (x *Jsonb) ENotEqual(temp *Temporal) (int, bool, error) {
 	return x.op_ever_ne_jsonb_tjsonb(temp)
 }
 
 // EverEqual is the operator everEqual of Jsonb, MEOS ever_eq_jsonb_tjsonb.
-func (x *Jsonb) EverEqual(temp *Temporal) (int, error) {
+func (x *Jsonb) EverEqual(temp *Temporal) (int, bool, error) {
 	return x.op_ever_eq_jsonb_tjsonb(temp)
 }
 
 // EverNotEqual is the operator everNotEqual of Jsonb, MEOS ever_ne_jsonb_tjsonb.
-func (x *Jsonb) EverNotEqual(temp *Temporal) (int, error) {
+func (x *Jsonb) EverNotEqual(temp *Temporal) (int, bool, error) {
 	return x.op_ever_ne_jsonb_tjsonb(temp)
 }
 

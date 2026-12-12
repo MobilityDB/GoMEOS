@@ -835,18 +835,21 @@ func (x *TPCBox) Left(other any) (bool, error) {
 }
 
 // op_nad_tpcbox_tpcbox is MEOS nad_tpcbox_tpcbox.
-func (x *TPCBox) op_nad_tpcbox_tpcbox(box2 *TPCBox) (float64, error) {
+func (x *TPCBox) op_nad_tpcbox_tpcbox(box2 *TPCBox) (float64, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(box2)
 	_r0, _err := functions.NadTpcboxTpcbox(functions.TPCBoxFromPointer(x.Pointer()), functions.TPCBoxFromPointer(box2.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // Nad is the operator nad of TPCBox, MEOS nad_tpcbox_tpcbox.
-func (x *TPCBox) Nad(box2 *TPCBox) (float64, error) {
+func (x *TPCBox) Nad(box2 *TPCBox) (float64, bool, error) {
 	return x.op_nad_tpcbox_tpcbox(box2)
 }
 

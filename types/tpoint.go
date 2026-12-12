@@ -235,13 +235,16 @@ func (x *TPoint) IsSimple() (bool, error) {
 }
 
 // Length is MEOS tpoint_length.
-func (x *TPoint) Length(spheroid bool) (float64, error) {
+func (x *TPoint) Length(spheroid bool) (float64, bool, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TpointLength(functions.TemporalFromPointer(x.Pointer()), spheroid)
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // Speed is MEOS tpoint_speed.
@@ -323,23 +326,26 @@ func TPointFromGeomeas(gs *Geo) (*Temporal, error) {
 }
 
 // op_atouches_tpoint_geo is MEOS atouches_tpoint_geo.
-func (x *TPoint) op_atouches_tpoint_geo(gs *Geo) (int, error) {
+func (x *TPoint) op_atouches_tpoint_geo(gs *Geo) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.AtouchesTpointGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // ATouches is the operator aTouches of TPoint, MEOS atouches_tpoint_geo.
-func (x *TPoint) ATouches(gs *Geo) (int, error) {
+func (x *TPoint) ATouches(gs *Geo) (int, bool, error) {
 	return x.op_atouches_tpoint_geo(gs)
 }
 
 // AlwaysTouches is the operator alwaysTouches of TPoint, MEOS atouches_tpoint_geo.
-func (x *TPoint) AlwaysTouches(gs *Geo) (int, error) {
+func (x *TPoint) AlwaysTouches(gs *Geo) (int, bool, error) {
 	return x.op_atouches_tpoint_geo(gs)
 }
 
@@ -360,22 +366,25 @@ func (x *TPoint) Bearing(gs *Geo) (*Temporal, error) {
 }
 
 // op_etouches_tpoint_geo is MEOS etouches_tpoint_geo.
-func (x *TPoint) op_etouches_tpoint_geo(gs *Geo) (int, error) {
+func (x *TPoint) op_etouches_tpoint_geo(gs *Geo) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.EtouchesTpointGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // ETouches is the operator eTouches of TPoint, MEOS etouches_tpoint_geo.
-func (x *TPoint) ETouches(gs *Geo) (int, error) {
+func (x *TPoint) ETouches(gs *Geo) (int, bool, error) {
 	return x.op_etouches_tpoint_geo(gs)
 }
 
 // EverTouches is the operator everTouches of TPoint, MEOS etouches_tpoint_geo.
-func (x *TPoint) EverTouches(gs *Geo) (int, error) {
+func (x *TPoint) EverTouches(gs *Geo) (int, bool, error) {
 	return x.op_etouches_tpoint_geo(gs)
 }

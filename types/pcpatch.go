@@ -339,44 +339,50 @@ func (x *PCPatch) String() string {
 }
 
 // op_always_eq_pcpatch_tpcpatch is MEOS always_eq_pcpatch_tpcpatch.
-func (x *PCPatch) op_always_eq_pcpatch_tpcpatch(temp *Temporal) (int, error) {
+func (x *PCPatch) op_always_eq_pcpatch_tpcpatch(temp *Temporal) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.AlwaysEqPcpatchTpcpatch(functions.PcpatchFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // AEqual is the operator aEqual of PCPatch, MEOS always_eq_pcpatch_tpcpatch.
-func (x *PCPatch) AEqual(temp *Temporal) (int, error) {
+func (x *PCPatch) AEqual(temp *Temporal) (int, bool, error) {
 	return x.op_always_eq_pcpatch_tpcpatch(temp)
 }
 
 // op_always_ne_pcpatch_tpcpatch is MEOS always_ne_pcpatch_tpcpatch.
-func (x *PCPatch) op_always_ne_pcpatch_tpcpatch(temp *Temporal) (int, error) {
+func (x *PCPatch) op_always_ne_pcpatch_tpcpatch(temp *Temporal) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.AlwaysNePcpatchTpcpatch(functions.PcpatchFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // ANotEqual is the operator aNotEqual of PCPatch, MEOS always_ne_pcpatch_tpcpatch.
-func (x *PCPatch) ANotEqual(temp *Temporal) (int, error) {
+func (x *PCPatch) ANotEqual(temp *Temporal) (int, bool, error) {
 	return x.op_always_ne_pcpatch_tpcpatch(temp)
 }
 
 // AlwaysEqual is the operator alwaysEqual of PCPatch, MEOS always_eq_pcpatch_tpcpatch.
-func (x *PCPatch) AlwaysEqual(temp *Temporal) (int, error) {
+func (x *PCPatch) AlwaysEqual(temp *Temporal) (int, bool, error) {
 	return x.op_always_eq_pcpatch_tpcpatch(temp)
 }
 
 // AlwaysNotEqual is the operator alwaysNotEqual of PCPatch, MEOS always_ne_pcpatch_tpcpatch.
-func (x *PCPatch) AlwaysNotEqual(temp *Temporal) (int, error) {
+func (x *PCPatch) AlwaysNotEqual(temp *Temporal) (int, bool, error) {
 	return x.op_always_ne_pcpatch_tpcpatch(temp)
 }
 
@@ -397,44 +403,50 @@ func (x *PCPatch) Contained(s *Set) (bool, error) {
 }
 
 // op_ever_eq_pcpatch_tpcpatch is MEOS ever_eq_pcpatch_tpcpatch.
-func (x *PCPatch) op_ever_eq_pcpatch_tpcpatch(temp *Temporal) (int, error) {
+func (x *PCPatch) op_ever_eq_pcpatch_tpcpatch(temp *Temporal) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.EverEqPcpatchTpcpatch(functions.PcpatchFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // EEqual is the operator eEqual of PCPatch, MEOS ever_eq_pcpatch_tpcpatch.
-func (x *PCPatch) EEqual(temp *Temporal) (int, error) {
+func (x *PCPatch) EEqual(temp *Temporal) (int, bool, error) {
 	return x.op_ever_eq_pcpatch_tpcpatch(temp)
 }
 
 // op_ever_ne_pcpatch_tpcpatch is MEOS ever_ne_pcpatch_tpcpatch.
-func (x *PCPatch) op_ever_ne_pcpatch_tpcpatch(temp *Temporal) (int, error) {
+func (x *PCPatch) op_ever_ne_pcpatch_tpcpatch(temp *Temporal) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.EverNePcpatchTpcpatch(functions.PcpatchFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // ENotEqual is the operator eNotEqual of PCPatch, MEOS ever_ne_pcpatch_tpcpatch.
-func (x *PCPatch) ENotEqual(temp *Temporal) (int, error) {
+func (x *PCPatch) ENotEqual(temp *Temporal) (int, bool, error) {
 	return x.op_ever_ne_pcpatch_tpcpatch(temp)
 }
 
 // EverEqual is the operator everEqual of PCPatch, MEOS ever_eq_pcpatch_tpcpatch.
-func (x *PCPatch) EverEqual(temp *Temporal) (int, error) {
+func (x *PCPatch) EverEqual(temp *Temporal) (int, bool, error) {
 	return x.op_ever_eq_pcpatch_tpcpatch(temp)
 }
 
 // EverNotEqual is the operator everNotEqual of PCPatch, MEOS ever_ne_pcpatch_tpcpatch.
-func (x *PCPatch) EverNotEqual(temp *Temporal) (int, error) {
+func (x *PCPatch) EverNotEqual(temp *Temporal) (int, bool, error) {
 	return x.op_ever_ne_pcpatch_tpcpatch(temp)
 }
 

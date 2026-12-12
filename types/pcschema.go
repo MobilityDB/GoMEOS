@@ -82,12 +82,15 @@ func PCSchemaClear() error {
 }
 
 // PCSchemaSRID is MEOS meos_pc_schema_srid.
-func PCSchemaSRID(pcid uint32) (int32, error) {
+func PCSchemaSRID(pcid uint32) (int32, bool, error) {
 	_r0, _err := functions.MeosPcSchemaSRID(pcid)
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 == 1000001 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // PCSchemaCompression is MEOS meos_pc_schema_compression.
@@ -100,10 +103,13 @@ func PCSchemaCompression(pcid uint32) (string, error) {
 }
 
 // PCSchemaNDims is MEOS meos_pc_schema_ndims.
-func PCSchemaNDims(pcid uint32) (int32, error) {
+func PCSchemaNDims(pcid uint32) (int32, bool, error) {
 	_r0, _err := functions.MeosPcSchemaNdims(pcid)
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }

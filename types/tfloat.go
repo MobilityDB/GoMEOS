@@ -499,14 +499,15 @@ func (x *TFloat) op_always_eq_tfloat_float(d float64) (int, error) {
 }
 
 // AEqual is the operator aEqual of TFloat: it calls the MEOS function whose second operand has the type of other.
-func (x *TFloat) AEqual(other any) (int, error) {
+func (x *TFloat) AEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_eq_temporal_temporal(v)
 	case float64:
-		return x.op_always_eq_tfloat_float(v)
+		r, err := x.op_always_eq_tfloat_float(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("AEqual of TFloat takes no %T", other)
+	return 0, false, fmt.Errorf("AEqual of TFloat takes no %T", other)
 }
 
 // op_always_ge_tfloat_float is MEOS always_ge_tfloat_float.
@@ -520,14 +521,15 @@ func (x *TFloat) op_always_ge_tfloat_float(d float64) (int, error) {
 }
 
 // AGreaterEqual is the operator aGreaterEqual of TFloat: it calls the MEOS function whose second operand has the type of other.
-func (x *TFloat) AGreaterEqual(other any) (int, error) {
+func (x *TFloat) AGreaterEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_ge_temporal_temporal(v)
 	case float64:
-		return x.op_always_ge_tfloat_float(v)
+		r, err := x.op_always_ge_tfloat_float(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("AGreaterEqual of TFloat takes no %T", other)
+	return 0, false, fmt.Errorf("AGreaterEqual of TFloat takes no %T", other)
 }
 
 // op_always_gt_tfloat_float is MEOS always_gt_tfloat_float.
@@ -541,14 +543,15 @@ func (x *TFloat) op_always_gt_tfloat_float(d float64) (int, error) {
 }
 
 // AGreaterThan is the operator aGreaterThan of TFloat: it calls the MEOS function whose second operand has the type of other.
-func (x *TFloat) AGreaterThan(other any) (int, error) {
+func (x *TFloat) AGreaterThan(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_gt_temporal_temporal(v)
 	case float64:
-		return x.op_always_gt_tfloat_float(v)
+		r, err := x.op_always_gt_tfloat_float(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("AGreaterThan of TFloat takes no %T", other)
+	return 0, false, fmt.Errorf("AGreaterThan of TFloat takes no %T", other)
 }
 
 // op_always_le_tfloat_float is MEOS always_le_tfloat_float.
@@ -562,14 +565,15 @@ func (x *TFloat) op_always_le_tfloat_float(d float64) (int, error) {
 }
 
 // ALessEqual is the operator aLessEqual of TFloat: it calls the MEOS function whose second operand has the type of other.
-func (x *TFloat) ALessEqual(other any) (int, error) {
+func (x *TFloat) ALessEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_le_temporal_temporal(v)
 	case float64:
-		return x.op_always_le_tfloat_float(v)
+		r, err := x.op_always_le_tfloat_float(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("ALessEqual of TFloat takes no %T", other)
+	return 0, false, fmt.Errorf("ALessEqual of TFloat takes no %T", other)
 }
 
 // op_always_lt_tfloat_float is MEOS always_lt_tfloat_float.
@@ -583,14 +587,15 @@ func (x *TFloat) op_always_lt_tfloat_float(d float64) (int, error) {
 }
 
 // ALessThan is the operator aLessThan of TFloat: it calls the MEOS function whose second operand has the type of other.
-func (x *TFloat) ALessThan(other any) (int, error) {
+func (x *TFloat) ALessThan(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_lt_temporal_temporal(v)
 	case float64:
-		return x.op_always_lt_tfloat_float(v)
+		r, err := x.op_always_lt_tfloat_float(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("ALessThan of TFloat takes no %T", other)
+	return 0, false, fmt.Errorf("ALessThan of TFloat takes no %T", other)
 }
 
 // op_always_ne_tfloat_float is MEOS always_ne_tfloat_float.
@@ -604,80 +609,87 @@ func (x *TFloat) op_always_ne_tfloat_float(d float64) (int, error) {
 }
 
 // ANotEqual is the operator aNotEqual of TFloat: it calls the MEOS function whose second operand has the type of other.
-func (x *TFloat) ANotEqual(other any) (int, error) {
+func (x *TFloat) ANotEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_ne_temporal_temporal(v)
 	case float64:
-		return x.op_always_ne_tfloat_float(v)
+		r, err := x.op_always_ne_tfloat_float(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("ANotEqual of TFloat takes no %T", other)
+	return 0, false, fmt.Errorf("ANotEqual of TFloat takes no %T", other)
 }
 
 // AlwaysEqual is the operator alwaysEqual of TFloat: it calls the MEOS function whose second operand has the type of other.
-func (x *TFloat) AlwaysEqual(other any) (int, error) {
+func (x *TFloat) AlwaysEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_eq_temporal_temporal(v)
 	case float64:
-		return x.op_always_eq_tfloat_float(v)
+		r, err := x.op_always_eq_tfloat_float(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("AlwaysEqual of TFloat takes no %T", other)
+	return 0, false, fmt.Errorf("AlwaysEqual of TFloat takes no %T", other)
 }
 
 // AlwaysGreaterEqual is the operator alwaysGreaterEqual of TFloat: it calls the MEOS function whose second operand has the type of other.
-func (x *TFloat) AlwaysGreaterEqual(other any) (int, error) {
+func (x *TFloat) AlwaysGreaterEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_ge_temporal_temporal(v)
 	case float64:
-		return x.op_always_ge_tfloat_float(v)
+		r, err := x.op_always_ge_tfloat_float(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("AlwaysGreaterEqual of TFloat takes no %T", other)
+	return 0, false, fmt.Errorf("AlwaysGreaterEqual of TFloat takes no %T", other)
 }
 
 // AlwaysGreaterThan is the operator alwaysGreaterThan of TFloat: it calls the MEOS function whose second operand has the type of other.
-func (x *TFloat) AlwaysGreaterThan(other any) (int, error) {
+func (x *TFloat) AlwaysGreaterThan(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_gt_temporal_temporal(v)
 	case float64:
-		return x.op_always_gt_tfloat_float(v)
+		r, err := x.op_always_gt_tfloat_float(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("AlwaysGreaterThan of TFloat takes no %T", other)
+	return 0, false, fmt.Errorf("AlwaysGreaterThan of TFloat takes no %T", other)
 }
 
 // AlwaysLessEqual is the operator alwaysLessEqual of TFloat: it calls the MEOS function whose second operand has the type of other.
-func (x *TFloat) AlwaysLessEqual(other any) (int, error) {
+func (x *TFloat) AlwaysLessEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_le_temporal_temporal(v)
 	case float64:
-		return x.op_always_le_tfloat_float(v)
+		r, err := x.op_always_le_tfloat_float(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("AlwaysLessEqual of TFloat takes no %T", other)
+	return 0, false, fmt.Errorf("AlwaysLessEqual of TFloat takes no %T", other)
 }
 
 // AlwaysLessThan is the operator alwaysLessThan of TFloat: it calls the MEOS function whose second operand has the type of other.
-func (x *TFloat) AlwaysLessThan(other any) (int, error) {
+func (x *TFloat) AlwaysLessThan(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_lt_temporal_temporal(v)
 	case float64:
-		return x.op_always_lt_tfloat_float(v)
+		r, err := x.op_always_lt_tfloat_float(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("AlwaysLessThan of TFloat takes no %T", other)
+	return 0, false, fmt.Errorf("AlwaysLessThan of TFloat takes no %T", other)
 }
 
 // AlwaysNotEqual is the operator alwaysNotEqual of TFloat: it calls the MEOS function whose second operand has the type of other.
-func (x *TFloat) AlwaysNotEqual(other any) (int, error) {
+func (x *TFloat) AlwaysNotEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_ne_temporal_temporal(v)
 	case float64:
-		return x.op_always_ne_tfloat_float(v)
+		r, err := x.op_always_ne_tfloat_float(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("AlwaysNotEqual of TFloat takes no %T", other)
+	return 0, false, fmt.Errorf("AlwaysNotEqual of TFloat takes no %T", other)
 }
 
 // op_ever_eq_tfloat_float is MEOS ever_eq_tfloat_float.
@@ -691,14 +703,15 @@ func (x *TFloat) op_ever_eq_tfloat_float(d float64) (int, error) {
 }
 
 // EEqual is the operator eEqual of TFloat: it calls the MEOS function whose second operand has the type of other.
-func (x *TFloat) EEqual(other any) (int, error) {
+func (x *TFloat) EEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_eq_temporal_temporal(v)
 	case float64:
-		return x.op_ever_eq_tfloat_float(v)
+		r, err := x.op_ever_eq_tfloat_float(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("EEqual of TFloat takes no %T", other)
+	return 0, false, fmt.Errorf("EEqual of TFloat takes no %T", other)
 }
 
 // op_ever_ge_tfloat_float is MEOS ever_ge_tfloat_float.
@@ -712,14 +725,15 @@ func (x *TFloat) op_ever_ge_tfloat_float(d float64) (int, error) {
 }
 
 // EGreaterEqual is the operator eGreaterEqual of TFloat: it calls the MEOS function whose second operand has the type of other.
-func (x *TFloat) EGreaterEqual(other any) (int, error) {
+func (x *TFloat) EGreaterEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_ge_temporal_temporal(v)
 	case float64:
-		return x.op_ever_ge_tfloat_float(v)
+		r, err := x.op_ever_ge_tfloat_float(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("EGreaterEqual of TFloat takes no %T", other)
+	return 0, false, fmt.Errorf("EGreaterEqual of TFloat takes no %T", other)
 }
 
 // op_ever_gt_tfloat_float is MEOS ever_gt_tfloat_float.
@@ -733,14 +747,15 @@ func (x *TFloat) op_ever_gt_tfloat_float(d float64) (int, error) {
 }
 
 // EGreaterThan is the operator eGreaterThan of TFloat: it calls the MEOS function whose second operand has the type of other.
-func (x *TFloat) EGreaterThan(other any) (int, error) {
+func (x *TFloat) EGreaterThan(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_gt_temporal_temporal(v)
 	case float64:
-		return x.op_ever_gt_tfloat_float(v)
+		r, err := x.op_ever_gt_tfloat_float(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("EGreaterThan of TFloat takes no %T", other)
+	return 0, false, fmt.Errorf("EGreaterThan of TFloat takes no %T", other)
 }
 
 // op_ever_le_tfloat_float is MEOS ever_le_tfloat_float.
@@ -754,14 +769,15 @@ func (x *TFloat) op_ever_le_tfloat_float(d float64) (int, error) {
 }
 
 // ELessEqual is the operator eLessEqual of TFloat: it calls the MEOS function whose second operand has the type of other.
-func (x *TFloat) ELessEqual(other any) (int, error) {
+func (x *TFloat) ELessEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_le_temporal_temporal(v)
 	case float64:
-		return x.op_ever_le_tfloat_float(v)
+		r, err := x.op_ever_le_tfloat_float(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("ELessEqual of TFloat takes no %T", other)
+	return 0, false, fmt.Errorf("ELessEqual of TFloat takes no %T", other)
 }
 
 // op_ever_lt_tfloat_float is MEOS ever_lt_tfloat_float.
@@ -775,14 +791,15 @@ func (x *TFloat) op_ever_lt_tfloat_float(d float64) (int, error) {
 }
 
 // ELessThan is the operator eLessThan of TFloat: it calls the MEOS function whose second operand has the type of other.
-func (x *TFloat) ELessThan(other any) (int, error) {
+func (x *TFloat) ELessThan(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_lt_temporal_temporal(v)
 	case float64:
-		return x.op_ever_lt_tfloat_float(v)
+		r, err := x.op_ever_lt_tfloat_float(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("ELessThan of TFloat takes no %T", other)
+	return 0, false, fmt.Errorf("ELessThan of TFloat takes no %T", other)
 }
 
 // op_ever_ne_tfloat_float is MEOS ever_ne_tfloat_float.
@@ -796,80 +813,87 @@ func (x *TFloat) op_ever_ne_tfloat_float(d float64) (int, error) {
 }
 
 // ENotEqual is the operator eNotEqual of TFloat: it calls the MEOS function whose second operand has the type of other.
-func (x *TFloat) ENotEqual(other any) (int, error) {
+func (x *TFloat) ENotEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_ne_temporal_temporal(v)
 	case float64:
-		return x.op_ever_ne_tfloat_float(v)
+		r, err := x.op_ever_ne_tfloat_float(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("ENotEqual of TFloat takes no %T", other)
+	return 0, false, fmt.Errorf("ENotEqual of TFloat takes no %T", other)
 }
 
 // EverEqual is the operator everEqual of TFloat: it calls the MEOS function whose second operand has the type of other.
-func (x *TFloat) EverEqual(other any) (int, error) {
+func (x *TFloat) EverEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_eq_temporal_temporal(v)
 	case float64:
-		return x.op_ever_eq_tfloat_float(v)
+		r, err := x.op_ever_eq_tfloat_float(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("EverEqual of TFloat takes no %T", other)
+	return 0, false, fmt.Errorf("EverEqual of TFloat takes no %T", other)
 }
 
 // EverGreaterEqual is the operator everGreaterEqual of TFloat: it calls the MEOS function whose second operand has the type of other.
-func (x *TFloat) EverGreaterEqual(other any) (int, error) {
+func (x *TFloat) EverGreaterEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_ge_temporal_temporal(v)
 	case float64:
-		return x.op_ever_ge_tfloat_float(v)
+		r, err := x.op_ever_ge_tfloat_float(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("EverGreaterEqual of TFloat takes no %T", other)
+	return 0, false, fmt.Errorf("EverGreaterEqual of TFloat takes no %T", other)
 }
 
 // EverGreaterThan is the operator everGreaterThan of TFloat: it calls the MEOS function whose second operand has the type of other.
-func (x *TFloat) EverGreaterThan(other any) (int, error) {
+func (x *TFloat) EverGreaterThan(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_gt_temporal_temporal(v)
 	case float64:
-		return x.op_ever_gt_tfloat_float(v)
+		r, err := x.op_ever_gt_tfloat_float(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("EverGreaterThan of TFloat takes no %T", other)
+	return 0, false, fmt.Errorf("EverGreaterThan of TFloat takes no %T", other)
 }
 
 // EverLessEqual is the operator everLessEqual of TFloat: it calls the MEOS function whose second operand has the type of other.
-func (x *TFloat) EverLessEqual(other any) (int, error) {
+func (x *TFloat) EverLessEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_le_temporal_temporal(v)
 	case float64:
-		return x.op_ever_le_tfloat_float(v)
+		r, err := x.op_ever_le_tfloat_float(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("EverLessEqual of TFloat takes no %T", other)
+	return 0, false, fmt.Errorf("EverLessEqual of TFloat takes no %T", other)
 }
 
 // EverLessThan is the operator everLessThan of TFloat: it calls the MEOS function whose second operand has the type of other.
-func (x *TFloat) EverLessThan(other any) (int, error) {
+func (x *TFloat) EverLessThan(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_lt_temporal_temporal(v)
 	case float64:
-		return x.op_ever_lt_tfloat_float(v)
+		r, err := x.op_ever_lt_tfloat_float(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("EverLessThan of TFloat takes no %T", other)
+	return 0, false, fmt.Errorf("EverLessThan of TFloat takes no %T", other)
 }
 
 // EverNotEqual is the operator everNotEqual of TFloat: it calls the MEOS function whose second operand has the type of other.
-func (x *TFloat) EverNotEqual(other any) (int, error) {
+func (x *TFloat) EverNotEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_ne_temporal_temporal(v)
 	case float64:
-		return x.op_ever_ne_tfloat_float(v)
+		r, err := x.op_ever_ne_tfloat_float(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("EverNotEqual of TFloat takes no %T", other)
+	return 0, false, fmt.Errorf("EverNotEqual of TFloat takes no %T", other)
 }
 
 // op_nad_tfloat_float is MEOS nad_tfloat_float.
@@ -894,40 +918,48 @@ func (x *TFloat) op_nad_tfloat_floatspan(s *Span) (float64, error) {
 }
 
 // op_nad_tfloat_tfloat is MEOS nad_tfloat_tfloat.
-func (x *TFloat) op_nad_tfloat_tfloat(temp2 *Temporal) (float64, error) {
+func (x *TFloat) op_nad_tfloat_tfloat(temp2 *Temporal) (float64, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.NadTfloatTfloat(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // op_nad_tfloat_tbox is MEOS nad_tfloat_tbox.
-func (x *TFloat) op_nad_tfloat_tbox(bbox *TBox) (float64, error) {
+func (x *TFloat) op_nad_tfloat_tbox(bbox *TBox) (float64, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(bbox)
 	_r0, _err := functions.NadTfloatTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // Nad is the operator nad of TFloat: it calls the MEOS function whose second operand has the type of other.
-func (x *TFloat) Nad(other any) (float64, error) {
+func (x *TFloat) Nad(other any) (float64, bool, error) {
 	switch v := other.(type) {
 	case *Span:
-		return x.op_nad_tfloat_floatspan(v)
+		r, err := x.op_nad_tfloat_floatspan(v)
+		return r, err == nil, err
 	case *TBox:
 		return x.op_nad_tfloat_tbox(v)
 	case *Temporal:
 		return x.op_nad_tfloat_tfloat(v)
 	case float64:
-		return x.op_nad_tfloat_float(v)
+		r, err := x.op_nad_tfloat_float(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("Nad of TFloat takes no %T", other)
+	return 0, false, fmt.Errorf("Nad of TFloat takes no %T", other)
 }
 
 // op_add_tfloat_float is MEOS add_tfloat_float.

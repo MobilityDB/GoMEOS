@@ -190,7 +190,7 @@ func main() {
 		trips[i].trip = types.Cast[types.TGeogPoint](seq)
 		fmt.Printf("MMSI: %d, Number of input instants: %d\n", trips[i].MMSI, len(trips[i].SOG_instants))
 		n, _ := trips[i].trip.NumInstants()
-		d, _ := trips[i].trip.Length(true)
+		d, _, _ := trips[i].trip.Length(true)
 		fmt.Printf("  Trip -> Number of instants: %d, Distance travelled %f\n", n, d)
 		sog, _ := types.TSequenceMake(trips[i].SOG_instants, true, true, "linear", true)
 		trips[i].SOG = types.Cast[types.TFloat](sog)

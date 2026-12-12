@@ -193,23 +193,26 @@ func QuadbinSetMinus(cell Quadbin, s *Set) (*Set, error) {
 }
 
 // op_always_eq_quadbinset_tquadbin is MEOS always_eq_quadbinset_tquadbin.
-func (x *QuadbinSet) op_always_eq_quadbinset_tquadbin(tqb *Temporal) (int, error) {
+func (x *QuadbinSet) op_always_eq_quadbinset_tquadbin(tqb *Temporal) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(tqb)
 	_r0, _err := functions.AlwaysEqQuadbinsetTquadbin(functions.SetFromPointer(x.Pointer()), functions.TemporalFromPointer(tqb.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // AEqual is the operator aEqual of QuadbinSet, MEOS always_eq_quadbinset_tquadbin.
-func (x *QuadbinSet) AEqual(tqb *Temporal) (int, error) {
+func (x *QuadbinSet) AEqual(tqb *Temporal) (int, bool, error) {
 	return x.op_always_eq_quadbinset_tquadbin(tqb)
 }
 
 // AlwaysEqual is the operator alwaysEqual of QuadbinSet, MEOS always_eq_quadbinset_tquadbin.
-func (x *QuadbinSet) AlwaysEqual(tqb *Temporal) (int, error) {
+func (x *QuadbinSet) AlwaysEqual(tqb *Temporal) (int, bool, error) {
 	return x.op_always_eq_quadbinset_tquadbin(tqb)
 }
 
@@ -235,23 +238,26 @@ func (x *QuadbinSet) Contains(other any) (bool, error) {
 }
 
 // op_ever_eq_quadbinset_tquadbin is MEOS ever_eq_quadbinset_tquadbin.
-func (x *QuadbinSet) op_ever_eq_quadbinset_tquadbin(tqb *Temporal) (int, error) {
+func (x *QuadbinSet) op_ever_eq_quadbinset_tquadbin(tqb *Temporal) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(tqb)
 	_r0, _err := functions.EverEqQuadbinsetTquadbin(functions.SetFromPointer(x.Pointer()), functions.TemporalFromPointer(tqb.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // EEqual is the operator eEqual of QuadbinSet, MEOS ever_eq_quadbinset_tquadbin.
-func (x *QuadbinSet) EEqual(tqb *Temporal) (int, error) {
+func (x *QuadbinSet) EEqual(tqb *Temporal) (int, bool, error) {
 	return x.op_ever_eq_quadbinset_tquadbin(tqb)
 }
 
 // EverEqual is the operator everEqual of QuadbinSet, MEOS ever_eq_quadbinset_tquadbin.
-func (x *QuadbinSet) EverEqual(tqb *Temporal) (int, error) {
+func (x *QuadbinSet) EverEqual(tqb *Temporal) (int, bool, error) {
 	return x.op_ever_eq_quadbinset_tquadbin(tqb)
 }
 

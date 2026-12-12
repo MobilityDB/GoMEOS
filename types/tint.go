@@ -388,14 +388,15 @@ func (x *TInt) op_always_eq_tint_int(i int) (int, error) {
 }
 
 // AEqual is the operator aEqual of TInt: it calls the MEOS function whose second operand has the type of other.
-func (x *TInt) AEqual(other any) (int, error) {
+func (x *TInt) AEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_eq_temporal_temporal(v)
 	case int:
-		return x.op_always_eq_tint_int(v)
+		r, err := x.op_always_eq_tint_int(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("AEqual of TInt takes no %T", other)
+	return 0, false, fmt.Errorf("AEqual of TInt takes no %T", other)
 }
 
 // op_always_ge_tint_int is MEOS always_ge_tint_int.
@@ -409,14 +410,15 @@ func (x *TInt) op_always_ge_tint_int(i int) (int, error) {
 }
 
 // AGreaterEqual is the operator aGreaterEqual of TInt: it calls the MEOS function whose second operand has the type of other.
-func (x *TInt) AGreaterEqual(other any) (int, error) {
+func (x *TInt) AGreaterEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_ge_temporal_temporal(v)
 	case int:
-		return x.op_always_ge_tint_int(v)
+		r, err := x.op_always_ge_tint_int(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("AGreaterEqual of TInt takes no %T", other)
+	return 0, false, fmt.Errorf("AGreaterEqual of TInt takes no %T", other)
 }
 
 // op_always_gt_tint_int is MEOS always_gt_tint_int.
@@ -430,14 +432,15 @@ func (x *TInt) op_always_gt_tint_int(i int) (int, error) {
 }
 
 // AGreaterThan is the operator aGreaterThan of TInt: it calls the MEOS function whose second operand has the type of other.
-func (x *TInt) AGreaterThan(other any) (int, error) {
+func (x *TInt) AGreaterThan(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_gt_temporal_temporal(v)
 	case int:
-		return x.op_always_gt_tint_int(v)
+		r, err := x.op_always_gt_tint_int(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("AGreaterThan of TInt takes no %T", other)
+	return 0, false, fmt.Errorf("AGreaterThan of TInt takes no %T", other)
 }
 
 // op_always_le_tint_int is MEOS always_le_tint_int.
@@ -451,14 +454,15 @@ func (x *TInt) op_always_le_tint_int(i int) (int, error) {
 }
 
 // ALessEqual is the operator aLessEqual of TInt: it calls the MEOS function whose second operand has the type of other.
-func (x *TInt) ALessEqual(other any) (int, error) {
+func (x *TInt) ALessEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_le_temporal_temporal(v)
 	case int:
-		return x.op_always_le_tint_int(v)
+		r, err := x.op_always_le_tint_int(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("ALessEqual of TInt takes no %T", other)
+	return 0, false, fmt.Errorf("ALessEqual of TInt takes no %T", other)
 }
 
 // op_always_lt_tint_int is MEOS always_lt_tint_int.
@@ -472,14 +476,15 @@ func (x *TInt) op_always_lt_tint_int(i int) (int, error) {
 }
 
 // ALessThan is the operator aLessThan of TInt: it calls the MEOS function whose second operand has the type of other.
-func (x *TInt) ALessThan(other any) (int, error) {
+func (x *TInt) ALessThan(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_lt_temporal_temporal(v)
 	case int:
-		return x.op_always_lt_tint_int(v)
+		r, err := x.op_always_lt_tint_int(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("ALessThan of TInt takes no %T", other)
+	return 0, false, fmt.Errorf("ALessThan of TInt takes no %T", other)
 }
 
 // op_always_ne_tint_int is MEOS always_ne_tint_int.
@@ -493,80 +498,87 @@ func (x *TInt) op_always_ne_tint_int(i int) (int, error) {
 }
 
 // ANotEqual is the operator aNotEqual of TInt: it calls the MEOS function whose second operand has the type of other.
-func (x *TInt) ANotEqual(other any) (int, error) {
+func (x *TInt) ANotEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_ne_temporal_temporal(v)
 	case int:
-		return x.op_always_ne_tint_int(v)
+		r, err := x.op_always_ne_tint_int(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("ANotEqual of TInt takes no %T", other)
+	return 0, false, fmt.Errorf("ANotEqual of TInt takes no %T", other)
 }
 
 // AlwaysEqual is the operator alwaysEqual of TInt: it calls the MEOS function whose second operand has the type of other.
-func (x *TInt) AlwaysEqual(other any) (int, error) {
+func (x *TInt) AlwaysEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_eq_temporal_temporal(v)
 	case int:
-		return x.op_always_eq_tint_int(v)
+		r, err := x.op_always_eq_tint_int(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("AlwaysEqual of TInt takes no %T", other)
+	return 0, false, fmt.Errorf("AlwaysEqual of TInt takes no %T", other)
 }
 
 // AlwaysGreaterEqual is the operator alwaysGreaterEqual of TInt: it calls the MEOS function whose second operand has the type of other.
-func (x *TInt) AlwaysGreaterEqual(other any) (int, error) {
+func (x *TInt) AlwaysGreaterEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_ge_temporal_temporal(v)
 	case int:
-		return x.op_always_ge_tint_int(v)
+		r, err := x.op_always_ge_tint_int(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("AlwaysGreaterEqual of TInt takes no %T", other)
+	return 0, false, fmt.Errorf("AlwaysGreaterEqual of TInt takes no %T", other)
 }
 
 // AlwaysGreaterThan is the operator alwaysGreaterThan of TInt: it calls the MEOS function whose second operand has the type of other.
-func (x *TInt) AlwaysGreaterThan(other any) (int, error) {
+func (x *TInt) AlwaysGreaterThan(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_gt_temporal_temporal(v)
 	case int:
-		return x.op_always_gt_tint_int(v)
+		r, err := x.op_always_gt_tint_int(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("AlwaysGreaterThan of TInt takes no %T", other)
+	return 0, false, fmt.Errorf("AlwaysGreaterThan of TInt takes no %T", other)
 }
 
 // AlwaysLessEqual is the operator alwaysLessEqual of TInt: it calls the MEOS function whose second operand has the type of other.
-func (x *TInt) AlwaysLessEqual(other any) (int, error) {
+func (x *TInt) AlwaysLessEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_le_temporal_temporal(v)
 	case int:
-		return x.op_always_le_tint_int(v)
+		r, err := x.op_always_le_tint_int(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("AlwaysLessEqual of TInt takes no %T", other)
+	return 0, false, fmt.Errorf("AlwaysLessEqual of TInt takes no %T", other)
 }
 
 // AlwaysLessThan is the operator alwaysLessThan of TInt: it calls the MEOS function whose second operand has the type of other.
-func (x *TInt) AlwaysLessThan(other any) (int, error) {
+func (x *TInt) AlwaysLessThan(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_lt_temporal_temporal(v)
 	case int:
-		return x.op_always_lt_tint_int(v)
+		r, err := x.op_always_lt_tint_int(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("AlwaysLessThan of TInt takes no %T", other)
+	return 0, false, fmt.Errorf("AlwaysLessThan of TInt takes no %T", other)
 }
 
 // AlwaysNotEqual is the operator alwaysNotEqual of TInt: it calls the MEOS function whose second operand has the type of other.
-func (x *TInt) AlwaysNotEqual(other any) (int, error) {
+func (x *TInt) AlwaysNotEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_ne_temporal_temporal(v)
 	case int:
-		return x.op_always_ne_tint_int(v)
+		r, err := x.op_always_ne_tint_int(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("AlwaysNotEqual of TInt takes no %T", other)
+	return 0, false, fmt.Errorf("AlwaysNotEqual of TInt takes no %T", other)
 }
 
 // op_ever_eq_tint_int is MEOS ever_eq_tint_int.
@@ -580,14 +592,15 @@ func (x *TInt) op_ever_eq_tint_int(i int) (int, error) {
 }
 
 // EEqual is the operator eEqual of TInt: it calls the MEOS function whose second operand has the type of other.
-func (x *TInt) EEqual(other any) (int, error) {
+func (x *TInt) EEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_eq_temporal_temporal(v)
 	case int:
-		return x.op_ever_eq_tint_int(v)
+		r, err := x.op_ever_eq_tint_int(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("EEqual of TInt takes no %T", other)
+	return 0, false, fmt.Errorf("EEqual of TInt takes no %T", other)
 }
 
 // op_ever_ge_tint_int is MEOS ever_ge_tint_int.
@@ -601,14 +614,15 @@ func (x *TInt) op_ever_ge_tint_int(i int) (int, error) {
 }
 
 // EGreaterEqual is the operator eGreaterEqual of TInt: it calls the MEOS function whose second operand has the type of other.
-func (x *TInt) EGreaterEqual(other any) (int, error) {
+func (x *TInt) EGreaterEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_ge_temporal_temporal(v)
 	case int:
-		return x.op_ever_ge_tint_int(v)
+		r, err := x.op_ever_ge_tint_int(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("EGreaterEqual of TInt takes no %T", other)
+	return 0, false, fmt.Errorf("EGreaterEqual of TInt takes no %T", other)
 }
 
 // op_ever_gt_tint_int is MEOS ever_gt_tint_int.
@@ -622,14 +636,15 @@ func (x *TInt) op_ever_gt_tint_int(i int) (int, error) {
 }
 
 // EGreaterThan is the operator eGreaterThan of TInt: it calls the MEOS function whose second operand has the type of other.
-func (x *TInt) EGreaterThan(other any) (int, error) {
+func (x *TInt) EGreaterThan(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_gt_temporal_temporal(v)
 	case int:
-		return x.op_ever_gt_tint_int(v)
+		r, err := x.op_ever_gt_tint_int(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("EGreaterThan of TInt takes no %T", other)
+	return 0, false, fmt.Errorf("EGreaterThan of TInt takes no %T", other)
 }
 
 // op_ever_le_tint_int is MEOS ever_le_tint_int.
@@ -643,14 +658,15 @@ func (x *TInt) op_ever_le_tint_int(i int) (int, error) {
 }
 
 // ELessEqual is the operator eLessEqual of TInt: it calls the MEOS function whose second operand has the type of other.
-func (x *TInt) ELessEqual(other any) (int, error) {
+func (x *TInt) ELessEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_le_temporal_temporal(v)
 	case int:
-		return x.op_ever_le_tint_int(v)
+		r, err := x.op_ever_le_tint_int(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("ELessEqual of TInt takes no %T", other)
+	return 0, false, fmt.Errorf("ELessEqual of TInt takes no %T", other)
 }
 
 // op_ever_lt_tint_int is MEOS ever_lt_tint_int.
@@ -664,14 +680,15 @@ func (x *TInt) op_ever_lt_tint_int(i int) (int, error) {
 }
 
 // ELessThan is the operator eLessThan of TInt: it calls the MEOS function whose second operand has the type of other.
-func (x *TInt) ELessThan(other any) (int, error) {
+func (x *TInt) ELessThan(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_lt_temporal_temporal(v)
 	case int:
-		return x.op_ever_lt_tint_int(v)
+		r, err := x.op_ever_lt_tint_int(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("ELessThan of TInt takes no %T", other)
+	return 0, false, fmt.Errorf("ELessThan of TInt takes no %T", other)
 }
 
 // op_ever_ne_tint_int is MEOS ever_ne_tint_int.
@@ -685,80 +702,87 @@ func (x *TInt) op_ever_ne_tint_int(i int) (int, error) {
 }
 
 // ENotEqual is the operator eNotEqual of TInt: it calls the MEOS function whose second operand has the type of other.
-func (x *TInt) ENotEqual(other any) (int, error) {
+func (x *TInt) ENotEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_ne_temporal_temporal(v)
 	case int:
-		return x.op_ever_ne_tint_int(v)
+		r, err := x.op_ever_ne_tint_int(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("ENotEqual of TInt takes no %T", other)
+	return 0, false, fmt.Errorf("ENotEqual of TInt takes no %T", other)
 }
 
 // EverEqual is the operator everEqual of TInt: it calls the MEOS function whose second operand has the type of other.
-func (x *TInt) EverEqual(other any) (int, error) {
+func (x *TInt) EverEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_eq_temporal_temporal(v)
 	case int:
-		return x.op_ever_eq_tint_int(v)
+		r, err := x.op_ever_eq_tint_int(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("EverEqual of TInt takes no %T", other)
+	return 0, false, fmt.Errorf("EverEqual of TInt takes no %T", other)
 }
 
 // EverGreaterEqual is the operator everGreaterEqual of TInt: it calls the MEOS function whose second operand has the type of other.
-func (x *TInt) EverGreaterEqual(other any) (int, error) {
+func (x *TInt) EverGreaterEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_ge_temporal_temporal(v)
 	case int:
-		return x.op_ever_ge_tint_int(v)
+		r, err := x.op_ever_ge_tint_int(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("EverGreaterEqual of TInt takes no %T", other)
+	return 0, false, fmt.Errorf("EverGreaterEqual of TInt takes no %T", other)
 }
 
 // EverGreaterThan is the operator everGreaterThan of TInt: it calls the MEOS function whose second operand has the type of other.
-func (x *TInt) EverGreaterThan(other any) (int, error) {
+func (x *TInt) EverGreaterThan(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_gt_temporal_temporal(v)
 	case int:
-		return x.op_ever_gt_tint_int(v)
+		r, err := x.op_ever_gt_tint_int(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("EverGreaterThan of TInt takes no %T", other)
+	return 0, false, fmt.Errorf("EverGreaterThan of TInt takes no %T", other)
 }
 
 // EverLessEqual is the operator everLessEqual of TInt: it calls the MEOS function whose second operand has the type of other.
-func (x *TInt) EverLessEqual(other any) (int, error) {
+func (x *TInt) EverLessEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_le_temporal_temporal(v)
 	case int:
-		return x.op_ever_le_tint_int(v)
+		r, err := x.op_ever_le_tint_int(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("EverLessEqual of TInt takes no %T", other)
+	return 0, false, fmt.Errorf("EverLessEqual of TInt takes no %T", other)
 }
 
 // EverLessThan is the operator everLessThan of TInt: it calls the MEOS function whose second operand has the type of other.
-func (x *TInt) EverLessThan(other any) (int, error) {
+func (x *TInt) EverLessThan(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_lt_temporal_temporal(v)
 	case int:
-		return x.op_ever_lt_tint_int(v)
+		r, err := x.op_ever_lt_tint_int(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("EverLessThan of TInt takes no %T", other)
+	return 0, false, fmt.Errorf("EverLessThan of TInt takes no %T", other)
 }
 
 // EverNotEqual is the operator everNotEqual of TInt: it calls the MEOS function whose second operand has the type of other.
-func (x *TInt) EverNotEqual(other any) (int, error) {
+func (x *TInt) EverNotEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_ne_temporal_temporal(v)
 	case int:
-		return x.op_ever_ne_tint_int(v)
+		r, err := x.op_ever_ne_tint_int(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("EverNotEqual of TInt takes no %T", other)
+	return 0, false, fmt.Errorf("EverNotEqual of TInt takes no %T", other)
 }
 
 // op_nad_tint_int is MEOS nad_tint_int.
@@ -783,40 +807,48 @@ func (x *TInt) op_nad_tint_intspan(s *Span) (int, error) {
 }
 
 // op_nad_tint_tbox is MEOS nad_tint_tbox.
-func (x *TInt) op_nad_tint_tbox(bbox *TBox) (int, error) {
+func (x *TInt) op_nad_tint_tbox(bbox *TBox) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(bbox)
 	_r0, _err := functions.NadTintTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // op_nad_tint_tint is MEOS nad_tint_tint.
-func (x *TInt) op_nad_tint_tint(temp2 *Temporal) (int, error) {
+func (x *TInt) op_nad_tint_tint(temp2 *Temporal) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.NadTintTint(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // Nad is the operator nad of TInt: it calls the MEOS function whose second operand has the type of other.
-func (x *TInt) Nad(other any) (int, error) {
+func (x *TInt) Nad(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Span:
-		return x.op_nad_tint_intspan(v)
+		r, err := x.op_nad_tint_intspan(v)
+		return r, err == nil, err
 	case *TBox:
 		return x.op_nad_tint_tbox(v)
 	case *Temporal:
 		return x.op_nad_tint_tint(v)
 	case int:
-		return x.op_nad_tint_int(v)
+		r, err := x.op_nad_tint_int(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("Nad of TInt takes no %T", other)
+	return 0, false, fmt.Errorf("Nad of TInt takes no %T", other)
 }
 
 // op_add_tint_int is MEOS add_tint_int.

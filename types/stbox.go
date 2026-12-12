@@ -207,13 +207,16 @@ func (x *STBox) ToTstzspan() (*Span, error) {
 }
 
 // Area is MEOS stbox_area.
-func (x *STBox) Area(spheroid bool) (float64, error) {
+func (x *STBox) Area(spheroid bool) (float64, bool, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.STBOXArea(functions.STBoxFromPointer(x.Pointer()), spheroid)
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // Hash is MEOS stbox_hash.
@@ -277,13 +280,16 @@ func (x *STBox) IsGeodetic() (bool, error) {
 }
 
 // Perimeter is MEOS stbox_perimeter.
-func (x *STBox) Perimeter(spheroid bool) (float64, error) {
+func (x *STBox) Perimeter(spheroid bool) (float64, bool, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.STBOXPerimeter(functions.STBoxFromPointer(x.Pointer()), spheroid)
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // TMax is MEOS stbox_tmax.
@@ -339,13 +345,16 @@ func (x *STBox) TMinInc() (bool, bool, error) {
 }
 
 // Volume is MEOS stbox_volume.
-func (x *STBox) Volume() (float64, error) {
+func (x *STBox) Volume() (float64, bool, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.STBOXVolume(functions.STBoxFromPointer(x.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // XMax is MEOS stbox_xmax.

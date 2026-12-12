@@ -311,157 +311,178 @@ func (x *TPCPoint) String() string {
 }
 
 // op_always_eq_tpcpoint_pcpoint is MEOS always_eq_tpcpoint_pcpoint.
-func (x *TPCPoint) op_always_eq_tpcpoint_pcpoint(pt *PCPoint) (int, error) {
+func (x *TPCPoint) op_always_eq_tpcpoint_pcpoint(pt *PCPoint) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(pt)
 	_r0, _err := functions.AlwaysEqTpcpointPcpoint(functions.TemporalFromPointer(x.Pointer()), functions.PcpointFromPointer(pt.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // op_always_eq_tpcpoint_tpcpoint is MEOS always_eq_tpcpoint_tpcpoint.
-func (x *TPCPoint) op_always_eq_tpcpoint_tpcpoint(temp2 *Temporal) (int, error) {
+func (x *TPCPoint) op_always_eq_tpcpoint_tpcpoint(temp2 *Temporal) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.AlwaysEqTpcpointTpcpoint(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // AEqual is the operator aEqual of TPCPoint: it calls the MEOS function whose second operand has the type of other.
-func (x *TPCPoint) AEqual(other any) (int, error) {
+func (x *TPCPoint) AEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *PCPoint:
 		return x.op_always_eq_tpcpoint_pcpoint(v)
 	case *Temporal:
 		return x.op_always_eq_tpcpoint_tpcpoint(v)
 	}
-	return 0, fmt.Errorf("AEqual of TPCPoint takes no %T", other)
+	return 0, false, fmt.Errorf("AEqual of TPCPoint takes no %T", other)
 }
 
 // op_always_ne_tpcpoint_pcpoint is MEOS always_ne_tpcpoint_pcpoint.
-func (x *TPCPoint) op_always_ne_tpcpoint_pcpoint(pt *PCPoint) (int, error) {
+func (x *TPCPoint) op_always_ne_tpcpoint_pcpoint(pt *PCPoint) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(pt)
 	_r0, _err := functions.AlwaysNeTpcpointPcpoint(functions.TemporalFromPointer(x.Pointer()), functions.PcpointFromPointer(pt.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // op_always_ne_tpcpoint_tpcpoint is MEOS always_ne_tpcpoint_tpcpoint.
-func (x *TPCPoint) op_always_ne_tpcpoint_tpcpoint(temp2 *Temporal) (int, error) {
+func (x *TPCPoint) op_always_ne_tpcpoint_tpcpoint(temp2 *Temporal) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.AlwaysNeTpcpointTpcpoint(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // ANotEqual is the operator aNotEqual of TPCPoint: it calls the MEOS function whose second operand has the type of other.
-func (x *TPCPoint) ANotEqual(other any) (int, error) {
+func (x *TPCPoint) ANotEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *PCPoint:
 		return x.op_always_ne_tpcpoint_pcpoint(v)
 	case *Temporal:
 		return x.op_always_ne_tpcpoint_tpcpoint(v)
 	}
-	return 0, fmt.Errorf("ANotEqual of TPCPoint takes no %T", other)
+	return 0, false, fmt.Errorf("ANotEqual of TPCPoint takes no %T", other)
 }
 
 // op_always_overlaps_tpcpoint_tpcbox is MEOS always_overlaps_tpcpoint_tpcbox.
-func (x *TPCPoint) op_always_overlaps_tpcpoint_tpcbox(bbox *TPCBox) (int, error) {
+func (x *TPCPoint) op_always_overlaps_tpcpoint_tpcbox(bbox *TPCBox) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(bbox)
 	_r0, _err := functions.AlwaysOverlapsTpcpointTpcbox(functions.TemporalFromPointer(x.Pointer()), functions.TPCBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // AOverlaps is the operator aOverlaps of TPCPoint: it calls the MEOS function whose second operand has the type of other.
-func (x *TPCPoint) AOverlaps(other any) (int, error) {
+func (x *TPCPoint) AOverlaps(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *TPCBox:
 		return x.op_always_overlaps_tpcpoint_tpcbox(v)
 	case *Temporal:
 		return x.op_always_overlaps_temporal_temporal(v)
 	}
-	return 0, fmt.Errorf("AOverlaps of TPCPoint takes no %T", other)
+	return 0, false, fmt.Errorf("AOverlaps of TPCPoint takes no %T", other)
 }
 
 // AlwaysEqual is the operator alwaysEqual of TPCPoint: it calls the MEOS function whose second operand has the type of other.
-func (x *TPCPoint) AlwaysEqual(other any) (int, error) {
+func (x *TPCPoint) AlwaysEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *PCPoint:
 		return x.op_always_eq_tpcpoint_pcpoint(v)
 	case *Temporal:
 		return x.op_always_eq_tpcpoint_tpcpoint(v)
 	}
-	return 0, fmt.Errorf("AlwaysEqual of TPCPoint takes no %T", other)
+	return 0, false, fmt.Errorf("AlwaysEqual of TPCPoint takes no %T", other)
 }
 
 // AlwaysNotEqual is the operator alwaysNotEqual of TPCPoint: it calls the MEOS function whose second operand has the type of other.
-func (x *TPCPoint) AlwaysNotEqual(other any) (int, error) {
+func (x *TPCPoint) AlwaysNotEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *PCPoint:
 		return x.op_always_ne_tpcpoint_pcpoint(v)
 	case *Temporal:
 		return x.op_always_ne_tpcpoint_tpcpoint(v)
 	}
-	return 0, fmt.Errorf("AlwaysNotEqual of TPCPoint takes no %T", other)
+	return 0, false, fmt.Errorf("AlwaysNotEqual of TPCPoint takes no %T", other)
 }
 
 // AlwaysOverlaps is the operator alwaysOverlaps of TPCPoint: it calls the MEOS function whose second operand has the type of other.
-func (x *TPCPoint) AlwaysOverlaps(other any) (int, error) {
+func (x *TPCPoint) AlwaysOverlaps(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *TPCBox:
 		return x.op_always_overlaps_tpcpoint_tpcbox(v)
 	case *Temporal:
 		return x.op_always_overlaps_temporal_temporal(v)
 	}
-	return 0, fmt.Errorf("AlwaysOverlaps of TPCPoint takes no %T", other)
+	return 0, false, fmt.Errorf("AlwaysOverlaps of TPCPoint takes no %T", other)
 }
 
 // op_ever_eq_tpcpoint_pcpoint is MEOS ever_eq_tpcpoint_pcpoint.
-func (x *TPCPoint) op_ever_eq_tpcpoint_pcpoint(pt *PCPoint) (int, error) {
+func (x *TPCPoint) op_ever_eq_tpcpoint_pcpoint(pt *PCPoint) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(pt)
 	_r0, _err := functions.EverEqTpcpointPcpoint(functions.TemporalFromPointer(x.Pointer()), functions.PcpointFromPointer(pt.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // op_ever_eq_tpcpoint_tpcpoint is MEOS ever_eq_tpcpoint_tpcpoint.
-func (x *TPCPoint) op_ever_eq_tpcpoint_tpcpoint(temp2 *Temporal) (int, error) {
+func (x *TPCPoint) op_ever_eq_tpcpoint_tpcpoint(temp2 *Temporal) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.EverEqTpcpointTpcpoint(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // EEqual is the operator eEqual of TPCPoint: it calls the MEOS function whose second operand has the type of other.
-func (x *TPCPoint) EEqual(other any) (int, error) {
+func (x *TPCPoint) EEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *PCPoint:
 		return x.op_ever_eq_tpcpoint_pcpoint(v)
 	case *Temporal:
 		return x.op_ever_eq_tpcpoint_tpcpoint(v)
 	}
-	return 0, fmt.Errorf("EEqual of TPCPoint takes no %T", other)
+	return 0, false, fmt.Errorf("EEqual of TPCPoint takes no %T", other)
 }
 
 // op_eintersects_tpcpoint_geo is MEOS eintersects_tpcpoint_geo.
@@ -481,69 +502,78 @@ func (x *TPCPoint) EIntersects(gs *Geo) (bool, error) {
 }
 
 // op_ever_ne_tpcpoint_pcpoint is MEOS ever_ne_tpcpoint_pcpoint.
-func (x *TPCPoint) op_ever_ne_tpcpoint_pcpoint(pt *PCPoint) (int, error) {
+func (x *TPCPoint) op_ever_ne_tpcpoint_pcpoint(pt *PCPoint) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(pt)
 	_r0, _err := functions.EverNeTpcpointPcpoint(functions.TemporalFromPointer(x.Pointer()), functions.PcpointFromPointer(pt.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // op_ever_ne_tpcpoint_tpcpoint is MEOS ever_ne_tpcpoint_tpcpoint.
-func (x *TPCPoint) op_ever_ne_tpcpoint_tpcpoint(temp2 *Temporal) (int, error) {
+func (x *TPCPoint) op_ever_ne_tpcpoint_tpcpoint(temp2 *Temporal) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.EverNeTpcpointTpcpoint(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // ENotEqual is the operator eNotEqual of TPCPoint: it calls the MEOS function whose second operand has the type of other.
-func (x *TPCPoint) ENotEqual(other any) (int, error) {
+func (x *TPCPoint) ENotEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *PCPoint:
 		return x.op_ever_ne_tpcpoint_pcpoint(v)
 	case *Temporal:
 		return x.op_ever_ne_tpcpoint_tpcpoint(v)
 	}
-	return 0, fmt.Errorf("ENotEqual of TPCPoint takes no %T", other)
+	return 0, false, fmt.Errorf("ENotEqual of TPCPoint takes no %T", other)
 }
 
 // op_ever_overlaps_tpcpoint_tpcbox is MEOS ever_overlaps_tpcpoint_tpcbox.
-func (x *TPCPoint) op_ever_overlaps_tpcpoint_tpcbox(bbox *TPCBox) (int, error) {
+func (x *TPCPoint) op_ever_overlaps_tpcpoint_tpcbox(bbox *TPCBox) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(bbox)
 	_r0, _err := functions.EverOverlapsTpcpointTpcbox(functions.TemporalFromPointer(x.Pointer()), functions.TPCBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // EOverlaps is the operator eOverlaps of TPCPoint: it calls the MEOS function whose second operand has the type of other.
-func (x *TPCPoint) EOverlaps(other any) (int, error) {
+func (x *TPCPoint) EOverlaps(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *TPCBox:
 		return x.op_ever_overlaps_tpcpoint_tpcbox(v)
 	case *Temporal:
 		return x.op_ever_overlaps_temporal_temporal(v)
 	}
-	return 0, fmt.Errorf("EOverlaps of TPCPoint takes no %T", other)
+	return 0, false, fmt.Errorf("EOverlaps of TPCPoint takes no %T", other)
 }
 
 // EverEqual is the operator everEqual of TPCPoint: it calls the MEOS function whose second operand has the type of other.
-func (x *TPCPoint) EverEqual(other any) (int, error) {
+func (x *TPCPoint) EverEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *PCPoint:
 		return x.op_ever_eq_tpcpoint_pcpoint(v)
 	case *Temporal:
 		return x.op_ever_eq_tpcpoint_tpcpoint(v)
 	}
-	return 0, fmt.Errorf("EverEqual of TPCPoint takes no %T", other)
+	return 0, false, fmt.Errorf("EverEqual of TPCPoint takes no %T", other)
 }
 
 // EverIntersects is the operator everIntersects of TPCPoint, MEOS eintersects_tpcpoint_geo.
@@ -552,40 +582,43 @@ func (x *TPCPoint) EverIntersects(gs *Geo) (bool, error) {
 }
 
 // EverNotEqual is the operator everNotEqual of TPCPoint: it calls the MEOS function whose second operand has the type of other.
-func (x *TPCPoint) EverNotEqual(other any) (int, error) {
+func (x *TPCPoint) EverNotEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *PCPoint:
 		return x.op_ever_ne_tpcpoint_pcpoint(v)
 	case *Temporal:
 		return x.op_ever_ne_tpcpoint_tpcpoint(v)
 	}
-	return 0, fmt.Errorf("EverNotEqual of TPCPoint takes no %T", other)
+	return 0, false, fmt.Errorf("EverNotEqual of TPCPoint takes no %T", other)
 }
 
 // EverOverlaps is the operator everOverlaps of TPCPoint: it calls the MEOS function whose second operand has the type of other.
-func (x *TPCPoint) EverOverlaps(other any) (int, error) {
+func (x *TPCPoint) EverOverlaps(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *TPCBox:
 		return x.op_ever_overlaps_tpcpoint_tpcbox(v)
 	case *Temporal:
 		return x.op_ever_overlaps_temporal_temporal(v)
 	}
-	return 0, fmt.Errorf("EverOverlaps of TPCPoint takes no %T", other)
+	return 0, false, fmt.Errorf("EverOverlaps of TPCPoint takes no %T", other)
 }
 
 // op_nad_tpcpoint_geo is MEOS nad_tpcpoint_geo.
-func (x *TPCPoint) op_nad_tpcpoint_geo(gs *Geo) (float64, error) {
+func (x *TPCPoint) op_nad_tpcpoint_geo(gs *Geo) (float64, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.NadTpcpointGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // Nad is the operator nad of TPCPoint, MEOS nad_tpcpoint_geo.
-func (x *TPCPoint) Nad(gs *Geo) (float64, error) {
+func (x *TPCPoint) Nad(gs *Geo) (float64, bool, error) {
 	return x.op_nad_tpcpoint_geo(gs)
 }
 

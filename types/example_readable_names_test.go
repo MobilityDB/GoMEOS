@@ -11,9 +11,9 @@ import (
 // #ExampleTemporal_EEqual reads EEqual.
 func ExampleTFloat_EverLessThan() {
 	seq, _ := types.TFloatFromText("[1@2022-10-01, 3@2022-10-03]")
-	short, _ := seq.ELessThan(2.0)
-	ever, _ := seq.EverLessThan(2.0)
-	always, _ := seq.AlwaysLessThan(2.0)
+	short, _, _ := seq.ELessThan(2.0)
+	ever, _, _ := seq.EverLessThan(2.0)
+	always, _, _ := seq.AlwaysLessThan(2.0)
 	fmt.Println(short == ever, ever, always)
 	// Output:
 	// true 1 0

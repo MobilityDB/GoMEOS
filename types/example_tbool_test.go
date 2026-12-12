@@ -49,10 +49,10 @@ func ExampleTBool_ValueAtTimestamptz() {
 
 func ExampleTBool_EEqual() {
 	seq, _ := types.TBoolFromText("{FALSE@2022-10-01, FALSE@2022-10-02,FALSE@2022-10-03}")
-	res, _ := seq.EEqual(true)
-	fmt.Println(res == 1)
+	res, ok, _ := seq.EEqual(true)
+	fmt.Println(res == 1, ok)
 	// Output:
-	// false
+	// false true
 }
 
 func ExampleTBool_TEqual() {

@@ -295,25 +295,28 @@ func (x *TNumber) DeltaValue() (*Temporal, error) {
 }
 
 // op_always_overlaps_tnumber_tbox is MEOS always_overlaps_tnumber_tbox.
-func (x *TNumber) op_always_overlaps_tnumber_tbox(bbox *TBox) (int, error) {
+func (x *TNumber) op_always_overlaps_tnumber_tbox(bbox *TBox) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(bbox)
 	_r0, _err := functions.AlwaysOverlapsTnumberTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // AOverlaps is the operator aOverlaps of TNumber: it calls the MEOS function whose second operand has the type of other.
-func (x *TNumber) AOverlaps(other any) (int, error) {
+func (x *TNumber) AOverlaps(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *TBox:
 		return x.op_always_overlaps_tnumber_tbox(v)
 	case *Temporal:
 		return x.op_always_overlaps_temporal_temporal(v)
 	}
-	return 0, fmt.Errorf("AOverlaps of TNumber takes no %T", other)
+	return 0, false, fmt.Errorf("AOverlaps of TNumber takes no %T", other)
 }
 
 // op_adjacent_tnumber_numspan is MEOS adjacent_tnumber_numspan.
@@ -402,14 +405,14 @@ func (x *TNumber) After(other any) (bool, error) {
 }
 
 // AlwaysOverlaps is the operator alwaysOverlaps of TNumber: it calls the MEOS function whose second operand has the type of other.
-func (x *TNumber) AlwaysOverlaps(other any) (int, error) {
+func (x *TNumber) AlwaysOverlaps(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *TBox:
 		return x.op_always_overlaps_tnumber_tbox(v)
 	case *Temporal:
 		return x.op_always_overlaps_temporal_temporal(v)
 	}
-	return 0, fmt.Errorf("AlwaysOverlaps of TNumber takes no %T", other)
+	return 0, false, fmt.Errorf("AlwaysOverlaps of TNumber takes no %T", other)
 }
 
 // op_before_tnumber_tbox is MEOS before_tnumber_tbox.
@@ -546,36 +549,39 @@ func (x *TNumber) Contains(other any) (bool, error) {
 }
 
 // op_ever_overlaps_tnumber_tbox is MEOS ever_overlaps_tnumber_tbox.
-func (x *TNumber) op_ever_overlaps_tnumber_tbox(bbox *TBox) (int, error) {
+func (x *TNumber) op_ever_overlaps_tnumber_tbox(bbox *TBox) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(bbox)
 	_r0, _err := functions.EverOverlapsTnumberTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // EOverlaps is the operator eOverlaps of TNumber: it calls the MEOS function whose second operand has the type of other.
-func (x *TNumber) EOverlaps(other any) (int, error) {
+func (x *TNumber) EOverlaps(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *TBox:
 		return x.op_ever_overlaps_tnumber_tbox(v)
 	case *Temporal:
 		return x.op_ever_overlaps_temporal_temporal(v)
 	}
-	return 0, fmt.Errorf("EOverlaps of TNumber takes no %T", other)
+	return 0, false, fmt.Errorf("EOverlaps of TNumber takes no %T", other)
 }
 
 // EverOverlaps is the operator everOverlaps of TNumber: it calls the MEOS function whose second operand has the type of other.
-func (x *TNumber) EverOverlaps(other any) (int, error) {
+func (x *TNumber) EverOverlaps(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *TBox:
 		return x.op_ever_overlaps_tnumber_tbox(v)
 	case *Temporal:
 		return x.op_ever_overlaps_temporal_temporal(v)
 	}
-	return 0, fmt.Errorf("EverOverlaps of TNumber takes no %T", other)
+	return 0, false, fmt.Errorf("EverOverlaps of TNumber takes no %T", other)
 }
 
 // op_left_tnumber_numspan is MEOS left_tnumber_numspan.
