@@ -1099,6 +1099,20 @@ class Generator:
             if not built:
                 continue
             base = inherited.get(name)
+            # Go overloads no method, so the operator answers one type: the one its
+            # ancestor's operator answers, else the class's own. An overload answering
+            # another (a set and a span answer a span set) stays out of the dispatcher.
+            results = {em.result for _, em in built}
+            if len(results) > 1 or (base and base[0] not in results):
+                own = base[0] if base else f"(*{cls}, error)"
+                kept = [(code, em) for code, em in built if em.result == own]
+                for _, em in built:
+                    if em.result != own:
+                        self.deferred[cls].append(
+                            f"{oo}: {em.function} answers {em.result}, the operator {own}")
+                if not kept:
+                    continue
+                built = kept
             if len(built) == 1 and base is None:
                 # One overload: the typed method calls its helper, which a descendant's
                 # operator of the same name dispatches to through promotion, where a
