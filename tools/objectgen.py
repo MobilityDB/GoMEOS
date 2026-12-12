@@ -1049,11 +1049,13 @@ class Generator:
         whose parameter has that Go type, each overload an unexported helper
         (`op_<function>`) built by #method_for. The overloads an ancestor's method of
         the same name calls stay cases of it: Go promotes the ancestor's helpers to
-        the class, and a class's method of a name shadows its ancestor's.
+        the class, and a class's method of a name shadows its ancestor's. The
+        method answers #common_result of its overloads' results, so every overload is
+        a case of it, as every binding without overloading takes them all.
         A group is deferred, naming why, when its name is a method the class or an
         ancestor declares otherwise, when an overload takes other than one argument
-        beside its receiver, when two overloads answer differently, or when two
-        take the same Go type.
+        beside its receiver, when its overloads answer values of no common class, or
+        when two take the same Go type.
         An operator the object model makes static (`receiver: none`, an operation
         with no SQL commutator onto its right operand, `sub_float_raster`) takes
         its operands in SQL order and is a function of the class, as #method_for
@@ -1099,20 +1101,6 @@ class Generator:
             if not built:
                 continue
             base = inherited.get(name)
-            # Go overloads no method, so the operator answers one type: the one its
-            # ancestor's operator answers, else the class's own. An overload answering
-            # another (a set and a span answer a span set) stays out of the dispatcher.
-            results = {em.result for _, em in built}
-            if len(results) > 1 or (base and base[0] not in results):
-                own = base[0] if base else f"(*{cls}, error)"
-                kept = [(code, em) for code, em in built if em.result == own]
-                for _, em in built:
-                    if em.result != own:
-                        self.deferred[cls].append(
-                            f"{oo}: {em.function} answers {em.result}, the operator {own}")
-                if not kept:
-                    continue
-                built = kept
             if len(built) == 1 and base is None:
                 # One overload: the typed method calls its helper, which a descendant's
                 # operator of the same name dispatches to through promotion, where a
@@ -1128,12 +1116,23 @@ class Generator:
                            f"func ({self.receiver(cls)}) {name}({', '.join(em.decl)}) "
                            f"{em.result} {{\n\treturn {call}\n}}\n")
                 if len(em.decl) == 1:
-                    cases_of_cls[name] = (em.result, {em.decl[0].split(" ", 1)[1]: helper})
+                    cases_of_cls[name] = (em.result,
+                                          {em.decl[0].split(" ", 1)[1]: (helper, em.result)})
                 continue
-            results = {em.result for _, em in built} | ({base[0]} if base else set())
-            if len(results) > 1 or any(len(em.decl) != 1 for _, em in built):
+            if any(len(em.decl) != 1 for _, em in built):
+                self.deferred[cls].append(f"{oo}: its overloads take other than one argument")
+                continue
+            # Go overloads no method, so the operator is one method over every overload,
+            # as in every binding without overloading (PyMEOS, MEOS.js): its result is
+            # #common_result of its overloads' (a set and a span answer a span set, so
+            # Set's Intersection answers a Collection), each answer the value of its own
+            # class, which Cast reads back.
+            result = self.common_result({em.result for _, em in built}
+                                        | ({base[0]} if base else set()))
+            if result is None:
                 self.deferred[cls].append(
-                    f"{oo}: its overloads take other than one argument or answer differently")
+                    f"{oo}: its overloads answer {sorted({em.result for _, em in built})}, "
+                    f"of no common class")
                 continue
             cases = dict(base[1]) if base else {}
             own_types = [em.decl[0].split(" ", 1)[1] for _, em in built]
@@ -1146,8 +1145,7 @@ class Generator:
                     helpers.add(helper)
                     out.append(code.replace(f"// {em.name} is MEOS", f"// {helper} is MEOS", 1)
                                    .replace(f") {em.name}(", f") {helper}(", 1))
-                cases[gotype] = helper
-            result = results.pop()
+                cases[gotype] = (helper, em.result)
             rets = ([r.strip() for r in result.strip("()").split(",")][:-1]
                     if result.startswith("(") else [])
             fail = ", ".join([zero(r) for r in rets] + [
@@ -1157,7 +1155,14 @@ class Generator:
                      f"func ({self.receiver(cls)}) {name}(other any) {result} {{",
                      "\tswitch v := other.(type) {"]
             for gotype in sorted(cases):
-                lines.append(f"\tcase {gotype}:\n\t\treturn x.{cases[gotype]}(v)")
+                helper, answered = cases[gotype]
+                if answered == result:
+                    lines.append(f"\tcase {gotype}:\n\t\treturn x.{helper}(v)")
+                else:
+                    common = result[2:].split(",", 1)[0]
+                    lines.append(f"\tcase {gotype}:\n\t\tr, err := x.{helper}(v)\n"
+                                 f"\t\tif err != nil || r == nil {{\n\t\t\treturn nil, err\n\t\t}}\n"
+                                 f"\t\treturn Cast[{common}](r), nil")
             lines += ["\t}", f"\treturn {fail}", "}\n"]
             out.append("\n".join(lines))
             cases_of_cls[name] = (result, cases)
@@ -1165,6 +1170,26 @@ class Generator:
         self.method_names[cls] = (taken | set(self._METHOD_NAME.findall("\n".join(out)))
                                   ) - set(cases_of_cls) - set(inherited)
         return out
+
+    def common_result(self, results: set) -> str | None:
+        """The result of an operator whose overloads answer `results`, as
+        #operatorMethods of MEOS.js codegen/ObjectGenerator.ts joins its overloads'
+        results into one union: their one result, else, Go stating no union, when
+        each answers a value of a class, `(*C, error)` with C the nearest class every
+        one of them descends from by #ancestors (SpanSet and Set answer a
+        Collection), else None."""
+        if len(results) == 1:
+            return next(iter(results))
+        chains = []
+        for r in results:
+            if not (r.startswith("(*") and r.endswith(", error)")):
+                return None
+            c = r[2:].split(",", 1)[0]
+            chains.append([c] + self.m.ancestors(c))
+        for c in chains[0]:
+            if all(c in chain for chain in chains[1:]):
+                return f"(*{c}, error)"
+        return None
 
     def aggregate_class(self, agg: dict, value: dict) -> str | None:
         """The class of an aggregate, as #aggregateClass of MEOS.js's
