@@ -270,6 +270,28 @@ func (x *DateSet) op_distance_dateset_dateset(s2 *Set) (int, error) {
 	return _r0, nil
 }
 
+// op_distance_dateset_datespan is MEOS distance_dateset_datespan.
+func (x *DateSet) op_distance_dateset_datespan(s *Span) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
+	_r0, _err := functions.DistanceDatesetDatespan(functions.SetFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// op_distance_dateset_datespanset is MEOS distance_dateset_datespanset.
+func (x *DateSet) op_distance_dateset_datespanset(ss *SpanSet) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(ss)
+	_r0, _err := functions.DistanceDatesetDatespanset(functions.SetFromPointer(x.Pointer()), functions.SpanSetFromPointer(ss.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
 // op_distance_set_date is MEOS distance_set_date.
 func (x *DateSet) op_distance_set_date(d int32) (int, error) {
 	defer runtime.KeepAlive(x)
@@ -285,6 +307,10 @@ func (x *DateSet) Distance(other any) (int, error) {
 	switch v := other.(type) {
 	case *Set:
 		return x.op_distance_dateset_dateset(v)
+	case *Span:
+		return x.op_distance_dateset_datespan(v)
+	case *SpanSet:
+		return x.op_distance_dateset_datespanset(v)
 	case int32:
 		return x.op_distance_set_date(v)
 	}

@@ -354,6 +354,8 @@ func (x *TNumber) Adjacent(other any) (bool, error) {
 	switch v := other.(type) {
 	case *Span:
 		return x.op_adjacent_tnumber_numspan(v)
+	case *SpanSet:
+		return x.op_adjacent_temporal_tstzspanset(v)
 	case *TBox:
 		return x.op_adjacent_tnumber_tbox(v)
 	case *Temporal:
@@ -389,6 +391,8 @@ func (x *TNumber) After(other any) (bool, error) {
 	switch v := other.(type) {
 	case *Span:
 		return x.op_after_temporal_tstzspan(v)
+	case *SpanSet:
+		return x.op_after_temporal_tstzspanset(v)
 	case *TBox:
 		return x.op_after_tnumber_tbox(v)
 	case *Temporal:
@@ -435,6 +439,8 @@ func (x *TNumber) Before(other any) (bool, error) {
 	switch v := other.(type) {
 	case *Span:
 		return x.op_before_temporal_tstzspan(v)
+	case *SpanSet:
+		return x.op_before_temporal_tstzspanset(v)
 	case *TBox:
 		return x.op_before_tnumber_tbox(v)
 	case *Temporal:
@@ -481,6 +487,8 @@ func (x *TNumber) Contained(other any) (bool, error) {
 	switch v := other.(type) {
 	case *Span:
 		return x.op_contained_tnumber_numspan(v)
+	case *SpanSet:
+		return x.op_contained_temporal_tstzspanset(v)
 	case *TBox:
 		return x.op_contained_tnumber_tbox(v)
 	case *Temporal:
@@ -527,6 +535,8 @@ func (x *TNumber) Contains(other any) (bool, error) {
 	switch v := other.(type) {
 	case *Span:
 		return x.op_contains_tnumber_numspan(v)
+	case *SpanSet:
+		return x.op_contains_temporal_tstzspanset(v)
 	case *TBox:
 		return x.op_contains_tnumber_tbox(v)
 	case *Temporal:
@@ -641,6 +651,8 @@ func (x *TNumber) Overafter(other any) (bool, error) {
 	switch v := other.(type) {
 	case *Span:
 		return x.op_overafter_temporal_tstzspan(v)
+	case *SpanSet:
+		return x.op_overafter_temporal_tstzspanset(v)
 	case *TBox:
 		return x.op_overafter_tnumber_tbox(v)
 	case *Temporal:
@@ -676,6 +688,8 @@ func (x *TNumber) Overbefore(other any) (bool, error) {
 	switch v := other.(type) {
 	case *Span:
 		return x.op_overbefore_temporal_tstzspan(v)
+	case *SpanSet:
+		return x.op_overbefore_temporal_tstzspanset(v)
 	case *TBox:
 		return x.op_overbefore_tnumber_tbox(v)
 	case *Temporal:
@@ -722,6 +736,8 @@ func (x *TNumber) Overlaps(other any) (bool, error) {
 	switch v := other.(type) {
 	case *Span:
 		return x.op_overlaps_tnumber_numspan(v)
+	case *SpanSet:
+		return x.op_overlaps_temporal_tstzspanset(v)
 	case *TBox:
 		return x.op_overlaps_tnumber_tbox(v)
 	case *Temporal:
@@ -906,6 +922,8 @@ func (x *TNumber) Same(other any) (bool, error) {
 	switch v := other.(type) {
 	case *Span:
 		return x.op_same_tnumber_numspan(v)
+	case *SpanSet:
+		return x.op_same_temporal_tstzspanset(v)
 	case *TBox:
 		return x.op_same_tnumber_tbox(v)
 	case *Temporal:

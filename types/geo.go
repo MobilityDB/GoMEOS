@@ -496,6 +496,94 @@ func (x *Geo) Points() (*Geo, error) {
 	return GeoFromPointer(_r0.Pointer()), nil
 }
 
+// Contains is MEOS geo_contains.
+func (x *Geo) Contains(gs2 *Geo) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs2)
+	_r0, _err := functions.GeoContains(functions.GeomFromPointer(x.Pointer()), functions.GeomFromPointer(gs2.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// Covers is MEOS geo_covers.
+func (x *Geo) Covers(gs2 *Geo) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs2)
+	_r0, _err := functions.GeoCovers(functions.GeomFromPointer(x.Pointer()), functions.GeomFromPointer(gs2.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// Disjoint is MEOS geo_disjoint.
+func (x *Geo) Disjoint(gs2 *Geo, spheroid bool) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs2)
+	_r0, _err := functions.GeoDisjoint(functions.GeomFromPointer(x.Pointer()), functions.GeomFromPointer(gs2.Pointer()), spheroid)
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// Dwithin is MEOS geo_dwithin.
+func (x *Geo) Dwithin(gs2 *Geo, dist float64, spheroid bool) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs2)
+	_r0, _err := functions.GeoDwithin(functions.GeomFromPointer(x.Pointer()), functions.GeomFromPointer(gs2.Pointer()), dist, spheroid)
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// Intersects is MEOS geo_intersects.
+func (x *Geo) Intersects(gs2 *Geo, spheroid bool) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs2)
+	_r0, _err := functions.GeoIntersects(functions.GeomFromPointer(x.Pointer()), functions.GeomFromPointer(gs2.Pointer()), spheroid)
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// Relate is MEOS geo_relate.
+func (x *Geo) Relate(gs2 *Geo) (string, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs2)
+	_r0, _err := functions.GeoRelate(functions.GeomFromPointer(x.Pointer()), functions.GeomFromPointer(gs2.Pointer()))
+	if _err != nil {
+		return "", _err
+	}
+	return _r0, nil
+}
+
+// RelatePattern is MEOS geo_relate_pattern.
+func (x *Geo) RelatePattern(gs2 *Geo, patt string) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs2)
+	_r0, _err := functions.GeoRelatePattern(functions.GeomFromPointer(x.Pointer()), functions.GeomFromPointer(gs2.Pointer()), patt)
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// Touches is MEOS geo_touches.
+func (x *Geo) Touches(gs2 *Geo) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs2)
+	_r0, _err := functions.GeoTouches(functions.GeomFromPointer(x.Pointer()), functions.GeomFromPointer(gs2.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
 // Stboxes is MEOS geo_stboxes.
 func (x *Geo) Stboxes() ([]*STBox, error) {
 	defer runtime.KeepAlive(x)
@@ -604,6 +692,17 @@ func (x *Geo) Distance(gs2 *Geo, spheroid bool) (float64, error) {
 	return _r0, nil
 }
 
+// MaxDistance is MEOS geo_max_distance.
+func (x *Geo) MaxDistance(gs2 *Geo) (float64, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs2)
+	_r0, _err := functions.GeoMaxDistance(functions.GeomFromPointer(x.Pointer()), functions.GeomFromPointer(gs2.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
 // ShortestLine is MEOS geo_shortestline.
 func (x *Geo) ShortestLine(gs2 *Geo, spheroid bool) (*Geo, error) {
 	defer runtime.KeepAlive(x)
@@ -645,27 +744,6 @@ func (x *Geo) ToSet() (*Set, error) {
 		return nil, _err
 	}
 	return SetFromPointer(_r0.Pointer()), nil
-}
-
-// TimestamptzToStbox is MEOS geo_timestamptz_to_stbox.
-func (x *Geo) TimestamptzToStbox(t int64) (*STBox, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.GeoTimestamptzToSTBOX(functions.GeomFromPointer(x.Pointer()), t)
-	if _err != nil {
-		return nil, _err
-	}
-	return STBoxFromPointer(_r0.Pointer()), nil
-}
-
-// TstzspanToStbox is MEOS geo_tstzspan_to_stbox.
-func (x *Geo) TstzspanToStbox(s *Span) (*STBox, error) {
-	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(s)
-	_r0, _err := functions.GeoTstzspanToSTBOX(functions.GeomFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return STBoxFromPointer(_r0.Pointer()), nil
 }
 
 // ToStbox is MEOS geo_to_stbox.
@@ -835,6 +913,38 @@ func (x *Geo) String() string {
 	return s
 }
 
+// op_acontains_geo_tgeo is MEOS acontains_geo_tgeo.
+func (x *Geo) op_acontains_geo_tgeo(temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.AcontainsGeoTgeo(functions.GeomFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// AContains is the operator aContains of Geo, MEOS acontains_geo_tgeo.
+func (x *Geo) AContains(temp *Temporal) (int, error) {
+	return x.op_acontains_geo_tgeo(temp)
+}
+
+// op_acovers_geo_tgeo is MEOS acovers_geo_tgeo.
+func (x *Geo) op_acovers_geo_tgeo(temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.AcoversGeoTgeo(functions.GeomFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// ACovers is the operator aCovers of Geo, MEOS acovers_geo_tgeo.
+func (x *Geo) ACovers(temp *Temporal) (int, error) {
+	return x.op_acovers_geo_tgeo(temp)
+}
+
 // op_adisjoint_geo_tgeo is MEOS adisjoint_geo_tgeo.
 func (x *Geo) op_adisjoint_geo_tgeo(temp *Temporal) (int, error) {
 	defer runtime.KeepAlive(x)
@@ -915,6 +1025,32 @@ func (x *Geo) ANotEqual(temp *Temporal) (int, error) {
 	return x.op_always_ne_geo_tgeo(temp)
 }
 
+// op_atouches_geo_tpoint is MEOS atouches_geo_tpoint.
+func (x *Geo) op_atouches_geo_tpoint(temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.AtouchesGeoTpoint(functions.GeomFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// ATouches is the operator aTouches of Geo, MEOS atouches_geo_tpoint.
+func (x *Geo) ATouches(temp *Temporal) (int, error) {
+	return x.op_atouches_geo_tpoint(temp)
+}
+
+// AlwaysContains is the operator alwaysContains of Geo, MEOS acontains_geo_tgeo.
+func (x *Geo) AlwaysContains(temp *Temporal) (int, error) {
+	return x.op_acontains_geo_tgeo(temp)
+}
+
+// AlwaysCovers is the operator alwaysCovers of Geo, MEOS acovers_geo_tgeo.
+func (x *Geo) AlwaysCovers(temp *Temporal) (int, error) {
+	return x.op_acovers_geo_tgeo(temp)
+}
+
 // AlwaysDisjoint is the operator alwaysDisjoint of Geo, MEOS adisjoint_geo_tgeo.
 func (x *Geo) AlwaysDisjoint(temp *Temporal) (int, error) {
 	return x.op_adisjoint_geo_tgeo(temp)
@@ -940,6 +1076,11 @@ func (x *Geo) AlwaysNotEqual(temp *Temporal) (int, error) {
 	return x.op_always_ne_geo_tgeo(temp)
 }
 
+// AlwaysTouches is the operator alwaysTouches of Geo, MEOS atouches_geo_tpoint.
+func (x *Geo) AlwaysTouches(temp *Temporal) (int, error) {
+	return x.op_atouches_geo_tpoint(temp)
+}
+
 // op_contained_geo_set is MEOS contained_geo_set.
 func (x *Geo) op_contained_geo_set(s *Set) (bool, error) {
 	defer runtime.KeepAlive(x)
@@ -954,6 +1095,38 @@ func (x *Geo) op_contained_geo_set(s *Set) (bool, error) {
 // Contained is the operator contained of Geo, MEOS contained_geo_set.
 func (x *Geo) Contained(s *Set) (bool, error) {
 	return x.op_contained_geo_set(s)
+}
+
+// op_econtains_geo_tgeo is MEOS econtains_geo_tgeo.
+func (x *Geo) op_econtains_geo_tgeo(temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.EcontainsGeoTgeo(functions.GeomFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// EContains is the operator eContains of Geo, MEOS econtains_geo_tgeo.
+func (x *Geo) EContains(temp *Temporal) (int, error) {
+	return x.op_econtains_geo_tgeo(temp)
+}
+
+// op_ecovers_geo_tgeo is MEOS ecovers_geo_tgeo.
+func (x *Geo) op_ecovers_geo_tgeo(temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.EcoversGeoTgeo(functions.GeomFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// ECovers is the operator eCovers of Geo, MEOS ecovers_geo_tgeo.
+func (x *Geo) ECovers(temp *Temporal) (int, error) {
+	return x.op_ecovers_geo_tgeo(temp)
 }
 
 // op_edisjoint_geo_tgeo is MEOS edisjoint_geo_tgeo.
@@ -1036,6 +1209,32 @@ func (x *Geo) ENotEqual(temp *Temporal) (int, error) {
 	return x.op_ever_ne_geo_tgeo(temp)
 }
 
+// op_etouches_geo_tpoint is MEOS etouches_geo_tpoint.
+func (x *Geo) op_etouches_geo_tpoint(temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.EtouchesGeoTpoint(functions.GeomFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// ETouches is the operator eTouches of Geo, MEOS etouches_geo_tpoint.
+func (x *Geo) ETouches(temp *Temporal) (int, error) {
+	return x.op_etouches_geo_tpoint(temp)
+}
+
+// EverContains is the operator everContains of Geo, MEOS econtains_geo_tgeo.
+func (x *Geo) EverContains(temp *Temporal) (int, error) {
+	return x.op_econtains_geo_tgeo(temp)
+}
+
+// EverCovers is the operator everCovers of Geo, MEOS ecovers_geo_tgeo.
+func (x *Geo) EverCovers(temp *Temporal) (int, error) {
+	return x.op_ecovers_geo_tgeo(temp)
+}
+
 // EverDisjoint is the operator everDisjoint of Geo, MEOS edisjoint_geo_tgeo.
 func (x *Geo) EverDisjoint(temp *Temporal) (int, error) {
 	return x.op_edisjoint_geo_tgeo(temp)
@@ -1059,6 +1258,11 @@ func (x *Geo) EverIntersects(temp *Temporal) (int, error) {
 // EverNotEqual is the operator everNotEqual of Geo, MEOS ever_ne_geo_tgeo.
 func (x *Geo) EverNotEqual(temp *Temporal) (int, error) {
 	return x.op_ever_ne_geo_tgeo(temp)
+}
+
+// EverTouches is the operator everTouches of Geo, MEOS etouches_geo_tpoint.
+func (x *Geo) EverTouches(temp *Temporal) (int, error) {
+	return x.op_etouches_geo_tpoint(temp)
 }
 
 // op_intersection_geo_set is MEOS intersection_geo_set.
@@ -1091,6 +1295,38 @@ func (x *Geo) op_minus_geo_set(s *Set) (*Set, error) {
 // Minus is the operator minus of Geo, MEOS minus_geo_set.
 func (x *Geo) Minus(s *Set) (*Set, error) {
 	return x.op_minus_geo_set(s)
+}
+
+// op_tcontains_geo_tgeo is MEOS tcontains_geo_tgeo.
+func (x *Geo) op_tcontains_geo_tgeo(temp *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.TcontainsGeoTgeo(functions.GeomFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// TContains is the operator tContains of Geo, MEOS tcontains_geo_tgeo.
+func (x *Geo) TContains(temp *Temporal) (*Temporal, error) {
+	return x.op_tcontains_geo_tgeo(temp)
+}
+
+// op_tcovers_geo_tgeo is MEOS tcovers_geo_tgeo.
+func (x *Geo) op_tcovers_geo_tgeo(temp *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.TcoversGeoTgeo(functions.GeomFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// TCovers is the operator tCovers of Geo, MEOS tcovers_geo_tgeo.
+func (x *Geo) TCovers(temp *Temporal) (*Temporal, error) {
+	return x.op_tcovers_geo_tgeo(temp)
 }
 
 // op_tdisjoint_geo_tgeo is MEOS tdisjoint_geo_tgeo.
@@ -1173,6 +1409,32 @@ func (x *Geo) TNotEqual(temp *Temporal) (*Temporal, error) {
 	return x.op_tne_geo_tgeo(temp)
 }
 
+// op_ttouches_geo_tgeo is MEOS ttouches_geo_tgeo.
+func (x *Geo) op_ttouches_geo_tgeo(temp *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.TtouchesGeoTgeo(functions.GeomFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// TTouches is the operator tTouches of Geo, MEOS ttouches_geo_tgeo.
+func (x *Geo) TTouches(temp *Temporal) (*Temporal, error) {
+	return x.op_ttouches_geo_tgeo(temp)
+}
+
+// TemporalContains is the operator temporalContains of Geo, MEOS tcontains_geo_tgeo.
+func (x *Geo) TemporalContains(temp *Temporal) (*Temporal, error) {
+	return x.op_tcontains_geo_tgeo(temp)
+}
+
+// TemporalCovers is the operator temporalCovers of Geo, MEOS tcovers_geo_tgeo.
+func (x *Geo) TemporalCovers(temp *Temporal) (*Temporal, error) {
+	return x.op_tcovers_geo_tgeo(temp)
+}
+
 // TemporalDisjoint is the operator temporalDisjoint of Geo, MEOS tdisjoint_geo_tgeo.
 func (x *Geo) TemporalDisjoint(temp *Temporal) (*Temporal, error) {
 	return x.op_tdisjoint_geo_tgeo(temp)
@@ -1196,6 +1458,11 @@ func (x *Geo) TemporalIntersects(temp *Temporal) (*Temporal, error) {
 // TemporalNotEqual is the operator temporalNotEqual of Geo, MEOS tne_geo_tgeo.
 func (x *Geo) TemporalNotEqual(temp *Temporal) (*Temporal, error) {
 	return x.op_tne_geo_tgeo(temp)
+}
+
+// TemporalTouches is the operator temporalTouches of Geo, MEOS ttouches_geo_tgeo.
+func (x *Geo) TemporalTouches(temp *Temporal) (*Temporal, error) {
+	return x.op_ttouches_geo_tgeo(temp)
 }
 
 // op_union_geo_set is MEOS union_geo_set.

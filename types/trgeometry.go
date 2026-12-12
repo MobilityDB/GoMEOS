@@ -669,6 +669,17 @@ func (x *TRGeometry) MinusValue(pose *Pose) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
+// TRGeometryFromGeometryTpose is MEOS geometry_tpose_to_trgeometry.
+func TRGeometryFromGeometryTpose(gs *Geo, temp *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(gs)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.GeometryTposeToTrgeometry(functions.GeomFromPointer(gs.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
 // TRGeometryFromEWKB is the portable fromEWKB of MEOS temporal_from_wkb.
 func TRGeometryFromEWKB(wkb []byte) (*TRGeometry, error) {
 	r, err := TemporalFromBinary(wkb)

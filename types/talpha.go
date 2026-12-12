@@ -42,11 +42,24 @@ func (x *TAlpha) op_always_overlaps_temporal_tstzspan(s *Span) (int, error) {
 	return _r0, nil
 }
 
+// op_always_overlaps_temporal_tstzspanset is MEOS always_overlaps_temporal_tstzspanset.
+func (x *TAlpha) op_always_overlaps_temporal_tstzspanset(ss *SpanSet) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(ss)
+	_r0, _err := functions.AlwaysOverlapsTemporalTstzspanset(functions.TemporalFromPointer(x.Pointer()), functions.SpanSetFromPointer(ss.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
 // AOverlaps is the operator aOverlaps of TAlpha: it calls the MEOS function whose second operand has the type of other.
 func (x *TAlpha) AOverlaps(other any) (int, error) {
 	switch v := other.(type) {
 	case *Span:
 		return x.op_always_overlaps_temporal_tstzspan(v)
+	case *SpanSet:
+		return x.op_always_overlaps_temporal_tstzspanset(v)
 	case *Temporal:
 		return x.op_always_overlaps_temporal_temporal(v)
 	}
@@ -69,6 +82,8 @@ func (x *TAlpha) Adjacent(other any) (bool, error) {
 	switch v := other.(type) {
 	case *Span:
 		return x.op_adjacent_temporal_tstzspan(v)
+	case *SpanSet:
+		return x.op_adjacent_temporal_tstzspanset(v)
 	case *Temporal:
 		return x.op_adjacent_temporal_temporal(v)
 	}
@@ -91,6 +106,8 @@ func (x *TAlpha) After(other any) (bool, error) {
 	switch v := other.(type) {
 	case *Span:
 		return x.op_after_temporal_tstzspan(v)
+	case *SpanSet:
+		return x.op_after_temporal_tstzspanset(v)
 	case *Temporal:
 		return x.op_after_temporal_temporal(v)
 	}
@@ -102,6 +119,8 @@ func (x *TAlpha) AlwaysOverlaps(other any) (int, error) {
 	switch v := other.(type) {
 	case *Span:
 		return x.op_always_overlaps_temporal_tstzspan(v)
+	case *SpanSet:
+		return x.op_always_overlaps_temporal_tstzspanset(v)
 	case *Temporal:
 		return x.op_always_overlaps_temporal_temporal(v)
 	}
@@ -124,6 +143,8 @@ func (x *TAlpha) Before(other any) (bool, error) {
 	switch v := other.(type) {
 	case *Span:
 		return x.op_before_temporal_tstzspan(v)
+	case *SpanSet:
+		return x.op_before_temporal_tstzspanset(v)
 	case *Temporal:
 		return x.op_before_temporal_temporal(v)
 	}
@@ -146,6 +167,8 @@ func (x *TAlpha) Contained(other any) (bool, error) {
 	switch v := other.(type) {
 	case *Span:
 		return x.op_contained_temporal_tstzspan(v)
+	case *SpanSet:
+		return x.op_contained_temporal_tstzspanset(v)
 	case *Temporal:
 		return x.op_contained_temporal_temporal(v)
 	}
@@ -168,6 +191,8 @@ func (x *TAlpha) Contains(other any) (bool, error) {
 	switch v := other.(type) {
 	case *Span:
 		return x.op_contains_temporal_tstzspan(v)
+	case *SpanSet:
+		return x.op_contains_temporal_tstzspanset(v)
 	case *Temporal:
 		return x.op_contains_temporal_temporal(v)
 	}
@@ -185,11 +210,24 @@ func (x *TAlpha) op_ever_overlaps_temporal_tstzspan(s *Span) (int, error) {
 	return _r0, nil
 }
 
+// op_ever_overlaps_temporal_tstzspanset is MEOS ever_overlaps_temporal_tstzspanset.
+func (x *TAlpha) op_ever_overlaps_temporal_tstzspanset(ss *SpanSet) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(ss)
+	_r0, _err := functions.EverOverlapsTemporalTstzspanset(functions.TemporalFromPointer(x.Pointer()), functions.SpanSetFromPointer(ss.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
 // EOverlaps is the operator eOverlaps of TAlpha: it calls the MEOS function whose second operand has the type of other.
 func (x *TAlpha) EOverlaps(other any) (int, error) {
 	switch v := other.(type) {
 	case *Span:
 		return x.op_ever_overlaps_temporal_tstzspan(v)
+	case *SpanSet:
+		return x.op_ever_overlaps_temporal_tstzspanset(v)
 	case *Temporal:
 		return x.op_ever_overlaps_temporal_temporal(v)
 	}
@@ -201,6 +239,8 @@ func (x *TAlpha) EverOverlaps(other any) (int, error) {
 	switch v := other.(type) {
 	case *Span:
 		return x.op_ever_overlaps_temporal_tstzspan(v)
+	case *SpanSet:
+		return x.op_ever_overlaps_temporal_tstzspanset(v)
 	case *Temporal:
 		return x.op_ever_overlaps_temporal_temporal(v)
 	}
@@ -223,6 +263,8 @@ func (x *TAlpha) Overafter(other any) (bool, error) {
 	switch v := other.(type) {
 	case *Span:
 		return x.op_overafter_temporal_tstzspan(v)
+	case *SpanSet:
+		return x.op_overafter_temporal_tstzspanset(v)
 	case *Temporal:
 		return x.op_overafter_temporal_temporal(v)
 	}
@@ -245,6 +287,8 @@ func (x *TAlpha) Overbefore(other any) (bool, error) {
 	switch v := other.(type) {
 	case *Span:
 		return x.op_overbefore_temporal_tstzspan(v)
+	case *SpanSet:
+		return x.op_overbefore_temporal_tstzspanset(v)
 	case *Temporal:
 		return x.op_overbefore_temporal_temporal(v)
 	}
@@ -267,6 +311,8 @@ func (x *TAlpha) Overlaps(other any) (bool, error) {
 	switch v := other.(type) {
 	case *Span:
 		return x.op_overlaps_temporal_tstzspan(v)
+	case *SpanSet:
+		return x.op_overlaps_temporal_tstzspanset(v)
 	case *Temporal:
 		return x.op_overlaps_temporal_temporal(v)
 	}
@@ -289,6 +335,8 @@ func (x *TAlpha) Same(other any) (bool, error) {
 	switch v := other.(type) {
 	case *Span:
 		return x.op_same_temporal_tstzspan(v)
+	case *SpanSet:
+		return x.op_same_temporal_tstzspanset(v)
 	case *Temporal:
 		return x.op_same_temporal_temporal(v)
 	}

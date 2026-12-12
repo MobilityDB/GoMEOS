@@ -239,27 +239,6 @@ func (x *NPoint) SRID() (int32, error) {
 	return _r0, nil
 }
 
-// TimestamptzToStbox is MEOS npoint_timestamptz_to_stbox.
-func (x *NPoint) TimestamptzToStbox(t int64) (*STBox, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.NpointTimestamptzToSTBOX(functions.NpointFromPointer(x.Pointer()), t)
-	if _err != nil {
-		return nil, _err
-	}
-	return STBoxFromPointer(_r0.Pointer()), nil
-}
-
-// TstzspanToStbox is MEOS npoint_tstzspan_to_stbox.
-func (x *NPoint) TstzspanToStbox(s *Span) (*STBox, error) {
-	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(s)
-	_r0, _err := functions.NpointTstzspanToSTBOX(functions.NpointFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return STBoxFromPointer(_r0.Pointer()), nil
-}
-
 // Cmp is MEOS npoint_cmp.
 func (x *NPoint) Cmp(np2 *NPoint) (int, error) {
 	defer runtime.KeepAlive(x)

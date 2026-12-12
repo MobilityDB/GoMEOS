@@ -741,6 +741,27 @@ func (x *STBox) TimeTiles(duration *functions.Interval, torigin int64, border_in
 	return _out, nil
 }
 
+// STBoxFromGeoTimestamptz is MEOS geo_timestamptz_to_stbox.
+func STBoxFromGeoTimestamptz(gs *Geo, t int64) (*STBox, error) {
+	defer runtime.KeepAlive(gs)
+	_r0, _err := functions.GeoTimestamptzToSTBOX(functions.GeomFromPointer(gs.Pointer()), t)
+	if _err != nil {
+		return nil, _err
+	}
+	return STBoxFromPointer(_r0.Pointer()), nil
+}
+
+// STBoxFromGeoTstzspan is MEOS geo_tstzspan_to_stbox.
+func STBoxFromGeoTstzspan(gs *Geo, s *Span) (*STBox, error) {
+	defer runtime.KeepAlive(gs)
+	defer runtime.KeepAlive(s)
+	_r0, _err := functions.GeoTstzspanToSTBOX(functions.GeomFromPointer(gs.Pointer()), functions.SpanFromPointer(s.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return STBoxFromPointer(_r0.Pointer()), nil
+}
+
 // STBoxFromTimestamptz is MEOS timestamptz_to_stbox.
 func STBoxFromTimestamptz(t int64) (*STBox, error) {
 	_r0, _err := functions.TimestamptzToSTBOX(t)
@@ -764,6 +785,147 @@ func STBoxFromBox3d(bbox *functions.Box3D) (*STBox, error) {
 func STBoxFromGbox(bbox *functions.GBox) (*STBox, error) {
 	defer runtime.KeepAlive(bbox)
 	_r0, _err := functions.GboxToSTBOX(bbox)
+	if _err != nil {
+		return nil, _err
+	}
+	return STBoxFromPointer(_r0.Pointer()), nil
+}
+
+// STBoxFromCbufferTstzspan is MEOS cbuffer_tstzspan_to_stbox.
+func STBoxFromCbufferTstzspan(cb *CBuffer, s *Span) (*STBox, error) {
+	defer runtime.KeepAlive(cb)
+	defer runtime.KeepAlive(s)
+	_r0, _err := functions.CbufferTstzspanToSTBOX(functions.CbufferFromPointer(cb.Pointer()), functions.SpanFromPointer(s.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return STBoxFromPointer(_r0.Pointer()), nil
+}
+
+// STBoxFromCbufferTimestamptz is MEOS cbuffer_timestamptz_to_stbox.
+func STBoxFromCbufferTimestamptz(cb *CBuffer, t int64) (*STBox, error) {
+	defer runtime.KeepAlive(cb)
+	_r0, _err := functions.CbufferTimestamptzToSTBOX(functions.CbufferFromPointer(cb.Pointer()), t)
+	if _err != nil {
+		return nil, _err
+	}
+	return STBoxFromPointer(_r0.Pointer()), nil
+}
+
+// STBoxFromH3indexTimestamptz is MEOS h3index_timestamptz_to_stbox.
+func STBoxFromH3indexTimestamptz(cell H3Index, t int64) (*STBox, error) {
+	_r0, _err := functions.H3indexTimestamptzToSTBOX(functions.H3Index(cell), t)
+	if _err != nil {
+		return nil, _err
+	}
+	return STBoxFromPointer(_r0.Pointer()), nil
+}
+
+// STBoxFromH3indexTstzspan is MEOS h3index_tstzspan_to_stbox.
+func STBoxFromH3indexTstzspan(cell H3Index, s *Span) (*STBox, error) {
+	defer runtime.KeepAlive(s)
+	_r0, _err := functions.H3indexTstzspanToSTBOX(functions.H3Index(cell), functions.SpanFromPointer(s.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return STBoxFromPointer(_r0.Pointer()), nil
+}
+
+// STBoxFromNpointTimestamptz is MEOS npoint_timestamptz_to_stbox.
+func STBoxFromNpointTimestamptz(np *NPoint, t int64) (*STBox, error) {
+	defer runtime.KeepAlive(np)
+	_r0, _err := functions.NpointTimestamptzToSTBOX(functions.NpointFromPointer(np.Pointer()), t)
+	if _err != nil {
+		return nil, _err
+	}
+	return STBoxFromPointer(_r0.Pointer()), nil
+}
+
+// STBoxFromNpointTstzspan is MEOS npoint_tstzspan_to_stbox.
+func STBoxFromNpointTstzspan(np *NPoint, s *Span) (*STBox, error) {
+	defer runtime.KeepAlive(np)
+	defer runtime.KeepAlive(s)
+	_r0, _err := functions.NpointTstzspanToSTBOX(functions.NpointFromPointer(np.Pointer()), functions.SpanFromPointer(s.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return STBoxFromPointer(_r0.Pointer()), nil
+}
+
+// STBoxFromPoseTstzspan is MEOS pose_tstzspan_to_stbox.
+func STBoxFromPoseTstzspan(pose *Pose, s *Span) (*STBox, error) {
+	defer runtime.KeepAlive(pose)
+	defer runtime.KeepAlive(s)
+	_r0, _err := functions.PoseTstzspanToSTBOX(functions.PoseFromPointer(pose.Pointer()), functions.SpanFromPointer(s.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return STBoxFromPointer(_r0.Pointer()), nil
+}
+
+// STBoxFromPoseTimestamptz is MEOS pose_timestamptz_to_stbox.
+func STBoxFromPoseTimestamptz(pose *Pose, t int64) (*STBox, error) {
+	defer runtime.KeepAlive(pose)
+	_r0, _err := functions.PoseTimestamptzToSTBOX(functions.PoseFromPointer(pose.Pointer()), t)
+	if _err != nil {
+		return nil, _err
+	}
+	return STBoxFromPointer(_r0.Pointer()), nil
+}
+
+// STBoxFromPosechainTimestamptz is MEOS posechain_timestamptz_to_stbox.
+func STBoxFromPosechainTimestamptz(pc *PoseChain, t int64) (*STBox, error) {
+	defer runtime.KeepAlive(pc)
+	_r0, _err := functions.PosechainTimestamptzToSTBOX(pc.Pointer(), t)
+	if _err != nil {
+		return nil, _err
+	}
+	return STBoxFromPointer(_r0.Pointer()), nil
+}
+
+// STBoxFromPosechainTstzspan is MEOS posechain_tstzspan_to_stbox.
+func STBoxFromPosechainTstzspan(pc *PoseChain, s *Span) (*STBox, error) {
+	defer runtime.KeepAlive(pc)
+	defer runtime.KeepAlive(s)
+	_r0, _err := functions.PosechainTstzspanToSTBOX(pc.Pointer(), functions.SpanFromPointer(s.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return STBoxFromPointer(_r0.Pointer()), nil
+}
+
+// STBoxFromQuadbinTimestamptz is MEOS quadbin_timestamptz_to_stbox.
+func STBoxFromQuadbinTimestamptz(cell Quadbin, t int64) (*STBox, error) {
+	_r0, _err := functions.QuadbinTimestamptzToSTBOX(functions.Quadbin(cell), t)
+	if _err != nil {
+		return nil, _err
+	}
+	return STBoxFromPointer(_r0.Pointer()), nil
+}
+
+// STBoxFromQuadbinTstzspan is MEOS quadbin_tstzspan_to_stbox.
+func STBoxFromQuadbinTstzspan(cell Quadbin, s *Span) (*STBox, error) {
+	defer runtime.KeepAlive(s)
+	_r0, _err := functions.QuadbinTstzspanToSTBOX(functions.Quadbin(cell), functions.SpanFromPointer(s.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return STBoxFromPointer(_r0.Pointer()), nil
+}
+
+// STBoxFromS2cellTimestamptz is MEOS s2cell_timestamptz_to_stbox.
+func STBoxFromS2cellTimestamptz(cell S2Cell, t int64) (*STBox, error) {
+	_r0, _err := functions.S2cellTimestamptzToSTBOX(functions.S2CellId(cell), t)
+	if _err != nil {
+		return nil, _err
+	}
+	return STBoxFromPointer(_r0.Pointer()), nil
+}
+
+// STBoxFromS2cellTstzspan is MEOS s2cell_tstzspan_to_stbox.
+func STBoxFromS2cellTstzspan(cell S2Cell, s *Span) (*STBox, error) {
+	defer runtime.KeepAlive(s)
+	_r0, _err := functions.S2cellTstzspanToSTBOX(functions.S2CellId(cell), functions.SpanFromPointer(s.Pointer()))
 	if _err != nil {
 		return nil, _err
 	}
@@ -838,6 +1000,28 @@ func (x *STBox) op_adjacent_stbox_stbox(box2 *STBox) (bool, error) {
 	return _r0, nil
 }
 
+// op_adjacent_stbox_tstzspan is MEOS adjacent_stbox_tstzspan.
+func (x *STBox) op_adjacent_stbox_tstzspan(s *Span) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
+	_r0, _err := functions.AdjacentSTBOXTstzspan(functions.STBoxFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_adjacent_stbox_tstzspanset is MEOS adjacent_stbox_tstzspanset.
+func (x *STBox) op_adjacent_stbox_tstzspanset(ss *SpanSet) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(ss)
+	_r0, _err := functions.AdjacentSTBOXTstzspanset(functions.STBoxFromPointer(x.Pointer()), functions.SpanSetFromPointer(ss.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
 // op_adjacent_stbox_tspatial is MEOS adjacent_stbox_tspatial.
 func (x *STBox) op_adjacent_stbox_tspatial(temp *Temporal) (bool, error) {
 	defer runtime.KeepAlive(x)
@@ -854,6 +1038,10 @@ func (x *STBox) Adjacent(other any) (bool, error) {
 	switch v := other.(type) {
 	case *STBox:
 		return x.op_adjacent_stbox_stbox(v)
+	case *Span:
+		return x.op_adjacent_stbox_tstzspan(v)
+	case *SpanSet:
+		return x.op_adjacent_stbox_tstzspanset(v)
 	case *Temporal:
 		return x.op_adjacent_stbox_tspatial(v)
 	}
@@ -865,6 +1053,28 @@ func (x *STBox) op_after_stbox_stbox(box2 *STBox) (bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(box2)
 	_r0, _err := functions.AfterSTBOXSTBOX(functions.STBoxFromPointer(x.Pointer()), functions.STBoxFromPointer(box2.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_after_stbox_tstzspan is MEOS after_stbox_tstzspan.
+func (x *STBox) op_after_stbox_tstzspan(s *Span) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
+	_r0, _err := functions.AfterSTBOXTstzspan(functions.STBoxFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_after_stbox_tstzspanset is MEOS after_stbox_tstzspanset.
+func (x *STBox) op_after_stbox_tstzspanset(ss *SpanSet) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(ss)
+	_r0, _err := functions.AfterSTBOXTstzspanset(functions.STBoxFromPointer(x.Pointer()), functions.SpanSetFromPointer(ss.Pointer()))
 	if _err != nil {
 		return false, _err
 	}
@@ -887,6 +1097,10 @@ func (x *STBox) After(other any) (bool, error) {
 	switch v := other.(type) {
 	case *STBox:
 		return x.op_after_stbox_stbox(v)
+	case *Span:
+		return x.op_after_stbox_tstzspan(v)
+	case *SpanSet:
+		return x.op_after_stbox_tstzspanset(v)
 	case *Temporal:
 		return x.op_after_stbox_tspatial(v)
 	}
@@ -937,6 +1151,28 @@ func (x *STBox) op_before_stbox_stbox(box2 *STBox) (bool, error) {
 	return _r0, nil
 }
 
+// op_before_stbox_tstzspan is MEOS before_stbox_tstzspan.
+func (x *STBox) op_before_stbox_tstzspan(s *Span) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
+	_r0, _err := functions.BeforeSTBOXTstzspan(functions.STBoxFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_before_stbox_tstzspanset is MEOS before_stbox_tstzspanset.
+func (x *STBox) op_before_stbox_tstzspanset(ss *SpanSet) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(ss)
+	_r0, _err := functions.BeforeSTBOXTstzspanset(functions.STBoxFromPointer(x.Pointer()), functions.SpanSetFromPointer(ss.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
 // op_before_stbox_tspatial is MEOS before_stbox_tspatial.
 func (x *STBox) op_before_stbox_tspatial(temp *Temporal) (bool, error) {
 	defer runtime.KeepAlive(x)
@@ -953,6 +1189,10 @@ func (x *STBox) Before(other any) (bool, error) {
 	switch v := other.(type) {
 	case *STBox:
 		return x.op_before_stbox_stbox(v)
+	case *Span:
+		return x.op_before_stbox_tstzspan(v)
+	case *SpanSet:
+		return x.op_before_stbox_tstzspanset(v)
 	case *Temporal:
 		return x.op_before_stbox_tspatial(v)
 	}
@@ -1003,6 +1243,28 @@ func (x *STBox) op_contained_stbox_stbox(box2 *STBox) (bool, error) {
 	return _r0, nil
 }
 
+// op_contained_stbox_tstzspan is MEOS contained_stbox_tstzspan.
+func (x *STBox) op_contained_stbox_tstzspan(s *Span) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
+	_r0, _err := functions.ContainedSTBOXTstzspan(functions.STBoxFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_contained_stbox_tstzspanset is MEOS contained_stbox_tstzspanset.
+func (x *STBox) op_contained_stbox_tstzspanset(ss *SpanSet) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(ss)
+	_r0, _err := functions.ContainedSTBOXTstzspanset(functions.STBoxFromPointer(x.Pointer()), functions.SpanSetFromPointer(ss.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
 // op_contained_stbox_tspatial is MEOS contained_stbox_tspatial.
 func (x *STBox) op_contained_stbox_tspatial(temp *Temporal) (bool, error) {
 	defer runtime.KeepAlive(x)
@@ -1019,6 +1281,10 @@ func (x *STBox) Contained(other any) (bool, error) {
 	switch v := other.(type) {
 	case *STBox:
 		return x.op_contained_stbox_stbox(v)
+	case *Span:
+		return x.op_contained_stbox_tstzspan(v)
+	case *SpanSet:
+		return x.op_contained_stbox_tstzspanset(v)
 	case *Temporal:
 		return x.op_contained_stbox_tspatial(v)
 	}
@@ -1030,6 +1296,28 @@ func (x *STBox) op_contains_stbox_stbox(box2 *STBox) (bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(box2)
 	_r0, _err := functions.ContainsSTBOXSTBOX(functions.STBoxFromPointer(x.Pointer()), functions.STBoxFromPointer(box2.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_contains_stbox_tstzspan is MEOS contains_stbox_tstzspan.
+func (x *STBox) op_contains_stbox_tstzspan(s *Span) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
+	_r0, _err := functions.ContainsSTBOXTstzspan(functions.STBoxFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_contains_stbox_tstzspanset is MEOS contains_stbox_tstzspanset.
+func (x *STBox) op_contains_stbox_tstzspanset(ss *SpanSet) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(ss)
+	_r0, _err := functions.ContainsSTBOXTstzspanset(functions.STBoxFromPointer(x.Pointer()), functions.SpanSetFromPointer(ss.Pointer()))
 	if _err != nil {
 		return false, _err
 	}
@@ -1052,6 +1340,10 @@ func (x *STBox) Contains(other any) (bool, error) {
 	switch v := other.(type) {
 	case *STBox:
 		return x.op_contains_stbox_stbox(v)
+	case *Span:
+		return x.op_contains_stbox_tstzspan(v)
+	case *SpanSet:
+		return x.op_contains_stbox_tstzspanset(v)
 	case *Temporal:
 		return x.op_contains_stbox_tspatial(v)
 	}
@@ -1184,6 +1476,28 @@ func (x *STBox) op_overafter_stbox_stbox(box2 *STBox) (bool, error) {
 	return _r0, nil
 }
 
+// op_overafter_stbox_tstzspan is MEOS overafter_stbox_tstzspan.
+func (x *STBox) op_overafter_stbox_tstzspan(s *Span) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
+	_r0, _err := functions.OverafterSTBOXTstzspan(functions.STBoxFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_overafter_stbox_tstzspanset is MEOS overafter_stbox_tstzspanset.
+func (x *STBox) op_overafter_stbox_tstzspanset(ss *SpanSet) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(ss)
+	_r0, _err := functions.OverafterSTBOXTstzspanset(functions.STBoxFromPointer(x.Pointer()), functions.SpanSetFromPointer(ss.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
 // op_overafter_stbox_tspatial is MEOS overafter_stbox_tspatial.
 func (x *STBox) op_overafter_stbox_tspatial(temp *Temporal) (bool, error) {
 	defer runtime.KeepAlive(x)
@@ -1200,6 +1514,10 @@ func (x *STBox) Overafter(other any) (bool, error) {
 	switch v := other.(type) {
 	case *STBox:
 		return x.op_overafter_stbox_stbox(v)
+	case *Span:
+		return x.op_overafter_stbox_tstzspan(v)
+	case *SpanSet:
+		return x.op_overafter_stbox_tstzspanset(v)
 	case *Temporal:
 		return x.op_overafter_stbox_tspatial(v)
 	}
@@ -1250,6 +1568,28 @@ func (x *STBox) op_overbefore_stbox_stbox(box2 *STBox) (bool, error) {
 	return _r0, nil
 }
 
+// op_overbefore_stbox_tstzspan is MEOS overbefore_stbox_tstzspan.
+func (x *STBox) op_overbefore_stbox_tstzspan(s *Span) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
+	_r0, _err := functions.OverbeforeSTBOXTstzspan(functions.STBoxFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_overbefore_stbox_tstzspanset is MEOS overbefore_stbox_tstzspanset.
+func (x *STBox) op_overbefore_stbox_tstzspanset(ss *SpanSet) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(ss)
+	_r0, _err := functions.OverbeforeSTBOXTstzspanset(functions.STBoxFromPointer(x.Pointer()), functions.SpanSetFromPointer(ss.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
 // op_overbefore_stbox_tspatial is MEOS overbefore_stbox_tspatial.
 func (x *STBox) op_overbefore_stbox_tspatial(temp *Temporal) (bool, error) {
 	defer runtime.KeepAlive(x)
@@ -1266,6 +1606,10 @@ func (x *STBox) Overbefore(other any) (bool, error) {
 	switch v := other.(type) {
 	case *STBox:
 		return x.op_overbefore_stbox_stbox(v)
+	case *Span:
+		return x.op_overbefore_stbox_tstzspan(v)
+	case *SpanSet:
+		return x.op_overbefore_stbox_tstzspanset(v)
 	case *Temporal:
 		return x.op_overbefore_stbox_tspatial(v)
 	}
@@ -1349,6 +1693,28 @@ func (x *STBox) op_overlaps_stbox_stbox(box2 *STBox) (bool, error) {
 	return _r0, nil
 }
 
+// op_overlaps_stbox_tstzspan is MEOS overlaps_stbox_tstzspan.
+func (x *STBox) op_overlaps_stbox_tstzspan(s *Span) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
+	_r0, _err := functions.OverlapsSTBOXTstzspan(functions.STBoxFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_overlaps_stbox_tstzspanset is MEOS overlaps_stbox_tstzspanset.
+func (x *STBox) op_overlaps_stbox_tstzspanset(ss *SpanSet) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(ss)
+	_r0, _err := functions.OverlapsSTBOXTstzspanset(functions.STBoxFromPointer(x.Pointer()), functions.SpanSetFromPointer(ss.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
 // op_overlaps_stbox_tspatial is MEOS overlaps_stbox_tspatial.
 func (x *STBox) op_overlaps_stbox_tspatial(temp *Temporal) (bool, error) {
 	defer runtime.KeepAlive(x)
@@ -1365,6 +1731,10 @@ func (x *STBox) Overlaps(other any) (bool, error) {
 	switch v := other.(type) {
 	case *STBox:
 		return x.op_overlaps_stbox_stbox(v)
+	case *Span:
+		return x.op_overlaps_stbox_tstzspan(v)
+	case *SpanSet:
+		return x.op_overlaps_stbox_tstzspanset(v)
 	case *Temporal:
 		return x.op_overlaps_stbox_tspatial(v)
 	}
@@ -1481,6 +1851,28 @@ func (x *STBox) op_same_stbox_stbox(box2 *STBox) (bool, error) {
 	return _r0, nil
 }
 
+// op_same_stbox_tstzspan is MEOS same_stbox_tstzspan.
+func (x *STBox) op_same_stbox_tstzspan(s *Span) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
+	_r0, _err := functions.SameSTBOXTstzspan(functions.STBoxFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_same_stbox_tstzspanset is MEOS same_stbox_tstzspanset.
+func (x *STBox) op_same_stbox_tstzspanset(ss *SpanSet) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(ss)
+	_r0, _err := functions.SameSTBOXTstzspanset(functions.STBoxFromPointer(x.Pointer()), functions.SpanSetFromPointer(ss.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
 // op_same_stbox_tspatial is MEOS same_stbox_tspatial.
 func (x *STBox) op_same_stbox_tspatial(temp *Temporal) (bool, error) {
 	defer runtime.KeepAlive(x)
@@ -1497,6 +1889,10 @@ func (x *STBox) Same(other any) (bool, error) {
 	switch v := other.(type) {
 	case *STBox:
 		return x.op_same_stbox_stbox(v)
+	case *Span:
+		return x.op_same_stbox_tstzspan(v)
+	case *SpanSet:
+		return x.op_same_stbox_tstzspanset(v)
 	case *Temporal:
 		return x.op_same_stbox_tspatial(v)
 	}

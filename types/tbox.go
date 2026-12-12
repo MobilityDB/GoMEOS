@@ -150,6 +150,16 @@ func (x *TBox) ToFloatspan() (*Span, error) {
 	return SpanFromPointer(_r0.Pointer()), nil
 }
 
+// ToSpan is MEOS tbox_to_span.
+func (x *TBox) ToSpan() (*Span, error) {
+	defer runtime.KeepAlive(x)
+	_r0, _err := functions.TBOXToSpan(functions.TBoxFromPointer(x.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return SpanFromPointer(_r0.Pointer()), nil
+}
+
 // ToTstzspan is MEOS tbox_to_tstzspan.
 func (x *TBox) ToTstzspan() (*Span, error) {
 	defer runtime.KeepAlive(x)
@@ -924,6 +934,17 @@ func (x *TBox) op_after_tbox_tstzspan(s *Span) (bool, error) {
 	return _r0, nil
 }
 
+// op_after_tbox_tstzspanset is MEOS after_tbox_tstzspanset.
+func (x *TBox) op_after_tbox_tstzspanset(ss *SpanSet) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(ss)
+	_r0, _err := functions.AfterTBOXTstzspanset(functions.TBoxFromPointer(x.Pointer()), functions.SpanSetFromPointer(ss.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
 // op_after_tbox_tnumber is MEOS after_tbox_tnumber.
 func (x *TBox) op_after_tbox_tnumber(temp *Temporal) (bool, error) {
 	defer runtime.KeepAlive(x)
@@ -940,6 +961,8 @@ func (x *TBox) After(other any) (bool, error) {
 	switch v := other.(type) {
 	case *Span:
 		return x.op_after_tbox_tstzspan(v)
+	case *SpanSet:
+		return x.op_after_tbox_tstzspanset(v)
 	case *TBox:
 		return x.op_after_tbox_tbox(v)
 	case *Temporal:
@@ -975,6 +998,17 @@ func (x *TBox) op_before_tbox_tstzspan(s *Span) (bool, error) {
 	return _r0, nil
 }
 
+// op_before_tbox_tstzspanset is MEOS before_tbox_tstzspanset.
+func (x *TBox) op_before_tbox_tstzspanset(ss *SpanSet) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(ss)
+	_r0, _err := functions.BeforeTBOXTstzspanset(functions.TBoxFromPointer(x.Pointer()), functions.SpanSetFromPointer(ss.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
 // op_before_tbox_tnumber is MEOS before_tbox_tnumber.
 func (x *TBox) op_before_tbox_tnumber(temp *Temporal) (bool, error) {
 	defer runtime.KeepAlive(x)
@@ -991,6 +1025,8 @@ func (x *TBox) Before(other any) (bool, error) {
 	switch v := other.(type) {
 	case *Span:
 		return x.op_before_tbox_tstzspan(v)
+	case *SpanSet:
+		return x.op_before_tbox_tstzspanset(v)
 	case *TBox:
 		return x.op_before_tbox_tbox(v)
 	case *Temporal:
@@ -1120,6 +1156,17 @@ func (x *TBox) op_overafter_tbox_tstzspan(s *Span) (bool, error) {
 	return _r0, nil
 }
 
+// op_overafter_tbox_tstzspanset is MEOS overafter_tbox_tstzspanset.
+func (x *TBox) op_overafter_tbox_tstzspanset(ss *SpanSet) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(ss)
+	_r0, _err := functions.OverafterTBOXTstzspanset(functions.TBoxFromPointer(x.Pointer()), functions.SpanSetFromPointer(ss.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
 // op_overafter_tbox_tnumber is MEOS overafter_tbox_tnumber.
 func (x *TBox) op_overafter_tbox_tnumber(temp *Temporal) (bool, error) {
 	defer runtime.KeepAlive(x)
@@ -1136,6 +1183,8 @@ func (x *TBox) Overafter(other any) (bool, error) {
 	switch v := other.(type) {
 	case *Span:
 		return x.op_overafter_tbox_tstzspan(v)
+	case *SpanSet:
+		return x.op_overafter_tbox_tstzspanset(v)
 	case *TBox:
 		return x.op_overafter_tbox_tbox(v)
 	case *Temporal:
@@ -1166,6 +1215,17 @@ func (x *TBox) op_overbefore_tbox_tstzspan(s *Span) (bool, error) {
 	return _r0, nil
 }
 
+// op_overbefore_tbox_tstzspanset is MEOS overbefore_tbox_tstzspanset.
+func (x *TBox) op_overbefore_tbox_tstzspanset(ss *SpanSet) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(ss)
+	_r0, _err := functions.OverbeforeTBOXTstzspanset(functions.TBoxFromPointer(x.Pointer()), functions.SpanSetFromPointer(ss.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
 // op_overbefore_tbox_tnumber is MEOS overbefore_tbox_tnumber.
 func (x *TBox) op_overbefore_tbox_tnumber(temp *Temporal) (bool, error) {
 	defer runtime.KeepAlive(x)
@@ -1182,6 +1242,8 @@ func (x *TBox) Overbefore(other any) (bool, error) {
 	switch v := other.(type) {
 	case *Span:
 		return x.op_overbefore_tbox_tstzspan(v)
+	case *SpanSet:
+		return x.op_overbefore_tbox_tstzspanset(v)
 	case *TBox:
 		return x.op_overbefore_tbox_tbox(v)
 	case *Temporal:

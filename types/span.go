@@ -348,6 +348,22 @@ func (x *Span) Contains(other any) (bool, error) {
 	return false, fmt.Errorf("Contains of Span takes no %T", other)
 }
 
+// op_intersection_span_span is MEOS intersection_span_span.
+func (x *Span) op_intersection_span_span(s2 *Span) (*Span, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s2)
+	_r0, _err := functions.IntersectionSpanSpan(functions.SpanFromPointer(x.Pointer()), functions.SpanFromPointer(s2.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return SpanFromPointer(_r0.Pointer()), nil
+}
+
+// Intersection is the operator intersection of Span, MEOS intersection_span_span.
+func (x *Span) Intersection(s2 *Span) (*Span, error) {
+	return x.op_intersection_span_span(s2)
+}
+
 // op_left_span_span is MEOS left_span_span.
 func (x *Span) op_left_span_span(s2 *Span) (bool, error) {
 	defer runtime.KeepAlive(x)
@@ -381,6 +397,17 @@ func (x *Span) Left(other any) (bool, error) {
 	return false, fmt.Errorf("Left of Span takes no %T", other)
 }
 
+// op_minus_span_set is MEOS minus_span_set.
+func (x *Span) op_minus_span_set(set *Set) (*SpanSet, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(set)
+	_r0, _err := functions.MinusSpanSet(functions.SpanFromPointer(x.Pointer()), functions.SetFromPointer(set.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return SpanSetFromPointer(_r0.Pointer()), nil
+}
+
 // op_minus_span_span is MEOS minus_span_span.
 func (x *Span) op_minus_span_span(s2 *Span) (*SpanSet, error) {
 	defer runtime.KeepAlive(x)
@@ -406,6 +433,8 @@ func (x *Span) op_minus_span_spanset(ss *SpanSet) (*SpanSet, error) {
 // Minus is the operator minus of Span: it calls the MEOS function whose second operand has the type of other.
 func (x *Span) Minus(other any) (*SpanSet, error) {
 	switch v := other.(type) {
+	case *Set:
+		return x.op_minus_span_set(v)
 	case *Span:
 		return x.op_minus_span_span(v)
 	case *SpanSet:
@@ -562,6 +591,17 @@ func (x *Span) Same(s2 *Span) (bool, error) {
 	return x.op_same_span_span(s2)
 }
 
+// op_union_span_set is MEOS union_span_set.
+func (x *Span) op_union_span_set(set *Set) (*SpanSet, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(set)
+	_r0, _err := functions.UnionSpanSet(functions.SpanFromPointer(x.Pointer()), functions.SetFromPointer(set.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return SpanSetFromPointer(_r0.Pointer()), nil
+}
+
 // op_union_span_span is MEOS union_span_span.
 func (x *Span) op_union_span_span(s2 *Span) (*SpanSet, error) {
 	defer runtime.KeepAlive(x)
@@ -587,6 +627,8 @@ func (x *Span) op_union_span_spanset(ss *SpanSet) (*SpanSet, error) {
 // Union is the operator union of Span: it calls the MEOS function whose second operand has the type of other.
 func (x *Span) Union(other any) (*SpanSet, error) {
 	switch v := other.(type) {
+	case *Set:
+		return x.op_union_span_set(v)
 	case *Span:
 		return x.op_union_span_span(v)
 	case *SpanSet:

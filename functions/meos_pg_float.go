@@ -69,6 +69,8 @@ package functions
 #define gunion_set_quadbin union_set_quadbin
 #define gunion_set_s2cell union_set_s2cell
 #define gunion_set_set union_set_set
+#define gunion_set_span union_set_span
+#define gunion_set_spanset union_set_spanset
 #define gunion_set_text union_set_text
 #define gunion_set_timestamptz union_set_timestamptz
 #define gunion_set_value union_set_value
@@ -76,6 +78,7 @@ package functions
 #define gunion_span_date union_span_date
 #define gunion_span_float union_span_float
 #define gunion_span_int union_span_int
+#define gunion_span_set union_span_set
 #define gunion_span_span union_span_span
 #define gunion_span_spanset union_span_spanset
 #define gunion_span_timestamptz union_span_timestamptz
@@ -84,6 +87,7 @@ package functions
 #define gunion_spanset_date union_spanset_date
 #define gunion_spanset_float union_spanset_float
 #define gunion_spanset_int union_spanset_int
+#define gunion_spanset_set union_spanset_set
 #define gunion_spanset_span union_spanset_span
 #define gunion_spanset_spanset union_spanset_spanset
 #define gunion_spanset_timestamptz union_spanset_timestamptz

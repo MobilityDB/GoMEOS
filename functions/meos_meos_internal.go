@@ -69,6 +69,8 @@ package functions
 #define gunion_set_quadbin union_set_quadbin
 #define gunion_set_s2cell union_set_s2cell
 #define gunion_set_set union_set_set
+#define gunion_set_span union_set_span
+#define gunion_set_spanset union_set_spanset
 #define gunion_set_text union_set_text
 #define gunion_set_timestamptz union_set_timestamptz
 #define gunion_set_value union_set_value
@@ -76,6 +78,7 @@ package functions
 #define gunion_span_date union_span_date
 #define gunion_span_float union_span_float
 #define gunion_span_int union_span_int
+#define gunion_span_set union_span_set
 #define gunion_span_span union_span_span
 #define gunion_span_spanset union_span_spanset
 #define gunion_span_timestamptz union_span_timestamptz
@@ -84,6 +87,7 @@ package functions
 #define gunion_spanset_date union_spanset_date
 #define gunion_spanset_float union_spanset_float
 #define gunion_spanset_int union_spanset_int
+#define gunion_spanset_set union_spanset_set
 #define gunion_spanset_span union_spanset_span
 #define gunion_spanset_spanset union_spanset_spanset
 #define gunion_spanset_timestamptz union_spanset_timestamptz
@@ -1680,6 +1684,26 @@ func DistanceSetSet(s1 *Set, s2 *Set) (_r0 uintptr, _err error) {
 	return uintptr(_cret), nil
 }
 
+// DistanceSetSpan wraps MEOS C function distance_set_span.
+func DistanceSetSpan(set *Set, s *Span) (_r0 uintptr, _err error) {
+	C.meos_errno_reset()
+	_cret := C.distance_set_span(set._inner, s._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return uintptr(_cret), nil
+}
+
+// DistanceSetSpanset wraps MEOS C function distance_set_spanset.
+func DistanceSetSpanset(set *Set, ss *SpanSet) (_r0 uintptr, _err error) {
+	C.meos_errno_reset()
+	_cret := C.distance_set_spanset(set._inner, ss._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return uintptr(_cret), nil
+}
+
 // DistanceSetValue wraps MEOS C function distance_set_value.
 func DistanceSetValue(s *Set, value uintptr) (_r0 uintptr, _err error) {
 	C.meos_errno_reset()
@@ -1884,6 +1908,16 @@ func TstzsetSetTBOX(s *Set, bbox *TBox) (_err error) {
 func TstzspanSetTBOX(s *Span, bbox *TBox) (_err error) {
 	C.meos_errno_reset()
 	C.tstzspan_set_tbox(s._inner, bbox._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return nil
+}
+
+// TstzspansetSetTBOX wraps MEOS C function tstzspanset_set_tbox.
+func TstzspansetSetTBOX(ss *SpanSet, bbox *TBox) (_err error) {
+	C.meos_errno_reset()
+	C.tstzspanset_set_tbox(ss._inner, bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}

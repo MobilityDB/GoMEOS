@@ -69,6 +69,8 @@ package functions
 #define gunion_set_quadbin union_set_quadbin
 #define gunion_set_s2cell union_set_s2cell
 #define gunion_set_set union_set_set
+#define gunion_set_span union_set_span
+#define gunion_set_spanset union_set_spanset
 #define gunion_set_text union_set_text
 #define gunion_set_timestamptz union_set_timestamptz
 #define gunion_set_value union_set_value
@@ -76,6 +78,7 @@ package functions
 #define gunion_span_date union_span_date
 #define gunion_span_float union_span_float
 #define gunion_span_int union_span_int
+#define gunion_span_set union_span_set
 #define gunion_span_span union_span_span
 #define gunion_span_spanset union_span_spanset
 #define gunion_span_timestamptz union_span_timestamptz
@@ -84,6 +87,7 @@ package functions
 #define gunion_spanset_date union_spanset_date
 #define gunion_spanset_float union_spanset_float
 #define gunion_spanset_int union_spanset_int
+#define gunion_spanset_set union_spanset_set
 #define gunion_spanset_span union_spanset_span
 #define gunion_spanset_spanset union_spanset_spanset
 #define gunion_spanset_timestamptz union_spanset_timestamptz
@@ -964,26 +968,6 @@ func GeomOrientedEnvelope(gs *Geom) (_r0 *Geom, _err error) {
 	return &Geom{_inner: _cret}, nil
 }
 
-// GeomShortestline2d wraps MEOS C function geom_shortestline2d.
-func GeomShortestline2d(gs1 *Geom, gs2 *Geom) (_r0 *Geom, _err error) {
-	C.meos_errno_reset()
-	_cret := C.geom_shortestline2d(gs1._inner, gs2._inner)
-	if _err = meosError(); _err != nil {
-		return
-	}
-	return &Geom{_inner: _cret}, nil
-}
-
-// GeomShortestline3d wraps MEOS C function geom_shortestline3d.
-func GeomShortestline3d(gs1 *Geom, gs2 *Geom) (_r0 *Geom, _err error) {
-	C.meos_errno_reset()
-	_cret := C.geom_shortestline3d(gs1._inner, gs2._inner)
-	if _err = meosError(); _err != nil {
-		return
-	}
-	return &Geom{_inner: _cret}, nil
-}
-
 // GeomSymdifference2d wraps MEOS C function geom_symdifference2d.
 func GeomSymdifference2d(gs1 *Geom, gs2 *Geom) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
@@ -1044,101 +1028,61 @@ func LineSubstring(gs *Geom, origin float64, to float64) (_r0 *Geom, _err error)
 	return &Geom{_inner: _cret}, nil
 }
 
-// GeogDwithin wraps MEOS C function geog_dwithin.
-func GeogDwithin(g1 *Geom, g2 *Geom, tolerance float64, use_spheroid bool) (_r0 bool, _err error) {
+// GeoContains wraps MEOS C function geo_contains.
+func GeoContains(gs1 *Geom, gs2 *Geom) (_r0 bool, _err error) {
 	C.meos_errno_reset()
-	_cret := C.geog_dwithin(g1._inner, g2._inner, C.double(tolerance), C.bool(use_spheroid))
+	_cret := C.geo_contains(gs1._inner, gs2._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
 	return bool(_cret), nil
 }
 
-// GeogDisjoint wraps MEOS C function geog_disjoint.
-func GeogDisjoint(gs1 *Geom, gs2 *Geom, use_spheroid bool) (_r0 bool, _err error) {
+// GeoCovers wraps MEOS C function geo_covers.
+func GeoCovers(gs1 *Geom, gs2 *Geom) (_r0 bool, _err error) {
 	C.meos_errno_reset()
-	_cret := C.geog_disjoint(gs1._inner, gs2._inner, C.bool(use_spheroid))
+	_cret := C.geo_covers(gs1._inner, gs2._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
 	return bool(_cret), nil
 }
 
-// GeogIntersects wraps MEOS C function geog_intersects.
-func GeogIntersects(gs1 *Geom, gs2 *Geom, use_spheroid bool) (_r0 bool, _err error) {
+// GeoDisjoint wraps MEOS C function geo_disjoint.
+func GeoDisjoint(gs1 *Geom, gs2 *Geom, spheroid bool) (_r0 bool, _err error) {
 	C.meos_errno_reset()
-	_cret := C.geog_intersects(gs1._inner, gs2._inner, C.bool(use_spheroid))
+	_cret := C.geo_disjoint(gs1._inner, gs2._inner, C.bool(spheroid))
 	if _err = meosError(); _err != nil {
 		return
 	}
 	return bool(_cret), nil
 }
 
-// GeomContains wraps MEOS C function geom_contains.
-func GeomContains(gs1 *Geom, gs2 *Geom) (_r0 bool, _err error) {
+// GeoDwithin wraps MEOS C function geo_dwithin.
+func GeoDwithin(gs1 *Geom, gs2 *Geom, dist float64, spheroid bool) (_r0 bool, _err error) {
 	C.meos_errno_reset()
-	_cret := C.geom_contains(gs1._inner, gs2._inner)
+	_cret := C.geo_dwithin(gs1._inner, gs2._inner, C.double(dist), C.bool(spheroid))
 	if _err = meosError(); _err != nil {
 		return
 	}
 	return bool(_cret), nil
 }
 
-// GeomCovers wraps MEOS C function geom_covers.
-func GeomCovers(gs1 *Geom, gs2 *Geom) (_r0 bool, _err error) {
+// GeoIntersects wraps MEOS C function geo_intersects.
+func GeoIntersects(gs1 *Geom, gs2 *Geom, spheroid bool) (_r0 bool, _err error) {
 	C.meos_errno_reset()
-	_cret := C.geom_covers(gs1._inner, gs2._inner)
+	_cret := C.geo_intersects(gs1._inner, gs2._inner, C.bool(spheroid))
 	if _err = meosError(); _err != nil {
 		return
 	}
 	return bool(_cret), nil
 }
 
-// GeomDisjoint wraps MEOS C function geom_disjoint.
-func GeomDisjoint(gs1 *Geom, gs2 *Geom) (_r0 bool, _err error) {
-	C.meos_errno_reset()
-	_cret := C.geom_disjoint(gs1._inner, gs2._inner)
-	if _err = meosError(); _err != nil {
-		return
-	}
-	return bool(_cret), nil
-}
-
-// GeomDisjoint2d wraps MEOS C function geom_disjoint2d.
-func GeomDisjoint2d(gs1 *Geom, gs2 *Geom) (_r0 bool, _err error) {
-	C.meos_errno_reset()
-	_cret := C.geom_disjoint2d(gs1._inner, gs2._inner)
-	if _err = meosError(); _err != nil {
-		return
-	}
-	return bool(_cret), nil
-}
-
-// GeomDwithin wraps MEOS C function geom_dwithin.
-func GeomDwithin(gs1 *Geom, gs2 *Geom, dist float64) (_r0 bool, _err error) {
-	C.meos_errno_reset()
-	_cret := C.geom_dwithin(gs1._inner, gs2._inner, C.double(dist))
-	if _err = meosError(); _err != nil {
-		return
-	}
-	return bool(_cret), nil
-}
-
-// GeomIntersects wraps MEOS C function geom_intersects.
-func GeomIntersects(gs1 *Geom, gs2 *Geom) (_r0 bool, _err error) {
-	C.meos_errno_reset()
-	_cret := C.geom_intersects(gs1._inner, gs2._inner)
-	if _err = meosError(); _err != nil {
-		return
-	}
-	return bool(_cret), nil
-}
-
-// GeomRelate wraps MEOS C function geom_relate.
-func GeomRelate(gs1 *Geom, gs2 *Geom) (_r0 string, _err error) {
+// GeoRelate wraps MEOS C function geo_relate.
+func GeoRelate(gs1 *Geom, gs2 *Geom) (_r0 string, _err error) {
 	var _size C.size_t
 	C.meos_errno_reset()
-	_cret := C.geom_relate(gs1._inner, gs2._inner, &_size)
+	_cret := C.geo_relate(gs1._inner, gs2._inner, &_size)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1146,22 +1090,22 @@ func GeomRelate(gs1 *Geom, gs2 *Geom) (_r0 string, _err error) {
 	return takeString(_cret, _size), nil
 }
 
-// GeomRelatePattern wraps MEOS C function geom_relate_pattern.
-func GeomRelatePattern(gs1 *Geom, gs2 *Geom, patt string) (_r0 bool, _err error) {
+// GeoRelatePattern wraps MEOS C function geo_relate_pattern.
+func GeoRelatePattern(gs1 *Geom, gs2 *Geom, patt string) (_r0 bool, _err error) {
 	_c_patt := C.CString(patt)
 	defer C.free(unsafe.Pointer(_c_patt))
 	C.meos_errno_reset()
-	_cret := C.geom_relate_pattern(gs1._inner, gs2._inner, _c_patt)
+	_cret := C.geo_relate_pattern(gs1._inner, gs2._inner, _c_patt)
 	if _err = meosError(); _err != nil {
 		return
 	}
 	return bool(_cret), nil
 }
 
-// GeomTouches wraps MEOS C function geom_touches.
-func GeomTouches(gs1 *Geom, gs2 *Geom) (_r0 bool, _err error) {
+// GeoTouches wraps MEOS C function geo_touches.
+func GeoTouches(gs1 *Geom, gs2 *Geom) (_r0 bool, _err error) {
 	C.meos_errno_reset()
-	_cret := C.geom_touches(gs1._inner, gs2._inner)
+	_cret := C.geo_touches(gs1._inner, gs2._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1238,6 +1182,16 @@ func GeoDistance(gs1 *Geom, gs2 *Geom, spheroid bool) (_r0 float64, _err error) 
 	return float64(_cret), nil
 }
 
+// GeoMaxDistance wraps MEOS C function geo_max_distance.
+func GeoMaxDistance(gs1 *Geom, gs2 *Geom) (_r0 float64, _err error) {
+	C.meos_errno_reset()
+	_cret := C.geo_max_distance(gs1._inner, gs2._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return float64(_cret), nil
+}
+
 // GeoShortestline wraps MEOS C function geo_shortestline.
 func GeoShortestline(gs1 *Geom, gs2 *Geom, spheroid bool) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()
@@ -1246,56 +1200,6 @@ func GeoShortestline(gs1 *Geom, gs2 *Geom, spheroid bool) (_r0 *Geom, _err error
 		return
 	}
 	return &Geom{_inner: _cret}, nil
-}
-
-// GeogDistance wraps MEOS C function geog_distance.
-func GeogDistance(g1 *Geom, g2 *Geom, use_spheroid bool) (_r0 float64, _err error) {
-	C.meos_errno_reset()
-	_cret := C.geog_distance(g1._inner, g2._inner, C.bool(use_spheroid))
-	if _err = meosError(); _err != nil {
-		return
-	}
-	return float64(_cret), nil
-}
-
-// GeomDistance wraps MEOS C function geom_distance.
-func GeomDistance(gs1 *Geom, gs2 *Geom) (_r0 float64, _err error) {
-	C.meos_errno_reset()
-	_cret := C.geom_distance(gs1._inner, gs2._inner)
-	if _err = meosError(); _err != nil {
-		return
-	}
-	return float64(_cret), nil
-}
-
-// GeomDistance2d wraps MEOS C function geom_distance2d.
-func GeomDistance2d(gs1 *Geom, gs2 *Geom) (_r0 float64, _err error) {
-	C.meos_errno_reset()
-	_cret := C.geom_distance2d(gs1._inner, gs2._inner)
-	if _err = meosError(); _err != nil {
-		return
-	}
-	return float64(_cret), nil
-}
-
-// GeomMaxDistance wraps MEOS C function geom_max_distance.
-func GeomMaxDistance(gs1 *Geom, gs2 *Geom) (_r0 float64, _err error) {
-	C.meos_errno_reset()
-	_cret := C.geom_max_distance(gs1._inner, gs2._inner)
-	if _err = meosError(); _err != nil {
-		return
-	}
-	return float64(_cret), nil
-}
-
-// GeomDistance3d wraps MEOS C function geom_distance3d.
-func GeomDistance3d(gs1 *Geom, gs2 *Geom) (_r0 float64, _err error) {
-	C.meos_errno_reset()
-	_cret := C.geom_distance3d(gs1._inner, gs2._inner)
-	if _err = meosError(); _err != nil {
-		return
-	}
-	return float64(_cret), nil
 }
 
 // GeoEquals wraps MEOS C function geo_equals.
@@ -2429,6 +2333,366 @@ func OverrightSTBOXSTBOX(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
 func RightSTBOXSTBOX(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
 	_cret := C.right_stbox_stbox(box1._inner, box2._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// AdjacentSTBOXTstzspan wraps MEOS C function adjacent_stbox_tstzspan.
+func AdjacentSTBOXTstzspan(bbox *STBox, s *Span) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.adjacent_stbox_tstzspan(bbox._inner, s._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// AdjacentTstzspanSTBOX wraps MEOS C function adjacent_tstzspan_stbox.
+func AdjacentTstzspanSTBOX(s *Span, bbox *STBox) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.adjacent_tstzspan_stbox(s._inner, bbox._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// ContainedSTBOXTstzspan wraps MEOS C function contained_stbox_tstzspan.
+func ContainedSTBOXTstzspan(bbox *STBox, s *Span) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.contained_stbox_tstzspan(bbox._inner, s._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// ContainedTstzspanSTBOX wraps MEOS C function contained_tstzspan_stbox.
+func ContainedTstzspanSTBOX(s *Span, bbox *STBox) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.contained_tstzspan_stbox(s._inner, bbox._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// ContainsSTBOXTstzspan wraps MEOS C function contains_stbox_tstzspan.
+func ContainsSTBOXTstzspan(bbox *STBox, s *Span) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.contains_stbox_tstzspan(bbox._inner, s._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// ContainsTstzspanSTBOX wraps MEOS C function contains_tstzspan_stbox.
+func ContainsTstzspanSTBOX(s *Span, bbox *STBox) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.contains_tstzspan_stbox(s._inner, bbox._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// OverlapsSTBOXTstzspan wraps MEOS C function overlaps_stbox_tstzspan.
+func OverlapsSTBOXTstzspan(bbox *STBox, s *Span) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.overlaps_stbox_tstzspan(bbox._inner, s._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// OverlapsTstzspanSTBOX wraps MEOS C function overlaps_tstzspan_stbox.
+func OverlapsTstzspanSTBOX(s *Span, bbox *STBox) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.overlaps_tstzspan_stbox(s._inner, bbox._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// SameSTBOXTstzspan wraps MEOS C function same_stbox_tstzspan.
+func SameSTBOXTstzspan(bbox *STBox, s *Span) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.same_stbox_tstzspan(bbox._inner, s._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// SameTstzspanSTBOX wraps MEOS C function same_tstzspan_stbox.
+func SameTstzspanSTBOX(s *Span, bbox *STBox) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.same_tstzspan_stbox(s._inner, bbox._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// AfterSTBOXTstzspan wraps MEOS C function after_stbox_tstzspan.
+func AfterSTBOXTstzspan(bbox *STBox, s *Span) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.after_stbox_tstzspan(bbox._inner, s._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// AfterTstzspanSTBOX wraps MEOS C function after_tstzspan_stbox.
+func AfterTstzspanSTBOX(s *Span, bbox *STBox) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.after_tstzspan_stbox(s._inner, bbox._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// BeforeSTBOXTstzspan wraps MEOS C function before_stbox_tstzspan.
+func BeforeSTBOXTstzspan(bbox *STBox, s *Span) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.before_stbox_tstzspan(bbox._inner, s._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// BeforeTstzspanSTBOX wraps MEOS C function before_tstzspan_stbox.
+func BeforeTstzspanSTBOX(s *Span, bbox *STBox) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.before_tstzspan_stbox(s._inner, bbox._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// OverafterSTBOXTstzspan wraps MEOS C function overafter_stbox_tstzspan.
+func OverafterSTBOXTstzspan(bbox *STBox, s *Span) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.overafter_stbox_tstzspan(bbox._inner, s._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// OverafterTstzspanSTBOX wraps MEOS C function overafter_tstzspan_stbox.
+func OverafterTstzspanSTBOX(s *Span, bbox *STBox) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.overafter_tstzspan_stbox(s._inner, bbox._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// OverbeforeSTBOXTstzspan wraps MEOS C function overbefore_stbox_tstzspan.
+func OverbeforeSTBOXTstzspan(bbox *STBox, s *Span) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.overbefore_stbox_tstzspan(bbox._inner, s._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// OverbeforeTstzspanSTBOX wraps MEOS C function overbefore_tstzspan_stbox.
+func OverbeforeTstzspanSTBOX(s *Span, bbox *STBox) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.overbefore_tstzspan_stbox(s._inner, bbox._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// AdjacentSTBOXTstzspanset wraps MEOS C function adjacent_stbox_tstzspanset.
+func AdjacentSTBOXTstzspanset(bbox *STBox, ss *SpanSet) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.adjacent_stbox_tstzspanset(bbox._inner, ss._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// AdjacentTstzspansetSTBOX wraps MEOS C function adjacent_tstzspanset_stbox.
+func AdjacentTstzspansetSTBOX(ss *SpanSet, bbox *STBox) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.adjacent_tstzspanset_stbox(ss._inner, bbox._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// ContainedSTBOXTstzspanset wraps MEOS C function contained_stbox_tstzspanset.
+func ContainedSTBOXTstzspanset(bbox *STBox, ss *SpanSet) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.contained_stbox_tstzspanset(bbox._inner, ss._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// ContainedTstzspansetSTBOX wraps MEOS C function contained_tstzspanset_stbox.
+func ContainedTstzspansetSTBOX(ss *SpanSet, bbox *STBox) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.contained_tstzspanset_stbox(ss._inner, bbox._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// ContainsSTBOXTstzspanset wraps MEOS C function contains_stbox_tstzspanset.
+func ContainsSTBOXTstzspanset(bbox *STBox, ss *SpanSet) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.contains_stbox_tstzspanset(bbox._inner, ss._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// ContainsTstzspansetSTBOX wraps MEOS C function contains_tstzspanset_stbox.
+func ContainsTstzspansetSTBOX(ss *SpanSet, bbox *STBox) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.contains_tstzspanset_stbox(ss._inner, bbox._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// OverlapsSTBOXTstzspanset wraps MEOS C function overlaps_stbox_tstzspanset.
+func OverlapsSTBOXTstzspanset(bbox *STBox, ss *SpanSet) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.overlaps_stbox_tstzspanset(bbox._inner, ss._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// OverlapsTstzspansetSTBOX wraps MEOS C function overlaps_tstzspanset_stbox.
+func OverlapsTstzspansetSTBOX(ss *SpanSet, bbox *STBox) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.overlaps_tstzspanset_stbox(ss._inner, bbox._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// SameSTBOXTstzspanset wraps MEOS C function same_stbox_tstzspanset.
+func SameSTBOXTstzspanset(bbox *STBox, ss *SpanSet) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.same_stbox_tstzspanset(bbox._inner, ss._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// SameTstzspansetSTBOX wraps MEOS C function same_tstzspanset_stbox.
+func SameTstzspansetSTBOX(ss *SpanSet, bbox *STBox) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.same_tstzspanset_stbox(ss._inner, bbox._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// AfterSTBOXTstzspanset wraps MEOS C function after_stbox_tstzspanset.
+func AfterSTBOXTstzspanset(bbox *STBox, ss *SpanSet) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.after_stbox_tstzspanset(bbox._inner, ss._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// AfterTstzspansetSTBOX wraps MEOS C function after_tstzspanset_stbox.
+func AfterTstzspansetSTBOX(ss *SpanSet, bbox *STBox) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.after_tstzspanset_stbox(ss._inner, bbox._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// BeforeSTBOXTstzspanset wraps MEOS C function before_stbox_tstzspanset.
+func BeforeSTBOXTstzspanset(bbox *STBox, ss *SpanSet) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.before_stbox_tstzspanset(bbox._inner, ss._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// BeforeTstzspansetSTBOX wraps MEOS C function before_tstzspanset_stbox.
+func BeforeTstzspansetSTBOX(ss *SpanSet, bbox *STBox) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.before_tstzspanset_stbox(ss._inner, bbox._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// OverafterSTBOXTstzspanset wraps MEOS C function overafter_stbox_tstzspanset.
+func OverafterSTBOXTstzspanset(bbox *STBox, ss *SpanSet) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.overafter_stbox_tstzspanset(bbox._inner, ss._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// OverafterTstzspansetSTBOX wraps MEOS C function overafter_tstzspanset_stbox.
+func OverafterTstzspansetSTBOX(ss *SpanSet, bbox *STBox) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.overafter_tstzspanset_stbox(ss._inner, bbox._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// OverbeforeSTBOXTstzspanset wraps MEOS C function overbefore_stbox_tstzspanset.
+func OverbeforeSTBOXTstzspanset(bbox *STBox, ss *SpanSet) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.overbefore_stbox_tstzspanset(bbox._inner, ss._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// OverbeforeTstzspansetSTBOX wraps MEOS C function overbefore_tstzspanset_stbox.
+func OverbeforeTstzspansetSTBOX(ss *SpanSet, bbox *STBox) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.overbefore_tstzspanset_stbox(ss._inner, bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -5222,6 +5486,26 @@ func TdistanceTgeoTgeo(temp1 *Temporal, temp2 *Temporal, spheroid bool) (_r0 *Te
 		return
 	}
 	return &Temporal{_inner: _cret}, nil
+}
+
+// DistanceTstzspanSTBOX wraps MEOS C function distance_tstzspan_stbox.
+func DistanceTstzspanSTBOX(s *Span, bbox *STBox) (_r0 *Interval, _err error) {
+	C.meos_errno_reset()
+	_cret := C.distance_tstzspan_stbox(s._inner, bbox._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Interval{_inner: _cret}, nil
+}
+
+// DistanceTstzspansetSTBOX wraps MEOS C function distance_tstzspanset_stbox.
+func DistanceTstzspansetSTBOX(ss *SpanSet, bbox *STBox) (_r0 *Interval, _err error) {
+	C.meos_errno_reset()
+	_cret := C.distance_tstzspanset_stbox(ss._inner, bbox._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Interval{_inner: _cret}, nil
 }
 
 // NadSTBOXGeo wraps MEOS C function nad_stbox_geo.

@@ -295,11 +295,37 @@ func (x *TsTzSet) op_distance_tstzset_tstzset(s2 *Set) (*functions.Interval, err
 	return _r0, nil
 }
 
+// op_distance_tstzset_tstzspan is MEOS distance_tstzset_tstzspan.
+func (x *TsTzSet) op_distance_tstzset_tstzspan(s *Span) (*functions.Interval, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
+	_r0, _err := functions.DistanceTstzsetTstzspan(functions.SetFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return _r0, nil
+}
+
+// op_distance_tstzset_tstzspanset is MEOS distance_tstzset_tstzspanset.
+func (x *TsTzSet) op_distance_tstzset_tstzspanset(ss *SpanSet) (*functions.Interval, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(ss)
+	_r0, _err := functions.DistanceTstzsetTstzspanset(functions.SetFromPointer(x.Pointer()), functions.SpanSetFromPointer(ss.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return _r0, nil
+}
+
 // Distance is the operator distance of TsTzSet: it calls the MEOS function whose second operand has the type of other.
 func (x *TsTzSet) Distance(other any) (*functions.Interval, error) {
 	switch v := other.(type) {
 	case *Set:
 		return x.op_distance_tstzset_tstzset(v)
+	case *Span:
+		return x.op_distance_tstzset_tstzspan(v)
+	case *SpanSet:
+		return x.op_distance_tstzset_tstzspanset(v)
 	case int64:
 		return x.op_distance_set_timestamptz(v)
 	}

@@ -69,6 +69,8 @@ package functions
 #define gunion_set_quadbin union_set_quadbin
 #define gunion_set_s2cell union_set_s2cell
 #define gunion_set_set union_set_set
+#define gunion_set_span union_set_span
+#define gunion_set_spanset union_set_spanset
 #define gunion_set_text union_set_text
 #define gunion_set_timestamptz union_set_timestamptz
 #define gunion_set_value union_set_value
@@ -76,6 +78,7 @@ package functions
 #define gunion_span_date union_span_date
 #define gunion_span_float union_span_float
 #define gunion_span_int union_span_int
+#define gunion_span_set union_span_set
 #define gunion_span_span union_span_span
 #define gunion_span_spanset union_span_spanset
 #define gunion_span_timestamptz union_span_timestamptz
@@ -84,6 +87,7 @@ package functions
 #define gunion_spanset_date union_spanset_date
 #define gunion_spanset_float union_spanset_float
 #define gunion_spanset_int union_spanset_int
+#define gunion_spanset_set union_spanset_set
 #define gunion_spanset_span union_spanset_span
 #define gunion_spanset_spanset union_spanset_spanset
 #define gunion_spanset_timestamptz union_spanset_timestamptz
@@ -126,22 +130,12 @@ func TemptypeSubtypeAll(subtype TempSubtype) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-// TempsubtypeName wraps MEOS C function tempsubtype_name.
-func TempsubtypeName(subtype TempSubtype) (_r0 string, _err error) {
-	C.meos_errno_reset()
-	_cret := C.tempsubtype_name(C.tempSubtype(subtype))
-	if _err = meosError(); _err != nil {
-		return
-	}
-	return C.GoString(_cret), nil
-}
-
-// TempsubtypeFromString wraps MEOS C function tempsubtype_from_string.
-func TempsubtypeFromString(str string, subtype unsafe.Pointer) (_r0 bool, _err error) {
+// TempsubtypeParse wraps MEOS C function tempsubtype_parse.
+func TempsubtypeParse(str string, subtype unsafe.Pointer) (_r0 bool, _err error) {
 	_c_str := C.CString(str)
 	defer C.free(unsafe.Pointer(_c_str))
 	C.meos_errno_reset()
-	_cret := C.tempsubtype_from_string(_c_str, (*C.int16_t)(unsafe.Pointer(subtype)))
+	_cret := C.tempsubtype_parse(_c_str, (*C.int16_t)(unsafe.Pointer(subtype)))
 	if _err = meosError(); _err != nil {
 		return
 	}

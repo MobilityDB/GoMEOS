@@ -260,6 +260,22 @@ func TsTzSpanSetMinus(t int64, ss *SpanSet) (*SpanSet, error) {
 	return SpanSetFromPointer(_r0.Pointer()), nil
 }
 
+// op_always_overlaps_tstzspanset_temporal is MEOS always_overlaps_tstzspanset_temporal.
+func (x *TsTzSpanSet) op_always_overlaps_tstzspanset_temporal(temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.AlwaysOverlapsTstzspansetTemporal(functions.SpanSetFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// AOverlaps is the operator aOverlaps of TsTzSpanSet, MEOS always_overlaps_tstzspanset_temporal.
+func (x *TsTzSpanSet) AOverlaps(temp *Temporal) (int, error) {
+	return x.op_always_overlaps_tstzspanset_temporal(temp)
+}
+
 // op_adjacent_spanset_timestamptz is MEOS adjacent_spanset_timestamptz.
 func (x *TsTzSpanSet) op_adjacent_spanset_timestamptz(t int64) (bool, error) {
 	defer runtime.KeepAlive(x)
@@ -270,13 +286,52 @@ func (x *TsTzSpanSet) op_adjacent_spanset_timestamptz(t int64) (bool, error) {
 	return _r0, nil
 }
 
+// op_adjacent_tstzspanset_tbox is MEOS adjacent_tstzspanset_tbox.
+func (x *TsTzSpanSet) op_adjacent_tstzspanset_tbox(bbox *TBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.AdjacentTstzspansetTBOX(functions.SpanSetFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_adjacent_tstzspanset_temporal is MEOS adjacent_tstzspanset_temporal.
+func (x *TsTzSpanSet) op_adjacent_tstzspanset_temporal(temp *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.AdjacentTstzspansetTemporal(functions.SpanSetFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_adjacent_tstzspanset_stbox is MEOS adjacent_tstzspanset_stbox.
+func (x *TsTzSpanSet) op_adjacent_tstzspanset_stbox(bbox *STBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.AdjacentTstzspansetSTBOX(functions.SpanSetFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
 // Adjacent is the operator adjacent of TsTzSpanSet: it calls the MEOS function whose second operand has the type of other.
 func (x *TsTzSpanSet) Adjacent(other any) (bool, error) {
 	switch v := other.(type) {
+	case *STBox:
+		return x.op_adjacent_tstzspanset_stbox(v)
 	case *Span:
 		return x.op_adjacent_spanset_span(v)
 	case *SpanSet:
 		return x.op_adjacent_spanset_spanset(v)
+	case *TBox:
+		return x.op_adjacent_tstzspanset_tbox(v)
+	case *Temporal:
+		return x.op_adjacent_tstzspanset_temporal(v)
 	case int64:
 		return x.op_adjacent_spanset_timestamptz(v)
 	}
@@ -293,9 +348,57 @@ func (x *TsTzSpanSet) op_after_spanset_timestamptz(t int64) (bool, error) {
 	return _r0, nil
 }
 
-// After is the operator after of TsTzSpanSet, MEOS after_spanset_timestamptz.
-func (x *TsTzSpanSet) After(t int64) (bool, error) {
-	return x.op_after_spanset_timestamptz(t)
+// op_after_tstzspanset_tbox is MEOS after_tstzspanset_tbox.
+func (x *TsTzSpanSet) op_after_tstzspanset_tbox(bbox *TBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.AfterTstzspansetTBOX(functions.SpanSetFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_after_tstzspanset_temporal is MEOS after_tstzspanset_temporal.
+func (x *TsTzSpanSet) op_after_tstzspanset_temporal(temp *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.AfterTstzspansetTemporal(functions.SpanSetFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_after_tstzspanset_stbox is MEOS after_tstzspanset_stbox.
+func (x *TsTzSpanSet) op_after_tstzspanset_stbox(bbox *STBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.AfterTstzspansetSTBOX(functions.SpanSetFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// After is the operator after of TsTzSpanSet: it calls the MEOS function whose second operand has the type of other.
+func (x *TsTzSpanSet) After(other any) (bool, error) {
+	switch v := other.(type) {
+	case *STBox:
+		return x.op_after_tstzspanset_stbox(v)
+	case *TBox:
+		return x.op_after_tstzspanset_tbox(v)
+	case *Temporal:
+		return x.op_after_tstzspanset_temporal(v)
+	case int64:
+		return x.op_after_spanset_timestamptz(v)
+	}
+	return false, fmt.Errorf("After of TsTzSpanSet takes no %T", other)
+}
+
+// AlwaysOverlaps is the operator alwaysOverlaps of TsTzSpanSet, MEOS always_overlaps_tstzspanset_temporal.
+func (x *TsTzSpanSet) AlwaysOverlaps(temp *Temporal) (int, error) {
+	return x.op_always_overlaps_tstzspanset_temporal(temp)
 }
 
 // op_before_spanset_timestamptz is MEOS before_spanset_timestamptz.
@@ -308,9 +411,102 @@ func (x *TsTzSpanSet) op_before_spanset_timestamptz(t int64) (bool, error) {
 	return _r0, nil
 }
 
-// Before is the operator before of TsTzSpanSet, MEOS before_spanset_timestamptz.
-func (x *TsTzSpanSet) Before(t int64) (bool, error) {
-	return x.op_before_spanset_timestamptz(t)
+// op_before_tstzspanset_tbox is MEOS before_tstzspanset_tbox.
+func (x *TsTzSpanSet) op_before_tstzspanset_tbox(bbox *TBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.BeforeTstzspansetTBOX(functions.SpanSetFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_before_tstzspanset_temporal is MEOS before_tstzspanset_temporal.
+func (x *TsTzSpanSet) op_before_tstzspanset_temporal(temp *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.BeforeTstzspansetTemporal(functions.SpanSetFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_before_tstzspanset_stbox is MEOS before_tstzspanset_stbox.
+func (x *TsTzSpanSet) op_before_tstzspanset_stbox(bbox *STBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.BeforeTstzspansetSTBOX(functions.SpanSetFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// Before is the operator before of TsTzSpanSet: it calls the MEOS function whose second operand has the type of other.
+func (x *TsTzSpanSet) Before(other any) (bool, error) {
+	switch v := other.(type) {
+	case *STBox:
+		return x.op_before_tstzspanset_stbox(v)
+	case *TBox:
+		return x.op_before_tstzspanset_tbox(v)
+	case *Temporal:
+		return x.op_before_tstzspanset_temporal(v)
+	case int64:
+		return x.op_before_spanset_timestamptz(v)
+	}
+	return false, fmt.Errorf("Before of TsTzSpanSet takes no %T", other)
+}
+
+// op_contained_tstzspanset_tbox is MEOS contained_tstzspanset_tbox.
+func (x *TsTzSpanSet) op_contained_tstzspanset_tbox(bbox *TBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.ContainedTstzspansetTBOX(functions.SpanSetFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_contained_tstzspanset_temporal is MEOS contained_tstzspanset_temporal.
+func (x *TsTzSpanSet) op_contained_tstzspanset_temporal(temp *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.ContainedTstzspansetTemporal(functions.SpanSetFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_contained_tstzspanset_stbox is MEOS contained_tstzspanset_stbox.
+func (x *TsTzSpanSet) op_contained_tstzspanset_stbox(bbox *STBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.ContainedTstzspansetSTBOX(functions.SpanSetFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// Contained is the operator contained of TsTzSpanSet: it calls the MEOS function whose second operand has the type of other.
+func (x *TsTzSpanSet) Contained(other any) (bool, error) {
+	switch v := other.(type) {
+	case *STBox:
+		return x.op_contained_tstzspanset_stbox(v)
+	case *Span:
+		return x.op_contained_spanset_span(v)
+	case *SpanSet:
+		return x.op_contained_spanset_spanset(v)
+	case *TBox:
+		return x.op_contained_tstzspanset_tbox(v)
+	case *Temporal:
+		return x.op_contained_tstzspanset_temporal(v)
+	}
+	return false, fmt.Errorf("Contained of TsTzSpanSet takes no %T", other)
 }
 
 // op_contains_spanset_timestamptz is MEOS contains_spanset_timestamptz.
@@ -323,13 +519,52 @@ func (x *TsTzSpanSet) op_contains_spanset_timestamptz(t int64) (bool, error) {
 	return _r0, nil
 }
 
+// op_contains_tstzspanset_tbox is MEOS contains_tstzspanset_tbox.
+func (x *TsTzSpanSet) op_contains_tstzspanset_tbox(bbox *TBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.ContainsTstzspansetTBOX(functions.SpanSetFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_contains_tstzspanset_temporal is MEOS contains_tstzspanset_temporal.
+func (x *TsTzSpanSet) op_contains_tstzspanset_temporal(temp *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.ContainsTstzspansetTemporal(functions.SpanSetFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_contains_tstzspanset_stbox is MEOS contains_tstzspanset_stbox.
+func (x *TsTzSpanSet) op_contains_tstzspanset_stbox(bbox *STBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.ContainsTstzspansetSTBOX(functions.SpanSetFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
 // Contains is the operator contains of TsTzSpanSet: it calls the MEOS function whose second operand has the type of other.
 func (x *TsTzSpanSet) Contains(other any) (bool, error) {
 	switch v := other.(type) {
+	case *STBox:
+		return x.op_contains_tstzspanset_stbox(v)
 	case *Span:
 		return x.op_contains_spanset_span(v)
 	case *SpanSet:
 		return x.op_contains_spanset_spanset(v)
+	case *TBox:
+		return x.op_contains_tstzspanset_tbox(v)
+	case *Temporal:
+		return x.op_contains_tstzspanset_temporal(v)
 	case int64:
 		return x.op_contains_spanset_timestamptz(v)
 	}
@@ -368,17 +603,77 @@ func (x *TsTzSpanSet) op_distance_tstzspanset_tstzspanset(ss2 *SpanSet) (*functi
 	return _r0, nil
 }
 
+// op_distance_tstzspanset_temporal is MEOS distance_tstzspanset_temporal.
+func (x *TsTzSpanSet) op_distance_tstzspanset_temporal(temp *Temporal) (*functions.Interval, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.DistanceTstzspansetTemporal(functions.SpanSetFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return _r0, nil
+}
+
+// op_distance_tstzspanset_tbox is MEOS distance_tstzspanset_tbox.
+func (x *TsTzSpanSet) op_distance_tstzspanset_tbox(bbox *TBox) (*functions.Interval, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.DistanceTstzspansetTBOX(functions.SpanSetFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return _r0, nil
+}
+
+// op_distance_tstzspanset_stbox is MEOS distance_tstzspanset_stbox.
+func (x *TsTzSpanSet) op_distance_tstzspanset_stbox(bbox *STBox) (*functions.Interval, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.DistanceTstzspansetSTBOX(functions.SpanSetFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return _r0, nil
+}
+
 // Distance is the operator distance of TsTzSpanSet: it calls the MEOS function whose second operand has the type of other.
 func (x *TsTzSpanSet) Distance(other any) (*functions.Interval, error) {
 	switch v := other.(type) {
+	case *STBox:
+		return x.op_distance_tstzspanset_stbox(v)
 	case *Span:
 		return x.op_distance_tstzspanset_tstzspan(v)
 	case *SpanSet:
 		return x.op_distance_tstzspanset_tstzspanset(v)
+	case *TBox:
+		return x.op_distance_tstzspanset_tbox(v)
+	case *Temporal:
+		return x.op_distance_tstzspanset_temporal(v)
 	case int64:
 		return x.op_distance_spanset_timestamptz(v)
 	}
 	return nil, fmt.Errorf("Distance of TsTzSpanSet takes no %T", other)
+}
+
+// op_ever_overlaps_tstzspanset_temporal is MEOS ever_overlaps_tstzspanset_temporal.
+func (x *TsTzSpanSet) op_ever_overlaps_tstzspanset_temporal(temp *Temporal) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.EverOverlapsTstzspansetTemporal(functions.SpanSetFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// EOverlaps is the operator eOverlaps of TsTzSpanSet, MEOS ever_overlaps_tstzspanset_temporal.
+func (x *TsTzSpanSet) EOverlaps(temp *Temporal) (int, error) {
+	return x.op_ever_overlaps_tstzspanset_temporal(temp)
+}
+
+// EverOverlaps is the operator everOverlaps of TsTzSpanSet, MEOS ever_overlaps_tstzspanset_temporal.
+func (x *TsTzSpanSet) EverOverlaps(temp *Temporal) (int, error) {
+	return x.op_ever_overlaps_tstzspanset_temporal(temp)
 }
 
 // op_intersection_spanset_timestamptz is MEOS intersection_spanset_timestamptz.
@@ -394,6 +689,8 @@ func (x *TsTzSpanSet) op_intersection_spanset_timestamptz(t int64) (*SpanSet, er
 // Intersection is the operator intersection of TsTzSpanSet: it calls the MEOS function whose second operand has the type of other.
 func (x *TsTzSpanSet) Intersection(other any) (*SpanSet, error) {
 	switch v := other.(type) {
+	case *Set:
+		return x.op_intersection_spanset_set(v)
 	case *Span:
 		return x.op_intersection_spanset_span(v)
 	case *SpanSet:
@@ -417,6 +714,8 @@ func (x *TsTzSpanSet) op_minus_spanset_timestamptz(t int64) (*SpanSet, error) {
 // Minus is the operator minus of TsTzSpanSet: it calls the MEOS function whose second operand has the type of other.
 func (x *TsTzSpanSet) Minus(other any) (*SpanSet, error) {
 	switch v := other.(type) {
+	case *Set:
+		return x.op_minus_spanset_set(v)
 	case *Span:
 		return x.op_minus_spanset_span(v)
 	case *SpanSet:
@@ -437,9 +736,52 @@ func (x *TsTzSpanSet) op_overafter_spanset_timestamptz(t int64) (bool, error) {
 	return _r0, nil
 }
 
-// Overafter is the operator overafter of TsTzSpanSet, MEOS overafter_spanset_timestamptz.
-func (x *TsTzSpanSet) Overafter(t int64) (bool, error) {
-	return x.op_overafter_spanset_timestamptz(t)
+// op_overafter_tstzspanset_tbox is MEOS overafter_tstzspanset_tbox.
+func (x *TsTzSpanSet) op_overafter_tstzspanset_tbox(bbox *TBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.OverafterTstzspansetTBOX(functions.SpanSetFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_overafter_tstzspanset_temporal is MEOS overafter_tstzspanset_temporal.
+func (x *TsTzSpanSet) op_overafter_tstzspanset_temporal(temp *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.OverafterTstzspansetTemporal(functions.SpanSetFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_overafter_tstzspanset_stbox is MEOS overafter_tstzspanset_stbox.
+func (x *TsTzSpanSet) op_overafter_tstzspanset_stbox(bbox *STBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.OverafterTstzspansetSTBOX(functions.SpanSetFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// Overafter is the operator overafter of TsTzSpanSet: it calls the MEOS function whose second operand has the type of other.
+func (x *TsTzSpanSet) Overafter(other any) (bool, error) {
+	switch v := other.(type) {
+	case *STBox:
+		return x.op_overafter_tstzspanset_stbox(v)
+	case *TBox:
+		return x.op_overafter_tstzspanset_tbox(v)
+	case *Temporal:
+		return x.op_overafter_tstzspanset_temporal(v)
+	case int64:
+		return x.op_overafter_spanset_timestamptz(v)
+	}
+	return false, fmt.Errorf("Overafter of TsTzSpanSet takes no %T", other)
 }
 
 // op_overbefore_spanset_timestamptz is MEOS overbefore_spanset_timestamptz.
@@ -452,9 +794,148 @@ func (x *TsTzSpanSet) op_overbefore_spanset_timestamptz(t int64) (bool, error) {
 	return _r0, nil
 }
 
-// Overbefore is the operator overbefore of TsTzSpanSet, MEOS overbefore_spanset_timestamptz.
-func (x *TsTzSpanSet) Overbefore(t int64) (bool, error) {
-	return x.op_overbefore_spanset_timestamptz(t)
+// op_overbefore_tstzspanset_tbox is MEOS overbefore_tstzspanset_tbox.
+func (x *TsTzSpanSet) op_overbefore_tstzspanset_tbox(bbox *TBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.OverbeforeTstzspansetTBOX(functions.SpanSetFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_overbefore_tstzspanset_temporal is MEOS overbefore_tstzspanset_temporal.
+func (x *TsTzSpanSet) op_overbefore_tstzspanset_temporal(temp *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.OverbeforeTstzspansetTemporal(functions.SpanSetFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_overbefore_tstzspanset_stbox is MEOS overbefore_tstzspanset_stbox.
+func (x *TsTzSpanSet) op_overbefore_tstzspanset_stbox(bbox *STBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.OverbeforeTstzspansetSTBOX(functions.SpanSetFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// Overbefore is the operator overbefore of TsTzSpanSet: it calls the MEOS function whose second operand has the type of other.
+func (x *TsTzSpanSet) Overbefore(other any) (bool, error) {
+	switch v := other.(type) {
+	case *STBox:
+		return x.op_overbefore_tstzspanset_stbox(v)
+	case *TBox:
+		return x.op_overbefore_tstzspanset_tbox(v)
+	case *Temporal:
+		return x.op_overbefore_tstzspanset_temporal(v)
+	case int64:
+		return x.op_overbefore_spanset_timestamptz(v)
+	}
+	return false, fmt.Errorf("Overbefore of TsTzSpanSet takes no %T", other)
+}
+
+// op_overlaps_tstzspanset_tbox is MEOS overlaps_tstzspanset_tbox.
+func (x *TsTzSpanSet) op_overlaps_tstzspanset_tbox(bbox *TBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.OverlapsTstzspansetTBOX(functions.SpanSetFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_overlaps_tstzspanset_temporal is MEOS overlaps_tstzspanset_temporal.
+func (x *TsTzSpanSet) op_overlaps_tstzspanset_temporal(temp *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.OverlapsTstzspansetTemporal(functions.SpanSetFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_overlaps_tstzspanset_stbox is MEOS overlaps_tstzspanset_stbox.
+func (x *TsTzSpanSet) op_overlaps_tstzspanset_stbox(bbox *STBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.OverlapsTstzspansetSTBOX(functions.SpanSetFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// Overlaps is the operator overlaps of TsTzSpanSet: it calls the MEOS function whose second operand has the type of other.
+func (x *TsTzSpanSet) Overlaps(other any) (bool, error) {
+	switch v := other.(type) {
+	case *STBox:
+		return x.op_overlaps_tstzspanset_stbox(v)
+	case *Span:
+		return x.op_overlaps_spanset_span(v)
+	case *SpanSet:
+		return x.op_overlaps_spanset_spanset(v)
+	case *TBox:
+		return x.op_overlaps_tstzspanset_tbox(v)
+	case *Temporal:
+		return x.op_overlaps_tstzspanset_temporal(v)
+	}
+	return false, fmt.Errorf("Overlaps of TsTzSpanSet takes no %T", other)
+}
+
+// op_same_tstzspanset_tbox is MEOS same_tstzspanset_tbox.
+func (x *TsTzSpanSet) op_same_tstzspanset_tbox(bbox *TBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.SameTstzspansetTBOX(functions.SpanSetFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_same_tstzspanset_temporal is MEOS same_tstzspanset_temporal.
+func (x *TsTzSpanSet) op_same_tstzspanset_temporal(temp *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.SameTstzspansetTemporal(functions.SpanSetFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_same_tstzspanset_stbox is MEOS same_tstzspanset_stbox.
+func (x *TsTzSpanSet) op_same_tstzspanset_stbox(bbox *STBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.SameTstzspansetSTBOX(functions.SpanSetFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// Same is the operator same of TsTzSpanSet: it calls the MEOS function whose second operand has the type of other.
+func (x *TsTzSpanSet) Same(other any) (bool, error) {
+	switch v := other.(type) {
+	case *STBox:
+		return x.op_same_tstzspanset_stbox(v)
+	case *TBox:
+		return x.op_same_tstzspanset_tbox(v)
+	case *Temporal:
+		return x.op_same_tstzspanset_temporal(v)
+	}
+	return false, fmt.Errorf("Same of TsTzSpanSet takes no %T", other)
 }
 
 // op_union_spanset_timestamptz is MEOS union_spanset_timestamptz.
@@ -470,6 +951,8 @@ func (x *TsTzSpanSet) op_union_spanset_timestamptz(t int64) (*SpanSet, error) {
 // Union is the operator union of TsTzSpanSet: it calls the MEOS function whose second operand has the type of other.
 func (x *TsTzSpanSet) Union(other any) (*SpanSet, error) {
 	switch v := other.(type) {
+	case *Set:
+		return x.op_union_spanset_set(v)
 	case *Span:
 		return x.op_union_spanset_span(v)
 	case *SpanSet:

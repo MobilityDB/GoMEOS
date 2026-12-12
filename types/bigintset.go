@@ -252,6 +252,28 @@ func (x *BigIntSet) op_distance_bigintset_bigintset(s2 *Set) (int64, error) {
 	return _r0, nil
 }
 
+// op_distance_bigintset_bigintspan is MEOS distance_bigintset_bigintspan.
+func (x *BigIntSet) op_distance_bigintset_bigintspan(s *Span) (int64, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
+	_r0, _err := functions.DistanceBigintsetBigintspan(functions.SetFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// op_distance_bigintset_bigintspanset is MEOS distance_bigintset_bigintspanset.
+func (x *BigIntSet) op_distance_bigintset_bigintspanset(ss *SpanSet) (int64, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(ss)
+	_r0, _err := functions.DistanceBigintsetBigintspanset(functions.SetFromPointer(x.Pointer()), functions.SpanSetFromPointer(ss.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
 // op_distance_set_bigint is MEOS distance_set_bigint.
 func (x *BigIntSet) op_distance_set_bigint(i int64) (int64, error) {
 	defer runtime.KeepAlive(x)
@@ -267,6 +289,10 @@ func (x *BigIntSet) Distance(other any) (int64, error) {
 	switch v := other.(type) {
 	case *Set:
 		return x.op_distance_bigintset_bigintset(v)
+	case *Span:
+		return x.op_distance_bigintset_bigintspan(v)
+	case *SpanSet:
+		return x.op_distance_bigintset_bigintspanset(v)
 	case int64:
 		return x.op_distance_set_bigint(v)
 	}

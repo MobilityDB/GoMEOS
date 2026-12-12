@@ -270,6 +270,28 @@ func (x *FloatSet) op_distance_floatset_floatset(s2 *Set) (float64, error) {
 	return _r0, nil
 }
 
+// op_distance_floatset_floatspan is MEOS distance_floatset_floatspan.
+func (x *FloatSet) op_distance_floatset_floatspan(s *Span) (float64, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
+	_r0, _err := functions.DistanceFloatsetFloatspan(functions.SetFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// op_distance_floatset_floatspanset is MEOS distance_floatset_floatspanset.
+func (x *FloatSet) op_distance_floatset_floatspanset(ss *SpanSet) (float64, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(ss)
+	_r0, _err := functions.DistanceFloatsetFloatspanset(functions.SetFromPointer(x.Pointer()), functions.SpanSetFromPointer(ss.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
 // op_distance_set_float is MEOS distance_set_float.
 func (x *FloatSet) op_distance_set_float(d float64) (float64, error) {
 	defer runtime.KeepAlive(x)
@@ -285,6 +307,10 @@ func (x *FloatSet) Distance(other any) (float64, error) {
 	switch v := other.(type) {
 	case *Set:
 		return x.op_distance_floatset_floatset(v)
+	case *Span:
+		return x.op_distance_floatset_floatspan(v)
+	case *SpanSet:
+		return x.op_distance_floatset_floatspanset(v)
 	case float64:
 		return x.op_distance_set_float(v)
 	}

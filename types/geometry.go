@@ -182,28 +182,6 @@ func (x *Geometry) OrientedEnvelope() (*Geo, error) {
 	return GeoFromPointer(_r0.Pointer()), nil
 }
 
-// Shortestline2d is MEOS geom_shortestline2d.
-func (x *Geometry) Shortestline2d(gs2 *Geo) (*Geo, error) {
-	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(gs2)
-	_r0, _err := functions.GeomShortestline2d(functions.GeomFromPointer(x.Pointer()), functions.GeomFromPointer(gs2.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return GeoFromPointer(_r0.Pointer()), nil
-}
-
-// Shortestline3d is MEOS geom_shortestline3d.
-func (x *Geometry) Shortestline3d(gs2 *Geo) (*Geo, error) {
-	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(gs2)
-	_r0, _err := functions.GeomShortestline3d(functions.GeomFromPointer(x.Pointer()), functions.GeomFromPointer(gs2.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return GeoFromPointer(_r0.Pointer()), nil
-}
-
 // Symdifference2d is MEOS geom_symdifference2d.
 func (x *Geometry) Symdifference2d(gs2 *Geo) (*Geo, error) {
 	defer runtime.KeepAlive(x)
@@ -236,149 +214,6 @@ func (x *Geometry) Union2d(gs2 *Geo) (*Geo, error) {
 	return GeoFromPointer(_r0.Pointer()), nil
 }
 
-// Contains is MEOS geom_contains.
-func (x *Geometry) Contains(gs2 *Geo) (bool, error) {
-	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(gs2)
-	_r0, _err := functions.GeomContains(functions.GeomFromPointer(x.Pointer()), functions.GeomFromPointer(gs2.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Covers is MEOS geom_covers.
-func (x *Geometry) Covers(gs2 *Geo) (bool, error) {
-	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(gs2)
-	_r0, _err := functions.GeomCovers(functions.GeomFromPointer(x.Pointer()), functions.GeomFromPointer(gs2.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Disjoint is MEOS geom_disjoint.
-func (x *Geometry) Disjoint(gs2 *Geo) (bool, error) {
-	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(gs2)
-	_r0, _err := functions.GeomDisjoint(functions.GeomFromPointer(x.Pointer()), functions.GeomFromPointer(gs2.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Disjoint2d is MEOS geom_disjoint2d.
-func (x *Geometry) Disjoint2d(gs2 *Geo) (bool, error) {
-	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(gs2)
-	_r0, _err := functions.GeomDisjoint2d(functions.GeomFromPointer(x.Pointer()), functions.GeomFromPointer(gs2.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Dwithin is MEOS geom_dwithin.
-func (x *Geometry) Dwithin(gs2 *Geo, dist float64) (bool, error) {
-	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(gs2)
-	_r0, _err := functions.GeomDwithin(functions.GeomFromPointer(x.Pointer()), functions.GeomFromPointer(gs2.Pointer()), dist)
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Intersects is MEOS geom_intersects.
-func (x *Geometry) Intersects(gs2 *Geo) (bool, error) {
-	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(gs2)
-	_r0, _err := functions.GeomIntersects(functions.GeomFromPointer(x.Pointer()), functions.GeomFromPointer(gs2.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Relate is MEOS geom_relate.
-func (x *Geometry) Relate(gs2 *Geo) (string, error) {
-	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(gs2)
-	_r0, _err := functions.GeomRelate(functions.GeomFromPointer(x.Pointer()), functions.GeomFromPointer(gs2.Pointer()))
-	if _err != nil {
-		return "", _err
-	}
-	return _r0, nil
-}
-
-// RelatePattern is MEOS geom_relate_pattern.
-func (x *Geometry) RelatePattern(gs2 *Geo, patt string) (bool, error) {
-	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(gs2)
-	_r0, _err := functions.GeomRelatePattern(functions.GeomFromPointer(x.Pointer()), functions.GeomFromPointer(gs2.Pointer()), patt)
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Touches is MEOS geom_touches.
-func (x *Geometry) Touches(gs2 *Geo) (bool, error) {
-	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(gs2)
-	_r0, _err := functions.GeomTouches(functions.GeomFromPointer(x.Pointer()), functions.GeomFromPointer(gs2.Pointer()))
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Distance is MEOS geom_distance.
-func (x *Geometry) Distance(gs2 *Geo) (float64, error) {
-	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(gs2)
-	_r0, _err := functions.GeomDistance(functions.GeomFromPointer(x.Pointer()), functions.GeomFromPointer(gs2.Pointer()))
-	if _err != nil {
-		return 0, _err
-	}
-	return _r0, nil
-}
-
-// Distance2d is MEOS geom_distance2d.
-func (x *Geometry) Distance2d(gs2 *Geo) (float64, error) {
-	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(gs2)
-	_r0, _err := functions.GeomDistance2d(functions.GeomFromPointer(x.Pointer()), functions.GeomFromPointer(gs2.Pointer()))
-	if _err != nil {
-		return 0, _err
-	}
-	return _r0, nil
-}
-
-// MaxDistance is MEOS geom_max_distance.
-func (x *Geometry) MaxDistance(gs2 *Geo) (float64, error) {
-	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(gs2)
-	_r0, _err := functions.GeomMaxDistance(functions.GeomFromPointer(x.Pointer()), functions.GeomFromPointer(gs2.Pointer()))
-	if _err != nil {
-		return 0, _err
-	}
-	return _r0, nil
-}
-
-// Distance3d is MEOS geom_distance3d.
-func (x *Geometry) Distance3d(gs2 *Geo) (float64, error) {
-	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(gs2)
-	_r0, _err := functions.GeomDistance3d(functions.GeomFromPointer(x.Pointer()), functions.GeomFromPointer(gs2.Pointer()))
-	if _err != nil {
-		return 0, _err
-	}
-	return _r0, nil
-}
-
 // ToCbuffer is MEOS geom_to_cbuffer.
 func (x *Geometry) ToCbuffer() (*CBuffer, error) {
 	defer runtime.KeepAlive(x)
@@ -397,17 +232,6 @@ func (x *Geometry) ToNsegment() (*NSegment, error) {
 		return nil, _err
 	}
 	return NSegmentFromPointer(_r0.Pointer()), nil
-}
-
-// TposeToTrgeometry is MEOS geometry_tpose_to_trgeometry.
-func (x *Geometry) TposeToTrgeometry(temp *Temporal) (*Temporal, error) {
-	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(temp)
-	_r0, _err := functions.GeometryTposeToTrgeometry(functions.GeomFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
 // GeometryFromCbufferarr is MEOS cbufferarr_to_geom.
@@ -710,6 +534,46 @@ func (x *Geometry) EverNotEqual(other any) (int, error) {
 	return 0, fmt.Errorf("EverNotEqual of Geometry takes no %T", other)
 }
 
+// op_tcontains_geo_tcbuffer is MEOS tcontains_geo_tcbuffer.
+func (x *Geometry) op_tcontains_geo_tcbuffer(temp *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.TcontainsGeoTcbuffer(functions.GeomFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// TContains is the operator tContains of Geometry: it calls the MEOS function whose second operand has the type of other.
+func (x *Geometry) TContains(other any) (*Temporal, error) {
+	switch v := other.(type) {
+	case *Temporal:
+		return x.op_tcontains_geo_tcbuffer(v)
+	}
+	return nil, fmt.Errorf("TContains of Geometry takes no %T", other)
+}
+
+// op_tcovers_geo_tcbuffer is MEOS tcovers_geo_tcbuffer.
+func (x *Geometry) op_tcovers_geo_tcbuffer(temp *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.TcoversGeoTcbuffer(functions.GeomFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// TCovers is the operator tCovers of Geometry: it calls the MEOS function whose second operand has the type of other.
+func (x *Geometry) TCovers(other any) (*Temporal, error) {
+	switch v := other.(type) {
+	case *Temporal:
+		return x.op_tcovers_geo_tcbuffer(v)
+	}
+	return nil, fmt.Errorf("TCovers of Geometry takes no %T", other)
+}
+
 // op_teq_geo_trgeometry is MEOS teq_geo_trgeometry.
 func (x *Geometry) op_teq_geo_trgeometry(temp *Temporal) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
@@ -750,6 +614,44 @@ func (x *Geometry) TNotEqual(other any) (*Temporal, error) {
 	return nil, fmt.Errorf("TNotEqual of Geometry takes no %T", other)
 }
 
+// op_ttouches_geo_tcbuffer is MEOS ttouches_geo_tcbuffer.
+func (x *Geometry) op_ttouches_geo_tcbuffer(temp *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.TtouchesGeoTcbuffer(functions.GeomFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// TTouches is the operator tTouches of Geometry: it calls the MEOS function whose second operand has the type of other.
+func (x *Geometry) TTouches(other any) (*Temporal, error) {
+	switch v := other.(type) {
+	case *Temporal:
+		return x.op_ttouches_geo_tcbuffer(v)
+	}
+	return nil, fmt.Errorf("TTouches of Geometry takes no %T", other)
+}
+
+// TemporalContains is the operator temporalContains of Geometry: it calls the MEOS function whose second operand has the type of other.
+func (x *Geometry) TemporalContains(other any) (*Temporal, error) {
+	switch v := other.(type) {
+	case *Temporal:
+		return x.op_tcontains_geo_tcbuffer(v)
+	}
+	return nil, fmt.Errorf("TemporalContains of Geometry takes no %T", other)
+}
+
+// TemporalCovers is the operator temporalCovers of Geometry: it calls the MEOS function whose second operand has the type of other.
+func (x *Geometry) TemporalCovers(other any) (*Temporal, error) {
+	switch v := other.(type) {
+	case *Temporal:
+		return x.op_tcovers_geo_tcbuffer(v)
+	}
+	return nil, fmt.Errorf("TemporalCovers of Geometry takes no %T", other)
+}
+
 // TemporalEqual is the operator temporalEqual of Geometry: it calls the MEOS function whose second operand has the type of other.
 func (x *Geometry) TemporalEqual(other any) (*Temporal, error) {
 	switch v := other.(type) {
@@ -766,4 +668,13 @@ func (x *Geometry) TemporalNotEqual(other any) (*Temporal, error) {
 		return x.op_tne_geo_trgeometry(v)
 	}
 	return nil, fmt.Errorf("TemporalNotEqual of Geometry takes no %T", other)
+}
+
+// TemporalTouches is the operator temporalTouches of Geometry: it calls the MEOS function whose second operand has the type of other.
+func (x *Geometry) TemporalTouches(other any) (*Temporal, error) {
+	switch v := other.(type) {
+	case *Temporal:
+		return x.op_ttouches_geo_tcbuffer(v)
+	}
+	return nil, fmt.Errorf("TemporalTouches of Geometry takes no %T", other)
 }

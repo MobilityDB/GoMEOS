@@ -230,6 +230,28 @@ func (x *IntSet) op_distance_intset_intset(s2 *Set) (int, error) {
 	return _r0, nil
 }
 
+// op_distance_intset_intspan is MEOS distance_intset_intspan.
+func (x *IntSet) op_distance_intset_intspan(s *Span) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
+	_r0, _err := functions.DistanceIntsetIntspan(functions.SetFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// op_distance_intset_intspanset is MEOS distance_intset_intspanset.
+func (x *IntSet) op_distance_intset_intspanset(ss *SpanSet) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(ss)
+	_r0, _err := functions.DistanceIntsetIntspanset(functions.SetFromPointer(x.Pointer()), functions.SpanSetFromPointer(ss.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
 // op_distance_set_int is MEOS distance_set_int.
 func (x *IntSet) op_distance_set_int(i int) (int, error) {
 	defer runtime.KeepAlive(x)
@@ -245,6 +267,10 @@ func (x *IntSet) Distance(other any) (int, error) {
 	switch v := other.(type) {
 	case *Set:
 		return x.op_distance_intset_intset(v)
+	case *Span:
+		return x.op_distance_intset_intspan(v)
+	case *SpanSet:
+		return x.op_distance_intset_intspanset(v)
 	case int:
 		return x.op_distance_set_int(v)
 	}
