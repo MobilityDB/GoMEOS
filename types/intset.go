@@ -288,12 +288,32 @@ func (x *IntSet) op_intersection_set_int(i int) (*Set, error) {
 }
 
 // Intersection is the operator intersection of IntSet: it calls the MEOS function whose second operand has the type of other.
-func (x *IntSet) Intersection(other any) (*Set, error) {
+func (x *IntSet) Intersection(other any) (*Collection, error) {
 	switch v := other.(type) {
 	case *Set:
-		return x.op_intersection_set_set(v)
+		r, err := x.op_intersection_set_set(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case *Span:
+		r, err := x.op_intersection_set_span(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case *SpanSet:
+		r, err := x.op_intersection_set_spanset(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
 	case int:
-		return x.op_intersection_set_int(v)
+		r, err := x.op_intersection_set_int(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
 	}
 	return nil, fmt.Errorf("Intersection of IntSet takes no %T", other)
 }
@@ -330,12 +350,32 @@ func (x *IntSet) op_minus_set_int(i int) (*Set, error) {
 }
 
 // Minus is the operator minus of IntSet: it calls the MEOS function whose second operand has the type of other.
-func (x *IntSet) Minus(other any) (*Set, error) {
+func (x *IntSet) Minus(other any) (*Collection, error) {
 	switch v := other.(type) {
 	case *Set:
-		return x.op_minus_set_set(v)
+		r, err := x.op_minus_set_set(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case *Span:
+		r, err := x.op_minus_set_span(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case *SpanSet:
+		r, err := x.op_minus_set_spanset(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
 	case int:
-		return x.op_minus_set_int(v)
+		r, err := x.op_minus_set_int(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
 	}
 	return nil, fmt.Errorf("Minus of IntSet takes no %T", other)
 }
@@ -414,12 +454,32 @@ func (x *IntSet) op_union_set_int(i int) (*Set, error) {
 }
 
 // Union is the operator union of IntSet: it calls the MEOS function whose second operand has the type of other.
-func (x *IntSet) Union(other any) (*Set, error) {
+func (x *IntSet) Union(other any) (*Collection, error) {
 	switch v := other.(type) {
 	case *Set:
-		return x.op_union_set_set(v)
+		r, err := x.op_union_set_set(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case *Span:
+		r, err := x.op_union_set_span(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case *SpanSet:
+		r, err := x.op_union_set_spanset(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
 	case int:
-		return x.op_union_set_int(v)
+		r, err := x.op_union_set_int(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
 	}
 	return nil, fmt.Errorf("Union of IntSet takes no %T", other)
 }

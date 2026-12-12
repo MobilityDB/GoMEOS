@@ -207,12 +207,32 @@ func (x *NPointSet) op_intersection_set_npoint(np *NPoint) (*Set, error) {
 }
 
 // Intersection is the operator intersection of NPointSet: it calls the MEOS function whose second operand has the type of other.
-func (x *NPointSet) Intersection(other any) (*Set, error) {
+func (x *NPointSet) Intersection(other any) (*Collection, error) {
 	switch v := other.(type) {
 	case *NPoint:
-		return x.op_intersection_set_npoint(v)
+		r, err := x.op_intersection_set_npoint(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
 	case *Set:
-		return x.op_intersection_set_set(v)
+		r, err := x.op_intersection_set_set(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case *Span:
+		r, err := x.op_intersection_set_span(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case *SpanSet:
+		r, err := x.op_intersection_set_spanset(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
 	}
 	return nil, fmt.Errorf("Intersection of NPointSet takes no %T", other)
 }
@@ -229,12 +249,32 @@ func (x *NPointSet) op_minus_set_npoint(np *NPoint) (*Set, error) {
 }
 
 // Minus is the operator minus of NPointSet: it calls the MEOS function whose second operand has the type of other.
-func (x *NPointSet) Minus(other any) (*Set, error) {
+func (x *NPointSet) Minus(other any) (*Collection, error) {
 	switch v := other.(type) {
 	case *NPoint:
-		return x.op_minus_set_npoint(v)
+		r, err := x.op_minus_set_npoint(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
 	case *Set:
-		return x.op_minus_set_set(v)
+		r, err := x.op_minus_set_set(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case *Span:
+		r, err := x.op_minus_set_span(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case *SpanSet:
+		r, err := x.op_minus_set_spanset(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
 	}
 	return nil, fmt.Errorf("Minus of NPointSet takes no %T", other)
 }
@@ -251,12 +291,32 @@ func (x *NPointSet) op_union_set_npoint(np *NPoint) (*Set, error) {
 }
 
 // Union is the operator union of NPointSet: it calls the MEOS function whose second operand has the type of other.
-func (x *NPointSet) Union(other any) (*Set, error) {
+func (x *NPointSet) Union(other any) (*Collection, error) {
 	switch v := other.(type) {
 	case *NPoint:
-		return x.op_union_set_npoint(v)
+		r, err := x.op_union_set_npoint(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
 	case *Set:
-		return x.op_union_set_set(v)
+		r, err := x.op_union_set_set(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case *Span:
+		r, err := x.op_union_set_span(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case *SpanSet:
+		r, err := x.op_union_set_spanset(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
 	}
 	return nil, fmt.Errorf("Union of NPointSet takes no %T", other)
 }

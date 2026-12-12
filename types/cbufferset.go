@@ -197,12 +197,32 @@ func (x *CBufferSet) op_intersection_set_cbuffer(cb *CBuffer) (*Set, error) {
 }
 
 // Intersection is the operator intersection of CBufferSet: it calls the MEOS function whose second operand has the type of other.
-func (x *CBufferSet) Intersection(other any) (*Set, error) {
+func (x *CBufferSet) Intersection(other any) (*Collection, error) {
 	switch v := other.(type) {
 	case *CBuffer:
-		return x.op_intersection_set_cbuffer(v)
+		r, err := x.op_intersection_set_cbuffer(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
 	case *Set:
-		return x.op_intersection_set_set(v)
+		r, err := x.op_intersection_set_set(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case *Span:
+		r, err := x.op_intersection_set_span(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case *SpanSet:
+		r, err := x.op_intersection_set_spanset(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
 	}
 	return nil, fmt.Errorf("Intersection of CBufferSet takes no %T", other)
 }
@@ -219,12 +239,32 @@ func (x *CBufferSet) op_minus_set_cbuffer(cb *CBuffer) (*Set, error) {
 }
 
 // Minus is the operator minus of CBufferSet: it calls the MEOS function whose second operand has the type of other.
-func (x *CBufferSet) Minus(other any) (*Set, error) {
+func (x *CBufferSet) Minus(other any) (*Collection, error) {
 	switch v := other.(type) {
 	case *CBuffer:
-		return x.op_minus_set_cbuffer(v)
+		r, err := x.op_minus_set_cbuffer(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
 	case *Set:
-		return x.op_minus_set_set(v)
+		r, err := x.op_minus_set_set(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case *Span:
+		r, err := x.op_minus_set_span(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case *SpanSet:
+		r, err := x.op_minus_set_spanset(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
 	}
 	return nil, fmt.Errorf("Minus of CBufferSet takes no %T", other)
 }
@@ -241,12 +281,32 @@ func (x *CBufferSet) op_union_set_cbuffer(cb *CBuffer) (*Set, error) {
 }
 
 // Union is the operator union of CBufferSet: it calls the MEOS function whose second operand has the type of other.
-func (x *CBufferSet) Union(other any) (*Set, error) {
+func (x *CBufferSet) Union(other any) (*Collection, error) {
 	switch v := other.(type) {
 	case *CBuffer:
-		return x.op_union_set_cbuffer(v)
+		r, err := x.op_union_set_cbuffer(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
 	case *Set:
-		return x.op_union_set_set(v)
+		r, err := x.op_union_set_set(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case *Span:
+		r, err := x.op_union_set_span(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case *SpanSet:
+		r, err := x.op_union_set_spanset(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
 	}
 	return nil, fmt.Errorf("Union of CBufferSet takes no %T", other)
 }

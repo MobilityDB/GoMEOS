@@ -348,6 +348,17 @@ func (x *Span) Contains(other any) (bool, error) {
 	return false, fmt.Errorf("Contains of Span takes no %T", other)
 }
 
+// op_intersection_span_set is MEOS intersection_span_set.
+func (x *Span) op_intersection_span_set(set *Set) (*SpanSet, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(set)
+	_r0, _err := functions.IntersectionSpanSet(functions.SpanFromPointer(x.Pointer()), functions.SetFromPointer(set.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return SpanSetFromPointer(_r0.Pointer()), nil
+}
+
 // op_intersection_span_span is MEOS intersection_span_span.
 func (x *Span) op_intersection_span_span(s2 *Span) (*Span, error) {
 	defer runtime.KeepAlive(x)
@@ -359,9 +370,40 @@ func (x *Span) op_intersection_span_span(s2 *Span) (*Span, error) {
 	return SpanFromPointer(_r0.Pointer()), nil
 }
 
-// Intersection is the operator intersection of Span, MEOS intersection_span_span.
-func (x *Span) Intersection(s2 *Span) (*Span, error) {
-	return x.op_intersection_span_span(s2)
+// op_intersection_span_spanset is MEOS intersection_span_spanset.
+func (x *Span) op_intersection_span_spanset(ss *SpanSet) (*SpanSet, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(ss)
+	_r0, _err := functions.IntersectionSpanSpanset(functions.SpanFromPointer(x.Pointer()), functions.SpanSetFromPointer(ss.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return SpanSetFromPointer(_r0.Pointer()), nil
+}
+
+// Intersection is the operator intersection of Span: it calls the MEOS function whose second operand has the type of other.
+func (x *Span) Intersection(other any) (*Collection, error) {
+	switch v := other.(type) {
+	case *Set:
+		r, err := x.op_intersection_span_set(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case *Span:
+		r, err := x.op_intersection_span_span(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case *SpanSet:
+		r, err := x.op_intersection_span_spanset(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	}
+	return nil, fmt.Errorf("Intersection of Span takes no %T", other)
 }
 
 // op_left_span_span is MEOS left_span_span.

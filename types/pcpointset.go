@@ -189,12 +189,32 @@ func (x *PCPointSet) op_intersection_set_pcpoint(pt *PCPoint) (*Set, error) {
 }
 
 // Intersection is the operator intersection of PCPointSet: it calls the MEOS function whose second operand has the type of other.
-func (x *PCPointSet) Intersection(other any) (*Set, error) {
+func (x *PCPointSet) Intersection(other any) (*Collection, error) {
 	switch v := other.(type) {
 	case *PCPoint:
-		return x.op_intersection_set_pcpoint(v)
+		r, err := x.op_intersection_set_pcpoint(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
 	case *Set:
-		return x.op_intersection_set_set(v)
+		r, err := x.op_intersection_set_set(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case *Span:
+		r, err := x.op_intersection_set_span(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case *SpanSet:
+		r, err := x.op_intersection_set_spanset(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
 	}
 	return nil, fmt.Errorf("Intersection of PCPointSet takes no %T", other)
 }
@@ -211,12 +231,32 @@ func (x *PCPointSet) op_minus_set_pcpoint(pt *PCPoint) (*Set, error) {
 }
 
 // Minus is the operator minus of PCPointSet: it calls the MEOS function whose second operand has the type of other.
-func (x *PCPointSet) Minus(other any) (*Set, error) {
+func (x *PCPointSet) Minus(other any) (*Collection, error) {
 	switch v := other.(type) {
 	case *PCPoint:
-		return x.op_minus_set_pcpoint(v)
+		r, err := x.op_minus_set_pcpoint(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
 	case *Set:
-		return x.op_minus_set_set(v)
+		r, err := x.op_minus_set_set(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case *Span:
+		r, err := x.op_minus_set_span(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case *SpanSet:
+		r, err := x.op_minus_set_spanset(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
 	}
 	return nil, fmt.Errorf("Minus of PCPointSet takes no %T", other)
 }
@@ -233,12 +273,32 @@ func (x *PCPointSet) op_union_set_pcpoint(pt *PCPoint) (*Set, error) {
 }
 
 // Union is the operator union of PCPointSet: it calls the MEOS function whose second operand has the type of other.
-func (x *PCPointSet) Union(other any) (*Set, error) {
+func (x *PCPointSet) Union(other any) (*Collection, error) {
 	switch v := other.(type) {
 	case *PCPoint:
-		return x.op_union_set_pcpoint(v)
+		r, err := x.op_union_set_pcpoint(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
 	case *Set:
-		return x.op_union_set_set(v)
+		r, err := x.op_union_set_set(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case *Span:
+		r, err := x.op_union_set_span(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case *SpanSet:
+		r, err := x.op_union_set_spanset(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
 	}
 	return nil, fmt.Errorf("Union of PCPointSet takes no %T", other)
 }

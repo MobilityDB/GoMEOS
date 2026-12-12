@@ -192,12 +192,32 @@ func (x *PoseChainSet) op_intersection_set_posechain(pc *PoseChain) (*Set, error
 }
 
 // Intersection is the operator intersection of PoseChainSet: it calls the MEOS function whose second operand has the type of other.
-func (x *PoseChainSet) Intersection(other any) (*Set, error) {
+func (x *PoseChainSet) Intersection(other any) (*Collection, error) {
 	switch v := other.(type) {
 	case *PoseChain:
-		return x.op_intersection_set_posechain(v)
+		r, err := x.op_intersection_set_posechain(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
 	case *Set:
-		return x.op_intersection_set_set(v)
+		r, err := x.op_intersection_set_set(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case *Span:
+		r, err := x.op_intersection_set_span(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case *SpanSet:
+		r, err := x.op_intersection_set_spanset(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
 	}
 	return nil, fmt.Errorf("Intersection of PoseChainSet takes no %T", other)
 }
@@ -214,12 +234,32 @@ func (x *PoseChainSet) op_minus_set_posechain(pc *PoseChain) (*Set, error) {
 }
 
 // Minus is the operator minus of PoseChainSet: it calls the MEOS function whose second operand has the type of other.
-func (x *PoseChainSet) Minus(other any) (*Set, error) {
+func (x *PoseChainSet) Minus(other any) (*Collection, error) {
 	switch v := other.(type) {
 	case *PoseChain:
-		return x.op_minus_set_posechain(v)
+		r, err := x.op_minus_set_posechain(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
 	case *Set:
-		return x.op_minus_set_set(v)
+		r, err := x.op_minus_set_set(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case *Span:
+		r, err := x.op_minus_set_span(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case *SpanSet:
+		r, err := x.op_minus_set_spanset(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
 	}
 	return nil, fmt.Errorf("Minus of PoseChainSet takes no %T", other)
 }
@@ -236,12 +276,32 @@ func (x *PoseChainSet) op_union_set_posechain(pc *PoseChain) (*Set, error) {
 }
 
 // Union is the operator union of PoseChainSet: it calls the MEOS function whose second operand has the type of other.
-func (x *PoseChainSet) Union(other any) (*Set, error) {
+func (x *PoseChainSet) Union(other any) (*Collection, error) {
 	switch v := other.(type) {
 	case *PoseChain:
-		return x.op_union_set_posechain(v)
+		r, err := x.op_union_set_posechain(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
 	case *Set:
-		return x.op_union_set_set(v)
+		r, err := x.op_union_set_set(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case *Span:
+		r, err := x.op_union_set_span(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case *SpanSet:
+		r, err := x.op_union_set_spanset(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
 	}
 	return nil, fmt.Errorf("Union of PoseChainSet takes no %T", other)
 }

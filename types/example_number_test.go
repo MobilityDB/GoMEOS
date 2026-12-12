@@ -9,7 +9,6 @@ package types_test
 import (
 	"fmt"
 
-	"github.com/MobilityDB/GoMEOS/functions"
 	"github.com/MobilityDB/GoMEOS/types"
 )
 
@@ -121,19 +120,19 @@ func ExampleFloatSet_Overright() {
 
 func ExampleFloatSet_Intersection() {
 	res, _ := floatSet().Intersection(&floatSet2().Set)
-	fmt.Println(text(res.AsText(5)))
+	fmt.Println(text(types.Cast[types.Set](res).AsText(5)))
 	// Output: {1.23, 2.9, 3.6}
 }
 
 func ExampleFloatSet_Minus() {
 	res, _ := floatSet2().Minus(&floatSet().Set)
-	fmt.Println(text(res.AsText(5)))
+	fmt.Println(text(types.Cast[types.Set](res).AsText(5)))
 	// Output: {4.7, 5.97}
 }
 
 func ExampleFloatSet_Minus_value() {
 	res, _ := floatSet().Minus(2.0)
-	fmt.Println(text(res.AsText(5)))
+	fmt.Println(text(types.Cast[types.Set](res).AsText(5)))
 	// Output: {1.23, 2.9, 3.6}
 }
 
@@ -144,13 +143,13 @@ func ExampleFloatSet_Distance() {
 
 func ExampleFloatSet_Union() {
 	res, _ := floatSet().Union(&floatSet2().Set)
-	fmt.Println(text(res.AsText(10)))
+	fmt.Println(text(types.Cast[types.Set](res).AsText(10)))
 	// Output: {1.23, 2.9, 3.6, 4.7, 5.97}
 }
 
 func ExampleFloatSet_Union_value() {
 	res, _ := floatSet().Union(4.0)
-	fmt.Println(text(res.AsText(10)))
+	fmt.Println(text(types.Cast[types.Set](res).AsText(10)))
 	// Output: {1.23, 2.9, 3.6, 4}
 }
 
@@ -243,14 +242,21 @@ func ExampleFloatSpan_Distance() {
 }
 
 // The intersection of two spans is a span and that of a span and a span set a span
-// set, so the object layer, whose operator answers one type, leaves it to the flat
-// layer's functions.IntersectionSpanSpan.
+// set, so the operator answers a Collection, read back as the class MEOS answers,
+// as #ExampleFloatSet_Intersection reads a set.
 func ExampleFloatSpan_Intersection() {
 	other, _ := types.FloatSpanFromText("[2.2, 4.4]")
-	res, _ := functions.IntersectionSpanSpan(
-		functions.SpanFromPointer(floatSpan().Pointer()), functions.SpanFromPointer(other.Pointer()))
-	fmt.Println(text(types.SpanFromPointer(res.Pointer()).AsText(5)))
+	res, _ := floatSpan().Intersection(&other.Span)
+	fmt.Println(text(types.Cast[types.Span](res).AsText(5)))
 	// Output: [2.2, 3.3]
+}
+
+// The intersection of a set and a span is a span set, beside
+// #ExampleFloatSet_Intersection over a set.
+func ExampleFloatSet_Intersection_span() {
+	res, _ := floatSet().Intersection(&floatSpan().Span)
+	fmt.Println(text(types.Cast[types.SpanSet](res).AsText(5)))
+	// Output: {[1.23, 1.23], [2.9, 2.9]}
 }
 
 func ExampleFloatSpan_Minus() {
@@ -423,21 +429,21 @@ func ExampleIntSet_Overright() {
 
 func ExampleIntSet_Intersection() {
 	res, _ := intSet().Intersection(&intSet2().Set)
-	fmt.Println(text(res.AsText(0)))
+	fmt.Println(text(types.Cast[types.Set](res).AsText(0)))
 	// Output:
 	// {3}
 }
 
 func ExampleIntSet_Minus() {
 	res, _ := intSet().Minus(&intSet2().Set)
-	fmt.Println(text(res.AsText(0)))
+	fmt.Println(text(types.Cast[types.Set](res).AsText(0)))
 	// Output:
 	// {1, 2}
 }
 
 func ExampleIntSet_Minus_value() {
 	res, _ := intSet().Minus(2)
-	fmt.Println(text(res.AsText(0)))
+	fmt.Println(text(types.Cast[types.Set](res).AsText(0)))
 	// Output:
 	// {1, 3}
 }
@@ -450,14 +456,14 @@ func ExampleIntSet_Distance() {
 
 func ExampleIntSet_Union() {
 	res, _ := intSet().Union(&intSet2().Set)
-	fmt.Println(text(res.AsText(0)))
+	fmt.Println(text(types.Cast[types.Set](res).AsText(0)))
 	// Output:
 	// {1, 2, 3, 4, 5}
 }
 
 func ExampleIntSet_Union_value() {
 	res, _ := intSet().Union(4)
-	fmt.Println(text(res.AsText(0)))
+	fmt.Println(text(types.Cast[types.Set](res).AsText(0)))
 	// Output:
 	// {1, 2, 3, 4}
 }
