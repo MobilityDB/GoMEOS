@@ -897,18 +897,21 @@ func (x *TBox) String() string {
 }
 
 // op_always_overlaps_tbox_tnumber is MEOS always_overlaps_tbox_tnumber.
-func (x *TBox) op_always_overlaps_tbox_tnumber(temp *Temporal) (int, error) {
+func (x *TBox) op_always_overlaps_tbox_tnumber(temp *Temporal) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.AlwaysOverlapsTBOXTnumber(functions.TBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // AOverlaps is the operator aOverlaps of TBox, MEOS always_overlaps_tbox_tnumber.
-func (x *TBox) AOverlaps(temp *Temporal) (int, error) {
+func (x *TBox) AOverlaps(temp *Temporal) (int, bool, error) {
 	return x.op_always_overlaps_tbox_tnumber(temp)
 }
 
@@ -972,7 +975,7 @@ func (x *TBox) After(other any) (bool, error) {
 }
 
 // AlwaysOverlaps is the operator alwaysOverlaps of TBox, MEOS always_overlaps_tbox_tnumber.
-func (x *TBox) AlwaysOverlaps(temp *Temporal) (int, error) {
+func (x *TBox) AlwaysOverlaps(temp *Temporal) (int, bool, error) {
 	return x.op_always_overlaps_tbox_tnumber(temp)
 }
 
@@ -1036,23 +1039,26 @@ func (x *TBox) Before(other any) (bool, error) {
 }
 
 // op_ever_overlaps_tbox_tnumber is MEOS ever_overlaps_tbox_tnumber.
-func (x *TBox) op_ever_overlaps_tbox_tnumber(temp *Temporal) (int, error) {
+func (x *TBox) op_ever_overlaps_tbox_tnumber(temp *Temporal) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.EverOverlapsTBOXTnumber(functions.TBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // EOverlaps is the operator eOverlaps of TBox, MEOS ever_overlaps_tbox_tnumber.
-func (x *TBox) EOverlaps(temp *Temporal) (int, error) {
+func (x *TBox) EOverlaps(temp *Temporal) (int, bool, error) {
 	return x.op_ever_overlaps_tbox_tnumber(temp)
 }
 
 // EverOverlaps is the operator everOverlaps of TBox, MEOS ever_overlaps_tbox_tnumber.
-func (x *TBox) EverOverlaps(temp *Temporal) (int, error) {
+func (x *TBox) EverOverlaps(temp *Temporal) (int, bool, error) {
 	return x.op_ever_overlaps_tbox_tnumber(temp)
 }
 
@@ -1119,18 +1125,21 @@ func (x *TBox) Left(other any) (bool, error) {
 }
 
 // op_nad_tbox_tbox is MEOS nad_tbox_tbox.
-func (x *TBox) op_nad_tbox_tbox(box2 *TBox) (float64, error) {
+func (x *TBox) op_nad_tbox_tbox(box2 *TBox) (float64, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(box2)
 	_r0, _err := functions.NadTBOXTBOX(functions.TBoxFromPointer(x.Pointer()), functions.TBoxFromPointer(box2.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // Nad is the operator nad of TBox, MEOS nad_tbox_tbox.
-func (x *TBox) Nad(box2 *TBox) (float64, error) {
+func (x *TBox) Nad(box2 *TBox) (float64, bool, error) {
 	return x.op_nad_tbox_tbox(box2)
 }
 

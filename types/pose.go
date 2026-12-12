@@ -549,44 +549,50 @@ func (x *Pose) String() string {
 }
 
 // op_always_eq_pose_tpose is MEOS always_eq_pose_tpose.
-func (x *Pose) op_always_eq_pose_tpose(temp *Temporal) (int, error) {
+func (x *Pose) op_always_eq_pose_tpose(temp *Temporal) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.AlwaysEqPoseTpose(functions.PoseFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // AEqual is the operator aEqual of Pose, MEOS always_eq_pose_tpose.
-func (x *Pose) AEqual(temp *Temporal) (int, error) {
+func (x *Pose) AEqual(temp *Temporal) (int, bool, error) {
 	return x.op_always_eq_pose_tpose(temp)
 }
 
 // op_always_ne_pose_tpose is MEOS always_ne_pose_tpose.
-func (x *Pose) op_always_ne_pose_tpose(temp *Temporal) (int, error) {
+func (x *Pose) op_always_ne_pose_tpose(temp *Temporal) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.AlwaysNePoseTpose(functions.PoseFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // ANotEqual is the operator aNotEqual of Pose, MEOS always_ne_pose_tpose.
-func (x *Pose) ANotEqual(temp *Temporal) (int, error) {
+func (x *Pose) ANotEqual(temp *Temporal) (int, bool, error) {
 	return x.op_always_ne_pose_tpose(temp)
 }
 
 // AlwaysEqual is the operator alwaysEqual of Pose, MEOS always_eq_pose_tpose.
-func (x *Pose) AlwaysEqual(temp *Temporal) (int, error) {
+func (x *Pose) AlwaysEqual(temp *Temporal) (int, bool, error) {
 	return x.op_always_eq_pose_tpose(temp)
 }
 
 // AlwaysNotEqual is the operator alwaysNotEqual of Pose, MEOS always_ne_pose_tpose.
-func (x *Pose) AlwaysNotEqual(temp *Temporal) (int, error) {
+func (x *Pose) AlwaysNotEqual(temp *Temporal) (int, bool, error) {
 	return x.op_always_ne_pose_tpose(temp)
 }
 
@@ -607,40 +613,49 @@ func (x *Pose) Contained(s *Set) (bool, error) {
 }
 
 // op_distance_pose_geo is MEOS distance_pose_geo.
-func (x *Pose) op_distance_pose_geo(gs *Geo) (float64, error) {
+func (x *Pose) op_distance_pose_geo(gs *Geo) (float64, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.DistancePoseGeo(functions.PoseFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // op_distance_pose_pose is MEOS distance_pose_pose.
-func (x *Pose) op_distance_pose_pose(pose2 *Pose) (float64, error) {
+func (x *Pose) op_distance_pose_pose(pose2 *Pose) (float64, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(pose2)
 	_r0, _err := functions.DistancePosePose(functions.PoseFromPointer(x.Pointer()), functions.PoseFromPointer(pose2.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // op_distance_pose_stbox is MEOS distance_pose_stbox.
-func (x *Pose) op_distance_pose_stbox(bbox *STBox) (float64, error) {
+func (x *Pose) op_distance_pose_stbox(bbox *STBox) (float64, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(bbox)
 	_r0, _err := functions.DistancePoseSTBOX(functions.PoseFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // Distance is the operator distance of Pose: it calls the MEOS function whose second operand has the type of other.
-func (x *Pose) Distance(other any) (float64, error) {
+func (x *Pose) Distance(other any) (float64, bool, error) {
 	switch v := other.(type) {
 	case *Geo:
 		return x.op_distance_pose_geo(v)
@@ -649,48 +664,54 @@ func (x *Pose) Distance(other any) (float64, error) {
 	case *STBox:
 		return x.op_distance_pose_stbox(v)
 	}
-	return 0, fmt.Errorf("Distance of Pose takes no %T", other)
+	return 0, false, fmt.Errorf("Distance of Pose takes no %T", other)
 }
 
 // op_ever_eq_pose_tpose is MEOS ever_eq_pose_tpose.
-func (x *Pose) op_ever_eq_pose_tpose(temp *Temporal) (int, error) {
+func (x *Pose) op_ever_eq_pose_tpose(temp *Temporal) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.EverEqPoseTpose(functions.PoseFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // EEqual is the operator eEqual of Pose, MEOS ever_eq_pose_tpose.
-func (x *Pose) EEqual(temp *Temporal) (int, error) {
+func (x *Pose) EEqual(temp *Temporal) (int, bool, error) {
 	return x.op_ever_eq_pose_tpose(temp)
 }
 
 // op_ever_ne_pose_tpose is MEOS ever_ne_pose_tpose.
-func (x *Pose) op_ever_ne_pose_tpose(temp *Temporal) (int, error) {
+func (x *Pose) op_ever_ne_pose_tpose(temp *Temporal) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.EverNePoseTpose(functions.PoseFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // ENotEqual is the operator eNotEqual of Pose, MEOS ever_ne_pose_tpose.
-func (x *Pose) ENotEqual(temp *Temporal) (int, error) {
+func (x *Pose) ENotEqual(temp *Temporal) (int, bool, error) {
 	return x.op_ever_ne_pose_tpose(temp)
 }
 
 // EverEqual is the operator everEqual of Pose, MEOS ever_eq_pose_tpose.
-func (x *Pose) EverEqual(temp *Temporal) (int, error) {
+func (x *Pose) EverEqual(temp *Temporal) (int, bool, error) {
 	return x.op_ever_eq_pose_tpose(temp)
 }
 
 // EverNotEqual is the operator everNotEqual of Pose, MEOS ever_ne_pose_tpose.
-func (x *Pose) EverNotEqual(temp *Temporal) (int, error) {
+func (x *Pose) EverNotEqual(temp *Temporal) (int, bool, error) {
 	return x.op_ever_ne_pose_tpose(temp)
 }
 

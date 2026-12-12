@@ -219,12 +219,15 @@ func (x Quadbin) CellToChildren(resolution uint32) ([]uint64, error) {
 }
 
 // CellSibling is MEOS quadbin_cell_sibling.
-func (x Quadbin) CellSibling(direction string) (Quadbin, error) {
+func (x Quadbin) CellSibling(direction string) (Quadbin, bool, error) {
 	_r0, _err := functions.QuadbinCellSibling(functions.Quadbin(x), direction)
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return Quadbin(_r0), nil
+	if _r0 == 0 {
+		return 0, false, nil
+	}
+	return Quadbin(_r0), true, nil
 }
 
 // KRing is MEOS quadbin_k_ring.

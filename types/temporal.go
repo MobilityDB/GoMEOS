@@ -1177,14 +1177,17 @@ func (x *Temporal) Tsample(duration *functions.Interval, torigin int64, interp s
 }
 
 // DynTimeWarpDistance is MEOS temporal_dyn_time_warp_distance.
-func (x *Temporal) DynTimeWarpDistance(temp2 *Temporal, spheroid bool) (float64, error) {
+func (x *Temporal) DynTimeWarpDistance(temp2 *Temporal, spheroid bool) (float64, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.TemporalDynTimeWarpDistance(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()), spheroid)
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // DynTimeWarpPath is MEOS temporal_dyn_time_warp_path.
@@ -1199,14 +1202,17 @@ func (x *Temporal) DynTimeWarpPath(temp2 *Temporal, spheroid bool, count unsafe.
 }
 
 // FrechetDistance is MEOS temporal_frechet_distance.
-func (x *Temporal) FrechetDistance(temp2 *Temporal, spheroid bool) (float64, error) {
+func (x *Temporal) FrechetDistance(temp2 *Temporal, spheroid bool) (float64, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.TemporalFrechetDistance(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()), spheroid)
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // FrechetDistancePath is MEOS temporal_frechet_distance_path.
@@ -1221,36 +1227,45 @@ func (x *Temporal) FrechetDistancePath(temp2 *Temporal, spheroid bool, count uns
 }
 
 // HausdorffDistance is MEOS temporal_hausdorff_distance.
-func (x *Temporal) HausdorffDistance(temp2 *Temporal, spheroid bool) (float64, error) {
+func (x *Temporal) HausdorffDistance(temp2 *Temporal, spheroid bool) (float64, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.TemporalHausdorffDistance(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()), spheroid)
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // AverageHausdorffDistance is MEOS temporal_average_hausdorff_distance.
-func (x *Temporal) AverageHausdorffDistance(temp2 *Temporal, spheroid bool) (float64, error) {
+func (x *Temporal) AverageHausdorffDistance(temp2 *Temporal, spheroid bool) (float64, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.TemporalAverageHausdorffDistance(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()), spheroid)
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // LcssDistance is MEOS temporal_lcss_distance.
-func (x *Temporal) LcssDistance(temp2 *Temporal, epsilon float64, spheroid bool) (float64, error) {
+func (x *Temporal) LcssDistance(temp2 *Temporal, epsilon float64, spheroid bool) (float64, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.TemporalLcssDistance(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()), epsilon, spheroid)
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // ExtendedKalmanFilter is MEOS temporal_extended_kalman_filter.
@@ -1308,114 +1323,135 @@ func (x *Temporal) TimeSplit(duration *functions.Interval, torigin int64, border
 }
 
 // op_always_eq_temporal_temporal is MEOS always_eq_temporal_temporal.
-func (x *Temporal) op_always_eq_temporal_temporal(temp2 *Temporal) (int, error) {
+func (x *Temporal) op_always_eq_temporal_temporal(temp2 *Temporal) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.AlwaysEqTemporalTemporal(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // AEqual is the operator aEqual of Temporal, MEOS always_eq_temporal_temporal.
-func (x *Temporal) AEqual(temp2 *Temporal) (int, error) {
+func (x *Temporal) AEqual(temp2 *Temporal) (int, bool, error) {
 	return x.op_always_eq_temporal_temporal(temp2)
 }
 
 // op_always_ge_temporal_temporal is MEOS always_ge_temporal_temporal.
-func (x *Temporal) op_always_ge_temporal_temporal(temp2 *Temporal) (int, error) {
+func (x *Temporal) op_always_ge_temporal_temporal(temp2 *Temporal) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.AlwaysGeTemporalTemporal(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // AGreaterEqual is the operator aGreaterEqual of Temporal, MEOS always_ge_temporal_temporal.
-func (x *Temporal) AGreaterEqual(temp2 *Temporal) (int, error) {
+func (x *Temporal) AGreaterEqual(temp2 *Temporal) (int, bool, error) {
 	return x.op_always_ge_temporal_temporal(temp2)
 }
 
 // op_always_gt_temporal_temporal is MEOS always_gt_temporal_temporal.
-func (x *Temporal) op_always_gt_temporal_temporal(temp2 *Temporal) (int, error) {
+func (x *Temporal) op_always_gt_temporal_temporal(temp2 *Temporal) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.AlwaysGtTemporalTemporal(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // AGreaterThan is the operator aGreaterThan of Temporal, MEOS always_gt_temporal_temporal.
-func (x *Temporal) AGreaterThan(temp2 *Temporal) (int, error) {
+func (x *Temporal) AGreaterThan(temp2 *Temporal) (int, bool, error) {
 	return x.op_always_gt_temporal_temporal(temp2)
 }
 
 // op_always_le_temporal_temporal is MEOS always_le_temporal_temporal.
-func (x *Temporal) op_always_le_temporal_temporal(temp2 *Temporal) (int, error) {
+func (x *Temporal) op_always_le_temporal_temporal(temp2 *Temporal) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.AlwaysLeTemporalTemporal(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // ALessEqual is the operator aLessEqual of Temporal, MEOS always_le_temporal_temporal.
-func (x *Temporal) ALessEqual(temp2 *Temporal) (int, error) {
+func (x *Temporal) ALessEqual(temp2 *Temporal) (int, bool, error) {
 	return x.op_always_le_temporal_temporal(temp2)
 }
 
 // op_always_lt_temporal_temporal is MEOS always_lt_temporal_temporal.
-func (x *Temporal) op_always_lt_temporal_temporal(temp2 *Temporal) (int, error) {
+func (x *Temporal) op_always_lt_temporal_temporal(temp2 *Temporal) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.AlwaysLtTemporalTemporal(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // ALessThan is the operator aLessThan of Temporal, MEOS always_lt_temporal_temporal.
-func (x *Temporal) ALessThan(temp2 *Temporal) (int, error) {
+func (x *Temporal) ALessThan(temp2 *Temporal) (int, bool, error) {
 	return x.op_always_lt_temporal_temporal(temp2)
 }
 
 // op_always_ne_temporal_temporal is MEOS always_ne_temporal_temporal.
-func (x *Temporal) op_always_ne_temporal_temporal(temp2 *Temporal) (int, error) {
+func (x *Temporal) op_always_ne_temporal_temporal(temp2 *Temporal) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.AlwaysNeTemporalTemporal(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // ANotEqual is the operator aNotEqual of Temporal, MEOS always_ne_temporal_temporal.
-func (x *Temporal) ANotEqual(temp2 *Temporal) (int, error) {
+func (x *Temporal) ANotEqual(temp2 *Temporal) (int, bool, error) {
 	return x.op_always_ne_temporal_temporal(temp2)
 }
 
 // op_always_overlaps_temporal_temporal is MEOS always_overlaps_temporal_temporal.
-func (x *Temporal) op_always_overlaps_temporal_temporal(temp2 *Temporal) (int, error) {
+func (x *Temporal) op_always_overlaps_temporal_temporal(temp2 *Temporal) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.AlwaysOverlapsTemporalTemporal(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // AOverlaps is the operator aOverlaps of Temporal, MEOS always_overlaps_temporal_temporal.
-func (x *Temporal) AOverlaps(temp2 *Temporal) (int, error) {
+func (x *Temporal) AOverlaps(temp2 *Temporal) (int, bool, error) {
 	return x.op_always_overlaps_temporal_temporal(temp2)
 }
 
@@ -1486,37 +1522,37 @@ func (x *Temporal) After(other any) (bool, error) {
 }
 
 // AlwaysEqual is the operator alwaysEqual of Temporal, MEOS always_eq_temporal_temporal.
-func (x *Temporal) AlwaysEqual(temp2 *Temporal) (int, error) {
+func (x *Temporal) AlwaysEqual(temp2 *Temporal) (int, bool, error) {
 	return x.op_always_eq_temporal_temporal(temp2)
 }
 
 // AlwaysGreaterEqual is the operator alwaysGreaterEqual of Temporal, MEOS always_ge_temporal_temporal.
-func (x *Temporal) AlwaysGreaterEqual(temp2 *Temporal) (int, error) {
+func (x *Temporal) AlwaysGreaterEqual(temp2 *Temporal) (int, bool, error) {
 	return x.op_always_ge_temporal_temporal(temp2)
 }
 
 // AlwaysGreaterThan is the operator alwaysGreaterThan of Temporal, MEOS always_gt_temporal_temporal.
-func (x *Temporal) AlwaysGreaterThan(temp2 *Temporal) (int, error) {
+func (x *Temporal) AlwaysGreaterThan(temp2 *Temporal) (int, bool, error) {
 	return x.op_always_gt_temporal_temporal(temp2)
 }
 
 // AlwaysLessEqual is the operator alwaysLessEqual of Temporal, MEOS always_le_temporal_temporal.
-func (x *Temporal) AlwaysLessEqual(temp2 *Temporal) (int, error) {
+func (x *Temporal) AlwaysLessEqual(temp2 *Temporal) (int, bool, error) {
 	return x.op_always_le_temporal_temporal(temp2)
 }
 
 // AlwaysLessThan is the operator alwaysLessThan of Temporal, MEOS always_lt_temporal_temporal.
-func (x *Temporal) AlwaysLessThan(temp2 *Temporal) (int, error) {
+func (x *Temporal) AlwaysLessThan(temp2 *Temporal) (int, bool, error) {
 	return x.op_always_lt_temporal_temporal(temp2)
 }
 
 // AlwaysNotEqual is the operator alwaysNotEqual of Temporal, MEOS always_ne_temporal_temporal.
-func (x *Temporal) AlwaysNotEqual(temp2 *Temporal) (int, error) {
+func (x *Temporal) AlwaysNotEqual(temp2 *Temporal) (int, bool, error) {
 	return x.op_always_ne_temporal_temporal(temp2)
 }
 
 // AlwaysOverlaps is the operator alwaysOverlaps of Temporal, MEOS always_overlaps_temporal_temporal.
-func (x *Temporal) AlwaysOverlaps(temp2 *Temporal) (int, error) {
+func (x *Temporal) AlwaysOverlaps(temp2 *Temporal) (int, bool, error) {
 	return x.op_always_overlaps_temporal_temporal(temp2)
 }
 
@@ -1620,149 +1656,170 @@ func (x *Temporal) Contains(other any) (bool, error) {
 }
 
 // op_ever_eq_temporal_temporal is MEOS ever_eq_temporal_temporal.
-func (x *Temporal) op_ever_eq_temporal_temporal(temp2 *Temporal) (int, error) {
+func (x *Temporal) op_ever_eq_temporal_temporal(temp2 *Temporal) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.EverEqTemporalTemporal(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // EEqual is the operator eEqual of Temporal, MEOS ever_eq_temporal_temporal.
-func (x *Temporal) EEqual(temp2 *Temporal) (int, error) {
+func (x *Temporal) EEqual(temp2 *Temporal) (int, bool, error) {
 	return x.op_ever_eq_temporal_temporal(temp2)
 }
 
 // op_ever_ge_temporal_temporal is MEOS ever_ge_temporal_temporal.
-func (x *Temporal) op_ever_ge_temporal_temporal(temp2 *Temporal) (int, error) {
+func (x *Temporal) op_ever_ge_temporal_temporal(temp2 *Temporal) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.EverGeTemporalTemporal(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // EGreaterEqual is the operator eGreaterEqual of Temporal, MEOS ever_ge_temporal_temporal.
-func (x *Temporal) EGreaterEqual(temp2 *Temporal) (int, error) {
+func (x *Temporal) EGreaterEqual(temp2 *Temporal) (int, bool, error) {
 	return x.op_ever_ge_temporal_temporal(temp2)
 }
 
 // op_ever_gt_temporal_temporal is MEOS ever_gt_temporal_temporal.
-func (x *Temporal) op_ever_gt_temporal_temporal(temp2 *Temporal) (int, error) {
+func (x *Temporal) op_ever_gt_temporal_temporal(temp2 *Temporal) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.EverGtTemporalTemporal(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // EGreaterThan is the operator eGreaterThan of Temporal, MEOS ever_gt_temporal_temporal.
-func (x *Temporal) EGreaterThan(temp2 *Temporal) (int, error) {
+func (x *Temporal) EGreaterThan(temp2 *Temporal) (int, bool, error) {
 	return x.op_ever_gt_temporal_temporal(temp2)
 }
 
 // op_ever_le_temporal_temporal is MEOS ever_le_temporal_temporal.
-func (x *Temporal) op_ever_le_temporal_temporal(temp2 *Temporal) (int, error) {
+func (x *Temporal) op_ever_le_temporal_temporal(temp2 *Temporal) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.EverLeTemporalTemporal(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // ELessEqual is the operator eLessEqual of Temporal, MEOS ever_le_temporal_temporal.
-func (x *Temporal) ELessEqual(temp2 *Temporal) (int, error) {
+func (x *Temporal) ELessEqual(temp2 *Temporal) (int, bool, error) {
 	return x.op_ever_le_temporal_temporal(temp2)
 }
 
 // op_ever_lt_temporal_temporal is MEOS ever_lt_temporal_temporal.
-func (x *Temporal) op_ever_lt_temporal_temporal(temp2 *Temporal) (int, error) {
+func (x *Temporal) op_ever_lt_temporal_temporal(temp2 *Temporal) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.EverLtTemporalTemporal(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // ELessThan is the operator eLessThan of Temporal, MEOS ever_lt_temporal_temporal.
-func (x *Temporal) ELessThan(temp2 *Temporal) (int, error) {
+func (x *Temporal) ELessThan(temp2 *Temporal) (int, bool, error) {
 	return x.op_ever_lt_temporal_temporal(temp2)
 }
 
 // op_ever_ne_temporal_temporal is MEOS ever_ne_temporal_temporal.
-func (x *Temporal) op_ever_ne_temporal_temporal(temp2 *Temporal) (int, error) {
+func (x *Temporal) op_ever_ne_temporal_temporal(temp2 *Temporal) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.EverNeTemporalTemporal(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // ENotEqual is the operator eNotEqual of Temporal, MEOS ever_ne_temporal_temporal.
-func (x *Temporal) ENotEqual(temp2 *Temporal) (int, error) {
+func (x *Temporal) ENotEqual(temp2 *Temporal) (int, bool, error) {
 	return x.op_ever_ne_temporal_temporal(temp2)
 }
 
 // op_ever_overlaps_temporal_temporal is MEOS ever_overlaps_temporal_temporal.
-func (x *Temporal) op_ever_overlaps_temporal_temporal(temp2 *Temporal) (int, error) {
+func (x *Temporal) op_ever_overlaps_temporal_temporal(temp2 *Temporal) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.EverOverlapsTemporalTemporal(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // EOverlaps is the operator eOverlaps of Temporal, MEOS ever_overlaps_temporal_temporal.
-func (x *Temporal) EOverlaps(temp2 *Temporal) (int, error) {
+func (x *Temporal) EOverlaps(temp2 *Temporal) (int, bool, error) {
 	return x.op_ever_overlaps_temporal_temporal(temp2)
 }
 
 // EverEqual is the operator everEqual of Temporal, MEOS ever_eq_temporal_temporal.
-func (x *Temporal) EverEqual(temp2 *Temporal) (int, error) {
+func (x *Temporal) EverEqual(temp2 *Temporal) (int, bool, error) {
 	return x.op_ever_eq_temporal_temporal(temp2)
 }
 
 // EverGreaterEqual is the operator everGreaterEqual of Temporal, MEOS ever_ge_temporal_temporal.
-func (x *Temporal) EverGreaterEqual(temp2 *Temporal) (int, error) {
+func (x *Temporal) EverGreaterEqual(temp2 *Temporal) (int, bool, error) {
 	return x.op_ever_ge_temporal_temporal(temp2)
 }
 
 // EverGreaterThan is the operator everGreaterThan of Temporal, MEOS ever_gt_temporal_temporal.
-func (x *Temporal) EverGreaterThan(temp2 *Temporal) (int, error) {
+func (x *Temporal) EverGreaterThan(temp2 *Temporal) (int, bool, error) {
 	return x.op_ever_gt_temporal_temporal(temp2)
 }
 
 // EverLessEqual is the operator everLessEqual of Temporal, MEOS ever_le_temporal_temporal.
-func (x *Temporal) EverLessEqual(temp2 *Temporal) (int, error) {
+func (x *Temporal) EverLessEqual(temp2 *Temporal) (int, bool, error) {
 	return x.op_ever_le_temporal_temporal(temp2)
 }
 
 // EverLessThan is the operator everLessThan of Temporal, MEOS ever_lt_temporal_temporal.
-func (x *Temporal) EverLessThan(temp2 *Temporal) (int, error) {
+func (x *Temporal) EverLessThan(temp2 *Temporal) (int, bool, error) {
 	return x.op_ever_lt_temporal_temporal(temp2)
 }
 
 // EverNotEqual is the operator everNotEqual of Temporal, MEOS ever_ne_temporal_temporal.
-func (x *Temporal) EverNotEqual(temp2 *Temporal) (int, error) {
+func (x *Temporal) EverNotEqual(temp2 *Temporal) (int, bool, error) {
 	return x.op_ever_ne_temporal_temporal(temp2)
 }
 
 // EverOverlaps is the operator everOverlaps of Temporal, MEOS ever_overlaps_temporal_temporal.
-func (x *Temporal) EverOverlaps(temp2 *Temporal) (int, error) {
+func (x *Temporal) EverOverlaps(temp2 *Temporal) (int, bool, error) {
 	return x.op_ever_overlaps_temporal_temporal(temp2)
 }
 

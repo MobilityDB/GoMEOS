@@ -183,23 +183,26 @@ func S2CellSetMinus(cell S2Cell, s *Set) (*Set, error) {
 }
 
 // op_always_eq_s2cellset_ts2cell is MEOS always_eq_s2cellset_ts2cell.
-func (x *S2CellSet) op_always_eq_s2cellset_ts2cell(temp *Temporal) (int, error) {
+func (x *S2CellSet) op_always_eq_s2cellset_ts2cell(temp *Temporal) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.AlwaysEqS2cellsetTs2cell(functions.SetFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // AEqual is the operator aEqual of S2CellSet, MEOS always_eq_s2cellset_ts2cell.
-func (x *S2CellSet) AEqual(temp *Temporal) (int, error) {
+func (x *S2CellSet) AEqual(temp *Temporal) (int, bool, error) {
 	return x.op_always_eq_s2cellset_ts2cell(temp)
 }
 
 // AlwaysEqual is the operator alwaysEqual of S2CellSet, MEOS always_eq_s2cellset_ts2cell.
-func (x *S2CellSet) AlwaysEqual(temp *Temporal) (int, error) {
+func (x *S2CellSet) AlwaysEqual(temp *Temporal) (int, bool, error) {
 	return x.op_always_eq_s2cellset_ts2cell(temp)
 }
 
@@ -225,23 +228,26 @@ func (x *S2CellSet) Contains(other any) (bool, error) {
 }
 
 // op_ever_eq_s2cellset_ts2cell is MEOS ever_eq_s2cellset_ts2cell.
-func (x *S2CellSet) op_ever_eq_s2cellset_ts2cell(temp *Temporal) (int, error) {
+func (x *S2CellSet) op_ever_eq_s2cellset_ts2cell(temp *Temporal) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.EverEqS2cellsetTs2cell(functions.SetFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // EEqual is the operator eEqual of S2CellSet, MEOS ever_eq_s2cellset_ts2cell.
-func (x *S2CellSet) EEqual(temp *Temporal) (int, error) {
+func (x *S2CellSet) EEqual(temp *Temporal) (int, bool, error) {
 	return x.op_ever_eq_s2cellset_ts2cell(temp)
 }
 
 // EverEqual is the operator everEqual of S2CellSet, MEOS ever_eq_s2cellset_ts2cell.
-func (x *S2CellSet) EverEqual(temp *Temporal) (int, error) {
+func (x *S2CellSet) EverEqual(temp *Temporal) (int, bool, error) {
 	return x.op_ever_eq_s2cellset_ts2cell(temp)
 }
 

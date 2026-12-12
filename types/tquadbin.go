@@ -253,14 +253,17 @@ func (x *TQuadbin) String() string {
 }
 
 // op_always_eq_tquadbin_quadbinset is MEOS always_eq_tquadbin_quadbinset.
-func (x *TQuadbin) op_always_eq_tquadbin_quadbinset(cells *Set) (int, error) {
+func (x *TQuadbin) op_always_eq_tquadbin_quadbinset(cells *Set) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(cells)
 	_r0, _err := functions.AlwaysEqTquadbinQuadbinset(functions.TemporalFromPointer(x.Pointer()), functions.SetFromPointer(cells.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // op_always_eq_tquadbin_quadbin is MEOS always_eq_tquadbin_quadbin.
@@ -285,16 +288,18 @@ func (x *TQuadbin) op_always_eq_tquadbin_tquadbin(temp2 *Temporal) (int, error) 
 }
 
 // AEqual is the operator aEqual of TQuadbin: it calls the MEOS function whose second operand has the type of other.
-func (x *TQuadbin) AEqual(other any) (int, error) {
+func (x *TQuadbin) AEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Set:
 		return x.op_always_eq_tquadbin_quadbinset(v)
 	case *Temporal:
-		return x.op_always_eq_tquadbin_tquadbin(v)
+		r, err := x.op_always_eq_tquadbin_tquadbin(v)
+		return r, err == nil, err
 	case Quadbin:
-		return x.op_always_eq_tquadbin_quadbin(v)
+		r, err := x.op_always_eq_tquadbin_quadbin(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("AEqual of TQuadbin takes no %T", other)
+	return 0, false, fmt.Errorf("AEqual of TQuadbin takes no %T", other)
 }
 
 // op_always_ne_tquadbin_quadbin is MEOS always_ne_tquadbin_quadbin.
@@ -319,82 +324,94 @@ func (x *TQuadbin) op_always_ne_tquadbin_tquadbin(temp2 *Temporal) (int, error) 
 }
 
 // ANotEqual is the operator aNotEqual of TQuadbin: it calls the MEOS function whose second operand has the type of other.
-func (x *TQuadbin) ANotEqual(other any) (int, error) {
+func (x *TQuadbin) ANotEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
-		return x.op_always_ne_tquadbin_tquadbin(v)
+		r, err := x.op_always_ne_tquadbin_tquadbin(v)
+		return r, err == nil, err
 	case Quadbin:
-		return x.op_always_ne_tquadbin_quadbin(v)
+		r, err := x.op_always_ne_tquadbin_quadbin(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("ANotEqual of TQuadbin takes no %T", other)
+	return 0, false, fmt.Errorf("ANotEqual of TQuadbin takes no %T", other)
 }
 
 // op_always_overlaps_tcellindex_stbox is MEOS always_overlaps_tcellindex_stbox.
-func (x *TQuadbin) op_always_overlaps_tcellindex_stbox(bbox *STBox) (int, error) {
+func (x *TQuadbin) op_always_overlaps_tcellindex_stbox(bbox *STBox) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(bbox)
 	_r0, _err := functions.AlwaysOverlapsTcellindexSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // AOverlaps is the operator aOverlaps of TQuadbin: it calls the MEOS function whose second operand has the type of other.
-func (x *TQuadbin) AOverlaps(other any) (int, error) {
+func (x *TQuadbin) AOverlaps(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *STBox:
 		return x.op_always_overlaps_tcellindex_stbox(v)
 	case *Temporal:
 		return x.op_always_overlaps_temporal_temporal(v)
 	}
-	return 0, fmt.Errorf("AOverlaps of TQuadbin takes no %T", other)
+	return 0, false, fmt.Errorf("AOverlaps of TQuadbin takes no %T", other)
 }
 
 // AlwaysEqual is the operator alwaysEqual of TQuadbin: it calls the MEOS function whose second operand has the type of other.
-func (x *TQuadbin) AlwaysEqual(other any) (int, error) {
+func (x *TQuadbin) AlwaysEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Set:
 		return x.op_always_eq_tquadbin_quadbinset(v)
 	case *Temporal:
-		return x.op_always_eq_tquadbin_tquadbin(v)
+		r, err := x.op_always_eq_tquadbin_tquadbin(v)
+		return r, err == nil, err
 	case Quadbin:
-		return x.op_always_eq_tquadbin_quadbin(v)
+		r, err := x.op_always_eq_tquadbin_quadbin(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("AlwaysEqual of TQuadbin takes no %T", other)
+	return 0, false, fmt.Errorf("AlwaysEqual of TQuadbin takes no %T", other)
 }
 
 // AlwaysNotEqual is the operator alwaysNotEqual of TQuadbin: it calls the MEOS function whose second operand has the type of other.
-func (x *TQuadbin) AlwaysNotEqual(other any) (int, error) {
+func (x *TQuadbin) AlwaysNotEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
-		return x.op_always_ne_tquadbin_tquadbin(v)
+		r, err := x.op_always_ne_tquadbin_tquadbin(v)
+		return r, err == nil, err
 	case Quadbin:
-		return x.op_always_ne_tquadbin_quadbin(v)
+		r, err := x.op_always_ne_tquadbin_quadbin(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("AlwaysNotEqual of TQuadbin takes no %T", other)
+	return 0, false, fmt.Errorf("AlwaysNotEqual of TQuadbin takes no %T", other)
 }
 
 // AlwaysOverlaps is the operator alwaysOverlaps of TQuadbin: it calls the MEOS function whose second operand has the type of other.
-func (x *TQuadbin) AlwaysOverlaps(other any) (int, error) {
+func (x *TQuadbin) AlwaysOverlaps(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *STBox:
 		return x.op_always_overlaps_tcellindex_stbox(v)
 	case *Temporal:
 		return x.op_always_overlaps_temporal_temporal(v)
 	}
-	return 0, fmt.Errorf("AlwaysOverlaps of TQuadbin takes no %T", other)
+	return 0, false, fmt.Errorf("AlwaysOverlaps of TQuadbin takes no %T", other)
 }
 
 // op_ever_eq_tquadbin_quadbinset is MEOS ever_eq_tquadbin_quadbinset.
-func (x *TQuadbin) op_ever_eq_tquadbin_quadbinset(cells *Set) (int, error) {
+func (x *TQuadbin) op_ever_eq_tquadbin_quadbinset(cells *Set) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(cells)
 	_r0, _err := functions.EverEqTquadbinQuadbinset(functions.TemporalFromPointer(x.Pointer()), functions.SetFromPointer(cells.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // op_ever_eq_tquadbin_quadbin is MEOS ever_eq_tquadbin_quadbin.
@@ -419,16 +436,18 @@ func (x *TQuadbin) op_ever_eq_tquadbin_tquadbin(temp2 *Temporal) (int, error) {
 }
 
 // EEqual is the operator eEqual of TQuadbin: it calls the MEOS function whose second operand has the type of other.
-func (x *TQuadbin) EEqual(other any) (int, error) {
+func (x *TQuadbin) EEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Set:
 		return x.op_ever_eq_tquadbin_quadbinset(v)
 	case *Temporal:
-		return x.op_ever_eq_tquadbin_tquadbin(v)
+		r, err := x.op_ever_eq_tquadbin_tquadbin(v)
+		return r, err == nil, err
 	case Quadbin:
-		return x.op_ever_eq_tquadbin_quadbin(v)
+		r, err := x.op_ever_eq_tquadbin_quadbin(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("EEqual of TQuadbin takes no %T", other)
+	return 0, false, fmt.Errorf("EEqual of TQuadbin takes no %T", other)
 }
 
 // op_ever_ne_tquadbin_quadbin is MEOS ever_ne_tquadbin_quadbin.
@@ -453,71 +472,80 @@ func (x *TQuadbin) op_ever_ne_tquadbin_tquadbin(temp2 *Temporal) (int, error) {
 }
 
 // ENotEqual is the operator eNotEqual of TQuadbin: it calls the MEOS function whose second operand has the type of other.
-func (x *TQuadbin) ENotEqual(other any) (int, error) {
+func (x *TQuadbin) ENotEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
-		return x.op_ever_ne_tquadbin_tquadbin(v)
+		r, err := x.op_ever_ne_tquadbin_tquadbin(v)
+		return r, err == nil, err
 	case Quadbin:
-		return x.op_ever_ne_tquadbin_quadbin(v)
+		r, err := x.op_ever_ne_tquadbin_quadbin(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("ENotEqual of TQuadbin takes no %T", other)
+	return 0, false, fmt.Errorf("ENotEqual of TQuadbin takes no %T", other)
 }
 
 // op_ever_overlaps_tcellindex_stbox is MEOS ever_overlaps_tcellindex_stbox.
-func (x *TQuadbin) op_ever_overlaps_tcellindex_stbox(bbox *STBox) (int, error) {
+func (x *TQuadbin) op_ever_overlaps_tcellindex_stbox(bbox *STBox) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(bbox)
 	_r0, _err := functions.EverOverlapsTcellindexSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // EOverlaps is the operator eOverlaps of TQuadbin: it calls the MEOS function whose second operand has the type of other.
-func (x *TQuadbin) EOverlaps(other any) (int, error) {
+func (x *TQuadbin) EOverlaps(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *STBox:
 		return x.op_ever_overlaps_tcellindex_stbox(v)
 	case *Temporal:
 		return x.op_ever_overlaps_temporal_temporal(v)
 	}
-	return 0, fmt.Errorf("EOverlaps of TQuadbin takes no %T", other)
+	return 0, false, fmt.Errorf("EOverlaps of TQuadbin takes no %T", other)
 }
 
 // EverEqual is the operator everEqual of TQuadbin: it calls the MEOS function whose second operand has the type of other.
-func (x *TQuadbin) EverEqual(other any) (int, error) {
+func (x *TQuadbin) EverEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Set:
 		return x.op_ever_eq_tquadbin_quadbinset(v)
 	case *Temporal:
-		return x.op_ever_eq_tquadbin_tquadbin(v)
+		r, err := x.op_ever_eq_tquadbin_tquadbin(v)
+		return r, err == nil, err
 	case Quadbin:
-		return x.op_ever_eq_tquadbin_quadbin(v)
+		r, err := x.op_ever_eq_tquadbin_quadbin(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("EverEqual of TQuadbin takes no %T", other)
+	return 0, false, fmt.Errorf("EverEqual of TQuadbin takes no %T", other)
 }
 
 // EverNotEqual is the operator everNotEqual of TQuadbin: it calls the MEOS function whose second operand has the type of other.
-func (x *TQuadbin) EverNotEqual(other any) (int, error) {
+func (x *TQuadbin) EverNotEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
-		return x.op_ever_ne_tquadbin_tquadbin(v)
+		r, err := x.op_ever_ne_tquadbin_tquadbin(v)
+		return r, err == nil, err
 	case Quadbin:
-		return x.op_ever_ne_tquadbin_quadbin(v)
+		r, err := x.op_ever_ne_tquadbin_quadbin(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("EverNotEqual of TQuadbin takes no %T", other)
+	return 0, false, fmt.Errorf("EverNotEqual of TQuadbin takes no %T", other)
 }
 
 // EverOverlaps is the operator everOverlaps of TQuadbin: it calls the MEOS function whose second operand has the type of other.
-func (x *TQuadbin) EverOverlaps(other any) (int, error) {
+func (x *TQuadbin) EverOverlaps(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *STBox:
 		return x.op_ever_overlaps_tcellindex_stbox(v)
 	case *Temporal:
 		return x.op_ever_overlaps_temporal_temporal(v)
 	}
-	return 0, fmt.Errorf("EverOverlaps of TQuadbin takes no %T", other)
+	return 0, false, fmt.Errorf("EverOverlaps of TQuadbin takes no %T", other)
 }
 
 // op_teq_tquadbin_quadbin is MEOS teq_tquadbin_quadbin.

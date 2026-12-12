@@ -44,3 +44,21 @@ func ExampleTemporal_AtTimestamptz_absent() {
 	// Output:
 	// true <nil>
 }
+
+func ExampleTemporal_AEqual_absent() {
+	a, _ := types.TIntFromText("[1@2022-10-01, 1@2022-10-02]")
+	b, _ := types.TIntFromText("[1@2023-10-01, 1@2023-10-02]")
+	// Two values sharing no time answer neither always nor never equal: MEOS says
+	// so by answering -1 (the catalog's shape.noAnswerTest `< 0`), which reaches Go
+	// as a false second result, the error left free for a MEOS failure.
+	fmt.Println(a.AEqual(&b.Temporal))
+	// Over their shared time the answer is there.
+	fmt.Println(a.AEqual(&a.Temporal))
+	// Against a base value MEOS always answers (always_eq_tint_int states no
+	// test), so the overload answers ok.
+	fmt.Println(a.AEqual(1))
+	// Output:
+	// 0 false <nil>
+	// 1 true <nil>
+	// 1 true <nil>
+}

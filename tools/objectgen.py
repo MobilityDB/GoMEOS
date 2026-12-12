@@ -660,10 +660,27 @@ class Generator:
             if f.get("ownership") == "borrowed" and "FromPointer(" in outs[0]:
                 self.deferred[cls].append(f"{oo}: {fname} answers a value MEOS keeps")
                 return None
-            body.append(f"\t{', '.join(names)}, _err := {call}")
-            body.append("\tif _err != nil {\n\t\treturn "
-                        + ", ".join(zero(r) for r in rets) + ", _err\n\t}")
-            if taken or kept:
+            # A scalar result the catalog's `shape.noAnswerTest` states answers
+            # nothing when `result <op> value` holds (the -1 of a three-valued
+            # predicate, SRID_INVALID of a schema), so the method answers
+            # (value, ok, error) as the out-parameter fold does: ok is false when
+            # the test holds, and absence is an optional result, never an error.
+            test = shape.get("noAnswerTest")
+            optional = test is not None and len(rets) == 1 and zero(rets[0]) == "0"
+            if optional:
+                body.append(f"\t_r0, _err := {call}")
+                body.append(f"\tif _err != nil {{\n\t\treturn 0, false, _err\n\t}}")
+                if give_up:
+                    body.append(give_up)
+                body.append(f"\tif _r0 {test['op']} {test['value']} {{\n"
+                            f"\t\treturn 0, false, nil\n\t}}")
+                body.append(f"\treturn {outs[0]}, true, nil")
+                rets.append("bool")
+            else:
+                body.append(f"\t{', '.join(names)}, _err := {call}")
+                body.append("\tif _err != nil {\n\t\treturn "
+                            + ", ".join(zero(r) for r in rets) + ", _err\n\t}")
+            if not optional and (taken or kept):
                 # The answer reads the borrowed arguments until it is released, so
                 # its handle keeps theirs (#keepAlive); the arguments the call
                 # takes are its after it, so their handles give them up (#giveUp).
@@ -673,7 +690,7 @@ class Generator:
                 if give_up:
                     body.append(give_up)
                 body.append("\treturn _res, nil")
-            else:
+            elif not optional:
                 body.append(f"\treturn {', '.join(outs)}, nil")
 
         result = f"({', '.join(rets + ['error'])})" if rets else "error"
@@ -1158,6 +1175,9 @@ class Generator:
                 helper, answered = cases[gotype]
                 if answered == result:
                     lines.append(f"\tcase {gotype}:\n\t\treturn x.{helper}(v)")
+                elif result.endswith(", bool, error)"):
+                    lines.append(f"\tcase {gotype}:\n\t\tr, err := x.{helper}(v)\n"
+                                 f"\t\treturn r, err == nil, err")
                 else:
                     common = result[2:].split(",", 1)[0]
                     lines.append(f"\tcase {gotype}:\n\t\tr, err := x.{helper}(v)\n"
@@ -1180,6 +1200,14 @@ class Generator:
         Collection), else None."""
         if len(results) == 1:
             return next(iter(results))
+        # A scalar some overloads answer as optional (`shape.noAnswerTest`,
+        # #method_for) and others answer always is the optional of that scalar:
+        # every answer is then stated as (value, ok, error), an overload that
+        # always answers saying ok
+        optional = {r.replace(", bool, error)", ", error)") for r in results}
+        if (len(optional) == 1 and any(r.endswith(", bool, error)") for r in results)
+                and not next(iter(optional)).startswith("(*")):
+            return next(iter(optional)).replace(", error)", ", bool, error)")
         chains = []
         for r in results:
             if not (r.startswith("(*") and r.endswith(", error)")):

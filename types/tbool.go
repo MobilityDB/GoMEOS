@@ -219,14 +219,15 @@ func (x *TBool) op_always_eq_tbool_bool(b bool) (int, error) {
 }
 
 // AEqual is the operator aEqual of TBool: it calls the MEOS function whose second operand has the type of other.
-func (x *TBool) AEqual(other any) (int, error) {
+func (x *TBool) AEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_eq_temporal_temporal(v)
 	case bool:
-		return x.op_always_eq_tbool_bool(v)
+		r, err := x.op_always_eq_tbool_bool(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("AEqual of TBool takes no %T", other)
+	return 0, false, fmt.Errorf("AEqual of TBool takes no %T", other)
 }
 
 // op_always_ne_tbool_bool is MEOS always_ne_tbool_bool.
@@ -240,36 +241,39 @@ func (x *TBool) op_always_ne_tbool_bool(b bool) (int, error) {
 }
 
 // ANotEqual is the operator aNotEqual of TBool: it calls the MEOS function whose second operand has the type of other.
-func (x *TBool) ANotEqual(other any) (int, error) {
+func (x *TBool) ANotEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_ne_temporal_temporal(v)
 	case bool:
-		return x.op_always_ne_tbool_bool(v)
+		r, err := x.op_always_ne_tbool_bool(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("ANotEqual of TBool takes no %T", other)
+	return 0, false, fmt.Errorf("ANotEqual of TBool takes no %T", other)
 }
 
 // AlwaysEqual is the operator alwaysEqual of TBool: it calls the MEOS function whose second operand has the type of other.
-func (x *TBool) AlwaysEqual(other any) (int, error) {
+func (x *TBool) AlwaysEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_eq_temporal_temporal(v)
 	case bool:
-		return x.op_always_eq_tbool_bool(v)
+		r, err := x.op_always_eq_tbool_bool(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("AlwaysEqual of TBool takes no %T", other)
+	return 0, false, fmt.Errorf("AlwaysEqual of TBool takes no %T", other)
 }
 
 // AlwaysNotEqual is the operator alwaysNotEqual of TBool: it calls the MEOS function whose second operand has the type of other.
-func (x *TBool) AlwaysNotEqual(other any) (int, error) {
+func (x *TBool) AlwaysNotEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_ne_temporal_temporal(v)
 	case bool:
-		return x.op_always_ne_tbool_bool(v)
+		r, err := x.op_always_ne_tbool_bool(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("AlwaysNotEqual of TBool takes no %T", other)
+	return 0, false, fmt.Errorf("AlwaysNotEqual of TBool takes no %T", other)
 }
 
 // op_ever_eq_tbool_bool is MEOS ever_eq_tbool_bool.
@@ -283,14 +287,15 @@ func (x *TBool) op_ever_eq_tbool_bool(b bool) (int, error) {
 }
 
 // EEqual is the operator eEqual of TBool: it calls the MEOS function whose second operand has the type of other.
-func (x *TBool) EEqual(other any) (int, error) {
+func (x *TBool) EEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_eq_temporal_temporal(v)
 	case bool:
-		return x.op_ever_eq_tbool_bool(v)
+		r, err := x.op_ever_eq_tbool_bool(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("EEqual of TBool takes no %T", other)
+	return 0, false, fmt.Errorf("EEqual of TBool takes no %T", other)
 }
 
 // op_ever_ne_tbool_bool is MEOS ever_ne_tbool_bool.
@@ -304,36 +309,39 @@ func (x *TBool) op_ever_ne_tbool_bool(b bool) (int, error) {
 }
 
 // ENotEqual is the operator eNotEqual of TBool: it calls the MEOS function whose second operand has the type of other.
-func (x *TBool) ENotEqual(other any) (int, error) {
+func (x *TBool) ENotEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_ne_temporal_temporal(v)
 	case bool:
-		return x.op_ever_ne_tbool_bool(v)
+		r, err := x.op_ever_ne_tbool_bool(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("ENotEqual of TBool takes no %T", other)
+	return 0, false, fmt.Errorf("ENotEqual of TBool takes no %T", other)
 }
 
 // EverEqual is the operator everEqual of TBool: it calls the MEOS function whose second operand has the type of other.
-func (x *TBool) EverEqual(other any) (int, error) {
+func (x *TBool) EverEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_eq_temporal_temporal(v)
 	case bool:
-		return x.op_ever_eq_tbool_bool(v)
+		r, err := x.op_ever_eq_tbool_bool(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("EverEqual of TBool takes no %T", other)
+	return 0, false, fmt.Errorf("EverEqual of TBool takes no %T", other)
 }
 
 // EverNotEqual is the operator everNotEqual of TBool: it calls the MEOS function whose second operand has the type of other.
-func (x *TBool) EverNotEqual(other any) (int, error) {
+func (x *TBool) EverNotEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_ne_temporal_temporal(v)
 	case bool:
-		return x.op_ever_ne_tbool_bool(v)
+		r, err := x.op_ever_ne_tbool_bool(v)
+		return r, err == nil, err
 	}
-	return 0, fmt.Errorf("EverNotEqual of TBool takes no %T", other)
+	return 0, false, fmt.Errorf("EverNotEqual of TBool takes no %T", other)
 }
 
 // op_tand_tbool_bool is MEOS tand_tbool_bool.

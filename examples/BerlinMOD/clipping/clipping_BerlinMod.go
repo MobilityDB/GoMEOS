@@ -333,8 +333,8 @@ func main() {
 
 // length is the length of the trajectory of a temporal point, in the units of its
 // spatial reference system (on the spheroid for a geography), or 0 when MEOS
-// answers an error
+// answers no length or an error
 func length(t *types.Temporal) float64 {
-	d, _ := types.Cast[types.TGeomPoint](t).Length(true)
+	d, _, _ := types.Cast[types.TGeomPoint](t).Length(true)
 	return d
 }

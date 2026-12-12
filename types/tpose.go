@@ -549,315 +549,363 @@ func (x *TPose) String() string {
 }
 
 // op_always_eq_tpose_pose is MEOS always_eq_tpose_pose.
-func (x *TPose) op_always_eq_tpose_pose(pose *Pose) (int, error) {
+func (x *TPose) op_always_eq_tpose_pose(pose *Pose) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(pose)
 	_r0, _err := functions.AlwaysEqTposePose(functions.TemporalFromPointer(x.Pointer()), functions.PoseFromPointer(pose.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // op_always_eq_tpose_tpose is MEOS always_eq_tpose_tpose.
-func (x *TPose) op_always_eq_tpose_tpose(temp2 *Temporal) (int, error) {
+func (x *TPose) op_always_eq_tpose_tpose(temp2 *Temporal) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.AlwaysEqTposeTpose(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // AEqual is the operator aEqual of TPose: it calls the MEOS function whose second operand has the type of other.
-func (x *TPose) AEqual(other any) (int, error) {
+func (x *TPose) AEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Pose:
 		return x.op_always_eq_tpose_pose(v)
 	case *Temporal:
 		return x.op_always_eq_tpose_tpose(v)
 	}
-	return 0, fmt.Errorf("AEqual of TPose takes no %T", other)
+	return 0, false, fmt.Errorf("AEqual of TPose takes no %T", other)
 }
 
 // op_always_ne_tpose_pose is MEOS always_ne_tpose_pose.
-func (x *TPose) op_always_ne_tpose_pose(pose *Pose) (int, error) {
+func (x *TPose) op_always_ne_tpose_pose(pose *Pose) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(pose)
 	_r0, _err := functions.AlwaysNeTposePose(functions.TemporalFromPointer(x.Pointer()), functions.PoseFromPointer(pose.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // op_always_ne_tpose_tpose is MEOS always_ne_tpose_tpose.
-func (x *TPose) op_always_ne_tpose_tpose(temp2 *Temporal) (int, error) {
+func (x *TPose) op_always_ne_tpose_tpose(temp2 *Temporal) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.AlwaysNeTposeTpose(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // ANotEqual is the operator aNotEqual of TPose: it calls the MEOS function whose second operand has the type of other.
-func (x *TPose) ANotEqual(other any) (int, error) {
+func (x *TPose) ANotEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Pose:
 		return x.op_always_ne_tpose_pose(v)
 	case *Temporal:
 		return x.op_always_ne_tpose_tpose(v)
 	}
-	return 0, fmt.Errorf("ANotEqual of TPose takes no %T", other)
+	return 0, false, fmt.Errorf("ANotEqual of TPose takes no %T", other)
 }
 
 // op_always_overlaps_tpose_stbox is MEOS always_overlaps_tpose_stbox.
-func (x *TPose) op_always_overlaps_tpose_stbox(bbox *STBox) (int, error) {
+func (x *TPose) op_always_overlaps_tpose_stbox(bbox *STBox) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(bbox)
 	_r0, _err := functions.AlwaysOverlapsTposeSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // op_always_overlaps_tpose_tpose is MEOS always_overlaps_tpose_tpose.
-func (x *TPose) op_always_overlaps_tpose_tpose(temp2 *Temporal) (int, error) {
+func (x *TPose) op_always_overlaps_tpose_tpose(temp2 *Temporal) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.AlwaysOverlapsTposeTpose(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // AOverlaps is the operator aOverlaps of TPose: it calls the MEOS function whose second operand has the type of other.
-func (x *TPose) AOverlaps(other any) (int, error) {
+func (x *TPose) AOverlaps(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *STBox:
 		return x.op_always_overlaps_tpose_stbox(v)
 	case *Temporal:
 		return x.op_always_overlaps_tpose_tpose(v)
 	}
-	return 0, fmt.Errorf("AOverlaps of TPose takes no %T", other)
+	return 0, false, fmt.Errorf("AOverlaps of TPose takes no %T", other)
 }
 
 // AlwaysEqual is the operator alwaysEqual of TPose: it calls the MEOS function whose second operand has the type of other.
-func (x *TPose) AlwaysEqual(other any) (int, error) {
+func (x *TPose) AlwaysEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Pose:
 		return x.op_always_eq_tpose_pose(v)
 	case *Temporal:
 		return x.op_always_eq_tpose_tpose(v)
 	}
-	return 0, fmt.Errorf("AlwaysEqual of TPose takes no %T", other)
+	return 0, false, fmt.Errorf("AlwaysEqual of TPose takes no %T", other)
 }
 
 // AlwaysNotEqual is the operator alwaysNotEqual of TPose: it calls the MEOS function whose second operand has the type of other.
-func (x *TPose) AlwaysNotEqual(other any) (int, error) {
+func (x *TPose) AlwaysNotEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Pose:
 		return x.op_always_ne_tpose_pose(v)
 	case *Temporal:
 		return x.op_always_ne_tpose_tpose(v)
 	}
-	return 0, fmt.Errorf("AlwaysNotEqual of TPose takes no %T", other)
+	return 0, false, fmt.Errorf("AlwaysNotEqual of TPose takes no %T", other)
 }
 
 // AlwaysOverlaps is the operator alwaysOverlaps of TPose: it calls the MEOS function whose second operand has the type of other.
-func (x *TPose) AlwaysOverlaps(other any) (int, error) {
+func (x *TPose) AlwaysOverlaps(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *STBox:
 		return x.op_always_overlaps_tpose_stbox(v)
 	case *Temporal:
 		return x.op_always_overlaps_tpose_tpose(v)
 	}
-	return 0, fmt.Errorf("AlwaysOverlaps of TPose takes no %T", other)
+	return 0, false, fmt.Errorf("AlwaysOverlaps of TPose takes no %T", other)
 }
 
 // op_ever_eq_tpose_pose is MEOS ever_eq_tpose_pose.
-func (x *TPose) op_ever_eq_tpose_pose(pose *Pose) (int, error) {
+func (x *TPose) op_ever_eq_tpose_pose(pose *Pose) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(pose)
 	_r0, _err := functions.EverEqTposePose(functions.TemporalFromPointer(x.Pointer()), functions.PoseFromPointer(pose.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // op_ever_eq_tpose_tpose is MEOS ever_eq_tpose_tpose.
-func (x *TPose) op_ever_eq_tpose_tpose(temp2 *Temporal) (int, error) {
+func (x *TPose) op_ever_eq_tpose_tpose(temp2 *Temporal) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.EverEqTposeTpose(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // EEqual is the operator eEqual of TPose: it calls the MEOS function whose second operand has the type of other.
-func (x *TPose) EEqual(other any) (int, error) {
+func (x *TPose) EEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Pose:
 		return x.op_ever_eq_tpose_pose(v)
 	case *Temporal:
 		return x.op_ever_eq_tpose_tpose(v)
 	}
-	return 0, fmt.Errorf("EEqual of TPose takes no %T", other)
+	return 0, false, fmt.Errorf("EEqual of TPose takes no %T", other)
 }
 
 // op_ever_ne_tpose_pose is MEOS ever_ne_tpose_pose.
-func (x *TPose) op_ever_ne_tpose_pose(pose *Pose) (int, error) {
+func (x *TPose) op_ever_ne_tpose_pose(pose *Pose) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(pose)
 	_r0, _err := functions.EverNeTposePose(functions.TemporalFromPointer(x.Pointer()), functions.PoseFromPointer(pose.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // op_ever_ne_tpose_tpose is MEOS ever_ne_tpose_tpose.
-func (x *TPose) op_ever_ne_tpose_tpose(temp2 *Temporal) (int, error) {
+func (x *TPose) op_ever_ne_tpose_tpose(temp2 *Temporal) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.EverNeTposeTpose(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // ENotEqual is the operator eNotEqual of TPose: it calls the MEOS function whose second operand has the type of other.
-func (x *TPose) ENotEqual(other any) (int, error) {
+func (x *TPose) ENotEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Pose:
 		return x.op_ever_ne_tpose_pose(v)
 	case *Temporal:
 		return x.op_ever_ne_tpose_tpose(v)
 	}
-	return 0, fmt.Errorf("ENotEqual of TPose takes no %T", other)
+	return 0, false, fmt.Errorf("ENotEqual of TPose takes no %T", other)
 }
 
 // op_ever_overlaps_tpose_stbox is MEOS ever_overlaps_tpose_stbox.
-func (x *TPose) op_ever_overlaps_tpose_stbox(bbox *STBox) (int, error) {
+func (x *TPose) op_ever_overlaps_tpose_stbox(bbox *STBox) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(bbox)
 	_r0, _err := functions.EverOverlapsTposeSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // op_ever_overlaps_tpose_tpose is MEOS ever_overlaps_tpose_tpose.
-func (x *TPose) op_ever_overlaps_tpose_tpose(temp2 *Temporal) (int, error) {
+func (x *TPose) op_ever_overlaps_tpose_tpose(temp2 *Temporal) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.EverOverlapsTposeTpose(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // EOverlaps is the operator eOverlaps of TPose: it calls the MEOS function whose second operand has the type of other.
-func (x *TPose) EOverlaps(other any) (int, error) {
+func (x *TPose) EOverlaps(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *STBox:
 		return x.op_ever_overlaps_tpose_stbox(v)
 	case *Temporal:
 		return x.op_ever_overlaps_tpose_tpose(v)
 	}
-	return 0, fmt.Errorf("EOverlaps of TPose takes no %T", other)
+	return 0, false, fmt.Errorf("EOverlaps of TPose takes no %T", other)
 }
 
 // EverEqual is the operator everEqual of TPose: it calls the MEOS function whose second operand has the type of other.
-func (x *TPose) EverEqual(other any) (int, error) {
+func (x *TPose) EverEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Pose:
 		return x.op_ever_eq_tpose_pose(v)
 	case *Temporal:
 		return x.op_ever_eq_tpose_tpose(v)
 	}
-	return 0, fmt.Errorf("EverEqual of TPose takes no %T", other)
+	return 0, false, fmt.Errorf("EverEqual of TPose takes no %T", other)
 }
 
 // EverNotEqual is the operator everNotEqual of TPose: it calls the MEOS function whose second operand has the type of other.
-func (x *TPose) EverNotEqual(other any) (int, error) {
+func (x *TPose) EverNotEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Pose:
 		return x.op_ever_ne_tpose_pose(v)
 	case *Temporal:
 		return x.op_ever_ne_tpose_tpose(v)
 	}
-	return 0, fmt.Errorf("EverNotEqual of TPose takes no %T", other)
+	return 0, false, fmt.Errorf("EverNotEqual of TPose takes no %T", other)
 }
 
 // EverOverlaps is the operator everOverlaps of TPose: it calls the MEOS function whose second operand has the type of other.
-func (x *TPose) EverOverlaps(other any) (int, error) {
+func (x *TPose) EverOverlaps(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *STBox:
 		return x.op_ever_overlaps_tpose_stbox(v)
 	case *Temporal:
 		return x.op_ever_overlaps_tpose_tpose(v)
 	}
-	return 0, fmt.Errorf("EverOverlaps of TPose takes no %T", other)
+	return 0, false, fmt.Errorf("EverOverlaps of TPose takes no %T", other)
 }
 
 // op_nad_tpose_geo is MEOS nad_tpose_geo.
-func (x *TPose) op_nad_tpose_geo(gs *Geo) (float64, error) {
+func (x *TPose) op_nad_tpose_geo(gs *Geo) (float64, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.NadTposeGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // op_nad_tpose_pose is MEOS nad_tpose_pose.
-func (x *TPose) op_nad_tpose_pose(pose *Pose) (float64, error) {
+func (x *TPose) op_nad_tpose_pose(pose *Pose) (float64, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(pose)
 	_r0, _err := functions.NadTposePose(functions.TemporalFromPointer(x.Pointer()), functions.PoseFromPointer(pose.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // op_nad_tpose_stbox is MEOS nad_tpose_stbox.
-func (x *TPose) op_nad_tpose_stbox(bbox *STBox) (float64, error) {
+func (x *TPose) op_nad_tpose_stbox(bbox *STBox) (float64, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(bbox)
 	_r0, _err := functions.NadTposeSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // op_nad_tpose_tpose is MEOS nad_tpose_tpose.
-func (x *TPose) op_nad_tpose_tpose(temp2 *Temporal) (float64, error) {
+func (x *TPose) op_nad_tpose_tpose(temp2 *Temporal) (float64, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.NadTposeTpose(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // Nad is the operator nad of TPose: it calls the MEOS function whose second operand has the type of other.
-func (x *TPose) Nad(other any) (float64, error) {
+func (x *TPose) Nad(other any) (float64, bool, error) {
 	switch v := other.(type) {
 	case *Geo:
 		return x.op_nad_tpose_geo(v)
@@ -868,7 +916,7 @@ func (x *TPose) Nad(other any) (float64, error) {
 	case *Temporal:
 		return x.op_nad_tpose_tpose(v)
 	}
-	return 0, fmt.Errorf("Nad of TPose takes no %T", other)
+	return 0, false, fmt.Errorf("Nad of TPose takes no %T", other)
 }
 
 // op_nai_tpose_geo is MEOS nai_tpose_geo.

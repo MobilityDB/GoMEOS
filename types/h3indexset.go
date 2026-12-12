@@ -173,23 +173,26 @@ func H3IndexSetMinus(cell H3Index, s *Set) (*Set, error) {
 }
 
 // op_always_eq_h3indexset_th3index is MEOS always_eq_h3indexset_th3index.
-func (x *H3IndexSet) op_always_eq_h3indexset_th3index(th3idx *Temporal) (int, error) {
+func (x *H3IndexSet) op_always_eq_h3indexset_th3index(th3idx *Temporal) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(th3idx)
 	_r0, _err := functions.AlwaysEqH3indexsetTh3index(functions.SetFromPointer(x.Pointer()), functions.TemporalFromPointer(th3idx.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // AEqual is the operator aEqual of H3IndexSet, MEOS always_eq_h3indexset_th3index.
-func (x *H3IndexSet) AEqual(th3idx *Temporal) (int, error) {
+func (x *H3IndexSet) AEqual(th3idx *Temporal) (int, bool, error) {
 	return x.op_always_eq_h3indexset_th3index(th3idx)
 }
 
 // AlwaysEqual is the operator alwaysEqual of H3IndexSet, MEOS always_eq_h3indexset_th3index.
-func (x *H3IndexSet) AlwaysEqual(th3idx *Temporal) (int, error) {
+func (x *H3IndexSet) AlwaysEqual(th3idx *Temporal) (int, bool, error) {
 	return x.op_always_eq_h3indexset_th3index(th3idx)
 }
 
@@ -215,23 +218,26 @@ func (x *H3IndexSet) Contains(other any) (bool, error) {
 }
 
 // op_ever_eq_h3indexset_th3index is MEOS ever_eq_h3indexset_th3index.
-func (x *H3IndexSet) op_ever_eq_h3indexset_th3index(th3idx *Temporal) (int, error) {
+func (x *H3IndexSet) op_ever_eq_h3indexset_th3index(th3idx *Temporal) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(th3idx)
 	_r0, _err := functions.EverEqH3indexsetTh3index(functions.SetFromPointer(x.Pointer()), functions.TemporalFromPointer(th3idx.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // EEqual is the operator eEqual of H3IndexSet, MEOS ever_eq_h3indexset_th3index.
-func (x *H3IndexSet) EEqual(th3idx *Temporal) (int, error) {
+func (x *H3IndexSet) EEqual(th3idx *Temporal) (int, bool, error) {
 	return x.op_ever_eq_h3indexset_th3index(th3idx)
 }
 
 // EverEqual is the operator everEqual of H3IndexSet, MEOS ever_eq_h3indexset_th3index.
-func (x *H3IndexSet) EverEqual(th3idx *Temporal) (int, error) {
+func (x *H3IndexSet) EverEqual(th3idx *Temporal) (int, bool, error) {
 	return x.op_ever_eq_h3indexset_th3index(th3idx)
 }
 
