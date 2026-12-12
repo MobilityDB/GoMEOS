@@ -369,6 +369,8 @@ func (x *DateSpanSet) op_intersection_spanset_date(d int32) (*SpanSet, error) {
 // Intersection is the operator intersection of DateSpanSet: it calls the MEOS function whose second operand has the type of other.
 func (x *DateSpanSet) Intersection(other any) (*SpanSet, error) {
 	switch v := other.(type) {
+	case *Set:
+		return x.op_intersection_spanset_set(v)
 	case *Span:
 		return x.op_intersection_spanset_span(v)
 	case *SpanSet:
@@ -392,6 +394,8 @@ func (x *DateSpanSet) op_minus_spanset_date(d int32) (*SpanSet, error) {
 // Minus is the operator minus of DateSpanSet: it calls the MEOS function whose second operand has the type of other.
 func (x *DateSpanSet) Minus(other any) (*SpanSet, error) {
 	switch v := other.(type) {
+	case *Set:
+		return x.op_minus_spanset_set(v)
 	case *Span:
 		return x.op_minus_spanset_span(v)
 	case *SpanSet:
@@ -445,6 +449,8 @@ func (x *DateSpanSet) op_union_spanset_date(d int32) (*SpanSet, error) {
 // Union is the operator union of DateSpanSet: it calls the MEOS function whose second operand has the type of other.
 func (x *DateSpanSet) Union(other any) (*SpanSet, error) {
 	switch v := other.(type) {
+	case *Set:
+		return x.op_union_spanset_set(v)
 	case *Span:
 		return x.op_union_spanset_span(v)
 	case *SpanSet:

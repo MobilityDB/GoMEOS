@@ -211,27 +211,6 @@ func (x *PoseChain) ToStbox() (*STBox, error) {
 	return STBoxFromPointer(_r0.Pointer()), nil
 }
 
-// TimestamptzToStbox is MEOS posechain_timestamptz_to_stbox.
-func (x *PoseChain) TimestamptzToStbox(t int64) (*STBox, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.PosechainTimestamptzToSTBOX(x.Pointer(), t)
-	if _err != nil {
-		return nil, _err
-	}
-	return STBoxFromPointer(_r0.Pointer()), nil
-}
-
-// TstzspanToStbox is MEOS posechain_tstzspan_to_stbox.
-func (x *PoseChain) TstzspanToStbox(s *Span) (*STBox, error) {
-	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(s)
-	_r0, _err := functions.PosechainTstzspanToSTBOX(x.Pointer(), functions.SpanFromPointer(s.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return STBoxFromPointer(_r0.Pointer()), nil
-}
-
 // NumPoses is MEOS posechain_num_poses.
 func (x *PoseChain) NumPoses() (int, error) {
 	defer runtime.KeepAlive(x)

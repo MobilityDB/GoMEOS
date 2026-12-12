@@ -184,6 +184,8 @@ func (x *TSpatial) Adjacent(other any) (bool, error) {
 		return x.op_adjacent_tspatial_stbox(v)
 	case *Span:
 		return x.op_adjacent_temporal_tstzspan(v)
+	case *SpanSet:
+		return x.op_adjacent_temporal_tstzspanset(v)
 	case *Temporal:
 		return x.op_adjacent_tspatial_tspatial(v)
 	}
@@ -219,6 +221,8 @@ func (x *TSpatial) After(other any) (bool, error) {
 		return x.op_after_tspatial_stbox(v)
 	case *Span:
 		return x.op_after_temporal_tstzspan(v)
+	case *SpanSet:
+		return x.op_after_temporal_tstzspanset(v)
 	case *Temporal:
 		return x.op_after_tspatial_tspatial(v)
 	}
@@ -287,6 +291,8 @@ func (x *TSpatial) Before(other any) (bool, error) {
 		return x.op_before_tspatial_stbox(v)
 	case *Span:
 		return x.op_before_temporal_tstzspan(v)
+	case *SpanSet:
+		return x.op_before_temporal_tstzspanset(v)
 	case *Temporal:
 		return x.op_before_tspatial_tspatial(v)
 	}
@@ -355,6 +361,8 @@ func (x *TSpatial) Contained(other any) (bool, error) {
 		return x.op_contained_tspatial_stbox(v)
 	case *Span:
 		return x.op_contained_temporal_tstzspan(v)
+	case *SpanSet:
+		return x.op_contained_temporal_tstzspanset(v)
 	case *Temporal:
 		return x.op_contained_tspatial_tspatial(v)
 	}
@@ -390,6 +398,8 @@ func (x *TSpatial) Contains(other any) (bool, error) {
 		return x.op_contains_tspatial_stbox(v)
 	case *Span:
 		return x.op_contains_temporal_tstzspan(v)
+	case *SpanSet:
+		return x.op_contains_temporal_tstzspanset(v)
 	case *Temporal:
 		return x.op_contains_tspatial_tspatial(v)
 	}
@@ -524,6 +534,8 @@ func (x *TSpatial) Overafter(other any) (bool, error) {
 		return x.op_overafter_tspatial_stbox(v)
 	case *Span:
 		return x.op_overafter_temporal_tstzspan(v)
+	case *SpanSet:
+		return x.op_overafter_temporal_tstzspanset(v)
 	case *Temporal:
 		return x.op_overafter_tspatial_tspatial(v)
 	}
@@ -592,6 +604,8 @@ func (x *TSpatial) Overbefore(other any) (bool, error) {
 		return x.op_overbefore_tspatial_stbox(v)
 	case *Span:
 		return x.op_overbefore_temporal_tstzspan(v)
+	case *SpanSet:
+		return x.op_overbefore_temporal_tstzspanset(v)
 	case *Temporal:
 		return x.op_overbefore_tspatial_tspatial(v)
 	}
@@ -693,6 +707,8 @@ func (x *TSpatial) Overlaps(other any) (bool, error) {
 		return x.op_overlaps_tspatial_stbox(v)
 	case *Span:
 		return x.op_overlaps_temporal_tstzspan(v)
+	case *SpanSet:
+		return x.op_overlaps_temporal_tstzspanset(v)
 	case *Temporal:
 		return x.op_overlaps_tspatial_tspatial(v)
 	}
@@ -827,6 +843,8 @@ func (x *TSpatial) Same(other any) (bool, error) {
 		return x.op_same_tspatial_stbox(v)
 	case *Span:
 		return x.op_same_temporal_tstzspan(v)
+	case *SpanSet:
+		return x.op_same_temporal_tstzspanset(v)
 	case *Temporal:
 		return x.op_same_tspatial_tspatial(v)
 	}

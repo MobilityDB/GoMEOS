@@ -272,27 +272,6 @@ func (x *CBuffer) TransformPipeline(pipelinestr string, srid int32, is_forward b
 	return CBufferFromPointer(_r0.Pointer()), nil
 }
 
-// TstzspanToStbox is MEOS cbuffer_tstzspan_to_stbox.
-func (x *CBuffer) TstzspanToStbox(s *Span) (*STBox, error) {
-	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(s)
-	_r0, _err := functions.CbufferTstzspanToSTBOX(functions.CbufferFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return STBoxFromPointer(_r0.Pointer()), nil
-}
-
-// TimestamptzToStbox is MEOS cbuffer_timestamptz_to_stbox.
-func (x *CBuffer) TimestamptzToStbox(t int64) (*STBox, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.CbufferTimestamptzToSTBOX(functions.CbufferFromPointer(x.Pointer()), t)
-	if _err != nil {
-		return nil, _err
-	}
-	return STBoxFromPointer(_r0.Pointer()), nil
-}
-
 // Cmp is MEOS cbuffer_cmp.
 func (x *CBuffer) Cmp(cb2 *CBuffer) (int, error) {
 	defer runtime.KeepAlive(x)

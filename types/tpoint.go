@@ -322,6 +322,27 @@ func TPointFromGeomeas(gs *Geo) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
+// op_atouches_tpoint_geo is MEOS atouches_tpoint_geo.
+func (x *TPoint) op_atouches_tpoint_geo(gs *Geo) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
+	_r0, _err := functions.AtouchesTpointGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// ATouches is the operator aTouches of TPoint, MEOS atouches_tpoint_geo.
+func (x *TPoint) ATouches(gs *Geo) (int, error) {
+	return x.op_atouches_tpoint_geo(gs)
+}
+
+// AlwaysTouches is the operator alwaysTouches of TPoint, MEOS atouches_tpoint_geo.
+func (x *TPoint) AlwaysTouches(gs *Geo) (int, error) {
+	return x.op_atouches_tpoint_geo(gs)
+}
+
 // op_bearing_tpoint_point is MEOS bearing_tpoint_point.
 func (x *TPoint) op_bearing_tpoint_point(gs *Geo) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
@@ -336,4 +357,25 @@ func (x *TPoint) op_bearing_tpoint_point(gs *Geo) (*Temporal, error) {
 // Bearing is the operator bearing of TPoint, MEOS bearing_tpoint_point.
 func (x *TPoint) Bearing(gs *Geo) (*Temporal, error) {
 	return x.op_bearing_tpoint_point(gs)
+}
+
+// op_etouches_tpoint_geo is MEOS etouches_tpoint_geo.
+func (x *TPoint) op_etouches_tpoint_geo(gs *Geo) (int, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
+	_r0, _err := functions.EtouchesTpointGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// ETouches is the operator eTouches of TPoint, MEOS etouches_tpoint_geo.
+func (x *TPoint) ETouches(gs *Geo) (int, error) {
+	return x.op_etouches_tpoint_geo(gs)
+}
+
+// EverTouches is the operator everTouches of TPoint, MEOS etouches_tpoint_geo.
+func (x *TPoint) EverTouches(gs *Geo) (int, error) {
+	return x.op_etouches_tpoint_geo(gs)
 }

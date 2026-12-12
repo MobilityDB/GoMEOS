@@ -427,27 +427,6 @@ func (x *Pose) TransformPipeline(pipelinestr string, srid int32, is_forward bool
 	return PoseFromPointer(_r0.Pointer()), nil
 }
 
-// TstzspanToStbox is MEOS pose_tstzspan_to_stbox.
-func (x *Pose) TstzspanToStbox(s *Span) (*STBox, error) {
-	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(s)
-	_r0, _err := functions.PoseTstzspanToSTBOX(functions.PoseFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return STBoxFromPointer(_r0.Pointer()), nil
-}
-
-// TimestamptzToStbox is MEOS pose_timestamptz_to_stbox.
-func (x *Pose) TimestamptzToStbox(t int64) (*STBox, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.PoseTimestamptzToSTBOX(functions.PoseFromPointer(x.Pointer()), t)
-	if _err != nil {
-		return nil, _err
-	}
-	return STBoxFromPointer(_r0.Pointer()), nil
-}
-
 // Cmp is MEOS pose_cmp.
 func (x *Pose) Cmp(pose2 *Pose) (int, error) {
 	defer runtime.KeepAlive(x)

@@ -205,27 +205,6 @@ func (x *TGeomPoint) String() string {
 	return s
 }
 
-// op_atouches_tpoint_geo is MEOS atouches_tpoint_geo.
-func (x *TGeomPoint) op_atouches_tpoint_geo(gs *Geo) (int, error) {
-	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(gs)
-	_r0, _err := functions.AtouchesTpointGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
-	if _err != nil {
-		return 0, _err
-	}
-	return _r0, nil
-}
-
-// ATouches is the operator aTouches of TGeomPoint, MEOS atouches_tpoint_geo.
-func (x *TGeomPoint) ATouches(gs *Geo) (int, error) {
-	return x.op_atouches_tpoint_geo(gs)
-}
-
-// AlwaysTouches is the operator alwaysTouches of TGeomPoint, MEOS atouches_tpoint_geo.
-func (x *TGeomPoint) AlwaysTouches(gs *Geo) (int, error) {
-	return x.op_atouches_tpoint_geo(gs)
-}
-
 // op_bearing_tpoint_tpoint is MEOS bearing_tpoint_tpoint.
 func (x *TGeomPoint) op_bearing_tpoint_tpoint(temp2 *Temporal) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
@@ -246,27 +225,6 @@ func (x *TGeomPoint) Bearing(other any) (*Temporal, error) {
 		return x.op_bearing_tpoint_tpoint(v)
 	}
 	return nil, fmt.Errorf("Bearing of TGeomPoint takes no %T", other)
-}
-
-// op_etouches_tpoint_geo is MEOS etouches_tpoint_geo.
-func (x *TGeomPoint) op_etouches_tpoint_geo(gs *Geo) (int, error) {
-	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(gs)
-	_r0, _err := functions.EtouchesTpointGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
-	if _err != nil {
-		return 0, _err
-	}
-	return _r0, nil
-}
-
-// ETouches is the operator eTouches of TGeomPoint, MEOS etouches_tpoint_geo.
-func (x *TGeomPoint) ETouches(gs *Geo) (int, error) {
-	return x.op_etouches_tpoint_geo(gs)
-}
-
-// EverTouches is the operator everTouches of TGeomPoint, MEOS etouches_tpoint_geo.
-func (x *TGeomPoint) EverTouches(gs *Geo) (int, error) {
-	return x.op_etouches_tpoint_geo(gs)
 }
 
 // TGeomPointTCount is the aggregate tCount: MEOS temporal_tcount_transfn over the values, then temporal_tagg_finalfn.

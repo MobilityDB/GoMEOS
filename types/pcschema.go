@@ -10,50 +10,50 @@ import (
 	"github.com/MobilityDB/GoMEOS/functions"
 )
 
-type Pcschema struct {
+type PCSchema struct {
 	Value
 }
 
-// PcschemaFromPointer wraps a MEOS pointer, answering nil for nil so an
+// PCSchemaFromPointer wraps a MEOS pointer, answering nil for nil so an
 // absent MEOS result stays absent rather than becoming a live handle.
 // The value answered owns p and releases it (#own): p is a value MEOS
 // allocated and nothing else frees.
-func PcschemaFromPointer(p unsafe.Pointer) *Pcschema {
+func PCSchemaFromPointer(p unsafe.Pointer) *PCSchema {
 	if p == nil {
 		return nil
 	}
-	v := &Pcschema{}
+	v := &PCSchema{}
 	v.own(p, nil)
 	return v
 }
 
-// PcschemaGet is MEOS meos_pc_schema.
-func PcschemaGet(pcid uint32) (*Pcschema, error) {
+// PCSchemaGet is MEOS meos_pc_schema.
+func PCSchemaGet(pcid uint32) (*PCSchema, error) {
 	_r0, _err := functions.MeosPcSchema(pcid)
 	if _err != nil {
 		return nil, _err
 	}
-	return PcschemaFromPointer(_r0.Pointer()), nil
+	return PCSchemaFromPointer(_r0.Pointer()), nil
 }
 
-// PcschemaRegister is MEOS meos_pc_schema_register.
-func PcschemaRegister(pcid uint32, schema *Pcschema) error {
+// PCSchemaRegister is MEOS meos_pc_schema_register.
+func PCSchemaRegister(pcid uint32, schema *PCSchema) error {
 	defer runtime.KeepAlive(schema)
 	return functions.MeosPcSchemaRegister(pcid, functions.PCSchemaFromPointer(schema.Pointer()))
 }
 
-// PcschemaFromDims is MEOS meos_pc_schema_from_dims.
-func PcschemaFromDims(pcid uint32, srid int32, compression *string, dims unsafe.Pointer, ndims int) (*Pcschema, error) {
+// PCSchemaFromDims is MEOS meos_pc_schema_from_dims.
+func PCSchemaFromDims(pcid uint32, srid int32, compression *string, dims unsafe.Pointer, ndims int) (*PCSchema, error) {
 	defer runtime.KeepAlive(compression)
 	_r0, _err := functions.MeosPcSchemaFromDims(pcid, srid, compression, dims, ndims)
 	if _err != nil {
 		return nil, _err
 	}
-	return PcschemaFromPointer(_r0.Pointer()), nil
+	return PCSchemaFromPointer(_r0.Pointer()), nil
 }
 
-// PcschemaRegisterDims is MEOS meos_pc_schema_register_dims.
-func PcschemaRegisterDims(pcid uint32, srid int32, compression string, dims unsafe.Pointer, ndims int) (bool, error) {
+// PCSchemaRegisterDims is MEOS meos_pc_schema_register_dims.
+func PCSchemaRegisterDims(pcid uint32, srid int32, compression string, dims unsafe.Pointer, ndims int) (bool, error) {
 	_r0, _err := functions.MeosPcSchemaRegisterDims(pcid, srid, compression, dims, ndims)
 	if _err != nil {
 		return false, _err
@@ -61,14 +61,14 @@ func PcschemaRegisterDims(pcid uint32, srid int32, compression string, dims unsa
 	return _r0, nil
 }
 
-// PcschemaRegisterXml is MEOS meos_pc_schema_register_xml.
-func PcschemaRegisterXml(pcid uint32, schema *Pcschema, xml_text string) error {
+// PCSchemaRegisterXml is MEOS meos_pc_schema_register_xml.
+func PCSchemaRegisterXml(pcid uint32, schema *PCSchema, xml_text string) error {
 	defer runtime.KeepAlive(schema)
 	return functions.MeosPcSchemaRegisterXml(pcid, functions.PCSchemaFromPointer(schema.Pointer()), xml_text)
 }
 
-// PcschemaXml is MEOS meos_pc_schema_xml.
-func PcschemaXml(pcid uint32) (string, error) {
+// PCSchemaXml is MEOS meos_pc_schema_xml.
+func PCSchemaXml(pcid uint32) (string, error) {
 	_r0, _err := functions.MeosPcSchemaXml(pcid)
 	if _err != nil {
 		return "", _err
@@ -76,13 +76,13 @@ func PcschemaXml(pcid uint32) (string, error) {
 	return _r0, nil
 }
 
-// PcschemaClear is MEOS meos_pc_schema_clear.
-func PcschemaClear() error {
+// PCSchemaClear is MEOS meos_pc_schema_clear.
+func PCSchemaClear() error {
 	return functions.MeosPcSchemaClear()
 }
 
-// PcschemaSRID is MEOS meos_pc_schema_srid.
-func PcschemaSRID(pcid uint32) (int32, error) {
+// PCSchemaSRID is MEOS meos_pc_schema_srid.
+func PCSchemaSRID(pcid uint32) (int32, error) {
 	_r0, _err := functions.MeosPcSchemaSRID(pcid)
 	if _err != nil {
 		return 0, _err
@@ -90,8 +90,8 @@ func PcschemaSRID(pcid uint32) (int32, error) {
 	return _r0, nil
 }
 
-// PcschemaCompression is MEOS meos_pc_schema_compression.
-func PcschemaCompression(pcid uint32) (string, error) {
+// PCSchemaCompression is MEOS meos_pc_schema_compression.
+func PCSchemaCompression(pcid uint32) (string, error) {
 	_r0, _err := functions.MeosPcSchemaCompression(pcid)
 	if _err != nil {
 		return "", _err
@@ -99,8 +99,8 @@ func PcschemaCompression(pcid uint32) (string, error) {
 	return _r0, nil
 }
 
-// PcschemaNDims is MEOS meos_pc_schema_ndims.
-func PcschemaNDims(pcid uint32) (int32, error) {
+// PCSchemaNDims is MEOS meos_pc_schema_ndims.
+func PCSchemaNDims(pcid uint32) (int32, error) {
 	_r0, _err := functions.MeosPcSchemaNdims(pcid)
 	if _err != nil {
 		return 0, _err

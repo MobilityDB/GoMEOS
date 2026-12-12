@@ -275,6 +275,8 @@ func (x *BigIntSpanSet) op_intersection_spanset_bigint(i int64) (*SpanSet, error
 // Intersection is the operator intersection of BigIntSpanSet: it calls the MEOS function whose second operand has the type of other.
 func (x *BigIntSpanSet) Intersection(other any) (*SpanSet, error) {
 	switch v := other.(type) {
+	case *Set:
+		return x.op_intersection_spanset_set(v)
 	case *Span:
 		return x.op_intersection_spanset_span(v)
 	case *SpanSet:
@@ -321,6 +323,8 @@ func (x *BigIntSpanSet) op_minus_spanset_bigint(i int64) (*SpanSet, error) {
 // Minus is the operator minus of BigIntSpanSet: it calls the MEOS function whose second operand has the type of other.
 func (x *BigIntSpanSet) Minus(other any) (*SpanSet, error) {
 	switch v := other.(type) {
+	case *Set:
+		return x.op_minus_spanset_set(v)
 	case *Span:
 		return x.op_minus_spanset_span(v)
 	case *SpanSet:
@@ -413,6 +417,8 @@ func (x *BigIntSpanSet) op_union_spanset_bigint(i int64) (*SpanSet, error) {
 // Union is the operator union of BigIntSpanSet: it calls the MEOS function whose second operand has the type of other.
 func (x *BigIntSpanSet) Union(other any) (*SpanSet, error) {
 	switch v := other.(type) {
+	case *Set:
+		return x.op_union_spanset_set(v)
 	case *Span:
 		return x.op_union_spanset_span(v)
 	case *SpanSet:

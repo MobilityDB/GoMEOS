@@ -335,6 +335,8 @@ func (x *FloatSpanSet) op_intersection_spanset_float(d float64) (*SpanSet, error
 // Intersection is the operator intersection of FloatSpanSet: it calls the MEOS function whose second operand has the type of other.
 func (x *FloatSpanSet) Intersection(other any) (*SpanSet, error) {
 	switch v := other.(type) {
+	case *Set:
+		return x.op_intersection_spanset_set(v)
 	case *Span:
 		return x.op_intersection_spanset_span(v)
 	case *SpanSet:
@@ -381,6 +383,8 @@ func (x *FloatSpanSet) op_minus_spanset_float(d float64) (*SpanSet, error) {
 // Minus is the operator minus of FloatSpanSet: it calls the MEOS function whose second operand has the type of other.
 func (x *FloatSpanSet) Minus(other any) (*SpanSet, error) {
 	switch v := other.(type) {
+	case *Set:
+		return x.op_minus_spanset_set(v)
 	case *Span:
 		return x.op_minus_spanset_span(v)
 	case *SpanSet:
@@ -473,6 +477,8 @@ func (x *FloatSpanSet) op_union_spanset_float(d float64) (*SpanSet, error) {
 // Union is the operator union of FloatSpanSet: it calls the MEOS function whose second operand has the type of other.
 func (x *FloatSpanSet) Union(other any) (*SpanSet, error) {
 	switch v := other.(type) {
+	case *Set:
+		return x.op_union_spanset_set(v)
 	case *Span:
 		return x.op_union_spanset_span(v)
 	case *SpanSet:

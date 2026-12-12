@@ -95,50 +95,6 @@ func GeographyArrayUnion(gsarr []*Geo) (*Geo, error) {
 	return GeoFromPointer(_r0.Pointer()), nil
 }
 
-// Dwithin is MEOS geog_dwithin.
-func (x *Geography) Dwithin(g2 *Geo, tolerance float64, use_spheroid bool) (bool, error) {
-	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(g2)
-	_r0, _err := functions.GeogDwithin(functions.GeomFromPointer(x.Pointer()), functions.GeomFromPointer(g2.Pointer()), tolerance, use_spheroid)
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Disjoint is MEOS geog_disjoint.
-func (x *Geography) Disjoint(gs2 *Geo, use_spheroid bool) (bool, error) {
-	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(gs2)
-	_r0, _err := functions.GeogDisjoint(functions.GeomFromPointer(x.Pointer()), functions.GeomFromPointer(gs2.Pointer()), use_spheroid)
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Intersects is MEOS geog_intersects.
-func (x *Geography) Intersects(gs2 *Geo, use_spheroid bool) (bool, error) {
-	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(gs2)
-	_r0, _err := functions.GeogIntersects(functions.GeomFromPointer(x.Pointer()), functions.GeomFromPointer(gs2.Pointer()), use_spheroid)
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Distance is MEOS geog_distance.
-func (x *Geography) Distance(g2 *Geo, use_spheroid bool) (float64, error) {
-	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(g2)
-	_r0, _err := functions.GeogDistance(functions.GeomFromPointer(x.Pointer()), functions.GeomFromPointer(g2.Pointer()), use_spheroid)
-	if _err != nil {
-		return 0, _err
-	}
-	return _r0, nil
-}
-
 // GeographyFromHexWKB is the portable fromHexWKB of MEOS geog_from_hexewkb.
 func GeographyFromHexWKB(hexwkb string) (*Geography, error) {
 	r, err := GeographyFromHexEWKB(hexwkb)

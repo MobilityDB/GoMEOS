@@ -69,6 +69,8 @@ package functions
 #define gunion_set_quadbin union_set_quadbin
 #define gunion_set_s2cell union_set_s2cell
 #define gunion_set_set union_set_set
+#define gunion_set_span union_set_span
+#define gunion_set_spanset union_set_spanset
 #define gunion_set_text union_set_text
 #define gunion_set_timestamptz union_set_timestamptz
 #define gunion_set_value union_set_value
@@ -76,6 +78,7 @@ package functions
 #define gunion_span_date union_span_date
 #define gunion_span_float union_span_float
 #define gunion_span_int union_span_int
+#define gunion_span_set union_span_set
 #define gunion_span_span union_span_span
 #define gunion_span_spanset union_span_spanset
 #define gunion_span_timestamptz union_span_timestamptz
@@ -84,6 +87,7 @@ package functions
 #define gunion_spanset_date union_spanset_date
 #define gunion_spanset_float union_spanset_float
 #define gunion_spanset_int union_spanset_int
+#define gunion_spanset_set union_spanset_set
 #define gunion_spanset_span union_spanset_span
 #define gunion_spanset_spanset union_spanset_spanset
 #define gunion_spanset_timestamptz union_spanset_timestamptz
@@ -176,6 +180,136 @@ func GeomShortestline(gs1 *Geom, gs2 *Geom) (_r0 *Geom, _err error) {
 	return &Geom{_inner: _cret}, nil
 }
 
+// GeomShortestline2d wraps MEOS C function geom_shortestline2d.
+func GeomShortestline2d(gs1 *Geom, gs2 *Geom) (_r0 *Geom, _err error) {
+	C.meos_errno_reset()
+	_cret := C.geom_shortestline2d(gs1._inner, gs2._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Geom{_inner: _cret}, nil
+}
+
+// GeomShortestline3d wraps MEOS C function geom_shortestline3d.
+func GeomShortestline3d(gs1 *Geom, gs2 *Geom) (_r0 *Geom, _err error) {
+	C.meos_errno_reset()
+	_cret := C.geom_shortestline3d(gs1._inner, gs2._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Geom{_inner: _cret}, nil
+}
+
+// GeogContains wraps MEOS C function geog_contains.
+func GeogContains(gs1 *Geom, gs2 *Geom) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.geog_contains(gs1._inner, gs2._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// GeogCovers wraps MEOS C function geog_covers.
+func GeogCovers(gs1 *Geom, gs2 *Geom) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.geog_covers(gs1._inner, gs2._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// GeogDisjoint wraps MEOS C function geog_disjoint.
+func GeogDisjoint(gs1 *Geom, gs2 *Geom, use_spheroid bool) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.geog_disjoint(gs1._inner, gs2._inner, C.bool(use_spheroid))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// GeogDwithin wraps MEOS C function geog_dwithin.
+func GeogDwithin(g1 *Geom, g2 *Geom, tolerance float64, use_spheroid bool) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.geog_dwithin(g1._inner, g2._inner, C.double(tolerance), C.bool(use_spheroid))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// GeogIntersects wraps MEOS C function geog_intersects.
+func GeogIntersects(gs1 *Geom, gs2 *Geom, use_spheroid bool) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.geog_intersects(gs1._inner, gs2._inner, C.bool(use_spheroid))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// GeogTouches wraps MEOS C function geog_touches.
+func GeogTouches(gs1 *Geom, gs2 *Geom) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.geog_touches(gs1._inner, gs2._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// GeomContains wraps MEOS C function geom_contains.
+func GeomContains(gs1 *Geom, gs2 *Geom) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.geom_contains(gs1._inner, gs2._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// GeomCovers wraps MEOS C function geom_covers.
+func GeomCovers(gs1 *Geom, gs2 *Geom) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.geom_covers(gs1._inner, gs2._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// GeomDisjoint wraps MEOS C function geom_disjoint.
+func GeomDisjoint(gs1 *Geom, gs2 *Geom) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.geom_disjoint(gs1._inner, gs2._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// GeomDisjoint2d wraps MEOS C function geom_disjoint2d.
+func GeomDisjoint2d(gs1 *Geom, gs2 *Geom) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.geom_disjoint2d(gs1._inner, gs2._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// GeomDwithin wraps MEOS C function geom_dwithin.
+func GeomDwithin(gs1 *Geom, gs2 *Geom, dist float64) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.geom_dwithin(gs1._inner, gs2._inner, C.double(dist))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
 // GeomDwithin2d wraps MEOS C function geom_dwithin2d.
 func GeomDwithin2d(gs1 *Geom, gs2 *Geom, dist float64) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -190,6 +324,16 @@ func GeomDwithin2d(gs1 *Geom, gs2 *Geom, dist float64) (_r0 bool, _err error) {
 func GeomDwithin3d(gs1 *Geom, gs2 *Geom, dist float64) (_r0 bool, _err error) {
 	C.meos_errno_reset()
 	_cret := C.geom_dwithin3d(gs1._inner, gs2._inner, C.double(dist))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// GeomIntersects wraps MEOS C function geom_intersects.
+func GeomIntersects(gs1 *Geom, gs2 *Geom) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.geom_intersects(gs1._inner, gs2._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -216,10 +360,54 @@ func GeomIntersects3d(gs1 *Geom, gs2 *Geom) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
+// GeomRelate wraps MEOS C function geom_relate.
+func GeomRelate(gs1 *Geom, gs2 *Geom) (_r0 string, _err error) {
+	var _size C.size_t
+	C.meos_errno_reset()
+	_cret := C.geom_relate(gs1._inner, gs2._inner, &_size)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	defer C.free(unsafe.Pointer(_cret))
+	return takeString(_cret, _size), nil
+}
+
+// GeomRelatePattern wraps MEOS C function geom_relate_pattern.
+func GeomRelatePattern(gs1 *Geom, gs2 *Geom, patt string) (_r0 bool, _err error) {
+	_c_patt := C.CString(patt)
+	defer C.free(unsafe.Pointer(_c_patt))
+	C.meos_errno_reset()
+	_cret := C.geom_relate_pattern(gs1._inner, gs2._inner, _c_patt)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// GeomTouches wraps MEOS C function geom_touches.
+func GeomTouches(gs1 *Geom, gs2 *Geom) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.geom_touches(gs1._inner, gs2._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
 // GeogArea wraps MEOS C function geog_area.
 func GeogArea(gs *Geom, use_spheroid bool) (_r0 float64, _err error) {
 	C.meos_errno_reset()
 	_cret := C.geog_area(gs._inner, C.bool(use_spheroid))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return float64(_cret), nil
+}
+
+// GeogDistance wraps MEOS C function geog_distance.
+func GeogDistance(g1 *Geom, g2 *Geom, use_spheroid bool) (_r0 float64, _err error) {
+	C.meos_errno_reset()
+	_cret := C.geog_distance(g1._inner, g2._inner, C.bool(use_spheroid))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -256,10 +444,50 @@ func GeomArea(gs *Geom) (_r0 float64, _err error) {
 	return float64(_cret), nil
 }
 
+// GeomDistance wraps MEOS C function geom_distance.
+func GeomDistance(gs1 *Geom, gs2 *Geom) (_r0 float64, _err error) {
+	C.meos_errno_reset()
+	_cret := C.geom_distance(gs1._inner, gs2._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return float64(_cret), nil
+}
+
+// GeomDistance2d wraps MEOS C function geom_distance2d.
+func GeomDistance2d(gs1 *Geom, gs2 *Geom) (_r0 float64, _err error) {
+	C.meos_errno_reset()
+	_cret := C.geom_distance2d(gs1._inner, gs2._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return float64(_cret), nil
+}
+
+// GeomDistance3d wraps MEOS C function geom_distance3d.
+func GeomDistance3d(gs1 *Geom, gs2 *Geom) (_r0 float64, _err error) {
+	C.meos_errno_reset()
+	_cret := C.geom_distance3d(gs1._inner, gs2._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return float64(_cret), nil
+}
+
 // GeomLength wraps MEOS C function geom_length.
 func GeomLength(gs *Geom) (_r0 float64, _err error) {
 	C.meos_errno_reset()
 	_cret := C.geom_length(gs._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return float64(_cret), nil
+}
+
+// GeomMaxDistance wraps MEOS C function geom_max_distance.
+func GeomMaxDistance(gs1 *Geom, gs2 *Geom) (_r0 float64, _err error) {
+	C.meos_errno_reset()
+	_cret := C.geom_max_distance(gs1._inner, gs2._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1134,26 +1362,6 @@ func GeoEdgeCtxFree(ctx unsafe.Pointer) (_err error) {
 		return
 	}
 	return nil
-}
-
-// GeoIntersects2d wraps MEOS C function geo_intersects2d.
-func GeoIntersects2d(gs1 *Geom, gs2 *Geom) (_r0 bool, _err error) {
-	C.meos_errno_reset()
-	_cret := C.geo_intersects2d(gs1._inner, gs2._inner)
-	if _err = meosError(); _err != nil {
-		return
-	}
-	return bool(_cret), nil
-}
-
-// GeoIntersects2dCtx wraps MEOS C function geo_intersects2d_ctx.
-func GeoIntersects2dCtx(gs *Geom, ctx unsafe.Pointer) (_r0 bool, _err error) {
-	C.meos_errno_reset()
-	_cret := C.geo_intersects2d_ctx(gs._inner, unsafe.Pointer(ctx))
-	if _err = meosError(); _err != nil {
-		return
-	}
-	return bool(_cret), nil
 }
 
 // GeoCovers2d wraps MEOS C function geo_covers2d.
