@@ -219,12 +219,32 @@ func (x *TextSet) op_intersection_set_text(txt string) (*Set, error) {
 }
 
 // Intersection is the operator intersection of TextSet: it calls the MEOS function whose second operand has the type of other.
-func (x *TextSet) Intersection(other any) (*Set, error) {
+func (x *TextSet) Intersection(other any) (*Collection, error) {
 	switch v := other.(type) {
 	case *Set:
-		return x.op_intersection_set_set(v)
+		r, err := x.op_intersection_set_set(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case *Span:
+		r, err := x.op_intersection_set_span(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case *SpanSet:
+		r, err := x.op_intersection_set_spanset(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
 	case string:
-		return x.op_intersection_set_text(v)
+		r, err := x.op_intersection_set_text(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
 	}
 	return nil, fmt.Errorf("Intersection of TextSet takes no %T", other)
 }
@@ -261,12 +281,32 @@ func (x *TextSet) op_minus_set_text(txt string) (*Set, error) {
 }
 
 // Minus is the operator minus of TextSet: it calls the MEOS function whose second operand has the type of other.
-func (x *TextSet) Minus(other any) (*Set, error) {
+func (x *TextSet) Minus(other any) (*Collection, error) {
 	switch v := other.(type) {
 	case *Set:
-		return x.op_minus_set_set(v)
+		r, err := x.op_minus_set_set(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case *Span:
+		r, err := x.op_minus_set_span(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case *SpanSet:
+		r, err := x.op_minus_set_spanset(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
 	case string:
-		return x.op_minus_set_text(v)
+		r, err := x.op_minus_set_text(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
 	}
 	return nil, fmt.Errorf("Minus of TextSet takes no %T", other)
 }
@@ -345,12 +385,32 @@ func (x *TextSet) op_union_set_text(txt string) (*Set, error) {
 }
 
 // Union is the operator union of TextSet: it calls the MEOS function whose second operand has the type of other.
-func (x *TextSet) Union(other any) (*Set, error) {
+func (x *TextSet) Union(other any) (*Collection, error) {
 	switch v := other.(type) {
 	case *Set:
-		return x.op_union_set_set(v)
+		r, err := x.op_union_set_set(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case *Span:
+		r, err := x.op_union_set_span(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case *SpanSet:
+		r, err := x.op_union_set_spanset(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
 	case string:
-		return x.op_union_set_text(v)
+		r, err := x.op_union_set_text(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
 	}
 	return nil, fmt.Errorf("Union of TextSet takes no %T", other)
 }

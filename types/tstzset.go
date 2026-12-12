@@ -343,12 +343,32 @@ func (x *TsTzSet) op_intersection_set_timestamptz(t int64) (*Set, error) {
 }
 
 // Intersection is the operator intersection of TsTzSet: it calls the MEOS function whose second operand has the type of other.
-func (x *TsTzSet) Intersection(other any) (*Set, error) {
+func (x *TsTzSet) Intersection(other any) (*Collection, error) {
 	switch v := other.(type) {
 	case *Set:
-		return x.op_intersection_set_set(v)
+		r, err := x.op_intersection_set_set(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case *Span:
+		r, err := x.op_intersection_set_span(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case *SpanSet:
+		r, err := x.op_intersection_set_spanset(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
 	case int64:
-		return x.op_intersection_set_timestamptz(v)
+		r, err := x.op_intersection_set_timestamptz(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
 	}
 	return nil, fmt.Errorf("Intersection of TsTzSet takes no %T", other)
 }
@@ -364,12 +384,32 @@ func (x *TsTzSet) op_minus_set_timestamptz(t int64) (*Set, error) {
 }
 
 // Minus is the operator minus of TsTzSet: it calls the MEOS function whose second operand has the type of other.
-func (x *TsTzSet) Minus(other any) (*Set, error) {
+func (x *TsTzSet) Minus(other any) (*Collection, error) {
 	switch v := other.(type) {
 	case *Set:
-		return x.op_minus_set_set(v)
+		r, err := x.op_minus_set_set(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case *Span:
+		r, err := x.op_minus_set_span(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case *SpanSet:
+		r, err := x.op_minus_set_spanset(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
 	case int64:
-		return x.op_minus_set_timestamptz(v)
+		r, err := x.op_minus_set_timestamptz(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
 	}
 	return nil, fmt.Errorf("Minus of TsTzSet takes no %T", other)
 }
@@ -415,12 +455,32 @@ func (x *TsTzSet) op_union_set_timestamptz(t int64) (*Set, error) {
 }
 
 // Union is the operator union of TsTzSet: it calls the MEOS function whose second operand has the type of other.
-func (x *TsTzSet) Union(other any) (*Set, error) {
+func (x *TsTzSet) Union(other any) (*Collection, error) {
 	switch v := other.(type) {
 	case *Set:
-		return x.op_union_set_set(v)
+		r, err := x.op_union_set_set(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case *Span:
+		r, err := x.op_union_set_span(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case *SpanSet:
+		r, err := x.op_union_set_spanset(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
 	case int64:
-		return x.op_union_set_timestamptz(v)
+		r, err := x.op_union_set_timestamptz(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
 	}
 	return nil, fmt.Errorf("Union of TsTzSet takes no %T", other)
 }

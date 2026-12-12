@@ -246,12 +246,32 @@ func (x *H3IndexSet) op_intersection_set_h3index(cell H3Index) (*Set, error) {
 }
 
 // Intersection is the operator intersection of H3IndexSet: it calls the MEOS function whose second operand has the type of other.
-func (x *H3IndexSet) Intersection(other any) (*Set, error) {
+func (x *H3IndexSet) Intersection(other any) (*Collection, error) {
 	switch v := other.(type) {
 	case *Set:
-		return x.op_intersection_set_set(v)
+		r, err := x.op_intersection_set_set(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case *Span:
+		r, err := x.op_intersection_set_span(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case *SpanSet:
+		r, err := x.op_intersection_set_spanset(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
 	case H3Index:
-		return x.op_intersection_set_h3index(v)
+		r, err := x.op_intersection_set_h3index(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
 	}
 	return nil, fmt.Errorf("Intersection of H3IndexSet takes no %T", other)
 }
@@ -267,12 +287,32 @@ func (x *H3IndexSet) op_minus_set_h3index(cell H3Index) (*Set, error) {
 }
 
 // Minus is the operator minus of H3IndexSet: it calls the MEOS function whose second operand has the type of other.
-func (x *H3IndexSet) Minus(other any) (*Set, error) {
+func (x *H3IndexSet) Minus(other any) (*Collection, error) {
 	switch v := other.(type) {
 	case *Set:
-		return x.op_minus_set_set(v)
+		r, err := x.op_minus_set_set(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case *Span:
+		r, err := x.op_minus_set_span(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case *SpanSet:
+		r, err := x.op_minus_set_spanset(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
 	case H3Index:
-		return x.op_minus_set_h3index(v)
+		r, err := x.op_minus_set_h3index(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
 	}
 	return nil, fmt.Errorf("Minus of H3IndexSet takes no %T", other)
 }
@@ -288,12 +328,32 @@ func (x *H3IndexSet) op_union_set_h3index(cell H3Index) (*Set, error) {
 }
 
 // Union is the operator union of H3IndexSet: it calls the MEOS function whose second operand has the type of other.
-func (x *H3IndexSet) Union(other any) (*Set, error) {
+func (x *H3IndexSet) Union(other any) (*Collection, error) {
 	switch v := other.(type) {
 	case *Set:
-		return x.op_union_set_set(v)
+		r, err := x.op_union_set_set(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case *Span:
+		r, err := x.op_union_set_span(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case *SpanSet:
+		r, err := x.op_union_set_spanset(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
 	case H3Index:
-		return x.op_union_set_h3index(v)
+		r, err := x.op_union_set_h3index(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
 	}
 	return nil, fmt.Errorf("Union of H3IndexSet takes no %T", other)
 }

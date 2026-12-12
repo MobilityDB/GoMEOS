@@ -330,12 +330,32 @@ func (x *DateSpan) op_intersection_span_date(d int32) (*Span, error) {
 }
 
 // Intersection is the operator intersection of DateSpan: it calls the MEOS function whose second operand has the type of other.
-func (x *DateSpan) Intersection(other any) (*Span, error) {
+func (x *DateSpan) Intersection(other any) (*Collection, error) {
 	switch v := other.(type) {
+	case *Set:
+		r, err := x.op_intersection_span_set(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
 	case *Span:
-		return x.op_intersection_span_span(v)
+		r, err := x.op_intersection_span_span(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case *SpanSet:
+		r, err := x.op_intersection_span_spanset(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
 	case int32:
-		return x.op_intersection_span_date(v)
+		r, err := x.op_intersection_span_date(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
 	}
 	return nil, fmt.Errorf("Intersection of DateSpan takes no %T", other)
 }

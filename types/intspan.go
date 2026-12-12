@@ -308,12 +308,32 @@ func (x *IntSpan) op_intersection_span_int(i int) (*Span, error) {
 }
 
 // Intersection is the operator intersection of IntSpan: it calls the MEOS function whose second operand has the type of other.
-func (x *IntSpan) Intersection(other any) (*Span, error) {
+func (x *IntSpan) Intersection(other any) (*Collection, error) {
 	switch v := other.(type) {
+	case *Set:
+		r, err := x.op_intersection_span_set(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
 	case *Span:
-		return x.op_intersection_span_span(v)
+		r, err := x.op_intersection_span_span(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case *SpanSet:
+		r, err := x.op_intersection_span_spanset(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
 	case int:
-		return x.op_intersection_span_int(v)
+		r, err := x.op_intersection_span_int(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
 	}
 	return nil, fmt.Errorf("Intersection of IntSpan takes no %T", other)
 }
