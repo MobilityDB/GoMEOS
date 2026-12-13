@@ -12,7 +12,7 @@ import (
 	"github.com/MobilityDB/GoMEOS/functions"
 )
 
-// TAlpha is non-numeric, non-spatial temporal types (step/discrete interpolation only). A real MEOS grouping (talpha_type) with no user-facing class name in PyMEOS — see corrections.
+// TAlpha is non-numeric, non-spatial temporal types (step/discrete interpolation only). A real MEOS grouping (talpha_type) with no user-facing class name in MEOS — see corrections.
 
 type TAlpha struct {
 	Temporal
