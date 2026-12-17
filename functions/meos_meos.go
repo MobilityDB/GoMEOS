@@ -11207,10 +11207,10 @@ func TintValueN(temp *Temporal, n int) (_r0 bool, _r1 int, _err error) {
 }
 
 // TbigintValueN wraps MEOS C function tbigint_value_n.
-func TbigintValueN(temp *Temporal, n int64) (_r0 bool, _r1 int64, _err error) {
+func TbigintValueN(temp *Temporal, n int) (_r0 bool, _r1 int64, _err error) {
 	var _out_result C.int64_t
 	C.meos_errno_reset()
-	_cret := C.tbigint_value_n(temp._inner, C.int64_t(n), &_out_result)
+	_cret := C.tbigint_value_n(temp._inner, C.int(n), &_out_result)
 	if _err = meosError(); _err != nil {
 		return
 	}

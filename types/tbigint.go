@@ -141,7 +141,7 @@ func (x *TBigInt) ValueAtTimestamptz(t int64, strict bool) (int64, bool, error) 
 }
 
 // ValueN is MEOS tbigint_value_n.
-func (x *TBigInt) ValueN(n int64) (int64, bool, error) {
+func (x *TBigInt) ValueN(n int) (int64, bool, error) {
 	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TbigintValueN(functions.TemporalFromPointer(x.Pointer()), n)
 	if _err != nil {
