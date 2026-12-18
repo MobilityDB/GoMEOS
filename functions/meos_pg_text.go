@@ -216,8 +216,12 @@ func TextCat(txt1 string, txt2 string) (_r0 string, _err error) {
 
 // TextConcat wraps MEOS C function text_concat.
 func TextConcat(textarr unsafe.Pointer, count int) (_r0 string, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "TextConcat(count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.text_concat((**C.text)(unsafe.Pointer(textarr)), C.int(count))
+	_cret := C.text_concat((**C.text)(unsafe.Pointer(textarr)), C.int(_n_count))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -226,10 +230,14 @@ func TextConcat(textarr unsafe.Pointer, count int) (_r0 string, _err error) {
 
 // TextConcatWs wraps MEOS C function text_concat_ws.
 func TextConcatWs(textarr unsafe.Pointer, count int, sep string) (_r0 string, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "TextConcatWs(count)"); _err != nil {
+		return
+	}
 	_c_sep := C.cstring_to_text(C.CString(sep))
 	defer C.free(unsafe.Pointer(_c_sep))
 	C.meos_errno_reset()
-	_cret := C.text_concat_ws((**C.text)(unsafe.Pointer(textarr)), C.int(count), _c_sep)
+	_cret := C.text_concat_ws((**C.text)(unsafe.Pointer(textarr)), C.int(_n_count), _c_sep)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -334,8 +342,12 @@ func TextLe(txt1 string, txt2 string) (_r0 bool, _err error) {
 func TextLeft(txt string, n int) (_r0 string, _err error) {
 	_c_txt := C.cstring_to_text(C.CString(txt))
 	defer C.free(unsafe.Pointer(_c_txt))
+	var _n_n int32
+	if _n_n, _err = Int32Of(n, "TextLeft(n)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.text_left(_c_txt, C.int(n))
+	_cret := C.text_left(_c_txt, C.int(_n_n))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -400,8 +412,16 @@ func TextOverlay(txt1 string, txt2 string, from int, count int) (_r0 string, _er
 	defer C.free(unsafe.Pointer(_c_txt1))
 	_c_txt2 := C.cstring_to_text(C.CString(txt2))
 	defer C.free(unsafe.Pointer(_c_txt2))
+	var _n_from int32
+	if _n_from, _err = Int32Of(from, "TextOverlay(from)"); _err != nil {
+		return
+	}
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "TextOverlay(count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.text_overlay(_c_txt1, _c_txt2, C.int(from), C.int(count))
+	_cret := C.text_overlay(_c_txt1, _c_txt2, C.int(_n_from), C.int(_n_count))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -414,8 +434,12 @@ func TextOverlayNoLen(txt1 string, txt2 string, from int) (_r0 string, _err erro
 	defer C.free(unsafe.Pointer(_c_txt1))
 	_c_txt2 := C.cstring_to_text(C.CString(txt2))
 	defer C.free(unsafe.Pointer(_c_txt2))
+	var _n_from int32
+	if _n_from, _err = Int32Of(from, "TextOverlayNoLen(from)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.text_overlay_no_len(_c_txt1, _c_txt2, C.int(from))
+	_cret := C.text_overlay_no_len(_c_txt1, _c_txt2, C.int(_n_from))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -524,8 +548,12 @@ func TextReverse(txt string) (_r0 string, _err error) {
 func TextRight(txt string, n int) (_r0 string, _err error) {
 	_c_txt := C.cstring_to_text(C.CString(txt))
 	defer C.free(unsafe.Pointer(_c_txt))
+	var _n_n int32
+	if _n_n, _err = Int32Of(n, "TextRight(n)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.text_right(_c_txt, C.int(n))
+	_cret := C.text_right(_c_txt, C.int(_n_n))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -552,8 +580,12 @@ func TextSplitPart(txt string, sep string, fldnum int) (_r0 string, _err error) 
 	defer C.free(unsafe.Pointer(_c_txt))
 	_c_sep := C.cstring_to_text(C.CString(sep))
 	defer C.free(unsafe.Pointer(_c_sep))
+	var _n_fldnum int32
+	if _n_fldnum, _err = Int32Of(fldnum, "TextSplitPart(fldnum)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.text_split_part(_c_txt, _c_sep, C.int(fldnum))
+	_cret := C.text_split_part(_c_txt, _c_sep, C.int(_n_fldnum))
 	if _err = meosError(); _err != nil {
 		return
 	}

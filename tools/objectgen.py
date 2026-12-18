@@ -102,6 +102,14 @@ def zero(go_type: str) -> str:
     return "0"
 
 
+def c_type(slot: dict | None) -> str:
+    """The C type of a catalog slot, its `canonical`: the type spelled as C
+    standard names (`uint8_t *`, `int32_t`), which every binding keys on. The
+    `cType` / `c` field states the header's spelling (`uint8 *`, `int32`), which
+    no reading here depends on."""
+    return (slot or {}).get("canonical") or ""
+
+
 # The suffix a concrete class takes for each template subtype, as MEOS.NET's
 # tools/objectgen.py names them.
 SUBTYPE_SUFFIX = {"TInstant": "Inst", "TSequence": "Seq", "TSequenceSet": "SeqSet"}
@@ -428,9 +436,8 @@ class Generator:
         params = list(sig.params)
         # The catalog C type of each slot, by the Go name the flat layer gives it,
         # which #class_of_pointer reads for a slot the flat layer leaves bare
-        c_of = {codegen._go_param_name(p["name"]): p.get("canonical") or p.get("cType")
-                for p in f.get("params", [])}
-        ret_c = (f.get("returnType") or {}).get("canonical") or (f.get("returnType") or {}).get("c")
+        c_of = {codegen._go_param_name(p["name"]): c_type(p) for p in f.get("params", [])}
+        ret_c = c_type(f.get("returnType"))
         recv, recv_at = None, 0
         at = 1 if receiver == "right" else 0
         if len(params) > at and (self.class_of_handle(params[at][1]) in family
@@ -444,17 +451,16 @@ class Generator:
         # length of the buffer the call answers, so it leaves the signature and
         # the buffer comes back as a []byte (functions.TakeBytes); a `uint8_t`
         # array the shape lists in `inputArrays` is taken as a []byte, the
-        # parameter its length comes from filled with len(). Each test reads the
-        # canonical C type, since a header may spell uint8_t as uint8.
+        # parameter its length comes from filled with len().
         shape = f.get("shape") or {}
         length_out = next(
             (codegen._go_param_name(p["name"]) for p in f.get("params", [])
              if p["name"] in (shape.get("outParams") or [])
-             and p["cType"].replace(" ", "") == "size_t*"), None)
+             and c_type(p).replace(" ", "") == "size_t*"), None)
         byte_inputs = {
             codegen._go_param_name(a["param"]): codegen._go_param_name(a["lengthFrom"]["name"])
             for a in shape.get("inputArrays") or []
-            if (a.get("element") or {}).get("canonical") == "uint8_t"
+            if c_type(a.get("element")) == "uint8_t"
             and (a.get("lengthFrom") or {}).get("kind") == "param"}
         # An array of values of a class the shape lists in `inputArrays` is taken as
         # a slice of the class, as a byte array is taken as a []byte: the pointer of
@@ -462,7 +468,7 @@ class Generator:
         # receives, and the parameter its length comes from is filled with len()
         class_inputs = {}
         for a in shape.get("inputArrays") or []:
-            element = (a.get("element") or {}).get("canonical") or ""
+            element = c_type(a.get("element"))
             held = self.class_of_pointer("unsafe.Pointer", element)
             if held and (a.get("lengthFrom") or {}).get("kind") == "param":
                 class_inputs[codegen._go_param_name(a["param"])] = (
@@ -506,6 +512,9 @@ class Generator:
         # The enumerations taken as their text (#enum_text_of): each is read
         # through its from-string function at the top of the body.
         enum_reads: list[tuple[str, str, str]] = []
+        # The lengths read as a 32-bit integer: the local, the length, and the
+        # checked reader (functions.Int32Of, functions.Uint32Of).
+        narrowed: list[tuple[str, str, str]] = []
         for pname, ptype in params:
             if pname == length_out:
                 prelude.append("\tvar _size uint64")
@@ -535,7 +544,17 @@ class Generator:
                 args.append(local)
                 continue
             if pname in length_of:
-                args.append(f"{self.qualify(ptype)}(len({ident(length_of[pname])}))")
+                # A length crossing as a 32-bit Go integer is read through
+                # functions.Int32Of or functions.Uint32Of, as a dispatching operator
+                # reads its operand (#operator_methods), so a slice longer than the
+                # integer counts fails
+                if ptype in ("int", "int32", "uint32"):
+                    local = f"_n_{pname}"
+                    narrowed.append((local, f"len({ident(length_of[pname])})",
+                                     "Uint32Of" if ptype == "uint32" else "Int32Of"))
+                    args.append(f"int({local})" if ptype == "int" else local)
+                else:
+                    args.append(f"{self.qualify(ptype)}(len({ident(length_of[pname])}))")
                 continue
             reader = self.enum_text_of(c_of.get(pname))
             if reader:
@@ -589,12 +608,12 @@ class Generator:
         # wrapper returns (found, value, error) and the method answers (value, ok,
         # error) -- absence is an optional result, never an error.
         folded = (len(sig.returns) == 2 and sig.returns[0] == "bool"
-                  and f["returnType"]["c"].replace("const ", "").strip() == "bool")
+                  and c_type(f["returnType"]).replace("const ", "").strip() == "bool")
 
         rets, body = [], list(prelude)
         call = f"functions.{sig.go_name}({', '.join(args)})"
         answers_bytes = (length_out is not None and sig.returns == ["unsafe.Pointer"]
-                         and f["returnType"]["canonical"].replace("const ", "").replace(" ", "")
+                         and c_type(f["returnType"]).replace("const ", "").replace(" ", "")
                          == "uint8_t*")
 
         # The Go value of each argument: the receiver is x.
@@ -702,6 +721,10 @@ class Generator:
             f"\t{local}, _err := functions.{reader}({name})\n"
             f"\tif _err != nil {{\n\t\t{failed}\n\t}}"
             for local, reader, name in enum_reads]
+        body[len(prelude):len(prelude)] = [
+            f"\t{local}, _err := functions.{reader}({length}, \"{length} of {name}\")\n"
+            f"\tif _err != nil {{\n\t\t{failed}\n\t}}"
+            for local, length, reader in narrowed]
         head = (f"func ({self.receiver(cls)}) {name}({', '.join(decl)}) {result} {{"
                 if recv is not None else
                 f"func {name}({', '.join(decl)}) {result} {{")
@@ -784,7 +807,7 @@ class Generator:
             for f in self.m.functions.values():
                 if f.get("ownership") != "caller" or (f.get("shape") or {}).get("arrayReturn"):
                     continue
-                c = " ".join(f["returnType"]["canonical"].replace("const ", "")
+                c = " ".join(c_type(f["returnType"]).replace("const ", "")
                              .replace("struct ", "").split())
                 if not c.endswith(" *") or c.count("*") != 1:
                     continue
@@ -1135,7 +1158,8 @@ class Generator:
                            f"{em.result} {{\n\treturn {call}\n}}\n")
                 if len(em.decl) == 1:
                     cases_of_cls[name] = (em.result,
-                                          {em.decl[0].split(" ", 1)[1]: (helper, em.result)})
+                                          {em.decl[0].split(" ", 1)[1]:
+                                           (helper, em.result, self.int_operand(em))})
                 continue
             if any(len(em.decl) != 1 for _, em in built):
                 self.deferred[cls].append(f"{oo}: its overloads take other than one argument")
@@ -1153,7 +1177,6 @@ class Generator:
                     f"of no common class")
                 continue
             cases = dict(base[1]) if base else {}
-            numbers = set()
             own_types = [em.decl[0].split(" ", 1)[1] for _, em in built]
             if len(set(own_types)) != len(own_types):
                 self.deferred[cls].append(f"{oo}: two overloads take the same Go type")
@@ -1164,11 +1187,7 @@ class Generator:
                     helpers.add(helper)
                     out.append(code.replace(f"// {em.name} is MEOS", f"// {helper} is MEOS", 1)
                                    .replace(f") {em.name}(", f") {helper}(", 1))
-                cases[gotype] = (helper, em.result)
-                if any(codegen._go_param_name(p["name"]) == em.args[0]
-                       and p.get("canonical") in ("int32_t", "int64_t")
-                       for p in self.m.functions[em.function]["params"]):
-                    numbers.add(gotype)
+                cases[gotype] = (helper, em.result, self.int_operand(em))
             rets = ([r.strip() for r in result.strip("()").split(",")][:-1]
                     if result.startswith("(") else [])
             fail = ", ".join([zero(r) for r in rets] + [
@@ -1177,34 +1196,33 @@ class Generator:
                      f"whose second operand has the type of other.",
                      f"func ({self.receiver(cls)}) {name}(other any) {result} {{",
                      "\tswitch v := other.(type) {"]
-            # arm is the body of a case of the switch, its result read back as
-            # #common_result states it; the int case below shares it. MEOS.js and
-            # PyMEOS take one number type, so no binding has a sibling of the int case.
-            def arm(helper, answered, arg):
-                if answered == result:
-                    return f"\t\treturn x.{helper}({arg})"
-                if result.endswith(", bool, error)"):
-                    return (f"\t\tr, err := x.{helper}({arg})\n"
-                            f"\t\treturn r, err == nil, err")
-                common = result[2:].split(",", 1)[0]
-                return (f"\t\tr, err := x.{helper}({arg})\n"
-                        f"\t\tif err != nil || r == nil {{\n\t\t\treturn nil, err\n\t\t}}\n"
-                        f"\t\treturn Cast[{common}](r), nil")
-            for gotype in sorted(cases):
-                helper, answered = cases[gotype]
-                lines.append(f"\tcase {gotype}:\n" + arm(helper, answered, "v"))
-            # A Go integer constant is an int, so an operator whose one integer operand
-            # is a number, of canonical C type int32_t or int64_t, also takes an int,
-            # converted to that width and refused when it does not fit, as a float
-            # constant reaches a float64. A TimestampTz or a DateADT is no number.
-            sized = [t for t in cases if t in numbers]
-            if len(sized) == 1 and "int" not in cases:
-                helper, answered = cases[sized[0]]
-                range_fail = ", ".join([zero(r) for r in rets] + [
-                    f'fmt.Errorf("{name} of {cls}: %d is out of the range of {sized[0]}", v)'])
-                lines.append(f"\tcase int:\n\t\tif int({sized[0]}(v)) != v {{\n"
-                             f"\t\t\treturn {range_fail}\n\t\t}}\n"
-                             + arm(helper, answered, f"{sized[0]}(v)"))
+            # A Go int reaches a 32-bit C operand (#int_operand) through
+            # functions.Int32Of, which refuses a value out of the int32 range with an
+            # error naming the operator and the value, never a wrapped one: the case
+            # int of an `int` operand, and a case int beside the case int32 of an
+            # `int32_t` operand, the type an untyped constant takes in an `any`
+            # (Contains(2)). A case int beside the case int64 of an `int64_t`
+            # operand passes the int as an int64, which holds every Go int.
+            arms = {}
+            for gotype, (helper, answered, narrow) in cases.items():
+                if narrow is None:
+                    arms[gotype] = self.dispatch_arm(gotype, "v", helper, answered, result)
+                    continue
+                if gotype in ("int32", "int64"):
+                    arms[gotype] = self.dispatch_arm(gotype, "v", helper, answered, result)
+                    if "int" in cases:
+                        continue
+                if gotype == "int64":
+                    arms["int"] = self.dispatch_arm("int", narrow.format("v"), helper,
+                                                    answered, result)
+                    continue
+                arms["int"] = (
+                    f"\tcase int:\n\t\tw, err := functions.Int32Of(v, \"{name} of {cls}\")\n"
+                    f"\t\tif err != nil {{\n\t\t\treturn "
+                    f"{', '.join([zero(r) for r in rets] + ['err'])}\n\t\t}}\n"
+                    + self.dispatch_arm(gotype, narrow.format("w"), helper, answered, result)
+                    .split("\n", 1)[1])
+            lines += [arms[gotype] for gotype in sorted(arms)]
             lines += ["\t}", f"\treturn {fail}", "}\n"]
             out.append("\n".join(lines))
             cases_of_cls[name] = (result, cases)
@@ -1212,6 +1230,42 @@ class Generator:
         self.method_names[cls] = (taken | set(self._METHOD_NAME.findall("\n".join(out)))
                                   ) - set(cases_of_cls) - set(inherited)
         return out
+
+    def int_operand(self, em: Emitted) -> str | None:
+        """How the one operand of the operator #method_for emitted as `em` is
+        passed an int32 when it is a 32-bit C integer the catalog states by its
+        canonical (`int` or `int32_t`), as a template over the int32: `int({})`
+        for one crossing as a Go int, `{}` for one crossing as a Go int32. An
+        int64_t operand crossing as a Go int64 holds every Go int, so its
+        template is over the int itself, `int64({})`. None for any other operand,
+        a name the catalog keeps for an int32_t or an int64_t width (DateADT,
+        TimestampTz) among them."""
+        name, gotype = em.decl[0].split(" ", 1)
+        if gotype not in ("int", "int32", "int64"):
+            return None
+        f = self.m.functions.get(em.function) or {}
+        c_of = {ident(codegen._go_param_name(p["name"])): c_type(p)
+                for p in f.get("params", [])}
+        c = c_of.get(name, "").replace("const ", "").strip()
+        if gotype == "int64":
+            return "int64({})" if c == "int64_t" else None
+        if c not in ("int", "int32_t"):
+            return None
+        return "{}" if gotype == "int32" else "int({})"
+
+    @staticmethod
+    def dispatch_arm(gotype: str, var: str, helper: str, answered: str, result: str) -> str:
+        """The case of a dispatching operator calling `helper` on `var`, its answer
+        stated as the operator's `result`."""
+        if answered == result:
+            return f"\tcase {gotype}:\n\t\treturn x.{helper}({var})"
+        if result.endswith(", bool, error)"):
+            return (f"\tcase {gotype}:\n\t\tr, err := x.{helper}({var})\n"
+                    f"\t\treturn r, err == nil, err")
+        common = result[2:].split(",", 1)[0]
+        return (f"\tcase {gotype}:\n\t\tr, err := x.{helper}({var})\n"
+                f"\t\tif err != nil || r == nil {{\n\t\t\treturn nil, err\n\t\t}}\n"
+                f"\t\treturn Cast[{common}](r), nil")
 
     def common_result(self, results: set) -> str | None:
         """The result of an operator whose overloads answer `results`, as
@@ -1251,8 +1305,7 @@ class Generator:
         for name, node in self.m.om["lattice"].items():
             if node.get("kind") == "leaf" and sql in (node.get("prefixes") or []):
                 return name
-        item = (value.get("canonical") or value["cType"])
-        item = item.replace("const ", "").replace("struct ", "").strip()
+        item = c_type(value).replace("const ", "").replace("struct ", "").strip()
         return self.m.class_for_ctype(item[:-1].strip()) if item.endswith("*") else None
 
     def aggregate_methods(self, cls: str) -> list[str]:
@@ -1304,8 +1357,7 @@ class Generator:
                     f"{name}: aggregate state not threadable, {transition} / {final}")
                 continue
             f, ff = self.m.functions[transition], self.m.functions.get(final) or {}
-            c_of = {codegen._go_param_name(p["name"]): p.get("canonical") or p.get("cType")
-                    for p in f.get("params", [])}
+            c_of = {codegen._go_param_name(p["name"]): c_type(p) for p in f.get("params", [])}
             item = self.map_param(tsig.params[1][1], "_v", c_of.get(tsig.params[1][0]))
             decl, args, ok = [], ["_state", item[1] if item else ""], item is not None
             enum_reads: list[tuple[str, str, str]] = []
@@ -1323,8 +1375,7 @@ class Generator:
                     break
                 decl.append(f"{ident(pname)} {mapped[0]}")
                 args.append(mapped[1])
-            ret_c = (ff.get("returnType") or {}).get("canonical") or \
-                (ff.get("returnType") or {}).get("c")
+            ret_c = c_type(ff.get("returnType"))
             ret = self.map_return(fsig.returns[0], "_r0", ret_c) if ok else None
             if not ok or ret is None:
                 self.deferred[cls].append(
@@ -1407,7 +1458,7 @@ class Generator:
         subtype = self.m.subtype_of.get(cls)
         for entry in (self.m.om["classes"].get(subtype) or {}).get("methods", []) if subtype else []:
             f = self.m.functions.get(entry["function"]) or {}
-            first = ((f.get("params") or [{}])[0].get("canonical") or "").replace("const ", "")
+            first = c_type((f.get("params") or [{}])[0]).replace("const ", "")
             if (entry.get("ooExclude") or self.plumbing(entry)
                     or self.takes_an_array(f) or first.strip() != f"{subtype} *"):
                 continue

@@ -58,17 +58,42 @@ import (
 	"unsafe"
 )
 
+// Int32Of answers v as an int32, for a 32-bit C integer (int, int32_t) a Go int
+// is passed to, or an error naming op and v when v is out of the int32 range:
+// a value is refused, never wrapped.
+func Int32Of(v int, op string) (int32, error) {
+	return narrowed[int32](v, op, "an int32")
+}
+
+// Uint32Of answers v as a uint32, for an unsigned 32-bit C integer (uint32_t) a
+// Go int is passed to, as #Int32Of answers an int32.
+func Uint32Of(v int, op string) (uint32, error) {
+	return narrowed[uint32](v, op, "a uint32")
+}
+
+// narrowed answers v as the narrower integer T when T holds it, which converting
+// back to an int tells, and otherwise an error naming op, the type and v.
+func narrowed[T int32 | uint32](v int, op, what string) (T, error) {
+	if int(T(v)) != v {
+		return 0, fmt.Errorf("%s takes %s, not %d", op, what, v)
+	}
+	return T(v), nil
+}
+
 // TakeBytes copies the n bytes a MEOS writer answered at p into Go memory and
 // frees MEOS's buffer, as every wrapper answering a char * frees it once
 // C.GoString has copied it (#_free_returned_string): the byte buffer of a WKB
 // writer, whose length MEOS states through its size_t * out-parameter, becomes
-// a []byte the caller owns. A nil buffer answers nil.
+// a []byte the caller owns. The n bytes are copied whole, for a length past the
+// int range C.GoBytes takes as well. A nil buffer answers nil.
 func TakeBytes(p unsafe.Pointer, n uint64) []byte {
 	if p == nil {
 		return nil
 	}
 	defer C.free(p)
-	return C.GoBytes(p, C.int(n))
+	out := make([]byte, n)
+	copy(out, unsafe.Slice((*byte)(p), n))
+	return out
 }
 
 // Free releases a value MEOS allocated with the C allocator's free, the call
@@ -87,7 +112,7 @@ func takeString(p *C.char, size C.size_t) string {
 	if p == nil {
 		return ""
 	}
-	return C.GoStringN(p, C.int(size-1))
+	return string(unsafe.Slice((*byte)(unsafe.Pointer(p)), size-1))
 }
 
 // MeosError reports that the MEOS call behind a wrapper failed, carrying the

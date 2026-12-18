@@ -136,9 +136,13 @@ func TrgeometryFromMFJSON(mfjson string) (_r0 *Temporal, _err error) {
 
 // TrgeometryOut wraps MEOS C function trgeometry_out.
 func TrgeometryOut(temp *Temporal, maxdd int) (_r0 string, _err error) {
+	var _n_maxdd int32
+	if _n_maxdd, _err = Int32Of(maxdd, "TrgeometryOut(maxdd)"); _err != nil {
+		return
+	}
 	var _size C.size_t
 	C.meos_errno_reset()
-	_cret := C.trgeometry_out(temp._inner, C.int(maxdd), &_size)
+	_cret := C.trgeometry_out(temp._inner, C.int(_n_maxdd), &_size)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -148,9 +152,13 @@ func TrgeometryOut(temp *Temporal, maxdd int) (_r0 string, _err error) {
 
 // TrgeometryAsText wraps MEOS C function trgeometry_as_text.
 func TrgeometryAsText(temp *Temporal, maxdd int) (_r0 string, _err error) {
+	var _n_maxdd int32
+	if _n_maxdd, _err = Int32Of(maxdd, "TrgeometryAsText(maxdd)"); _err != nil {
+		return
+	}
 	var _size C.size_t
 	C.meos_errno_reset()
-	_cret := C.trgeometry_as_text(temp._inner, C.int(maxdd), &_size)
+	_cret := C.trgeometry_as_text(temp._inner, C.int(_n_maxdd), &_size)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -160,9 +168,13 @@ func TrgeometryAsText(temp *Temporal, maxdd int) (_r0 string, _err error) {
 
 // TrgeometryAsEWKT wraps MEOS C function trgeometry_as_ewkt.
 func TrgeometryAsEWKT(temp *Temporal, maxdd int) (_r0 string, _err error) {
+	var _n_maxdd int32
+	if _n_maxdd, _err = Int32Of(maxdd, "TrgeometryAsEWKT(maxdd)"); _err != nil {
+		return
+	}
 	var _size C.size_t
 	C.meos_errno_reset()
-	_cret := C.trgeometry_as_ewkt(temp._inner, C.int(maxdd), &_size)
+	_cret := C.trgeometry_as_ewkt(temp._inner, C.int(_n_maxdd), &_size)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -182,8 +194,12 @@ func TrgeometryinstMake(geom *Geom, pose *Pose, t int64) (_r0 *TInstant, _err er
 
 // TrgeometryseqMake wraps MEOS C function trgeometryseq_make.
 func TrgeometryseqMake(geom *Geom, instants unsafe.Pointer, count int, lower_inc bool, upper_inc bool, interp Interpolation, normalize bool) (_r0 *TSequence, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "TrgeometryseqMake(count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.trgeometryseq_make(geom._inner, (**C.TInstant)(unsafe.Pointer(instants)), C.int(count), C.bool(lower_inc), C.bool(upper_inc), C.interpType(interp), C.bool(normalize))
+	_cret := C.trgeometryseq_make(geom._inner, (**C.TInstant)(unsafe.Pointer(instants)), C.int(_n_count), C.bool(lower_inc), C.bool(upper_inc), C.interpType(interp), C.bool(normalize))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -192,8 +208,12 @@ func TrgeometryseqMake(geom *Geom, instants unsafe.Pointer, count int, lower_inc
 
 // TrgeometryseqsetMake wraps MEOS C function trgeometryseqset_make.
 func TrgeometryseqsetMake(geom *Geom, sequences unsafe.Pointer, count int, normalize bool) (_r0 *TSequenceSet, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "TrgeometryseqsetMake(count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.trgeometryseqset_make(geom._inner, (**C.TSequence)(unsafe.Pointer(sequences)), C.int(count), C.bool(normalize))
+	_cret := C.trgeometryseqset_make(geom._inner, (**C.TSequence)(unsafe.Pointer(sequences)), C.int(_n_count), C.bool(normalize))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -202,8 +222,12 @@ func TrgeometryseqsetMake(geom *Geom, sequences unsafe.Pointer, count int, norma
 
 // TrgeometryseqsetMakeGaps wraps MEOS C function trgeometryseqset_make_gaps.
 func TrgeometryseqsetMakeGaps(geom *Geom, instants unsafe.Pointer, count int, interp Interpolation, maxt *Interval, maxdist float64) (_r0 *TSequenceSet, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "TrgeometryseqsetMakeGaps(count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.trgeometryseqset_make_gaps(geom._inner, (**C.TInstant)(unsafe.Pointer(instants)), C.int(count), C.interpType(interp), maxt.Inner(), C.double(maxdist))
+	_cret := C.trgeometryseqset_make_gaps(geom._inner, (**C.TInstant)(unsafe.Pointer(instants)), C.int(_n_count), C.interpType(interp), maxt.Inner(), C.double(maxdist))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -382,9 +406,13 @@ func TrgeometryUnnest(temp *Temporal, values unsafe.Pointer, count unsafe.Pointe
 
 // TrgeometryValueN wraps MEOS C function trgeometry_value_n.
 func TrgeometryValueN(temp *Temporal, n int) (_r0 bool, _r1 *Geom, _err error) {
+	var _n_n int32
+	if _n_n, _err = Int32Of(n, "TrgeometryValueN(n)"); _err != nil {
+		return
+	}
 	var _out_result *C.GSERIALIZED
 	C.meos_errno_reset()
-	_cret := C.trgeometry_value_n(temp._inner, C.int(n), &_out_result)
+	_cret := C.trgeometry_value_n(temp._inner, C.int(_n_n), &_out_result)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -484,8 +512,12 @@ func TrgeometryStboxes(temp *Temporal, count unsafe.Pointer) (_r0 *STBox, _err e
 
 // TrgeometrySplitNStboxes wraps MEOS C function trgeometry_split_n_stboxes.
 func TrgeometrySplitNStboxes(temp *Temporal, box_count int, count unsafe.Pointer) (_r0 *STBox, _err error) {
+	var _n_box_count int32
+	if _n_box_count, _err = Int32Of(box_count, "TrgeometrySplitNStboxes(box_count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.trgeometry_split_n_stboxes(temp._inner, C.int(box_count), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.trgeometry_split_n_stboxes(temp._inner, C.int(_n_box_count), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -494,8 +526,12 @@ func TrgeometrySplitNStboxes(temp *Temporal, box_count int, count unsafe.Pointer
 
 // TrgeometryMergeEachNStboxes wraps MEOS C function trgeometry_merge_each_n_stboxes.
 func TrgeometryMergeEachNStboxes(temp *Temporal, elem_count int, count unsafe.Pointer) (_r0 *STBox, _err error) {
+	var _n_elem_count int32
+	if _n_elem_count, _err = Int32Of(elem_count, "TrgeometryMergeEachNStboxes(elem_count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.trgeometry_merge_each_n_stboxes(temp._inner, C.int(elem_count), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.trgeometry_merge_each_n_stboxes(temp._inner, C.int(_n_elem_count), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -504,8 +540,12 @@ func TrgeometryMergeEachNStboxes(temp *Temporal, elem_count int, count unsafe.Po
 
 // TrgeometryMergeNStboxes wraps MEOS C function trgeometry_merge_n_stboxes.
 func TrgeometryMergeNStboxes(temp *Temporal, box_count int, count unsafe.Pointer) (_r0 *STBox, _err error) {
+	var _n_box_count int32
+	if _n_box_count, _err = Int32Of(box_count, "TrgeometryMergeNStboxes(box_count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.trgeometry_merge_n_stboxes(temp._inner, C.int(box_count), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.trgeometry_merge_n_stboxes(temp._inner, C.int(_n_box_count), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -524,8 +564,12 @@ func TrgeometryMergeQueryStboxes(temp *Temporal, query *STBox, count unsafe.Poin
 
 // TrgeometrySplitEachNStboxes wraps MEOS C function trgeometry_split_each_n_stboxes.
 func TrgeometrySplitEachNStboxes(temp *Temporal, elem_count int, count unsafe.Pointer) (_r0 *STBox, _err error) {
+	var _n_elem_count int32
+	if _n_elem_count, _err = Int32Of(elem_count, "TrgeometrySplitEachNStboxes(elem_count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.trgeometry_split_each_n_stboxes(temp._inner, C.int(elem_count), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.trgeometry_split_each_n_stboxes(temp._inner, C.int(_n_elem_count), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}

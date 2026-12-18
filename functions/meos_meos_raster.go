@@ -268,8 +268,12 @@ func RaquetReadBytes(data unsafe.Pointer, size uint, quadbin Quadbin) (_r0 unsaf
 func RaquetFromRow(block Quadbin, data unsafe.Pointer, size uint, metadata string, band int) (_r0 unsafe.Pointer, _err error) {
 	_c_metadata := C.CString(metadata)
 	defer C.free(unsafe.Pointer(_c_metadata))
+	var _n_band int32
+	if _n_band, _err = Int32Of(band, "RaquetFromRow(band)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.raquet_from_row(C.Quadbin(block), (*C.uint8_t)(unsafe.Pointer(data)), C.size_t(size), _c_metadata, C.int(band))
+	_cret := C.raquet_from_row(C.Quadbin(block), (*C.uint8_t)(unsafe.Pointer(data)), C.size_t(size), _c_metadata, C.int(_n_band))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -405,8 +409,12 @@ func RasterAsCoveragejson(rast unsafe.Pointer) (_r0 string, _err error) {
 func RasterAsGdal(rast unsafe.Pointer, format string, options unsafe.Pointer, count int, srid int32, size_out unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	_c_format := C.CString(format)
 	defer C.free(unsafe.Pointer(_c_format))
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "RasterAsGdal(count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.raster_as_gdal((*C.struct_Raster)(unsafe.Pointer(rast)), _c_format, (**C.text)(unsafe.Pointer(options)), C.int(count), C.int32_t(srid), (*C.size_t)(unsafe.Pointer(size_out)))
+	_cret := C.raster_as_gdal((*C.struct_Raster)(unsafe.Pointer(rast)), _c_format, (**C.text)(unsafe.Pointer(options)), C.int(_n_count), C.int32_t(srid), (*C.size_t)(unsafe.Pointer(size_out)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -415,8 +423,12 @@ func RasterAsGdal(rast unsafe.Pointer, format string, options unsafe.Pointer, co
 
 // RasterAsTiff wraps MEOS C function raster_as_tiff.
 func RasterAsTiff(rast unsafe.Pointer, options unsafe.Pointer, count int, srid int32, size_out unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "RasterAsTiff(count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.raster_as_tiff((*C.struct_Raster)(unsafe.Pointer(rast)), (**C.text)(unsafe.Pointer(options)), C.int(count), C.int32_t(srid), (*C.size_t)(unsafe.Pointer(size_out)))
+	_cret := C.raster_as_tiff((*C.struct_Raster)(unsafe.Pointer(rast)), (**C.text)(unsafe.Pointer(options)), C.int(_n_count), C.int32_t(srid), (*C.size_t)(unsafe.Pointer(size_out)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -425,8 +437,12 @@ func RasterAsTiff(rast unsafe.Pointer, options unsafe.Pointer, count int, srid i
 
 // RasterAsPng wraps MEOS C function raster_as_png.
 func RasterAsPng(rast unsafe.Pointer, options unsafe.Pointer, count int, size_out unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "RasterAsPng(count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.raster_as_png((*C.struct_Raster)(unsafe.Pointer(rast)), (**C.text)(unsafe.Pointer(options)), C.int(count), (*C.size_t)(unsafe.Pointer(size_out)))
+	_cret := C.raster_as_png((*C.struct_Raster)(unsafe.Pointer(rast)), (**C.text)(unsafe.Pointer(options)), C.int(_n_count), (*C.size_t)(unsafe.Pointer(size_out)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -435,8 +451,12 @@ func RasterAsPng(rast unsafe.Pointer, options unsafe.Pointer, count int, size_ou
 
 // RasterAsJpeg wraps MEOS C function raster_as_jpeg.
 func RasterAsJpeg(rast unsafe.Pointer, options unsafe.Pointer, count int, size_out unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "RasterAsJpeg(count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.raster_as_jpeg((*C.struct_Raster)(unsafe.Pointer(rast)), (**C.text)(unsafe.Pointer(options)), C.int(count), (*C.size_t)(unsafe.Pointer(size_out)))
+	_cret := C.raster_as_jpeg((*C.struct_Raster)(unsafe.Pointer(rast)), (**C.text)(unsafe.Pointer(options)), C.int(_n_count), (*C.size_t)(unsafe.Pointer(size_out)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -499,10 +519,18 @@ func RasterCopy(rast unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 
 // RasterMake wraps MEOS C function raster_make.
 func RasterMake(width int, height int, upperleftx float64, upperlefty float64, scalex float64, scaley float64, skewx float64, skewy float64, srid int32, pixeltype string, nodataval float64, has_nodata bool, pixels unsafe.Pointer, size uint) (_r0 unsafe.Pointer, _err error) {
+	var _n_width int32
+	if _n_width, _err = Int32Of(width, "RasterMake(width)"); _err != nil {
+		return
+	}
+	var _n_height int32
+	if _n_height, _err = Int32Of(height, "RasterMake(height)"); _err != nil {
+		return
+	}
 	_c_pixeltype := C.CString(pixeltype)
 	defer C.free(unsafe.Pointer(_c_pixeltype))
 	C.meos_errno_reset()
-	_cret := C.raster_make(C.int(width), C.int(height), C.double(upperleftx), C.double(upperlefty), C.double(scalex), C.double(scaley), C.double(skewx), C.double(skewy), C.int32_t(srid), _c_pixeltype, C.double(nodataval), C.bool(has_nodata), (*C.uint8_t)(unsafe.Pointer(pixels)), C.size_t(size))
+	_cret := C.raster_make(C.int(_n_width), C.int(_n_height), C.double(upperleftx), C.double(upperlefty), C.double(scalex), C.double(scaley), C.double(skewx), C.double(skewy), C.int32_t(srid), _c_pixeltype, C.double(nodataval), C.bool(has_nodata), (*C.uint8_t)(unsafe.Pointer(pixels)), C.size_t(size))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -511,8 +539,16 @@ func RasterMake(width int, height int, upperleftx float64, upperlefty float64, s
 
 // RasterMakeEmpty wraps MEOS C function raster_make_empty.
 func RasterMakeEmpty(width int, height int, upperleftx float64, upperlefty float64, scalex float64, scaley float64, skewx float64, skewy float64, srid int32) (_r0 unsafe.Pointer, _err error) {
+	var _n_width int32
+	if _n_width, _err = Int32Of(width, "RasterMakeEmpty(width)"); _err != nil {
+		return
+	}
+	var _n_height int32
+	if _n_height, _err = Int32Of(height, "RasterMakeEmpty(height)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.raster_make_empty(C.int(width), C.int(height), C.double(upperleftx), C.double(upperlefty), C.double(scalex), C.double(scaley), C.double(skewx), C.double(skewy), C.int32_t(srid))
+	_cret := C.raster_make_empty(C.int(_n_width), C.int(_n_height), C.double(upperleftx), C.double(upperlefty), C.double(scalex), C.double(scaley), C.double(skewx), C.double(skewy), C.int32_t(srid))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -521,10 +557,14 @@ func RasterMakeEmpty(width int, height int, upperleftx float64, upperlefty float
 
 // RasterAddBand wraps MEOS C function raster_add_band.
 func RasterAddBand(rast unsafe.Pointer, index int, pixeltype string, initialvalue float64, nodataval float64, has_nodata bool) (_r0 unsafe.Pointer, _err error) {
+	var _n_index int32
+	if _n_index, _err = Int32Of(index, "RasterAddBand(index)"); _err != nil {
+		return
+	}
 	_c_pixeltype := C.CString(pixeltype)
 	defer C.free(unsafe.Pointer(_c_pixeltype))
 	C.meos_errno_reset()
-	_cret := C.raster_add_band((*C.struct_Raster)(unsafe.Pointer(rast)), C.int(index), _c_pixeltype, C.double(initialvalue), C.double(nodataval), C.bool(has_nodata))
+	_cret := C.raster_add_band((*C.struct_Raster)(unsafe.Pointer(rast)), C.int(_n_index), _c_pixeltype, C.double(initialvalue), C.double(nodataval), C.bool(has_nodata))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -533,8 +573,16 @@ func RasterAddBand(rast unsafe.Pointer, index int, pixeltype string, initialvalu
 
 // RasterAddBandRaster wraps MEOS C function raster_add_band_raster.
 func RasterAddBandRaster(torast unsafe.Pointer, fromrast unsafe.Pointer, fromband int, toindex int) (_r0 unsafe.Pointer, _err error) {
+	var _n_fromband int32
+	if _n_fromband, _err = Int32Of(fromband, "RasterAddBandRaster(fromband)"); _err != nil {
+		return
+	}
+	var _n_toindex int32
+	if _n_toindex, _err = Int32Of(toindex, "RasterAddBandRaster(toindex)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.raster_add_band_raster((*C.struct_Raster)(unsafe.Pointer(torast)), (*C.struct_Raster)(unsafe.Pointer(fromrast)), C.int(fromband), C.int(toindex))
+	_cret := C.raster_add_band_raster((*C.struct_Raster)(unsafe.Pointer(torast)), (*C.struct_Raster)(unsafe.Pointer(fromrast)), C.int(_n_fromband), C.int(_n_toindex))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -653,9 +701,13 @@ func RasterSkewY(rast unsafe.Pointer) (_r0 float64, _err error) {
 
 // RasterBandPixelType wraps MEOS C function raster_band_pixel_type.
 func RasterBandPixelType(rast unsafe.Pointer, band int) (_r0 string, _err error) {
+	var _n_band int32
+	if _n_band, _err = Int32Of(band, "RasterBandPixelType(band)"); _err != nil {
+		return
+	}
 	var _size C.size_t
 	C.meos_errno_reset()
-	_cret := C.raster_band_pixel_type((*C.struct_Raster)(unsafe.Pointer(rast)), C.int(band), &_size)
+	_cret := C.raster_band_pixel_type((*C.struct_Raster)(unsafe.Pointer(rast)), C.int(_n_band), &_size)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -665,8 +717,12 @@ func RasterBandPixelType(rast unsafe.Pointer, band int) (_r0 string, _err error)
 
 // RasterBandHasNodataValue wraps MEOS C function raster_band_has_nodata_value.
 func RasterBandHasNodataValue(rast unsafe.Pointer, band int) (_r0 bool, _err error) {
+	var _n_band int32
+	if _n_band, _err = Int32Of(band, "RasterBandHasNodataValue(band)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.raster_band_has_nodata_value((*C.struct_Raster)(unsafe.Pointer(rast)), C.int(band))
+	_cret := C.raster_band_has_nodata_value((*C.struct_Raster)(unsafe.Pointer(rast)), C.int(_n_band))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -675,9 +731,13 @@ func RasterBandHasNodataValue(rast unsafe.Pointer, band int) (_r0 bool, _err err
 
 // RasterBandNodataValue wraps MEOS C function raster_band_nodata_value.
 func RasterBandNodataValue(rast unsafe.Pointer, band int) (_r0 bool, _r1 float64, _err error) {
+	var _n_band int32
+	if _n_band, _err = Int32Of(band, "RasterBandNodataValue(band)"); _err != nil {
+		return
+	}
 	var _out_result C.double
 	C.meos_errno_reset()
-	_cret := C.raster_band_nodata_value((*C.struct_Raster)(unsafe.Pointer(rast)), C.int(band), &_out_result)
+	_cret := C.raster_band_nodata_value((*C.struct_Raster)(unsafe.Pointer(rast)), C.int(_n_band), &_out_result)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -686,8 +746,12 @@ func RasterBandNodataValue(rast unsafe.Pointer, band int) (_r0 bool, _r1 float64
 
 // RasterBandPixels wraps MEOS C function raster_band_pixels.
 func RasterBandPixels(rast unsafe.Pointer, band int, size_out unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
+	var _n_band int32
+	if _n_band, _err = Int32Of(band, "RasterBandPixels(band)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.raster_band_pixels((*C.struct_Raster)(unsafe.Pointer(rast)), C.int(band), (*C.size_t)(unsafe.Pointer(size_out)))
+	_cret := C.raster_band_pixels((*C.struct_Raster)(unsafe.Pointer(rast)), C.int(_n_band), (*C.size_t)(unsafe.Pointer(size_out)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -795,8 +859,16 @@ func BandstatsCopy(stats unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 
 // RasterClip wraps MEOS C function raster_clip.
 func RasterClip(rast unsafe.Pointer, bands unsafe.Pointer, nbands int, gs *Geom, nodata unsafe.Pointer, nnodata int, crop bool, touched bool) (_r0 unsafe.Pointer, _err error) {
+	var _n_nbands int32
+	if _n_nbands, _err = Int32Of(nbands, "RasterClip(nbands)"); _err != nil {
+		return
+	}
+	var _n_nnodata int32
+	if _n_nnodata, _err = Int32Of(nnodata, "RasterClip(nnodata)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.raster_clip((*C.struct_Raster)(unsafe.Pointer(rast)), (*C.int)(unsafe.Pointer(bands)), C.int(nbands), gs._inner, (*C.double)(unsafe.Pointer(nodata)), C.int(nnodata), C.bool(crop), C.bool(touched))
+	_cret := C.raster_clip((*C.struct_Raster)(unsafe.Pointer(rast)), (*C.int)(unsafe.Pointer(bands)), C.int(_n_nbands), gs._inner, (*C.double)(unsafe.Pointer(nodata)), C.int(_n_nnodata), C.bool(crop), C.bool(touched))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -855,8 +927,12 @@ func RasterRescale(rast unsafe.Pointer, scale_x float64, scale_y float64, algori
 
 // RasterDumpAsPolygons wraps MEOS C function raster_dump_as_polygons.
 func RasterDumpAsPolygons(rast unsafe.Pointer, band int, exclude_nodata bool, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
+	var _n_band int32
+	if _n_band, _err = Int32Of(band, "RasterDumpAsPolygons(band)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.raster_dump_as_polygons((*C.struct_Raster)(unsafe.Pointer(rast)), C.int(band), C.bool(exclude_nodata), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.raster_dump_as_polygons((*C.struct_Raster)(unsafe.Pointer(rast)), C.int(_n_band), C.bool(exclude_nodata), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -865,8 +941,12 @@ func RasterDumpAsPolygons(rast unsafe.Pointer, band int, exclude_nodata bool, co
 
 // RasterDumpValues wraps MEOS C function raster_dump_values.
 func RasterDumpValues(rast unsafe.Pointer, band int, exclude_nodata bool, nodata unsafe.Pointer, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
+	var _n_band int32
+	if _n_band, _err = Int32Of(band, "RasterDumpValues(band)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.raster_dump_values((*C.struct_Raster)(unsafe.Pointer(rast)), C.int(band), C.bool(exclude_nodata), (**C.bool)(unsafe.Pointer(nodata)), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.raster_dump_values((*C.struct_Raster)(unsafe.Pointer(rast)), C.int(_n_band), C.bool(exclude_nodata), (**C.bool)(unsafe.Pointer(nodata)), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -875,8 +955,12 @@ func RasterDumpValues(rast unsafe.Pointer, band int, exclude_nodata bool, nodata
 
 // RasterPixelAsPoints wraps MEOS C function raster_pixel_as_points.
 func RasterPixelAsPoints(rast unsafe.Pointer, band int, exclude_nodata bool, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
+	var _n_band int32
+	if _n_band, _err = Int32Of(band, "RasterPixelAsPoints(band)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.raster_pixel_as_points((*C.struct_Raster)(unsafe.Pointer(rast)), C.int(band), C.bool(exclude_nodata), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.raster_pixel_as_points((*C.struct_Raster)(unsafe.Pointer(rast)), C.int(_n_band), C.bool(exclude_nodata), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -885,8 +969,12 @@ func RasterPixelAsPoints(rast unsafe.Pointer, band int, exclude_nodata bool, cou
 
 // RasterSummaryStats wraps MEOS C function raster_summary_stats.
 func RasterSummaryStats(rast unsafe.Pointer, band int, exclude_nodata bool) (_r0 unsafe.Pointer, _err error) {
+	var _n_band int32
+	if _n_band, _err = Int32Of(band, "RasterSummaryStats(band)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.raster_summary_stats((*C.struct_Raster)(unsafe.Pointer(rast)), C.int(band), C.bool(exclude_nodata))
+	_cret := C.raster_summary_stats((*C.struct_Raster)(unsafe.Pointer(rast)), C.int(_n_band), C.bool(exclude_nodata))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -895,8 +983,16 @@ func RasterSummaryStats(rast unsafe.Pointer, band int, exclude_nodata bool) (_r0
 
 // RasterValueCount wraps MEOS C function raster_value_count.
 func RasterValueCount(rast unsafe.Pointer, band int, exclude_nodata bool, searchvalues unsafe.Pointer, nsearch int, roundto float64, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
+	var _n_band int32
+	if _n_band, _err = Int32Of(band, "RasterValueCount(band)"); _err != nil {
+		return
+	}
+	var _n_nsearch int32
+	if _n_nsearch, _err = Int32Of(nsearch, "RasterValueCount(nsearch)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.raster_value_count((*C.struct_Raster)(unsafe.Pointer(rast)), C.int(band), C.bool(exclude_nodata), (*C.double)(unsafe.Pointer(searchvalues)), C.int(nsearch), C.double(roundto), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.raster_value_count((*C.struct_Raster)(unsafe.Pointer(rast)), C.int(_n_band), C.bool(exclude_nodata), (*C.double)(unsafe.Pointer(searchvalues)), C.int(_n_nsearch), C.double(roundto), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -905,8 +1001,40 @@ func RasterValueCount(rast unsafe.Pointer, band int, exclude_nodata bool, search
 
 // RasterSetValues wraps MEOS C function raster_set_values.
 func RasterSetValues(rast unsafe.Pointer, band int, x int, y int, width int, height int, values unsafe.Pointer, nodata unsafe.Pointer, noset unsafe.Pointer, nosetwidth int, nosetheight int, count int, keepnodata bool) (_r0 unsafe.Pointer, _err error) {
+	var _n_band int32
+	if _n_band, _err = Int32Of(band, "RasterSetValues(band)"); _err != nil {
+		return
+	}
+	var _n_x int32
+	if _n_x, _err = Int32Of(x, "RasterSetValues(x)"); _err != nil {
+		return
+	}
+	var _n_y int32
+	if _n_y, _err = Int32Of(y, "RasterSetValues(y)"); _err != nil {
+		return
+	}
+	var _n_width int32
+	if _n_width, _err = Int32Of(width, "RasterSetValues(width)"); _err != nil {
+		return
+	}
+	var _n_height int32
+	if _n_height, _err = Int32Of(height, "RasterSetValues(height)"); _err != nil {
+		return
+	}
+	var _n_nosetwidth int32
+	if _n_nosetwidth, _err = Int32Of(nosetwidth, "RasterSetValues(nosetwidth)"); _err != nil {
+		return
+	}
+	var _n_nosetheight int32
+	if _n_nosetheight, _err = Int32Of(nosetheight, "RasterSetValues(nosetheight)"); _err != nil {
+		return
+	}
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "RasterSetValues(count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.raster_set_values((*C.struct_Raster)(unsafe.Pointer(rast)), C.int(band), C.int(x), C.int(y), C.int(width), C.int(height), (*C.double)(unsafe.Pointer(values)), (*C.bool)(unsafe.Pointer(nodata)), (*C.bool)(unsafe.Pointer(noset)), C.int(nosetwidth), C.int(nosetheight), C.int(count), C.bool(keepnodata))
+	_cret := C.raster_set_values((*C.struct_Raster)(unsafe.Pointer(rast)), C.int(_n_band), C.int(_n_x), C.int(_n_y), C.int(_n_width), C.int(_n_height), (*C.double)(unsafe.Pointer(values)), (*C.bool)(unsafe.Pointer(nodata)), (*C.bool)(unsafe.Pointer(noset)), C.int(_n_nosetwidth), C.int(_n_nosetheight), C.int(_n_count), C.bool(keepnodata))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -915,12 +1043,16 @@ func RasterSetValues(rast unsafe.Pointer, band int, x int, y int, width int, hei
 
 // RasterReclass wraps MEOS C function raster_reclass.
 func RasterReclass(rast unsafe.Pointer, band int, expr string, pixeltype string, has_nodata bool, nodataval float64) (_r0 unsafe.Pointer, _err error) {
+	var _n_band int32
+	if _n_band, _err = Int32Of(band, "RasterReclass(band)"); _err != nil {
+		return
+	}
 	_c_expr := C.CString(expr)
 	defer C.free(unsafe.Pointer(_c_expr))
 	_c_pixeltype := C.CString(pixeltype)
 	defer C.free(unsafe.Pointer(_c_pixeltype))
 	C.meos_errno_reset()
-	_cret := C.raster_reclass((*C.struct_Raster)(unsafe.Pointer(rast)), C.int(band), _c_expr, _c_pixeltype, C.bool(has_nodata), C.double(nodataval))
+	_cret := C.raster_reclass((*C.struct_Raster)(unsafe.Pointer(rast)), C.int(_n_band), _c_expr, _c_pixeltype, C.bool(has_nodata), C.double(nodataval))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -929,12 +1061,16 @@ func RasterReclass(rast unsafe.Pointer, band int, expr string, pixeltype string,
 
 // RasterSlope wraps MEOS C function raster_slope.
 func RasterSlope(rast unsafe.Pointer, band int, customextent unsafe.Pointer, pixeltype string, units string, scale float64, interpolate_nodata bool) (_r0 unsafe.Pointer, _err error) {
+	var _n_band int32
+	if _n_band, _err = Int32Of(band, "RasterSlope(band)"); _err != nil {
+		return
+	}
 	_c_pixeltype := C.CString(pixeltype)
 	defer C.free(unsafe.Pointer(_c_pixeltype))
 	_c_units := C.CString(units)
 	defer C.free(unsafe.Pointer(_c_units))
 	C.meos_errno_reset()
-	_cret := C.raster_slope((*C.struct_Raster)(unsafe.Pointer(rast)), C.int(band), (*C.struct_Raster)(unsafe.Pointer(customextent)), _c_pixeltype, _c_units, C.double(scale), C.bool(interpolate_nodata))
+	_cret := C.raster_slope((*C.struct_Raster)(unsafe.Pointer(rast)), C.int(_n_band), (*C.struct_Raster)(unsafe.Pointer(customextent)), _c_pixeltype, _c_units, C.double(scale), C.bool(interpolate_nodata))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -943,10 +1079,14 @@ func RasterSlope(rast unsafe.Pointer, band int, customextent unsafe.Pointer, pix
 
 // RasterTpi wraps MEOS C function raster_tpi.
 func RasterTpi(rast unsafe.Pointer, band int, customextent unsafe.Pointer, pixeltype string, interpolate_nodata bool) (_r0 unsafe.Pointer, _err error) {
+	var _n_band int32
+	if _n_band, _err = Int32Of(band, "RasterTpi(band)"); _err != nil {
+		return
+	}
 	_c_pixeltype := C.CString(pixeltype)
 	defer C.free(unsafe.Pointer(_c_pixeltype))
 	C.meos_errno_reset()
-	_cret := C.raster_tpi((*C.struct_Raster)(unsafe.Pointer(rast)), C.int(band), (*C.struct_Raster)(unsafe.Pointer(customextent)), _c_pixeltype, C.bool(interpolate_nodata))
+	_cret := C.raster_tpi((*C.struct_Raster)(unsafe.Pointer(rast)), C.int(_n_band), (*C.struct_Raster)(unsafe.Pointer(customextent)), _c_pixeltype, C.bool(interpolate_nodata))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -955,10 +1095,14 @@ func RasterTpi(rast unsafe.Pointer, band int, customextent unsafe.Pointer, pixel
 
 // RasterTri wraps MEOS C function raster_tri.
 func RasterTri(rast unsafe.Pointer, band int, customextent unsafe.Pointer, pixeltype string, interpolate_nodata bool) (_r0 unsafe.Pointer, _err error) {
+	var _n_band int32
+	if _n_band, _err = Int32Of(band, "RasterTri(band)"); _err != nil {
+		return
+	}
 	_c_pixeltype := C.CString(pixeltype)
 	defer C.free(unsafe.Pointer(_c_pixeltype))
 	C.meos_errno_reset()
-	_cret := C.raster_tri((*C.struct_Raster)(unsafe.Pointer(rast)), C.int(band), (*C.struct_Raster)(unsafe.Pointer(customextent)), _c_pixeltype, C.bool(interpolate_nodata))
+	_cret := C.raster_tri((*C.struct_Raster)(unsafe.Pointer(rast)), C.int(_n_band), (*C.struct_Raster)(unsafe.Pointer(customextent)), _c_pixeltype, C.bool(interpolate_nodata))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -967,6 +1111,10 @@ func RasterTri(rast unsafe.Pointer, band int, customextent unsafe.Pointer, pixel
 
 // RasterMapAlgebra wraps MEOS C function raster_map_algebra.
 func RasterMapAlgebra(rast unsafe.Pointer, band int, stat string, pixeltype *string, extenttype *string, customextent unsafe.Pointer, distancex int32, distancey int32) (_r0 unsafe.Pointer, _err error) {
+	var _n_band int32
+	if _n_band, _err = Int32Of(band, "RasterMapAlgebra(band)"); _err != nil {
+		return
+	}
 	_c_stat := C.CString(stat)
 	defer C.free(unsafe.Pointer(_c_stat))
 	var _c_pixeltype *C.char
@@ -980,7 +1128,7 @@ func RasterMapAlgebra(rast unsafe.Pointer, band int, stat string, pixeltype *str
 		defer C.free(unsafe.Pointer(_c_extenttype))
 	}
 	C.meos_errno_reset()
-	_cret := C.raster_map_algebra((*C.struct_Raster)(unsafe.Pointer(rast)), C.int(band), _c_stat, _c_pixeltype, _c_extenttype, (*C.struct_Raster)(unsafe.Pointer(customextent)), C.int32_t(distancex), C.int32_t(distancey))
+	_cret := C.raster_map_algebra((*C.struct_Raster)(unsafe.Pointer(rast)), C.int(_n_band), _c_stat, _c_pixeltype, _c_extenttype, (*C.struct_Raster)(unsafe.Pointer(customextent)), C.int32_t(distancex), C.int32_t(distancey))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -989,8 +1137,12 @@ func RasterMapAlgebra(rast unsafe.Pointer, band int, stat string, pixeltype *str
 
 // GeomvalArrFree wraps MEOS C function geomval_arr_free.
 func GeomvalArrFree(gvarr unsafe.Pointer, count int) (_err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "GeomvalArrFree(count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	C.geomval_arr_free((*C.GeomVal)(unsafe.Pointer(gvarr)), C.int(count))
+	C.geomval_arr_free((*C.GeomVal)(unsafe.Pointer(gvarr)), C.int(_n_count))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -999,8 +1151,12 @@ func GeomvalArrFree(gvarr unsafe.Pointer, count int) (_err error) {
 
 // PixelArrFree wraps MEOS C function pixel_arr_free.
 func PixelArrFree(pixarr unsafe.Pointer, count int) (_err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "PixelArrFree(count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	C.pixel_arr_free((*C.Pixel)(unsafe.Pointer(pixarr)), C.int(count))
+	C.pixel_arr_free((*C.Pixel)(unsafe.Pointer(pixarr)), C.int(_n_count))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1201,8 +1357,12 @@ func RasterSummaryStatsFinalfn(state unsafe.Pointer) (_r0 unsafe.Pointer, _err e
 
 // RasterSummaryStatsTransfn wraps MEOS C function raster_summary_stats_transfn.
 func RasterSummaryStatsTransfn(state unsafe.Pointer, rast unsafe.Pointer, band int, exclude_nodata bool) (_r0 unsafe.Pointer, _err error) {
+	var _n_band int32
+	if _n_band, _err = Int32Of(band, "RasterSummaryStatsTransfn(band)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.raster_summary_stats_transfn((*C.RasterStatsState)(unsafe.Pointer(state)), (*C.struct_Raster)(unsafe.Pointer(rast)), C.int(band), C.bool(exclude_nodata))
+	_cret := C.raster_summary_stats_transfn((*C.RasterStatsState)(unsafe.Pointer(state)), (*C.struct_Raster)(unsafe.Pointer(rast)), C.int(_n_band), C.bool(exclude_nodata))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1231,13 +1391,17 @@ func RasterUnionFinalfn(state unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 
 // RasterUnionTransfn wraps MEOS C function raster_union_transfn.
 func RasterUnionTransfn(state unsafe.Pointer, rast unsafe.Pointer, band int, uniontype *string) (_r0 unsafe.Pointer, _err error) {
+	var _n_band int32
+	if _n_band, _err = Int32Of(band, "RasterUnionTransfn(band)"); _err != nil {
+		return
+	}
 	var _c_uniontype *C.char
 	if uniontype != nil {
 		_c_uniontype = C.CString(*uniontype)
 		defer C.free(unsafe.Pointer(_c_uniontype))
 	}
 	C.meos_errno_reset()
-	_cret := C.raster_union_transfn((*C.RasterUnionState)(unsafe.Pointer(state)), (*C.struct_Raster)(unsafe.Pointer(rast)), C.int(band), _c_uniontype)
+	_cret := C.raster_union_transfn((*C.RasterUnionState)(unsafe.Pointer(state)), (*C.struct_Raster)(unsafe.Pointer(rast)), C.int(_n_band), _c_uniontype)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1446,10 +1610,14 @@ func RaquetSortkey(rq unsafe.Pointer, size unsafe.Pointer) (_r0 unsafe.Pointer, 
 
 // RasterValue wraps MEOS C function raster_value.
 func RasterValue(traj *Temporal, rast unsafe.Pointer, band int, exclude_nodata bool, resample string) (_r0 *Temporal, _err error) {
+	var _n_band int32
+	if _n_band, _err = Int32Of(band, "RasterValue(band)"); _err != nil {
+		return
+	}
 	_c_resample := C.CString(resample)
 	defer C.free(unsafe.Pointer(_c_resample))
 	C.meos_errno_reset()
-	_cret := C.raster_value(traj._inner, (*C.struct_Raster)(unsafe.Pointer(rast)), C.int(band), C.bool(exclude_nodata), _c_resample)
+	_cret := C.raster_value(traj._inner, (*C.struct_Raster)(unsafe.Pointer(rast)), C.int(_n_band), C.bool(exclude_nodata), _c_resample)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1458,8 +1626,12 @@ func RasterValue(traj *Temporal, rast unsafe.Pointer, band int, exclude_nodata b
 
 // RasterAtValue wraps MEOS C function raster_at_value.
 func RasterAtValue(traj *Temporal, rast unsafe.Pointer, band int, vspan *Span) (_r0 *Temporal, _err error) {
+	var _n_band int32
+	if _n_band, _err = Int32Of(band, "RasterAtValue(band)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.raster_at_value(traj._inner, (*C.struct_Raster)(unsafe.Pointer(rast)), C.int(band), vspan._inner)
+	_cret := C.raster_at_value(traj._inner, (*C.struct_Raster)(unsafe.Pointer(rast)), C.int(_n_band), vspan._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1468,8 +1640,12 @@ func RasterAtValue(traj *Temporal, rast unsafe.Pointer, band int, vspan *Span) (
 
 // RasterMinusValue wraps MEOS C function raster_minus_value.
 func RasterMinusValue(traj *Temporal, rast unsafe.Pointer, band int, vspan *Span) (_r0 *Temporal, _err error) {
+	var _n_band int32
+	if _n_band, _err = Int32Of(band, "RasterMinusValue(band)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.raster_minus_value(traj._inner, (*C.struct_Raster)(unsafe.Pointer(rast)), C.int(band), vspan._inner)
+	_cret := C.raster_minus_value(traj._inner, (*C.struct_Raster)(unsafe.Pointer(rast)), C.int(_n_band), vspan._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1478,8 +1654,12 @@ func RasterMinusValue(traj *Temporal, rast unsafe.Pointer, band int, vspan *Span
 
 // ErasterValue wraps MEOS C function eraster_value.
 func ErasterValue(traj *Temporal, rast unsafe.Pointer, band int, vspan *Span) (_r0 int, _err error) {
+	var _n_band int32
+	if _n_band, _err = Int32Of(band, "ErasterValue(band)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.eraster_value(traj._inner, (*C.struct_Raster)(unsafe.Pointer(rast)), C.int(band), vspan._inner)
+	_cret := C.eraster_value(traj._inner, (*C.struct_Raster)(unsafe.Pointer(rast)), C.int(_n_band), vspan._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1488,8 +1668,12 @@ func ErasterValue(traj *Temporal, rast unsafe.Pointer, band int, vspan *Span) (_
 
 // ArasterValue wraps MEOS C function araster_value.
 func ArasterValue(traj *Temporal, rast unsafe.Pointer, band int, vspan *Span) (_r0 int, _err error) {
+	var _n_band int32
+	if _n_band, _err = Int32Of(band, "ArasterValue(band)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.araster_value(traj._inner, (*C.struct_Raster)(unsafe.Pointer(rast)), C.int(band), vspan._inner)
+	_cret := C.araster_value(traj._inner, (*C.struct_Raster)(unsafe.Pointer(rast)), C.int(_n_band), vspan._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1500,8 +1684,12 @@ func ArasterValue(traj *Temporal, rast unsafe.Pointer, band int, vspan *Span) (_
 func RasterValueGdal(traj *Temporal, path string, band int) (_r0 *Temporal, _err error) {
 	_c_path := C.CString(path)
 	defer C.free(unsafe.Pointer(_c_path))
+	var _n_band int32
+	if _n_band, _err = Int32Of(band, "RasterValueGdal(band)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.raster_value_gdal(traj._inner, _c_path, C.int(band))
+	_cret := C.raster_value_gdal(traj._inner, _c_path, C.int(_n_band))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1512,8 +1700,12 @@ func RasterValueGdal(traj *Temporal, path string, band int) (_r0 *Temporal, _err
 func RasterAtValueGdal(traj *Temporal, path string, band int, vspan *Span) (_r0 *Temporal, _err error) {
 	_c_path := C.CString(path)
 	defer C.free(unsafe.Pointer(_c_path))
+	var _n_band int32
+	if _n_band, _err = Int32Of(band, "RasterAtValueGdal(band)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.raster_at_value_gdal(traj._inner, _c_path, C.int(band), vspan._inner)
+	_cret := C.raster_at_value_gdal(traj._inner, _c_path, C.int(_n_band), vspan._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1524,8 +1716,12 @@ func RasterAtValueGdal(traj *Temporal, path string, band int, vspan *Span) (_r0 
 func RasterMinusValueGdal(traj *Temporal, path string, band int, vspan *Span) (_r0 *Temporal, _err error) {
 	_c_path := C.CString(path)
 	defer C.free(unsafe.Pointer(_c_path))
+	var _n_band int32
+	if _n_band, _err = Int32Of(band, "RasterMinusValueGdal(band)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.raster_minus_value_gdal(traj._inner, _c_path, C.int(band), vspan._inner)
+	_cret := C.raster_minus_value_gdal(traj._inner, _c_path, C.int(_n_band), vspan._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1536,8 +1732,12 @@ func RasterMinusValueGdal(traj *Temporal, path string, band int, vspan *Span) (_
 func ErasterValueGdal(traj *Temporal, path string, band int, vspan *Span) (_r0 int, _err error) {
 	_c_path := C.CString(path)
 	defer C.free(unsafe.Pointer(_c_path))
+	var _n_band int32
+	if _n_band, _err = Int32Of(band, "ErasterValueGdal(band)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.eraster_value_gdal(traj._inner, _c_path, C.int(band), vspan._inner)
+	_cret := C.eraster_value_gdal(traj._inner, _c_path, C.int(_n_band), vspan._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1548,8 +1748,12 @@ func ErasterValueGdal(traj *Temporal, path string, band int, vspan *Span) (_r0 i
 func ArasterValueGdal(traj *Temporal, path string, band int, vspan *Span) (_r0 int, _err error) {
 	_c_path := C.CString(path)
 	defer C.free(unsafe.Pointer(_c_path))
+	var _n_band int32
+	if _n_band, _err = Int32Of(band, "ArasterValueGdal(band)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.araster_value_gdal(traj._inner, _c_path, C.int(band), vspan._inner)
+	_cret := C.araster_value_gdal(traj._inner, _c_path, C.int(_n_band), vspan._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1590,8 +1794,12 @@ func RasterTileValue(traj *Temporal, rq unsafe.Pointer) (_r0 *Temporal, _err err
 
 // RasterTileValueArray wraps MEOS C function raster_tile_value_array.
 func RasterTileValueArray(traj *Temporal, rqarr unsafe.Pointer, count int) (_r0 *Temporal, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "RasterTileValueArray(count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.raster_tile_value_array(traj._inner, (**C.struct_Raquet)(unsafe.Pointer(rqarr)), C.int(count))
+	_cret := C.raster_tile_value_array(traj._inner, (**C.struct_Raquet)(unsafe.Pointer(rqarr)), C.int(_n_count))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1640,8 +1848,12 @@ func ArasterTileValue(traj *Temporal, rq unsafe.Pointer, vspan *Span) (_r0 int, 
 
 // RasterTileAtValueArray wraps MEOS C function raster_tile_at_value_array.
 func RasterTileAtValueArray(traj *Temporal, rqarr unsafe.Pointer, count int, vspan *Span) (_r0 *Temporal, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "RasterTileAtValueArray(count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.raster_tile_at_value_array(traj._inner, (**C.struct_Raquet)(unsafe.Pointer(rqarr)), C.int(count), vspan._inner)
+	_cret := C.raster_tile_at_value_array(traj._inner, (**C.struct_Raquet)(unsafe.Pointer(rqarr)), C.int(_n_count), vspan._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1650,8 +1862,12 @@ func RasterTileAtValueArray(traj *Temporal, rqarr unsafe.Pointer, count int, vsp
 
 // RasterTileMinusValueArray wraps MEOS C function raster_tile_minus_value_array.
 func RasterTileMinusValueArray(traj *Temporal, rqarr unsafe.Pointer, count int, vspan *Span) (_r0 *Temporal, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "RasterTileMinusValueArray(count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.raster_tile_minus_value_array(traj._inner, (**C.struct_Raquet)(unsafe.Pointer(rqarr)), C.int(count), vspan._inner)
+	_cret := C.raster_tile_minus_value_array(traj._inner, (**C.struct_Raquet)(unsafe.Pointer(rqarr)), C.int(_n_count), vspan._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1660,8 +1876,12 @@ func RasterTileMinusValueArray(traj *Temporal, rqarr unsafe.Pointer, count int, 
 
 // ErasterTileValueArray wraps MEOS C function eraster_tile_value_array.
 func ErasterTileValueArray(traj *Temporal, rqarr unsafe.Pointer, count int, vspan *Span) (_r0 int, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "ErasterTileValueArray(count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.eraster_tile_value_array(traj._inner, (**C.struct_Raquet)(unsafe.Pointer(rqarr)), C.int(count), vspan._inner)
+	_cret := C.eraster_tile_value_array(traj._inner, (**C.struct_Raquet)(unsafe.Pointer(rqarr)), C.int(_n_count), vspan._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1670,8 +1890,12 @@ func ErasterTileValueArray(traj *Temporal, rqarr unsafe.Pointer, count int, vspa
 
 // ArasterTileValueArray wraps MEOS C function araster_tile_value_array.
 func ArasterTileValueArray(traj *Temporal, rqarr unsafe.Pointer, count int, vspan *Span) (_r0 int, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "ArasterTileValueArray(count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.araster_tile_value_array(traj._inner, (**C.struct_Raquet)(unsafe.Pointer(rqarr)), C.int(count), vspan._inner)
+	_cret := C.araster_tile_value_array(traj._inner, (**C.struct_Raquet)(unsafe.Pointer(rqarr)), C.int(_n_count), vspan._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1680,8 +1904,16 @@ func ArasterTileValueArray(traj *Temporal, rqarr unsafe.Pointer, count int, vspa
 
 // RasterValueSeries wraps MEOS C function raster_value_series.
 func RasterValueSeries(traj *Temporal, rasts unsafe.Pointer, spans *Span, count int, band int) (_r0 *Temporal, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "RasterValueSeries(count)"); _err != nil {
+		return
+	}
+	var _n_band int32
+	if _n_band, _err = Int32Of(band, "RasterValueSeries(band)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.raster_value_series(traj._inner, (**C.struct_Raster)(unsafe.Pointer(rasts)), spans._inner, C.int(count), C.int(band))
+	_cret := C.raster_value_series(traj._inner, (**C.struct_Raster)(unsafe.Pointer(rasts)), spans._inner, C.int(_n_count), C.int(_n_band))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1690,8 +1922,16 @@ func RasterValueSeries(traj *Temporal, rasts unsafe.Pointer, spans *Span, count 
 
 // RasterAtValueSeries wraps MEOS C function raster_at_value_series.
 func RasterAtValueSeries(traj *Temporal, rasts unsafe.Pointer, spans *Span, count int, band int, vspan *Span) (_r0 *Temporal, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "RasterAtValueSeries(count)"); _err != nil {
+		return
+	}
+	var _n_band int32
+	if _n_band, _err = Int32Of(band, "RasterAtValueSeries(band)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.raster_at_value_series(traj._inner, (**C.struct_Raster)(unsafe.Pointer(rasts)), spans._inner, C.int(count), C.int(band), vspan._inner)
+	_cret := C.raster_at_value_series(traj._inner, (**C.struct_Raster)(unsafe.Pointer(rasts)), spans._inner, C.int(_n_count), C.int(_n_band), vspan._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1700,8 +1940,16 @@ func RasterAtValueSeries(traj *Temporal, rasts unsafe.Pointer, spans *Span, coun
 
 // RasterMinusValueSeries wraps MEOS C function raster_minus_value_series.
 func RasterMinusValueSeries(traj *Temporal, rasts unsafe.Pointer, spans *Span, count int, band int, vspan *Span) (_r0 *Temporal, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "RasterMinusValueSeries(count)"); _err != nil {
+		return
+	}
+	var _n_band int32
+	if _n_band, _err = Int32Of(band, "RasterMinusValueSeries(band)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.raster_minus_value_series(traj._inner, (**C.struct_Raster)(unsafe.Pointer(rasts)), spans._inner, C.int(count), C.int(band), vspan._inner)
+	_cret := C.raster_minus_value_series(traj._inner, (**C.struct_Raster)(unsafe.Pointer(rasts)), spans._inner, C.int(_n_count), C.int(_n_band), vspan._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1710,8 +1958,16 @@ func RasterMinusValueSeries(traj *Temporal, rasts unsafe.Pointer, spans *Span, c
 
 // ErasterValueSeries wraps MEOS C function eraster_value_series.
 func ErasterValueSeries(traj *Temporal, rasts unsafe.Pointer, spans *Span, count int, band int, vspan *Span) (_r0 int, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "ErasterValueSeries(count)"); _err != nil {
+		return
+	}
+	var _n_band int32
+	if _n_band, _err = Int32Of(band, "ErasterValueSeries(band)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.eraster_value_series(traj._inner, (**C.struct_Raster)(unsafe.Pointer(rasts)), spans._inner, C.int(count), C.int(band), vspan._inner)
+	_cret := C.eraster_value_series(traj._inner, (**C.struct_Raster)(unsafe.Pointer(rasts)), spans._inner, C.int(_n_count), C.int(_n_band), vspan._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1720,8 +1976,16 @@ func ErasterValueSeries(traj *Temporal, rasts unsafe.Pointer, spans *Span, count
 
 // ArasterValueSeries wraps MEOS C function araster_value_series.
 func ArasterValueSeries(traj *Temporal, rasts unsafe.Pointer, spans *Span, count int, band int, vspan *Span) (_r0 int, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "ArasterValueSeries(count)"); _err != nil {
+		return
+	}
+	var _n_band int32
+	if _n_band, _err = Int32Of(band, "ArasterValueSeries(band)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.araster_value_series(traj._inner, (**C.struct_Raster)(unsafe.Pointer(rasts)), spans._inner, C.int(count), C.int(band), vspan._inner)
+	_cret := C.araster_value_series(traj._inner, (**C.struct_Raster)(unsafe.Pointer(rasts)), spans._inner, C.int(_n_count), C.int(_n_band), vspan._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1730,8 +1994,12 @@ func ArasterValueSeries(traj *Temporal, rasts unsafe.Pointer, spans *Span, count
 
 // RasterTileValueSeries wraps MEOS C function raster_tile_value_series.
 func RasterTileValueSeries(traj *Temporal, rqarr unsafe.Pointer, spans *Span, count int) (_r0 *Temporal, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "RasterTileValueSeries(count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.raster_tile_value_series(traj._inner, (**C.struct_Raquet)(unsafe.Pointer(rqarr)), spans._inner, C.int(count))
+	_cret := C.raster_tile_value_series(traj._inner, (**C.struct_Raquet)(unsafe.Pointer(rqarr)), spans._inner, C.int(_n_count))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1740,8 +2008,12 @@ func RasterTileValueSeries(traj *Temporal, rqarr unsafe.Pointer, spans *Span, co
 
 // RasterTileAtValueSeries wraps MEOS C function raster_tile_at_value_series.
 func RasterTileAtValueSeries(traj *Temporal, rqarr unsafe.Pointer, spans *Span, count int, vspan *Span) (_r0 *Temporal, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "RasterTileAtValueSeries(count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.raster_tile_at_value_series(traj._inner, (**C.struct_Raquet)(unsafe.Pointer(rqarr)), spans._inner, C.int(count), vspan._inner)
+	_cret := C.raster_tile_at_value_series(traj._inner, (**C.struct_Raquet)(unsafe.Pointer(rqarr)), spans._inner, C.int(_n_count), vspan._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1750,8 +2022,12 @@ func RasterTileAtValueSeries(traj *Temporal, rqarr unsafe.Pointer, spans *Span, 
 
 // RasterTileMinusValueSeries wraps MEOS C function raster_tile_minus_value_series.
 func RasterTileMinusValueSeries(traj *Temporal, rqarr unsafe.Pointer, spans *Span, count int, vspan *Span) (_r0 *Temporal, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "RasterTileMinusValueSeries(count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.raster_tile_minus_value_series(traj._inner, (**C.struct_Raquet)(unsafe.Pointer(rqarr)), spans._inner, C.int(count), vspan._inner)
+	_cret := C.raster_tile_minus_value_series(traj._inner, (**C.struct_Raquet)(unsafe.Pointer(rqarr)), spans._inner, C.int(_n_count), vspan._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1760,8 +2036,12 @@ func RasterTileMinusValueSeries(traj *Temporal, rqarr unsafe.Pointer, spans *Spa
 
 // ErasterTileValueSeries wraps MEOS C function eraster_tile_value_series.
 func ErasterTileValueSeries(traj *Temporal, rqarr unsafe.Pointer, spans *Span, count int, vspan *Span) (_r0 int, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "ErasterTileValueSeries(count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.eraster_tile_value_series(traj._inner, (**C.struct_Raquet)(unsafe.Pointer(rqarr)), spans._inner, C.int(count), vspan._inner)
+	_cret := C.eraster_tile_value_series(traj._inner, (**C.struct_Raquet)(unsafe.Pointer(rqarr)), spans._inner, C.int(_n_count), vspan._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1770,8 +2050,12 @@ func ErasterTileValueSeries(traj *Temporal, rqarr unsafe.Pointer, spans *Span, c
 
 // ArasterTileValueSeries wraps MEOS C function araster_tile_value_series.
 func ArasterTileValueSeries(traj *Temporal, rqarr unsafe.Pointer, spans *Span, count int, vspan *Span) (_r0 int, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "ArasterTileValueSeries(count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.araster_tile_value_series(traj._inner, (**C.struct_Raquet)(unsafe.Pointer(rqarr)), spans._inner, C.int(count), vspan._inner)
+	_cret := C.araster_tile_value_series(traj._inner, (**C.struct_Raquet)(unsafe.Pointer(rqarr)), spans._inner, C.int(_n_count), vspan._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}

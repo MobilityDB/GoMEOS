@@ -424,7 +424,11 @@ func GeoCollectGarray(gsarr []*Geo) (*Geo, error) {
 	if len(_ptrs_gsarr) > 0 {
 		_p_gsarr = unsafe.Pointer(&_ptrs_gsarr[0])
 	}
-	_r0, _err := functions.GeoCollectGarray(_p_gsarr, int(len(gsarr)))
+	_n_count, _err := functions.Int32Of(len(gsarr), "len(gsarr) of GeoCollectGarray")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.GeoCollectGarray(_p_gsarr, int(_n_count))
 	if _err != nil {
 		return nil, _err
 	}
@@ -442,7 +446,11 @@ func GeoMakelineGarray(gsarr []*Geo) (*Geo, error) {
 	if len(_ptrs_gsarr) > 0 {
 		_p_gsarr = unsafe.Pointer(&_ptrs_gsarr[0])
 	}
-	_r0, _err := functions.GeoMakelineGarray(_p_gsarr, int(len(gsarr)))
+	_n_count, _err := functions.Int32Of(len(gsarr), "len(gsarr) of GeoMakelineGarray")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.GeoMakelineGarray(_p_gsarr, int(_n_count))
 	if _err != nil {
 		return nil, _err
 	}
@@ -783,7 +791,11 @@ func GeoClusterKMeans(geoms []*Geo, k uint32) ([]int, error) {
 		_p_geoms = unsafe.Pointer(&_ptrs_geoms[0])
 	}
 	var _count int32
-	_r0, _err := functions.GeoClusterKmeans(_p_geoms, uint32(len(geoms)), k, unsafe.Pointer(&_count))
+	_n_ngeoms, _err := functions.Uint32Of(len(geoms), "len(geoms) of GeoClusterKMeans")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.GeoClusterKmeans(_p_geoms, _n_ngeoms, k, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
@@ -803,7 +815,11 @@ func GeoClusterDBSCAN(geoms []*Geo, tolerance float64, minpoints int) ([]uint32,
 		_p_geoms = unsafe.Pointer(&_ptrs_geoms[0])
 	}
 	var _count int32
-	_r0, _err := functions.GeoClusterDbscan(_p_geoms, uint32(len(geoms)), tolerance, minpoints, unsafe.Pointer(&_count))
+	_n_ngeoms, _err := functions.Uint32Of(len(geoms), "len(geoms) of GeoClusterDBSCAN")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.GeoClusterDbscan(_p_geoms, _n_ngeoms, tolerance, minpoints, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
@@ -823,7 +839,11 @@ func GeoClusterIntersecting(geoms []*Geo) ([]*Geo, error) {
 		_p_geoms = unsafe.Pointer(&_ptrs_geoms[0])
 	}
 	var _count int32
-	_r0, _err := functions.GeoClusterIntersecting(_p_geoms, uint32(len(geoms)), unsafe.Pointer(&_count))
+	_n_ngeoms, _err := functions.Uint32Of(len(geoms), "len(geoms) of GeoClusterIntersecting")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.GeoClusterIntersecting(_p_geoms, _n_ngeoms, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
@@ -847,7 +867,11 @@ func GeoClusterWithin(geoms []*Geo, tolerance float64) ([]*Geo, error) {
 		_p_geoms = unsafe.Pointer(&_ptrs_geoms[0])
 	}
 	var _count int32
-	_r0, _err := functions.GeoClusterWithin(_p_geoms, uint32(len(geoms)), tolerance, unsafe.Pointer(&_count))
+	_n_ngeoms, _err := functions.Uint32Of(len(geoms), "len(geoms) of GeoClusterWithin")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.GeoClusterWithin(_p_geoms, _n_ngeoms, tolerance, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}

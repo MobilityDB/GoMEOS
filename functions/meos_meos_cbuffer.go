@@ -122,9 +122,13 @@ func CbufferAsEWKB(cb *Cbuffer, variant uint8, size_out unsafe.Pointer) (_r0 uns
 
 // CbufferAsEWKT wraps MEOS C function cbuffer_as_ewkt.
 func CbufferAsEWKT(cb *Cbuffer, maxdd int) (_r0 string, _err error) {
+	var _n_maxdd int32
+	if _n_maxdd, _err = Int32Of(maxdd, "CbufferAsEWKT(maxdd)"); _err != nil {
+		return
+	}
 	var _size C.size_t
 	C.meos_errno_reset()
-	_cret := C.cbuffer_as_ewkt(cb._inner, C.int(maxdd), &_size)
+	_cret := C.cbuffer_as_ewkt(cb._inner, C.int(_n_maxdd), &_size)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -158,9 +162,13 @@ func CbufferAsHexwkb(cb *Cbuffer, variant uint8) (_r0 string, _err error) {
 
 // CbufferAsText wraps MEOS C function cbuffer_as_text.
 func CbufferAsText(cb *Cbuffer, maxdd int) (_r0 string, _err error) {
+	var _n_maxdd int32
+	if _n_maxdd, _err = Int32Of(maxdd, "CbufferAsText(maxdd)"); _err != nil {
+		return
+	}
 	var _size C.size_t
 	C.meos_errno_reset()
-	_cret := C.cbuffer_as_text(cb._inner, C.int(maxdd), &_size)
+	_cret := C.cbuffer_as_text(cb._inner, C.int(_n_maxdd), &_size)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -170,8 +178,16 @@ func CbufferAsText(cb *Cbuffer, maxdd int) (_r0 string, _err error) {
 
 // CbufferarrAsEWKT wraps MEOS C function cbufferarr_as_ewkt.
 func CbufferarrAsEWKT(cbarr unsafe.Pointer, count int, maxdd int) (_r0 unsafe.Pointer, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "CbufferarrAsEWKT(count)"); _err != nil {
+		return
+	}
+	var _n_maxdd int32
+	if _n_maxdd, _err = Int32Of(maxdd, "CbufferarrAsEWKT(maxdd)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.cbufferarr_as_ewkt((**C.Cbuffer)(unsafe.Pointer(cbarr)), C.int(count), C.int(maxdd))
+	_cret := C.cbufferarr_as_ewkt((**C.Cbuffer)(unsafe.Pointer(cbarr)), C.int(_n_count), C.int(_n_maxdd))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -180,8 +196,16 @@ func CbufferarrAsEWKT(cbarr unsafe.Pointer, count int, maxdd int) (_r0 unsafe.Po
 
 // CbufferarrAsText wraps MEOS C function cbufferarr_as_text.
 func CbufferarrAsText(cbarr unsafe.Pointer, count int, maxdd int) (_r0 unsafe.Pointer, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "CbufferarrAsText(count)"); _err != nil {
+		return
+	}
+	var _n_maxdd int32
+	if _n_maxdd, _err = Int32Of(maxdd, "CbufferarrAsText(maxdd)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.cbufferarr_as_text((**C.Cbuffer)(unsafe.Pointer(cbarr)), C.int(count), C.int(maxdd))
+	_cret := C.cbufferarr_as_text((**C.Cbuffer)(unsafe.Pointer(cbarr)), C.int(_n_count), C.int(_n_maxdd))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -234,9 +258,13 @@ func CbufferIn(str string) (_r0 *Cbuffer, _err error) {
 
 // CbufferOut wraps MEOS C function cbuffer_out.
 func CbufferOut(cb *Cbuffer, maxdd int) (_r0 string, _err error) {
+	var _n_maxdd int32
+	if _n_maxdd, _err = Int32Of(maxdd, "CbufferOut(maxdd)"); _err != nil {
+		return
+	}
 	var _size C.size_t
 	C.meos_errno_reset()
-	_cret := C.cbuffer_out(cb._inner, C.int(maxdd), &_size)
+	_cret := C.cbuffer_out(cb._inner, C.int(_n_maxdd), &_size)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -296,8 +324,12 @@ func CbufferToSTBOX(cb *Cbuffer) (_r0 *STBox, _err error) {
 
 // CbufferarrToGeom wraps MEOS C function cbufferarr_to_geom.
 func CbufferarrToGeom(cbarr unsafe.Pointer, count int) (_r0 *Geom, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "CbufferarrToGeom(count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.cbufferarr_to_geom((**C.Cbuffer)(unsafe.Pointer(cbarr)), C.int(count))
+	_cret := C.cbufferarr_to_geom((**C.Cbuffer)(unsafe.Pointer(cbarr)), C.int(_n_count))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -366,8 +398,12 @@ func CbufferRadius(cb *Cbuffer) (_r0 float64, _err error) {
 
 // CbufferRound wraps MEOS C function cbuffer_round.
 func CbufferRound(cb *Cbuffer, maxdd int) (_r0 *Cbuffer, _err error) {
+	var _n_maxdd int32
+	if _n_maxdd, _err = Int32Of(maxdd, "CbufferRound(maxdd)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.cbuffer_round(cb._inner, C.int(maxdd))
+	_cret := C.cbuffer_round(cb._inner, C.int(_n_maxdd))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -376,8 +412,16 @@ func CbufferRound(cb *Cbuffer, maxdd int) (_r0 *Cbuffer, _err error) {
 
 // CbufferarrRound wraps MEOS C function cbufferarr_round.
 func CbufferarrRound(cbarr unsafe.Pointer, count int, maxdd int) (_r0 unsafe.Pointer, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "CbufferarrRound(count)"); _err != nil {
+		return
+	}
+	var _n_maxdd int32
+	if _n_maxdd, _err = Int32Of(maxdd, "CbufferarrRound(maxdd)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.cbufferarr_round((**C.Cbuffer)(unsafe.Pointer(cbarr)), C.int(count), C.int(maxdd))
+	_cret := C.cbufferarr_round((**C.Cbuffer)(unsafe.Pointer(cbarr)), C.int(_n_count), C.int(_n_maxdd))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -630,8 +674,12 @@ func CbuffersetIn(str string) (_r0 *Set, _err error) {
 
 // CbuffersetMake wraps MEOS C function cbufferset_make.
 func CbuffersetMake(values *Cbuffer, count int) (_r0 *Set, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "CbuffersetMake(count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.cbufferset_make(values._inner, C.int(count))
+	_cret := C.cbufferset_make(values._inner, C.int(_n_count))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -670,9 +718,13 @@ func CbuffersetStartValue(s *Set) (_r0 *Cbuffer, _err error) {
 
 // CbuffersetValueN wraps MEOS C function cbufferset_value_n.
 func CbuffersetValueN(s *Set, n int) (_r0 bool, _r1 *Cbuffer, _err error) {
+	var _n_n int32
+	if _n_n, _err = Int32Of(n, "CbuffersetValueN(n)"); _err != nil {
+		return
+	}
 	var _out_result *C.Cbuffer
 	C.meos_errno_reset()
-	_cret := C.cbufferset_value_n(s._inner, C.int(n), &_out_result)
+	_cret := C.cbufferset_value_n(s._inner, C.int(_n_n), &_out_result)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -966,9 +1018,13 @@ func TcbufferValueAtTimestamptz(temp *Temporal, t int64, strict bool) (_r0 bool,
 
 // TcbufferValueN wraps MEOS C function tcbuffer_value_n.
 func TcbufferValueN(temp *Temporal, n int) (_r0 bool, _r1 *Cbuffer, _err error) {
+	var _n_n int32
+	if _n_n, _err = Int32Of(n, "TcbufferValueN(n)"); _err != nil {
+		return
+	}
 	var _out_result *C.Cbuffer
 	C.meos_errno_reset()
-	_cret := C.tcbuffer_value_n(temp._inner, C.int(n), &_out_result)
+	_cret := C.tcbuffer_value_n(temp._inner, C.int(_n_n), &_out_result)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1217,8 +1273,16 @@ func MindistanceTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal, threshold flo
 
 // MindistanceTcbufferarrTcbufferarr wraps MEOS C function mindistance_tcbufferarr_tcbufferarr.
 func MindistanceTcbufferarrTcbufferarr(arr1 unsafe.Pointer, count1 int, arr2 unsafe.Pointer, count2 int) (_r0 float64, _err error) {
+	var _n_count1 int32
+	if _n_count1, _err = Int32Of(count1, "MindistanceTcbufferarrTcbufferarr(count1)"); _err != nil {
+		return
+	}
+	var _n_count2 int32
+	if _n_count2, _err = Int32Of(count2, "MindistanceTcbufferarrTcbufferarr(count2)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.mindistance_tcbufferarr_tcbufferarr((**C.Temporal)(unsafe.Pointer(arr1)), C.int(count1), (**C.Temporal)(unsafe.Pointer(arr2)), C.int(count2))
+	_cret := C.mindistance_tcbufferarr_tcbufferarr((**C.Temporal)(unsafe.Pointer(arr1)), C.int(_n_count1), (**C.Temporal)(unsafe.Pointer(arr2)), C.int(_n_count2))
 	if _err = meosError(); _err != nil {
 		return
 	}

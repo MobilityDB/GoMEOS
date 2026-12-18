@@ -198,13 +198,14 @@ func (x *IntSpanSet) Adjacent(other any) (bool, error) {
 		return x.op_adjacent_spanset_span(v)
 	case *SpanSet:
 		return x.op_adjacent_spanset_spanset(v)
+	case int:
+		w, err := functions.Int32Of(v, "Adjacent of IntSpanSet")
+		if err != nil {
+			return false, err
+		}
+		return x.op_adjacent_spanset_int(w)
 	case int32:
 		return x.op_adjacent_spanset_int(v)
-	case int:
-		if int(int32(v)) != v {
-			return false, fmt.Errorf("Adjacent of IntSpanSet: %d is out of the range of int32", v)
-		}
-		return x.op_adjacent_spanset_int(int32(v))
 	}
 	return false, fmt.Errorf("Adjacent of IntSpanSet takes no %T", other)
 }
@@ -226,13 +227,14 @@ func (x *IntSpanSet) Contains(other any) (bool, error) {
 		return x.op_contains_spanset_span(v)
 	case *SpanSet:
 		return x.op_contains_spanset_spanset(v)
+	case int:
+		w, err := functions.Int32Of(v, "Contains of IntSpanSet")
+		if err != nil {
+			return false, err
+		}
+		return x.op_contains_spanset_int(w)
 	case int32:
 		return x.op_contains_spanset_int(v)
-	case int:
-		if int(int32(v)) != v {
-			return false, fmt.Errorf("Contains of IntSpanSet: %d is out of the range of int32", v)
-		}
-		return x.op_contains_spanset_int(int32(v))
 	}
 	return false, fmt.Errorf("Contains of IntSpanSet takes no %T", other)
 }
@@ -276,13 +278,14 @@ func (x *IntSpanSet) Distance(other any) (int32, error) {
 		return x.op_distance_intspanset_intspan(v)
 	case *SpanSet:
 		return x.op_distance_intspanset_intspanset(v)
+	case int:
+		w, err := functions.Int32Of(v, "Distance of IntSpanSet")
+		if err != nil {
+			return 0, err
+		}
+		return x.op_distance_spanset_int(w)
 	case int32:
 		return x.op_distance_spanset_int(v)
-	case int:
-		if int(int32(v)) != v {
-			return 0, fmt.Errorf("Distance of IntSpanSet: %d is out of the range of int32", v)
-		}
-		return x.op_distance_spanset_int(int32(v))
 	}
 	return 0, fmt.Errorf("Distance of IntSpanSet takes no %T", other)
 }
@@ -306,13 +309,14 @@ func (x *IntSpanSet) Intersection(other any) (*SpanSet, error) {
 		return x.op_intersection_spanset_span(v)
 	case *SpanSet:
 		return x.op_intersection_spanset_spanset(v)
+	case int:
+		w, err := functions.Int32Of(v, "Intersection of IntSpanSet")
+		if err != nil {
+			return nil, err
+		}
+		return x.op_intersection_spanset_int(w)
 	case int32:
 		return x.op_intersection_spanset_int(v)
-	case int:
-		if int(int32(v)) != v {
-			return nil, fmt.Errorf("Intersection of IntSpanSet: %d is out of the range of int32", v)
-		}
-		return x.op_intersection_spanset_int(int32(v))
 	}
 	return nil, fmt.Errorf("Intersection of IntSpanSet takes no %T", other)
 }
@@ -334,13 +338,14 @@ func (x *IntSpanSet) Left(other any) (bool, error) {
 		return x.op_left_spanset_span(v)
 	case *SpanSet:
 		return x.op_left_spanset_spanset(v)
+	case int:
+		w, err := functions.Int32Of(v, "Left of IntSpanSet")
+		if err != nil {
+			return false, err
+		}
+		return x.op_left_spanset_int(w)
 	case int32:
 		return x.op_left_spanset_int(v)
-	case int:
-		if int(int32(v)) != v {
-			return false, fmt.Errorf("Left of IntSpanSet: %d is out of the range of int32", v)
-		}
-		return x.op_left_spanset_int(int32(v))
 	}
 	return false, fmt.Errorf("Left of IntSpanSet takes no %T", other)
 }
@@ -364,13 +369,14 @@ func (x *IntSpanSet) Minus(other any) (*SpanSet, error) {
 		return x.op_minus_spanset_span(v)
 	case *SpanSet:
 		return x.op_minus_spanset_spanset(v)
+	case int:
+		w, err := functions.Int32Of(v, "Minus of IntSpanSet")
+		if err != nil {
+			return nil, err
+		}
+		return x.op_minus_spanset_int(w)
 	case int32:
 		return x.op_minus_spanset_int(v)
-	case int:
-		if int(int32(v)) != v {
-			return nil, fmt.Errorf("Minus of IntSpanSet: %d is out of the range of int32", v)
-		}
-		return x.op_minus_spanset_int(int32(v))
 	}
 	return nil, fmt.Errorf("Minus of IntSpanSet takes no %T", other)
 }
@@ -392,13 +398,14 @@ func (x *IntSpanSet) Overleft(other any) (bool, error) {
 		return x.op_overleft_spanset_span(v)
 	case *SpanSet:
 		return x.op_overleft_spanset_spanset(v)
+	case int:
+		w, err := functions.Int32Of(v, "Overleft of IntSpanSet")
+		if err != nil {
+			return false, err
+		}
+		return x.op_overleft_spanset_int(w)
 	case int32:
 		return x.op_overleft_spanset_int(v)
-	case int:
-		if int(int32(v)) != v {
-			return false, fmt.Errorf("Overleft of IntSpanSet: %d is out of the range of int32", v)
-		}
-		return x.op_overleft_spanset_int(int32(v))
 	}
 	return false, fmt.Errorf("Overleft of IntSpanSet takes no %T", other)
 }
@@ -420,13 +427,14 @@ func (x *IntSpanSet) Overright(other any) (bool, error) {
 		return x.op_overright_spanset_span(v)
 	case *SpanSet:
 		return x.op_overright_spanset_spanset(v)
+	case int:
+		w, err := functions.Int32Of(v, "Overright of IntSpanSet")
+		if err != nil {
+			return false, err
+		}
+		return x.op_overright_spanset_int(w)
 	case int32:
 		return x.op_overright_spanset_int(v)
-	case int:
-		if int(int32(v)) != v {
-			return false, fmt.Errorf("Overright of IntSpanSet: %d is out of the range of int32", v)
-		}
-		return x.op_overright_spanset_int(int32(v))
 	}
 	return false, fmt.Errorf("Overright of IntSpanSet takes no %T", other)
 }
@@ -448,13 +456,14 @@ func (x *IntSpanSet) Right(other any) (bool, error) {
 		return x.op_right_spanset_span(v)
 	case *SpanSet:
 		return x.op_right_spanset_spanset(v)
+	case int:
+		w, err := functions.Int32Of(v, "Right of IntSpanSet")
+		if err != nil {
+			return false, err
+		}
+		return x.op_right_spanset_int(w)
 	case int32:
 		return x.op_right_spanset_int(v)
-	case int:
-		if int(int32(v)) != v {
-			return false, fmt.Errorf("Right of IntSpanSet: %d is out of the range of int32", v)
-		}
-		return x.op_right_spanset_int(int32(v))
 	}
 	return false, fmt.Errorf("Right of IntSpanSet takes no %T", other)
 }
@@ -478,13 +487,14 @@ func (x *IntSpanSet) Union(other any) (*SpanSet, error) {
 		return x.op_union_spanset_span(v)
 	case *SpanSet:
 		return x.op_union_spanset_spanset(v)
+	case int:
+		w, err := functions.Int32Of(v, "Union of IntSpanSet")
+		if err != nil {
+			return nil, err
+		}
+		return x.op_union_spanset_int(w)
 	case int32:
 		return x.op_union_spanset_int(v)
-	case int:
-		if int(int32(v)) != v {
-			return nil, fmt.Errorf("Union of IntSpanSet: %d is out of the range of int32", v)
-		}
-		return x.op_union_spanset_int(int32(v))
 	}
 	return nil, fmt.Errorf("Union of IntSpanSet takes no %T", other)
 }

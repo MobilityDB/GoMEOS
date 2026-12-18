@@ -392,14 +392,15 @@ func (x *TInt) AEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_eq_temporal_temporal(v)
+	case int:
+		w, err := functions.Int32Of(v, "AEqual of TInt")
+		if err != nil {
+			return 0, false, err
+		}
+		r, err := x.op_always_eq_tint_int(w)
+		return r, err == nil, err
 	case int32:
 		r, err := x.op_always_eq_tint_int(v)
-		return r, err == nil, err
-	case int:
-		if int(int32(v)) != v {
-			return 0, false, fmt.Errorf("AEqual of TInt: %d is out of the range of int32", v)
-		}
-		r, err := x.op_always_eq_tint_int(int32(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("AEqual of TInt takes no %T", other)
@@ -420,14 +421,15 @@ func (x *TInt) AGreaterEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_ge_temporal_temporal(v)
+	case int:
+		w, err := functions.Int32Of(v, "AGreaterEqual of TInt")
+		if err != nil {
+			return 0, false, err
+		}
+		r, err := x.op_always_ge_tint_int(w)
+		return r, err == nil, err
 	case int32:
 		r, err := x.op_always_ge_tint_int(v)
-		return r, err == nil, err
-	case int:
-		if int(int32(v)) != v {
-			return 0, false, fmt.Errorf("AGreaterEqual of TInt: %d is out of the range of int32", v)
-		}
-		r, err := x.op_always_ge_tint_int(int32(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("AGreaterEqual of TInt takes no %T", other)
@@ -448,14 +450,15 @@ func (x *TInt) AGreaterThan(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_gt_temporal_temporal(v)
+	case int:
+		w, err := functions.Int32Of(v, "AGreaterThan of TInt")
+		if err != nil {
+			return 0, false, err
+		}
+		r, err := x.op_always_gt_tint_int(w)
+		return r, err == nil, err
 	case int32:
 		r, err := x.op_always_gt_tint_int(v)
-		return r, err == nil, err
-	case int:
-		if int(int32(v)) != v {
-			return 0, false, fmt.Errorf("AGreaterThan of TInt: %d is out of the range of int32", v)
-		}
-		r, err := x.op_always_gt_tint_int(int32(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("AGreaterThan of TInt takes no %T", other)
@@ -476,14 +479,15 @@ func (x *TInt) ALessEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_le_temporal_temporal(v)
+	case int:
+		w, err := functions.Int32Of(v, "ALessEqual of TInt")
+		if err != nil {
+			return 0, false, err
+		}
+		r, err := x.op_always_le_tint_int(w)
+		return r, err == nil, err
 	case int32:
 		r, err := x.op_always_le_tint_int(v)
-		return r, err == nil, err
-	case int:
-		if int(int32(v)) != v {
-			return 0, false, fmt.Errorf("ALessEqual of TInt: %d is out of the range of int32", v)
-		}
-		r, err := x.op_always_le_tint_int(int32(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("ALessEqual of TInt takes no %T", other)
@@ -504,14 +508,15 @@ func (x *TInt) ALessThan(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_lt_temporal_temporal(v)
+	case int:
+		w, err := functions.Int32Of(v, "ALessThan of TInt")
+		if err != nil {
+			return 0, false, err
+		}
+		r, err := x.op_always_lt_tint_int(w)
+		return r, err == nil, err
 	case int32:
 		r, err := x.op_always_lt_tint_int(v)
-		return r, err == nil, err
-	case int:
-		if int(int32(v)) != v {
-			return 0, false, fmt.Errorf("ALessThan of TInt: %d is out of the range of int32", v)
-		}
-		r, err := x.op_always_lt_tint_int(int32(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("ALessThan of TInt takes no %T", other)
@@ -532,14 +537,15 @@ func (x *TInt) ANotEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_ne_temporal_temporal(v)
+	case int:
+		w, err := functions.Int32Of(v, "ANotEqual of TInt")
+		if err != nil {
+			return 0, false, err
+		}
+		r, err := x.op_always_ne_tint_int(w)
+		return r, err == nil, err
 	case int32:
 		r, err := x.op_always_ne_tint_int(v)
-		return r, err == nil, err
-	case int:
-		if int(int32(v)) != v {
-			return 0, false, fmt.Errorf("ANotEqual of TInt: %d is out of the range of int32", v)
-		}
-		r, err := x.op_always_ne_tint_int(int32(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("ANotEqual of TInt takes no %T", other)
@@ -550,14 +556,15 @@ func (x *TInt) AlwaysEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_eq_temporal_temporal(v)
+	case int:
+		w, err := functions.Int32Of(v, "AlwaysEqual of TInt")
+		if err != nil {
+			return 0, false, err
+		}
+		r, err := x.op_always_eq_tint_int(w)
+		return r, err == nil, err
 	case int32:
 		r, err := x.op_always_eq_tint_int(v)
-		return r, err == nil, err
-	case int:
-		if int(int32(v)) != v {
-			return 0, false, fmt.Errorf("AlwaysEqual of TInt: %d is out of the range of int32", v)
-		}
-		r, err := x.op_always_eq_tint_int(int32(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("AlwaysEqual of TInt takes no %T", other)
@@ -568,14 +575,15 @@ func (x *TInt) AlwaysGreaterEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_ge_temporal_temporal(v)
+	case int:
+		w, err := functions.Int32Of(v, "AlwaysGreaterEqual of TInt")
+		if err != nil {
+			return 0, false, err
+		}
+		r, err := x.op_always_ge_tint_int(w)
+		return r, err == nil, err
 	case int32:
 		r, err := x.op_always_ge_tint_int(v)
-		return r, err == nil, err
-	case int:
-		if int(int32(v)) != v {
-			return 0, false, fmt.Errorf("AlwaysGreaterEqual of TInt: %d is out of the range of int32", v)
-		}
-		r, err := x.op_always_ge_tint_int(int32(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("AlwaysGreaterEqual of TInt takes no %T", other)
@@ -586,14 +594,15 @@ func (x *TInt) AlwaysGreaterThan(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_gt_temporal_temporal(v)
+	case int:
+		w, err := functions.Int32Of(v, "AlwaysGreaterThan of TInt")
+		if err != nil {
+			return 0, false, err
+		}
+		r, err := x.op_always_gt_tint_int(w)
+		return r, err == nil, err
 	case int32:
 		r, err := x.op_always_gt_tint_int(v)
-		return r, err == nil, err
-	case int:
-		if int(int32(v)) != v {
-			return 0, false, fmt.Errorf("AlwaysGreaterThan of TInt: %d is out of the range of int32", v)
-		}
-		r, err := x.op_always_gt_tint_int(int32(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("AlwaysGreaterThan of TInt takes no %T", other)
@@ -604,14 +613,15 @@ func (x *TInt) AlwaysLessEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_le_temporal_temporal(v)
+	case int:
+		w, err := functions.Int32Of(v, "AlwaysLessEqual of TInt")
+		if err != nil {
+			return 0, false, err
+		}
+		r, err := x.op_always_le_tint_int(w)
+		return r, err == nil, err
 	case int32:
 		r, err := x.op_always_le_tint_int(v)
-		return r, err == nil, err
-	case int:
-		if int(int32(v)) != v {
-			return 0, false, fmt.Errorf("AlwaysLessEqual of TInt: %d is out of the range of int32", v)
-		}
-		r, err := x.op_always_le_tint_int(int32(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("AlwaysLessEqual of TInt takes no %T", other)
@@ -622,14 +632,15 @@ func (x *TInt) AlwaysLessThan(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_lt_temporal_temporal(v)
+	case int:
+		w, err := functions.Int32Of(v, "AlwaysLessThan of TInt")
+		if err != nil {
+			return 0, false, err
+		}
+		r, err := x.op_always_lt_tint_int(w)
+		return r, err == nil, err
 	case int32:
 		r, err := x.op_always_lt_tint_int(v)
-		return r, err == nil, err
-	case int:
-		if int(int32(v)) != v {
-			return 0, false, fmt.Errorf("AlwaysLessThan of TInt: %d is out of the range of int32", v)
-		}
-		r, err := x.op_always_lt_tint_int(int32(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("AlwaysLessThan of TInt takes no %T", other)
@@ -640,14 +651,15 @@ func (x *TInt) AlwaysNotEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_ne_temporal_temporal(v)
+	case int:
+		w, err := functions.Int32Of(v, "AlwaysNotEqual of TInt")
+		if err != nil {
+			return 0, false, err
+		}
+		r, err := x.op_always_ne_tint_int(w)
+		return r, err == nil, err
 	case int32:
 		r, err := x.op_always_ne_tint_int(v)
-		return r, err == nil, err
-	case int:
-		if int(int32(v)) != v {
-			return 0, false, fmt.Errorf("AlwaysNotEqual of TInt: %d is out of the range of int32", v)
-		}
-		r, err := x.op_always_ne_tint_int(int32(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("AlwaysNotEqual of TInt takes no %T", other)
@@ -668,14 +680,15 @@ func (x *TInt) EEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_eq_temporal_temporal(v)
+	case int:
+		w, err := functions.Int32Of(v, "EEqual of TInt")
+		if err != nil {
+			return 0, false, err
+		}
+		r, err := x.op_ever_eq_tint_int(w)
+		return r, err == nil, err
 	case int32:
 		r, err := x.op_ever_eq_tint_int(v)
-		return r, err == nil, err
-	case int:
-		if int(int32(v)) != v {
-			return 0, false, fmt.Errorf("EEqual of TInt: %d is out of the range of int32", v)
-		}
-		r, err := x.op_ever_eq_tint_int(int32(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("EEqual of TInt takes no %T", other)
@@ -696,14 +709,15 @@ func (x *TInt) EGreaterEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_ge_temporal_temporal(v)
+	case int:
+		w, err := functions.Int32Of(v, "EGreaterEqual of TInt")
+		if err != nil {
+			return 0, false, err
+		}
+		r, err := x.op_ever_ge_tint_int(w)
+		return r, err == nil, err
 	case int32:
 		r, err := x.op_ever_ge_tint_int(v)
-		return r, err == nil, err
-	case int:
-		if int(int32(v)) != v {
-			return 0, false, fmt.Errorf("EGreaterEqual of TInt: %d is out of the range of int32", v)
-		}
-		r, err := x.op_ever_ge_tint_int(int32(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("EGreaterEqual of TInt takes no %T", other)
@@ -724,14 +738,15 @@ func (x *TInt) EGreaterThan(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_gt_temporal_temporal(v)
+	case int:
+		w, err := functions.Int32Of(v, "EGreaterThan of TInt")
+		if err != nil {
+			return 0, false, err
+		}
+		r, err := x.op_ever_gt_tint_int(w)
+		return r, err == nil, err
 	case int32:
 		r, err := x.op_ever_gt_tint_int(v)
-		return r, err == nil, err
-	case int:
-		if int(int32(v)) != v {
-			return 0, false, fmt.Errorf("EGreaterThan of TInt: %d is out of the range of int32", v)
-		}
-		r, err := x.op_ever_gt_tint_int(int32(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("EGreaterThan of TInt takes no %T", other)
@@ -752,14 +767,15 @@ func (x *TInt) ELessEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_le_temporal_temporal(v)
+	case int:
+		w, err := functions.Int32Of(v, "ELessEqual of TInt")
+		if err != nil {
+			return 0, false, err
+		}
+		r, err := x.op_ever_le_tint_int(w)
+		return r, err == nil, err
 	case int32:
 		r, err := x.op_ever_le_tint_int(v)
-		return r, err == nil, err
-	case int:
-		if int(int32(v)) != v {
-			return 0, false, fmt.Errorf("ELessEqual of TInt: %d is out of the range of int32", v)
-		}
-		r, err := x.op_ever_le_tint_int(int32(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("ELessEqual of TInt takes no %T", other)
@@ -780,14 +796,15 @@ func (x *TInt) ELessThan(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_lt_temporal_temporal(v)
+	case int:
+		w, err := functions.Int32Of(v, "ELessThan of TInt")
+		if err != nil {
+			return 0, false, err
+		}
+		r, err := x.op_ever_lt_tint_int(w)
+		return r, err == nil, err
 	case int32:
 		r, err := x.op_ever_lt_tint_int(v)
-		return r, err == nil, err
-	case int:
-		if int(int32(v)) != v {
-			return 0, false, fmt.Errorf("ELessThan of TInt: %d is out of the range of int32", v)
-		}
-		r, err := x.op_ever_lt_tint_int(int32(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("ELessThan of TInt takes no %T", other)
@@ -808,14 +825,15 @@ func (x *TInt) ENotEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_ne_temporal_temporal(v)
+	case int:
+		w, err := functions.Int32Of(v, "ENotEqual of TInt")
+		if err != nil {
+			return 0, false, err
+		}
+		r, err := x.op_ever_ne_tint_int(w)
+		return r, err == nil, err
 	case int32:
 		r, err := x.op_ever_ne_tint_int(v)
-		return r, err == nil, err
-	case int:
-		if int(int32(v)) != v {
-			return 0, false, fmt.Errorf("ENotEqual of TInt: %d is out of the range of int32", v)
-		}
-		r, err := x.op_ever_ne_tint_int(int32(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("ENotEqual of TInt takes no %T", other)
@@ -826,14 +844,15 @@ func (x *TInt) EverEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_eq_temporal_temporal(v)
+	case int:
+		w, err := functions.Int32Of(v, "EverEqual of TInt")
+		if err != nil {
+			return 0, false, err
+		}
+		r, err := x.op_ever_eq_tint_int(w)
+		return r, err == nil, err
 	case int32:
 		r, err := x.op_ever_eq_tint_int(v)
-		return r, err == nil, err
-	case int:
-		if int(int32(v)) != v {
-			return 0, false, fmt.Errorf("EverEqual of TInt: %d is out of the range of int32", v)
-		}
-		r, err := x.op_ever_eq_tint_int(int32(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("EverEqual of TInt takes no %T", other)
@@ -844,14 +863,15 @@ func (x *TInt) EverGreaterEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_ge_temporal_temporal(v)
+	case int:
+		w, err := functions.Int32Of(v, "EverGreaterEqual of TInt")
+		if err != nil {
+			return 0, false, err
+		}
+		r, err := x.op_ever_ge_tint_int(w)
+		return r, err == nil, err
 	case int32:
 		r, err := x.op_ever_ge_tint_int(v)
-		return r, err == nil, err
-	case int:
-		if int(int32(v)) != v {
-			return 0, false, fmt.Errorf("EverGreaterEqual of TInt: %d is out of the range of int32", v)
-		}
-		r, err := x.op_ever_ge_tint_int(int32(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("EverGreaterEqual of TInt takes no %T", other)
@@ -862,14 +882,15 @@ func (x *TInt) EverGreaterThan(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_gt_temporal_temporal(v)
+	case int:
+		w, err := functions.Int32Of(v, "EverGreaterThan of TInt")
+		if err != nil {
+			return 0, false, err
+		}
+		r, err := x.op_ever_gt_tint_int(w)
+		return r, err == nil, err
 	case int32:
 		r, err := x.op_ever_gt_tint_int(v)
-		return r, err == nil, err
-	case int:
-		if int(int32(v)) != v {
-			return 0, false, fmt.Errorf("EverGreaterThan of TInt: %d is out of the range of int32", v)
-		}
-		r, err := x.op_ever_gt_tint_int(int32(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("EverGreaterThan of TInt takes no %T", other)
@@ -880,14 +901,15 @@ func (x *TInt) EverLessEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_le_temporal_temporal(v)
+	case int:
+		w, err := functions.Int32Of(v, "EverLessEqual of TInt")
+		if err != nil {
+			return 0, false, err
+		}
+		r, err := x.op_ever_le_tint_int(w)
+		return r, err == nil, err
 	case int32:
 		r, err := x.op_ever_le_tint_int(v)
-		return r, err == nil, err
-	case int:
-		if int(int32(v)) != v {
-			return 0, false, fmt.Errorf("EverLessEqual of TInt: %d is out of the range of int32", v)
-		}
-		r, err := x.op_ever_le_tint_int(int32(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("EverLessEqual of TInt takes no %T", other)
@@ -898,14 +920,15 @@ func (x *TInt) EverLessThan(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_lt_temporal_temporal(v)
+	case int:
+		w, err := functions.Int32Of(v, "EverLessThan of TInt")
+		if err != nil {
+			return 0, false, err
+		}
+		r, err := x.op_ever_lt_tint_int(w)
+		return r, err == nil, err
 	case int32:
 		r, err := x.op_ever_lt_tint_int(v)
-		return r, err == nil, err
-	case int:
-		if int(int32(v)) != v {
-			return 0, false, fmt.Errorf("EverLessThan of TInt: %d is out of the range of int32", v)
-		}
-		r, err := x.op_ever_lt_tint_int(int32(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("EverLessThan of TInt takes no %T", other)
@@ -916,14 +939,15 @@ func (x *TInt) EverNotEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_ne_temporal_temporal(v)
+	case int:
+		w, err := functions.Int32Of(v, "EverNotEqual of TInt")
+		if err != nil {
+			return 0, false, err
+		}
+		r, err := x.op_ever_ne_tint_int(w)
+		return r, err == nil, err
 	case int32:
 		r, err := x.op_ever_ne_tint_int(v)
-		return r, err == nil, err
-	case int:
-		if int(int32(v)) != v {
-			return 0, false, fmt.Errorf("EverNotEqual of TInt: %d is out of the range of int32", v)
-		}
-		r, err := x.op_ever_ne_tint_int(int32(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("EverNotEqual of TInt takes no %T", other)
@@ -988,14 +1012,15 @@ func (x *TInt) Nad(other any) (int32, bool, error) {
 		return x.op_nad_tint_tbox(v)
 	case *Temporal:
 		return x.op_nad_tint_tint(v)
+	case int:
+		w, err := functions.Int32Of(v, "Nad of TInt")
+		if err != nil {
+			return 0, false, err
+		}
+		r, err := x.op_nad_tint_int(w)
+		return r, err == nil, err
 	case int32:
 		r, err := x.op_nad_tint_int(v)
-		return r, err == nil, err
-	case int:
-		if int(int32(v)) != v {
-			return 0, false, fmt.Errorf("Nad of TInt: %d is out of the range of int32", v)
-		}
-		r, err := x.op_nad_tint_int(int32(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("Nad of TInt takes no %T", other)
@@ -1016,13 +1041,14 @@ func (x *TInt) TAdd(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_add_tnumber_tnumber(v)
+	case int:
+		w, err := functions.Int32Of(v, "TAdd of TInt")
+		if err != nil {
+			return nil, err
+		}
+		return x.op_add_tint_int(w)
 	case int32:
 		return x.op_add_tint_int(v)
-	case int:
-		if int(int32(v)) != v {
-			return nil, fmt.Errorf("TAdd of TInt: %d is out of the range of int32", v)
-		}
-		return x.op_add_tint_int(int32(v))
 	}
 	return nil, fmt.Errorf("TAdd of TInt takes no %T", other)
 }
@@ -1043,7 +1069,11 @@ func (x *TInt) TDistance(other any) (*Temporal, error) {
 	case *Temporal:
 		return x.op_tdistance_tnumber_tnumber(v)
 	case int:
-		return x.op_tdistance_tint_int(v)
+		w, err := functions.Int32Of(v, "TDistance of TInt")
+		if err != nil {
+			return nil, err
+		}
+		return x.op_tdistance_tint_int(int(w))
 	}
 	return nil, fmt.Errorf("TDistance of TInt takes no %T", other)
 }
@@ -1063,13 +1093,14 @@ func (x *TInt) TDiv(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_div_tnumber_tnumber(v)
+	case int:
+		w, err := functions.Int32Of(v, "TDiv of TInt")
+		if err != nil {
+			return nil, err
+		}
+		return x.op_div_tint_int(w)
 	case int32:
 		return x.op_div_tint_int(v)
-	case int:
-		if int(int32(v)) != v {
-			return nil, fmt.Errorf("TDiv of TInt: %d is out of the range of int32", v)
-		}
-		return x.op_div_tint_int(int32(v))
 	}
 	return nil, fmt.Errorf("TDiv of TInt takes no %T", other)
 }
@@ -1089,13 +1120,14 @@ func (x *TInt) TEqual(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_teq_temporal_temporal(v)
+	case int:
+		w, err := functions.Int32Of(v, "TEqual of TInt")
+		if err != nil {
+			return nil, err
+		}
+		return x.op_teq_tint_int(w)
 	case int32:
 		return x.op_teq_tint_int(v)
-	case int:
-		if int(int32(v)) != v {
-			return nil, fmt.Errorf("TEqual of TInt: %d is out of the range of int32", v)
-		}
-		return x.op_teq_tint_int(int32(v))
 	}
 	return nil, fmt.Errorf("TEqual of TInt takes no %T", other)
 }
@@ -1115,13 +1147,14 @@ func (x *TInt) TGreaterEqual(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_tge_temporal_temporal(v)
+	case int:
+		w, err := functions.Int32Of(v, "TGreaterEqual of TInt")
+		if err != nil {
+			return nil, err
+		}
+		return x.op_tge_tint_int(w)
 	case int32:
 		return x.op_tge_tint_int(v)
-	case int:
-		if int(int32(v)) != v {
-			return nil, fmt.Errorf("TGreaterEqual of TInt: %d is out of the range of int32", v)
-		}
-		return x.op_tge_tint_int(int32(v))
 	}
 	return nil, fmt.Errorf("TGreaterEqual of TInt takes no %T", other)
 }
@@ -1141,13 +1174,14 @@ func (x *TInt) TGreaterThan(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_tgt_temporal_temporal(v)
+	case int:
+		w, err := functions.Int32Of(v, "TGreaterThan of TInt")
+		if err != nil {
+			return nil, err
+		}
+		return x.op_tgt_tint_int(w)
 	case int32:
 		return x.op_tgt_tint_int(v)
-	case int:
-		if int(int32(v)) != v {
-			return nil, fmt.Errorf("TGreaterThan of TInt: %d is out of the range of int32", v)
-		}
-		return x.op_tgt_tint_int(int32(v))
 	}
 	return nil, fmt.Errorf("TGreaterThan of TInt takes no %T", other)
 }
@@ -1167,13 +1201,14 @@ func (x *TInt) TLessEqual(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_tle_temporal_temporal(v)
+	case int:
+		w, err := functions.Int32Of(v, "TLessEqual of TInt")
+		if err != nil {
+			return nil, err
+		}
+		return x.op_tle_tint_int(w)
 	case int32:
 		return x.op_tle_tint_int(v)
-	case int:
-		if int(int32(v)) != v {
-			return nil, fmt.Errorf("TLessEqual of TInt: %d is out of the range of int32", v)
-		}
-		return x.op_tle_tint_int(int32(v))
 	}
 	return nil, fmt.Errorf("TLessEqual of TInt takes no %T", other)
 }
@@ -1193,13 +1228,14 @@ func (x *TInt) TLessThan(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_tlt_temporal_temporal(v)
+	case int:
+		w, err := functions.Int32Of(v, "TLessThan of TInt")
+		if err != nil {
+			return nil, err
+		}
+		return x.op_tlt_tint_int(w)
 	case int32:
 		return x.op_tlt_tint_int(v)
-	case int:
-		if int(int32(v)) != v {
-			return nil, fmt.Errorf("TLessThan of TInt: %d is out of the range of int32", v)
-		}
-		return x.op_tlt_tint_int(int32(v))
 	}
 	return nil, fmt.Errorf("TLessThan of TInt takes no %T", other)
 }
@@ -1219,13 +1255,14 @@ func (x *TInt) TMul(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_mul_tnumber_tnumber(v)
+	case int:
+		w, err := functions.Int32Of(v, "TMul of TInt")
+		if err != nil {
+			return nil, err
+		}
+		return x.op_mul_tint_int(w)
 	case int32:
 		return x.op_mul_tint_int(v)
-	case int:
-		if int(int32(v)) != v {
-			return nil, fmt.Errorf("TMul of TInt: %d is out of the range of int32", v)
-		}
-		return x.op_mul_tint_int(int32(v))
 	}
 	return nil, fmt.Errorf("TMul of TInt takes no %T", other)
 }
@@ -1245,13 +1282,14 @@ func (x *TInt) TNotEqual(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_tne_temporal_temporal(v)
+	case int:
+		w, err := functions.Int32Of(v, "TNotEqual of TInt")
+		if err != nil {
+			return nil, err
+		}
+		return x.op_tne_tint_int(w)
 	case int32:
 		return x.op_tne_tint_int(v)
-	case int:
-		if int(int32(v)) != v {
-			return nil, fmt.Errorf("TNotEqual of TInt: %d is out of the range of int32", v)
-		}
-		return x.op_tne_tint_int(int32(v))
 	}
 	return nil, fmt.Errorf("TNotEqual of TInt takes no %T", other)
 }
@@ -1271,13 +1309,14 @@ func (x *TInt) TSub(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_sub_tnumber_tnumber(v)
+	case int:
+		w, err := functions.Int32Of(v, "TSub of TInt")
+		if err != nil {
+			return nil, err
+		}
+		return x.op_sub_tint_int(w)
 	case int32:
 		return x.op_sub_tint_int(v)
-	case int:
-		if int(int32(v)) != v {
-			return nil, fmt.Errorf("TSub of TInt: %d is out of the range of int32", v)
-		}
-		return x.op_sub_tint_int(int32(v))
 	}
 	return nil, fmt.Errorf("TSub of TInt takes no %T", other)
 }
@@ -1287,13 +1326,14 @@ func (x *TInt) TemporalEqual(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_teq_temporal_temporal(v)
+	case int:
+		w, err := functions.Int32Of(v, "TemporalEqual of TInt")
+		if err != nil {
+			return nil, err
+		}
+		return x.op_teq_tint_int(w)
 	case int32:
 		return x.op_teq_tint_int(v)
-	case int:
-		if int(int32(v)) != v {
-			return nil, fmt.Errorf("TemporalEqual of TInt: %d is out of the range of int32", v)
-		}
-		return x.op_teq_tint_int(int32(v))
 	}
 	return nil, fmt.Errorf("TemporalEqual of TInt takes no %T", other)
 }
@@ -1303,13 +1343,14 @@ func (x *TInt) TemporalGreaterEqual(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_tge_temporal_temporal(v)
+	case int:
+		w, err := functions.Int32Of(v, "TemporalGreaterEqual of TInt")
+		if err != nil {
+			return nil, err
+		}
+		return x.op_tge_tint_int(w)
 	case int32:
 		return x.op_tge_tint_int(v)
-	case int:
-		if int(int32(v)) != v {
-			return nil, fmt.Errorf("TemporalGreaterEqual of TInt: %d is out of the range of int32", v)
-		}
-		return x.op_tge_tint_int(int32(v))
 	}
 	return nil, fmt.Errorf("TemporalGreaterEqual of TInt takes no %T", other)
 }
@@ -1319,13 +1360,14 @@ func (x *TInt) TemporalGreaterThan(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_tgt_temporal_temporal(v)
+	case int:
+		w, err := functions.Int32Of(v, "TemporalGreaterThan of TInt")
+		if err != nil {
+			return nil, err
+		}
+		return x.op_tgt_tint_int(w)
 	case int32:
 		return x.op_tgt_tint_int(v)
-	case int:
-		if int(int32(v)) != v {
-			return nil, fmt.Errorf("TemporalGreaterThan of TInt: %d is out of the range of int32", v)
-		}
-		return x.op_tgt_tint_int(int32(v))
 	}
 	return nil, fmt.Errorf("TemporalGreaterThan of TInt takes no %T", other)
 }
@@ -1335,13 +1377,14 @@ func (x *TInt) TemporalLessEqual(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_tle_temporal_temporal(v)
+	case int:
+		w, err := functions.Int32Of(v, "TemporalLessEqual of TInt")
+		if err != nil {
+			return nil, err
+		}
+		return x.op_tle_tint_int(w)
 	case int32:
 		return x.op_tle_tint_int(v)
-	case int:
-		if int(int32(v)) != v {
-			return nil, fmt.Errorf("TemporalLessEqual of TInt: %d is out of the range of int32", v)
-		}
-		return x.op_tle_tint_int(int32(v))
 	}
 	return nil, fmt.Errorf("TemporalLessEqual of TInt takes no %T", other)
 }
@@ -1351,13 +1394,14 @@ func (x *TInt) TemporalLessThan(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_tlt_temporal_temporal(v)
+	case int:
+		w, err := functions.Int32Of(v, "TemporalLessThan of TInt")
+		if err != nil {
+			return nil, err
+		}
+		return x.op_tlt_tint_int(w)
 	case int32:
 		return x.op_tlt_tint_int(v)
-	case int:
-		if int(int32(v)) != v {
-			return nil, fmt.Errorf("TemporalLessThan of TInt: %d is out of the range of int32", v)
-		}
-		return x.op_tlt_tint_int(int32(v))
 	}
 	return nil, fmt.Errorf("TemporalLessThan of TInt takes no %T", other)
 }
@@ -1367,13 +1411,14 @@ func (x *TInt) TemporalNotEqual(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_tne_temporal_temporal(v)
+	case int:
+		w, err := functions.Int32Of(v, "TemporalNotEqual of TInt")
+		if err != nil {
+			return nil, err
+		}
+		return x.op_tne_tint_int(w)
 	case int32:
 		return x.op_tne_tint_int(v)
-	case int:
-		if int(int32(v)) != v {
-			return nil, fmt.Errorf("TemporalNotEqual of TInt: %d is out of the range of int32", v)
-		}
-		return x.op_tne_tint_int(int32(v))
 	}
 	return nil, fmt.Errorf("TemporalNotEqual of TInt takes no %T", other)
 }

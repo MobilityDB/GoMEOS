@@ -294,8 +294,16 @@ func TimeLt(time1 int64, time2 int64) (_r0 bool, _err error) {
 
 // TimeMake wraps MEOS C function time_make.
 func TimeMake(tm_hour int, tm_min int, sec float64) (_r0 int64, _err error) {
+	var _n_tm_hour int32
+	if _n_tm_hour, _err = Int32Of(tm_hour, "TimeMake(tm_hour)"); _err != nil {
+		return
+	}
+	var _n_tm_min int32
+	if _n_tm_min, _err = Int32Of(tm_min, "TimeMake(tm_min)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.time_make(C.int(tm_hour), C.int(tm_min), C.double(sec))
+	_cret := C.time_make(C.int(_n_tm_hour), C.int(_n_tm_min), C.double(sec))
 	if _err = meosError(); _err != nil {
 		return
 	}

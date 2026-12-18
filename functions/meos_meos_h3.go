@@ -266,8 +266,12 @@ func H3indexHashExtended(cell H3Index, seed uint64) (_r0 uint64, _err error) {
 
 // H3GridDisk wraps MEOS C function h3_grid_disk.
 func H3GridDisk(origin H3Index, k int) (_r0 *Set, _err error) {
+	var _n_k int32
+	if _n_k, _err = Int32Of(k, "H3GridDisk(k)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.h3_grid_disk(C.H3Index(origin), C.int(k))
+	_cret := C.h3_grid_disk(C.H3Index(origin), C.int(_n_k))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -276,8 +280,12 @@ func H3GridDisk(origin H3Index, k int) (_r0 *Set, _err error) {
 
 // H3CellToChildren wraps MEOS C function h3_cell_to_children.
 func H3CellToChildren(origin H3Index, resolution int) (_r0 *Set, _err error) {
+	var _n_resolution int32
+	if _n_resolution, _err = Int32Of(resolution, "H3CellToChildren(resolution)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.h3_cell_to_children(C.H3Index(origin), C.int(resolution))
+	_cret := C.h3_cell_to_children(C.H3Index(origin), C.int(_n_resolution))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -296,8 +304,12 @@ func H3CompactCells(cells *Set) (_r0 *Set, _err error) {
 
 // H3UncompactCells wraps MEOS C function h3_uncompact_cells.
 func H3UncompactCells(cells *Set, resolution int) (_r0 *Set, _err error) {
+	var _n_resolution int32
+	if _n_resolution, _err = Int32Of(resolution, "H3UncompactCells(resolution)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.h3_uncompact_cells(cells._inner, C.int(resolution))
+	_cret := C.h3_uncompact_cells(cells._inner, C.int(_n_resolution))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -306,8 +318,12 @@ func H3UncompactCells(cells *Set, resolution int) (_r0 *Set, _err error) {
 
 // H3GridRing wraps MEOS C function h3_grid_ring.
 func H3GridRing(origin H3Index, k int) (_r0 *Set, _err error) {
+	var _n_k int32
+	if _n_k, _err = Int32Of(k, "H3GridRing(k)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.h3_grid_ring(C.H3Index(origin), C.int(k))
+	_cret := C.h3_grid_ring(C.H3Index(origin), C.int(_n_k))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -560,8 +576,12 @@ func Th3indexseqsetFromBaseTstzspanset(value H3Index, ss *SpanSet) (_r0 *TSequen
 
 // Th3indexseqMake wraps MEOS C function th3indexseq_make.
 func Th3indexseqMake(values unsafe.Pointer, times unsafe.Pointer, count int, lower_inc bool, upper_inc bool) (_r0 *TSequence, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "Th3indexseqMake(count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.th3indexseq_make((*C.H3Index)(unsafe.Pointer(values)), (*C.TimestampTz)(unsafe.Pointer(times)), C.int(count), C.bool(lower_inc), C.bool(upper_inc))
+	_cret := C.th3indexseq_make((*C.H3Index)(unsafe.Pointer(values)), (*C.TimestampTz)(unsafe.Pointer(times)), C.int(_n_count), C.bool(lower_inc), C.bool(upper_inc))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -570,8 +590,12 @@ func Th3indexseqMake(values unsafe.Pointer, times unsafe.Pointer, count int, low
 
 // Th3indexseqsetMake wraps MEOS C function th3indexseqset_make.
 func Th3indexseqsetMake(sequences unsafe.Pointer, count int) (_r0 *TSequenceSet, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "Th3indexseqsetMake(count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.th3indexseqset_make((**C.TSequence)(unsafe.Pointer(sequences)), C.int(count))
+	_cret := C.th3indexseqset_make((**C.TSequence)(unsafe.Pointer(sequences)), C.int(_n_count))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -610,9 +634,13 @@ func Th3indexValue(temp *Temporal) (_r0 H3Index, _err error) {
 
 // Th3indexValueN wraps MEOS C function th3index_value_n.
 func Th3indexValueN(temp *Temporal, n int) (_r0 bool, _r1 H3Index, _err error) {
+	var _n_n int32
+	if _n_n, _err = Int32Of(n, "Th3indexValueN(n)"); _err != nil {
+		return
+	}
 	var _out_result C.H3Index
 	C.meos_errno_reset()
-	_cret := C.th3index_value_n(temp._inner, C.int(n), &_out_result)
+	_cret := C.th3index_value_n(temp._inner, C.int(_n_n), &_out_result)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1034,8 +1062,12 @@ func H3indexsetIn(str string) (_r0 *Set, _err error) {
 
 // H3indexsetMake wraps MEOS C function h3indexset_make.
 func H3indexsetMake(values unsafe.Pointer, count int) (_r0 *Set, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "H3indexsetMake(count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.h3indexset_make((*C.H3Index)(unsafe.Pointer(values)), C.int(count))
+	_cret := C.h3indexset_make((*C.H3Index)(unsafe.Pointer(values)), C.int(_n_count))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1064,9 +1096,13 @@ func H3indexsetStartValue(s *Set) (_r0 H3Index, _err error) {
 
 // H3indexsetValueN wraps MEOS C function h3indexset_value_n.
 func H3indexsetValueN(s *Set, n int) (_r0 bool, _r1 H3Index, _err error) {
+	var _n_n int32
+	if _n_n, _err = Int32Of(n, "H3indexsetValueN(n)"); _err != nil {
+		return
+	}
 	var _out_result C.H3Index
 	C.meos_errno_reset()
-	_cret := C.h3indexset_value_n(s._inner, C.int(n), &_out_result)
+	_cret := C.h3indexset_value_n(s._inner, C.int(_n_n), &_out_result)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1175,8 +1211,12 @@ func H3indexUnionTransfn(state *Set, cell H3Index) (_r0 *Set, _err error) {
 
 // H3indexsetGridDisk wraps MEOS C function h3indexset_grid_disk.
 func H3indexsetGridDisk(cells *Set, k int) (_r0 *Set, _err error) {
+	var _n_k int32
+	if _n_k, _err = Int32Of(k, "H3indexsetGridDisk(k)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.h3indexset_grid_disk(cells._inner, C.int(k))
+	_cret := C.h3indexset_grid_disk(cells._inner, C.int(_n_k))
 	if _err = meosError(); _err != nil {
 		return
 	}

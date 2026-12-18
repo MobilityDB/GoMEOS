@@ -122,9 +122,13 @@ func PoseAsEWKB(pose *Pose, variant uint8, size_out unsafe.Pointer) (_r0 unsafe.
 
 // PoseAsEWKT wraps MEOS C function pose_as_ewkt.
 func PoseAsEWKT(pose *Pose, maxdd int) (_r0 string, _err error) {
+	var _n_maxdd int32
+	if _n_maxdd, _err = Int32Of(maxdd, "PoseAsEWKT(maxdd)"); _err != nil {
+		return
+	}
 	var _size C.size_t
 	C.meos_errno_reset()
-	_cret := C.pose_as_ewkt(pose._inner, C.int(maxdd), &_size)
+	_cret := C.pose_as_ewkt(pose._inner, C.int(_n_maxdd), &_size)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -158,9 +162,13 @@ func PoseAsHexwkb(pose *Pose, variant uint8) (_r0 string, _err error) {
 
 // PoseAsText wraps MEOS C function pose_as_text.
 func PoseAsText(pose *Pose, maxdd int) (_r0 string, _err error) {
+	var _n_maxdd int32
+	if _n_maxdd, _err = Int32Of(maxdd, "PoseAsText(maxdd)"); _err != nil {
+		return
+	}
 	var _size C.size_t
 	C.meos_errno_reset()
-	_cret := C.pose_as_text(pose._inner, C.int(maxdd), &_size)
+	_cret := C.pose_as_text(pose._inner, C.int(_n_maxdd), &_size)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -170,8 +178,16 @@ func PoseAsText(pose *Pose, maxdd int) (_r0 string, _err error) {
 
 // PosearrAsEWKT wraps MEOS C function posearr_as_ewkt.
 func PosearrAsEWKT(posearr unsafe.Pointer, count int, maxdd int) (_r0 unsafe.Pointer, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "PosearrAsEWKT(count)"); _err != nil {
+		return
+	}
+	var _n_maxdd int32
+	if _n_maxdd, _err = Int32Of(maxdd, "PosearrAsEWKT(maxdd)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.posearr_as_ewkt((**C.Pose)(unsafe.Pointer(posearr)), C.int(count), C.int(maxdd))
+	_cret := C.posearr_as_ewkt((**C.Pose)(unsafe.Pointer(posearr)), C.int(_n_count), C.int(_n_maxdd))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -180,8 +196,16 @@ func PosearrAsEWKT(posearr unsafe.Pointer, count int, maxdd int) (_r0 unsafe.Poi
 
 // PosearrAsText wraps MEOS C function posearr_as_text.
 func PosearrAsText(posearr unsafe.Pointer, count int, maxdd int) (_r0 unsafe.Pointer, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "PosearrAsText(count)"); _err != nil {
+		return
+	}
+	var _n_maxdd int32
+	if _n_maxdd, _err = Int32Of(maxdd, "PosearrAsText(maxdd)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.posearr_as_text((**C.Pose)(unsafe.Pointer(posearr)), C.int(count), C.int(maxdd))
+	_cret := C.posearr_as_text((**C.Pose)(unsafe.Pointer(posearr)), C.int(_n_count), C.int(_n_maxdd))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -246,9 +270,13 @@ func PoseIn(str string) (_r0 *Pose, _err error) {
 
 // PoseOut wraps MEOS C function pose_out.
 func PoseOut(pose *Pose, maxdd int) (_r0 string, _err error) {
+	var _n_maxdd int32
+	if _n_maxdd, _err = Int32Of(maxdd, "PoseOut(maxdd)"); _err != nil {
+		return
+	}
 	var _size C.size_t
 	C.meos_errno_reset()
-	_cret := C.pose_out(pose._inner, C.int(maxdd), &_size)
+	_cret := C.pose_out(pose._inner, C.int(_n_maxdd), &_size)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -270,9 +298,17 @@ func PoseFromGeopose(json string) (_r0 *Pose, _err error) {
 
 // PoseAsGeopose wraps MEOS C function pose_as_geopose.
 func PoseAsGeopose(pose *Pose, conformance int, maxdd int) (_r0 string, _err error) {
+	var _n_conformance int32
+	if _n_conformance, _err = Int32Of(conformance, "PoseAsGeopose(conformance)"); _err != nil {
+		return
+	}
+	var _n_maxdd int32
+	if _n_maxdd, _err = Int32Of(maxdd, "PoseAsGeopose(maxdd)"); _err != nil {
+		return
+	}
 	var _size C.size_t
 	C.meos_errno_reset()
-	_cret := C.pose_as_geopose(pose._inner, C.int(conformance), C.int(maxdd), &_size)
+	_cret := C.pose_as_geopose(pose._inner, C.int(_n_conformance), C.int(_n_maxdd), &_size)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -294,9 +330,17 @@ func TposeFromGeopose(json string) (_r0 *Temporal, _err error) {
 
 // TposeAsGeopose wraps MEOS C function tpose_as_geopose.
 func TposeAsGeopose(temp *Temporal, conformance int, maxdd int) (_r0 string, _err error) {
+	var _n_conformance int32
+	if _n_conformance, _err = Int32Of(conformance, "TposeAsGeopose(conformance)"); _err != nil {
+		return
+	}
+	var _n_maxdd int32
+	if _n_maxdd, _err = Int32Of(maxdd, "TposeAsGeopose(maxdd)"); _err != nil {
+		return
+	}
 	var _size C.size_t
 	C.meos_errno_reset()
-	_cret := C.tpose_as_geopose(temp._inner, C.int(conformance), C.int(maxdd), &_size)
+	_cret := C.tpose_as_geopose(temp._inner, C.int(_n_conformance), C.int(_n_maxdd), &_size)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -306,9 +350,13 @@ func TposeAsGeopose(temp *Temporal, conformance int, maxdd int) (_r0 string, _er
 
 // TposeAsGeoposeStreamHeader wraps MEOS C function tpose_as_geopose_stream_header.
 func TposeAsGeoposeStreamHeader(temp *Temporal, maxdd int) (_r0 string, _err error) {
+	var _n_maxdd int32
+	if _n_maxdd, _err = Int32Of(maxdd, "TposeAsGeoposeStreamHeader(maxdd)"); _err != nil {
+		return
+	}
 	var _size C.size_t
 	C.meos_errno_reset()
-	_cret := C.tpose_as_geopose_stream_header(temp._inner, C.int(maxdd), &_size)
+	_cret := C.tpose_as_geopose_stream_header(temp._inner, C.int(_n_maxdd), &_size)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -318,9 +366,13 @@ func TposeAsGeoposeStreamHeader(temp *Temporal, maxdd int) (_r0 string, _err err
 
 // TposeAsGeoposeStreamElement wraps MEOS C function tpose_as_geopose_stream_element.
 func TposeAsGeoposeStreamElement(temp *Temporal, inst *TInstant, maxdd int) (_r0 string, _err error) {
+	var _n_maxdd int32
+	if _n_maxdd, _err = Int32Of(maxdd, "TposeAsGeoposeStreamElement(maxdd)"); _err != nil {
+		return
+	}
 	var _size C.size_t
 	C.meos_errno_reset()
-	_cret := C.tpose_as_geopose_stream_element(temp._inner, inst._inner, C.int(maxdd), &_size)
+	_cret := C.tpose_as_geopose_stream_element(temp._inner, inst._inner, C.int(_n_maxdd), &_size)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -330,9 +382,13 @@ func TposeAsGeoposeStreamElement(temp *Temporal, inst *TInstant, maxdd int) (_r0
 
 // TposeAsGeoposeStream wraps MEOS C function tpose_as_geopose_stream.
 func TposeAsGeoposeStream(temp *Temporal, maxdd int) (_r0 string, _err error) {
+	var _n_maxdd int32
+	if _n_maxdd, _err = Int32Of(maxdd, "TposeAsGeoposeStream(maxdd)"); _err != nil {
+		return
+	}
 	var _size C.size_t
 	C.meos_errno_reset()
-	_cret := C.tpose_as_geopose_stream(temp._inner, C.int(maxdd), &_size)
+	_cret := C.tpose_as_geopose_stream(temp._inner, C.int(_n_maxdd), &_size)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -724,8 +780,12 @@ func PoseNormalize(pose *Pose) (_r0 *Pose, _err error) {
 
 // PoseRound wraps MEOS C function pose_round.
 func PoseRound(pose *Pose, maxdd int) (_r0 *Pose, _err error) {
+	var _n_maxdd int32
+	if _n_maxdd, _err = Int32Of(maxdd, "PoseRound(maxdd)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.pose_round(pose._inner, C.int(maxdd))
+	_cret := C.pose_round(pose._inner, C.int(_n_maxdd))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -734,8 +794,16 @@ func PoseRound(pose *Pose, maxdd int) (_r0 *Pose, _err error) {
 
 // PosearrRound wraps MEOS C function posearr_round.
 func PosearrRound(posearr unsafe.Pointer, count int, maxdd int) (_r0 unsafe.Pointer, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "PosearrRound(count)"); _err != nil {
+		return
+	}
+	var _n_maxdd int32
+	if _n_maxdd, _err = Int32Of(maxdd, "PosearrRound(maxdd)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.posearr_round((**C.Pose)(unsafe.Pointer(posearr)), C.int(count), C.int(maxdd))
+	_cret := C.posearr_round((**C.Pose)(unsafe.Pointer(posearr)), C.int(_n_count), C.int(_n_maxdd))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -918,8 +986,12 @@ func PosesetIn(str string) (_r0 *Set, _err error) {
 
 // PosesetMake wraps MEOS C function poseset_make.
 func PosesetMake(values unsafe.Pointer, count int) (_r0 *Set, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "PosesetMake(count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.poseset_make((**C.Pose)(unsafe.Pointer(values)), C.int(count))
+	_cret := C.poseset_make((**C.Pose)(unsafe.Pointer(values)), C.int(_n_count))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -958,9 +1030,13 @@ func PosesetStartValue(s *Set) (_r0 *Pose, _err error) {
 
 // PosesetValueN wraps MEOS C function poseset_value_n.
 func PosesetValueN(s *Set, n int) (_r0 bool, _r1 *Pose, _err error) {
+	var _n_n int32
+	if _n_n, _err = Int32Of(n, "PosesetValueN(n)"); _err != nil {
+		return
+	}
 	var _out_result *C.Pose
 	C.meos_errno_reset()
-	_cret := C.poseset_value_n(s._inner, C.int(n), &_out_result)
+	_cret := C.poseset_value_n(s._inner, C.int(_n_n), &_out_result)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1304,9 +1380,13 @@ func TposeValueAtTimestamptz(temp *Temporal, t int64, strict bool) (_r0 bool, _r
 
 // TposeValueN wraps MEOS C function tpose_value_n.
 func TposeValueN(temp *Temporal, n int) (_r0 bool, _r1 *Pose, _err error) {
+	var _n_n int32
+	if _n_n, _err = Int32Of(n, "TposeValueN(n)"); _err != nil {
+		return
+	}
 	var _out_result *C.Pose
 	C.meos_errno_reset()
-	_cret := C.tpose_value_n(temp._inner, C.int(n), &_out_result)
+	_cret := C.tpose_value_n(temp._inner, C.int(_n_n), &_out_result)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1777,9 +1857,13 @@ func PosechainIn(str string) (_r0 unsafe.Pointer, _err error) {
 
 // PosechainOut wraps MEOS C function posechain_out.
 func PosechainOut(pc unsafe.Pointer, maxdd int) (_r0 string, _err error) {
+	var _n_maxdd int32
+	if _n_maxdd, _err = Int32Of(maxdd, "PosechainOut(maxdd)"); _err != nil {
+		return
+	}
 	var _size C.size_t
 	C.meos_errno_reset()
-	_cret := C.posechain_out((*C.struct_PoseChain)(unsafe.Pointer(pc)), C.int(maxdd), &_size)
+	_cret := C.posechain_out((*C.struct_PoseChain)(unsafe.Pointer(pc)), C.int(_n_maxdd), &_size)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1789,9 +1873,13 @@ func PosechainOut(pc unsafe.Pointer, maxdd int) (_r0 string, _err error) {
 
 // PosechainAsText wraps MEOS C function posechain_as_text.
 func PosechainAsText(pc unsafe.Pointer, maxdd int) (_r0 string, _err error) {
+	var _n_maxdd int32
+	if _n_maxdd, _err = Int32Of(maxdd, "PosechainAsText(maxdd)"); _err != nil {
+		return
+	}
 	var _size C.size_t
 	C.meos_errno_reset()
-	_cret := C.posechain_as_text((*C.struct_PoseChain)(unsafe.Pointer(pc)), C.int(maxdd), &_size)
+	_cret := C.posechain_as_text((*C.struct_PoseChain)(unsafe.Pointer(pc)), C.int(_n_maxdd), &_size)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1801,8 +1889,16 @@ func PosechainAsText(pc unsafe.Pointer, maxdd int) (_r0 string, _err error) {
 
 // PosechainarrAsEWKT wraps MEOS C function posechainarr_as_ewkt.
 func PosechainarrAsEWKT(posechainarr unsafe.Pointer, count int, maxdd int) (_r0 unsafe.Pointer, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "PosechainarrAsEWKT(count)"); _err != nil {
+		return
+	}
+	var _n_maxdd int32
+	if _n_maxdd, _err = Int32Of(maxdd, "PosechainarrAsEWKT(maxdd)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.posechainarr_as_ewkt((**C.struct_PoseChain)(unsafe.Pointer(posechainarr)), C.int(count), C.int(maxdd))
+	_cret := C.posechainarr_as_ewkt((**C.struct_PoseChain)(unsafe.Pointer(posechainarr)), C.int(_n_count), C.int(_n_maxdd))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1811,8 +1907,16 @@ func PosechainarrAsEWKT(posechainarr unsafe.Pointer, count int, maxdd int) (_r0 
 
 // PosechainarrAsText wraps MEOS C function posechainarr_as_text.
 func PosechainarrAsText(posechainarr unsafe.Pointer, count int, maxdd int) (_r0 unsafe.Pointer, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "PosechainarrAsText(count)"); _err != nil {
+		return
+	}
+	var _n_maxdd int32
+	if _n_maxdd, _err = Int32Of(maxdd, "PosechainarrAsText(maxdd)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.posechainarr_as_text((**C.struct_PoseChain)(unsafe.Pointer(posechainarr)), C.int(count), C.int(maxdd))
+	_cret := C.posechainarr_as_text((**C.struct_PoseChain)(unsafe.Pointer(posechainarr)), C.int(_n_count), C.int(_n_maxdd))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1831,9 +1935,13 @@ func PosechainAsEWKB(pc unsafe.Pointer, variant uint8, size_out unsafe.Pointer) 
 
 // PosechainAsEWKT wraps MEOS C function posechain_as_ewkt.
 func PosechainAsEWKT(pc unsafe.Pointer, maxdd int) (_r0 string, _err error) {
+	var _n_maxdd int32
+	if _n_maxdd, _err = Int32Of(maxdd, "PosechainAsEWKT(maxdd)"); _err != nil {
+		return
+	}
 	var _size C.size_t
 	C.meos_errno_reset()
-	_cret := C.posechain_as_ewkt((*C.struct_PoseChain)(unsafe.Pointer(pc)), C.int(maxdd), &_size)
+	_cret := C.posechain_as_ewkt((*C.struct_PoseChain)(unsafe.Pointer(pc)), C.int(_n_maxdd), &_size)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1899,8 +2007,12 @@ func PosechainFromHexwkb(hexwkb string) (_r0 unsafe.Pointer, _err error) {
 
 // PosechainMake wraps MEOS C function posechain_make.
 func PosechainMake(poses unsafe.Pointer, count int) (_r0 unsafe.Pointer, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "PosechainMake(count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.posechain_make((**C.Pose)(unsafe.Pointer(poses)), C.int(count))
+	_cret := C.posechain_make((**C.Pose)(unsafe.Pointer(poses)), C.int(_n_count))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1949,8 +2061,12 @@ func PosechainToPose(pc unsafe.Pointer) (_r0 *Pose, _err error) {
 
 // PosechainPrefixPose wraps MEOS C function posechain_prefix_pose.
 func PosechainPrefixPose(pc unsafe.Pointer, n int) (_r0 *Pose, _err error) {
+	var _n_n int32
+	if _n_n, _err = Int32Of(n, "PosechainPrefixPose(n)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.posechain_prefix_pose((*C.struct_PoseChain)(unsafe.Pointer(pc)), C.int(n))
+	_cret := C.posechain_prefix_pose((*C.struct_PoseChain)(unsafe.Pointer(pc)), C.int(_n_n))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2039,8 +2155,12 @@ func PosechainEndPose(pc unsafe.Pointer) (_r0 *Pose, _err error) {
 
 // PosechainPoseN wraps MEOS C function posechain_pose_n.
 func PosechainPoseN(pc unsafe.Pointer, n int) (_r0 *Pose, _err error) {
+	var _n_n int32
+	if _n_n, _err = Int32Of(n, "PosechainPoseN(n)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.posechain_pose_n((*C.struct_PoseChain)(unsafe.Pointer(pc)), C.int(n))
+	_cret := C.posechain_pose_n((*C.struct_PoseChain)(unsafe.Pointer(pc)), C.int(_n_n))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2089,8 +2209,12 @@ func PosechainMemSize(pc unsafe.Pointer) (_r0 int, _err error) {
 
 // PosechainRound wraps MEOS C function posechain_round.
 func PosechainRound(pc unsafe.Pointer, maxdd int) (_r0 unsafe.Pointer, _err error) {
+	var _n_maxdd int32
+	if _n_maxdd, _err = Int32Of(maxdd, "PosechainRound(maxdd)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.posechain_round((*C.struct_PoseChain)(unsafe.Pointer(pc)), C.int(maxdd))
+	_cret := C.posechain_round((*C.struct_PoseChain)(unsafe.Pointer(pc)), C.int(_n_maxdd))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2153,9 +2277,13 @@ func TposechainFromGeopose(json string) (_r0 *Temporal, _err error) {
 
 // TposechainAsGeopose wraps MEOS C function tposechain_as_geopose.
 func TposechainAsGeopose(temp *Temporal, maxdd int) (_r0 string, _err error) {
+	var _n_maxdd int32
+	if _n_maxdd, _err = Int32Of(maxdd, "TposechainAsGeopose(maxdd)"); _err != nil {
+		return
+	}
 	var _size C.size_t
 	C.meos_errno_reset()
-	_cret := C.tposechain_as_geopose(temp._inner, C.int(maxdd), &_size)
+	_cret := C.tposechain_as_geopose(temp._inner, C.int(_n_maxdd), &_size)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2165,9 +2293,17 @@ func TposechainAsGeopose(temp *Temporal, maxdd int) (_r0 string, _err error) {
 
 // TposechainarrAsGeopose wraps MEOS C function tposechainarr_as_geopose.
 func TposechainarrAsGeopose(temparr unsafe.Pointer, count int, maxdd int) (_r0 string, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "TposechainarrAsGeopose(count)"); _err != nil {
+		return
+	}
+	var _n_maxdd int32
+	if _n_maxdd, _err = Int32Of(maxdd, "TposechainarrAsGeopose(maxdd)"); _err != nil {
+		return
+	}
 	var _size C.size_t
 	C.meos_errno_reset()
-	_cret := C.tposechainarr_as_geopose((**C.Temporal)(unsafe.Pointer(temparr)), C.int(count), C.int(maxdd), &_size)
+	_cret := C.tposechainarr_as_geopose((**C.Temporal)(unsafe.Pointer(temparr)), C.int(_n_count), C.int(_n_maxdd), &_size)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2289,8 +2425,12 @@ func PosechainsetIn(str string) (_r0 *Set, _err error) {
 
 // PosechainsetMake wraps MEOS C function posechainset_make.
 func PosechainsetMake(values unsafe.Pointer, count int) (_r0 *Set, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "PosechainsetMake(count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.posechainset_make((**C.struct_PoseChain)(unsafe.Pointer(values)), C.int(count))
+	_cret := C.posechainset_make((**C.struct_PoseChain)(unsafe.Pointer(values)), C.int(_n_count))
 	if _err = meosError(); _err != nil {
 		return
 	}

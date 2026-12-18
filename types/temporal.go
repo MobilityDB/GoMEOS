@@ -718,7 +718,11 @@ func TemporalMergeArray(temparr []*Temporal) (*Temporal, error) {
 	if len(_ptrs_temparr) > 0 {
 		_p_temparr = unsafe.Pointer(&_ptrs_temparr[0])
 	}
-	_r0, _err := functions.TemporalMergeArray(_p_temparr, int(len(temparr)))
+	_n_count, _err := functions.Int32Of(len(temparr), "len(temparr) of TemporalMergeArray")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TemporalMergeArray(_p_temparr, int(_n_count))
 	if _err != nil {
 		return nil, _err
 	}

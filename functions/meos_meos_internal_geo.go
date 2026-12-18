@@ -132,8 +132,12 @@ func DatumGeoRound(value uintptr, size uintptr) (_r0 uintptr, _err error) {
 
 // PointRound wraps MEOS C function point_round.
 func PointRound(gs *Geom, maxdd int) (_r0 *Geom, _err error) {
+	var _n_maxdd int32
+	if _n_maxdd, _err = Int32Of(maxdd, "PointRound(maxdd)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.point_round(gs._inner, C.int(maxdd))
+	_cret := C.point_round(gs._inner, C.int(_n_maxdd))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -569,9 +573,13 @@ func GeoSetSTBOX(gs *Geom) (_r0 bool, _r1 *STBox, _err error) {
 
 // GeoarrSetSTBOX wraps MEOS C function geoarr_set_stbox.
 func GeoarrSetSTBOX(values unsafe.Pointer, count int) (_r0 *STBox, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "GeoarrSetSTBOX(count)"); _err != nil {
+		return
+	}
 	var _out_result C.STBox
 	C.meos_errno_reset()
-	C.geoarr_set_stbox((*C.Datum)(unsafe.Pointer(values)), C.int(count), &_out_result)
+	C.geoarr_set_stbox((*C.Datum)(unsafe.Pointer(values)), C.int(_n_count), &_out_result)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1556,8 +1564,12 @@ func TgeoseqStboxes(seq *TSequence, count unsafe.Pointer) (_r0 *STBox, _err erro
 
 // TgeoseqSplitNStboxes wraps MEOS C function tgeoseq_split_n_stboxes.
 func TgeoseqSplitNStboxes(seq *TSequence, max_count int, count unsafe.Pointer) (_r0 *STBox, _err error) {
+	var _n_max_count int32
+	if _n_max_count, _err = Int32Of(max_count, "TgeoseqSplitNStboxes(max_count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.tgeoseq_split_n_stboxes(seq._inner, C.int(max_count), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.tgeoseq_split_n_stboxes(seq._inner, C.int(_n_max_count), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1566,8 +1578,12 @@ func TgeoseqSplitNStboxes(seq *TSequence, max_count int, count unsafe.Pointer) (
 
 // TgeoseqSplitEachNStboxes wraps MEOS C function tgeoseq_split_each_n_stboxes.
 func TgeoseqSplitEachNStboxes(seq *TSequence, elem_count int, count unsafe.Pointer) (_r0 *STBox, _err error) {
+	var _n_elem_count int32
+	if _n_elem_count, _err = Int32Of(elem_count, "TgeoseqSplitEachNStboxes(elem_count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.tgeoseq_split_each_n_stboxes(seq._inner, C.int(elem_count), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.tgeoseq_split_each_n_stboxes(seq._inner, C.int(_n_elem_count), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1626,8 +1642,12 @@ func TgeoseqsetStboxes(ss *TSequenceSet, count unsafe.Pointer) (_r0 *STBox, _err
 
 // TgeoseqsetSplitNStboxes wraps MEOS C function tgeoseqset_split_n_stboxes.
 func TgeoseqsetSplitNStboxes(ss *TSequenceSet, max_count int, count unsafe.Pointer) (_r0 *STBox, _err error) {
+	var _n_max_count int32
+	if _n_max_count, _err = Int32Of(max_count, "TgeoseqsetSplitNStboxes(max_count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.tgeoseqset_split_n_stboxes(ss._inner, C.int(max_count), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.tgeoseqset_split_n_stboxes(ss._inner, C.int(_n_max_count), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1636,8 +1656,12 @@ func TgeoseqsetSplitNStboxes(ss *TSequenceSet, max_count int, count unsafe.Point
 
 // TgeoseqsetSplitEachNStboxes wraps MEOS C function tgeoseqset_split_each_n_stboxes.
 func TgeoseqsetSplitEachNStboxes(ss *TSequenceSet, elem_count int, count unsafe.Pointer) (_r0 *STBox, _err error) {
+	var _n_elem_count int32
+	if _n_elem_count, _err = Int32Of(elem_count, "TgeoseqsetSplitEachNStboxes(elem_count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.tgeoseqset_split_each_n_stboxes(ss._inner, C.int(elem_count), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.tgeoseqset_split_each_n_stboxes(ss._inner, C.int(_n_elem_count), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1656,8 +1680,12 @@ func TgeoStboxesIntl(temp *Temporal, count unsafe.Pointer) (_r0 *STBox, _err err
 
 // TgeoSplitNStboxesIntl wraps MEOS C function tgeo_split_n_stboxes_intl.
 func TgeoSplitNStboxesIntl(temp *Temporal, box_count int, count unsafe.Pointer) (_r0 *STBox, _err error) {
+	var _n_box_count int32
+	if _n_box_count, _err = Int32Of(box_count, "TgeoSplitNStboxesIntl(box_count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.tgeo_split_n_stboxes_intl(temp._inner, C.int(box_count), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.tgeo_split_n_stboxes_intl(temp._inner, C.int(_n_box_count), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1666,8 +1694,12 @@ func TgeoSplitNStboxesIntl(temp *Temporal, box_count int, count unsafe.Pointer) 
 
 // TgeoSplitEachNStboxesIntl wraps MEOS C function tgeo_split_each_n_stboxes_intl.
 func TgeoSplitEachNStboxesIntl(temp *Temporal, elem_count int, count unsafe.Pointer) (_r0 *STBox, _err error) {
+	var _n_elem_count int32
+	if _n_elem_count, _err = Int32Of(elem_count, "TgeoSplitEachNStboxesIntl(elem_count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.tgeo_split_each_n_stboxes_intl(temp._inner, C.int(elem_count), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.tgeo_split_each_n_stboxes_intl(temp._inner, C.int(_n_elem_count), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1676,8 +1708,12 @@ func TgeoSplitEachNStboxesIntl(temp *Temporal, elem_count int, count unsafe.Poin
 
 // TgeoMergeNStboxesIntl wraps MEOS C function tgeo_merge_n_stboxes_intl.
 func TgeoMergeNStboxesIntl(temp *Temporal, box_count int, count unsafe.Pointer) (_r0 *STBox, _err error) {
+	var _n_box_count int32
+	if _n_box_count, _err = Int32Of(box_count, "TgeoMergeNStboxesIntl(box_count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.tgeo_merge_n_stboxes_intl(temp._inner, C.int(box_count), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.tgeo_merge_n_stboxes_intl(temp._inner, C.int(_n_box_count), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1686,8 +1722,12 @@ func TgeoMergeNStboxesIntl(temp *Temporal, box_count int, count unsafe.Pointer) 
 
 // TgeoMergeEachNStboxesIntl wraps MEOS C function tgeo_merge_each_n_stboxes_intl.
 func TgeoMergeEachNStboxesIntl(temp *Temporal, elem_count int, count unsafe.Pointer) (_r0 *STBox, _err error) {
+	var _n_elem_count int32
+	if _n_elem_count, _err = Int32Of(elem_count, "TgeoMergeEachNStboxesIntl(elem_count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.tgeo_merge_each_n_stboxes_intl(temp._inner, C.int(elem_count), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.tgeo_merge_each_n_stboxes_intl(temp._inner, C.int(_n_elem_count), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1706,8 +1746,12 @@ func TgeoMergeQueryStboxesIntl(temp *Temporal, query *STBox, count unsafe.Pointe
 
 // TpointGetCoord wraps MEOS C function tpoint_get_coord.
 func TpointGetCoord(temp *Temporal, coord int) (_r0 *Temporal, _err error) {
+	var _n_coord int32
+	if _n_coord, _err = Int32Of(coord, "TpointGetCoord(coord)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.tpoint_get_coord(temp._inner, C.int(coord))
+	_cret := C.tpoint_get_coord(temp._inner, C.int(_n_coord))
 	if _err = meosError(); _err != nil {
 		return
 	}

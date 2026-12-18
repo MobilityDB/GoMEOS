@@ -8,6 +8,7 @@ package types_test
 
 import (
 	"fmt"
+	"math"
 
 	"github.com/MobilityDB/GoMEOS/types"
 )
@@ -401,6 +402,14 @@ func ExampleIntSet_Contains() {
 	// Output:
 	// true <nil>
 	// false <nil>
+}
+
+// The operand of #ExampleIntSet_Contains given as an int out of the int32 range
+// is refused with an error, never wrapped.
+func ExampleIntSet_Contains_outOfRange() {
+	fmt.Println(intSet().Contains(math.MaxInt32 + 1))
+	// Output:
+	// false Contains of IntSet takes an int32, not 2147483648
 }
 
 func ExampleIntSet_Left() {

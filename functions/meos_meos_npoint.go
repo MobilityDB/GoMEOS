@@ -122,9 +122,13 @@ func NpointAsEWKB(np *Npoint, variant uint8, size_out unsafe.Pointer) (_r0 unsaf
 
 // NpointAsEWKT wraps MEOS C function npoint_as_ewkt.
 func NpointAsEWKT(np *Npoint, maxdd int) (_r0 string, _err error) {
+	var _n_maxdd int32
+	if _n_maxdd, _err = Int32Of(maxdd, "NpointAsEWKT(maxdd)"); _err != nil {
+		return
+	}
 	var _size C.size_t
 	C.meos_errno_reset()
-	_cret := C.npoint_as_ewkt(np._inner, C.int(maxdd), &_size)
+	_cret := C.npoint_as_ewkt(np._inner, C.int(_n_maxdd), &_size)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -158,9 +162,13 @@ func NpointAsHexwkb(np *Npoint, variant uint8) (_r0 string, _err error) {
 
 // NpointAsText wraps MEOS C function npoint_as_text.
 func NpointAsText(np *Npoint, maxdd int) (_r0 string, _err error) {
+	var _n_maxdd int32
+	if _n_maxdd, _err = Int32Of(maxdd, "NpointAsText(maxdd)"); _err != nil {
+		return
+	}
 	var _size C.size_t
 	C.meos_errno_reset()
-	_cret := C.npoint_as_text(np._inner, C.int(maxdd), &_size)
+	_cret := C.npoint_as_text(np._inner, C.int(_n_maxdd), &_size)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -170,8 +178,16 @@ func NpointAsText(np *Npoint, maxdd int) (_r0 string, _err error) {
 
 // NpointarrAsEWKT wraps MEOS C function npointarr_as_ewkt.
 func NpointarrAsEWKT(nparr unsafe.Pointer, count int, maxdd int) (_r0 unsafe.Pointer, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "NpointarrAsEWKT(count)"); _err != nil {
+		return
+	}
+	var _n_maxdd int32
+	if _n_maxdd, _err = Int32Of(maxdd, "NpointarrAsEWKT(maxdd)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.npointarr_as_ewkt((**C.Npoint)(unsafe.Pointer(nparr)), C.int(count), C.int(maxdd))
+	_cret := C.npointarr_as_ewkt((**C.Npoint)(unsafe.Pointer(nparr)), C.int(_n_count), C.int(_n_maxdd))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -180,8 +196,16 @@ func NpointarrAsEWKT(nparr unsafe.Pointer, count int, maxdd int) (_r0 unsafe.Poi
 
 // NpointarrAsText wraps MEOS C function npointarr_as_text.
 func NpointarrAsText(nparr unsafe.Pointer, count int, maxdd int) (_r0 unsafe.Pointer, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "NpointarrAsText(count)"); _err != nil {
+		return
+	}
+	var _n_maxdd int32
+	if _n_maxdd, _err = Int32Of(maxdd, "NpointarrAsText(maxdd)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.npointarr_as_text((**C.Npoint)(unsafe.Pointer(nparr)), C.int(count), C.int(maxdd))
+	_cret := C.npointarr_as_text((**C.Npoint)(unsafe.Pointer(nparr)), C.int(_n_count), C.int(_n_maxdd))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -234,9 +258,13 @@ func NpointIn(str string) (_r0 *Npoint, _err error) {
 
 // NpointOut wraps MEOS C function npoint_out.
 func NpointOut(np *Npoint, maxdd int) (_r0 string, _err error) {
+	var _n_maxdd int32
+	if _n_maxdd, _err = Int32Of(maxdd, "NpointOut(maxdd)"); _err != nil {
+		return
+	}
 	var _size C.size_t
 	C.meos_errno_reset()
-	_cret := C.npoint_out(np._inner, C.int(maxdd), &_size)
+	_cret := C.npoint_out(np._inner, C.int(_n_maxdd), &_size)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -314,9 +342,13 @@ func NsegmentIn(str string) (_r0 *Nsegment, _err error) {
 
 // NsegmentOut wraps MEOS C function nsegment_out.
 func NsegmentOut(ns *Nsegment, maxdd int) (_r0 string, _err error) {
+	var _n_maxdd int32
+	if _n_maxdd, _err = Int32Of(maxdd, "NsegmentOut(maxdd)"); _err != nil {
+		return
+	}
 	var _size C.size_t
 	C.meos_errno_reset()
-	_cret := C.nsegment_out(ns._inner, C.int(maxdd), &_size)
+	_cret := C.nsegment_out(ns._inner, C.int(_n_maxdd), &_size)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -336,9 +368,13 @@ func NsegmentAsEWKB(ns *Nsegment, variant uint8, size_out unsafe.Pointer) (_r0 u
 
 // NsegmentAsEWKT wraps MEOS C function nsegment_as_ewkt.
 func NsegmentAsEWKT(ns *Nsegment, maxdd int) (_r0 string, _err error) {
+	var _n_maxdd int32
+	if _n_maxdd, _err = Int32Of(maxdd, "NsegmentAsEWKT(maxdd)"); _err != nil {
+		return
+	}
 	var _size C.size_t
 	C.meos_errno_reset()
-	_cret := C.nsegment_as_ewkt(ns._inner, C.int(maxdd), &_size)
+	_cret := C.nsegment_as_ewkt(ns._inner, C.int(_n_maxdd), &_size)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -348,9 +384,13 @@ func NsegmentAsEWKT(ns *Nsegment, maxdd int) (_r0 string, _err error) {
 
 // NsegmentAsText wraps MEOS C function nsegment_as_text.
 func NsegmentAsText(ns *Nsegment, maxdd int) (_r0 string, _err error) {
+	var _n_maxdd int32
+	if _n_maxdd, _err = Int32Of(maxdd, "NsegmentAsText(maxdd)"); _err != nil {
+		return
+	}
 	var _size C.size_t
 	C.meos_errno_reset()
-	_cret := C.nsegment_as_text(ns._inner, C.int(maxdd), &_size)
+	_cret := C.nsegment_as_text(ns._inner, C.int(_n_maxdd), &_size)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -600,8 +640,12 @@ func RouteLength(rid int64) (_r0 float64, _err error) {
 
 // NpointRound wraps MEOS C function npoint_round.
 func NpointRound(np *Npoint, maxdd int) (_r0 *Npoint, _err error) {
+	var _n_maxdd int32
+	if _n_maxdd, _err = Int32Of(maxdd, "NpointRound(maxdd)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.npoint_round(np._inner, C.int(maxdd))
+	_cret := C.npoint_round(np._inner, C.int(_n_maxdd))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -610,8 +654,12 @@ func NpointRound(np *Npoint, maxdd int) (_r0 *Npoint, _err error) {
 
 // NsegmentRound wraps MEOS C function nsegment_round.
 func NsegmentRound(ns *Nsegment, maxdd int) (_r0 *Nsegment, _err error) {
+	var _n_maxdd int32
+	if _n_maxdd, _err = Int32Of(maxdd, "NsegmentRound(maxdd)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.nsegment_round(ns._inner, C.int(maxdd))
+	_cret := C.nsegment_round(ns._inner, C.int(_n_maxdd))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -852,8 +900,12 @@ func NpointsetIn(str string) (_r0 *Set, _err error) {
 
 // NpointsetMake wraps MEOS C function npointset_make.
 func NpointsetMake(values *Npoint, count int) (_r0 *Set, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "NpointsetMake(count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.npointset_make(values._inner, C.int(count))
+	_cret := C.npointset_make(values._inner, C.int(_n_count))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -902,9 +954,13 @@ func NpointsetStartValue(s *Set) (_r0 *Npoint, _err error) {
 
 // NpointsetValueN wraps MEOS C function npointset_value_n.
 func NpointsetValueN(s *Set, n int) (_r0 bool, _r1 *Npoint, _err error) {
+	var _n_n int32
+	if _n_n, _err = Int32Of(n, "NpointsetValueN(n)"); _err != nil {
+		return
+	}
 	var _out_result *C.Npoint
 	C.meos_errno_reset()
-	_cret := C.npointset_value_n(s._inner, C.int(n), &_out_result)
+	_cret := C.npointset_value_n(s._inner, C.int(_n_n), &_out_result)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1238,9 +1294,13 @@ func TnpointValueAtTimestamptz(temp *Temporal, t int64, strict bool) (_r0 bool, 
 
 // TnpointValueN wraps MEOS C function tnpoint_value_n.
 func TnpointValueN(temp *Temporal, n int) (_r0 bool, _r1 *Npoint, _err error) {
+	var _n_n int32
+	if _n_n, _err = Int32Of(n, "TnpointValueN(n)"); _err != nil {
+		return
+	}
 	var _out_result *C.Npoint
 	C.meos_errno_reset()
-	_cret := C.tnpoint_value_n(temp._inner, C.int(n), &_out_result)
+	_cret := C.tnpoint_value_n(temp._inner, C.int(_n_n), &_out_result)
 	if _err = meosError(); _err != nil {
 		return
 	}

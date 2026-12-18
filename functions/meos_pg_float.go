@@ -717,8 +717,12 @@ func Float8Rint(num float64) (_r0 float64, _err error) {
 
 // Float8Round wraps MEOS C function float8_round.
 func Float8Round(num float64, maxdd int) (_r0 float64, _err error) {
+	var _n_maxdd int32
+	if _n_maxdd, _err = Int32Of(maxdd, "Float8Round(maxdd)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.float8_round(C.double(num), C.int(maxdd))
+	_cret := C.float8_round(C.double(num), C.int(_n_maxdd))
 	if _err = meosError(); _err != nil {
 		return
 	}
