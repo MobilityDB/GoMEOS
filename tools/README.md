@@ -13,6 +13,14 @@ generated surface without disturbing the hand-written package.
 python3 tools/codegen.py
 ```
 
+## The licence banner
+
+Every Go, Python and shell file opens with the banner of The PostgreSQL License,
+whose text is the root `LICENSE`: a Go file carries it as a block comment, a
+Python or shell file as a hash comment. `license_banner.py` renders it for the
+generators, which open every file they write with it; `--stamp` gives it to a
+file written by hand, and `--check`, which CI runs, lists every file without it.
+
 ## Coverage today
 
 The generator binds every non-vendored catalog function of a bound family
