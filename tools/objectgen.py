@@ -102,6 +102,14 @@ def zero(go_type: str) -> str:
     return "0"
 
 
+def c_type(slot: dict | None) -> str:
+    """The C type of a catalog slot, its `canonical`: the type spelled as C
+    standard names (`uint8_t *`, `int32_t`), which every binding keys on. The
+    `cType` / `c` field states the header's spelling (`uint8 *`, `int32`), which
+    no reading here depends on."""
+    return (slot or {}).get("canonical") or ""
+
+
 # The suffix a concrete class takes for each template subtype, as MEOS.NET's
 # tools/objectgen.py names them.
 SUBTYPE_SUFFIX = {"TInstant": "Inst", "TSequence": "Seq", "TSequenceSet": "SeqSet"}
@@ -428,9 +436,8 @@ class Generator:
         params = list(sig.params)
         # The catalog C type of each slot, by the Go name the flat layer gives it,
         # which #class_of_pointer reads for a slot the flat layer leaves bare
-        c_of = {codegen._go_param_name(p["name"]): p.get("canonical") or p.get("cType")
-                for p in f.get("params", [])}
-        ret_c = (f.get("returnType") or {}).get("canonical") or (f.get("returnType") or {}).get("c")
+        c_of = {codegen._go_param_name(p["name"]): c_type(p) for p in f.get("params", [])}
+        ret_c = c_type(f.get("returnType"))
         recv, recv_at = None, 0
         at = 1 if receiver == "right" else 0
         if len(params) > at and (self.class_of_handle(params[at][1]) in family
@@ -444,17 +451,16 @@ class Generator:
         # length of the buffer the call answers, so it leaves the signature and
         # the buffer comes back as a []byte (functions.TakeBytes); a `uint8_t`
         # array the shape lists in `inputArrays` is taken as a []byte, the
-        # parameter its length comes from filled with len(). Each test reads the
-        # canonical C type, since a header may spell uint8_t as uint8.
+        # parameter its length comes from filled with len().
         shape = f.get("shape") or {}
         length_out = next(
             (codegen._go_param_name(p["name"]) for p in f.get("params", [])
              if p["name"] in (shape.get("outParams") or [])
-             and p["cType"].replace(" ", "") == "size_t*"), None)
+             and c_type(p).replace(" ", "") == "size_t*"), None)
         byte_inputs = {
             codegen._go_param_name(a["param"]): codegen._go_param_name(a["lengthFrom"]["name"])
             for a in shape.get("inputArrays") or []
-            if (a.get("element") or {}).get("canonical") == "uint8_t"
+            if c_type(a.get("element")) == "uint8_t"
             and (a.get("lengthFrom") or {}).get("kind") == "param"}
         # An array of values of a class the shape lists in `inputArrays` is taken as
         # a slice of the class, as a byte array is taken as a []byte: the pointer of
@@ -462,7 +468,7 @@ class Generator:
         # receives, and the parameter its length comes from is filled with len()
         class_inputs = {}
         for a in shape.get("inputArrays") or []:
-            element = (a.get("element") or {}).get("canonical") or ""
+            element = c_type(a.get("element"))
             held = self.class_of_pointer("unsafe.Pointer", element)
             if held and (a.get("lengthFrom") or {}).get("kind") == "param":
                 class_inputs[codegen._go_param_name(a["param"])] = (
@@ -589,12 +595,12 @@ class Generator:
         # wrapper returns (found, value, error) and the method answers (value, ok,
         # error) -- absence is an optional result, never an error.
         folded = (len(sig.returns) == 2 and sig.returns[0] == "bool"
-                  and f["returnType"]["c"].replace("const ", "").strip() == "bool")
+                  and c_type(f["returnType"]).replace("const ", "").strip() == "bool")
 
         rets, body = [], list(prelude)
         call = f"functions.{sig.go_name}({', '.join(args)})"
         answers_bytes = (length_out is not None and sig.returns == ["unsafe.Pointer"]
-                         and f["returnType"]["canonical"].replace("const ", "").replace(" ", "")
+                         and c_type(f["returnType"]).replace("const ", "").replace(" ", "")
                          == "uint8_t*")
 
         # The Go value of each argument: the receiver is x.
@@ -784,7 +790,7 @@ class Generator:
             for f in self.m.functions.values():
                 if f.get("ownership") != "caller" or (f.get("shape") or {}).get("arrayReturn"):
                     continue
-                c = " ".join(f["returnType"]["canonical"].replace("const ", "")
+                c = " ".join(c_type(f["returnType"]).replace("const ", "")
                              .replace("struct ", "").split())
                 if not c.endswith(" *") or c.count("*") != 1:
                     continue
@@ -1166,7 +1172,7 @@ class Generator:
                                    .replace(f") {em.name}(", f") {helper}(", 1))
                 cases[gotype] = (helper, em.result)
                 if any(codegen._go_param_name(p["name"]) == em.args[0]
-                       and p.get("canonical") in ("int32_t", "int64_t")
+                       and c_type(p) in ("int32_t", "int64_t")
                        for p in self.m.functions[em.function]["params"]):
                     numbers.add(gotype)
             rets = ([r.strip() for r in result.strip("()").split(",")][:-1]
@@ -1251,8 +1257,7 @@ class Generator:
         for name, node in self.m.om["lattice"].items():
             if node.get("kind") == "leaf" and sql in (node.get("prefixes") or []):
                 return name
-        item = (value.get("canonical") or value["cType"])
-        item = item.replace("const ", "").replace("struct ", "").strip()
+        item = c_type(value).replace("const ", "").replace("struct ", "").strip()
         return self.m.class_for_ctype(item[:-1].strip()) if item.endswith("*") else None
 
     def aggregate_methods(self, cls: str) -> list[str]:
@@ -1304,8 +1309,7 @@ class Generator:
                     f"{name}: aggregate state not threadable, {transition} / {final}")
                 continue
             f, ff = self.m.functions[transition], self.m.functions.get(final) or {}
-            c_of = {codegen._go_param_name(p["name"]): p.get("canonical") or p.get("cType")
-                    for p in f.get("params", [])}
+            c_of = {codegen._go_param_name(p["name"]): c_type(p) for p in f.get("params", [])}
             item = self.map_param(tsig.params[1][1], "_v", c_of.get(tsig.params[1][0]))
             decl, args, ok = [], ["_state", item[1] if item else ""], item is not None
             enum_reads: list[tuple[str, str, str]] = []
@@ -1323,8 +1327,7 @@ class Generator:
                     break
                 decl.append(f"{ident(pname)} {mapped[0]}")
                 args.append(mapped[1])
-            ret_c = (ff.get("returnType") or {}).get("canonical") or \
-                (ff.get("returnType") or {}).get("c")
+            ret_c = c_type(ff.get("returnType"))
             ret = self.map_return(fsig.returns[0], "_r0", ret_c) if ok else None
             if not ok or ret is None:
                 self.deferred[cls].append(
@@ -1407,7 +1410,7 @@ class Generator:
         subtype = self.m.subtype_of.get(cls)
         for entry in (self.m.om["classes"].get(subtype) or {}).get("methods", []) if subtype else []:
             f = self.m.functions.get(entry["function"]) or {}
-            first = ((f.get("params") or [{}])[0].get("canonical") or "").replace("const ", "")
+            first = c_type((f.get("params") or [{}])[0]).replace("const ", "")
             if (entry.get("ooExclude") or self.plumbing(entry)
                     or self.takes_an_array(f) or first.strip() != f"{subtype} *"):
                 continue
