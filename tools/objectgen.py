@@ -1,4 +1,27 @@
 #!/usr/bin/env python3
+#
+# This MobilityDB code is provided under The PostgreSQL License.
+# Copyright (c) 2020-2026, Université libre de Bruxelles and MobilityDB
+# contributors
+#
+# Permission to use, copy, modify, and distribute this software and its
+# documentation for any purpose, without fee, and without a written
+# agreement is hereby granted, provided that the above copyright notice and
+# this paragraph and the following two paragraphs appear in all copies.
+#
+# IN NO EVENT SHALL UNIVERSITE LIBRE DE BRUXELLES BE LIABLE TO ANY PARTY FOR
+# DIRECT, INDIRECT, SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES, INCLUDING
+# LOST PROFITS, ARISING OUT OF THE USE OF THIS SOFTWARE AND ITS DOCUMENTATION,
+# EVEN IF UNIVERSITE LIBRE DE BRUXELLES HAS BEEN ADVISED OF THE POSSIBILITY
+# OF SUCH DAMAGE.
+#
+# UNIVERSITE LIBRE DE BRUXELLES SPECIFICALLY DISCLAIMS ANY WARRANTIES,
+# INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY
+# AND FITNESS FOR A PARTICULAR PURPOSE. THE SOFTWARE PROVIDED HEREUNDER IS ON
+# AN "AS IS" BASIS, AND UNIVERSITE LIBRE DE BRUXELLES HAS NO OBLIGATIONS TO
+# PROVIDE MAINTENANCE, SUPPORT, UPDATES, ENHANCEMENTS, OR MODIFICATIONS.
+#
+
 # BINDING-HEADER-PARSE-OK: this generator reads only the meos-idl.json catalog,
 # never a C header; the catalog is the binding's single source of truth.
 """Generate the GoMEOS object layer from MEOS-API's meos-idl.json.
@@ -41,6 +64,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import codegen
+from license_banner import render
 
 PACKAGE = "types"
 FUNCTIONS_IMPORT = "github.com/MobilityDB/GoMEOS/functions"
@@ -1635,11 +1659,11 @@ def main() -> int:
     for stale in out_dir.glob("*.go"):
         if not stale.name.endswith("_test.go"):
             stale.unlink()
-    (out_dir / "meos.go").write_text(gen.base_file())
+    (out_dir / "meos.go").write_text(render("go") + gen.base_file())
     # A parent before its children, so a class reaches the methods its ancestors
     # emit (#emit_class reads them for String and the portable forms).
     for cls in sorted(model.classes(), key=lambda c: (model.depth(c), c)):
-        (out_dir / f"{cls.lower()}.go").write_text(gen.emit_class(cls))
+        (out_dir / f"{cls.lower()}.go").write_text(render("go") + gen.emit_class(cls))
 
     total_deferred = sum(len(v) for v in gen.deferred.values())
     print(f"Object layer: {len(model.classes())} classes, {gen.emitted} methods, "

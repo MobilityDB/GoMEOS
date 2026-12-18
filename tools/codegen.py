@@ -1,3 +1,26 @@
+#
+# This MobilityDB code is provided under The PostgreSQL License.
+# Copyright (c) 2020-2026, Université libre de Bruxelles and MobilityDB
+# contributors
+#
+# Permission to use, copy, modify, and distribute this software and its
+# documentation for any purpose, without fee, and without a written
+# agreement is hereby granted, provided that the above copyright notice and
+# this paragraph and the following two paragraphs appear in all copies.
+#
+# IN NO EVENT SHALL UNIVERSITE LIBRE DE BRUXELLES BE LIABLE TO ANY PARTY FOR
+# DIRECT, INDIRECT, SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES, INCLUDING
+# LOST PROFITS, ARISING OUT OF THE USE OF THIS SOFTWARE AND ITS DOCUMENTATION,
+# EVEN IF UNIVERSITE LIBRE DE BRUXELLES HAS BEEN ADVISED OF THE POSSIBILITY
+# OF SUCH DAMAGE.
+#
+# UNIVERSITE LIBRE DE BRUXELLES SPECIFICALLY DISCLAIMS ANY WARRANTIES,
+# INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY
+# AND FITNESS FOR A PARTICULAR PURPOSE. THE SOFTWARE PROVIDED HEREUNDER IS ON
+# AN "AS IS" BASIS, AND UNIVERSITE LIBRE DE BRUXELLES HAS NO OBLIGATIONS TO
+# PROVIDE MAINTENANCE, SUPPORT, UPDATES, ENHANCEMENTS, OR MODIFICATIONS.
+#
+
 """GoMEOS code generator.
 
 Drives idiomatic Go wrapper generation from meos-idl.json (produced by the
@@ -25,6 +48,8 @@ import re
 import sys
 from dataclasses import dataclass
 from pathlib import Path
+
+from license_banner import render
 
 
 def _family_enabled(entry: dict) -> bool:
@@ -1633,29 +1658,29 @@ def generate(idl_path: Path, out_dir: Path) -> dict:
     for stale in out_dir.glob("meos_*.go"):
         stale.unlink()
     for out_file, body in pending.items():
-        out_file.write_text(body)
+        out_file.write_text(render("go") + body)
 
     # The single cgo preamble file with all #includes lives next to the
     # generated wrappers; Go's cgo machinery merges directives across files.
     # with the copy helpers of the array returns (#array_takers)
     (out_dir / "cgo.go").write_text(
-        _CGO_FILE.replace("@INCLUDES@", include_block) + array_takers(idl))
+        render("go") + _CGO_FILE.replace("@INCLUDES@", include_block) + array_takers(idl))
 
     # The casts of the time types of Go through the wrappers of the MEOS
     # conversions, copied verbatim beside them (as PyMEOS-CFFI copies
     # builder/templates/functions.py ahead of its generated wrappers).
     (out_dir / "casts.go").write_text(
-        (Path(__file__).parent / "templates" / "casts.go.tmpl").read_text())
+        render("go") + (Path(__file__).parent / "templates" / "casts.go.tmpl").read_text())
 
     # The version of GoMEOS under its own name, beside the generated MeosVersion,
     # copied verbatim as the casts are
     (out_dir / "version.go").write_text(
-        (Path(__file__).parent / "templates" / "version.go.tmpl").read_text())
+        render("go") + (Path(__file__).parent / "templates" / "version.go.tmpl").read_text())
 
     # The type layer (opaque handle structs + enums) the wrappers depend on,
     # restricted to the types the emitted wrappers actually reference.
     (out_dir / "types.go").write_text(
-        emit_types(idl, "\n".join(corpus_parts), include_block))
+        render("go") + emit_types(idl, "\n".join(corpus_parts), include_block))
     return stats
 
 
