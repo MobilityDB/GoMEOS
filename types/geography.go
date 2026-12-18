@@ -88,7 +88,11 @@ func GeographyArrayUnion(gsarr []*Geo) (*Geo, error) {
 	if len(_ptrs_gsarr) > 0 {
 		_p_gsarr = unsafe.Pointer(&_ptrs_gsarr[0])
 	}
-	_r0, _err := functions.GeogArrayUnion(_p_gsarr, int(len(gsarr)))
+	_n_count, _err := functions.Int32Of(len(gsarr), "len(gsarr) of GeographyArrayUnion")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.GeogArrayUnion(_p_gsarr, int(_n_count))
 	if _err != nil {
 		return nil, _err
 	}

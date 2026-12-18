@@ -49,7 +49,11 @@ func TextSetMake(values []*Text) (*Set, error) {
 	if len(_ptrs_values) > 0 {
 		_p_values = unsafe.Pointer(&_ptrs_values[0])
 	}
-	_r0, _err := functions.TextsetMake(_p_values, int(len(values)))
+	_n_count, _err := functions.Int32Of(len(values), "len(values) of TextSetMake")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TextsetMake(_p_values, int(_n_count))
 	if _err != nil {
 		return nil, _err
 	}

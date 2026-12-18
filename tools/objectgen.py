@@ -512,6 +512,9 @@ class Generator:
         # The enumerations taken as their text (#enum_text_of): each is read
         # through its from-string function at the top of the body.
         enum_reads: list[tuple[str, str, str]] = []
+        # The lengths read as a 32-bit integer: the local, the length, and the
+        # checked reader (functions.Int32Of, functions.Uint32Of).
+        narrowed: list[tuple[str, str, str]] = []
         for pname, ptype in params:
             if pname == length_out:
                 prelude.append("\tvar _size uint64")
@@ -541,7 +544,17 @@ class Generator:
                 args.append(local)
                 continue
             if pname in length_of:
-                args.append(f"{self.qualify(ptype)}(len({ident(length_of[pname])}))")
+                # A length crossing as a 32-bit Go integer is read through
+                # functions.Int32Of or functions.Uint32Of, as a dispatching operator
+                # reads its operand (#operator_methods), so a slice longer than the
+                # integer counts fails
+                if ptype in ("int", "int32", "uint32"):
+                    local = f"_n_{pname}"
+                    narrowed.append((local, f"len({ident(length_of[pname])})",
+                                     "Uint32Of" if ptype == "uint32" else "Int32Of"))
+                    args.append(f"int({local})" if ptype == "int" else local)
+                else:
+                    args.append(f"{self.qualify(ptype)}(len({ident(length_of[pname])}))")
                 continue
             reader = self.enum_text_of(c_of.get(pname))
             if reader:
@@ -708,6 +721,10 @@ class Generator:
             f"\t{local}, _err := functions.{reader}({name})\n"
             f"\tif _err != nil {{\n\t\t{failed}\n\t}}"
             for local, reader, name in enum_reads]
+        body[len(prelude):len(prelude)] = [
+            f"\t{local}, _err := functions.{reader}({length}, \"{length} of {name}\")\n"
+            f"\tif _err != nil {{\n\t\t{failed}\n\t}}"
+            for local, length, reader in narrowed]
         head = (f"func ({self.receiver(cls)}) {name}({', '.join(decl)}) {result} {{"
                 if recv is not None else
                 f"func {name}({', '.join(decl)}) {result} {{")
@@ -1141,7 +1158,8 @@ class Generator:
                            f"{em.result} {{\n\treturn {call}\n}}\n")
                 if len(em.decl) == 1:
                     cases_of_cls[name] = (em.result,
-                                          {em.decl[0].split(" ", 1)[1]: (helper, em.result)})
+                                          {em.decl[0].split(" ", 1)[1]:
+                                           (helper, em.result, self.int_operand(em))})
                 continue
             if any(len(em.decl) != 1 for _, em in built):
                 self.deferred[cls].append(f"{oo}: its overloads take other than one argument")
@@ -1159,7 +1177,6 @@ class Generator:
                     f"of no common class")
                 continue
             cases = dict(base[1]) if base else {}
-            numbers = set()
             own_types = [em.decl[0].split(" ", 1)[1] for _, em in built]
             if len(set(own_types)) != len(own_types):
                 self.deferred[cls].append(f"{oo}: two overloads take the same Go type")
@@ -1170,11 +1187,7 @@ class Generator:
                     helpers.add(helper)
                     out.append(code.replace(f"// {em.name} is MEOS", f"// {helper} is MEOS", 1)
                                    .replace(f") {em.name}(", f") {helper}(", 1))
-                cases[gotype] = (helper, em.result)
-                if any(codegen._go_param_name(p["name"]) == em.args[0]
-                       and c_type(p) in ("int32_t", "int64_t")
-                       for p in self.m.functions[em.function]["params"]):
-                    numbers.add(gotype)
+                cases[gotype] = (helper, em.result, self.int_operand(em))
             rets = ([r.strip() for r in result.strip("()").split(",")][:-1]
                     if result.startswith("(") else [])
             fail = ", ".join([zero(r) for r in rets] + [
@@ -1183,34 +1196,33 @@ class Generator:
                      f"whose second operand has the type of other.",
                      f"func ({self.receiver(cls)}) {name}(other any) {result} {{",
                      "\tswitch v := other.(type) {"]
-            # arm is the body of a case of the switch, its result read back as
-            # #common_result states it; the int case below shares it. MEOS.js and
-            # PyMEOS take one number type, so no binding has a sibling of the int case.
-            def arm(helper, answered, arg):
-                if answered == result:
-                    return f"\t\treturn x.{helper}({arg})"
-                if result.endswith(", bool, error)"):
-                    return (f"\t\tr, err := x.{helper}({arg})\n"
-                            f"\t\treturn r, err == nil, err")
-                common = result[2:].split(",", 1)[0]
-                return (f"\t\tr, err := x.{helper}({arg})\n"
-                        f"\t\tif err != nil || r == nil {{\n\t\t\treturn nil, err\n\t\t}}\n"
-                        f"\t\treturn Cast[{common}](r), nil")
-            for gotype in sorted(cases):
-                helper, answered = cases[gotype]
-                lines.append(f"\tcase {gotype}:\n" + arm(helper, answered, "v"))
-            # A Go integer constant is an int, so an operator whose one integer operand
-            # is a number, of canonical C type int32_t or int64_t, also takes an int,
-            # converted to that width and refused when it does not fit, as a float
-            # constant reaches a float64. A TimestampTz or a DateADT is no number.
-            sized = [t for t in cases if t in numbers]
-            if len(sized) == 1 and "int" not in cases:
-                helper, answered = cases[sized[0]]
-                range_fail = ", ".join([zero(r) for r in rets] + [
-                    f'fmt.Errorf("{name} of {cls}: %d is out of the range of {sized[0]}", v)'])
-                lines.append(f"\tcase int:\n\t\tif int({sized[0]}(v)) != v {{\n"
-                             f"\t\t\treturn {range_fail}\n\t\t}}\n"
-                             + arm(helper, answered, f"{sized[0]}(v)"))
+            # A Go int reaches a 32-bit C operand (#int_operand) through
+            # functions.Int32Of, which refuses a value out of the int32 range with an
+            # error naming the operator and the value, never a wrapped one: the case
+            # int of an `int` operand, and a case int beside the case int32 of an
+            # `int32_t` operand, the type an untyped constant takes in an `any`
+            # (Contains(2)). A case int beside the case int64 of an `int64_t`
+            # operand passes the int as an int64, which holds every Go int.
+            arms = {}
+            for gotype, (helper, answered, narrow) in cases.items():
+                if narrow is None:
+                    arms[gotype] = self.dispatch_arm(gotype, "v", helper, answered, result)
+                    continue
+                if gotype in ("int32", "int64"):
+                    arms[gotype] = self.dispatch_arm(gotype, "v", helper, answered, result)
+                    if "int" in cases:
+                        continue
+                if gotype == "int64":
+                    arms["int"] = self.dispatch_arm("int", narrow.format("v"), helper,
+                                                    answered, result)
+                    continue
+                arms["int"] = (
+                    f"\tcase int:\n\t\tw, err := functions.Int32Of(v, \"{name} of {cls}\")\n"
+                    f"\t\tif err != nil {{\n\t\t\treturn "
+                    f"{', '.join([zero(r) for r in rets] + ['err'])}\n\t\t}}\n"
+                    + self.dispatch_arm(gotype, narrow.format("w"), helper, answered, result)
+                    .split("\n", 1)[1])
+            lines += [arms[gotype] for gotype in sorted(arms)]
             lines += ["\t}", f"\treturn {fail}", "}\n"]
             out.append("\n".join(lines))
             cases_of_cls[name] = (result, cases)
@@ -1218,6 +1230,42 @@ class Generator:
         self.method_names[cls] = (taken | set(self._METHOD_NAME.findall("\n".join(out)))
                                   ) - set(cases_of_cls) - set(inherited)
         return out
+
+    def int_operand(self, em: Emitted) -> str | None:
+        """How the one operand of the operator #method_for emitted as `em` is
+        passed an int32 when it is a 32-bit C integer the catalog states by its
+        canonical (`int` or `int32_t`), as a template over the int32: `int({})`
+        for one crossing as a Go int, `{}` for one crossing as a Go int32. An
+        int64_t operand crossing as a Go int64 holds every Go int, so its
+        template is over the int itself, `int64({})`. None for any other operand,
+        a name the catalog keeps for an int32_t or an int64_t width (DateADT,
+        TimestampTz) among them."""
+        name, gotype = em.decl[0].split(" ", 1)
+        if gotype not in ("int", "int32", "int64"):
+            return None
+        f = self.m.functions.get(em.function) or {}
+        c_of = {ident(codegen._go_param_name(p["name"])): c_type(p)
+                for p in f.get("params", [])}
+        c = c_of.get(name, "").replace("const ", "").strip()
+        if gotype == "int64":
+            return "int64({})" if c == "int64_t" else None
+        if c not in ("int", "int32_t"):
+            return None
+        return "{}" if gotype == "int32" else "int({})"
+
+    @staticmethod
+    def dispatch_arm(gotype: str, var: str, helper: str, answered: str, result: str) -> str:
+        """The case of a dispatching operator calling `helper` on `var`, its answer
+        stated as the operator's `result`."""
+        if answered == result:
+            return f"\tcase {gotype}:\n\t\treturn x.{helper}({var})"
+        if result.endswith(", bool, error)"):
+            return (f"\tcase {gotype}:\n\t\tr, err := x.{helper}({var})\n"
+                    f"\t\treturn r, err == nil, err")
+        common = result[2:].split(",", 1)[0]
+        return (f"\tcase {gotype}:\n\t\tr, err := x.{helper}({var})\n"
+                f"\t\tif err != nil || r == nil {{\n\t\t\treturn nil, err\n\t\t}}\n"
+                f"\t\treturn Cast[{common}](r), nil")
 
     def common_result(self, results: set) -> str | None:
         """The result of an operator whose overloads answer `results`, as

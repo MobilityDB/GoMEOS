@@ -38,11 +38,15 @@ func TSequenceMake(instants []*Temporal, lower_inc bool, upper_inc bool, interp 
 	if len(_ptrs_instants) > 0 {
 		_p_instants = unsafe.Pointer(&_ptrs_instants[0])
 	}
+	_n_count, _err := functions.Int32Of(len(instants), "len(instants) of TSequenceMake")
+	if _err != nil {
+		return nil, _err
+	}
 	_e_interp, _err := functions.InterptypeFromString(interp)
 	if _err != nil {
 		return nil, _err
 	}
-	_r0, _err := functions.TsequenceMake(_p_instants, int(len(instants)), lower_inc, upper_inc, _e_interp, normalize)
+	_r0, _err := functions.TsequenceMake(_p_instants, int(_n_count), lower_inc, upper_inc, _e_interp, normalize)
 	if _err != nil {
 		return nil, _err
 	}

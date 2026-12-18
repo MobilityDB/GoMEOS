@@ -216,7 +216,11 @@ func (x *TJsonb) DeleteArray(keys []*Text) (*Temporal, error) {
 	if len(_ptrs_keys) > 0 {
 		_p_keys = unsafe.Pointer(&_ptrs_keys[0])
 	}
-	_r0, _err := functions.TjsonbDeleteArray(functions.TemporalFromPointer(x.Pointer()), _p_keys, int(len(keys)))
+	_n_count, _err := functions.Int32Of(len(keys), "len(keys) of DeleteArray")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TjsonbDeleteArray(functions.TemporalFromPointer(x.Pointer()), _p_keys, int(_n_count))
 	if _err != nil {
 		return nil, _err
 	}
@@ -245,7 +249,11 @@ func (x *TJsonb) DeletePath(path_elems []*Text) (*Temporal, error) {
 	if len(_ptrs_path_elems) > 0 {
 		_p_path_elems = unsafe.Pointer(&_ptrs_path_elems[0])
 	}
-	_r0, _err := functions.TjsonbDeletePath(functions.TemporalFromPointer(x.Pointer()), _p_path_elems, int(len(path_elems)))
+	_n_path_len, _err := functions.Int32Of(len(path_elems), "len(path_elems) of DeletePath")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TjsonbDeletePath(functions.TemporalFromPointer(x.Pointer()), _p_path_elems, int(_n_path_len))
 	if _err != nil {
 		return nil, _err
 	}
@@ -274,7 +282,11 @@ func (x *TJsonb) ExistsAll(keys []*Text) (*Temporal, error) {
 	if len(_ptrs_keys) > 0 {
 		_p_keys = unsafe.Pointer(&_ptrs_keys[0])
 	}
-	_r0, _err := functions.TjsonbExistsAll(functions.TemporalFromPointer(x.Pointer()), _p_keys, int(len(keys)))
+	_n_count, _err := functions.Int32Of(len(keys), "len(keys) of ExistsAll")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TjsonbExistsAll(functions.TemporalFromPointer(x.Pointer()), _p_keys, int(_n_count))
 	if _err != nil {
 		return nil, _err
 	}
@@ -293,7 +305,11 @@ func (x *TJsonb) ExistsAny(keys []*Text) (*Temporal, error) {
 	if len(_ptrs_keys) > 0 {
 		_p_keys = unsafe.Pointer(&_ptrs_keys[0])
 	}
-	_r0, _err := functions.TjsonbExistsAny(functions.TemporalFromPointer(x.Pointer()), _p_keys, int(len(keys)))
+	_n_count, _err := functions.Int32Of(len(keys), "len(keys) of ExistsAny")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TjsonbExistsAny(functions.TemporalFromPointer(x.Pointer()), _p_keys, int(_n_count))
 	if _err != nil {
 		return nil, _err
 	}
@@ -312,7 +328,11 @@ func (x *TJsonb) ExistsArray(keys []*Text, any bool) (*Temporal, error) {
 	if len(_ptrs_keys) > 0 {
 		_p_keys = unsafe.Pointer(&_ptrs_keys[0])
 	}
-	_r0, _err := functions.TjsonbExistsArray(functions.TemporalFromPointer(x.Pointer()), _p_keys, int(len(keys)), any)
+	_n_count, _err := functions.Int32Of(len(keys), "len(keys) of ExistsArray")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TjsonbExistsArray(functions.TemporalFromPointer(x.Pointer()), _p_keys, int(_n_count), any)
 	if _err != nil {
 		return nil, _err
 	}
@@ -331,11 +351,15 @@ func (x *TJsonb) ExtractPath(path_elems []*Text, null_handle string) (*Temporal,
 	if len(_ptrs_path_elems) > 0 {
 		_p_path_elems = unsafe.Pointer(&_ptrs_path_elems[0])
 	}
+	_n_path_len, _err := functions.Int32Of(len(path_elems), "len(path_elems) of ExtractPath")
+	if _err != nil {
+		return nil, _err
+	}
 	_e_null_handle, _err := functions.NullhandletypeFromString(null_handle)
 	if _err != nil {
 		return nil, _err
 	}
-	_r0, _err := functions.TjsonbExtractPath(functions.TemporalFromPointer(x.Pointer()), _p_path_elems, int(len(path_elems)), _e_null_handle)
+	_r0, _err := functions.TjsonbExtractPath(functions.TemporalFromPointer(x.Pointer()), _p_path_elems, int(_n_path_len), _e_null_handle)
 	if _err != nil {
 		return nil, _err
 	}
@@ -354,11 +378,15 @@ func (x *TJsonb) ExtractPathText(path_elems []*Text, null_handle string) (*Tempo
 	if len(_ptrs_path_elems) > 0 {
 		_p_path_elems = unsafe.Pointer(&_ptrs_path_elems[0])
 	}
+	_n_path_len, _err := functions.Int32Of(len(path_elems), "len(path_elems) of ExtractPathText")
+	if _err != nil {
+		return nil, _err
+	}
 	_e_null_handle, _err := functions.NullhandletypeFromString(null_handle)
 	if _err != nil {
 		return nil, _err
 	}
-	_r0, _err := functions.TjsonbExtractPathText(functions.TemporalFromPointer(x.Pointer()), _p_path_elems, int(len(path_elems)), _e_null_handle)
+	_r0, _err := functions.TjsonbExtractPathText(functions.TemporalFromPointer(x.Pointer()), _p_path_elems, int(_n_path_len), _e_null_handle)
 	if _err != nil {
 		return nil, _err
 	}
@@ -378,7 +406,11 @@ func (x *TJsonb) Insert(keys []*Text, newjb *Jsonb, after bool) (*Temporal, erro
 	if len(_ptrs_keys) > 0 {
 		_p_keys = unsafe.Pointer(&_ptrs_keys[0])
 	}
-	_r0, _err := functions.TjsonbInsert(functions.TemporalFromPointer(x.Pointer()), _p_keys, int(len(keys)), functions.JsonbFromPointer(newjb.Pointer()), after)
+	_n_count, _err := functions.Int32Of(len(keys), "len(keys) of Insert")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TjsonbInsert(functions.TemporalFromPointer(x.Pointer()), _p_keys, int(_n_count), functions.JsonbFromPointer(newjb.Pointer()), after)
 	if _err != nil {
 		return nil, _err
 	}
@@ -484,7 +516,11 @@ func (x *TJsonb) Set(keys []*Text, newjb *Jsonb, create bool) (*Temporal, error)
 	if len(_ptrs_keys) > 0 {
 		_p_keys = unsafe.Pointer(&_ptrs_keys[0])
 	}
-	_r0, _err := functions.TjsonbSet(functions.TemporalFromPointer(x.Pointer()), _p_keys, int(len(keys)), functions.JsonbFromPointer(newjb.Pointer()), create)
+	_n_count, _err := functions.Int32Of(len(keys), "len(keys) of Set")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TjsonbSet(functions.TemporalFromPointer(x.Pointer()), _p_keys, int(_n_count), functions.JsonbFromPointer(newjb.Pointer()), create)
 	if _err != nil {
 		return nil, _err
 	}
@@ -508,7 +544,11 @@ func (x *TJsonb) SetLax(keys []*Text, newjb *Jsonb, create bool, null_handle str
 	if newjb != nil {
 		_p_newjb = newjb.Pointer()
 	}
-	_r0, _err := functions.TjsonbSetLax(functions.TemporalFromPointer(x.Pointer()), _p_keys, int(len(keys)), functions.JsonbFromPointer(_p_newjb), create, null_handle)
+	_n_count, _err := functions.Int32Of(len(keys), "len(keys) of SetLax")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TjsonbSetLax(functions.TemporalFromPointer(x.Pointer()), _p_keys, int(_n_count), functions.JsonbFromPointer(_p_newjb), create, null_handle)
 	if _err != nil {
 		return nil, _err
 	}

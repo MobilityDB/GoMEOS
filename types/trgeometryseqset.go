@@ -39,7 +39,11 @@ func TRGeometrySeqSetMake(geom *Geo, sequences []*Temporal, normalize bool) (*Te
 	if len(_ptrs_sequences) > 0 {
 		_p_sequences = unsafe.Pointer(&_ptrs_sequences[0])
 	}
-	_r0, _err := functions.TrgeometryseqsetMake(functions.GeomFromPointer(geom.Pointer()), _p_sequences, int(len(sequences)), normalize)
+	_n_count, _err := functions.Int32Of(len(sequences), "len(sequences) of TRGeometrySeqSetMake")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TrgeometryseqsetMake(functions.GeomFromPointer(geom.Pointer()), _p_sequences, int(_n_count), normalize)
 	if _err != nil {
 		return nil, _err
 	}
@@ -59,11 +63,15 @@ func TRGeometrySeqSetMakeGaps(geom *Geo, instants []*Temporal, interp string, ma
 	if len(_ptrs_instants) > 0 {
 		_p_instants = unsafe.Pointer(&_ptrs_instants[0])
 	}
+	_n_count, _err := functions.Int32Of(len(instants), "len(instants) of TRGeometrySeqSetMakeGaps")
+	if _err != nil {
+		return nil, _err
+	}
 	_e_interp, _err := functions.InterptypeFromString(interp)
 	if _err != nil {
 		return nil, _err
 	}
-	_r0, _err := functions.TrgeometryseqsetMakeGaps(functions.GeomFromPointer(geom.Pointer()), _p_instants, int(len(instants)), _e_interp, maxt, maxdist)
+	_r0, _err := functions.TrgeometryseqsetMakeGaps(functions.GeomFromPointer(geom.Pointer()), _p_instants, int(_n_count), _e_interp, maxt, maxdist)
 	if _err != nil {
 		return nil, _err
 	}

@@ -65,7 +65,11 @@ func (x *Raster) AsGdal(format string, options []*Text, srid int32) ([]byte, err
 		_p_options = unsafe.Pointer(&_ptrs_options[0])
 	}
 	var _size uint64
-	_r0, _err := functions.RasterAsGdal(x.Pointer(), format, _p_options, int(len(options)), srid, unsafe.Pointer(&_size))
+	_n_count, _err := functions.Int32Of(len(options), "len(options) of AsGdal")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.RasterAsGdal(x.Pointer(), format, _p_options, int(_n_count), srid, unsafe.Pointer(&_size))
 	if _err != nil {
 		return nil, _err
 	}
@@ -85,7 +89,11 @@ func (x *Raster) AsTIFF(options []*Text, srid int32) ([]byte, error) {
 		_p_options = unsafe.Pointer(&_ptrs_options[0])
 	}
 	var _size uint64
-	_r0, _err := functions.RasterAsTiff(x.Pointer(), _p_options, int(len(options)), srid, unsafe.Pointer(&_size))
+	_n_count, _err := functions.Int32Of(len(options), "len(options) of AsTIFF")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.RasterAsTiff(x.Pointer(), _p_options, int(_n_count), srid, unsafe.Pointer(&_size))
 	if _err != nil {
 		return nil, _err
 	}
@@ -105,7 +113,11 @@ func (x *Raster) AsPNG(options []*Text) ([]byte, error) {
 		_p_options = unsafe.Pointer(&_ptrs_options[0])
 	}
 	var _size uint64
-	_r0, _err := functions.RasterAsPng(x.Pointer(), _p_options, int(len(options)), unsafe.Pointer(&_size))
+	_n_count, _err := functions.Int32Of(len(options), "len(options) of AsPNG")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.RasterAsPng(x.Pointer(), _p_options, int(_n_count), unsafe.Pointer(&_size))
 	if _err != nil {
 		return nil, _err
 	}
@@ -125,7 +137,11 @@ func (x *Raster) AsJPEG(options []*Text) ([]byte, error) {
 		_p_options = unsafe.Pointer(&_ptrs_options[0])
 	}
 	var _size uint64
-	_r0, _err := functions.RasterAsJpeg(x.Pointer(), _p_options, int(len(options)), unsafe.Pointer(&_size))
+	_n_count, _err := functions.Int32Of(len(options), "len(options) of AsJPEG")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.RasterAsJpeg(x.Pointer(), _p_options, int(_n_count), unsafe.Pointer(&_size))
 	if _err != nil {
 		return nil, _err
 	}
@@ -786,7 +802,11 @@ func RasterTileValueArray(traj *Temporal, rqarr []*RaQuet) (*Temporal, error) {
 	if len(_ptrs_rqarr) > 0 {
 		_p_rqarr = unsafe.Pointer(&_ptrs_rqarr[0])
 	}
-	_r0, _err := functions.RasterTileValueArray(functions.TemporalFromPointer(traj.Pointer()), _p_rqarr, int(len(rqarr)))
+	_n_count, _err := functions.Int32Of(len(rqarr), "len(rqarr) of RasterTileValueArray")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.RasterTileValueArray(functions.TemporalFromPointer(traj.Pointer()), _p_rqarr, int(_n_count))
 	if _err != nil {
 		return nil, _err
 	}
@@ -860,7 +880,11 @@ func RasterTileAtValueArray(traj *Temporal, rqarr []*RaQuet, vspan *Span) (*Temp
 	if len(_ptrs_rqarr) > 0 {
 		_p_rqarr = unsafe.Pointer(&_ptrs_rqarr[0])
 	}
-	_r0, _err := functions.RasterTileAtValueArray(functions.TemporalFromPointer(traj.Pointer()), _p_rqarr, int(len(rqarr)), functions.SpanFromPointer(vspan.Pointer()))
+	_n_count, _err := functions.Int32Of(len(rqarr), "len(rqarr) of RasterTileAtValueArray")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.RasterTileAtValueArray(functions.TemporalFromPointer(traj.Pointer()), _p_rqarr, int(_n_count), functions.SpanFromPointer(vspan.Pointer()))
 	if _err != nil {
 		return nil, _err
 	}
@@ -880,7 +904,11 @@ func RasterTileMinusValueArray(traj *Temporal, rqarr []*RaQuet, vspan *Span) (*T
 	if len(_ptrs_rqarr) > 0 {
 		_p_rqarr = unsafe.Pointer(&_ptrs_rqarr[0])
 	}
-	_r0, _err := functions.RasterTileMinusValueArray(functions.TemporalFromPointer(traj.Pointer()), _p_rqarr, int(len(rqarr)), functions.SpanFromPointer(vspan.Pointer()))
+	_n_count, _err := functions.Int32Of(len(rqarr), "len(rqarr) of RasterTileMinusValueArray")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.RasterTileMinusValueArray(functions.TemporalFromPointer(traj.Pointer()), _p_rqarr, int(_n_count), functions.SpanFromPointer(vspan.Pointer()))
 	if _err != nil {
 		return nil, _err
 	}
@@ -900,7 +928,11 @@ func RasterETileValueArray(traj *Temporal, rqarr []*RaQuet, vspan *Span) (int, b
 	if len(_ptrs_rqarr) > 0 {
 		_p_rqarr = unsafe.Pointer(&_ptrs_rqarr[0])
 	}
-	_r0, _err := functions.ErasterTileValueArray(functions.TemporalFromPointer(traj.Pointer()), _p_rqarr, int(len(rqarr)), functions.SpanFromPointer(vspan.Pointer()))
+	_n_count, _err := functions.Int32Of(len(rqarr), "len(rqarr) of RasterETileValueArray")
+	if _err != nil {
+		return 0, false, _err
+	}
+	_r0, _err := functions.ErasterTileValueArray(functions.TemporalFromPointer(traj.Pointer()), _p_rqarr, int(_n_count), functions.SpanFromPointer(vspan.Pointer()))
 	if _err != nil {
 		return 0, false, _err
 	}
@@ -923,7 +955,11 @@ func RasterATileValueArray(traj *Temporal, rqarr []*RaQuet, vspan *Span) (int, b
 	if len(_ptrs_rqarr) > 0 {
 		_p_rqarr = unsafe.Pointer(&_ptrs_rqarr[0])
 	}
-	_r0, _err := functions.ArasterTileValueArray(functions.TemporalFromPointer(traj.Pointer()), _p_rqarr, int(len(rqarr)), functions.SpanFromPointer(vspan.Pointer()))
+	_n_count, _err := functions.Int32Of(len(rqarr), "len(rqarr) of RasterATileValueArray")
+	if _err != nil {
+		return 0, false, _err
+	}
+	_r0, _err := functions.ArasterTileValueArray(functions.TemporalFromPointer(traj.Pointer()), _p_rqarr, int(_n_count), functions.SpanFromPointer(vspan.Pointer()))
 	if _err != nil {
 		return 0, false, _err
 	}
@@ -946,7 +982,11 @@ func RasterValueSeries(traj *Temporal, rasts []*Raster, spans *Span, band int) (
 	if len(_ptrs_rasts) > 0 {
 		_p_rasts = unsafe.Pointer(&_ptrs_rasts[0])
 	}
-	_r0, _err := functions.RasterValueSeries(functions.TemporalFromPointer(traj.Pointer()), _p_rasts, functions.SpanFromPointer(spans.Pointer()), int(len(rasts)), band)
+	_n_count, _err := functions.Int32Of(len(rasts), "len(rasts) of RasterValueSeries")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.RasterValueSeries(functions.TemporalFromPointer(traj.Pointer()), _p_rasts, functions.SpanFromPointer(spans.Pointer()), int(_n_count), band)
 	if _err != nil {
 		return nil, _err
 	}
@@ -967,7 +1007,11 @@ func RasterAtValueSeries(traj *Temporal, rasts []*Raster, spans *Span, band int,
 	if len(_ptrs_rasts) > 0 {
 		_p_rasts = unsafe.Pointer(&_ptrs_rasts[0])
 	}
-	_r0, _err := functions.RasterAtValueSeries(functions.TemporalFromPointer(traj.Pointer()), _p_rasts, functions.SpanFromPointer(spans.Pointer()), int(len(rasts)), band, functions.SpanFromPointer(vspan.Pointer()))
+	_n_count, _err := functions.Int32Of(len(rasts), "len(rasts) of RasterAtValueSeries")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.RasterAtValueSeries(functions.TemporalFromPointer(traj.Pointer()), _p_rasts, functions.SpanFromPointer(spans.Pointer()), int(_n_count), band, functions.SpanFromPointer(vspan.Pointer()))
 	if _err != nil {
 		return nil, _err
 	}
@@ -988,7 +1032,11 @@ func RasterMinusValueSeries(traj *Temporal, rasts []*Raster, spans *Span, band i
 	if len(_ptrs_rasts) > 0 {
 		_p_rasts = unsafe.Pointer(&_ptrs_rasts[0])
 	}
-	_r0, _err := functions.RasterMinusValueSeries(functions.TemporalFromPointer(traj.Pointer()), _p_rasts, functions.SpanFromPointer(spans.Pointer()), int(len(rasts)), band, functions.SpanFromPointer(vspan.Pointer()))
+	_n_count, _err := functions.Int32Of(len(rasts), "len(rasts) of RasterMinusValueSeries")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.RasterMinusValueSeries(functions.TemporalFromPointer(traj.Pointer()), _p_rasts, functions.SpanFromPointer(spans.Pointer()), int(_n_count), band, functions.SpanFromPointer(vspan.Pointer()))
 	if _err != nil {
 		return nil, _err
 	}
@@ -1009,7 +1057,11 @@ func RasterEValueSeries(traj *Temporal, rasts []*Raster, spans *Span, band int, 
 	if len(_ptrs_rasts) > 0 {
 		_p_rasts = unsafe.Pointer(&_ptrs_rasts[0])
 	}
-	_r0, _err := functions.ErasterValueSeries(functions.TemporalFromPointer(traj.Pointer()), _p_rasts, functions.SpanFromPointer(spans.Pointer()), int(len(rasts)), band, functions.SpanFromPointer(vspan.Pointer()))
+	_n_count, _err := functions.Int32Of(len(rasts), "len(rasts) of RasterEValueSeries")
+	if _err != nil {
+		return 0, false, _err
+	}
+	_r0, _err := functions.ErasterValueSeries(functions.TemporalFromPointer(traj.Pointer()), _p_rasts, functions.SpanFromPointer(spans.Pointer()), int(_n_count), band, functions.SpanFromPointer(vspan.Pointer()))
 	if _err != nil {
 		return 0, false, _err
 	}
@@ -1033,7 +1085,11 @@ func RasterAValueSeries(traj *Temporal, rasts []*Raster, spans *Span, band int, 
 	if len(_ptrs_rasts) > 0 {
 		_p_rasts = unsafe.Pointer(&_ptrs_rasts[0])
 	}
-	_r0, _err := functions.ArasterValueSeries(functions.TemporalFromPointer(traj.Pointer()), _p_rasts, functions.SpanFromPointer(spans.Pointer()), int(len(rasts)), band, functions.SpanFromPointer(vspan.Pointer()))
+	_n_count, _err := functions.Int32Of(len(rasts), "len(rasts) of RasterAValueSeries")
+	if _err != nil {
+		return 0, false, _err
+	}
+	_r0, _err := functions.ArasterValueSeries(functions.TemporalFromPointer(traj.Pointer()), _p_rasts, functions.SpanFromPointer(spans.Pointer()), int(_n_count), band, functions.SpanFromPointer(vspan.Pointer()))
 	if _err != nil {
 		return 0, false, _err
 	}
@@ -1056,7 +1112,11 @@ func RasterTileValueSeries(traj *Temporal, rqarr []*RaQuet, spans *Span) (*Tempo
 	if len(_ptrs_rqarr) > 0 {
 		_p_rqarr = unsafe.Pointer(&_ptrs_rqarr[0])
 	}
-	_r0, _err := functions.RasterTileValueSeries(functions.TemporalFromPointer(traj.Pointer()), _p_rqarr, functions.SpanFromPointer(spans.Pointer()), int(len(rqarr)))
+	_n_count, _err := functions.Int32Of(len(rqarr), "len(rqarr) of RasterTileValueSeries")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.RasterTileValueSeries(functions.TemporalFromPointer(traj.Pointer()), _p_rqarr, functions.SpanFromPointer(spans.Pointer()), int(_n_count))
 	if _err != nil {
 		return nil, _err
 	}
@@ -1077,7 +1137,11 @@ func RasterTileAtValueSeries(traj *Temporal, rqarr []*RaQuet, spans *Span, vspan
 	if len(_ptrs_rqarr) > 0 {
 		_p_rqarr = unsafe.Pointer(&_ptrs_rqarr[0])
 	}
-	_r0, _err := functions.RasterTileAtValueSeries(functions.TemporalFromPointer(traj.Pointer()), _p_rqarr, functions.SpanFromPointer(spans.Pointer()), int(len(rqarr)), functions.SpanFromPointer(vspan.Pointer()))
+	_n_count, _err := functions.Int32Of(len(rqarr), "len(rqarr) of RasterTileAtValueSeries")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.RasterTileAtValueSeries(functions.TemporalFromPointer(traj.Pointer()), _p_rqarr, functions.SpanFromPointer(spans.Pointer()), int(_n_count), functions.SpanFromPointer(vspan.Pointer()))
 	if _err != nil {
 		return nil, _err
 	}
@@ -1098,7 +1162,11 @@ func RasterTileMinusValueSeries(traj *Temporal, rqarr []*RaQuet, spans *Span, vs
 	if len(_ptrs_rqarr) > 0 {
 		_p_rqarr = unsafe.Pointer(&_ptrs_rqarr[0])
 	}
-	_r0, _err := functions.RasterTileMinusValueSeries(functions.TemporalFromPointer(traj.Pointer()), _p_rqarr, functions.SpanFromPointer(spans.Pointer()), int(len(rqarr)), functions.SpanFromPointer(vspan.Pointer()))
+	_n_count, _err := functions.Int32Of(len(rqarr), "len(rqarr) of RasterTileMinusValueSeries")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.RasterTileMinusValueSeries(functions.TemporalFromPointer(traj.Pointer()), _p_rqarr, functions.SpanFromPointer(spans.Pointer()), int(_n_count), functions.SpanFromPointer(vspan.Pointer()))
 	if _err != nil {
 		return nil, _err
 	}
@@ -1119,7 +1187,11 @@ func RasterETileValueSeries(traj *Temporal, rqarr []*RaQuet, spans *Span, vspan 
 	if len(_ptrs_rqarr) > 0 {
 		_p_rqarr = unsafe.Pointer(&_ptrs_rqarr[0])
 	}
-	_r0, _err := functions.ErasterTileValueSeries(functions.TemporalFromPointer(traj.Pointer()), _p_rqarr, functions.SpanFromPointer(spans.Pointer()), int(len(rqarr)), functions.SpanFromPointer(vspan.Pointer()))
+	_n_count, _err := functions.Int32Of(len(rqarr), "len(rqarr) of RasterETileValueSeries")
+	if _err != nil {
+		return 0, false, _err
+	}
+	_r0, _err := functions.ErasterTileValueSeries(functions.TemporalFromPointer(traj.Pointer()), _p_rqarr, functions.SpanFromPointer(spans.Pointer()), int(_n_count), functions.SpanFromPointer(vspan.Pointer()))
 	if _err != nil {
 		return 0, false, _err
 	}
@@ -1143,7 +1215,11 @@ func RasterATileValueSeries(traj *Temporal, rqarr []*RaQuet, spans *Span, vspan 
 	if len(_ptrs_rqarr) > 0 {
 		_p_rqarr = unsafe.Pointer(&_ptrs_rqarr[0])
 	}
-	_r0, _err := functions.ArasterTileValueSeries(functions.TemporalFromPointer(traj.Pointer()), _p_rqarr, functions.SpanFromPointer(spans.Pointer()), int(len(rqarr)), functions.SpanFromPointer(vspan.Pointer()))
+	_n_count, _err := functions.Int32Of(len(rqarr), "len(rqarr) of RasterATileValueSeries")
+	if _err != nil {
+		return 0, false, _err
+	}
+	_r0, _err := functions.ArasterTileValueSeries(functions.TemporalFromPointer(traj.Pointer()), _p_rqarr, functions.SpanFromPointer(spans.Pointer()), int(_n_count), functions.SpanFromPointer(vspan.Pointer()))
 	if _err != nil {
 		return 0, false, _err
 	}
@@ -1254,7 +1330,11 @@ func RasterEverTileValueArray(traj *Temporal, rqarr []*RaQuet, vspan *Span) (int
 	if len(_ptrs_rqarr) > 0 {
 		_p_rqarr = unsafe.Pointer(&_ptrs_rqarr[0])
 	}
-	_r0, _err := functions.ErasterTileValueArray(functions.TemporalFromPointer(traj.Pointer()), _p_rqarr, int(len(rqarr)), functions.SpanFromPointer(vspan.Pointer()))
+	_n_count, _err := functions.Int32Of(len(rqarr), "len(rqarr) of RasterEverTileValueArray")
+	if _err != nil {
+		return 0, false, _err
+	}
+	_r0, _err := functions.ErasterTileValueArray(functions.TemporalFromPointer(traj.Pointer()), _p_rqarr, int(_n_count), functions.SpanFromPointer(vspan.Pointer()))
 	if _err != nil {
 		return 0, false, _err
 	}
@@ -1277,7 +1357,11 @@ func RasterAlwaysTileValueArray(traj *Temporal, rqarr []*RaQuet, vspan *Span) (i
 	if len(_ptrs_rqarr) > 0 {
 		_p_rqarr = unsafe.Pointer(&_ptrs_rqarr[0])
 	}
-	_r0, _err := functions.ArasterTileValueArray(functions.TemporalFromPointer(traj.Pointer()), _p_rqarr, int(len(rqarr)), functions.SpanFromPointer(vspan.Pointer()))
+	_n_count, _err := functions.Int32Of(len(rqarr), "len(rqarr) of RasterAlwaysTileValueArray")
+	if _err != nil {
+		return 0, false, _err
+	}
+	_r0, _err := functions.ArasterTileValueArray(functions.TemporalFromPointer(traj.Pointer()), _p_rqarr, int(_n_count), functions.SpanFromPointer(vspan.Pointer()))
 	if _err != nil {
 		return 0, false, _err
 	}
@@ -1301,7 +1385,11 @@ func RasterEverValueSeries(traj *Temporal, rasts []*Raster, spans *Span, band in
 	if len(_ptrs_rasts) > 0 {
 		_p_rasts = unsafe.Pointer(&_ptrs_rasts[0])
 	}
-	_r0, _err := functions.ErasterValueSeries(functions.TemporalFromPointer(traj.Pointer()), _p_rasts, functions.SpanFromPointer(spans.Pointer()), int(len(rasts)), band, functions.SpanFromPointer(vspan.Pointer()))
+	_n_count, _err := functions.Int32Of(len(rasts), "len(rasts) of RasterEverValueSeries")
+	if _err != nil {
+		return 0, false, _err
+	}
+	_r0, _err := functions.ErasterValueSeries(functions.TemporalFromPointer(traj.Pointer()), _p_rasts, functions.SpanFromPointer(spans.Pointer()), int(_n_count), band, functions.SpanFromPointer(vspan.Pointer()))
 	if _err != nil {
 		return 0, false, _err
 	}
@@ -1325,7 +1413,11 @@ func RasterAlwaysValueSeries(traj *Temporal, rasts []*Raster, spans *Span, band 
 	if len(_ptrs_rasts) > 0 {
 		_p_rasts = unsafe.Pointer(&_ptrs_rasts[0])
 	}
-	_r0, _err := functions.ArasterValueSeries(functions.TemporalFromPointer(traj.Pointer()), _p_rasts, functions.SpanFromPointer(spans.Pointer()), int(len(rasts)), band, functions.SpanFromPointer(vspan.Pointer()))
+	_n_count, _err := functions.Int32Of(len(rasts), "len(rasts) of RasterAlwaysValueSeries")
+	if _err != nil {
+		return 0, false, _err
+	}
+	_r0, _err := functions.ArasterValueSeries(functions.TemporalFromPointer(traj.Pointer()), _p_rasts, functions.SpanFromPointer(spans.Pointer()), int(_n_count), band, functions.SpanFromPointer(vspan.Pointer()))
 	if _err != nil {
 		return 0, false, _err
 	}
@@ -1349,7 +1441,11 @@ func RasterEverTileValueSeries(traj *Temporal, rqarr []*RaQuet, spans *Span, vsp
 	if len(_ptrs_rqarr) > 0 {
 		_p_rqarr = unsafe.Pointer(&_ptrs_rqarr[0])
 	}
-	_r0, _err := functions.ErasterTileValueSeries(functions.TemporalFromPointer(traj.Pointer()), _p_rqarr, functions.SpanFromPointer(spans.Pointer()), int(len(rqarr)), functions.SpanFromPointer(vspan.Pointer()))
+	_n_count, _err := functions.Int32Of(len(rqarr), "len(rqarr) of RasterEverTileValueSeries")
+	if _err != nil {
+		return 0, false, _err
+	}
+	_r0, _err := functions.ErasterTileValueSeries(functions.TemporalFromPointer(traj.Pointer()), _p_rqarr, functions.SpanFromPointer(spans.Pointer()), int(_n_count), functions.SpanFromPointer(vspan.Pointer()))
 	if _err != nil {
 		return 0, false, _err
 	}
@@ -1373,7 +1469,11 @@ func RasterAlwaysTileValueSeries(traj *Temporal, rqarr []*RaQuet, spans *Span, v
 	if len(_ptrs_rqarr) > 0 {
 		_p_rqarr = unsafe.Pointer(&_ptrs_rqarr[0])
 	}
-	_r0, _err := functions.ArasterTileValueSeries(functions.TemporalFromPointer(traj.Pointer()), _p_rqarr, functions.SpanFromPointer(spans.Pointer()), int(len(rqarr)), functions.SpanFromPointer(vspan.Pointer()))
+	_n_count, _err := functions.Int32Of(len(rqarr), "len(rqarr) of RasterAlwaysTileValueSeries")
+	if _err != nil {
+		return 0, false, _err
+	}
+	_r0, _err := functions.ArasterTileValueSeries(functions.TemporalFromPointer(traj.Pointer()), _p_rqarr, functions.SpanFromPointer(spans.Pointer()), int(_n_count), functions.SpanFromPointer(vspan.Pointer()))
 	if _err != nil {
 		return 0, false, _err
 	}

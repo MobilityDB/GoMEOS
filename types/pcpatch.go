@@ -100,7 +100,11 @@ func PCPatchMake(points []*PCPoint) (*PCPatch, error) {
 	if len(_ptrs_points) > 0 {
 		_p_points = unsafe.Pointer(&_ptrs_points[0])
 	}
-	_r0, _err := functions.PcpatchMake(_p_points, int(len(points)))
+	_n_count, _err := functions.Int32Of(len(points), "len(points) of PCPatchMake")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.PcpatchMake(_p_points, int(_n_count))
 	if _err != nil {
 		return nil, _err
 	}

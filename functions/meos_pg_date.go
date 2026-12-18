@@ -234,8 +234,20 @@ func DateLarger(date1 int32, date2 int32) (_r0 int32, _err error) {
 
 // DateMake wraps MEOS C function date_make.
 func DateMake(year int, mon int, mday int) (_r0 int32, _err error) {
+	var _n_year int32
+	if _n_year, _err = Int32Of(year, "DateMake(year)"); _err != nil {
+		return
+	}
+	var _n_mon int32
+	if _n_mon, _err = Int32Of(mon, "DateMake(mon)"); _err != nil {
+		return
+	}
+	var _n_mday int32
+	if _n_mday, _err = Int32Of(mday, "DateMake(mday)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.date_make(C.int(year), C.int(mon), C.int(mday))
+	_cret := C.date_make(C.int(_n_year), C.int(_n_mon), C.int(_n_mday))
 	if _err = meosError(); _err != nil {
 		return
 	}

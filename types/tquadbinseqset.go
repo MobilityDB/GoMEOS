@@ -48,7 +48,11 @@ func TQuadbinSeqSetMake(sequences []*Temporal) (*Temporal, error) {
 	if len(_ptrs_sequences) > 0 {
 		_p_sequences = unsafe.Pointer(&_ptrs_sequences[0])
 	}
-	_r0, _err := functions.TquadbinseqsetMake(_p_sequences, int(len(sequences)))
+	_n_count, _err := functions.Int32Of(len(sequences), "len(sequences) of TQuadbinSeqSetMake")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TquadbinseqsetMake(_p_sequences, int(_n_count))
 	if _err != nil {
 		return nil, _err
 	}

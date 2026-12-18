@@ -40,7 +40,11 @@ func GeoSetMake(values []*Geo) (*Set, error) {
 	if len(_ptrs_values) > 0 {
 		_p_values = unsafe.Pointer(&_ptrs_values[0])
 	}
-	_r0, _err := functions.GeosetMake(_p_values, int(len(values)))
+	_n_count, _err := functions.Int32Of(len(values), "len(values) of GeoSetMake")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.GeosetMake(_p_values, int(_n_count))
 	if _err != nil {
 		return nil, _err
 	}

@@ -82,7 +82,11 @@ func GeometryArrayUnion(gsarr []*Geo) (*Geo, error) {
 	if len(_ptrs_gsarr) > 0 {
 		_p_gsarr = unsafe.Pointer(&_ptrs_gsarr[0])
 	}
-	_r0, _err := functions.GeomArrayUnion(_p_gsarr, int(len(gsarr)))
+	_n_count, _err := functions.Int32Of(len(gsarr), "len(gsarr) of GeometryArrayUnion")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.GeomArrayUnion(_p_gsarr, int(_n_count))
 	if _err != nil {
 		return nil, _err
 	}
@@ -245,7 +249,11 @@ func GeometryFromCbufferarr(cbarr []*CBuffer) (*Geo, error) {
 	if len(_ptrs_cbarr) > 0 {
 		_p_cbarr = unsafe.Pointer(&_ptrs_cbarr[0])
 	}
-	_r0, _err := functions.CbufferarrToGeom(_p_cbarr, int(len(cbarr)))
+	_n_count, _err := functions.Int32Of(len(cbarr), "len(cbarr) of GeometryFromCbufferarr")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.CbufferarrToGeom(_p_cbarr, int(_n_count))
 	if _err != nil {
 		return nil, _err
 	}

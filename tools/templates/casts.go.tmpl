@@ -178,7 +178,11 @@ func TimetzToTimetzADT(t time.Time) (unsafe.Pointer, error) {
 		return nil, err
 	}
 	_, offset := t.Zone()
-	return TimetzFromParts(us, int32(offset))
+	off, err := Int32Of(offset, "TimetzToTimetzADT(offset)")
+	if err != nil {
+		return nil, err
+	}
+	return TimetzFromParts(us, off)
 }
 
 // TimetzADTToTimetz casts a time with time zone through timetz_to_parts, its

@@ -564,8 +564,12 @@ func S2cellEdgeNeighborsSet(cell S2CellId) (_r0 *Set, _err error) {
 
 // S2cellCellToChildrenSet wraps MEOS C function s2cell_cell_to_children_set.
 func S2cellCellToChildrenSet(cell S2CellId, resolution int) (_r0 *Set, _err error) {
+	var _n_resolution int32
+	if _n_resolution, _err = Int32Of(resolution, "S2cellCellToChildrenSet(resolution)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.s2cell_cell_to_children_set(C.S2CellId(cell), C.int(resolution))
+	_cret := C.s2cell_cell_to_children_set(C.S2CellId(cell), C.int(_n_resolution))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -584,8 +588,12 @@ func S2cellsetCompactCells(cells *Set) (_r0 *Set, _err error) {
 
 // S2cellsetUncompactCells wraps MEOS C function s2cellset_uncompact_cells.
 func S2cellsetUncompactCells(cells *Set, resolution int) (_r0 *Set, _err error) {
+	var _n_resolution int32
+	if _n_resolution, _err = Int32Of(resolution, "S2cellsetUncompactCells(resolution)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.s2cellset_uncompact_cells(cells._inner, C.int(resolution))
+	_cret := C.s2cellset_uncompact_cells(cells._inner, C.int(_n_resolution))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -594,8 +602,12 @@ func S2cellsetUncompactCells(cells *Set, resolution int) (_r0 *Set, _err error) 
 
 // S2cellCellToCover wraps MEOS C function s2cell_cell_to_cover.
 func S2cellCellToCover(cell S2CellId, resolution int) (_r0 *Set, _err error) {
+	var _n_resolution int32
+	if _n_resolution, _err = Int32Of(resolution, "S2cellCellToCover(resolution)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.s2cell_cell_to_cover(C.S2CellId(cell), C.int(resolution))
+	_cret := C.s2cell_cell_to_cover(C.S2CellId(cell), C.int(_n_resolution))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -604,8 +616,12 @@ func S2cellCellToCover(cell S2CellId, resolution int) (_r0 *Set, _err error) {
 
 // S2cellsetCoverCells wraps MEOS C function s2cellset_cover_cells.
 func S2cellsetCoverCells(cells *Set, resolution int) (_r0 *Set, _err error) {
+	var _n_resolution int32
+	if _n_resolution, _err = Int32Of(resolution, "S2cellsetCoverCells(resolution)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.s2cellset_cover_cells(cells._inner, C.int(resolution))
+	_cret := C.s2cellset_cover_cells(cells._inner, C.int(_n_resolution))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -626,8 +642,12 @@ func S2cellsetIn(str string) (_r0 *Set, _err error) {
 
 // S2cellsetMake wraps MEOS C function s2cellset_make.
 func S2cellsetMake(values unsafe.Pointer, count int) (_r0 *Set, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "S2cellsetMake(count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.s2cellset_make((*C.S2CellId)(unsafe.Pointer(values)), C.int(count))
+	_cret := C.s2cellset_make((*C.S2CellId)(unsafe.Pointer(values)), C.int(_n_count))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -656,9 +676,13 @@ func S2cellsetStartValue(s *Set) (_r0 S2CellId, _err error) {
 
 // S2cellsetValueN wraps MEOS C function s2cellset_value_n.
 func S2cellsetValueN(s *Set, n int) (_r0 bool, _r1 S2CellId, _err error) {
+	var _n_n int32
+	if _n_n, _err = Int32Of(n, "S2cellsetValueN(n)"); _err != nil {
+		return
+	}
 	var _out_result C.S2CellId
 	C.meos_errno_reset()
-	_cret := C.s2cellset_value_n(s._inner, C.int(n), &_out_result)
+	_cret := C.s2cellset_value_n(s._inner, C.int(_n_n), &_out_result)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -877,8 +901,12 @@ func Ts2cellseqsetFromBaseTstzspanset(value S2CellId, ss *SpanSet) (_r0 *TSequen
 
 // Ts2cellseqMake wraps MEOS C function ts2cellseq_make.
 func Ts2cellseqMake(values unsafe.Pointer, times unsafe.Pointer, count int, lower_inc bool, upper_inc bool) (_r0 *TSequence, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "Ts2cellseqMake(count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.ts2cellseq_make((*C.S2CellId)(unsafe.Pointer(values)), (*C.TimestampTz)(unsafe.Pointer(times)), C.int(count), C.bool(lower_inc), C.bool(upper_inc))
+	_cret := C.ts2cellseq_make((*C.S2CellId)(unsafe.Pointer(values)), (*C.TimestampTz)(unsafe.Pointer(times)), C.int(_n_count), C.bool(lower_inc), C.bool(upper_inc))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -887,8 +915,12 @@ func Ts2cellseqMake(values unsafe.Pointer, times unsafe.Pointer, count int, lowe
 
 // Ts2cellseqsetMake wraps MEOS C function ts2cellseqset_make.
 func Ts2cellseqsetMake(sequences unsafe.Pointer, count int) (_r0 *TSequenceSet, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "Ts2cellseqsetMake(count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.ts2cellseqset_make((**C.TSequence)(unsafe.Pointer(sequences)), C.int(count))
+	_cret := C.ts2cellseqset_make((**C.TSequence)(unsafe.Pointer(sequences)), C.int(_n_count))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -927,9 +959,13 @@ func Ts2cellValue(temp *Temporal) (_r0 S2CellId, _err error) {
 
 // Ts2cellValueN wraps MEOS C function ts2cell_value_n.
 func Ts2cellValueN(temp *Temporal, n int) (_r0 bool, _r1 S2CellId, _err error) {
+	var _n_n int32
+	if _n_n, _err = Int32Of(n, "Ts2cellValueN(n)"); _err != nil {
+		return
+	}
 	var _out_result C.S2CellId
 	C.meos_errno_reset()
-	_cret := C.ts2cell_value_n(temp._inner, C.int(n), &_out_result)
+	_cret := C.ts2cell_value_n(temp._inner, C.int(_n_n), &_out_result)
 	if _err = meosError(); _err != nil {
 		return
 	}

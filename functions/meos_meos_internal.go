@@ -122,8 +122,12 @@ func MeosArrayAddIntl(array *MeosArray, value unsafe.Pointer) (_err error) {
 
 // MeosArrayGetIntl wraps MEOS C function meos_array_get_intl.
 func MeosArrayGetIntl(array *MeosArray, n int) (_r0 unsafe.Pointer, _err error) {
+	var _n_n int32
+	if _n_n, _err = Int32Of(n, "MeosArrayGetIntl(n)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.meos_array_get_intl(array._inner, C.int(n))
+	_cret := C.meos_array_get_intl(array._inner, C.int(_n_n))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -275,9 +279,13 @@ func DatumRadians(d uintptr) (_r0 uintptr, _err error) {
 
 // FloatspanRoundSet wraps MEOS C function floatspan_round_set.
 func FloatspanRoundSet(s *Span, maxdd int) (_r0 *Span, _err error) {
+	var _n_maxdd int32
+	if _n_maxdd, _err = Int32Of(maxdd, "FloatspanRoundSet(maxdd)"); _err != nil {
+		return
+	}
 	var _out_result C.Span
 	C.meos_errno_reset()
-	C.floatspan_round_set(s._inner, C.int(maxdd), &_out_result)
+	C.floatspan_round_set(s._inner, C.int(_n_maxdd), &_out_result)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -322,8 +330,12 @@ func SpansetIn(str string, spantype MeosType) (_r0 *SpanSet, _err error) {
 
 // SetMake wraps MEOS C function set_make.
 func SetMake(values unsafe.Pointer, count int, basetype MeosType, order bool) (_r0 *Set, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "SetMake(count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.set_make((*C.Datum)(unsafe.Pointer(values)), C.int(count), C.MeosType(basetype), C.bool(order))
+	_cret := C.set_make((*C.Datum)(unsafe.Pointer(values)), C.int(_n_count), C.MeosType(basetype), C.bool(order))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -332,8 +344,16 @@ func SetMake(values unsafe.Pointer, count int, basetype MeosType, order bool) (_
 
 // SetMakeExp wraps MEOS C function set_make_exp.
 func SetMakeExp(values unsafe.Pointer, count int, maxcount int, basetype MeosType, order bool) (_r0 *Set, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "SetMakeExp(count)"); _err != nil {
+		return
+	}
+	var _n_maxcount int32
+	if _n_maxcount, _err = Int32Of(maxcount, "SetMakeExp(maxcount)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.set_make_exp((*C.Datum)(unsafe.Pointer(values)), C.int(count), C.int(maxcount), C.MeosType(basetype), C.bool(order))
+	_cret := C.set_make_exp((*C.Datum)(unsafe.Pointer(values)), C.int(_n_count), C.int(_n_maxcount), C.MeosType(basetype), C.bool(order))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -342,8 +362,12 @@ func SetMakeExp(values unsafe.Pointer, count int, maxcount int, basetype MeosTyp
 
 // SetMakeFree wraps MEOS C function set_make_free.
 func SetMakeFree(values unsafe.Pointer, count int, basetype MeosType, order bool) (_r0 *Set, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "SetMakeFree(count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.set_make_free((*C.Datum)(unsafe.Pointer(values)), C.int(count), C.MeosType(basetype), C.bool(order))
+	_cret := C.set_make_free((*C.Datum)(unsafe.Pointer(values)), C.int(_n_count), C.MeosType(basetype), C.bool(order))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -365,8 +389,16 @@ func SpanMake(lower uintptr, upper uintptr, lower_inc bool, upper_inc bool, base
 
 // SpansetMakeExp wraps MEOS C function spanset_make_exp.
 func SpansetMakeExp(spans *Span, count int, maxcount int, normalize bool, order bool) (_r0 *SpanSet, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "SpansetMakeExp(count)"); _err != nil {
+		return
+	}
+	var _n_maxcount int32
+	if _n_maxcount, _err = Int32Of(maxcount, "SpansetMakeExp(maxcount)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.spanset_make_exp(spans._inner, C.int(count), C.int(maxcount), C.bool(normalize), C.bool(order))
+	_cret := C.spanset_make_exp(spans._inner, C.int(_n_count), C.int(_n_maxcount), C.bool(normalize), C.bool(order))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -375,8 +407,12 @@ func SpansetMakeExp(spans *Span, count int, maxcount int, normalize bool, order 
 
 // SpansetMakeFree wraps MEOS C function spanset_make_free.
 func SpansetMakeFree(spans *Span, count int, normalize bool, order bool) (_r0 *SpanSet, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "SpansetMakeFree(count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.spanset_make_free(spans._inner, C.int(count), C.bool(normalize), C.bool(order))
+	_cret := C.spanset_make_free(spans._inner, C.int(_n_count), C.bool(normalize), C.bool(order))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -505,9 +541,17 @@ func SetEndValue(s *Set) (_r0 uintptr, _err error) {
 
 // SetSetSubspan wraps MEOS C function set_set_subspan.
 func SetSetSubspan(s *Set, minidx int, maxidx int) (_r0 *Span, _err error) {
+	var _n_minidx int32
+	if _n_minidx, _err = Int32Of(minidx, "SetSetSubspan(minidx)"); _err != nil {
+		return
+	}
+	var _n_maxidx int32
+	if _n_maxidx, _err = Int32Of(maxidx, "SetSetSubspan(maxidx)"); _err != nil {
+		return
+	}
 	var _out_result C.Span
 	C.meos_errno_reset()
-	C.set_set_subspan(s._inner, C.int(minidx), C.int(maxidx), &_out_result)
+	C.set_set_subspan(s._inner, C.int(_n_minidx), C.int(_n_maxidx), &_out_result)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -537,9 +581,13 @@ func SetStartValue(s *Set) (_r0 uintptr, _err error) {
 
 // SetValueN wraps MEOS C function set_value_n.
 func SetValueN(s *Set, n int) (_r0 bool, _r1 uintptr, _err error) {
+	var _n_n int32
+	if _n_n, _err = Int32Of(n, "SetValueN(n)"); _err != nil {
+		return
+	}
 	var _out_result C.Datum
 	C.meos_errno_reset()
-	_cret := C.set_value_n(s._inner, C.int(n), &_out_result)
+	_cret := C.set_value_n(s._inner, C.int(_n_n), &_out_result)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1363,8 +1411,12 @@ func SptreeSearchIntl(sptree unsafe.Pointer, op IndexSearchOp, query unsafe.Poin
 
 // BboxTemporalSplitBoxes wraps MEOS C function bbox_temporal_split_boxes.
 func BboxTemporalSplitBoxes(bboxtype MeosType, boxsize uint, temp *Temporal, maxboxes int, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
+	var _n_maxboxes int32
+	if _n_maxboxes, _err = Int32Of(maxboxes, "BboxTemporalSplitBoxes(maxboxes)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.bbox_temporal_split_boxes(C.MeosType(bboxtype), C.size_t(boxsize), temp._inner, C.int(maxboxes), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.bbox_temporal_split_boxes(C.MeosType(bboxtype), C.size_t(boxsize), temp._inner, C.int(_n_maxboxes), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1836,8 +1888,12 @@ func FloatSetTBOX(d float64, bbox *TBox) (_err error) {
 
 // IntSetTBOX wraps MEOS C function int_set_tbox.
 func IntSetTBOX(i int, bbox *TBox) (_err error) {
+	var _n_i int32
+	if _n_i, _err = Int32Of(i, "IntSetTBOX(i)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	C.int_set_tbox(C.int(i), bbox._inner)
+	C.int_set_tbox(C.int(_n_i), bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2203,9 +2259,13 @@ func TinstantIn(str string, temptype MeosType) (_r0 *TInstant, _err error) {
 
 // TinstantOut wraps MEOS C function tinstant_out.
 func TinstantOut(inst *TInstant, maxdd int) (_r0 string, _err error) {
+	var _n_maxdd int32
+	if _n_maxdd, _err = Int32Of(maxdd, "TinstantOut(maxdd)"); _err != nil {
+		return
+	}
 	var _size C.size_t
 	C.meos_errno_reset()
-	_cret := C.tinstant_out(inst._inner, C.int(maxdd), &_size)
+	_cret := C.tinstant_out(inst._inner, C.int(_n_maxdd), &_size)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2299,9 +2359,13 @@ func TsequenceIn(str string, temptype MeosType, interp Interpolation) (_r0 *TSeq
 
 // TsequenceOut wraps MEOS C function tsequence_out.
 func TsequenceOut(seq *TSequence, maxdd int) (_r0 string, _err error) {
+	var _n_maxdd int32
+	if _n_maxdd, _err = Int32Of(maxdd, "TsequenceOut(maxdd)"); _err != nil {
+		return
+	}
 	var _size C.size_t
 	C.meos_errno_reset()
-	_cret := C.tsequence_out(seq._inner, C.int(maxdd), &_size)
+	_cret := C.tsequence_out(seq._inner, C.int(_n_maxdd), &_size)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2323,9 +2387,13 @@ func TsequencesetIn(str string, temptype MeosType, interp Interpolation) (_r0 *T
 
 // TsequencesetOut wraps MEOS C function tsequenceset_out.
 func TsequencesetOut(ss *TSequenceSet, maxdd int) (_r0 string, _err error) {
+	var _n_maxdd int32
+	if _n_maxdd, _err = Int32Of(maxdd, "TsequencesetOut(maxdd)"); _err != nil {
+		return
+	}
 	var _size C.size_t
 	C.meos_errno_reset()
-	_cret := C.tsequenceset_out(ss._inner, C.int(maxdd), &_size)
+	_cret := C.tsequenceset_out(ss._inner, C.int(_n_maxdd), &_size)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2483,8 +2551,16 @@ func TsequenceFromBaseTstzspan(value uintptr, temptype MeosType, s *Span, interp
 
 // TsequenceMakeExp wraps MEOS C function tsequence_make_exp.
 func TsequenceMakeExp(instants unsafe.Pointer, count int, maxcount int, lower_inc bool, upper_inc bool, interp Interpolation, normalize bool) (_r0 *TSequence, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "TsequenceMakeExp(count)"); _err != nil {
+		return
+	}
+	var _n_maxcount int32
+	if _n_maxcount, _err = Int32Of(maxcount, "TsequenceMakeExp(maxcount)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.tsequence_make_exp((**C.TInstant)(unsafe.Pointer(instants)), C.int(count), C.int(maxcount), C.bool(lower_inc), C.bool(upper_inc), C.interpType(interp), C.bool(normalize))
+	_cret := C.tsequence_make_exp((**C.TInstant)(unsafe.Pointer(instants)), C.int(_n_count), C.int(_n_maxcount), C.bool(lower_inc), C.bool(upper_inc), C.interpType(interp), C.bool(normalize))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2493,8 +2569,12 @@ func TsequenceMakeExp(instants unsafe.Pointer, count int, maxcount int, lower_in
 
 // TsequenceMakeFree wraps MEOS C function tsequence_make_free.
 func TsequenceMakeFree(instants unsafe.Pointer, count int, lower_inc bool, upper_inc bool, interp Interpolation, normalize bool) (_r0 *TSequence, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "TsequenceMakeFree(count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.tsequence_make_free((**C.TInstant)(unsafe.Pointer(instants)), C.int(count), C.bool(lower_inc), C.bool(upper_inc), C.interpType(interp), C.bool(normalize))
+	_cret := C.tsequence_make_free((**C.TInstant)(unsafe.Pointer(instants)), C.int(_n_count), C.bool(lower_inc), C.bool(upper_inc), C.interpType(interp), C.bool(normalize))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2523,8 +2603,16 @@ func TsequencesetDerivative(ss *TSequenceSet, spheroid bool) (_r0 *TSequenceSet,
 
 // TseqsetarrToTseqset wraps MEOS C function tseqsetarr_to_tseqset.
 func TseqsetarrToTseqset(seqsets unsafe.Pointer, count int, totalseqs int) (_r0 *TSequenceSet, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "TseqsetarrToTseqset(count)"); _err != nil {
+		return
+	}
+	var _n_totalseqs int32
+	if _n_totalseqs, _err = Int32Of(totalseqs, "TseqsetarrToTseqset(totalseqs)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.tseqsetarr_to_tseqset((**C.TSequenceSet)(unsafe.Pointer(seqsets)), C.int(count), C.int(totalseqs))
+	_cret := C.tseqsetarr_to_tseqset((**C.TSequenceSet)(unsafe.Pointer(seqsets)), C.int(_n_count), C.int(_n_totalseqs))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2553,8 +2641,16 @@ func TsequencesetFromBaseTstzspanset(value uintptr, temptype MeosType, ss *SpanS
 
 // TsequencesetMakeExp wraps MEOS C function tsequenceset_make_exp.
 func TsequencesetMakeExp(sequences unsafe.Pointer, count int, maxcount int, normalize bool) (_r0 *TSequenceSet, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "TsequencesetMakeExp(count)"); _err != nil {
+		return
+	}
+	var _n_maxcount int32
+	if _n_maxcount, _err = Int32Of(maxcount, "TsequencesetMakeExp(maxcount)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.tsequenceset_make_exp((**C.TSequence)(unsafe.Pointer(sequences)), C.int(count), C.int(maxcount), C.bool(normalize))
+	_cret := C.tsequenceset_make_exp((**C.TSequence)(unsafe.Pointer(sequences)), C.int(_n_count), C.int(_n_maxcount), C.bool(normalize))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2563,8 +2659,12 @@ func TsequencesetMakeExp(sequences unsafe.Pointer, count int, maxcount int, norm
 
 // TsequencesetMakeFree wraps MEOS C function tsequenceset_make_free.
 func TsequencesetMakeFree(sequences unsafe.Pointer, count int, normalize bool) (_r0 *TSequenceSet, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "TsequencesetMakeFree(count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.tsequenceset_make_free((**C.TSequence)(unsafe.Pointer(sequences)), C.int(count), C.bool(normalize))
+	_cret := C.tsequenceset_make_free((**C.TSequence)(unsafe.Pointer(sequences)), C.int(_n_count), C.bool(normalize))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2683,8 +2783,12 @@ func TsequencesetSpans(ss *TSequenceSet, count unsafe.Pointer) (_r0 *Span, _err 
 
 // TsequenceSplitNSpans wraps MEOS C function tsequence_split_n_spans.
 func TsequenceSplitNSpans(seq *TSequence, span_count int, count unsafe.Pointer) (_r0 *Span, _err error) {
+	var _n_span_count int32
+	if _n_span_count, _err = Int32Of(span_count, "TsequenceSplitNSpans(span_count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.tsequence_split_n_spans(seq._inner, C.int(span_count), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.tsequence_split_n_spans(seq._inner, C.int(_n_span_count), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2693,8 +2797,12 @@ func TsequenceSplitNSpans(seq *TSequence, span_count int, count unsafe.Pointer) 
 
 // TsequencesetSplitNSpans wraps MEOS C function tsequenceset_split_n_spans.
 func TsequencesetSplitNSpans(ss *TSequenceSet, span_count int, count unsafe.Pointer) (_r0 *Span, _err error) {
+	var _n_span_count int32
+	if _n_span_count, _err = Int32Of(span_count, "TsequencesetSplitNSpans(span_count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.tsequenceset_split_n_spans(ss._inner, C.int(span_count), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.tsequenceset_split_n_spans(ss._inner, C.int(_n_span_count), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2703,8 +2811,12 @@ func TsequencesetSplitNSpans(ss *TSequenceSet, span_count int, count unsafe.Poin
 
 // TsequenceSplitEachNSpans wraps MEOS C function tsequence_split_each_n_spans.
 func TsequenceSplitEachNSpans(seq *TSequence, elem_count int, count unsafe.Pointer) (_r0 *Span, _err error) {
+	var _n_elem_count int32
+	if _n_elem_count, _err = Int32Of(elem_count, "TsequenceSplitEachNSpans(elem_count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.tsequence_split_each_n_spans(seq._inner, C.int(elem_count), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.tsequence_split_each_n_spans(seq._inner, C.int(_n_elem_count), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2713,8 +2825,12 @@ func TsequenceSplitEachNSpans(seq *TSequence, elem_count int, count unsafe.Point
 
 // TsequencesetSplitEachNSpans wraps MEOS C function tsequenceset_split_each_n_spans.
 func TsequencesetSplitEachNSpans(ss *TSequenceSet, elem_count int, count unsafe.Pointer) (_r0 *Span, _err error) {
+	var _n_elem_count int32
+	if _n_elem_count, _err = Int32Of(elem_count, "TsequencesetSplitEachNSpans(elem_count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.tsequenceset_split_each_n_spans(ss._inner, C.int(elem_count), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.tsequenceset_split_each_n_spans(ss._inner, C.int(_n_elem_count), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2753,8 +2869,12 @@ func TnumberseqsetTboxes(ss *TSequenceSet, count unsafe.Pointer) (_r0 *TBox, _er
 
 // TnumberseqSplitNTboxes wraps MEOS C function tnumberseq_split_n_tboxes.
 func TnumberseqSplitNTboxes(seq *TSequence, box_count int, count unsafe.Pointer) (_r0 *TBox, _err error) {
+	var _n_box_count int32
+	if _n_box_count, _err = Int32Of(box_count, "TnumberseqSplitNTboxes(box_count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.tnumberseq_split_n_tboxes(seq._inner, C.int(box_count), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.tnumberseq_split_n_tboxes(seq._inner, C.int(_n_box_count), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2763,8 +2883,12 @@ func TnumberseqSplitNTboxes(seq *TSequence, box_count int, count unsafe.Pointer)
 
 // TnumberseqsetSplitNTboxes wraps MEOS C function tnumberseqset_split_n_tboxes.
 func TnumberseqsetSplitNTboxes(ss *TSequenceSet, box_count int, count unsafe.Pointer) (_r0 *TBox, _err error) {
+	var _n_box_count int32
+	if _n_box_count, _err = Int32Of(box_count, "TnumberseqsetSplitNTboxes(box_count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.tnumberseqset_split_n_tboxes(ss._inner, C.int(box_count), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.tnumberseqset_split_n_tboxes(ss._inner, C.int(_n_box_count), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2773,8 +2897,12 @@ func TnumberseqsetSplitNTboxes(ss *TSequenceSet, box_count int, count unsafe.Poi
 
 // TnumberseqSplitEachNTboxes wraps MEOS C function tnumberseq_split_each_n_tboxes.
 func TnumberseqSplitEachNTboxes(seq *TSequence, elem_count int, count unsafe.Pointer) (_r0 *TBox, _err error) {
+	var _n_elem_count int32
+	if _n_elem_count, _err = Int32Of(elem_count, "TnumberseqSplitEachNTboxes(elem_count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.tnumberseq_split_each_n_tboxes(seq._inner, C.int(elem_count), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.tnumberseq_split_each_n_tboxes(seq._inner, C.int(_n_elem_count), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2783,8 +2911,12 @@ func TnumberseqSplitEachNTboxes(seq *TSequence, elem_count int, count unsafe.Poi
 
 // TnumberseqsetSplitEachNTboxes wraps MEOS C function tnumberseqset_split_each_n_tboxes.
 func TnumberseqsetSplitEachNTboxes(ss *TSequenceSet, elem_count int, count unsafe.Pointer) (_r0 *TBox, _err error) {
+	var _n_elem_count int32
+	if _n_elem_count, _err = Int32Of(elem_count, "TnumberseqsetSplitEachNTboxes(elem_count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.tnumberseqset_split_each_n_tboxes(ss._inner, C.int(elem_count), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.tnumberseqset_split_each_n_tboxes(ss._inner, C.int(_n_elem_count), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2803,8 +2935,12 @@ func TemporalSpansIntl(temp *Temporal, count unsafe.Pointer) (_r0 *Span, _err er
 
 // TemporalSplitNSpansIntl wraps MEOS C function temporal_split_n_spans_intl.
 func TemporalSplitNSpansIntl(temp *Temporal, span_count int, count unsafe.Pointer) (_r0 *Span, _err error) {
+	var _n_span_count int32
+	if _n_span_count, _err = Int32Of(span_count, "TemporalSplitNSpansIntl(span_count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.temporal_split_n_spans_intl(temp._inner, C.int(span_count), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.temporal_split_n_spans_intl(temp._inner, C.int(_n_span_count), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2813,8 +2949,12 @@ func TemporalSplitNSpansIntl(temp *Temporal, span_count int, count unsafe.Pointe
 
 // TemporalSplitEachNSpansIntl wraps MEOS C function temporal_split_each_n_spans_intl.
 func TemporalSplitEachNSpansIntl(temp *Temporal, elem_count int, count unsafe.Pointer) (_r0 *Span, _err error) {
+	var _n_elem_count int32
+	if _n_elem_count, _err = Int32Of(elem_count, "TemporalSplitEachNSpansIntl(elem_count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.temporal_split_each_n_spans_intl(temp._inner, C.int(elem_count), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.temporal_split_each_n_spans_intl(temp._inner, C.int(_n_elem_count), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2823,8 +2963,12 @@ func TemporalSplitEachNSpansIntl(temp *Temporal, elem_count int, count unsafe.Po
 
 // TemporalMergeNSpansIntl wraps MEOS C function temporal_merge_n_spans_intl.
 func TemporalMergeNSpansIntl(temp *Temporal, span_count int, count unsafe.Pointer) (_r0 *Span, _err error) {
+	var _n_span_count int32
+	if _n_span_count, _err = Int32Of(span_count, "TemporalMergeNSpansIntl(span_count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.temporal_merge_n_spans_intl(temp._inner, C.int(span_count), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.temporal_merge_n_spans_intl(temp._inner, C.int(_n_span_count), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2833,8 +2977,12 @@ func TemporalMergeNSpansIntl(temp *Temporal, span_count int, count unsafe.Pointe
 
 // TemporalMergeEachNSpansIntl wraps MEOS C function temporal_merge_each_n_spans_intl.
 func TemporalMergeEachNSpansIntl(temp *Temporal, elem_count int, count unsafe.Pointer) (_r0 *Span, _err error) {
+	var _n_elem_count int32
+	if _n_elem_count, _err = Int32Of(elem_count, "TemporalMergeEachNSpansIntl(elem_count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.temporal_merge_each_n_spans_intl(temp._inner, C.int(elem_count), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.temporal_merge_each_n_spans_intl(temp._inner, C.int(_n_elem_count), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2863,8 +3011,12 @@ func TnumberTboxesIntl(temp *Temporal, count unsafe.Pointer) (_r0 *TBox, _err er
 
 // TnumberSplitNTboxesIntl wraps MEOS C function tnumber_split_n_tboxes_intl.
 func TnumberSplitNTboxesIntl(temp *Temporal, box_count int, count unsafe.Pointer) (_r0 *TBox, _err error) {
+	var _n_box_count int32
+	if _n_box_count, _err = Int32Of(box_count, "TnumberSplitNTboxesIntl(box_count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.tnumber_split_n_tboxes_intl(temp._inner, C.int(box_count), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.tnumber_split_n_tboxes_intl(temp._inner, C.int(_n_box_count), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2873,8 +3025,12 @@ func TnumberSplitNTboxesIntl(temp *Temporal, box_count int, count unsafe.Pointer
 
 // TnumberSplitEachNTboxesIntl wraps MEOS C function tnumber_split_each_n_tboxes_intl.
 func TnumberSplitEachNTboxesIntl(temp *Temporal, elem_count int, count unsafe.Pointer) (_r0 *TBox, _err error) {
+	var _n_elem_count int32
+	if _n_elem_count, _err = Int32Of(elem_count, "TnumberSplitEachNTboxesIntl(elem_count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.tnumber_split_each_n_tboxes_intl(temp._inner, C.int(elem_count), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.tnumber_split_each_n_tboxes_intl(temp._inner, C.int(_n_elem_count), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2883,8 +3039,12 @@ func TnumberSplitEachNTboxesIntl(temp *Temporal, elem_count int, count unsafe.Po
 
 // TnumberMergeNTboxesIntl wraps MEOS C function tnumber_merge_n_tboxes_intl.
 func TnumberMergeNTboxesIntl(temp *Temporal, box_count int, count unsafe.Pointer) (_r0 *TBox, _err error) {
+	var _n_box_count int32
+	if _n_box_count, _err = Int32Of(box_count, "TnumberMergeNTboxesIntl(box_count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.tnumber_merge_n_tboxes_intl(temp._inner, C.int(box_count), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.tnumber_merge_n_tboxes_intl(temp._inner, C.int(_n_box_count), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2893,8 +3053,12 @@ func TnumberMergeNTboxesIntl(temp *Temporal, box_count int, count unsafe.Pointer
 
 // TnumberMergeEachNTboxesIntl wraps MEOS C function tnumber_merge_each_n_tboxes_intl.
 func TnumberMergeEachNTboxesIntl(temp *Temporal, elem_count int, count unsafe.Pointer) (_r0 *TBox, _err error) {
+	var _n_elem_count int32
+	if _n_elem_count, _err = Int32Of(elem_count, "TnumberMergeEachNTboxesIntl(elem_count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.tnumber_merge_each_n_tboxes_intl(temp._inner, C.int(elem_count), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.tnumber_merge_each_n_tboxes_intl(temp._inner, C.int(_n_elem_count), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2933,8 +3097,12 @@ func TemporalEndValue(temp *Temporal) (_r0 uintptr, _err error) {
 
 // TemporalInstN wraps MEOS C function temporal_inst_n.
 func TemporalInstN(temp *Temporal, n int) (_r0 *TInstant, _err error) {
+	var _n_n int32
+	if _n_n, _err = Int32Of(n, "TemporalInstN(n)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.temporal_inst_n(temp._inner, C.int(n))
+	_cret := C.temporal_inst_n(temp._inner, C.int(_n_n))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -3043,9 +3211,13 @@ func TemporalValuesP(temp *Temporal, count unsafe.Pointer) (_r0 unsafe.Pointer, 
 
 // TemporalValueN wraps MEOS C function temporal_value_n.
 func TemporalValueN(temp *Temporal, n int) (_r0 bool, _r1 uintptr, _err error) {
+	var _n_n int32
+	if _n_n, _err = Int32Of(n, "TemporalValueN(n)"); _err != nil {
+		return
+	}
 	var _out_result C.Datum
 	C.meos_errno_reset()
-	_cret := C.temporal_value_n(temp._inner, C.int(n), &_out_result)
+	_cret := C.temporal_value_n(temp._inner, C.int(_n_n), &_out_result)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -3426,8 +3598,12 @@ func TsequencesetHashExtended(ss *TSequenceSet, seed uint64) (_r0 uint64, _err e
 
 // TsequencesetInstN wraps MEOS C function tsequenceset_inst_n.
 func TsequencesetInstN(ss *TSequenceSet, n int) (_r0 *TInstant, _err error) {
+	var _n_n int32
+	if _n_n, _err = Int32Of(n, "TsequencesetInstN(n)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.tsequenceset_inst_n(ss._inner, C.int(n))
+	_cret := C.tsequenceset_inst_n(ss._inner, C.int(_n_n))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -3546,9 +3722,13 @@ func TsequencesetTime(ss *TSequenceSet) (_r0 *SpanSet, _err error) {
 
 // TsequencesetTimestamptzN wraps MEOS C function tsequenceset_timestamptz_n.
 func TsequencesetTimestamptzN(ss *TSequenceSet, n int) (_r0 bool, _r1 int64, _err error) {
+	var _n_n int32
+	if _n_n, _err = Int32Of(n, "TsequencesetTimestamptzN(n)"); _err != nil {
+		return
+	}
 	var _out_result C.TimestampTz
 	C.meos_errno_reset()
-	_cret := C.tsequenceset_timestamptz_n(ss._inner, C.int(n), &_out_result)
+	_cret := C.tsequenceset_timestamptz_n(ss._inner, C.int(_n_n), &_out_result)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -3578,9 +3758,13 @@ func TsequencesetValueAtTimestamptz(ss *TSequenceSet, t int64, strict bool) (_r0
 
 // TsequencesetValueN wraps MEOS C function tsequenceset_value_n.
 func TsequencesetValueN(ss *TSequenceSet, n int) (_r0 bool, _r1 uintptr, _err error) {
+	var _n_n int32
+	if _n_n, _err = Int32Of(n, "TsequencesetValueN(n)"); _err != nil {
+		return
+	}
 	var _out_result C.Datum
 	C.meos_errno_reset()
-	_cret := C.tsequenceset_value_n(ss._inner, C.int(n), &_out_result)
+	_cret := C.tsequenceset_value_n(ss._inner, C.int(_n_n), &_out_result)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -3589,9 +3773,13 @@ func TsequencesetValueN(ss *TSequenceSet, n int) (_r0 bool, _r1 uintptr, _err er
 
 // TsequencesetValueNP wraps MEOS C function tsequenceset_value_n_p.
 func TsequencesetValueNP(ss *TSequenceSet, n int) (_r0 bool, _r1 uintptr, _err error) {
+	var _n_n int32
+	if _n_n, _err = Int32Of(n, "TsequencesetValueNP(n)"); _err != nil {
+		return
+	}
 	var _out_result C.Datum
 	C.meos_errno_reset()
-	_cret := C.tsequenceset_value_n_p(ss._inner, C.int(n), &_out_result)
+	_cret := C.tsequenceset_value_n_p(ss._inner, C.int(_n_n), &_out_result)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -3610,8 +3798,12 @@ func TsequencesetValuesP(ss *TSequenceSet, count unsafe.Pointer) (_r0 unsafe.Poi
 
 // TemporalRestart wraps MEOS C function temporal_restart.
 func TemporalRestart(temp *Temporal, count int) (_err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "TemporalRestart(count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	C.temporal_restart(temp._inner, C.int(count))
+	C.temporal_restart(temp._inner, C.int(_n_count))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -3740,8 +3932,12 @@ func TnumberseqsetShiftScaleValue(ss *TSequenceSet, start uintptr, width uintptr
 
 // TsequenceRestart wraps MEOS C function tsequence_restart.
 func TsequenceRestart(seq *TSequence, count int) (_err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "TsequenceRestart(count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	C.tsequence_restart(seq._inner, C.int(count))
+	C.tsequence_restart(seq._inner, C.int(_n_count))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -3770,8 +3966,16 @@ func TsequenceShiftScaleTime(seq *TSequence, shift *Interval, duration *Interval
 
 // TsequenceSubseq wraps MEOS C function tsequence_subseq.
 func TsequenceSubseq(seq *TSequence, origin int, to int, lower_inc bool, upper_inc bool) (_r0 *TSequence, _err error) {
+	var _n_origin int32
+	if _n_origin, _err = Int32Of(origin, "TsequenceSubseq(origin)"); _err != nil {
+		return
+	}
+	var _n_to int32
+	if _n_to, _err = Int32Of(to, "TsequenceSubseq(to)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.tsequence_subseq(seq._inner, C.int(origin), C.int(to), C.bool(lower_inc), C.bool(upper_inc))
+	_cret := C.tsequence_subseq(seq._inner, C.int(_n_origin), C.int(_n_to), C.bool(lower_inc), C.bool(upper_inc))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -3820,8 +4024,12 @@ func TsequenceToTsequencesetInterp(seq *TSequence, interp Interpolation) (_r0 *T
 
 // TsequencesetRestart wraps MEOS C function tsequenceset_restart.
 func TsequencesetRestart(ss *TSequenceSet, count int) (_err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "TsequencesetRestart(count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	C.tsequenceset_restart(ss._inner, C.int(count))
+	C.tsequenceset_restart(ss._inner, C.int(_n_count))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -3910,8 +4118,12 @@ func TinstantMerge(inst1 *TInstant, inst2 *TInstant) (_r0 *Temporal, _err error)
 
 // TinstantMergeArray wraps MEOS C function tinstant_merge_array.
 func TinstantMergeArray(instants unsafe.Pointer, count int) (_r0 *Temporal, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "TinstantMergeArray(count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.tinstant_merge_array((**C.TInstant)(unsafe.Pointer(instants)), C.int(count))
+	_cret := C.tinstant_merge_array((**C.TInstant)(unsafe.Pointer(instants)), C.int(_n_count))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -4000,8 +4212,12 @@ func TsequenceMerge(seq1 *TSequence, seq2 *TSequence) (_r0 *Temporal, _err error
 
 // TsequenceMergeArray wraps MEOS C function tsequence_merge_array.
 func TsequenceMergeArray(sequences unsafe.Pointer, count int) (_r0 *Temporal, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "TsequenceMergeArray(count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.tsequence_merge_array((**C.TSequence)(unsafe.Pointer(sequences)), C.int(count))
+	_cret := C.tsequence_merge_array((**C.TSequence)(unsafe.Pointer(sequences)), C.int(_n_count))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -4090,8 +4306,12 @@ func TsequencesetMerge(ss1 *TSequenceSet, ss2 *TSequenceSet) (_r0 *TSequenceSet,
 
 // TsequencesetMergeArray wraps MEOS C function tsequenceset_merge_array.
 func TsequencesetMergeArray(seqsets unsafe.Pointer, count int) (_r0 *TSequenceSet, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "TsequencesetMergeArray(count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	_cret := C.tsequenceset_merge_array((**C.TSequenceSet)(unsafe.Pointer(seqsets)), C.int(count))
+	_cret := C.tsequenceset_merge_array((**C.TSequenceSet)(unsafe.Pointer(seqsets)), C.int(_n_count))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -5231,8 +5451,12 @@ func SkiplistSearch(list *SkipList, key unsafe.Pointer, value unsafe.Pointer) (_
 
 // SkiplistSplice wraps MEOS C function skiplist_splice.
 func SkiplistSplice(list *SkipList, keys unsafe.Pointer, values unsafe.Pointer, count int, aggfunc unsafe.Pointer, crossings bool, sktype SkipListType) (_err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "SkiplistSplice(count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	C.skiplist_splice(list._inner, (*unsafe.Pointer)(unsafe.Pointer(keys)), (*unsafe.Pointer)(unsafe.Pointer(values)), C.int(count), (*[0]byte)(aggfunc), C.bool(crossings), C.SkipListType(sktype))
+	C.skiplist_splice(list._inner, (*unsafe.Pointer)(unsafe.Pointer(keys)), (*unsafe.Pointer)(unsafe.Pointer(values)), C.int(_n_count), (*[0]byte)(aggfunc), C.bool(crossings), C.SkipListType(sktype))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -5241,8 +5465,12 @@ func SkiplistSplice(list *SkipList, keys unsafe.Pointer, values unsafe.Pointer, 
 
 // TemporalSkiplistSplice wraps MEOS C function temporal_skiplist_splice.
 func TemporalSkiplistSplice(list *SkipList, values unsafe.Pointer, count int, aggfunc unsafe.Pointer, crossings bool) (_err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "TemporalSkiplistSplice(count)"); _err != nil {
+		return
+	}
 	C.meos_errno_reset()
-	C.temporal_skiplist_splice(list._inner, (*unsafe.Pointer)(unsafe.Pointer(values)), C.int(count), (*[0]byte)(aggfunc), C.bool(crossings))
+	C.temporal_skiplist_splice(list._inner, (*unsafe.Pointer)(unsafe.Pointer(values)), C.int(_n_count), (*[0]byte)(aggfunc), C.bool(crossings))
 	if _err = meosError(); _err != nil {
 		return
 	}

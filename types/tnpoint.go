@@ -626,13 +626,10 @@ func (x *TNPoint) ContainsRid(other any) (bool, error) {
 		return x.op_contains_rid_tnpoint_bigintset(v)
 	case *Temporal:
 		return x.op_contains_rid_tnpoint_tnpoint(v)
+	case int:
+		return x.op_contains_rid_tnpoint_bigint(int64(v))
 	case int64:
 		return x.op_contains_rid_tnpoint_bigint(v)
-	case int:
-		if int(int64(v)) != v {
-			return false, fmt.Errorf("ContainsRid of TNPoint: %d is out of the range of int64", v)
-		}
-		return x.op_contains_rid_tnpoint_bigint(int64(v))
 	}
 	return false, fmt.Errorf("ContainsRid of TNPoint takes no %T", other)
 }
@@ -987,13 +984,10 @@ func (x *TNPoint) SameRid(other any) (bool, error) {
 		return x.op_same_rid_tnpoint_bigintset(v)
 	case *Temporal:
 		return x.op_same_rid_tnpoint_tnpoint(v)
+	case int:
+		return x.op_same_rid_tnpoint_bigint(int64(v))
 	case int64:
 		return x.op_same_rid_tnpoint_bigint(v)
-	case int:
-		if int(int64(v)) != v {
-			return false, fmt.Errorf("SameRid of TNPoint: %d is out of the range of int64", v)
-		}
-		return x.op_same_rid_tnpoint_bigint(int64(v))
 	}
 	return false, fmt.Errorf("SameRid of TNPoint takes no %T", other)
 }

@@ -854,22 +854,39 @@ def _emit_array_input_group(entry: dict, group: dict) -> EmittedFunc:
                 deferred.append(f"var {local} []C.{base}")
                 deferred.append(f"if {pname} != nil {{")
                 deferred.append(f"\t{local} = make([]C.{base}, len({pname}))")
-                deferred.append(f"\tfor _i, _v := range {pname} {{ {local}[_i] = C.{base}(_v) }}")
+                if go_t == "int":
+                    deferred.append("\t" + _narrow_each(local, base, pname, f"{go_name}({pname})")
+                                    .replace("\n", "\n\t"))
+                else:
+                    deferred.append(f"\tfor _i, _v := range {pname} {{ {local}[_i] = C.{base}(_v) }}")
                 deferred.append(f"}}")
                 inner_args.append(f"_ptr_or_nil_{base}({local})")
             else:
                 deferred.append(f"{local} := make([]C.{base}, len({pname}))")
-                deferred.append(f"for _i, _v := range {pname} {{ {local}[_i] = C.{base}(_v) }}")
+                if go_t == "int":
+                    deferred.append(_narrow_each(local, base, pname, f"{go_name}({pname})"))
+                else:
+                    deferred.append(f"for _i, _v := range {pname} {{ {local}[_i] = C.{base}(_v) }}")
                 inner_args.append(f"&{local}[0]")
         elif p["name"] == count_param:
             base, _ = _strip_qualifiers(ptype)
-            inner_args.append(f"C.{base}(len({primary}))")
+            if base in _NARROW_C:
+                n = _narrow(f"len({primary})", f"{go_name}(len({primary}))",
+                            f"_n_{pname}", deferred, base)
+                inner_args.append(f"C.{base}({n})")
+            else:
+                inner_args.append(f"C.{base}(len({primary}))")
         else:
             go_t, c_cast, _ = _go_type_for(ptype)
             if go_t is None:
                 return EmittedFunc(go_name, _todo_stub(c_name, "arrayInputGroup other param " + ptype), True)
             go_args.append(f"{pname} {go_t}")
-            inner_args.append(c_cast.replace("$x", pname) if c_cast else pname)
+            if go_t == "int" and _strip_qualifiers(ptype)[0] in _NARROW_C:
+                inner_args.append(c_cast.replace(
+                    "$x", _narrow(pname, f"{go_name}({pname})", f"_n_{pname}", deferred,
+                                  _strip_qualifiers(ptype)[0])))
+            else:
+                inner_args.append(c_cast.replace("$x", pname) if c_cast else pname)
 
     sig_args = ", ".join(go_args)
     call = f"C.{_c_callee(c_name)}({', '.join(inner_args)})"
@@ -1051,7 +1068,12 @@ def emit_function(entry: dict) -> EmittedFunc:
             # Length is derived from the preceding slice's len(); locate it.
             prev_name = _go_param_name(params[i - 1]["name"])
             base, _ = _strip_qualifiers(ptype)
-            inner_args.append(f"C.{base}(len({prev_name}))")
+            if base in _NARROW_C:
+                n = _narrow(f"len({prev_name})", f"{go_name}(len({prev_name}))",
+                            f"_n_{pname}", deferred, base)
+                inner_args.append(f"C.{base}({n})")
+            else:
+                inner_args.append(f"C.{base}(len({prev_name}))")
             array_length_for.append(i - 1)
             continue
 
@@ -1185,7 +1207,10 @@ def emit_function(entry: dict) -> EmittedFunc:
             slice_go = f"[]{TYPE_MAP[base].go_type}"
             local = f"_c_{pname}"
             deferred.append(f"{local} := make([]C.{base}, len({pname}))")
-            deferred.append(f"for _i, _v := range {pname} {{ {local}[_i] = C.{base}(_v) }}")
+            if TYPE_MAP[base].go_type == "int":
+                deferred.append(_narrow_each(local, base, pname, f"{go_name}({pname})"))
+            else:
+                deferred.append(f"for _i, _v := range {pname} {{ {local}[_i] = C.{base}(_v) }}")
             go_args.append(f"{pname} {slice_go}")
             inner_args.append(f"&{local}[0]")
             continue
@@ -1219,6 +1244,9 @@ def emit_function(entry: dict) -> EmittedFunc:
             inner_args.append(f"{pname}.Inner()")
         else:
             cast_expr = c_cast.replace("$x", pname)
+            if go_t == "int" and base in _NARROW_C:
+                cast_expr = c_cast.replace(
+                    "$x", _narrow(pname, f"{go_name}({pname})", f"_n_{pname}", deferred, base))
             if go_t == "string":
                 local = f"_c_{pname}"
                 deferred.append(f"{local} := {cast_expr}")
@@ -1308,6 +1336,32 @@ def emit_function(entry: dict) -> EmittedFunc:
     )
     _record(c_name, go_name, go_args, all_returns)
     return EmittedFunc(go_name, code, False)
+
+
+# The C integers narrower than a Go int a Go int is passed to, each with the
+# checked reader of its width (#Int32Of, #Uint32Of) and the Go type it answers.
+_NARROW_C = {"int": ("Int32Of", "int32"), "int32_t": ("Int32Of", "int32"),
+             "unsigned int": ("Uint32Of", "uint32"), "uint32_t": ("Uint32Of", "uint32")}
+
+
+def _narrow(expr: str, op: str, local: str, deferred: list[str], base: str) -> str:
+    """Read the Go int ``expr`` as ``local`` of the width of the C integer ``base``
+    through its checked reader (#_NARROW_C), the wrapper answering its error, named
+    ``op``, when the integer cannot hold it."""
+    reader, go_type = _NARROW_C[base]
+    deferred.append(f"var {local} {go_type}")
+    deferred.append(f"if {local}, _err = {reader}({expr}, \"{op}\"); _err != nil {{\n\t\treturn\n\t}}")
+    return local
+
+
+def _narrow_each(local: str, base: str, src: str, op: str) -> str:
+    """The loop filling the C array ``local`` from the []int ``src`` through
+    Int32Of, the wrapper answering its error, named ``op``, for an element out of
+    the int32 range."""
+    return (f"for _i, _v := range {src} {{\n"
+            f"\t\t_w, _e := Int32Of(_v, \"{op}\")\n"
+            f"\t\tif _e != nil {{\n\t\t\t_err = _e\n\t\t\treturn\n\t\t}}\n"
+            f"\t\t{local}[_i] = C.{base}(_w)\n\t}}")
 
 
 def _expand_slice_markers(tail: str, body_lines: list[str], count_local: str | None,
@@ -1410,17 +1464,42 @@ import (
 	"unsafe"
 )
 
+// Int32Of answers v as an int32, for a 32-bit C integer (int, int32_t) a Go int
+// is passed to, or an error naming op and v when v is out of the int32 range:
+// a value is refused, never wrapped.
+func Int32Of(v int, op string) (int32, error) {
+	return narrowed[int32](v, op, "an int32")
+}
+
+// Uint32Of answers v as a uint32, for an unsigned 32-bit C integer (uint32_t) a
+// Go int is passed to, as #Int32Of answers an int32.
+func Uint32Of(v int, op string) (uint32, error) {
+	return narrowed[uint32](v, op, "a uint32")
+}
+
+// narrowed answers v as the narrower integer T when T holds it, which converting
+// back to an int tells, and otherwise an error naming op, the type and v.
+func narrowed[T int32 | uint32](v int, op, what string) (T, error) {
+	if int(T(v)) != v {
+		return 0, fmt.Errorf("%s takes %s, not %d", op, what, v)
+	}
+	return T(v), nil
+}
+
 // TakeBytes copies the n bytes a MEOS writer answered at p into Go memory and
 // frees MEOS's buffer, as every wrapper answering a char * frees it once
 // C.GoString has copied it (#_free_returned_string): the byte buffer of a WKB
 // writer, whose length MEOS states through its size_t * out-parameter, becomes
-// a []byte the caller owns. A nil buffer answers nil.
+// a []byte the caller owns. The n bytes are copied whole, for a length past the
+// int range C.GoBytes takes as well. A nil buffer answers nil.
 func TakeBytes(p unsafe.Pointer, n uint64) []byte {
 	if p == nil {
 		return nil
 	}
 	defer C.free(p)
-	return C.GoBytes(p, C.int(n))
+	out := make([]byte, n)
+	copy(out, unsafe.Slice((*byte)(p), n))
+	return out
 }
 
 // Free releases a value MEOS allocated with the C allocator's free, the call
@@ -1439,7 +1518,7 @@ func takeString(p *C.char, size C.size_t) string {
 	if p == nil {
 		return ""
 	}
-	return C.GoStringN(p, C.int(size-1))
+	return string(unsafe.Slice((*byte)(unsafe.Pointer(p)), size-1))
 }
 
 // MeosError reports that the MEOS call behind a wrapper failed, carrying the

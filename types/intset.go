@@ -213,13 +213,14 @@ func (x *IntSet) Contains(other any) (bool, error) {
 	switch v := other.(type) {
 	case *Set:
 		return x.op_contains_set_set(v)
+	case int:
+		w, err := functions.Int32Of(v, "Contains of IntSet")
+		if err != nil {
+			return false, err
+		}
+		return x.op_contains_set_int(w)
 	case int32:
 		return x.op_contains_set_int(v)
-	case int:
-		if int(int32(v)) != v {
-			return false, fmt.Errorf("Contains of IntSet: %d is out of the range of int32", v)
-		}
-		return x.op_contains_set_int(int32(v))
 	}
 	return false, fmt.Errorf("Contains of IntSet takes no %T", other)
 }
@@ -276,13 +277,14 @@ func (x *IntSet) Distance(other any) (int32, error) {
 		return x.op_distance_intset_intspan(v)
 	case *SpanSet:
 		return x.op_distance_intset_intspanset(v)
+	case int:
+		w, err := functions.Int32Of(v, "Distance of IntSet")
+		if err != nil {
+			return 0, err
+		}
+		return x.op_distance_set_int(w)
 	case int32:
 		return x.op_distance_set_int(v)
-	case int:
-		if int(int32(v)) != v {
-			return 0, fmt.Errorf("Distance of IntSet: %d is out of the range of int32", v)
-		}
-		return x.op_distance_set_int(int32(v))
 	}
 	return 0, fmt.Errorf("Distance of IntSet takes no %T", other)
 }
@@ -318,17 +320,18 @@ func (x *IntSet) Intersection(other any) (*Collection, error) {
 			return nil, err
 		}
 		return Cast[Collection](r), nil
-	case int32:
-		r, err := x.op_intersection_set_int(v)
+	case int:
+		w, err := functions.Int32Of(v, "Intersection of IntSet")
+		if err != nil {
+			return nil, err
+		}
+		r, err := x.op_intersection_set_int(w)
 		if err != nil || r == nil {
 			return nil, err
 		}
 		return Cast[Collection](r), nil
-	case int:
-		if int(int32(v)) != v {
-			return nil, fmt.Errorf("Intersection of IntSet: %d is out of the range of int32", v)
-		}
-		r, err := x.op_intersection_set_int(int32(v))
+	case int32:
+		r, err := x.op_intersection_set_int(v)
 		if err != nil || r == nil {
 			return nil, err
 		}
@@ -352,13 +355,14 @@ func (x *IntSet) Left(other any) (bool, error) {
 	switch v := other.(type) {
 	case *Set:
 		return x.op_left_set_set(v)
+	case int:
+		w, err := functions.Int32Of(v, "Left of IntSet")
+		if err != nil {
+			return false, err
+		}
+		return x.op_left_set_int(w)
 	case int32:
 		return x.op_left_set_int(v)
-	case int:
-		if int(int32(v)) != v {
-			return false, fmt.Errorf("Left of IntSet: %d is out of the range of int32", v)
-		}
-		return x.op_left_set_int(int32(v))
 	}
 	return false, fmt.Errorf("Left of IntSet takes no %T", other)
 }
@@ -394,17 +398,18 @@ func (x *IntSet) Minus(other any) (*Collection, error) {
 			return nil, err
 		}
 		return Cast[Collection](r), nil
-	case int32:
-		r, err := x.op_minus_set_int(v)
+	case int:
+		w, err := functions.Int32Of(v, "Minus of IntSet")
+		if err != nil {
+			return nil, err
+		}
+		r, err := x.op_minus_set_int(w)
 		if err != nil || r == nil {
 			return nil, err
 		}
 		return Cast[Collection](r), nil
-	case int:
-		if int(int32(v)) != v {
-			return nil, fmt.Errorf("Minus of IntSet: %d is out of the range of int32", v)
-		}
-		r, err := x.op_minus_set_int(int32(v))
+	case int32:
+		r, err := x.op_minus_set_int(v)
 		if err != nil || r == nil {
 			return nil, err
 		}
@@ -428,13 +433,14 @@ func (x *IntSet) Overleft(other any) (bool, error) {
 	switch v := other.(type) {
 	case *Set:
 		return x.op_overleft_set_set(v)
+	case int:
+		w, err := functions.Int32Of(v, "Overleft of IntSet")
+		if err != nil {
+			return false, err
+		}
+		return x.op_overleft_set_int(w)
 	case int32:
 		return x.op_overleft_set_int(v)
-	case int:
-		if int(int32(v)) != v {
-			return false, fmt.Errorf("Overleft of IntSet: %d is out of the range of int32", v)
-		}
-		return x.op_overleft_set_int(int32(v))
 	}
 	return false, fmt.Errorf("Overleft of IntSet takes no %T", other)
 }
@@ -454,13 +460,14 @@ func (x *IntSet) Overright(other any) (bool, error) {
 	switch v := other.(type) {
 	case *Set:
 		return x.op_overright_set_set(v)
+	case int:
+		w, err := functions.Int32Of(v, "Overright of IntSet")
+		if err != nil {
+			return false, err
+		}
+		return x.op_overright_set_int(w)
 	case int32:
 		return x.op_overright_set_int(v)
-	case int:
-		if int(int32(v)) != v {
-			return false, fmt.Errorf("Overright of IntSet: %d is out of the range of int32", v)
-		}
-		return x.op_overright_set_int(int32(v))
 	}
 	return false, fmt.Errorf("Overright of IntSet takes no %T", other)
 }
@@ -480,13 +487,14 @@ func (x *IntSet) Right(other any) (bool, error) {
 	switch v := other.(type) {
 	case *Set:
 		return x.op_right_set_set(v)
+	case int:
+		w, err := functions.Int32Of(v, "Right of IntSet")
+		if err != nil {
+			return false, err
+		}
+		return x.op_right_set_int(w)
 	case int32:
 		return x.op_right_set_int(v)
-	case int:
-		if int(int32(v)) != v {
-			return false, fmt.Errorf("Right of IntSet: %d is out of the range of int32", v)
-		}
-		return x.op_right_set_int(int32(v))
 	}
 	return false, fmt.Errorf("Right of IntSet takes no %T", other)
 }
@@ -522,17 +530,18 @@ func (x *IntSet) Union(other any) (*Collection, error) {
 			return nil, err
 		}
 		return Cast[Collection](r), nil
-	case int32:
-		r, err := x.op_union_set_int(v)
+	case int:
+		w, err := functions.Int32Of(v, "Union of IntSet")
+		if err != nil {
+			return nil, err
+		}
+		r, err := x.op_union_set_int(w)
 		if err != nil || r == nil {
 			return nil, err
 		}
 		return Cast[Collection](r), nil
-	case int:
-		if int(int32(v)) != v {
-			return nil, fmt.Errorf("Union of IntSet: %d is out of the range of int32", v)
-		}
-		r, err := x.op_union_set_int(int32(v))
+	case int32:
+		r, err := x.op_union_set_int(v)
 		if err != nil || r == nil {
 			return nil, err
 		}

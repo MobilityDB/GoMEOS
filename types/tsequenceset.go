@@ -38,7 +38,11 @@ func TSequenceSetMake(sequences []*Temporal, normalize bool) (*Temporal, error) 
 	if len(_ptrs_sequences) > 0 {
 		_p_sequences = unsafe.Pointer(&_ptrs_sequences[0])
 	}
-	_r0, _err := functions.TsequencesetMake(_p_sequences, int(len(sequences)), normalize)
+	_n_count, _err := functions.Int32Of(len(sequences), "len(sequences) of TSequenceSetMake")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TsequencesetMake(_p_sequences, int(_n_count), normalize)
 	if _err != nil {
 		return nil, _err
 	}
@@ -57,11 +61,15 @@ func TSequenceSetMakeGaps(instants []*Temporal, interp string, maxt *functions.I
 	if len(_ptrs_instants) > 0 {
 		_p_instants = unsafe.Pointer(&_ptrs_instants[0])
 	}
+	_n_count, _err := functions.Int32Of(len(instants), "len(instants) of TSequenceSetMakeGaps")
+	if _err != nil {
+		return nil, _err
+	}
 	_e_interp, _err := functions.InterptypeFromString(interp)
 	if _err != nil {
 		return nil, _err
 	}
-	_r0, _err := functions.TsequencesetMakeGaps(_p_instants, int(len(instants)), _e_interp, maxt, maxdist)
+	_r0, _err := functions.TsequencesetMakeGaps(_p_instants, int(_n_count), _e_interp, maxt, maxdist)
 	if _err != nil {
 		return nil, _err
 	}

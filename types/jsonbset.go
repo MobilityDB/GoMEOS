@@ -49,7 +49,11 @@ func JsonbSetMake(values []*Jsonb) (*Set, error) {
 	if len(_ptrs_values) > 0 {
 		_p_values = unsafe.Pointer(&_ptrs_values[0])
 	}
-	_r0, _err := functions.JsonbsetMake(_p_values, int(len(values)))
+	_n_count, _err := functions.Int32Of(len(values), "len(values) of JsonbSetMake")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.JsonbsetMake(_p_values, int(_n_count))
 	if _err != nil {
 		return nil, _err
 	}
@@ -213,7 +217,11 @@ func (x *JsonbSet) DeleteArray(keys []*Text) (*Set, error) {
 	if len(_ptrs_keys) > 0 {
 		_p_keys = unsafe.Pointer(&_ptrs_keys[0])
 	}
-	_r0, _err := functions.JsonbsetDeleteArray(functions.SetFromPointer(x.Pointer()), _p_keys, int(len(keys)))
+	_n_count, _err := functions.Int32Of(len(keys), "len(keys) of DeleteArray")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.JsonbsetDeleteArray(functions.SetFromPointer(x.Pointer()), _p_keys, int(_n_count))
 	if _err != nil {
 		return nil, _err
 	}
@@ -245,7 +253,11 @@ func (x *JsonbSet) ExistsArray(keys []*Text, any bool) ([]bool, error) {
 		_p_keys = unsafe.Pointer(&_ptrs_keys[0])
 	}
 	var _count int32
-	_r0, _err := functions.JsonbsetExistsArray(functions.SetFromPointer(x.Pointer()), _p_keys, int(len(keys)), any, unsafe.Pointer(&_count))
+	_n_count, _err := functions.Int32Of(len(keys), "len(keys) of ExistsArray")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.JsonbsetExistsArray(functions.SetFromPointer(x.Pointer()), _p_keys, int(_n_count), any, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
@@ -266,7 +278,11 @@ func (x *JsonbSet) JsonbsetSet(keys []*Text, newjb *Jsonb, create bool) (*Set, e
 	if len(_ptrs_keys) > 0 {
 		_p_keys = unsafe.Pointer(&_ptrs_keys[0])
 	}
-	_r0, _err := functions.JsonbsetSet(functions.SetFromPointer(x.Pointer()), _p_keys, int(len(keys)), functions.JsonbFromPointer(newjb.Pointer()), create)
+	_n_count, _err := functions.Int32Of(len(keys), "len(keys) of JsonbsetSet")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.JsonbsetSet(functions.SetFromPointer(x.Pointer()), _p_keys, int(_n_count), functions.JsonbFromPointer(newjb.Pointer()), create)
 	if _err != nil {
 		return nil, _err
 	}
@@ -290,7 +306,11 @@ func (x *JsonbSet) SetLax(keys []*Text, newjb *Jsonb, create bool, null_handle s
 	if newjb != nil {
 		_p_newjb = newjb.Pointer()
 	}
-	_r0, _err := functions.JsonbsetSetLax(functions.SetFromPointer(x.Pointer()), _p_keys, int(len(keys)), functions.JsonbFromPointer(_p_newjb), create, null_handle)
+	_n_count, _err := functions.Int32Of(len(keys), "len(keys) of SetLax")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.JsonbsetSetLax(functions.SetFromPointer(x.Pointer()), _p_keys, int(_n_count), functions.JsonbFromPointer(_p_newjb), create, null_handle)
 	if _err != nil {
 		return nil, _err
 	}
@@ -403,7 +423,11 @@ func (x *JsonbSet) DeletePath(path_elems []*Text) (*Set, error) {
 	if len(_ptrs_path_elems) > 0 {
 		_p_path_elems = unsafe.Pointer(&_ptrs_path_elems[0])
 	}
-	_r0, _err := functions.JsonbsetDeletePath(functions.SetFromPointer(x.Pointer()), _p_path_elems, int(len(path_elems)))
+	_n_path_len, _err := functions.Int32Of(len(path_elems), "len(path_elems) of DeletePath")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.JsonbsetDeletePath(functions.SetFromPointer(x.Pointer()), _p_path_elems, int(_n_path_len))
 	if _err != nil {
 		return nil, _err
 	}
@@ -422,11 +446,15 @@ func (x *JsonbSet) ExtractPath(path_elems []*Text, null_handle string) (*Set, er
 	if len(_ptrs_path_elems) > 0 {
 		_p_path_elems = unsafe.Pointer(&_ptrs_path_elems[0])
 	}
+	_n_path_len, _err := functions.Int32Of(len(path_elems), "len(path_elems) of ExtractPath")
+	if _err != nil {
+		return nil, _err
+	}
 	_e_null_handle, _err := functions.NullhandletypeFromString(null_handle)
 	if _err != nil {
 		return nil, _err
 	}
-	_r0, _err := functions.JsonbsetExtractPath(functions.SetFromPointer(x.Pointer()), _p_path_elems, int(len(path_elems)), _e_null_handle)
+	_r0, _err := functions.JsonbsetExtractPath(functions.SetFromPointer(x.Pointer()), _p_path_elems, int(_n_path_len), _e_null_handle)
 	if _err != nil {
 		return nil, _err
 	}
@@ -445,11 +473,15 @@ func (x *JsonbSet) ExtractPathText(path_elems []*Text, null_handle string) (*Set
 	if len(_ptrs_path_elems) > 0 {
 		_p_path_elems = unsafe.Pointer(&_ptrs_path_elems[0])
 	}
+	_n_path_len, _err := functions.Int32Of(len(path_elems), "len(path_elems) of ExtractPathText")
+	if _err != nil {
+		return nil, _err
+	}
 	_e_null_handle, _err := functions.NullhandletypeFromString(null_handle)
 	if _err != nil {
 		return nil, _err
 	}
-	_r0, _err := functions.JsonbsetExtractPathText(functions.SetFromPointer(x.Pointer()), _p_path_elems, int(len(path_elems)), _e_null_handle)
+	_r0, _err := functions.JsonbsetExtractPathText(functions.SetFromPointer(x.Pointer()), _p_path_elems, int(_n_path_len), _e_null_handle)
 	if _err != nil {
 		return nil, _err
 	}
@@ -469,7 +501,11 @@ func (x *JsonbSet) Insert(path_elems []*Text, newjb *Jsonb, after bool) (*Set, e
 	if len(_ptrs_path_elems) > 0 {
 		_p_path_elems = unsafe.Pointer(&_ptrs_path_elems[0])
 	}
-	_r0, _err := functions.JsonbsetInsert(functions.SetFromPointer(x.Pointer()), _p_path_elems, int(len(path_elems)), functions.JsonbFromPointer(newjb.Pointer()), after)
+	_n_path_len, _err := functions.Int32Of(len(path_elems), "len(path_elems) of Insert")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.JsonbsetInsert(functions.SetFromPointer(x.Pointer()), _p_path_elems, int(_n_path_len), functions.JsonbFromPointer(newjb.Pointer()), after)
 	if _err != nil {
 		return nil, _err
 	}

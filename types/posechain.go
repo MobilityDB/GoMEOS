@@ -133,7 +133,11 @@ func PoseChainMake(poses []*Pose) (*PoseChain, error) {
 	if len(_ptrs_poses) > 0 {
 		_p_poses = unsafe.Pointer(&_ptrs_poses[0])
 	}
-	_r0, _err := functions.PosechainMake(_p_poses, int(len(poses)))
+	_n_count, _err := functions.Int32Of(len(poses), "len(poses) of PoseChainMake")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.PosechainMake(_p_poses, int(_n_count))
 	if _err != nil {
 		return nil, _err
 	}
