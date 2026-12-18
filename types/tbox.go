@@ -793,7 +793,7 @@ func TBoxFromFloatTstzspan(d float64, s *Span) (*TBox, error) {
 }
 
 // TBoxFromIntTimestamptz is MEOS int_timestamptz_to_tbox.
-func TBoxFromIntTimestamptz(i int, t int64) (*TBox, error) {
+func TBoxFromIntTimestamptz(i int32, t int64) (*TBox, error) {
 	_r0, _err := functions.IntTimestamptzToTBOX(i, t)
 	if _err != nil {
 		return nil, _err
@@ -811,7 +811,7 @@ func TBoxFromBigintTimestamptz(i int64, t int64) (*TBox, error) {
 }
 
 // TBoxFromIntTstzspan is MEOS int_tstzspan_to_tbox.
-func TBoxFromIntTstzspan(i int, s *Span) (*TBox, error) {
+func TBoxFromIntTstzspan(i int32, s *Span) (*TBox, error) {
 	defer runtime.KeepAlive(s)
 	_r0, _err := functions.IntTstzspanToTBOX(i, functions.SpanFromPointer(s.Pointer()))
 	if _err != nil {
@@ -861,7 +861,7 @@ func TBoxFromFloat(d float64) (*TBox, error) {
 }
 
 // TBoxFromInt is MEOS int_to_tbox.
-func TBoxFromInt(i int) (*TBox, error) {
+func TBoxFromInt(i int32) (*TBox, error) {
 	_r0, _err := functions.IntToTBOX(i)
 	if _err != nil {
 		return nil, _err

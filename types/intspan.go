@@ -49,7 +49,7 @@ func IntSpanFromText(str string) (*IntSpan, error) {
 }
 
 // IntSpanMake is MEOS intspan_make.
-func IntSpanMake(lower int, upper int, lower_inc bool, upper_inc bool) (*Span, error) {
+func IntSpanMake(lower int32, upper int32, lower_inc bool, upper_inc bool) (*Span, error) {
 	_r0, _err := functions.IntspanMake(lower, upper, lower_inc, upper_inc)
 	if _err != nil {
 		return nil, _err
@@ -78,7 +78,7 @@ func (x *IntSpan) ToBigintspan() (*Span, error) {
 }
 
 // Lower is MEOS intspan_lower.
-func (x *IntSpan) Lower() (int, error) {
+func (x *IntSpan) Lower() (int32, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.IntspanLower(functions.SpanFromPointer(x.Pointer()))
 	if _err != nil {
@@ -88,7 +88,7 @@ func (x *IntSpan) Lower() (int, error) {
 }
 
 // Upper is MEOS intspan_upper.
-func (x *IntSpan) Upper() (int, error) {
+func (x *IntSpan) Upper() (int32, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.IntspanUpper(functions.SpanFromPointer(x.Pointer()))
 	if _err != nil {
@@ -98,7 +98,7 @@ func (x *IntSpan) Upper() (int, error) {
 }
 
 // Width is MEOS intspan_width.
-func (x *IntSpan) Width() (int, error) {
+func (x *IntSpan) Width() (int32, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.IntspanWidth(functions.SpanFromPointer(x.Pointer()))
 	if _err != nil {
@@ -108,7 +108,7 @@ func (x *IntSpan) Width() (int, error) {
 }
 
 // Scale is MEOS intspan_scale.
-func (x *IntSpan) Scale(width int) (*Span, error) {
+func (x *IntSpan) Scale(width int32) (*Span, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.IntspanScale(functions.SpanFromPointer(x.Pointer()), width)
 	if _err != nil {
@@ -118,7 +118,7 @@ func (x *IntSpan) Scale(width int) (*Span, error) {
 }
 
 // ShiftScale is MEOS intspan_shift_scale.
-func (x *IntSpan) ShiftScale(shift int, width int) (*Span, error) {
+func (x *IntSpan) ShiftScale(shift int32, width int32) (*Span, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.IntspanShiftScale(functions.SpanFromPointer(x.Pointer()), shift, width)
 	if _err != nil {
@@ -128,7 +128,7 @@ func (x *IntSpan) ShiftScale(shift int, width int) (*Span, error) {
 }
 
 // Shift is MEOS intspan_shift.
-func (x *IntSpan) Shift(shift int) (*Span, error) {
+func (x *IntSpan) Shift(shift int32) (*Span, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.IntspanShift(functions.SpanFromPointer(x.Pointer()), shift)
 	if _err != nil {
@@ -138,7 +138,7 @@ func (x *IntSpan) Shift(shift int) (*Span, error) {
 }
 
 // Bins is MEOS intspan_bins.
-func (x *IntSpan) Bins(vsize int, vorigin int, border_inc bool) ([]*Span, error) {
+func (x *IntSpan) Bins(vsize int32, vorigin int32, border_inc bool) ([]*Span, error) {
 	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.IntspanBins(functions.SpanFromPointer(x.Pointer()), vsize, vorigin, border_inc, unsafe.Pointer(&_count))
@@ -154,7 +154,7 @@ func (x *IntSpan) Bins(vsize int, vorigin int, border_inc bool) ([]*Span, error)
 }
 
 // IntSpanGetBin is MEOS intspan_get_bin.
-func IntSpanGetBin(value int, vsize int, vorigin int) (*Span, error) {
+func IntSpanGetBin(value int32, vsize int32, vorigin int32) (*Span, error) {
 	_r0, _err := functions.IntspanGetBin(value, vsize, vorigin)
 	if _err != nil {
 		return nil, _err
@@ -163,7 +163,7 @@ func IntSpanGetBin(value int, vsize int, vorigin int) (*Span, error) {
 }
 
 // IntSpanFromInt is MEOS int_to_span.
-func IntSpanFromInt(i int) (*Span, error) {
+func IntSpanFromInt(i int32) (*Span, error) {
 	_r0, _err := functions.IntToSpan(i)
 	if _err != nil {
 		return nil, _err
@@ -190,7 +190,7 @@ func IntSpanFromBinary(wkb []byte) (*IntSpan, error) {
 }
 
 // IntSpanOverleft is MEOS overleft_int_span.
-func IntSpanOverleft(i int, s *Span) (bool, error) {
+func IntSpanOverleft(i int32, s *Span) (bool, error) {
 	defer runtime.KeepAlive(s)
 	_r0, _err := functions.OverleftIntSpan(i, functions.SpanFromPointer(s.Pointer()))
 	if _err != nil {
@@ -200,7 +200,7 @@ func IntSpanOverleft(i int, s *Span) (bool, error) {
 }
 
 // IntSpanOverright is MEOS overright_int_span.
-func IntSpanOverright(i int, s *Span) (bool, error) {
+func IntSpanOverright(i int32, s *Span) (bool, error) {
 	defer runtime.KeepAlive(s)
 	_r0, _err := functions.OverrightIntSpan(i, functions.SpanFromPointer(s.Pointer()))
 	if _err != nil {
@@ -210,7 +210,7 @@ func IntSpanOverright(i int, s *Span) (bool, error) {
 }
 
 // IntSpanMinus is MEOS minus_int_span.
-func IntSpanMinus(i int, s *Span) (*SpanSet, error) {
+func IntSpanMinus(i int32, s *Span) (*SpanSet, error) {
 	defer runtime.KeepAlive(s)
 	_r0, _err := functions.MinusIntSpan(i, functions.SpanFromPointer(s.Pointer()))
 	if _err != nil {
@@ -220,7 +220,7 @@ func IntSpanMinus(i int, s *Span) (*SpanSet, error) {
 }
 
 // op_adjacent_span_int is MEOS adjacent_span_int.
-func (x *IntSpan) op_adjacent_span_int(i int) (bool, error) {
+func (x *IntSpan) op_adjacent_span_int(i int32) (bool, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AdjacentSpanInt(functions.SpanFromPointer(x.Pointer()), i)
 	if _err != nil {
@@ -236,14 +236,19 @@ func (x *IntSpan) Adjacent(other any) (bool, error) {
 		return x.op_adjacent_span_span(v)
 	case *SpanSet:
 		return x.op_adjacent_span_spanset(v)
-	case int:
+	case int32:
 		return x.op_adjacent_span_int(v)
+	case int:
+		if int(int32(v)) != v {
+			return false, fmt.Errorf("Adjacent of IntSpan: %d is out of the range of int32", v)
+		}
+		return x.op_adjacent_span_int(int32(v))
 	}
 	return false, fmt.Errorf("Adjacent of IntSpan takes no %T", other)
 }
 
 // op_contains_span_int is MEOS contains_span_int.
-func (x *IntSpan) op_contains_span_int(i int) (bool, error) {
+func (x *IntSpan) op_contains_span_int(i int32) (bool, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.ContainsSpanInt(functions.SpanFromPointer(x.Pointer()), i)
 	if _err != nil {
@@ -259,14 +264,19 @@ func (x *IntSpan) Contains(other any) (bool, error) {
 		return x.op_contains_span_span(v)
 	case *SpanSet:
 		return x.op_contains_span_spanset(v)
-	case int:
+	case int32:
 		return x.op_contains_span_int(v)
+	case int:
+		if int(int32(v)) != v {
+			return false, fmt.Errorf("Contains of IntSpan: %d is out of the range of int32", v)
+		}
+		return x.op_contains_span_int(int32(v))
 	}
 	return false, fmt.Errorf("Contains of IntSpan takes no %T", other)
 }
 
 // op_distance_intspan_intspan is MEOS distance_intspan_intspan.
-func (x *IntSpan) op_distance_intspan_intspan(s2 *Span) (int, error) {
+func (x *IntSpan) op_distance_intspan_intspan(s2 *Span) (int32, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(s2)
 	_r0, _err := functions.DistanceIntspanIntspan(functions.SpanFromPointer(x.Pointer()), functions.SpanFromPointer(s2.Pointer()))
@@ -277,7 +287,7 @@ func (x *IntSpan) op_distance_intspan_intspan(s2 *Span) (int, error) {
 }
 
 // op_distance_span_int is MEOS distance_span_int.
-func (x *IntSpan) op_distance_span_int(i int) (int, error) {
+func (x *IntSpan) op_distance_span_int(i int32) (int32, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.DistanceSpanInt(functions.SpanFromPointer(x.Pointer()), i)
 	if _err != nil {
@@ -287,18 +297,23 @@ func (x *IntSpan) op_distance_span_int(i int) (int, error) {
 }
 
 // Distance is the operator distance of IntSpan: it calls the MEOS function whose second operand has the type of other.
-func (x *IntSpan) Distance(other any) (int, error) {
+func (x *IntSpan) Distance(other any) (int32, error) {
 	switch v := other.(type) {
 	case *Span:
 		return x.op_distance_intspan_intspan(v)
-	case int:
+	case int32:
 		return x.op_distance_span_int(v)
+	case int:
+		if int(int32(v)) != v {
+			return 0, fmt.Errorf("Distance of IntSpan: %d is out of the range of int32", v)
+		}
+		return x.op_distance_span_int(int32(v))
 	}
 	return 0, fmt.Errorf("Distance of IntSpan takes no %T", other)
 }
 
 // op_intersection_span_int is MEOS intersection_span_int.
-func (x *IntSpan) op_intersection_span_int(i int) (*Span, error) {
+func (x *IntSpan) op_intersection_span_int(i int32) (*Span, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.IntersectionSpanInt(functions.SpanFromPointer(x.Pointer()), i)
 	if _err != nil {
@@ -328,8 +343,17 @@ func (x *IntSpan) Intersection(other any) (*Collection, error) {
 			return nil, err
 		}
 		return Cast[Collection](r), nil
-	case int:
+	case int32:
 		r, err := x.op_intersection_span_int(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case int:
+		if int(int32(v)) != v {
+			return nil, fmt.Errorf("Intersection of IntSpan: %d is out of the range of int32", v)
+		}
+		r, err := x.op_intersection_span_int(int32(v))
 		if err != nil || r == nil {
 			return nil, err
 		}
@@ -339,7 +363,7 @@ func (x *IntSpan) Intersection(other any) (*Collection, error) {
 }
 
 // op_left_span_int is MEOS left_span_int.
-func (x *IntSpan) op_left_span_int(i int) (bool, error) {
+func (x *IntSpan) op_left_span_int(i int32) (bool, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.LeftSpanInt(functions.SpanFromPointer(x.Pointer()), i)
 	if _err != nil {
@@ -355,14 +379,19 @@ func (x *IntSpan) Left(other any) (bool, error) {
 		return x.op_left_span_span(v)
 	case *SpanSet:
 		return x.op_left_span_spanset(v)
-	case int:
+	case int32:
 		return x.op_left_span_int(v)
+	case int:
+		if int(int32(v)) != v {
+			return false, fmt.Errorf("Left of IntSpan: %d is out of the range of int32", v)
+		}
+		return x.op_left_span_int(int32(v))
 	}
 	return false, fmt.Errorf("Left of IntSpan takes no %T", other)
 }
 
 // op_minus_span_int is MEOS minus_span_int.
-func (x *IntSpan) op_minus_span_int(i int) (*SpanSet, error) {
+func (x *IntSpan) op_minus_span_int(i int32) (*SpanSet, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.MinusSpanInt(functions.SpanFromPointer(x.Pointer()), i)
 	if _err != nil {
@@ -380,14 +409,19 @@ func (x *IntSpan) Minus(other any) (*SpanSet, error) {
 		return x.op_minus_span_span(v)
 	case *SpanSet:
 		return x.op_minus_span_spanset(v)
-	case int:
+	case int32:
 		return x.op_minus_span_int(v)
+	case int:
+		if int(int32(v)) != v {
+			return nil, fmt.Errorf("Minus of IntSpan: %d is out of the range of int32", v)
+		}
+		return x.op_minus_span_int(int32(v))
 	}
 	return nil, fmt.Errorf("Minus of IntSpan takes no %T", other)
 }
 
 // op_nad_intspan_tbox is MEOS nad_intspan_tbox.
-func (x *IntSpan) op_nad_intspan_tbox(bbox *TBox) (int, error) {
+func (x *IntSpan) op_nad_intspan_tbox(bbox *TBox) (int32, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(bbox)
 	_r0, _err := functions.NadIntspanTBOX(functions.SpanFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()))
@@ -398,12 +432,12 @@ func (x *IntSpan) op_nad_intspan_tbox(bbox *TBox) (int, error) {
 }
 
 // Nad is the operator nad of IntSpan, MEOS nad_intspan_tbox.
-func (x *IntSpan) Nad(bbox *TBox) (int, error) {
+func (x *IntSpan) Nad(bbox *TBox) (int32, error) {
 	return x.op_nad_intspan_tbox(bbox)
 }
 
 // op_overleft_span_int is MEOS overleft_span_int.
-func (x *IntSpan) op_overleft_span_int(i int) (bool, error) {
+func (x *IntSpan) op_overleft_span_int(i int32) (bool, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.OverleftSpanInt(functions.SpanFromPointer(x.Pointer()), i)
 	if _err != nil {
@@ -419,14 +453,19 @@ func (x *IntSpan) Overleft(other any) (bool, error) {
 		return x.op_overleft_span_span(v)
 	case *SpanSet:
 		return x.op_overleft_span_spanset(v)
-	case int:
+	case int32:
 		return x.op_overleft_span_int(v)
+	case int:
+		if int(int32(v)) != v {
+			return false, fmt.Errorf("Overleft of IntSpan: %d is out of the range of int32", v)
+		}
+		return x.op_overleft_span_int(int32(v))
 	}
 	return false, fmt.Errorf("Overleft of IntSpan takes no %T", other)
 }
 
 // op_overright_span_int is MEOS overright_span_int.
-func (x *IntSpan) op_overright_span_int(i int) (bool, error) {
+func (x *IntSpan) op_overright_span_int(i int32) (bool, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.OverrightSpanInt(functions.SpanFromPointer(x.Pointer()), i)
 	if _err != nil {
@@ -442,14 +481,19 @@ func (x *IntSpan) Overright(other any) (bool, error) {
 		return x.op_overright_span_span(v)
 	case *SpanSet:
 		return x.op_overright_span_spanset(v)
-	case int:
+	case int32:
 		return x.op_overright_span_int(v)
+	case int:
+		if int(int32(v)) != v {
+			return false, fmt.Errorf("Overright of IntSpan: %d is out of the range of int32", v)
+		}
+		return x.op_overright_span_int(int32(v))
 	}
 	return false, fmt.Errorf("Overright of IntSpan takes no %T", other)
 }
 
 // op_right_span_int is MEOS right_span_int.
-func (x *IntSpan) op_right_span_int(i int) (bool, error) {
+func (x *IntSpan) op_right_span_int(i int32) (bool, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.RightSpanInt(functions.SpanFromPointer(x.Pointer()), i)
 	if _err != nil {
@@ -465,14 +509,19 @@ func (x *IntSpan) Right(other any) (bool, error) {
 		return x.op_right_span_span(v)
 	case *SpanSet:
 		return x.op_right_span_spanset(v)
-	case int:
+	case int32:
 		return x.op_right_span_int(v)
+	case int:
+		if int(int32(v)) != v {
+			return false, fmt.Errorf("Right of IntSpan: %d is out of the range of int32", v)
+		}
+		return x.op_right_span_int(int32(v))
 	}
 	return false, fmt.Errorf("Right of IntSpan takes no %T", other)
 }
 
 // op_union_span_int is MEOS union_span_int.
-func (x *IntSpan) op_union_span_int(i int) (*SpanSet, error) {
+func (x *IntSpan) op_union_span_int(i int32) (*SpanSet, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.UnionSpanInt(functions.SpanFromPointer(x.Pointer()), i)
 	if _err != nil {
@@ -490,8 +539,13 @@ func (x *IntSpan) Union(other any) (*SpanSet, error) {
 		return x.op_union_span_span(v)
 	case *SpanSet:
 		return x.op_union_span_spanset(v)
-	case int:
+	case int32:
 		return x.op_union_span_int(v)
+	case int:
+		if int(int32(v)) != v {
+			return nil, fmt.Errorf("Union of IntSpan: %d is out of the range of int32", v)
+		}
+		return x.op_union_span_int(int32(v))
 	}
 	return nil, fmt.Errorf("Union of IntSpan takes no %T", other)
 }

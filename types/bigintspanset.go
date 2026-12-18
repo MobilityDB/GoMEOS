@@ -190,6 +190,11 @@ func (x *BigIntSpanSet) Adjacent(other any) (bool, error) {
 		return x.op_adjacent_spanset_spanset(v)
 	case int64:
 		return x.op_adjacent_spanset_bigint(v)
+	case int:
+		if int(int64(v)) != v {
+			return false, fmt.Errorf("Adjacent of BigIntSpanSet: %d is out of the range of int64", v)
+		}
+		return x.op_adjacent_spanset_bigint(int64(v))
 	}
 	return false, fmt.Errorf("Adjacent of BigIntSpanSet takes no %T", other)
 }
@@ -213,6 +218,11 @@ func (x *BigIntSpanSet) Contains(other any) (bool, error) {
 		return x.op_contains_spanset_spanset(v)
 	case int64:
 		return x.op_contains_spanset_bigint(v)
+	case int:
+		if int(int64(v)) != v {
+			return false, fmt.Errorf("Contains of BigIntSpanSet: %d is out of the range of int64", v)
+		}
+		return x.op_contains_spanset_bigint(int64(v))
 	}
 	return false, fmt.Errorf("Contains of BigIntSpanSet takes no %T", other)
 }
@@ -258,6 +268,11 @@ func (x *BigIntSpanSet) Distance(other any) (int64, error) {
 		return x.op_distance_bigintspanset_bigintspanset(v)
 	case int64:
 		return x.op_distance_spanset_bigint(v)
+	case int:
+		if int(int64(v)) != v {
+			return 0, fmt.Errorf("Distance of BigIntSpanSet: %d is out of the range of int64", v)
+		}
+		return x.op_distance_spanset_bigint(int64(v))
 	}
 	return 0, fmt.Errorf("Distance of BigIntSpanSet takes no %T", other)
 }
@@ -283,6 +298,11 @@ func (x *BigIntSpanSet) Intersection(other any) (*SpanSet, error) {
 		return x.op_intersection_spanset_spanset(v)
 	case int64:
 		return x.op_intersection_spanset_bigint(v)
+	case int:
+		if int(int64(v)) != v {
+			return nil, fmt.Errorf("Intersection of BigIntSpanSet: %d is out of the range of int64", v)
+		}
+		return x.op_intersection_spanset_bigint(int64(v))
 	}
 	return nil, fmt.Errorf("Intersection of BigIntSpanSet takes no %T", other)
 }
@@ -306,6 +326,11 @@ func (x *BigIntSpanSet) Left(other any) (bool, error) {
 		return x.op_left_spanset_spanset(v)
 	case int64:
 		return x.op_left_spanset_bigint(v)
+	case int:
+		if int(int64(v)) != v {
+			return false, fmt.Errorf("Left of BigIntSpanSet: %d is out of the range of int64", v)
+		}
+		return x.op_left_spanset_bigint(int64(v))
 	}
 	return false, fmt.Errorf("Left of BigIntSpanSet takes no %T", other)
 }
@@ -331,6 +356,11 @@ func (x *BigIntSpanSet) Minus(other any) (*SpanSet, error) {
 		return x.op_minus_spanset_spanset(v)
 	case int64:
 		return x.op_minus_spanset_bigint(v)
+	case int:
+		if int(int64(v)) != v {
+			return nil, fmt.Errorf("Minus of BigIntSpanSet: %d is out of the range of int64", v)
+		}
+		return x.op_minus_spanset_bigint(int64(v))
 	}
 	return nil, fmt.Errorf("Minus of BigIntSpanSet takes no %T", other)
 }
@@ -354,6 +384,11 @@ func (x *BigIntSpanSet) Overleft(other any) (bool, error) {
 		return x.op_overleft_spanset_spanset(v)
 	case int64:
 		return x.op_overleft_spanset_bigint(v)
+	case int:
+		if int(int64(v)) != v {
+			return false, fmt.Errorf("Overleft of BigIntSpanSet: %d is out of the range of int64", v)
+		}
+		return x.op_overleft_spanset_bigint(int64(v))
 	}
 	return false, fmt.Errorf("Overleft of BigIntSpanSet takes no %T", other)
 }
@@ -377,6 +412,11 @@ func (x *BigIntSpanSet) Overright(other any) (bool, error) {
 		return x.op_overright_spanset_spanset(v)
 	case int64:
 		return x.op_overright_spanset_bigint(v)
+	case int:
+		if int(int64(v)) != v {
+			return false, fmt.Errorf("Overright of BigIntSpanSet: %d is out of the range of int64", v)
+		}
+		return x.op_overright_spanset_bigint(int64(v))
 	}
 	return false, fmt.Errorf("Overright of BigIntSpanSet takes no %T", other)
 }
@@ -400,6 +440,11 @@ func (x *BigIntSpanSet) Right(other any) (bool, error) {
 		return x.op_right_spanset_spanset(v)
 	case int64:
 		return x.op_right_spanset_bigint(v)
+	case int:
+		if int(int64(v)) != v {
+			return false, fmt.Errorf("Right of BigIntSpanSet: %d is out of the range of int64", v)
+		}
+		return x.op_right_spanset_bigint(int64(v))
 	}
 	return false, fmt.Errorf("Right of BigIntSpanSet takes no %T", other)
 }
@@ -425,6 +470,11 @@ func (x *BigIntSpanSet) Union(other any) (*SpanSet, error) {
 		return x.op_union_spanset_spanset(v)
 	case int64:
 		return x.op_union_spanset_bigint(v)
+	case int:
+		if int(int64(v)) != v {
+			return nil, fmt.Errorf("Union of BigIntSpanSet: %d is out of the range of int64", v)
+		}
+		return x.op_union_spanset_bigint(int64(v))
 	}
 	return nil, fmt.Errorf("Union of BigIntSpanSet takes no %T", other)
 }

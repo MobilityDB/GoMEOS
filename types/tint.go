@@ -48,7 +48,7 @@ func TIntFromText(str string) (*TInt, error) {
 }
 
 // TIntFromBaseTemp is MEOS tint_from_base_temp.
-func TIntFromBaseTemp(i int, temp *Temporal) (*Temporal, error) {
+func TIntFromBaseTemp(i int32, temp *Temporal) (*Temporal, error) {
 	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.TintFromBaseTemp(i, functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
@@ -78,7 +78,7 @@ func (x *TInt) ToTbigint() (*Temporal, error) {
 }
 
 // EndValue is MEOS tint_end_value.
-func (x *TInt) EndValue() (int, error) {
+func (x *TInt) EndValue() (int32, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TintEndValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
@@ -88,7 +88,7 @@ func (x *TInt) EndValue() (int, error) {
 }
 
 // MaxValue is MEOS tint_max_value.
-func (x *TInt) MaxValue() (int, error) {
+func (x *TInt) MaxValue() (int32, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TintMaxValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
@@ -98,7 +98,7 @@ func (x *TInt) MaxValue() (int, error) {
 }
 
 // MinValue is MEOS tint_min_value.
-func (x *TInt) MinValue() (int, error) {
+func (x *TInt) MinValue() (int32, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TintMinValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
@@ -108,7 +108,7 @@ func (x *TInt) MinValue() (int, error) {
 }
 
 // StartValue is MEOS tint_start_value.
-func (x *TInt) StartValue() (int, error) {
+func (x *TInt) StartValue() (int32, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TintStartValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
@@ -118,7 +118,7 @@ func (x *TInt) StartValue() (int, error) {
 }
 
 // Value is MEOS tint_value.
-func (x *TInt) Value() (int, error) {
+func (x *TInt) Value() (int32, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TintValue(functions.TemporalFromPointer(x.Pointer()))
 	if _err != nil {
@@ -128,7 +128,7 @@ func (x *TInt) Value() (int, error) {
 }
 
 // ValueAtTimestamptz is MEOS tint_value_at_timestamptz.
-func (x *TInt) ValueAtTimestamptz(t int64, strict bool) (int, bool, error) {
+func (x *TInt) ValueAtTimestamptz(t int64, strict bool) (int32, bool, error) {
 	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TintValueAtTimestamptz(functions.TemporalFromPointer(x.Pointer()), t, strict)
 	if _err != nil {
@@ -141,7 +141,7 @@ func (x *TInt) ValueAtTimestamptz(t int64, strict bool) (int, bool, error) {
 }
 
 // ValueN is MEOS tint_value_n.
-func (x *TInt) ValueN(n int) (int, bool, error) {
+func (x *TInt) ValueN(n int) (int32, bool, error) {
 	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TintValueN(functions.TemporalFromPointer(x.Pointer()), n)
 	if _err != nil {
@@ -154,14 +154,14 @@ func (x *TInt) ValueN(n int) (int, bool, error) {
 }
 
 // Values is MEOS tint_values.
-func (x *TInt) Values() ([]int, error) {
+func (x *TInt) Values() ([]int32, error) {
 	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TintValues(functions.TemporalFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	_elems := functions.TakeIntArray(_r0, _count)
+	_elems := functions.TakeInt32TArray(_r0, _count)
 	return _elems, nil
 }
 
@@ -182,7 +182,7 @@ func (x *TInt) Unnest(values unsafe.Pointer) ([]*SpanSet, error) {
 }
 
 // ScaleValue is MEOS tint_scale_value.
-func (x *TInt) ScaleValue(width int) (*Temporal, error) {
+func (x *TInt) ScaleValue(width int32) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TintScaleValue(functions.TemporalFromPointer(x.Pointer()), width)
 	if _err != nil {
@@ -192,7 +192,7 @@ func (x *TInt) ScaleValue(width int) (*Temporal, error) {
 }
 
 // ShiftScaleValue is MEOS tint_shift_scale_value.
-func (x *TInt) ShiftScaleValue(shift int, width int) (*Temporal, error) {
+func (x *TInt) ShiftScaleValue(shift int32, width int32) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TintShiftScaleValue(functions.TemporalFromPointer(x.Pointer()), shift, width)
 	if _err != nil {
@@ -202,7 +202,7 @@ func (x *TInt) ShiftScaleValue(shift int, width int) (*Temporal, error) {
 }
 
 // ShiftValue is MEOS tint_shift_value.
-func (x *TInt) ShiftValue(shift int) (*Temporal, error) {
+func (x *TInt) ShiftValue(shift int32) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TintShiftValue(functions.TemporalFromPointer(x.Pointer()), shift)
 	if _err != nil {
@@ -212,7 +212,7 @@ func (x *TInt) ShiftValue(shift int) (*Temporal, error) {
 }
 
 // AtValue is MEOS tint_at_value.
-func (x *TInt) AtValue(i int) (*Temporal, error) {
+func (x *TInt) AtValue(i int32) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TintAtValue(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
@@ -222,7 +222,7 @@ func (x *TInt) AtValue(i int) (*Temporal, error) {
 }
 
 // MinusValue is MEOS tint_minus_value.
-func (x *TInt) MinusValue(i int) (*Temporal, error) {
+func (x *TInt) MinusValue(i int32) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TintMinusValue(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
@@ -249,7 +249,7 @@ func (x *TInt) TimeBoxes(duration *functions.Interval, torigin int64, border_inc
 }
 
 // ValueBins is MEOS tint_value_bins.
-func (x *TInt) ValueBins(vsize int, vorigin int, border_inc bool) ([]*Span, error) {
+func (x *TInt) ValueBins(vsize int32, vorigin int32, border_inc bool) ([]*Span, error) {
 	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TintValueBins(functions.TemporalFromPointer(x.Pointer()), vsize, vorigin, border_inc, unsafe.Pointer(&_count))
@@ -265,7 +265,7 @@ func (x *TInt) ValueBins(vsize int, vorigin int, border_inc bool) ([]*Span, erro
 }
 
 // ValueBoxes is MEOS tint_value_boxes.
-func (x *TInt) ValueBoxes(vsize int, vorigin int, border_inc bool) ([]*TBox, error) {
+func (x *TInt) ValueBoxes(vsize int32, vorigin int32, border_inc bool) ([]*TBox, error) {
 	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TintValueBoxes(functions.TemporalFromPointer(x.Pointer()), vsize, vorigin, border_inc, unsafe.Pointer(&_count))
@@ -281,7 +281,7 @@ func (x *TInt) ValueBoxes(vsize int, vorigin int, border_inc bool) ([]*TBox, err
 }
 
 // ValueSplit is MEOS tint_value_split.
-func (x *TInt) ValueSplit(vsize int, vorigin int, border_inc bool, bins unsafe.Pointer) ([]*Temporal, error) {
+func (x *TInt) ValueSplit(vsize int32, vorigin int32, border_inc bool, bins unsafe.Pointer) ([]*Temporal, error) {
 	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TintValueSplit(functions.TemporalFromPointer(x.Pointer()), vsize, vorigin, border_inc, bins, unsafe.Pointer(&_count))
@@ -297,7 +297,7 @@ func (x *TInt) ValueSplit(vsize int, vorigin int, border_inc bool, bins unsafe.P
 }
 
 // ValueTimeBoxes is MEOS tint_value_time_boxes.
-func (x *TInt) ValueTimeBoxes(vsize int, duration *functions.Interval, vorigin int, torigin int64, border_inc bool) ([]*TBox, error) {
+func (x *TInt) ValueTimeBoxes(vsize int32, duration *functions.Interval, vorigin int32, torigin int64, border_inc bool) ([]*TBox, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(duration)
 	var _count int32
@@ -314,7 +314,7 @@ func (x *TInt) ValueTimeBoxes(vsize int, duration *functions.Interval, vorigin i
 }
 
 // ValueTimeSplit is MEOS tint_value_time_split.
-func (x *TInt) ValueTimeSplit(vsize int, duration *functions.Interval, vorigin int, torigin int64, border_inc bool, value_bins unsafe.Pointer, time_bins unsafe.Pointer) ([]*Temporal, error) {
+func (x *TInt) ValueTimeSplit(vsize int32, duration *functions.Interval, vorigin int32, torigin int64, border_inc bool, value_bins unsafe.Pointer, time_bins unsafe.Pointer) ([]*Temporal, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(duration)
 	var _count int32
@@ -358,7 +358,7 @@ func (x *TInt) String() string {
 }
 
 // TIntTDiv is MEOS div_int_tint.
-func TIntTDiv(i int, tnumber *Temporal) (*Temporal, error) {
+func TIntTDiv(i int32, tnumber *Temporal) (*Temporal, error) {
 	defer runtime.KeepAlive(tnumber)
 	_r0, _err := functions.DivIntTint(i, functions.TemporalFromPointer(tnumber.Pointer()))
 	if _err != nil {
@@ -368,7 +368,7 @@ func TIntTDiv(i int, tnumber *Temporal) (*Temporal, error) {
 }
 
 // TIntTSub is MEOS sub_int_tint.
-func TIntTSub(i int, tnumber *Temporal) (*Temporal, error) {
+func TIntTSub(i int32, tnumber *Temporal) (*Temporal, error) {
 	defer runtime.KeepAlive(tnumber)
 	_r0, _err := functions.SubIntTint(i, functions.TemporalFromPointer(tnumber.Pointer()))
 	if _err != nil {
@@ -378,7 +378,7 @@ func TIntTSub(i int, tnumber *Temporal) (*Temporal, error) {
 }
 
 // op_always_eq_tint_int is MEOS always_eq_tint_int.
-func (x *TInt) op_always_eq_tint_int(i int) (int, error) {
+func (x *TInt) op_always_eq_tint_int(i int32) (int, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysEqTintInt(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
@@ -392,15 +392,21 @@ func (x *TInt) AEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_eq_temporal_temporal(v)
-	case int:
+	case int32:
 		r, err := x.op_always_eq_tint_int(v)
+		return r, err == nil, err
+	case int:
+		if int(int32(v)) != v {
+			return 0, false, fmt.Errorf("AEqual of TInt: %d is out of the range of int32", v)
+		}
+		r, err := x.op_always_eq_tint_int(int32(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("AEqual of TInt takes no %T", other)
 }
 
 // op_always_ge_tint_int is MEOS always_ge_tint_int.
-func (x *TInt) op_always_ge_tint_int(i int) (int, error) {
+func (x *TInt) op_always_ge_tint_int(i int32) (int, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysGeTintInt(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
@@ -414,15 +420,21 @@ func (x *TInt) AGreaterEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_ge_temporal_temporal(v)
-	case int:
+	case int32:
 		r, err := x.op_always_ge_tint_int(v)
+		return r, err == nil, err
+	case int:
+		if int(int32(v)) != v {
+			return 0, false, fmt.Errorf("AGreaterEqual of TInt: %d is out of the range of int32", v)
+		}
+		r, err := x.op_always_ge_tint_int(int32(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("AGreaterEqual of TInt takes no %T", other)
 }
 
 // op_always_gt_tint_int is MEOS always_gt_tint_int.
-func (x *TInt) op_always_gt_tint_int(i int) (int, error) {
+func (x *TInt) op_always_gt_tint_int(i int32) (int, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysGtTintInt(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
@@ -436,15 +448,21 @@ func (x *TInt) AGreaterThan(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_gt_temporal_temporal(v)
-	case int:
+	case int32:
 		r, err := x.op_always_gt_tint_int(v)
+		return r, err == nil, err
+	case int:
+		if int(int32(v)) != v {
+			return 0, false, fmt.Errorf("AGreaterThan of TInt: %d is out of the range of int32", v)
+		}
+		r, err := x.op_always_gt_tint_int(int32(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("AGreaterThan of TInt takes no %T", other)
 }
 
 // op_always_le_tint_int is MEOS always_le_tint_int.
-func (x *TInt) op_always_le_tint_int(i int) (int, error) {
+func (x *TInt) op_always_le_tint_int(i int32) (int, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysLeTintInt(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
@@ -458,15 +476,21 @@ func (x *TInt) ALessEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_le_temporal_temporal(v)
-	case int:
+	case int32:
 		r, err := x.op_always_le_tint_int(v)
+		return r, err == nil, err
+	case int:
+		if int(int32(v)) != v {
+			return 0, false, fmt.Errorf("ALessEqual of TInt: %d is out of the range of int32", v)
+		}
+		r, err := x.op_always_le_tint_int(int32(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("ALessEqual of TInt takes no %T", other)
 }
 
 // op_always_lt_tint_int is MEOS always_lt_tint_int.
-func (x *TInt) op_always_lt_tint_int(i int) (int, error) {
+func (x *TInt) op_always_lt_tint_int(i int32) (int, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysLtTintInt(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
@@ -480,15 +504,21 @@ func (x *TInt) ALessThan(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_lt_temporal_temporal(v)
-	case int:
+	case int32:
 		r, err := x.op_always_lt_tint_int(v)
+		return r, err == nil, err
+	case int:
+		if int(int32(v)) != v {
+			return 0, false, fmt.Errorf("ALessThan of TInt: %d is out of the range of int32", v)
+		}
+		r, err := x.op_always_lt_tint_int(int32(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("ALessThan of TInt takes no %T", other)
 }
 
 // op_always_ne_tint_int is MEOS always_ne_tint_int.
-func (x *TInt) op_always_ne_tint_int(i int) (int, error) {
+func (x *TInt) op_always_ne_tint_int(i int32) (int, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AlwaysNeTintInt(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
@@ -502,8 +532,14 @@ func (x *TInt) ANotEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_ne_temporal_temporal(v)
-	case int:
+	case int32:
 		r, err := x.op_always_ne_tint_int(v)
+		return r, err == nil, err
+	case int:
+		if int(int32(v)) != v {
+			return 0, false, fmt.Errorf("ANotEqual of TInt: %d is out of the range of int32", v)
+		}
+		r, err := x.op_always_ne_tint_int(int32(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("ANotEqual of TInt takes no %T", other)
@@ -514,8 +550,14 @@ func (x *TInt) AlwaysEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_eq_temporal_temporal(v)
-	case int:
+	case int32:
 		r, err := x.op_always_eq_tint_int(v)
+		return r, err == nil, err
+	case int:
+		if int(int32(v)) != v {
+			return 0, false, fmt.Errorf("AlwaysEqual of TInt: %d is out of the range of int32", v)
+		}
+		r, err := x.op_always_eq_tint_int(int32(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("AlwaysEqual of TInt takes no %T", other)
@@ -526,8 +568,14 @@ func (x *TInt) AlwaysGreaterEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_ge_temporal_temporal(v)
-	case int:
+	case int32:
 		r, err := x.op_always_ge_tint_int(v)
+		return r, err == nil, err
+	case int:
+		if int(int32(v)) != v {
+			return 0, false, fmt.Errorf("AlwaysGreaterEqual of TInt: %d is out of the range of int32", v)
+		}
+		r, err := x.op_always_ge_tint_int(int32(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("AlwaysGreaterEqual of TInt takes no %T", other)
@@ -538,8 +586,14 @@ func (x *TInt) AlwaysGreaterThan(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_gt_temporal_temporal(v)
-	case int:
+	case int32:
 		r, err := x.op_always_gt_tint_int(v)
+		return r, err == nil, err
+	case int:
+		if int(int32(v)) != v {
+			return 0, false, fmt.Errorf("AlwaysGreaterThan of TInt: %d is out of the range of int32", v)
+		}
+		r, err := x.op_always_gt_tint_int(int32(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("AlwaysGreaterThan of TInt takes no %T", other)
@@ -550,8 +604,14 @@ func (x *TInt) AlwaysLessEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_le_temporal_temporal(v)
-	case int:
+	case int32:
 		r, err := x.op_always_le_tint_int(v)
+		return r, err == nil, err
+	case int:
+		if int(int32(v)) != v {
+			return 0, false, fmt.Errorf("AlwaysLessEqual of TInt: %d is out of the range of int32", v)
+		}
+		r, err := x.op_always_le_tint_int(int32(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("AlwaysLessEqual of TInt takes no %T", other)
@@ -562,8 +622,14 @@ func (x *TInt) AlwaysLessThan(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_lt_temporal_temporal(v)
-	case int:
+	case int32:
 		r, err := x.op_always_lt_tint_int(v)
+		return r, err == nil, err
+	case int:
+		if int(int32(v)) != v {
+			return 0, false, fmt.Errorf("AlwaysLessThan of TInt: %d is out of the range of int32", v)
+		}
+		r, err := x.op_always_lt_tint_int(int32(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("AlwaysLessThan of TInt takes no %T", other)
@@ -574,15 +640,21 @@ func (x *TInt) AlwaysNotEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_always_ne_temporal_temporal(v)
-	case int:
+	case int32:
 		r, err := x.op_always_ne_tint_int(v)
+		return r, err == nil, err
+	case int:
+		if int(int32(v)) != v {
+			return 0, false, fmt.Errorf("AlwaysNotEqual of TInt: %d is out of the range of int32", v)
+		}
+		r, err := x.op_always_ne_tint_int(int32(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("AlwaysNotEqual of TInt takes no %T", other)
 }
 
 // op_ever_eq_tint_int is MEOS ever_eq_tint_int.
-func (x *TInt) op_ever_eq_tint_int(i int) (int, error) {
+func (x *TInt) op_ever_eq_tint_int(i int32) (int, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverEqTintInt(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
@@ -596,15 +668,21 @@ func (x *TInt) EEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_eq_temporal_temporal(v)
-	case int:
+	case int32:
 		r, err := x.op_ever_eq_tint_int(v)
+		return r, err == nil, err
+	case int:
+		if int(int32(v)) != v {
+			return 0, false, fmt.Errorf("EEqual of TInt: %d is out of the range of int32", v)
+		}
+		r, err := x.op_ever_eq_tint_int(int32(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("EEqual of TInt takes no %T", other)
 }
 
 // op_ever_ge_tint_int is MEOS ever_ge_tint_int.
-func (x *TInt) op_ever_ge_tint_int(i int) (int, error) {
+func (x *TInt) op_ever_ge_tint_int(i int32) (int, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverGeTintInt(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
@@ -618,15 +696,21 @@ func (x *TInt) EGreaterEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_ge_temporal_temporal(v)
-	case int:
+	case int32:
 		r, err := x.op_ever_ge_tint_int(v)
+		return r, err == nil, err
+	case int:
+		if int(int32(v)) != v {
+			return 0, false, fmt.Errorf("EGreaterEqual of TInt: %d is out of the range of int32", v)
+		}
+		r, err := x.op_ever_ge_tint_int(int32(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("EGreaterEqual of TInt takes no %T", other)
 }
 
 // op_ever_gt_tint_int is MEOS ever_gt_tint_int.
-func (x *TInt) op_ever_gt_tint_int(i int) (int, error) {
+func (x *TInt) op_ever_gt_tint_int(i int32) (int, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverGtTintInt(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
@@ -640,15 +724,21 @@ func (x *TInt) EGreaterThan(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_gt_temporal_temporal(v)
-	case int:
+	case int32:
 		r, err := x.op_ever_gt_tint_int(v)
+		return r, err == nil, err
+	case int:
+		if int(int32(v)) != v {
+			return 0, false, fmt.Errorf("EGreaterThan of TInt: %d is out of the range of int32", v)
+		}
+		r, err := x.op_ever_gt_tint_int(int32(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("EGreaterThan of TInt takes no %T", other)
 }
 
 // op_ever_le_tint_int is MEOS ever_le_tint_int.
-func (x *TInt) op_ever_le_tint_int(i int) (int, error) {
+func (x *TInt) op_ever_le_tint_int(i int32) (int, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverLeTintInt(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
@@ -662,15 +752,21 @@ func (x *TInt) ELessEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_le_temporal_temporal(v)
-	case int:
+	case int32:
 		r, err := x.op_ever_le_tint_int(v)
+		return r, err == nil, err
+	case int:
+		if int(int32(v)) != v {
+			return 0, false, fmt.Errorf("ELessEqual of TInt: %d is out of the range of int32", v)
+		}
+		r, err := x.op_ever_le_tint_int(int32(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("ELessEqual of TInt takes no %T", other)
 }
 
 // op_ever_lt_tint_int is MEOS ever_lt_tint_int.
-func (x *TInt) op_ever_lt_tint_int(i int) (int, error) {
+func (x *TInt) op_ever_lt_tint_int(i int32) (int, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverLtTintInt(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
@@ -684,15 +780,21 @@ func (x *TInt) ELessThan(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_lt_temporal_temporal(v)
-	case int:
+	case int32:
 		r, err := x.op_ever_lt_tint_int(v)
+		return r, err == nil, err
+	case int:
+		if int(int32(v)) != v {
+			return 0, false, fmt.Errorf("ELessThan of TInt: %d is out of the range of int32", v)
+		}
+		r, err := x.op_ever_lt_tint_int(int32(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("ELessThan of TInt takes no %T", other)
 }
 
 // op_ever_ne_tint_int is MEOS ever_ne_tint_int.
-func (x *TInt) op_ever_ne_tint_int(i int) (int, error) {
+func (x *TInt) op_ever_ne_tint_int(i int32) (int, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.EverNeTintInt(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
@@ -706,8 +808,14 @@ func (x *TInt) ENotEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_ne_temporal_temporal(v)
-	case int:
+	case int32:
 		r, err := x.op_ever_ne_tint_int(v)
+		return r, err == nil, err
+	case int:
+		if int(int32(v)) != v {
+			return 0, false, fmt.Errorf("ENotEqual of TInt: %d is out of the range of int32", v)
+		}
+		r, err := x.op_ever_ne_tint_int(int32(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("ENotEqual of TInt takes no %T", other)
@@ -718,8 +826,14 @@ func (x *TInt) EverEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_eq_temporal_temporal(v)
-	case int:
+	case int32:
 		r, err := x.op_ever_eq_tint_int(v)
+		return r, err == nil, err
+	case int:
+		if int(int32(v)) != v {
+			return 0, false, fmt.Errorf("EverEqual of TInt: %d is out of the range of int32", v)
+		}
+		r, err := x.op_ever_eq_tint_int(int32(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("EverEqual of TInt takes no %T", other)
@@ -730,8 +844,14 @@ func (x *TInt) EverGreaterEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_ge_temporal_temporal(v)
-	case int:
+	case int32:
 		r, err := x.op_ever_ge_tint_int(v)
+		return r, err == nil, err
+	case int:
+		if int(int32(v)) != v {
+			return 0, false, fmt.Errorf("EverGreaterEqual of TInt: %d is out of the range of int32", v)
+		}
+		r, err := x.op_ever_ge_tint_int(int32(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("EverGreaterEqual of TInt takes no %T", other)
@@ -742,8 +862,14 @@ func (x *TInt) EverGreaterThan(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_gt_temporal_temporal(v)
-	case int:
+	case int32:
 		r, err := x.op_ever_gt_tint_int(v)
+		return r, err == nil, err
+	case int:
+		if int(int32(v)) != v {
+			return 0, false, fmt.Errorf("EverGreaterThan of TInt: %d is out of the range of int32", v)
+		}
+		r, err := x.op_ever_gt_tint_int(int32(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("EverGreaterThan of TInt takes no %T", other)
@@ -754,8 +880,14 @@ func (x *TInt) EverLessEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_le_temporal_temporal(v)
-	case int:
+	case int32:
 		r, err := x.op_ever_le_tint_int(v)
+		return r, err == nil, err
+	case int:
+		if int(int32(v)) != v {
+			return 0, false, fmt.Errorf("EverLessEqual of TInt: %d is out of the range of int32", v)
+		}
+		r, err := x.op_ever_le_tint_int(int32(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("EverLessEqual of TInt takes no %T", other)
@@ -766,8 +898,14 @@ func (x *TInt) EverLessThan(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_lt_temporal_temporal(v)
-	case int:
+	case int32:
 		r, err := x.op_ever_lt_tint_int(v)
+		return r, err == nil, err
+	case int:
+		if int(int32(v)) != v {
+			return 0, false, fmt.Errorf("EverLessThan of TInt: %d is out of the range of int32", v)
+		}
+		r, err := x.op_ever_lt_tint_int(int32(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("EverLessThan of TInt takes no %T", other)
@@ -778,15 +916,21 @@ func (x *TInt) EverNotEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_ever_ne_temporal_temporal(v)
-	case int:
+	case int32:
 		r, err := x.op_ever_ne_tint_int(v)
+		return r, err == nil, err
+	case int:
+		if int(int32(v)) != v {
+			return 0, false, fmt.Errorf("EverNotEqual of TInt: %d is out of the range of int32", v)
+		}
+		r, err := x.op_ever_ne_tint_int(int32(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("EverNotEqual of TInt takes no %T", other)
 }
 
 // op_nad_tint_int is MEOS nad_tint_int.
-func (x *TInt) op_nad_tint_int(i int) (int, error) {
+func (x *TInt) op_nad_tint_int(i int32) (int32, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.NadTintInt(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
@@ -796,7 +940,7 @@ func (x *TInt) op_nad_tint_int(i int) (int, error) {
 }
 
 // op_nad_tint_intspan is MEOS nad_tint_intspan.
-func (x *TInt) op_nad_tint_intspan(s *Span) (int, error) {
+func (x *TInt) op_nad_tint_intspan(s *Span) (int32, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(s)
 	_r0, _err := functions.NadTintIntspan(functions.TemporalFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
@@ -807,7 +951,7 @@ func (x *TInt) op_nad_tint_intspan(s *Span) (int, error) {
 }
 
 // op_nad_tint_tbox is MEOS nad_tint_tbox.
-func (x *TInt) op_nad_tint_tbox(bbox *TBox) (int, bool, error) {
+func (x *TInt) op_nad_tint_tbox(bbox *TBox) (int32, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(bbox)
 	_r0, _err := functions.NadTintTBOX(functions.TemporalFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()))
@@ -821,7 +965,7 @@ func (x *TInt) op_nad_tint_tbox(bbox *TBox) (int, bool, error) {
 }
 
 // op_nad_tint_tint is MEOS nad_tint_tint.
-func (x *TInt) op_nad_tint_tint(temp2 *Temporal) (int, bool, error) {
+func (x *TInt) op_nad_tint_tint(temp2 *Temporal) (int32, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp2)
 	_r0, _err := functions.NadTintTint(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
@@ -835,7 +979,7 @@ func (x *TInt) op_nad_tint_tint(temp2 *Temporal) (int, bool, error) {
 }
 
 // Nad is the operator nad of TInt: it calls the MEOS function whose second operand has the type of other.
-func (x *TInt) Nad(other any) (int, bool, error) {
+func (x *TInt) Nad(other any) (int32, bool, error) {
 	switch v := other.(type) {
 	case *Span:
 		r, err := x.op_nad_tint_intspan(v)
@@ -844,15 +988,21 @@ func (x *TInt) Nad(other any) (int, bool, error) {
 		return x.op_nad_tint_tbox(v)
 	case *Temporal:
 		return x.op_nad_tint_tint(v)
-	case int:
+	case int32:
 		r, err := x.op_nad_tint_int(v)
+		return r, err == nil, err
+	case int:
+		if int(int32(v)) != v {
+			return 0, false, fmt.Errorf("Nad of TInt: %d is out of the range of int32", v)
+		}
+		r, err := x.op_nad_tint_int(int32(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("Nad of TInt takes no %T", other)
 }
 
 // op_add_tint_int is MEOS add_tint_int.
-func (x *TInt) op_add_tint_int(i int) (*Temporal, error) {
+func (x *TInt) op_add_tint_int(i int32) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AddTintInt(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
@@ -866,8 +1016,13 @@ func (x *TInt) TAdd(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_add_tnumber_tnumber(v)
-	case int:
+	case int32:
 		return x.op_add_tint_int(v)
+	case int:
+		if int(int32(v)) != v {
+			return nil, fmt.Errorf("TAdd of TInt: %d is out of the range of int32", v)
+		}
+		return x.op_add_tint_int(int32(v))
 	}
 	return nil, fmt.Errorf("TAdd of TInt takes no %T", other)
 }
@@ -894,7 +1049,7 @@ func (x *TInt) TDistance(other any) (*Temporal, error) {
 }
 
 // op_div_tint_int is MEOS div_tint_int.
-func (x *TInt) op_div_tint_int(i int) (*Temporal, error) {
+func (x *TInt) op_div_tint_int(i int32) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.DivTintInt(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
@@ -908,14 +1063,19 @@ func (x *TInt) TDiv(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_div_tnumber_tnumber(v)
-	case int:
+	case int32:
 		return x.op_div_tint_int(v)
+	case int:
+		if int(int32(v)) != v {
+			return nil, fmt.Errorf("TDiv of TInt: %d is out of the range of int32", v)
+		}
+		return x.op_div_tint_int(int32(v))
 	}
 	return nil, fmt.Errorf("TDiv of TInt takes no %T", other)
 }
 
 // op_teq_tint_int is MEOS teq_tint_int.
-func (x *TInt) op_teq_tint_int(i int) (*Temporal, error) {
+func (x *TInt) op_teq_tint_int(i int32) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TeqTintInt(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
@@ -929,14 +1089,19 @@ func (x *TInt) TEqual(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_teq_temporal_temporal(v)
-	case int:
+	case int32:
 		return x.op_teq_tint_int(v)
+	case int:
+		if int(int32(v)) != v {
+			return nil, fmt.Errorf("TEqual of TInt: %d is out of the range of int32", v)
+		}
+		return x.op_teq_tint_int(int32(v))
 	}
 	return nil, fmt.Errorf("TEqual of TInt takes no %T", other)
 }
 
 // op_tge_tint_int is MEOS tge_tint_int.
-func (x *TInt) op_tge_tint_int(i int) (*Temporal, error) {
+func (x *TInt) op_tge_tint_int(i int32) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TgeTintInt(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
@@ -950,14 +1115,19 @@ func (x *TInt) TGreaterEqual(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_tge_temporal_temporal(v)
-	case int:
+	case int32:
 		return x.op_tge_tint_int(v)
+	case int:
+		if int(int32(v)) != v {
+			return nil, fmt.Errorf("TGreaterEqual of TInt: %d is out of the range of int32", v)
+		}
+		return x.op_tge_tint_int(int32(v))
 	}
 	return nil, fmt.Errorf("TGreaterEqual of TInt takes no %T", other)
 }
 
 // op_tgt_tint_int is MEOS tgt_tint_int.
-func (x *TInt) op_tgt_tint_int(i int) (*Temporal, error) {
+func (x *TInt) op_tgt_tint_int(i int32) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TgtTintInt(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
@@ -971,14 +1141,19 @@ func (x *TInt) TGreaterThan(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_tgt_temporal_temporal(v)
-	case int:
+	case int32:
 		return x.op_tgt_tint_int(v)
+	case int:
+		if int(int32(v)) != v {
+			return nil, fmt.Errorf("TGreaterThan of TInt: %d is out of the range of int32", v)
+		}
+		return x.op_tgt_tint_int(int32(v))
 	}
 	return nil, fmt.Errorf("TGreaterThan of TInt takes no %T", other)
 }
 
 // op_tle_tint_int is MEOS tle_tint_int.
-func (x *TInt) op_tle_tint_int(i int) (*Temporal, error) {
+func (x *TInt) op_tle_tint_int(i int32) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TleTintInt(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
@@ -992,14 +1167,19 @@ func (x *TInt) TLessEqual(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_tle_temporal_temporal(v)
-	case int:
+	case int32:
 		return x.op_tle_tint_int(v)
+	case int:
+		if int(int32(v)) != v {
+			return nil, fmt.Errorf("TLessEqual of TInt: %d is out of the range of int32", v)
+		}
+		return x.op_tle_tint_int(int32(v))
 	}
 	return nil, fmt.Errorf("TLessEqual of TInt takes no %T", other)
 }
 
 // op_tlt_tint_int is MEOS tlt_tint_int.
-func (x *TInt) op_tlt_tint_int(i int) (*Temporal, error) {
+func (x *TInt) op_tlt_tint_int(i int32) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TltTintInt(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
@@ -1013,14 +1193,19 @@ func (x *TInt) TLessThan(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_tlt_temporal_temporal(v)
-	case int:
+	case int32:
 		return x.op_tlt_tint_int(v)
+	case int:
+		if int(int32(v)) != v {
+			return nil, fmt.Errorf("TLessThan of TInt: %d is out of the range of int32", v)
+		}
+		return x.op_tlt_tint_int(int32(v))
 	}
 	return nil, fmt.Errorf("TLessThan of TInt takes no %T", other)
 }
 
 // op_mul_tint_int is MEOS mul_tint_int.
-func (x *TInt) op_mul_tint_int(i int) (*Temporal, error) {
+func (x *TInt) op_mul_tint_int(i int32) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.MulTintInt(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
@@ -1034,14 +1219,19 @@ func (x *TInt) TMul(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_mul_tnumber_tnumber(v)
-	case int:
+	case int32:
 		return x.op_mul_tint_int(v)
+	case int:
+		if int(int32(v)) != v {
+			return nil, fmt.Errorf("TMul of TInt: %d is out of the range of int32", v)
+		}
+		return x.op_mul_tint_int(int32(v))
 	}
 	return nil, fmt.Errorf("TMul of TInt takes no %T", other)
 }
 
 // op_tne_tint_int is MEOS tne_tint_int.
-func (x *TInt) op_tne_tint_int(i int) (*Temporal, error) {
+func (x *TInt) op_tne_tint_int(i int32) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.TneTintInt(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
@@ -1055,14 +1245,19 @@ func (x *TInt) TNotEqual(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_tne_temporal_temporal(v)
-	case int:
+	case int32:
 		return x.op_tne_tint_int(v)
+	case int:
+		if int(int32(v)) != v {
+			return nil, fmt.Errorf("TNotEqual of TInt: %d is out of the range of int32", v)
+		}
+		return x.op_tne_tint_int(int32(v))
 	}
 	return nil, fmt.Errorf("TNotEqual of TInt takes no %T", other)
 }
 
 // op_sub_tint_int is MEOS sub_tint_int.
-func (x *TInt) op_sub_tint_int(i int) (*Temporal, error) {
+func (x *TInt) op_sub_tint_int(i int32) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.SubTintInt(functions.TemporalFromPointer(x.Pointer()), i)
 	if _err != nil {
@@ -1076,8 +1271,13 @@ func (x *TInt) TSub(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_sub_tnumber_tnumber(v)
-	case int:
+	case int32:
 		return x.op_sub_tint_int(v)
+	case int:
+		if int(int32(v)) != v {
+			return nil, fmt.Errorf("TSub of TInt: %d is out of the range of int32", v)
+		}
+		return x.op_sub_tint_int(int32(v))
 	}
 	return nil, fmt.Errorf("TSub of TInt takes no %T", other)
 }
@@ -1087,8 +1287,13 @@ func (x *TInt) TemporalEqual(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_teq_temporal_temporal(v)
-	case int:
+	case int32:
 		return x.op_teq_tint_int(v)
+	case int:
+		if int(int32(v)) != v {
+			return nil, fmt.Errorf("TemporalEqual of TInt: %d is out of the range of int32", v)
+		}
+		return x.op_teq_tint_int(int32(v))
 	}
 	return nil, fmt.Errorf("TemporalEqual of TInt takes no %T", other)
 }
@@ -1098,8 +1303,13 @@ func (x *TInt) TemporalGreaterEqual(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_tge_temporal_temporal(v)
-	case int:
+	case int32:
 		return x.op_tge_tint_int(v)
+	case int:
+		if int(int32(v)) != v {
+			return nil, fmt.Errorf("TemporalGreaterEqual of TInt: %d is out of the range of int32", v)
+		}
+		return x.op_tge_tint_int(int32(v))
 	}
 	return nil, fmt.Errorf("TemporalGreaterEqual of TInt takes no %T", other)
 }
@@ -1109,8 +1319,13 @@ func (x *TInt) TemporalGreaterThan(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_tgt_temporal_temporal(v)
-	case int:
+	case int32:
 		return x.op_tgt_tint_int(v)
+	case int:
+		if int(int32(v)) != v {
+			return nil, fmt.Errorf("TemporalGreaterThan of TInt: %d is out of the range of int32", v)
+		}
+		return x.op_tgt_tint_int(int32(v))
 	}
 	return nil, fmt.Errorf("TemporalGreaterThan of TInt takes no %T", other)
 }
@@ -1120,8 +1335,13 @@ func (x *TInt) TemporalLessEqual(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_tle_temporal_temporal(v)
-	case int:
+	case int32:
 		return x.op_tle_tint_int(v)
+	case int:
+		if int(int32(v)) != v {
+			return nil, fmt.Errorf("TemporalLessEqual of TInt: %d is out of the range of int32", v)
+		}
+		return x.op_tle_tint_int(int32(v))
 	}
 	return nil, fmt.Errorf("TemporalLessEqual of TInt takes no %T", other)
 }
@@ -1131,8 +1351,13 @@ func (x *TInt) TemporalLessThan(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_tlt_temporal_temporal(v)
-	case int:
+	case int32:
 		return x.op_tlt_tint_int(v)
+	case int:
+		if int(int32(v)) != v {
+			return nil, fmt.Errorf("TemporalLessThan of TInt: %d is out of the range of int32", v)
+		}
+		return x.op_tlt_tint_int(int32(v))
 	}
 	return nil, fmt.Errorf("TemporalLessThan of TInt takes no %T", other)
 }
@@ -1142,8 +1367,13 @@ func (x *TInt) TemporalNotEqual(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *Temporal:
 		return x.op_tne_temporal_temporal(v)
-	case int:
+	case int32:
 		return x.op_tne_tint_int(v)
+	case int:
+		if int(int32(v)) != v {
+			return nil, fmt.Errorf("TemporalNotEqual of TInt: %d is out of the range of int32", v)
+		}
+		return x.op_tne_tint_int(int32(v))
 	}
 	return nil, fmt.Errorf("TemporalNotEqual of TInt takes no %T", other)
 }

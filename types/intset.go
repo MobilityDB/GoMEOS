@@ -58,7 +58,7 @@ func (x *IntSet) ToFloatset() (*Set, error) {
 }
 
 // EndValue is MEOS intset_end_value.
-func (x *IntSet) EndValue() (int, error) {
+func (x *IntSet) EndValue() (int32, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.IntsetEndValue(functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
@@ -68,7 +68,7 @@ func (x *IntSet) EndValue() (int, error) {
 }
 
 // StartValue is MEOS intset_start_value.
-func (x *IntSet) StartValue() (int, error) {
+func (x *IntSet) StartValue() (int32, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.IntsetStartValue(functions.SetFromPointer(x.Pointer()))
 	if _err != nil {
@@ -78,7 +78,7 @@ func (x *IntSet) StartValue() (int, error) {
 }
 
 // ValueN is MEOS intset_value_n.
-func (x *IntSet) ValueN(n int) (int, bool, error) {
+func (x *IntSet) ValueN(n int) (int32, bool, error) {
 	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.IntsetValueN(functions.SetFromPointer(x.Pointer()), n)
 	if _err != nil {
@@ -91,19 +91,19 @@ func (x *IntSet) ValueN(n int) (int, bool, error) {
 }
 
 // Values is MEOS intset_values.
-func (x *IntSet) Values() ([]int, error) {
+func (x *IntSet) Values() ([]int32, error) {
 	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.IntsetValues(functions.SetFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	_elems := functions.TakeIntArray(_r0, _count)
+	_elems := functions.TakeInt32TArray(_r0, _count)
 	return _elems, nil
 }
 
 // Scale is MEOS intset_scale.
-func (x *IntSet) Scale(width int) (*Set, error) {
+func (x *IntSet) Scale(width int32) (*Set, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.IntsetScale(functions.SetFromPointer(x.Pointer()), width)
 	if _err != nil {
@@ -113,7 +113,7 @@ func (x *IntSet) Scale(width int) (*Set, error) {
 }
 
 // ShiftScale is MEOS intset_shift_scale.
-func (x *IntSet) ShiftScale(shift int, width int) (*Set, error) {
+func (x *IntSet) ShiftScale(shift int32, width int32) (*Set, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.IntsetShiftScale(functions.SetFromPointer(x.Pointer()), shift, width)
 	if _err != nil {
@@ -123,7 +123,7 @@ func (x *IntSet) ShiftScale(shift int, width int) (*Set, error) {
 }
 
 // Shift is MEOS intset_shift.
-func (x *IntSet) Shift(shift int) (*Set, error) {
+func (x *IntSet) Shift(shift int32) (*Set, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.IntsetShift(functions.SetFromPointer(x.Pointer()), shift)
 	if _err != nil {
@@ -133,7 +133,7 @@ func (x *IntSet) Shift(shift int) (*Set, error) {
 }
 
 // IntSetFromInt is MEOS int_to_set.
-func IntSetFromInt(i int) (*Set, error) {
+func IntSetFromInt(i int32) (*Set, error) {
 	_r0, _err := functions.IntToSet(i)
 	if _err != nil {
 		return nil, _err
@@ -169,7 +169,7 @@ func (x *IntSet) String() string {
 }
 
 // IntSetOverleft is MEOS overleft_int_set.
-func IntSetOverleft(i int, s *Set) (bool, error) {
+func IntSetOverleft(i int32, s *Set) (bool, error) {
 	defer runtime.KeepAlive(s)
 	_r0, _err := functions.OverleftIntSet(i, functions.SetFromPointer(s.Pointer()))
 	if _err != nil {
@@ -179,7 +179,7 @@ func IntSetOverleft(i int, s *Set) (bool, error) {
 }
 
 // IntSetOverright is MEOS overright_int_set.
-func IntSetOverright(i int, s *Set) (bool, error) {
+func IntSetOverright(i int32, s *Set) (bool, error) {
 	defer runtime.KeepAlive(s)
 	_r0, _err := functions.OverrightIntSet(i, functions.SetFromPointer(s.Pointer()))
 	if _err != nil {
@@ -189,7 +189,7 @@ func IntSetOverright(i int, s *Set) (bool, error) {
 }
 
 // IntSetMinus is MEOS minus_int_set.
-func IntSetMinus(i int, s *Set) (*Set, error) {
+func IntSetMinus(i int32, s *Set) (*Set, error) {
 	defer runtime.KeepAlive(s)
 	_r0, _err := functions.MinusIntSet(i, functions.SetFromPointer(s.Pointer()))
 	if _err != nil {
@@ -199,7 +199,7 @@ func IntSetMinus(i int, s *Set) (*Set, error) {
 }
 
 // op_contains_set_int is MEOS contains_set_int.
-func (x *IntSet) op_contains_set_int(i int) (bool, error) {
+func (x *IntSet) op_contains_set_int(i int32) (bool, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.ContainsSetInt(functions.SetFromPointer(x.Pointer()), i)
 	if _err != nil {
@@ -213,14 +213,19 @@ func (x *IntSet) Contains(other any) (bool, error) {
 	switch v := other.(type) {
 	case *Set:
 		return x.op_contains_set_set(v)
-	case int:
+	case int32:
 		return x.op_contains_set_int(v)
+	case int:
+		if int(int32(v)) != v {
+			return false, fmt.Errorf("Contains of IntSet: %d is out of the range of int32", v)
+		}
+		return x.op_contains_set_int(int32(v))
 	}
 	return false, fmt.Errorf("Contains of IntSet takes no %T", other)
 }
 
 // op_distance_intset_intset is MEOS distance_intset_intset.
-func (x *IntSet) op_distance_intset_intset(s2 *Set) (int, error) {
+func (x *IntSet) op_distance_intset_intset(s2 *Set) (int32, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(s2)
 	_r0, _err := functions.DistanceIntsetIntset(functions.SetFromPointer(x.Pointer()), functions.SetFromPointer(s2.Pointer()))
@@ -231,7 +236,7 @@ func (x *IntSet) op_distance_intset_intset(s2 *Set) (int, error) {
 }
 
 // op_distance_intset_intspan is MEOS distance_intset_intspan.
-func (x *IntSet) op_distance_intset_intspan(s *Span) (int, error) {
+func (x *IntSet) op_distance_intset_intspan(s *Span) (int32, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(s)
 	_r0, _err := functions.DistanceIntsetIntspan(functions.SetFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
@@ -242,7 +247,7 @@ func (x *IntSet) op_distance_intset_intspan(s *Span) (int, error) {
 }
 
 // op_distance_intset_intspanset is MEOS distance_intset_intspanset.
-func (x *IntSet) op_distance_intset_intspanset(ss *SpanSet) (int, error) {
+func (x *IntSet) op_distance_intset_intspanset(ss *SpanSet) (int32, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(ss)
 	_r0, _err := functions.DistanceIntsetIntspanset(functions.SetFromPointer(x.Pointer()), functions.SpanSetFromPointer(ss.Pointer()))
@@ -253,7 +258,7 @@ func (x *IntSet) op_distance_intset_intspanset(ss *SpanSet) (int, error) {
 }
 
 // op_distance_set_int is MEOS distance_set_int.
-func (x *IntSet) op_distance_set_int(i int) (int, error) {
+func (x *IntSet) op_distance_set_int(i int32) (int32, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.DistanceSetInt(functions.SetFromPointer(x.Pointer()), i)
 	if _err != nil {
@@ -263,7 +268,7 @@ func (x *IntSet) op_distance_set_int(i int) (int, error) {
 }
 
 // Distance is the operator distance of IntSet: it calls the MEOS function whose second operand has the type of other.
-func (x *IntSet) Distance(other any) (int, error) {
+func (x *IntSet) Distance(other any) (int32, error) {
 	switch v := other.(type) {
 	case *Set:
 		return x.op_distance_intset_intset(v)
@@ -271,14 +276,19 @@ func (x *IntSet) Distance(other any) (int, error) {
 		return x.op_distance_intset_intspan(v)
 	case *SpanSet:
 		return x.op_distance_intset_intspanset(v)
-	case int:
+	case int32:
 		return x.op_distance_set_int(v)
+	case int:
+		if int(int32(v)) != v {
+			return 0, fmt.Errorf("Distance of IntSet: %d is out of the range of int32", v)
+		}
+		return x.op_distance_set_int(int32(v))
 	}
 	return 0, fmt.Errorf("Distance of IntSet takes no %T", other)
 }
 
 // op_intersection_set_int is MEOS intersection_set_int.
-func (x *IntSet) op_intersection_set_int(i int) (*Set, error) {
+func (x *IntSet) op_intersection_set_int(i int32) (*Set, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.IntersectionSetInt(functions.SetFromPointer(x.Pointer()), i)
 	if _err != nil {
@@ -308,8 +318,17 @@ func (x *IntSet) Intersection(other any) (*Collection, error) {
 			return nil, err
 		}
 		return Cast[Collection](r), nil
-	case int:
+	case int32:
 		r, err := x.op_intersection_set_int(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case int:
+		if int(int32(v)) != v {
+			return nil, fmt.Errorf("Intersection of IntSet: %d is out of the range of int32", v)
+		}
+		r, err := x.op_intersection_set_int(int32(v))
 		if err != nil || r == nil {
 			return nil, err
 		}
@@ -319,7 +338,7 @@ func (x *IntSet) Intersection(other any) (*Collection, error) {
 }
 
 // op_left_set_int is MEOS left_set_int.
-func (x *IntSet) op_left_set_int(i int) (bool, error) {
+func (x *IntSet) op_left_set_int(i int32) (bool, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.LeftSetInt(functions.SetFromPointer(x.Pointer()), i)
 	if _err != nil {
@@ -333,14 +352,19 @@ func (x *IntSet) Left(other any) (bool, error) {
 	switch v := other.(type) {
 	case *Set:
 		return x.op_left_set_set(v)
-	case int:
+	case int32:
 		return x.op_left_set_int(v)
+	case int:
+		if int(int32(v)) != v {
+			return false, fmt.Errorf("Left of IntSet: %d is out of the range of int32", v)
+		}
+		return x.op_left_set_int(int32(v))
 	}
 	return false, fmt.Errorf("Left of IntSet takes no %T", other)
 }
 
 // op_minus_set_int is MEOS minus_set_int.
-func (x *IntSet) op_minus_set_int(i int) (*Set, error) {
+func (x *IntSet) op_minus_set_int(i int32) (*Set, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.MinusSetInt(functions.SetFromPointer(x.Pointer()), i)
 	if _err != nil {
@@ -370,8 +394,17 @@ func (x *IntSet) Minus(other any) (*Collection, error) {
 			return nil, err
 		}
 		return Cast[Collection](r), nil
-	case int:
+	case int32:
 		r, err := x.op_minus_set_int(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case int:
+		if int(int32(v)) != v {
+			return nil, fmt.Errorf("Minus of IntSet: %d is out of the range of int32", v)
+		}
+		r, err := x.op_minus_set_int(int32(v))
 		if err != nil || r == nil {
 			return nil, err
 		}
@@ -381,7 +414,7 @@ func (x *IntSet) Minus(other any) (*Collection, error) {
 }
 
 // op_overleft_set_int is MEOS overleft_set_int.
-func (x *IntSet) op_overleft_set_int(i int) (bool, error) {
+func (x *IntSet) op_overleft_set_int(i int32) (bool, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.OverleftSetInt(functions.SetFromPointer(x.Pointer()), i)
 	if _err != nil {
@@ -395,14 +428,19 @@ func (x *IntSet) Overleft(other any) (bool, error) {
 	switch v := other.(type) {
 	case *Set:
 		return x.op_overleft_set_set(v)
-	case int:
+	case int32:
 		return x.op_overleft_set_int(v)
+	case int:
+		if int(int32(v)) != v {
+			return false, fmt.Errorf("Overleft of IntSet: %d is out of the range of int32", v)
+		}
+		return x.op_overleft_set_int(int32(v))
 	}
 	return false, fmt.Errorf("Overleft of IntSet takes no %T", other)
 }
 
 // op_overright_set_int is MEOS overright_set_int.
-func (x *IntSet) op_overright_set_int(i int) (bool, error) {
+func (x *IntSet) op_overright_set_int(i int32) (bool, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.OverrightSetInt(functions.SetFromPointer(x.Pointer()), i)
 	if _err != nil {
@@ -416,14 +454,19 @@ func (x *IntSet) Overright(other any) (bool, error) {
 	switch v := other.(type) {
 	case *Set:
 		return x.op_overright_set_set(v)
-	case int:
+	case int32:
 		return x.op_overright_set_int(v)
+	case int:
+		if int(int32(v)) != v {
+			return false, fmt.Errorf("Overright of IntSet: %d is out of the range of int32", v)
+		}
+		return x.op_overright_set_int(int32(v))
 	}
 	return false, fmt.Errorf("Overright of IntSet takes no %T", other)
 }
 
 // op_right_set_int is MEOS right_set_int.
-func (x *IntSet) op_right_set_int(i int) (bool, error) {
+func (x *IntSet) op_right_set_int(i int32) (bool, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.RightSetInt(functions.SetFromPointer(x.Pointer()), i)
 	if _err != nil {
@@ -437,14 +480,19 @@ func (x *IntSet) Right(other any) (bool, error) {
 	switch v := other.(type) {
 	case *Set:
 		return x.op_right_set_set(v)
-	case int:
+	case int32:
 		return x.op_right_set_int(v)
+	case int:
+		if int(int32(v)) != v {
+			return false, fmt.Errorf("Right of IntSet: %d is out of the range of int32", v)
+		}
+		return x.op_right_set_int(int32(v))
 	}
 	return false, fmt.Errorf("Right of IntSet takes no %T", other)
 }
 
 // op_union_set_int is MEOS union_set_int.
-func (x *IntSet) op_union_set_int(i int) (*Set, error) {
+func (x *IntSet) op_union_set_int(i int32) (*Set, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.UnionSetInt(functions.SetFromPointer(x.Pointer()), i)
 	if _err != nil {
@@ -474,8 +522,17 @@ func (x *IntSet) Union(other any) (*Collection, error) {
 			return nil, err
 		}
 		return Cast[Collection](r), nil
-	case int:
+	case int32:
 		r, err := x.op_union_set_int(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case int:
+		if int(int32(v)) != v {
+			return nil, fmt.Errorf("Union of IntSet: %d is out of the range of int32", v)
+		}
+		r, err := x.op_union_set_int(int32(v))
 		if err != nil || r == nil {
 			return nil, err
 		}

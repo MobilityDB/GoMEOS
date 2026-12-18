@@ -221,6 +221,11 @@ func (x *BigIntSet) Contains(other any) (bool, error) {
 		return x.op_contains_set_set(v)
 	case int64:
 		return x.op_contains_set_bigint(v)
+	case int:
+		if int(int64(v)) != v {
+			return false, fmt.Errorf("Contains of BigIntSet: %d is out of the range of int64", v)
+		}
+		return x.op_contains_set_bigint(int64(v))
 	}
 	return false, fmt.Errorf("Contains of BigIntSet takes no %T", other)
 }
@@ -295,6 +300,11 @@ func (x *BigIntSet) Distance(other any) (int64, error) {
 		return x.op_distance_bigintset_bigintspanset(v)
 	case int64:
 		return x.op_distance_set_bigint(v)
+	case int:
+		if int(int64(v)) != v {
+			return 0, fmt.Errorf("Distance of BigIntSet: %d is out of the range of int64", v)
+		}
+		return x.op_distance_set_bigint(int64(v))
 	}
 	return 0, fmt.Errorf("Distance of BigIntSet takes no %T", other)
 }
@@ -336,6 +346,15 @@ func (x *BigIntSet) Intersection(other any) (*Collection, error) {
 			return nil, err
 		}
 		return Cast[Collection](r), nil
+	case int:
+		if int(int64(v)) != v {
+			return nil, fmt.Errorf("Intersection of BigIntSet: %d is out of the range of int64", v)
+		}
+		r, err := x.op_intersection_set_bigint(int64(v))
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
 	}
 	return nil, fmt.Errorf("Intersection of BigIntSet takes no %T", other)
 }
@@ -357,6 +376,11 @@ func (x *BigIntSet) Left(other any) (bool, error) {
 		return x.op_left_set_set(v)
 	case int64:
 		return x.op_left_set_bigint(v)
+	case int:
+		if int(int64(v)) != v {
+			return false, fmt.Errorf("Left of BigIntSet: %d is out of the range of int64", v)
+		}
+		return x.op_left_set_bigint(int64(v))
 	}
 	return false, fmt.Errorf("Left of BigIntSet takes no %T", other)
 }
@@ -398,6 +422,15 @@ func (x *BigIntSet) Minus(other any) (*Collection, error) {
 			return nil, err
 		}
 		return Cast[Collection](r), nil
+	case int:
+		if int(int64(v)) != v {
+			return nil, fmt.Errorf("Minus of BigIntSet: %d is out of the range of int64", v)
+		}
+		r, err := x.op_minus_set_bigint(int64(v))
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
 	}
 	return nil, fmt.Errorf("Minus of BigIntSet takes no %T", other)
 }
@@ -435,6 +468,11 @@ func (x *BigIntSet) Overleft(other any) (bool, error) {
 		return x.op_overleft_set_set(v)
 	case int64:
 		return x.op_overleft_set_bigint(v)
+	case int:
+		if int(int64(v)) != v {
+			return false, fmt.Errorf("Overleft of BigIntSet: %d is out of the range of int64", v)
+		}
+		return x.op_overleft_set_bigint(int64(v))
 	}
 	return false, fmt.Errorf("Overleft of BigIntSet takes no %T", other)
 }
@@ -456,6 +494,11 @@ func (x *BigIntSet) Overright(other any) (bool, error) {
 		return x.op_overright_set_set(v)
 	case int64:
 		return x.op_overright_set_bigint(v)
+	case int:
+		if int(int64(v)) != v {
+			return false, fmt.Errorf("Overright of BigIntSet: %d is out of the range of int64", v)
+		}
+		return x.op_overright_set_bigint(int64(v))
 	}
 	return false, fmt.Errorf("Overright of BigIntSet takes no %T", other)
 }
@@ -477,6 +520,11 @@ func (x *BigIntSet) Right(other any) (bool, error) {
 		return x.op_right_set_set(v)
 	case int64:
 		return x.op_right_set_bigint(v)
+	case int:
+		if int(int64(v)) != v {
+			return false, fmt.Errorf("Right of BigIntSet: %d is out of the range of int64", v)
+		}
+		return x.op_right_set_bigint(int64(v))
 	}
 	return false, fmt.Errorf("Right of BigIntSet takes no %T", other)
 }
@@ -530,6 +578,15 @@ func (x *BigIntSet) Union(other any) (*Collection, error) {
 		return Cast[Collection](r), nil
 	case int64:
 		r, err := x.op_union_set_bigint(v)
+		if err != nil || r == nil {
+			return nil, err
+		}
+		return Cast[Collection](r), nil
+	case int:
+		if int(int64(v)) != v {
+			return nil, fmt.Errorf("Union of BigIntSet: %d is out of the range of int64", v)
+		}
+		r, err := x.op_union_set_bigint(int64(v))
 		if err != nil || r == nil {
 			return nil, err
 		}

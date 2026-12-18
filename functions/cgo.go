@@ -282,6 +282,22 @@ func TakeUint64TArray(p unsafe.Pointer, n int32) []uint64 {
 	return out
 }
 
+// TakeInt32TArray copies the n elements of C type int32_t of the array a MEOS
+// function answered at p into a Go slice and frees MEOS's array, as
+// #TakeBytes copies a byte buffer. A nil array answers nil.
+func TakeInt32TArray(p unsafe.Pointer, n int32) []int32 {
+	if p == nil {
+		return nil
+	}
+	defer C.free(p)
+	elems := unsafe.Slice((*C.int32_t)(p), int(n))
+	out := make([]int32, len(elems))
+	for i, e := range elems {
+		out[i] = int32(e)
+	}
+	return out
+}
+
 // TakeBoolArray copies the n elements of C type bool of the array a MEOS
 // function answered at p into a Go slice and frees MEOS's array, as
 // #TakeBytes copies a byte buffer. A nil array answers nil.
