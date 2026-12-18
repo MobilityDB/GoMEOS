@@ -425,6 +425,12 @@ func (x *TBigInt) AEqual(other any) (int, bool, error) {
 	case int64:
 		r, err := x.op_always_eq_tbigint_bigint(v)
 		return r, err == nil, err
+	case int:
+		if int(int64(v)) != v {
+			return 0, false, fmt.Errorf("AEqual of TBigInt: %d is out of the range of int64", v)
+		}
+		r, err := x.op_always_eq_tbigint_bigint(int64(v))
+		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("AEqual of TBigInt takes no %T", other)
 }
@@ -446,6 +452,12 @@ func (x *TBigInt) AGreaterEqual(other any) (int, bool, error) {
 		return x.op_always_ge_temporal_temporal(v)
 	case int64:
 		r, err := x.op_always_ge_tbigint_bigint(v)
+		return r, err == nil, err
+	case int:
+		if int(int64(v)) != v {
+			return 0, false, fmt.Errorf("AGreaterEqual of TBigInt: %d is out of the range of int64", v)
+		}
+		r, err := x.op_always_ge_tbigint_bigint(int64(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("AGreaterEqual of TBigInt takes no %T", other)
@@ -469,6 +481,12 @@ func (x *TBigInt) AGreaterThan(other any) (int, bool, error) {
 	case int64:
 		r, err := x.op_always_gt_tbigint_bigint(v)
 		return r, err == nil, err
+	case int:
+		if int(int64(v)) != v {
+			return 0, false, fmt.Errorf("AGreaterThan of TBigInt: %d is out of the range of int64", v)
+		}
+		r, err := x.op_always_gt_tbigint_bigint(int64(v))
+		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("AGreaterThan of TBigInt takes no %T", other)
 }
@@ -490,6 +508,12 @@ func (x *TBigInt) ALessEqual(other any) (int, bool, error) {
 		return x.op_always_le_temporal_temporal(v)
 	case int64:
 		r, err := x.op_always_le_tbigint_bigint(v)
+		return r, err == nil, err
+	case int:
+		if int(int64(v)) != v {
+			return 0, false, fmt.Errorf("ALessEqual of TBigInt: %d is out of the range of int64", v)
+		}
+		r, err := x.op_always_le_tbigint_bigint(int64(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("ALessEqual of TBigInt takes no %T", other)
@@ -513,6 +537,12 @@ func (x *TBigInt) ALessThan(other any) (int, bool, error) {
 	case int64:
 		r, err := x.op_always_lt_tbigint_bigint(v)
 		return r, err == nil, err
+	case int:
+		if int(int64(v)) != v {
+			return 0, false, fmt.Errorf("ALessThan of TBigInt: %d is out of the range of int64", v)
+		}
+		r, err := x.op_always_lt_tbigint_bigint(int64(v))
+		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("ALessThan of TBigInt takes no %T", other)
 }
@@ -535,6 +565,12 @@ func (x *TBigInt) ANotEqual(other any) (int, bool, error) {
 	case int64:
 		r, err := x.op_always_ne_tbigint_bigint(v)
 		return r, err == nil, err
+	case int:
+		if int(int64(v)) != v {
+			return 0, false, fmt.Errorf("ANotEqual of TBigInt: %d is out of the range of int64", v)
+		}
+		r, err := x.op_always_ne_tbigint_bigint(int64(v))
+		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("ANotEqual of TBigInt takes no %T", other)
 }
@@ -546,6 +582,12 @@ func (x *TBigInt) AlwaysEqual(other any) (int, bool, error) {
 		return x.op_always_eq_temporal_temporal(v)
 	case int64:
 		r, err := x.op_always_eq_tbigint_bigint(v)
+		return r, err == nil, err
+	case int:
+		if int(int64(v)) != v {
+			return 0, false, fmt.Errorf("AlwaysEqual of TBigInt: %d is out of the range of int64", v)
+		}
+		r, err := x.op_always_eq_tbigint_bigint(int64(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("AlwaysEqual of TBigInt takes no %T", other)
@@ -559,6 +601,12 @@ func (x *TBigInt) AlwaysGreaterEqual(other any) (int, bool, error) {
 	case int64:
 		r, err := x.op_always_ge_tbigint_bigint(v)
 		return r, err == nil, err
+	case int:
+		if int(int64(v)) != v {
+			return 0, false, fmt.Errorf("AlwaysGreaterEqual of TBigInt: %d is out of the range of int64", v)
+		}
+		r, err := x.op_always_ge_tbigint_bigint(int64(v))
+		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("AlwaysGreaterEqual of TBigInt takes no %T", other)
 }
@@ -570,6 +618,12 @@ func (x *TBigInt) AlwaysGreaterThan(other any) (int, bool, error) {
 		return x.op_always_gt_temporal_temporal(v)
 	case int64:
 		r, err := x.op_always_gt_tbigint_bigint(v)
+		return r, err == nil, err
+	case int:
+		if int(int64(v)) != v {
+			return 0, false, fmt.Errorf("AlwaysGreaterThan of TBigInt: %d is out of the range of int64", v)
+		}
+		r, err := x.op_always_gt_tbigint_bigint(int64(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("AlwaysGreaterThan of TBigInt takes no %T", other)
@@ -583,6 +637,12 @@ func (x *TBigInt) AlwaysLessEqual(other any) (int, bool, error) {
 	case int64:
 		r, err := x.op_always_le_tbigint_bigint(v)
 		return r, err == nil, err
+	case int:
+		if int(int64(v)) != v {
+			return 0, false, fmt.Errorf("AlwaysLessEqual of TBigInt: %d is out of the range of int64", v)
+		}
+		r, err := x.op_always_le_tbigint_bigint(int64(v))
+		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("AlwaysLessEqual of TBigInt takes no %T", other)
 }
@@ -595,6 +655,12 @@ func (x *TBigInt) AlwaysLessThan(other any) (int, bool, error) {
 	case int64:
 		r, err := x.op_always_lt_tbigint_bigint(v)
 		return r, err == nil, err
+	case int:
+		if int(int64(v)) != v {
+			return 0, false, fmt.Errorf("AlwaysLessThan of TBigInt: %d is out of the range of int64", v)
+		}
+		r, err := x.op_always_lt_tbigint_bigint(int64(v))
+		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("AlwaysLessThan of TBigInt takes no %T", other)
 }
@@ -606,6 +672,12 @@ func (x *TBigInt) AlwaysNotEqual(other any) (int, bool, error) {
 		return x.op_always_ne_temporal_temporal(v)
 	case int64:
 		r, err := x.op_always_ne_tbigint_bigint(v)
+		return r, err == nil, err
+	case int:
+		if int(int64(v)) != v {
+			return 0, false, fmt.Errorf("AlwaysNotEqual of TBigInt: %d is out of the range of int64", v)
+		}
+		r, err := x.op_always_ne_tbigint_bigint(int64(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("AlwaysNotEqual of TBigInt takes no %T", other)
@@ -629,6 +701,12 @@ func (x *TBigInt) EEqual(other any) (int, bool, error) {
 	case int64:
 		r, err := x.op_ever_eq_tbigint_bigint(v)
 		return r, err == nil, err
+	case int:
+		if int(int64(v)) != v {
+			return 0, false, fmt.Errorf("EEqual of TBigInt: %d is out of the range of int64", v)
+		}
+		r, err := x.op_ever_eq_tbigint_bigint(int64(v))
+		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("EEqual of TBigInt takes no %T", other)
 }
@@ -650,6 +728,12 @@ func (x *TBigInt) EGreaterEqual(other any) (int, bool, error) {
 		return x.op_ever_ge_temporal_temporal(v)
 	case int64:
 		r, err := x.op_ever_ge_tbigint_bigint(v)
+		return r, err == nil, err
+	case int:
+		if int(int64(v)) != v {
+			return 0, false, fmt.Errorf("EGreaterEqual of TBigInt: %d is out of the range of int64", v)
+		}
+		r, err := x.op_ever_ge_tbigint_bigint(int64(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("EGreaterEqual of TBigInt takes no %T", other)
@@ -673,6 +757,12 @@ func (x *TBigInt) EGreaterThan(other any) (int, bool, error) {
 	case int64:
 		r, err := x.op_ever_gt_tbigint_bigint(v)
 		return r, err == nil, err
+	case int:
+		if int(int64(v)) != v {
+			return 0, false, fmt.Errorf("EGreaterThan of TBigInt: %d is out of the range of int64", v)
+		}
+		r, err := x.op_ever_gt_tbigint_bigint(int64(v))
+		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("EGreaterThan of TBigInt takes no %T", other)
 }
@@ -694,6 +784,12 @@ func (x *TBigInt) ELessEqual(other any) (int, bool, error) {
 		return x.op_ever_le_temporal_temporal(v)
 	case int64:
 		r, err := x.op_ever_le_tbigint_bigint(v)
+		return r, err == nil, err
+	case int:
+		if int(int64(v)) != v {
+			return 0, false, fmt.Errorf("ELessEqual of TBigInt: %d is out of the range of int64", v)
+		}
+		r, err := x.op_ever_le_tbigint_bigint(int64(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("ELessEqual of TBigInt takes no %T", other)
@@ -717,6 +813,12 @@ func (x *TBigInt) ELessThan(other any) (int, bool, error) {
 	case int64:
 		r, err := x.op_ever_lt_tbigint_bigint(v)
 		return r, err == nil, err
+	case int:
+		if int(int64(v)) != v {
+			return 0, false, fmt.Errorf("ELessThan of TBigInt: %d is out of the range of int64", v)
+		}
+		r, err := x.op_ever_lt_tbigint_bigint(int64(v))
+		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("ELessThan of TBigInt takes no %T", other)
 }
@@ -739,6 +841,12 @@ func (x *TBigInt) ENotEqual(other any) (int, bool, error) {
 	case int64:
 		r, err := x.op_ever_ne_tbigint_bigint(v)
 		return r, err == nil, err
+	case int:
+		if int(int64(v)) != v {
+			return 0, false, fmt.Errorf("ENotEqual of TBigInt: %d is out of the range of int64", v)
+		}
+		r, err := x.op_ever_ne_tbigint_bigint(int64(v))
+		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("ENotEqual of TBigInt takes no %T", other)
 }
@@ -750,6 +858,12 @@ func (x *TBigInt) EverEqual(other any) (int, bool, error) {
 		return x.op_ever_eq_temporal_temporal(v)
 	case int64:
 		r, err := x.op_ever_eq_tbigint_bigint(v)
+		return r, err == nil, err
+	case int:
+		if int(int64(v)) != v {
+			return 0, false, fmt.Errorf("EverEqual of TBigInt: %d is out of the range of int64", v)
+		}
+		r, err := x.op_ever_eq_tbigint_bigint(int64(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("EverEqual of TBigInt takes no %T", other)
@@ -763,6 +877,12 @@ func (x *TBigInt) EverGreaterEqual(other any) (int, bool, error) {
 	case int64:
 		r, err := x.op_ever_ge_tbigint_bigint(v)
 		return r, err == nil, err
+	case int:
+		if int(int64(v)) != v {
+			return 0, false, fmt.Errorf("EverGreaterEqual of TBigInt: %d is out of the range of int64", v)
+		}
+		r, err := x.op_ever_ge_tbigint_bigint(int64(v))
+		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("EverGreaterEqual of TBigInt takes no %T", other)
 }
@@ -774,6 +894,12 @@ func (x *TBigInt) EverGreaterThan(other any) (int, bool, error) {
 		return x.op_ever_gt_temporal_temporal(v)
 	case int64:
 		r, err := x.op_ever_gt_tbigint_bigint(v)
+		return r, err == nil, err
+	case int:
+		if int(int64(v)) != v {
+			return 0, false, fmt.Errorf("EverGreaterThan of TBigInt: %d is out of the range of int64", v)
+		}
+		r, err := x.op_ever_gt_tbigint_bigint(int64(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("EverGreaterThan of TBigInt takes no %T", other)
@@ -787,6 +913,12 @@ func (x *TBigInt) EverLessEqual(other any) (int, bool, error) {
 	case int64:
 		r, err := x.op_ever_le_tbigint_bigint(v)
 		return r, err == nil, err
+	case int:
+		if int(int64(v)) != v {
+			return 0, false, fmt.Errorf("EverLessEqual of TBigInt: %d is out of the range of int64", v)
+		}
+		r, err := x.op_ever_le_tbigint_bigint(int64(v))
+		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("EverLessEqual of TBigInt takes no %T", other)
 }
@@ -799,6 +931,12 @@ func (x *TBigInt) EverLessThan(other any) (int, bool, error) {
 	case int64:
 		r, err := x.op_ever_lt_tbigint_bigint(v)
 		return r, err == nil, err
+	case int:
+		if int(int64(v)) != v {
+			return 0, false, fmt.Errorf("EverLessThan of TBigInt: %d is out of the range of int64", v)
+		}
+		r, err := x.op_ever_lt_tbigint_bigint(int64(v))
+		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("EverLessThan of TBigInt takes no %T", other)
 }
@@ -810,6 +948,12 @@ func (x *TBigInt) EverNotEqual(other any) (int, bool, error) {
 		return x.op_ever_ne_temporal_temporal(v)
 	case int64:
 		r, err := x.op_ever_ne_tbigint_bigint(v)
+		return r, err == nil, err
+	case int:
+		if int(int64(v)) != v {
+			return 0, false, fmt.Errorf("EverNotEqual of TBigInt: %d is out of the range of int64", v)
+		}
+		r, err := x.op_ever_ne_tbigint_bigint(int64(v))
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("EverNotEqual of TBigInt takes no %T", other)
@@ -877,6 +1021,12 @@ func (x *TBigInt) Nad(other any) (int64, bool, error) {
 	case int64:
 		r, err := x.op_nad_tbigint_bigint(v)
 		return r, err == nil, err
+	case int:
+		if int(int64(v)) != v {
+			return 0, false, fmt.Errorf("Nad of TBigInt: %d is out of the range of int64", v)
+		}
+		r, err := x.op_nad_tbigint_bigint(int64(v))
+		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("Nad of TBigInt takes no %T", other)
 }
@@ -898,6 +1048,11 @@ func (x *TBigInt) TAdd(other any) (*Temporal, error) {
 		return x.op_add_tnumber_tnumber(v)
 	case int64:
 		return x.op_add_tbigint_bigint(v)
+	case int:
+		if int(int64(v)) != v {
+			return nil, fmt.Errorf("TAdd of TBigInt: %d is out of the range of int64", v)
+		}
+		return x.op_add_tbigint_bigint(int64(v))
 	}
 	return nil, fmt.Errorf("TAdd of TBigInt takes no %T", other)
 }
@@ -919,6 +1074,11 @@ func (x *TBigInt) TDiv(other any) (*Temporal, error) {
 		return x.op_div_tnumber_tnumber(v)
 	case int64:
 		return x.op_div_tbigint_bigint(v)
+	case int:
+		if int(int64(v)) != v {
+			return nil, fmt.Errorf("TDiv of TBigInt: %d is out of the range of int64", v)
+		}
+		return x.op_div_tbigint_bigint(int64(v))
 	}
 	return nil, fmt.Errorf("TDiv of TBigInt takes no %T", other)
 }
@@ -940,6 +1100,11 @@ func (x *TBigInt) TEqual(other any) (*Temporal, error) {
 		return x.op_teq_temporal_temporal(v)
 	case int64:
 		return x.op_teq_tbigint_bigint(v)
+	case int:
+		if int(int64(v)) != v {
+			return nil, fmt.Errorf("TEqual of TBigInt: %d is out of the range of int64", v)
+		}
+		return x.op_teq_tbigint_bigint(int64(v))
 	}
 	return nil, fmt.Errorf("TEqual of TBigInt takes no %T", other)
 }
@@ -961,6 +1126,11 @@ func (x *TBigInt) TGreaterEqual(other any) (*Temporal, error) {
 		return x.op_tge_temporal_temporal(v)
 	case int64:
 		return x.op_tge_tbigint_bigint(v)
+	case int:
+		if int(int64(v)) != v {
+			return nil, fmt.Errorf("TGreaterEqual of TBigInt: %d is out of the range of int64", v)
+		}
+		return x.op_tge_tbigint_bigint(int64(v))
 	}
 	return nil, fmt.Errorf("TGreaterEqual of TBigInt takes no %T", other)
 }
@@ -982,6 +1152,11 @@ func (x *TBigInt) TGreaterThan(other any) (*Temporal, error) {
 		return x.op_tgt_temporal_temporal(v)
 	case int64:
 		return x.op_tgt_tbigint_bigint(v)
+	case int:
+		if int(int64(v)) != v {
+			return nil, fmt.Errorf("TGreaterThan of TBigInt: %d is out of the range of int64", v)
+		}
+		return x.op_tgt_tbigint_bigint(int64(v))
 	}
 	return nil, fmt.Errorf("TGreaterThan of TBigInt takes no %T", other)
 }
@@ -1003,6 +1178,11 @@ func (x *TBigInt) TLessEqual(other any) (*Temporal, error) {
 		return x.op_tle_temporal_temporal(v)
 	case int64:
 		return x.op_tle_tbigint_bigint(v)
+	case int:
+		if int(int64(v)) != v {
+			return nil, fmt.Errorf("TLessEqual of TBigInt: %d is out of the range of int64", v)
+		}
+		return x.op_tle_tbigint_bigint(int64(v))
 	}
 	return nil, fmt.Errorf("TLessEqual of TBigInt takes no %T", other)
 }
@@ -1024,6 +1204,11 @@ func (x *TBigInt) TLessThan(other any) (*Temporal, error) {
 		return x.op_tlt_temporal_temporal(v)
 	case int64:
 		return x.op_tlt_tbigint_bigint(v)
+	case int:
+		if int(int64(v)) != v {
+			return nil, fmt.Errorf("TLessThan of TBigInt: %d is out of the range of int64", v)
+		}
+		return x.op_tlt_tbigint_bigint(int64(v))
 	}
 	return nil, fmt.Errorf("TLessThan of TBigInt takes no %T", other)
 }
@@ -1045,6 +1230,11 @@ func (x *TBigInt) TMul(other any) (*Temporal, error) {
 		return x.op_mul_tnumber_tnumber(v)
 	case int64:
 		return x.op_mul_tbigint_bigint(v)
+	case int:
+		if int(int64(v)) != v {
+			return nil, fmt.Errorf("TMul of TBigInt: %d is out of the range of int64", v)
+		}
+		return x.op_mul_tbigint_bigint(int64(v))
 	}
 	return nil, fmt.Errorf("TMul of TBigInt takes no %T", other)
 }
@@ -1066,6 +1256,11 @@ func (x *TBigInt) TNotEqual(other any) (*Temporal, error) {
 		return x.op_tne_temporal_temporal(v)
 	case int64:
 		return x.op_tne_tbigint_bigint(v)
+	case int:
+		if int(int64(v)) != v {
+			return nil, fmt.Errorf("TNotEqual of TBigInt: %d is out of the range of int64", v)
+		}
+		return x.op_tne_tbigint_bigint(int64(v))
 	}
 	return nil, fmt.Errorf("TNotEqual of TBigInt takes no %T", other)
 }
@@ -1087,6 +1282,11 @@ func (x *TBigInt) TSub(other any) (*Temporal, error) {
 		return x.op_sub_tnumber_tnumber(v)
 	case int64:
 		return x.op_sub_tbigint_bigint(v)
+	case int:
+		if int(int64(v)) != v {
+			return nil, fmt.Errorf("TSub of TBigInt: %d is out of the range of int64", v)
+		}
+		return x.op_sub_tbigint_bigint(int64(v))
 	}
 	return nil, fmt.Errorf("TSub of TBigInt takes no %T", other)
 }
@@ -1098,6 +1298,11 @@ func (x *TBigInt) TemporalEqual(other any) (*Temporal, error) {
 		return x.op_teq_temporal_temporal(v)
 	case int64:
 		return x.op_teq_tbigint_bigint(v)
+	case int:
+		if int(int64(v)) != v {
+			return nil, fmt.Errorf("TemporalEqual of TBigInt: %d is out of the range of int64", v)
+		}
+		return x.op_teq_tbigint_bigint(int64(v))
 	}
 	return nil, fmt.Errorf("TemporalEqual of TBigInt takes no %T", other)
 }
@@ -1109,6 +1314,11 @@ func (x *TBigInt) TemporalGreaterEqual(other any) (*Temporal, error) {
 		return x.op_tge_temporal_temporal(v)
 	case int64:
 		return x.op_tge_tbigint_bigint(v)
+	case int:
+		if int(int64(v)) != v {
+			return nil, fmt.Errorf("TemporalGreaterEqual of TBigInt: %d is out of the range of int64", v)
+		}
+		return x.op_tge_tbigint_bigint(int64(v))
 	}
 	return nil, fmt.Errorf("TemporalGreaterEqual of TBigInt takes no %T", other)
 }
@@ -1120,6 +1330,11 @@ func (x *TBigInt) TemporalGreaterThan(other any) (*Temporal, error) {
 		return x.op_tgt_temporal_temporal(v)
 	case int64:
 		return x.op_tgt_tbigint_bigint(v)
+	case int:
+		if int(int64(v)) != v {
+			return nil, fmt.Errorf("TemporalGreaterThan of TBigInt: %d is out of the range of int64", v)
+		}
+		return x.op_tgt_tbigint_bigint(int64(v))
 	}
 	return nil, fmt.Errorf("TemporalGreaterThan of TBigInt takes no %T", other)
 }
@@ -1131,6 +1346,11 @@ func (x *TBigInt) TemporalLessEqual(other any) (*Temporal, error) {
 		return x.op_tle_temporal_temporal(v)
 	case int64:
 		return x.op_tle_tbigint_bigint(v)
+	case int:
+		if int(int64(v)) != v {
+			return nil, fmt.Errorf("TemporalLessEqual of TBigInt: %d is out of the range of int64", v)
+		}
+		return x.op_tle_tbigint_bigint(int64(v))
 	}
 	return nil, fmt.Errorf("TemporalLessEqual of TBigInt takes no %T", other)
 }
@@ -1142,6 +1362,11 @@ func (x *TBigInt) TemporalLessThan(other any) (*Temporal, error) {
 		return x.op_tlt_temporal_temporal(v)
 	case int64:
 		return x.op_tlt_tbigint_bigint(v)
+	case int:
+		if int(int64(v)) != v {
+			return nil, fmt.Errorf("TemporalLessThan of TBigInt: %d is out of the range of int64", v)
+		}
+		return x.op_tlt_tbigint_bigint(int64(v))
 	}
 	return nil, fmt.Errorf("TemporalLessThan of TBigInt takes no %T", other)
 }
@@ -1153,6 +1378,11 @@ func (x *TBigInt) TemporalNotEqual(other any) (*Temporal, error) {
 		return x.op_tne_temporal_temporal(v)
 	case int64:
 		return x.op_tne_tbigint_bigint(v)
+	case int:
+		if int(int64(v)) != v {
+			return nil, fmt.Errorf("TemporalNotEqual of TBigInt: %d is out of the range of int64", v)
+		}
+		return x.op_tne_tbigint_bigint(int64(v))
 	}
 	return nil, fmt.Errorf("TemporalNotEqual of TBigInt takes no %T", other)
 }

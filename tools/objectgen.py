@@ -1153,6 +1153,7 @@ class Generator:
                     f"of no common class")
                 continue
             cases = dict(base[1]) if base else {}
+            numbers = set()
             own_types = [em.decl[0].split(" ", 1)[1] for _, em in built]
             if len(set(own_types)) != len(own_types):
                 self.deferred[cls].append(f"{oo}: two overloads take the same Go type")
@@ -1164,6 +1165,10 @@ class Generator:
                     out.append(code.replace(f"// {em.name} is MEOS", f"// {helper} is MEOS", 1)
                                    .replace(f") {em.name}(", f") {helper}(", 1))
                 cases[gotype] = (helper, em.result)
+                if any(codegen._go_param_name(p["name"]) == em.args[0]
+                       and p.get("canonical") in ("int32_t", "int64_t")
+                       for p in self.m.functions[em.function]["params"]):
+                    numbers.add(gotype)
             rets = ([r.strip() for r in result.strip("()").split(",")][:-1]
                     if result.startswith("(") else [])
             fail = ", ".join([zero(r) for r in rets] + [
@@ -1172,18 +1177,34 @@ class Generator:
                      f"whose second operand has the type of other.",
                      f"func ({self.receiver(cls)}) {name}(other any) {result} {{",
                      "\tswitch v := other.(type) {"]
+            # arm is the body of a case of the switch, its result read back as
+            # #common_result states it; the int case below shares it. MEOS.js and
+            # PyMEOS take one number type, so no binding has a sibling of the int case.
+            def arm(helper, answered, arg):
+                if answered == result:
+                    return f"\t\treturn x.{helper}({arg})"
+                if result.endswith(", bool, error)"):
+                    return (f"\t\tr, err := x.{helper}({arg})\n"
+                            f"\t\treturn r, err == nil, err")
+                common = result[2:].split(",", 1)[0]
+                return (f"\t\tr, err := x.{helper}({arg})\n"
+                        f"\t\tif err != nil || r == nil {{\n\t\t\treturn nil, err\n\t\t}}\n"
+                        f"\t\treturn Cast[{common}](r), nil")
             for gotype in sorted(cases):
                 helper, answered = cases[gotype]
-                if answered == result:
-                    lines.append(f"\tcase {gotype}:\n\t\treturn x.{helper}(v)")
-                elif result.endswith(", bool, error)"):
-                    lines.append(f"\tcase {gotype}:\n\t\tr, err := x.{helper}(v)\n"
-                                 f"\t\treturn r, err == nil, err")
-                else:
-                    common = result[2:].split(",", 1)[0]
-                    lines.append(f"\tcase {gotype}:\n\t\tr, err := x.{helper}(v)\n"
-                                 f"\t\tif err != nil || r == nil {{\n\t\t\treturn nil, err\n\t\t}}\n"
-                                 f"\t\treturn Cast[{common}](r), nil")
+                lines.append(f"\tcase {gotype}:\n" + arm(helper, answered, "v"))
+            # A Go integer constant is an int, so an operator whose one integer operand
+            # is a number, of canonical C type int32_t or int64_t, also takes an int,
+            # converted to that width and refused when it does not fit, as a float
+            # constant reaches a float64. A TimestampTz or a DateADT is no number.
+            sized = [t for t in cases if t in numbers]
+            if len(sized) == 1 and "int" not in cases:
+                helper, answered = cases[sized[0]]
+                range_fail = ", ".join([zero(r) for r in rets] + [
+                    f'fmt.Errorf("{name} of {cls}: %d is out of the range of {sized[0]}", v)'])
+                lines.append(f"\tcase int:\n\t\tif int({sized[0]}(v)) != v {{\n"
+                             f"\t\t\treturn {range_fail}\n\t\t}}\n"
+                             + arm(helper, answered, f"{sized[0]}(v)"))
             lines += ["\t}", f"\treturn {fail}", "}\n"]
             out.append("\n".join(lines))
             cases_of_cls[name] = (result, cases)
