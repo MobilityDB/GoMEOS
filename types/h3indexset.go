@@ -113,8 +113,8 @@ func (x *H3IndexSet) CoverCells(resolution int32) (*Set, error) {
 }
 
 // H3IndexSetFromEWKB is the portable fromEWKB of MEOS set_from_wkb.
-func H3IndexSetFromEWKB(wkb []byte) (*H3IndexSet, error) {
-	r, err := SetFromBinary(wkb)
+func H3IndexSetFromEWKB(wkb unsafe.Pointer, size uint) (*H3IndexSet, error) {
+	r, err := SetFromBinary(wkb, size)
 	if err != nil || r == nil {
 		return nil, err
 	}
@@ -145,8 +145,8 @@ func H3IndexSetFromHexWKB(hexwkb string) (*H3IndexSet, error) {
 }
 
 // H3IndexSetFromBinary is the portable fromBinary of MEOS set_from_wkb.
-func H3IndexSetFromBinary(wkb []byte) (*H3IndexSet, error) {
-	r, err := SetFromBinary(wkb)
+func H3IndexSetFromBinary(wkb unsafe.Pointer, size uint) (*H3IndexSet, error) {
+	r, err := SetFromBinary(wkb, size)
 	if err != nil || r == nil {
 		return nil, err
 	}

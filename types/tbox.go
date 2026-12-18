@@ -40,14 +40,14 @@ func (x *TBox) AsHexWKB(variant uint8) (string, error) {
 }
 
 // AsBinary is MEOS tbox_as_wkb.
-func (x *TBox) AsBinary(variant uint8) ([]byte, error) {
+func (x *TBox) AsBinary(variant uint8) (unsafe.Pointer, error) {
 	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.TBOXAsWKB(functions.TBoxFromPointer(x.Pointer()), variant, unsafe.Pointer(&_size))
 	if _err != nil {
 		return nil, _err
 	}
-	return functions.TakeBytes(_r0, _size), nil
+	return _r0, nil
 }
 
 // TBoxFromHexWKB is MEOS tbox_from_hexwkb.
@@ -60,12 +60,8 @@ func TBoxFromHexWKB(hexwkb string) (*TBox, error) {
 }
 
 // TBoxFromBinary is MEOS tbox_from_wkb.
-func TBoxFromBinary(wkb []byte) (*TBox, error) {
-	var _p_wkb unsafe.Pointer
-	if len(wkb) > 0 {
-		_p_wkb = unsafe.Pointer(&wkb[0])
-	}
-	_r0, _err := functions.TBOXFromWKB(_p_wkb, uint(len(wkb)))
+func TBoxFromBinary(wkb unsafe.Pointer, size uint) (*TBox, error) {
+	_r0, _err := functions.TBOXFromWKB(wkb, size)
 	if _err != nil {
 		return nil, _err
 	}
@@ -567,14 +563,14 @@ func (x *TBox) Ne(box2 *TBox) (bool, error) {
 }
 
 // Sortkey is MEOS tbox_sortkey.
-func (x *TBox) Sortkey() ([]byte, error) {
+func (x *TBox) Sortkey() (unsafe.Pointer, error) {
 	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.TBOXSortkey(functions.TBoxFromPointer(x.Pointer()), unsafe.Pointer(&_size))
 	if _err != nil {
 		return nil, _err
 	}
-	return functions.TakeBytes(_r0, _size), nil
+	return _r0, nil
 }
 
 // TimeTilesBigint is MEOS tbigintbox_time_tiles.
@@ -793,7 +789,7 @@ func TBoxFromFloatTstzspan(d float64, s *Span) (*TBox, error) {
 }
 
 // TBoxFromIntTimestamptz is MEOS int_timestamptz_to_tbox.
-func TBoxFromIntTimestamptz(i int, t int64) (*TBox, error) {
+func TBoxFromIntTimestamptz(i int32, t int64) (*TBox, error) {
 	_r0, _err := functions.IntTimestamptzToTBOX(i, t)
 	if _err != nil {
 		return nil, _err
@@ -811,7 +807,7 @@ func TBoxFromBigintTimestamptz(i int64, t int64) (*TBox, error) {
 }
 
 // TBoxFromIntTstzspan is MEOS int_tstzspan_to_tbox.
-func TBoxFromIntTstzspan(i int, s *Span) (*TBox, error) {
+func TBoxFromIntTstzspan(i int32, s *Span) (*TBox, error) {
 	defer runtime.KeepAlive(s)
 	_r0, _err := functions.IntTstzspanToTBOX(i, functions.SpanFromPointer(s.Pointer()))
 	if _err != nil {
@@ -861,7 +857,7 @@ func TBoxFromFloat(d float64) (*TBox, error) {
 }
 
 // TBoxFromInt is MEOS int_to_tbox.
-func TBoxFromInt(i int) (*TBox, error) {
+func TBoxFromInt(i int32) (*TBox, error) {
 	_r0, _err := functions.IntToTBOX(i)
 	if _err != nil {
 		return nil, _err

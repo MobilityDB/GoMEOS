@@ -695,8 +695,8 @@ func TJsonbFromHexWKB(hexwkb string) (*TJsonb, error) {
 }
 
 // TJsonbFromBinary is the portable fromBinary of MEOS temporal_from_wkb.
-func TJsonbFromBinary(wkb []byte) (*TJsonb, error) {
-	r, err := TemporalFromBinary(wkb)
+func TJsonbFromBinary(wkb unsafe.Pointer, size uint) (*TJsonb, error) {
+	r, err := TemporalFromBinary(wkb, size)
 	if err != nil || r == nil {
 		return nil, err
 	}

@@ -38,14 +38,14 @@ func (x *SpatialSet) AsText(maxdd int) (string, error) {
 }
 
 // AsEWKB is MEOS spatialset_as_ewkb.
-func (x *SpatialSet) AsEWKB(variant uint8) ([]byte, error) {
+func (x *SpatialSet) AsEWKB(variant uint8) (unsafe.Pointer, error) {
 	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.SpatialsetAsEWKB(functions.SetFromPointer(x.Pointer()), variant, unsafe.Pointer(&_size))
 	if _err != nil {
 		return nil, _err
 	}
-	return functions.TakeBytes(_r0, _size), nil
+	return _r0, nil
 }
 
 // AsEWKT is MEOS spatialset_as_ewkt.

@@ -191,8 +191,8 @@ func FloatSetFromHexWKB(hexwkb string) (*FloatSet, error) {
 }
 
 // FloatSetFromBinary is the portable fromBinary of MEOS set_from_wkb.
-func FloatSetFromBinary(wkb []byte) (*FloatSet, error) {
-	r, err := SetFromBinary(wkb)
+func FloatSetFromBinary(wkb unsafe.Pointer, size uint) (*FloatSet, error) {
+	r, err := SetFromBinary(wkb, size)
 	if err != nil || r == nil {
 		return nil, err
 	}

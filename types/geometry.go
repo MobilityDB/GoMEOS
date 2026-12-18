@@ -253,8 +253,8 @@ func GeometryFromCbufferarr(cbarr []*CBuffer) (*Geo, error) {
 }
 
 // GeometryFromEWKB is the portable fromEWKB of MEOS geo_from_ewkb.
-func GeometryFromEWKB(wkb []byte, srid int32) (*Geometry, error) {
-	r, err := GeoFromEWKB(wkb, srid)
+func GeometryFromEWKB(wkb unsafe.Pointer, wkb_size uint, srid int32) (*Geometry, error) {
+	r, err := GeoFromEWKB(wkb, wkb_size, srid)
 	if err != nil || r == nil {
 		return nil, err
 	}
@@ -294,8 +294,8 @@ func GeometryFromText(ewkt string) (*Geometry, error) {
 }
 
 // GeometryFromBinary is the portable fromBinary of MEOS geo_from_ewkb.
-func GeometryFromBinary(wkb []byte, srid int32) (*Geometry, error) {
-	r, err := GeoFromEWKB(wkb, srid)
+func GeometryFromBinary(wkb unsafe.Pointer, wkb_size uint, srid int32) (*Geometry, error) {
+	r, err := GeoFromEWKB(wkb, wkb_size, srid)
 	if err != nil || r == nil {
 		return nil, err
 	}

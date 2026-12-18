@@ -49,7 +49,7 @@ func (x *IntSpanSet) ToFloatspanset() (*SpanSet, error) {
 }
 
 // Lower is MEOS intspanset_lower.
-func (x *IntSpanSet) Lower() (int, error) {
+func (x *IntSpanSet) Lower() (int32, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.IntspansetLower(functions.SpanSetFromPointer(x.Pointer()))
 	if _err != nil {
@@ -59,7 +59,7 @@ func (x *IntSpanSet) Lower() (int, error) {
 }
 
 // Upper is MEOS intspanset_upper.
-func (x *IntSpanSet) Upper() (int, error) {
+func (x *IntSpanSet) Upper() (int32, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.IntspansetUpper(functions.SpanSetFromPointer(x.Pointer()))
 	if _err != nil {
@@ -69,7 +69,7 @@ func (x *IntSpanSet) Upper() (int, error) {
 }
 
 // Width is MEOS intspanset_width.
-func (x *IntSpanSet) Width(boundspan bool) (int, error) {
+func (x *IntSpanSet) Width(boundspan bool) (int32, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.IntspansetWidth(functions.SpanSetFromPointer(x.Pointer()), boundspan)
 	if _err != nil {
@@ -79,7 +79,7 @@ func (x *IntSpanSet) Width(boundspan bool) (int, error) {
 }
 
 // Scale is MEOS intspanset_scale.
-func (x *IntSpanSet) Scale(width int) (*SpanSet, error) {
+func (x *IntSpanSet) Scale(width int32) (*SpanSet, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.IntspansetScale(functions.SpanSetFromPointer(x.Pointer()), width)
 	if _err != nil {
@@ -89,7 +89,7 @@ func (x *IntSpanSet) Scale(width int) (*SpanSet, error) {
 }
 
 // ShiftScale is MEOS intspanset_shift_scale.
-func (x *IntSpanSet) ShiftScale(shift int, width int) (*SpanSet, error) {
+func (x *IntSpanSet) ShiftScale(shift int32, width int32) (*SpanSet, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.IntspansetShiftScale(functions.SpanSetFromPointer(x.Pointer()), shift, width)
 	if _err != nil {
@@ -99,7 +99,7 @@ func (x *IntSpanSet) ShiftScale(shift int, width int) (*SpanSet, error) {
 }
 
 // Shift is MEOS intspanset_shift.
-func (x *IntSpanSet) Shift(shift int) (*SpanSet, error) {
+func (x *IntSpanSet) Shift(shift int32) (*SpanSet, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.IntspansetShift(functions.SpanSetFromPointer(x.Pointer()), shift)
 	if _err != nil {
@@ -109,7 +109,7 @@ func (x *IntSpanSet) Shift(shift int) (*SpanSet, error) {
 }
 
 // Bins is MEOS intspanset_bins.
-func (x *IntSpanSet) Bins(vsize int, vorigin int, border_inc bool) ([]*Span, error) {
+func (x *IntSpanSet) Bins(vsize int32, vorigin int32, border_inc bool) ([]*Span, error) {
 	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.IntspansetBins(functions.SpanSetFromPointer(x.Pointer()), vsize, vorigin, border_inc, unsafe.Pointer(&_count))
@@ -125,7 +125,7 @@ func (x *IntSpanSet) Bins(vsize int, vorigin int, border_inc bool) ([]*Span, err
 }
 
 // IntSpanSetFromInt is MEOS int_to_spanset.
-func IntSpanSetFromInt(i int) (*SpanSet, error) {
+func IntSpanSetFromInt(i int32) (*SpanSet, error) {
 	_r0, _err := functions.IntToSpanset(i)
 	if _err != nil {
 		return nil, _err
@@ -143,8 +143,8 @@ func IntSpanSetFromHexWKB(hexwkb string) (*IntSpanSet, error) {
 }
 
 // IntSpanSetFromBinary is the portable fromBinary of MEOS spanset_from_wkb.
-func IntSpanSetFromBinary(wkb []byte) (*IntSpanSet, error) {
-	r, err := SpanSetFromBinary(wkb)
+func IntSpanSetFromBinary(wkb unsafe.Pointer, size uint) (*IntSpanSet, error) {
+	r, err := SpanSetFromBinary(wkb, size)
 	if err != nil || r == nil {
 		return nil, err
 	}
@@ -152,7 +152,7 @@ func IntSpanSetFromBinary(wkb []byte) (*IntSpanSet, error) {
 }
 
 // IntSpanSetOverleft is MEOS overleft_int_spanset.
-func IntSpanSetOverleft(i int, ss *SpanSet) (bool, error) {
+func IntSpanSetOverleft(i int32, ss *SpanSet) (bool, error) {
 	defer runtime.KeepAlive(ss)
 	_r0, _err := functions.OverleftIntSpanset(i, functions.SpanSetFromPointer(ss.Pointer()))
 	if _err != nil {
@@ -162,7 +162,7 @@ func IntSpanSetOverleft(i int, ss *SpanSet) (bool, error) {
 }
 
 // IntSpanSetOverright is MEOS overright_int_spanset.
-func IntSpanSetOverright(i int, ss *SpanSet) (bool, error) {
+func IntSpanSetOverright(i int32, ss *SpanSet) (bool, error) {
 	defer runtime.KeepAlive(ss)
 	_r0, _err := functions.OverrightIntSpanset(i, functions.SpanSetFromPointer(ss.Pointer()))
 	if _err != nil {
@@ -172,7 +172,7 @@ func IntSpanSetOverright(i int, ss *SpanSet) (bool, error) {
 }
 
 // IntSpanSetMinus is MEOS minus_int_spanset.
-func IntSpanSetMinus(i int, ss *SpanSet) (*SpanSet, error) {
+func IntSpanSetMinus(i int32, ss *SpanSet) (*SpanSet, error) {
 	defer runtime.KeepAlive(ss)
 	_r0, _err := functions.MinusIntSpanset(i, functions.SpanSetFromPointer(ss.Pointer()))
 	if _err != nil {
@@ -182,7 +182,7 @@ func IntSpanSetMinus(i int, ss *SpanSet) (*SpanSet, error) {
 }
 
 // op_adjacent_spanset_int is MEOS adjacent_spanset_int.
-func (x *IntSpanSet) op_adjacent_spanset_int(i int) (bool, error) {
+func (x *IntSpanSet) op_adjacent_spanset_int(i int32) (bool, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.AdjacentSpansetInt(functions.SpanSetFromPointer(x.Pointer()), i)
 	if _err != nil {
@@ -198,14 +198,14 @@ func (x *IntSpanSet) Adjacent(other any) (bool, error) {
 		return x.op_adjacent_spanset_span(v)
 	case *SpanSet:
 		return x.op_adjacent_spanset_spanset(v)
-	case int:
+	case int32:
 		return x.op_adjacent_spanset_int(v)
 	}
 	return false, fmt.Errorf("Adjacent of IntSpanSet takes no %T", other)
 }
 
 // op_contains_spanset_int is MEOS contains_spanset_int.
-func (x *IntSpanSet) op_contains_spanset_int(i int) (bool, error) {
+func (x *IntSpanSet) op_contains_spanset_int(i int32) (bool, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.ContainsSpansetInt(functions.SpanSetFromPointer(x.Pointer()), i)
 	if _err != nil {
@@ -221,14 +221,14 @@ func (x *IntSpanSet) Contains(other any) (bool, error) {
 		return x.op_contains_spanset_span(v)
 	case *SpanSet:
 		return x.op_contains_spanset_spanset(v)
-	case int:
+	case int32:
 		return x.op_contains_spanset_int(v)
 	}
 	return false, fmt.Errorf("Contains of IntSpanSet takes no %T", other)
 }
 
 // op_distance_intspanset_intspan is MEOS distance_intspanset_intspan.
-func (x *IntSpanSet) op_distance_intspanset_intspan(s *Span) (int, error) {
+func (x *IntSpanSet) op_distance_intspanset_intspan(s *Span) (int32, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(s)
 	_r0, _err := functions.DistanceIntspansetIntspan(functions.SpanSetFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
@@ -239,7 +239,7 @@ func (x *IntSpanSet) op_distance_intspanset_intspan(s *Span) (int, error) {
 }
 
 // op_distance_intspanset_intspanset is MEOS distance_intspanset_intspanset.
-func (x *IntSpanSet) op_distance_intspanset_intspanset(ss2 *SpanSet) (int, error) {
+func (x *IntSpanSet) op_distance_intspanset_intspanset(ss2 *SpanSet) (int32, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(ss2)
 	_r0, _err := functions.DistanceIntspansetIntspanset(functions.SpanSetFromPointer(x.Pointer()), functions.SpanSetFromPointer(ss2.Pointer()))
@@ -250,7 +250,7 @@ func (x *IntSpanSet) op_distance_intspanset_intspanset(ss2 *SpanSet) (int, error
 }
 
 // op_distance_spanset_int is MEOS distance_spanset_int.
-func (x *IntSpanSet) op_distance_spanset_int(i int) (int, error) {
+func (x *IntSpanSet) op_distance_spanset_int(i int32) (int32, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.DistanceSpansetInt(functions.SpanSetFromPointer(x.Pointer()), i)
 	if _err != nil {
@@ -260,20 +260,20 @@ func (x *IntSpanSet) op_distance_spanset_int(i int) (int, error) {
 }
 
 // Distance is the operator distance of IntSpanSet: it calls the MEOS function whose second operand has the type of other.
-func (x *IntSpanSet) Distance(other any) (int, error) {
+func (x *IntSpanSet) Distance(other any) (int32, error) {
 	switch v := other.(type) {
 	case *Span:
 		return x.op_distance_intspanset_intspan(v)
 	case *SpanSet:
 		return x.op_distance_intspanset_intspanset(v)
-	case int:
+	case int32:
 		return x.op_distance_spanset_int(v)
 	}
 	return 0, fmt.Errorf("Distance of IntSpanSet takes no %T", other)
 }
 
 // op_intersection_spanset_int is MEOS intersection_spanset_int.
-func (x *IntSpanSet) op_intersection_spanset_int(i int) (*SpanSet, error) {
+func (x *IntSpanSet) op_intersection_spanset_int(i int32) (*SpanSet, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.IntersectionSpansetInt(functions.SpanSetFromPointer(x.Pointer()), i)
 	if _err != nil {
@@ -291,14 +291,14 @@ func (x *IntSpanSet) Intersection(other any) (*SpanSet, error) {
 		return x.op_intersection_spanset_span(v)
 	case *SpanSet:
 		return x.op_intersection_spanset_spanset(v)
-	case int:
+	case int32:
 		return x.op_intersection_spanset_int(v)
 	}
 	return nil, fmt.Errorf("Intersection of IntSpanSet takes no %T", other)
 }
 
 // op_left_spanset_int is MEOS left_spanset_int.
-func (x *IntSpanSet) op_left_spanset_int(i int) (bool, error) {
+func (x *IntSpanSet) op_left_spanset_int(i int32) (bool, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.LeftSpansetInt(functions.SpanSetFromPointer(x.Pointer()), i)
 	if _err != nil {
@@ -314,14 +314,14 @@ func (x *IntSpanSet) Left(other any) (bool, error) {
 		return x.op_left_spanset_span(v)
 	case *SpanSet:
 		return x.op_left_spanset_spanset(v)
-	case int:
+	case int32:
 		return x.op_left_spanset_int(v)
 	}
 	return false, fmt.Errorf("Left of IntSpanSet takes no %T", other)
 }
 
 // op_minus_spanset_int is MEOS minus_spanset_int.
-func (x *IntSpanSet) op_minus_spanset_int(i int) (*SpanSet, error) {
+func (x *IntSpanSet) op_minus_spanset_int(i int32) (*SpanSet, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.MinusSpansetInt(functions.SpanSetFromPointer(x.Pointer()), i)
 	if _err != nil {
@@ -339,14 +339,14 @@ func (x *IntSpanSet) Minus(other any) (*SpanSet, error) {
 		return x.op_minus_spanset_span(v)
 	case *SpanSet:
 		return x.op_minus_spanset_spanset(v)
-	case int:
+	case int32:
 		return x.op_minus_spanset_int(v)
 	}
 	return nil, fmt.Errorf("Minus of IntSpanSet takes no %T", other)
 }
 
 // op_overleft_spanset_int is MEOS overleft_spanset_int.
-func (x *IntSpanSet) op_overleft_spanset_int(i int) (bool, error) {
+func (x *IntSpanSet) op_overleft_spanset_int(i int32) (bool, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.OverleftSpansetInt(functions.SpanSetFromPointer(x.Pointer()), i)
 	if _err != nil {
@@ -362,14 +362,14 @@ func (x *IntSpanSet) Overleft(other any) (bool, error) {
 		return x.op_overleft_spanset_span(v)
 	case *SpanSet:
 		return x.op_overleft_spanset_spanset(v)
-	case int:
+	case int32:
 		return x.op_overleft_spanset_int(v)
 	}
 	return false, fmt.Errorf("Overleft of IntSpanSet takes no %T", other)
 }
 
 // op_overright_spanset_int is MEOS overright_spanset_int.
-func (x *IntSpanSet) op_overright_spanset_int(i int) (bool, error) {
+func (x *IntSpanSet) op_overright_spanset_int(i int32) (bool, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.OverrightSpansetInt(functions.SpanSetFromPointer(x.Pointer()), i)
 	if _err != nil {
@@ -385,14 +385,14 @@ func (x *IntSpanSet) Overright(other any) (bool, error) {
 		return x.op_overright_spanset_span(v)
 	case *SpanSet:
 		return x.op_overright_spanset_spanset(v)
-	case int:
+	case int32:
 		return x.op_overright_spanset_int(v)
 	}
 	return false, fmt.Errorf("Overright of IntSpanSet takes no %T", other)
 }
 
 // op_right_spanset_int is MEOS right_spanset_int.
-func (x *IntSpanSet) op_right_spanset_int(i int) (bool, error) {
+func (x *IntSpanSet) op_right_spanset_int(i int32) (bool, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.RightSpansetInt(functions.SpanSetFromPointer(x.Pointer()), i)
 	if _err != nil {
@@ -408,14 +408,14 @@ func (x *IntSpanSet) Right(other any) (bool, error) {
 		return x.op_right_spanset_span(v)
 	case *SpanSet:
 		return x.op_right_spanset_spanset(v)
-	case int:
+	case int32:
 		return x.op_right_spanset_int(v)
 	}
 	return false, fmt.Errorf("Right of IntSpanSet takes no %T", other)
 }
 
 // op_union_spanset_int is MEOS union_spanset_int.
-func (x *IntSpanSet) op_union_spanset_int(i int) (*SpanSet, error) {
+func (x *IntSpanSet) op_union_spanset_int(i int32) (*SpanSet, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.UnionSpansetInt(functions.SpanSetFromPointer(x.Pointer()), i)
 	if _err != nil {
@@ -433,7 +433,7 @@ func (x *IntSpanSet) Union(other any) (*SpanSet, error) {
 		return x.op_union_spanset_span(v)
 	case *SpanSet:
 		return x.op_union_spanset_spanset(v)
-	case int:
+	case int32:
 		return x.op_union_spanset_int(v)
 	}
 	return nil, fmt.Errorf("Union of IntSpanSet takes no %T", other)

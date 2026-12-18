@@ -48,14 +48,14 @@ func (x *NSegment) AsHexWKB(variant uint8) (string, error) {
 }
 
 // AsBinary is MEOS nsegment_as_wkb.
-func (x *NSegment) AsBinary(variant uint8) ([]byte, error) {
+func (x *NSegment) AsBinary(variant uint8) (unsafe.Pointer, error) {
 	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.NsegmentAsWKB(functions.NsegmentFromPointer(x.Pointer()), variant, unsafe.Pointer(&_size))
 	if _err != nil {
 		return nil, _err
 	}
-	return functions.TakeBytes(_r0, _size), nil
+	return _r0, nil
 }
 
 // NSegmentFromHexWKB is MEOS nsegment_from_hexwkb.
@@ -68,12 +68,8 @@ func NSegmentFromHexWKB(hexwkb string) (*NSegment, error) {
 }
 
 // NSegmentFromBinary is MEOS nsegment_from_wkb.
-func NSegmentFromBinary(wkb []byte) (*NSegment, error) {
-	var _p_wkb unsafe.Pointer
-	if len(wkb) > 0 {
-		_p_wkb = unsafe.Pointer(&wkb[0])
-	}
-	_r0, _err := functions.NsegmentFromWKB(_p_wkb, uint(len(wkb)))
+func NSegmentFromBinary(wkb unsafe.Pointer, size uint) (*NSegment, error) {
+	_r0, _err := functions.NsegmentFromWKB(wkb, size)
 	if _err != nil {
 		return nil, _err
 	}
@@ -90,14 +86,14 @@ func NSegmentFromText(str string) (*NSegment, error) {
 }
 
 // AsEWKB is MEOS nsegment_as_ewkb.
-func (x *NSegment) AsEWKB(variant uint8) ([]byte, error) {
+func (x *NSegment) AsEWKB(variant uint8) (unsafe.Pointer, error) {
 	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.NsegmentAsEWKB(functions.NsegmentFromPointer(x.Pointer()), variant, unsafe.Pointer(&_size))
 	if _err != nil {
 		return nil, _err
 	}
-	return functions.TakeBytes(_r0, _size), nil
+	return _r0, nil
 }
 
 // AsEWKT is MEOS nsegment_as_ewkt.
@@ -317,19 +313,19 @@ func (x *NSegment) Ne(ns2 *NSegment) (bool, error) {
 }
 
 // Sortkey is MEOS nsegment_sortkey.
-func (x *NSegment) Sortkey() ([]byte, error) {
+func (x *NSegment) Sortkey() (unsafe.Pointer, error) {
 	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.NsegmentSortkey(functions.NsegmentFromPointer(x.Pointer()), unsafe.Pointer(&_size))
 	if _err != nil {
 		return nil, _err
 	}
-	return functions.TakeBytes(_r0, _size), nil
+	return _r0, nil
 }
 
 // NSegmentFromEWKB is the portable fromEWKB of MEOS nsegment_from_wkb.
-func NSegmentFromEWKB(wkb []byte) (*NSegment, error) {
-	return NSegmentFromBinary(wkb)
+func NSegmentFromEWKB(wkb unsafe.Pointer, size uint) (*NSegment, error) {
+	return NSegmentFromBinary(wkb, size)
 }
 
 // NSegmentFromEWKT is the portable fromEWKT of MEOS nsegment_in.

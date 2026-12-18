@@ -28,12 +28,8 @@ func GeographyFromPointer(p unsafe.Pointer) *Geography {
 }
 
 // GeographyFromEWKB is MEOS geog_from_ewkb.
-func GeographyFromEWKB(wkb []byte) (*Geo, error) {
-	var _p_wkb unsafe.Pointer
-	if len(wkb) > 0 {
-		_p_wkb = unsafe.Pointer(&wkb[0])
-	}
-	_r0, _err := functions.GeogFromEWKB(_p_wkb, uint(len(wkb)))
+func GeographyFromEWKB(wkb unsafe.Pointer, wkb_size uint) (*Geo, error) {
+	_r0, _err := functions.GeogFromEWKB(wkb, wkb_size)
 	if _err != nil {
 		return nil, _err
 	}
@@ -128,8 +124,8 @@ func GeographyFromText(ewkt string) (*Geography, error) {
 }
 
 // GeographyFromBinary is the portable fromBinary of MEOS geog_from_ewkb.
-func GeographyFromBinary(wkb []byte) (*Geography, error) {
-	r, err := GeographyFromEWKB(wkb)
+func GeographyFromBinary(wkb unsafe.Pointer, wkb_size uint) (*Geography, error) {
+	r, err := GeographyFromEWKB(wkb, wkb_size)
 	if err != nil || r == nil {
 		return nil, err
 	}

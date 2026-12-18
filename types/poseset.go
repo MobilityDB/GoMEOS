@@ -106,8 +106,8 @@ func (x *PoseSet) Values() ([]*Pose, error) {
 }
 
 // PoseSetFromEWKB is the portable fromEWKB of MEOS set_from_wkb.
-func PoseSetFromEWKB(wkb []byte) (*PoseSet, error) {
-	r, err := SetFromBinary(wkb)
+func PoseSetFromEWKB(wkb unsafe.Pointer, size uint) (*PoseSet, error) {
+	r, err := SetFromBinary(wkb, size)
 	if err != nil || r == nil {
 		return nil, err
 	}
@@ -138,8 +138,8 @@ func PoseSetFromHexWKB(hexwkb string) (*PoseSet, error) {
 }
 
 // PoseSetFromBinary is the portable fromBinary of MEOS set_from_wkb.
-func PoseSetFromBinary(wkb []byte) (*PoseSet, error) {
-	r, err := SetFromBinary(wkb)
+func PoseSetFromBinary(wkb unsafe.Pointer, size uint) (*PoseSet, error) {
+	r, err := SetFromBinary(wkb, size)
 	if err != nil || r == nil {
 		return nil, err
 	}

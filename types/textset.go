@@ -155,8 +155,8 @@ func TextSetFromHexWKB(hexwkb string) (*TextSet, error) {
 }
 
 // TextSetFromBinary is the portable fromBinary of MEOS set_from_wkb.
-func TextSetFromBinary(wkb []byte) (*TextSet, error) {
-	r, err := SetFromBinary(wkb)
+func TextSetFromBinary(wkb unsafe.Pointer, size uint) (*TextSet, error) {
+	r, err := SetFromBinary(wkb, size)
 	if err != nil || r == nil {
 		return nil, err
 	}

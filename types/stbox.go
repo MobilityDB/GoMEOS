@@ -30,14 +30,14 @@ func STBoxFromPointer(p unsafe.Pointer) *STBox {
 }
 
 // AsEWKB is MEOS stbox_as_ewkb.
-func (x *STBox) AsEWKB(variant uint8) ([]byte, error) {
+func (x *STBox) AsEWKB(variant uint8) (unsafe.Pointer, error) {
 	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.STBOXAsEWKB(functions.STBoxFromPointer(x.Pointer()), variant, unsafe.Pointer(&_size))
 	if _err != nil {
 		return nil, _err
 	}
-	return functions.TakeBytes(_r0, _size), nil
+	return _r0, nil
 }
 
 // AsHexEWKB is MEOS stbox_as_hexewkb.
@@ -71,14 +71,14 @@ func (x *STBox) AsText(maxdd int) (string, error) {
 }
 
 // AsBinary is MEOS stbox_as_wkb.
-func (x *STBox) AsBinary(variant uint8) ([]byte, error) {
+func (x *STBox) AsBinary(variant uint8) (unsafe.Pointer, error) {
 	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.STBOXAsWKB(functions.STBoxFromPointer(x.Pointer()), variant, unsafe.Pointer(&_size))
 	if _err != nil {
 		return nil, _err
 	}
-	return functions.TakeBytes(_r0, _size), nil
+	return _r0, nil
 }
 
 // STBoxFromHexWKB is MEOS stbox_from_hexwkb.
@@ -91,12 +91,8 @@ func STBoxFromHexWKB(hexwkb string) (*STBox, error) {
 }
 
 // STBoxFromBinary is MEOS stbox_from_wkb.
-func STBoxFromBinary(wkb []byte) (*STBox, error) {
-	var _p_wkb unsafe.Pointer
-	if len(wkb) > 0 {
-		_p_wkb = unsafe.Pointer(&wkb[0])
-	}
-	_r0, _err := functions.STBOXFromWKB(_p_wkb, uint(len(wkb)))
+func STBoxFromBinary(wkb unsafe.Pointer, size uint) (*STBox, error) {
+	_r0, _err := functions.STBOXFromWKB(wkb, size)
 	if _err != nil {
 		return nil, _err
 	}
@@ -644,14 +640,14 @@ func (x *STBox) Ne(box2 *STBox) (bool, error) {
 }
 
 // Sortkey is MEOS stbox_sortkey.
-func (x *STBox) Sortkey() ([]byte, error) {
+func (x *STBox) Sortkey() (unsafe.Pointer, error) {
 	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.STBOXSortkey(functions.STBoxFromPointer(x.Pointer()), unsafe.Pointer(&_size))
 	if _err != nil {
 		return nil, _err
 	}
-	return functions.TakeBytes(_r0, _size), nil
+	return _r0, nil
 }
 
 // SpatialDistance is MEOS stbox_spatial_distance.
@@ -942,8 +938,8 @@ func STBoxFromS2cellTstzspan(cell S2Cell, s *Span) (*STBox, error) {
 }
 
 // STBoxFromEWKB is the portable fromEWKB of MEOS stbox_from_wkb.
-func STBoxFromEWKB(wkb []byte) (*STBox, error) {
-	return STBoxFromBinary(wkb)
+func STBoxFromEWKB(wkb unsafe.Pointer, size uint) (*STBox, error) {
+	return STBoxFromBinary(wkb, size)
 }
 
 // STBoxFromEWKT is the portable fromEWKT of MEOS stbox_in.

@@ -687,8 +687,8 @@ func TRGeometryFromGeometryTpose(gs *Geo, temp *Temporal) (*Temporal, error) {
 }
 
 // TRGeometryFromEWKB is the portable fromEWKB of MEOS temporal_from_wkb.
-func TRGeometryFromEWKB(wkb []byte) (*TRGeometry, error) {
-	r, err := TemporalFromBinary(wkb)
+func TRGeometryFromEWKB(wkb unsafe.Pointer, size uint) (*TRGeometry, error) {
+	r, err := TemporalFromBinary(wkb, size)
 	if err != nil || r == nil {
 		return nil, err
 	}
@@ -719,8 +719,8 @@ func TRGeometryFromHexWKB(hexwkb string) (*TRGeometry, error) {
 }
 
 // TRGeometryFromBinary is the portable fromBinary of MEOS temporal_from_wkb.
-func TRGeometryFromBinary(wkb []byte) (*TRGeometry, error) {
-	r, err := TemporalFromBinary(wkb)
+func TRGeometryFromBinary(wkb unsafe.Pointer, size uint) (*TRGeometry, error) {
+	r, err := TemporalFromBinary(wkb, size)
 	if err != nil || r == nil {
 		return nil, err
 	}

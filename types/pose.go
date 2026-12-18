@@ -30,14 +30,14 @@ func PoseFromPointer(p unsafe.Pointer) *Pose {
 }
 
 // AsEWKB is MEOS pose_as_ewkb.
-func (x *Pose) AsEWKB(variant uint8) ([]byte, error) {
+func (x *Pose) AsEWKB(variant uint8) (unsafe.Pointer, error) {
 	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.PoseAsEWKB(functions.PoseFromPointer(x.Pointer()), variant, unsafe.Pointer(&_size))
 	if _err != nil {
 		return nil, _err
 	}
-	return functions.TakeBytes(_r0, _size), nil
+	return _r0, nil
 }
 
 // AsEWKT is MEOS pose_as_ewkt.
@@ -81,23 +81,19 @@ func (x *Pose) AsText(maxdd int) (string, error) {
 }
 
 // AsBinary is MEOS pose_as_wkb.
-func (x *Pose) AsBinary(variant uint8) ([]byte, error) {
+func (x *Pose) AsBinary(variant uint8) (unsafe.Pointer, error) {
 	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.PoseAsWKB(functions.PoseFromPointer(x.Pointer()), variant, unsafe.Pointer(&_size))
 	if _err != nil {
 		return nil, _err
 	}
-	return functions.TakeBytes(_r0, _size), nil
+	return _r0, nil
 }
 
 // PoseFromBinary is MEOS pose_from_wkb.
-func PoseFromBinary(wkb []byte) (*Pose, error) {
-	var _p_wkb unsafe.Pointer
-	if len(wkb) > 0 {
-		_p_wkb = unsafe.Pointer(&wkb[0])
-	}
-	_r0, _err := functions.PoseFromWKB(_p_wkb, uint(len(wkb)))
+func PoseFromBinary(wkb unsafe.Pointer, size uint) (*Pose, error) {
+	_r0, _err := functions.PoseFromWKB(wkb, size)
 	if _err != nil {
 		return nil, _err
 	}
@@ -525,8 +521,8 @@ func (x *Pose) ToPosechain() (*PoseChain, error) {
 }
 
 // PoseFromEWKB is the portable fromEWKB of MEOS pose_from_wkb.
-func PoseFromEWKB(wkb []byte) (*Pose, error) {
-	return PoseFromBinary(wkb)
+func PoseFromEWKB(wkb unsafe.Pointer, size uint) (*Pose, error) {
+	return PoseFromBinary(wkb, size)
 }
 
 // PoseFromEWKT is the portable fromEWKT of MEOS pose_from_text.

@@ -53,14 +53,14 @@ func (x *Temporal) AsMFJSON(option int, flags int, maxdd int, srs *string) (stri
 }
 
 // AsBinary is MEOS temporal_as_wkb.
-func (x *Temporal) AsBinary(variant uint8) ([]byte, error) {
+func (x *Temporal) AsBinary(variant uint8) (unsafe.Pointer, error) {
 	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.TemporalAsWKB(functions.TemporalFromPointer(x.Pointer()), variant, unsafe.Pointer(&_size))
 	if _err != nil {
 		return nil, _err
 	}
-	return functions.TakeBytes(_r0, _size), nil
+	return _r0, nil
 }
 
 // TemporalFromHexWKB is MEOS temporal_from_hexwkb.
@@ -73,12 +73,8 @@ func TemporalFromHexWKB(hexwkb string) (*Temporal, error) {
 }
 
 // TemporalFromBinary is MEOS temporal_from_wkb.
-func TemporalFromBinary(wkb []byte) (*Temporal, error) {
-	var _p_wkb unsafe.Pointer
-	if len(wkb) > 0 {
-		_p_wkb = unsafe.Pointer(&wkb[0])
-	}
-	_r0, _err := functions.TemporalFromWKB(_p_wkb, uint(len(wkb)))
+func TemporalFromBinary(wkb unsafe.Pointer, size uint) (*Temporal, error) {
+	_r0, _err := functions.TemporalFromWKB(wkb, size)
 	if _err != nil {
 		return nil, _err
 	}
@@ -982,14 +978,14 @@ func (x *Temporal) Ne(temp2 *Temporal) (bool, error) {
 }
 
 // Sortkey is MEOS temporal_sortkey.
-func (x *Temporal) Sortkey() ([]byte, error) {
+func (x *Temporal) Sortkey() (unsafe.Pointer, error) {
 	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.TemporalSortkey(functions.TemporalFromPointer(x.Pointer()), unsafe.Pointer(&_size))
 	if _err != nil {
 		return nil, _err
 	}
-	return functions.TakeBytes(_r0, _size), nil
+	return _r0, nil
 }
 
 // Spans is MEOS temporal_spans.

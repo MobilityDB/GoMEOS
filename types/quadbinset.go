@@ -133,8 +133,8 @@ func (x *QuadbinSet) Values() ([]uint64, error) {
 }
 
 // QuadbinSetFromEWKB is the portable fromEWKB of MEOS set_from_wkb.
-func QuadbinSetFromEWKB(wkb []byte) (*QuadbinSet, error) {
-	r, err := SetFromBinary(wkb)
+func QuadbinSetFromEWKB(wkb unsafe.Pointer, size uint) (*QuadbinSet, error) {
+	r, err := SetFromBinary(wkb, size)
 	if err != nil || r == nil {
 		return nil, err
 	}
@@ -165,8 +165,8 @@ func QuadbinSetFromHexWKB(hexwkb string) (*QuadbinSet, error) {
 }
 
 // QuadbinSetFromBinary is the portable fromBinary of MEOS set_from_wkb.
-func QuadbinSetFromBinary(wkb []byte) (*QuadbinSet, error) {
-	r, err := SetFromBinary(wkb)
+func QuadbinSetFromBinary(wkb unsafe.Pointer, size uint) (*QuadbinSet, error) {
+	r, err := SetFromBinary(wkb, size)
 	if err != nil || r == nil {
 		return nil, err
 	}

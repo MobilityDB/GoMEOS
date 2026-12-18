@@ -176,8 +176,8 @@ func TsTzSetFromHexWKB(hexwkb string) (*TsTzSet, error) {
 }
 
 // TsTzSetFromBinary is the portable fromBinary of MEOS set_from_wkb.
-func TsTzSetFromBinary(wkb []byte) (*TsTzSet, error) {
-	r, err := SetFromBinary(wkb)
+func TsTzSetFromBinary(wkb unsafe.Pointer, size uint) (*TsTzSet, error) {
+	r, err := SetFromBinary(wkb, size)
 	if err != nil || r == nil {
 		return nil, err
 	}

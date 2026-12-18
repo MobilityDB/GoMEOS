@@ -28,14 +28,14 @@ func GeoFromPointer(p unsafe.Pointer) *Geo {
 }
 
 // AsEWKB is MEOS geo_as_ewkb.
-func (x *Geo) AsEWKB(variant uint8) ([]byte, error) {
+func (x *Geo) AsEWKB(variant uint8) (unsafe.Pointer, error) {
 	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.GeoAsEWKB(functions.GeomFromPointer(x.Pointer()), variant, unsafe.Pointer(&_size))
 	if _err != nil {
 		return nil, _err
 	}
-	return functions.TakeBytes(_r0, _size), nil
+	return _r0, nil
 }
 
 // AsEWKT is MEOS geo_as_ewkt.
@@ -90,23 +90,19 @@ func (x *Geo) AsText(maxdd int) (string, error) {
 }
 
 // AsBinary is MEOS geo_as_wkb.
-func (x *Geo) AsBinary(variant uint8) ([]byte, error) {
+func (x *Geo) AsBinary(variant uint8) (unsafe.Pointer, error) {
 	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.GeoAsWKB(functions.GeomFromPointer(x.Pointer()), variant, unsafe.Pointer(&_size))
 	if _err != nil {
 		return nil, _err
 	}
-	return functions.TakeBytes(_r0, _size), nil
+	return _r0, nil
 }
 
 // GeoFromEWKB is MEOS geo_from_ewkb.
-func GeoFromEWKB(wkb []byte, srid int32) (*Geo, error) {
-	var _p_wkb unsafe.Pointer
-	if len(wkb) > 0 {
-		_p_wkb = unsafe.Pointer(&wkb[0])
-	}
-	_r0, _err := functions.GeoFromEWKB(_p_wkb, uint(len(wkb)), srid)
+func GeoFromEWKB(wkb unsafe.Pointer, wkb_size uint, srid int32) (*Geo, error) {
+	_r0, _err := functions.GeoFromEWKB(wkb, wkb_size, srid)
 	if _err != nil {
 		return nil, _err
 	}

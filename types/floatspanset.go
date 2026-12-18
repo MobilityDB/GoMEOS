@@ -193,8 +193,8 @@ func FloatSpanSetFromHexWKB(hexwkb string) (*FloatSpanSet, error) {
 }
 
 // FloatSpanSetFromBinary is the portable fromBinary of MEOS spanset_from_wkb.
-func FloatSpanSetFromBinary(wkb []byte) (*FloatSpanSet, error) {
-	r, err := SpanSetFromBinary(wkb)
+func FloatSpanSetFromBinary(wkb unsafe.Pointer, size uint) (*FloatSpanSet, error) {
+	r, err := SpanSetFromBinary(wkb, size)
 	if err != nil || r == nil {
 		return nil, err
 	}

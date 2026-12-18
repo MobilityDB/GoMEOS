@@ -40,14 +40,14 @@ func (x *Span) AsHexWKB(variant uint8) (string, error) {
 }
 
 // AsBinary is MEOS span_as_wkb.
-func (x *Span) AsBinary(variant uint8) ([]byte, error) {
+func (x *Span) AsBinary(variant uint8) (unsafe.Pointer, error) {
 	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.SpanAsWKB(functions.SpanFromPointer(x.Pointer()), variant, unsafe.Pointer(&_size))
 	if _err != nil {
 		return nil, _err
 	}
-	return functions.TakeBytes(_r0, _size), nil
+	return _r0, nil
 }
 
 // SpanFromHexWKB is MEOS span_from_hexwkb.
@@ -60,12 +60,8 @@ func SpanFromHexWKB(hexwkb string) (*Span, error) {
 }
 
 // SpanFromBinary is MEOS span_from_wkb.
-func SpanFromBinary(wkb []byte) (*Span, error) {
-	var _p_wkb unsafe.Pointer
-	if len(wkb) > 0 {
-		_p_wkb = unsafe.Pointer(&wkb[0])
-	}
-	_r0, _err := functions.SpanFromWKB(_p_wkb, uint(len(wkb)))
+func SpanFromBinary(wkb unsafe.Pointer, size uint) (*Span, error) {
+	_r0, _err := functions.SpanFromWKB(wkb, size)
 	if _err != nil {
 		return nil, _err
 	}
@@ -220,14 +216,14 @@ func (x *Span) Ne(s2 *Span) (bool, error) {
 }
 
 // Sortkey is MEOS span_sortkey.
-func (x *Span) Sortkey() ([]byte, error) {
+func (x *Span) Sortkey() (unsafe.Pointer, error) {
 	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.SpanSortkey(functions.SpanFromPointer(x.Pointer()), unsafe.Pointer(&_size))
 	if _err != nil {
 		return nil, _err
 	}
-	return functions.TakeBytes(_r0, _size), nil
+	return _r0, nil
 }
 
 // ToTbox is MEOS span_to_tbox.

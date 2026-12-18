@@ -764,6 +764,28 @@ func GeoSRID(gs *Geom) (_r0 int32, _err error) {
 	return int32(_cret), nil
 }
 
+// SRIDSrs wraps MEOS C function srid_srs.
+func SRIDSrs(srid int32, short_crs bool) (_r0 string, _err error) {
+	C.meos_errno_reset()
+	_cret := C.srid_srs(C.int32_t(srid), C.bool(short_crs))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return C.GoString(_cret), nil
+}
+
+// SrsSRID wraps MEOS C function srs_srid.
+func SrsSRID(srs string) (_r0 int32, _err error) {
+	_c_srs := C.CString(srs)
+	defer C.free(unsafe.Pointer(_c_srs))
+	C.meos_errno_reset()
+	_cret := C.srs_srid(_c_srs)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return int32(_cret), nil
+}
+
 // GeoTransform wraps MEOS C function geo_transform.
 func GeoTransform(geom *Geom, srid_to int32) (_r0 *Geom, _err error) {
 	C.meos_errno_reset()

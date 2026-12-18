@@ -32,14 +32,14 @@ func TSpatialFromPointer(p unsafe.Pointer) *TSpatial {
 }
 
 // AsEWKB is MEOS tspatial_as_ewkb.
-func (x *TSpatial) AsEWKB(variant uint8) ([]byte, error) {
+func (x *TSpatial) AsEWKB(variant uint8) (unsafe.Pointer, error) {
 	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.TspatialAsEWKB(functions.TemporalFromPointer(x.Pointer()), variant, unsafe.Pointer(&_size))
 	if _err != nil {
 		return nil, _err
 	}
-	return functions.TakeBytes(_r0, _size), nil
+	return _r0, nil
 }
 
 // AsEWKT is MEOS tspatial_as_ewkt.

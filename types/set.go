@@ -40,14 +40,14 @@ func (x *Set) AsHexWKB(variant uint8) (string, error) {
 }
 
 // AsBinary is MEOS set_as_wkb.
-func (x *Set) AsBinary(variant uint8) ([]byte, error) {
+func (x *Set) AsBinary(variant uint8) (unsafe.Pointer, error) {
 	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.SetAsWKB(functions.SetFromPointer(x.Pointer()), variant, unsafe.Pointer(&_size))
 	if _err != nil {
 		return nil, _err
 	}
-	return functions.TakeBytes(_r0, _size), nil
+	return _r0, nil
 }
 
 // SetFromHexWKB is MEOS set_from_hexwkb.
@@ -60,12 +60,8 @@ func SetFromHexWKB(hexwkb string) (*Set, error) {
 }
 
 // SetFromBinary is MEOS set_from_wkb.
-func SetFromBinary(wkb []byte) (*Set, error) {
-	var _p_wkb unsafe.Pointer
-	if len(wkb) > 0 {
-		_p_wkb = unsafe.Pointer(&wkb[0])
-	}
-	_r0, _err := functions.SetFromWKB(_p_wkb, uint(len(wkb)))
+func SetFromBinary(wkb unsafe.Pointer, size uint) (*Set, error) {
+	_r0, _err := functions.SetFromWKB(wkb, size)
 	if _err != nil {
 		return nil, _err
 	}
@@ -240,14 +236,14 @@ func (x *Set) Ne(s2 *Set) (bool, error) {
 }
 
 // Sortkey is MEOS set_sortkey.
-func (x *Set) Sortkey() ([]byte, error) {
+func (x *Set) Sortkey() (unsafe.Pointer, error) {
 	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.SetSortkey(functions.SetFromPointer(x.Pointer()), unsafe.Pointer(&_size))
 	if _err != nil {
 		return nil, _err
 	}
-	return functions.TakeBytes(_r0, _size), nil
+	return _r0, nil
 }
 
 // Spans is MEOS set_spans.

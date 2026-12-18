@@ -451,8 +451,8 @@ func TFloatFromHexWKB(hexwkb string) (*TFloat, error) {
 }
 
 // TFloatFromBinary is the portable fromBinary of MEOS temporal_from_wkb.
-func TFloatFromBinary(wkb []byte) (*TFloat, error) {
-	r, err := TemporalFromBinary(wkb)
+func TFloatFromBinary(wkb unsafe.Pointer, size uint) (*TFloat, error) {
+	r, err := TemporalFromBinary(wkb, size)
 	if err != nil || r == nil {
 		return nil, err
 	}

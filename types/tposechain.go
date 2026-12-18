@@ -274,8 +274,8 @@ func (x *TPoseChain) MinusValue(pc *PoseChain) (*Temporal, error) {
 }
 
 // TPoseChainFromEWKB is the portable fromEWKB of MEOS temporal_from_wkb.
-func TPoseChainFromEWKB(wkb []byte) (*TPoseChain, error) {
-	r, err := TemporalFromBinary(wkb)
+func TPoseChainFromEWKB(wkb unsafe.Pointer, size uint) (*TPoseChain, error) {
+	r, err := TemporalFromBinary(wkb, size)
 	if err != nil || r == nil {
 		return nil, err
 	}
@@ -306,8 +306,8 @@ func TPoseChainFromHexWKB(hexwkb string) (*TPoseChain, error) {
 }
 
 // TPoseChainFromBinary is the portable fromBinary of MEOS temporal_from_wkb.
-func TPoseChainFromBinary(wkb []byte) (*TPoseChain, error) {
-	r, err := TemporalFromBinary(wkb)
+func TPoseChainFromBinary(wkb unsafe.Pointer, size uint) (*TPoseChain, error) {
+	r, err := TemporalFromBinary(wkb, size)
 	if err != nil || r == nil {
 		return nil, err
 	}
