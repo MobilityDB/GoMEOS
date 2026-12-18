@@ -222,8 +222,8 @@ func TsTzSpanSetFromHexWKB(hexwkb string) (*TsTzSpanSet, error) {
 }
 
 // TsTzSpanSetFromBinary is the portable fromBinary of MEOS spanset_from_wkb.
-func TsTzSpanSetFromBinary(wkb unsafe.Pointer, size uint) (*TsTzSpanSet, error) {
-	r, err := SpanSetFromBinary(wkb, size)
+func TsTzSpanSetFromBinary(wkb []byte) (*TsTzSpanSet, error) {
+	r, err := SpanSetFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}

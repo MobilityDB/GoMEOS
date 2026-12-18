@@ -141,8 +141,8 @@ func BigIntSetFromHexWKB(hexwkb string) (*BigIntSet, error) {
 }
 
 // BigIntSetFromBinary is the portable fromBinary of MEOS set_from_wkb.
-func BigIntSetFromBinary(wkb unsafe.Pointer, size uint) (*BigIntSet, error) {
-	r, err := SetFromBinary(wkb, size)
+func BigIntSetFromBinary(wkb []byte) (*BigIntSet, error) {
+	r, err := SetFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}

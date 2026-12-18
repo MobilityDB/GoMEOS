@@ -30,14 +30,14 @@ func TPCBoxFromPointer(p unsafe.Pointer) *TPCBox {
 }
 
 // AsEWKB is MEOS tpcbox_as_ewkb.
-func (x *TPCBox) AsEWKB(variant uint8) (unsafe.Pointer, error) {
+func (x *TPCBox) AsEWKB(variant uint8) ([]byte, error) {
 	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.TpcboxAsEWKB(functions.TPCBoxFromPointer(x.Pointer()), variant, unsafe.Pointer(&_size))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	return functions.TakeBytes(_r0, _size), nil
 }
 
 // AsHexEWKB is MEOS tpcbox_as_hexewkb.
@@ -61,14 +61,14 @@ func (x *TPCBox) AsHexWKB(variant uint8) (string, error) {
 }
 
 // AsBinary is MEOS tpcbox_as_wkb.
-func (x *TPCBox) AsBinary(variant uint8) (unsafe.Pointer, error) {
+func (x *TPCBox) AsBinary(variant uint8) ([]byte, error) {
 	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.TpcboxAsWKB(functions.TPCBoxFromPointer(x.Pointer()), variant, unsafe.Pointer(&_size))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	return functions.TakeBytes(_r0, _size), nil
 }
 
 // TPCBoxFromHexWKB is MEOS tpcbox_from_hexwkb.
@@ -81,8 +81,12 @@ func TPCBoxFromHexWKB(hexwkb string) (*TPCBox, error) {
 }
 
 // TPCBoxFromBinary is MEOS tpcbox_from_wkb.
-func TPCBoxFromBinary(wkb unsafe.Pointer, size uint) (*TPCBox, error) {
-	_r0, _err := functions.TpcboxFromWKB(wkb, size)
+func TPCBoxFromBinary(wkb []byte) (*TPCBox, error) {
+	var _p_wkb unsafe.Pointer
+	if len(wkb) > 0 {
+		_p_wkb = unsafe.Pointer(&wkb[0])
+	}
+	_r0, _err := functions.TpcboxFromWKB(_p_wkb, uint(len(wkb)))
 	if _err != nil {
 		return nil, _err
 	}
@@ -396,14 +400,14 @@ func (x *TPCBox) Ne(box2 *TPCBox) (bool, error) {
 }
 
 // Sortkey is MEOS tpcbox_sortkey.
-func (x *TPCBox) Sortkey() (unsafe.Pointer, error) {
+func (x *TPCBox) Sortkey() ([]byte, error) {
 	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.TpcboxSortkey(functions.TPCBoxFromPointer(x.Pointer()), unsafe.Pointer(&_size))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	return functions.TakeBytes(_r0, _size), nil
 }
 
 // Lt is MEOS tpcbox_lt.
@@ -461,8 +465,8 @@ func TPCBoxFromTpointcloud(temp *Temporal) (*TPCBox, error) {
 }
 
 // TPCBoxFromEWKB is the portable fromEWKB of MEOS tpcbox_from_wkb.
-func TPCBoxFromEWKB(wkb unsafe.Pointer, size uint) (*TPCBox, error) {
-	return TPCBoxFromBinary(wkb, size)
+func TPCBoxFromEWKB(wkb []byte) (*TPCBox, error) {
+	return TPCBoxFromBinary(wkb)
 }
 
 // TPCBoxFromEWKT is the portable fromEWKT of MEOS tpcbox_in.

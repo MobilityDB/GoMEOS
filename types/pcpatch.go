@@ -57,14 +57,14 @@ func (x *PCPatch) AsHexWKB(variant uint8) (string, error) {
 }
 
 // AsBinary is MEOS pcpatch_as_wkb.
-func (x *PCPatch) AsBinary(variant uint8) (unsafe.Pointer, error) {
+func (x *PCPatch) AsBinary(variant uint8) ([]byte, error) {
 	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.PcpatchAsWKB(functions.PcpatchFromPointer(x.Pointer()), variant, unsafe.Pointer(&_size))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	return functions.TakeBytes(_r0, _size), nil
 }
 
 // PCPatchFromHexWKB is MEOS pcpatch_from_hexwkb.
@@ -77,8 +77,12 @@ func PCPatchFromHexWKB(hexwkb string) (*PCPatch, error) {
 }
 
 // PCPatchFromBinary is MEOS pcpatch_from_wkb.
-func PCPatchFromBinary(wkb unsafe.Pointer, size uint) (*PCPatch, error) {
-	_r0, _err := functions.PcpatchFromWKB(wkb, size)
+func PCPatchFromBinary(wkb []byte) (*PCPatch, error) {
+	var _p_wkb unsafe.Pointer
+	if len(wkb) > 0 {
+		_p_wkb = unsafe.Pointer(&wkb[0])
+	}
+	_r0, _err := functions.PcpatchFromWKB(_p_wkb, uint(len(wkb)))
 	if _err != nil {
 		return nil, _err
 	}

@@ -191,8 +191,8 @@ func TBoolFromHexWKB(hexwkb string) (*TBool, error) {
 }
 
 // TBoolFromBinary is the portable fromBinary of MEOS temporal_from_wkb.
-func TBoolFromBinary(wkb unsafe.Pointer, size uint) (*TBool, error) {
-	r, err := TemporalFromBinary(wkb, size)
+func TBoolFromBinary(wkb []byte) (*TBool, error) {
+	r, err := TemporalFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}

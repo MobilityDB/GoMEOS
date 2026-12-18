@@ -133,8 +133,8 @@ func BigIntSpanSetFromHexWKB(hexwkb string) (*BigIntSpanSet, error) {
 }
 
 // BigIntSpanSetFromBinary is the portable fromBinary of MEOS spanset_from_wkb.
-func BigIntSpanSetFromBinary(wkb unsafe.Pointer, size uint) (*BigIntSpanSet, error) {
-	r, err := SpanSetFromBinary(wkb, size)
+func BigIntSpanSetFromBinary(wkb []byte) (*BigIntSpanSet, error) {
+	r, err := SpanSetFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}

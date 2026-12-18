@@ -57,14 +57,14 @@ func (x *PCPoint) AsHexWKB(variant uint8) (string, error) {
 }
 
 // AsBinary is MEOS pcpoint_as_wkb.
-func (x *PCPoint) AsBinary(variant uint8) (unsafe.Pointer, error) {
+func (x *PCPoint) AsBinary(variant uint8) ([]byte, error) {
 	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.PcpointAsWKB(functions.PcpointFromPointer(x.Pointer()), variant, unsafe.Pointer(&_size))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	return functions.TakeBytes(_r0, _size), nil
 }
 
 // PCPointFromHexWKB is MEOS pcpoint_from_hexwkb.
@@ -77,8 +77,12 @@ func PCPointFromHexWKB(hexwkb string) (*PCPoint, error) {
 }
 
 // PCPointFromBinary is MEOS pcpoint_from_wkb.
-func PCPointFromBinary(wkb unsafe.Pointer, size uint) (*PCPoint, error) {
-	_r0, _err := functions.PcpointFromWKB(wkb, size)
+func PCPointFromBinary(wkb []byte) (*PCPoint, error) {
+	var _p_wkb unsafe.Pointer
+	if len(wkb) > 0 {
+		_p_wkb = unsafe.Pointer(&wkb[0])
+	}
+	_r0, _err := functions.PcpointFromWKB(_p_wkb, uint(len(wkb)))
 	if _err != nil {
 		return nil, _err
 	}

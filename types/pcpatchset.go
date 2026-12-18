@@ -106,8 +106,8 @@ func (x *PCPatchSet) Values() ([]*PCPatch, error) {
 }
 
 // PCPatchSetFromEWKB is the portable fromEWKB of MEOS set_from_wkb.
-func PCPatchSetFromEWKB(wkb unsafe.Pointer, size uint) (*PCPatchSet, error) {
-	r, err := SetFromBinary(wkb, size)
+func PCPatchSetFromEWKB(wkb []byte) (*PCPatchSet, error) {
+	r, err := SetFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}
@@ -138,8 +138,8 @@ func PCPatchSetFromHexWKB(hexwkb string) (*PCPatchSet, error) {
 }
 
 // PCPatchSetFromBinary is the portable fromBinary of MEOS set_from_wkb.
-func PCPatchSetFromBinary(wkb unsafe.Pointer, size uint) (*PCPatchSet, error) {
-	r, err := SetFromBinary(wkb, size)
+func PCPatchSetFromBinary(wkb []byte) (*PCPatchSet, error) {
+	r, err := SetFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}

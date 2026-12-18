@@ -151,8 +151,8 @@ func IntSetFromHexWKB(hexwkb string) (*IntSet, error) {
 }
 
 // IntSetFromBinary is the portable fromBinary of MEOS set_from_wkb.
-func IntSetFromBinary(wkb unsafe.Pointer, size uint) (*IntSet, error) {
-	r, err := SetFromBinary(wkb, size)
+func IntSetFromBinary(wkb []byte) (*IntSet, error) {
+	r, err := SetFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}

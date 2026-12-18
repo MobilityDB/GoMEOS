@@ -197,8 +197,8 @@ func DateSpanSetFromHexWKB(hexwkb string) (*DateSpanSet, error) {
 }
 
 // DateSpanSetFromBinary is the portable fromBinary of MEOS spanset_from_wkb.
-func DateSpanSetFromBinary(wkb unsafe.Pointer, size uint) (*DateSpanSet, error) {
-	r, err := SpanSetFromBinary(wkb, size)
+func DateSpanSetFromBinary(wkb []byte) (*DateSpanSet, error) {
+	r, err := SpanSetFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}

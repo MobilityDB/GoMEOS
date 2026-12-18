@@ -235,8 +235,8 @@ func TTextFromHexWKB(hexwkb string) (*TText, error) {
 }
 
 // TTextFromBinary is the portable fromBinary of MEOS temporal_from_wkb.
-func TTextFromBinary(wkb unsafe.Pointer, size uint) (*TText, error) {
-	r, err := TemporalFromBinary(wkb, size)
+func TTextFromBinary(wkb []byte) (*TText, error) {
+	r, err := TemporalFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}

@@ -40,14 +40,14 @@ func (x *TBox) AsHexWKB(variant uint8) (string, error) {
 }
 
 // AsBinary is MEOS tbox_as_wkb.
-func (x *TBox) AsBinary(variant uint8) (unsafe.Pointer, error) {
+func (x *TBox) AsBinary(variant uint8) ([]byte, error) {
 	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.TBOXAsWKB(functions.TBoxFromPointer(x.Pointer()), variant, unsafe.Pointer(&_size))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	return functions.TakeBytes(_r0, _size), nil
 }
 
 // TBoxFromHexWKB is MEOS tbox_from_hexwkb.
@@ -60,8 +60,12 @@ func TBoxFromHexWKB(hexwkb string) (*TBox, error) {
 }
 
 // TBoxFromBinary is MEOS tbox_from_wkb.
-func TBoxFromBinary(wkb unsafe.Pointer, size uint) (*TBox, error) {
-	_r0, _err := functions.TBOXFromWKB(wkb, size)
+func TBoxFromBinary(wkb []byte) (*TBox, error) {
+	var _p_wkb unsafe.Pointer
+	if len(wkb) > 0 {
+		_p_wkb = unsafe.Pointer(&wkb[0])
+	}
+	_r0, _err := functions.TBOXFromWKB(_p_wkb, uint(len(wkb)))
 	if _err != nil {
 		return nil, _err
 	}
@@ -563,14 +567,14 @@ func (x *TBox) Ne(box2 *TBox) (bool, error) {
 }
 
 // Sortkey is MEOS tbox_sortkey.
-func (x *TBox) Sortkey() (unsafe.Pointer, error) {
+func (x *TBox) Sortkey() ([]byte, error) {
 	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.TBOXSortkey(functions.TBoxFromPointer(x.Pointer()), unsafe.Pointer(&_size))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	return functions.TakeBytes(_r0, _size), nil
 }
 
 // TimeTilesBigint is MEOS tbigintbox_time_tiles.

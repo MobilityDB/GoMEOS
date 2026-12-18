@@ -40,14 +40,14 @@ func (x *SpanSet) AsHexWKB(variant uint8) (string, error) {
 }
 
 // AsBinary is MEOS spanset_as_wkb.
-func (x *SpanSet) AsBinary(variant uint8) (unsafe.Pointer, error) {
+func (x *SpanSet) AsBinary(variant uint8) ([]byte, error) {
 	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.SpansetAsWKB(functions.SpanSetFromPointer(x.Pointer()), variant, unsafe.Pointer(&_size))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	return functions.TakeBytes(_r0, _size), nil
 }
 
 // SpanSetFromHexWKB is MEOS spanset_from_hexwkb.
@@ -60,8 +60,12 @@ func SpanSetFromHexWKB(hexwkb string) (*SpanSet, error) {
 }
 
 // SpanSetFromBinary is MEOS spanset_from_wkb.
-func SpanSetFromBinary(wkb unsafe.Pointer, size uint) (*SpanSet, error) {
-	_r0, _err := functions.SpansetFromWKB(wkb, size)
+func SpanSetFromBinary(wkb []byte) (*SpanSet, error) {
+	var _p_wkb unsafe.Pointer
+	if len(wkb) > 0 {
+		_p_wkb = unsafe.Pointer(&wkb[0])
+	}
+	_r0, _err := functions.SpansetFromWKB(_p_wkb, uint(len(wkb)))
 	if _err != nil {
 		return nil, _err
 	}
@@ -292,14 +296,14 @@ func (x *SpanSet) Ne(ss2 *SpanSet) (bool, error) {
 }
 
 // Sortkey is MEOS spanset_sortkey.
-func (x *SpanSet) Sortkey() (unsafe.Pointer, error) {
+func (x *SpanSet) Sortkey() ([]byte, error) {
 	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.SpansetSortkey(functions.SpanSetFromPointer(x.Pointer()), unsafe.Pointer(&_size))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	return functions.TakeBytes(_r0, _size), nil
 }
 
 // Spans is MEOS spanset_spans.

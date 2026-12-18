@@ -181,8 +181,8 @@ func IntSpanFromHexWKB(hexwkb string) (*IntSpan, error) {
 }
 
 // IntSpanFromBinary is the portable fromBinary of MEOS span_from_wkb.
-func IntSpanFromBinary(wkb unsafe.Pointer, size uint) (*IntSpan, error) {
-	r, err := SpanFromBinary(wkb, size)
+func IntSpanFromBinary(wkb []byte) (*IntSpan, error) {
+	r, err := SpanFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}

@@ -444,7 +444,8 @@ class Generator:
         # length of the buffer the call answers, so it leaves the signature and
         # the buffer comes back as a []byte (functions.TakeBytes); a `uint8_t`
         # array the shape lists in `inputArrays` is taken as a []byte, the
-        # parameter its length comes from filled with len().
+        # parameter its length comes from filled with len(). Each test reads the
+        # canonical C type, since a header may spell uint8_t as uint8.
         shape = f.get("shape") or {}
         length_out = next(
             (codegen._go_param_name(p["name"]) for p in f.get("params", [])
@@ -453,7 +454,7 @@ class Generator:
         byte_inputs = {
             codegen._go_param_name(a["param"]): codegen._go_param_name(a["lengthFrom"]["name"])
             for a in shape.get("inputArrays") or []
-            if (a.get("element") or {}).get("c") == "uint8_t"
+            if (a.get("element") or {}).get("canonical") == "uint8_t"
             and (a.get("lengthFrom") or {}).get("kind") == "param"}
         # An array of values of a class the shape lists in `inputArrays` is taken as
         # a slice of the class, as a byte array is taken as a []byte: the pointer of
@@ -593,7 +594,7 @@ class Generator:
         rets, body = [], list(prelude)
         call = f"functions.{sig.go_name}({', '.join(args)})"
         answers_bytes = (length_out is not None and sig.returns == ["unsafe.Pointer"]
-                         and f["returnType"]["c"].replace("const ", "").replace(" ", "")
+                         and f["returnType"]["canonical"].replace("const ", "").replace(" ", "")
                          == "uint8_t*")
 
         # The Go value of each argument: the receiver is x.

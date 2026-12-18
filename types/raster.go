@@ -30,8 +30,12 @@ func RasterFromPointer(p unsafe.Pointer) *Raster {
 }
 
 // RasterFromBinary is MEOS raster_from_wkb.
-func RasterFromBinary(wkb unsafe.Pointer, size uint) (*Raster, error) {
-	_r0, _err := functions.RasterFromWKB(wkb, size)
+func RasterFromBinary(wkb []byte) (*Raster, error) {
+	var _p_wkb unsafe.Pointer
+	if len(wkb) > 0 {
+		_p_wkb = unsafe.Pointer(&wkb[0])
+	}
+	_r0, _err := functions.RasterFromWKB(_p_wkb, uint(len(wkb)))
 	if _err != nil {
 		return nil, _err
 	}
@@ -49,7 +53,7 @@ func (x *Raster) AsCoverageJSON() (string, error) {
 }
 
 // AsGdal is MEOS raster_as_gdal.
-func (x *Raster) AsGdal(format string, options []*Text, srid int32) (unsafe.Pointer, error) {
+func (x *Raster) AsGdal(format string, options []*Text, srid int32) ([]byte, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(options)
 	_ptrs_options := make([]unsafe.Pointer, len(options))
@@ -65,11 +69,11 @@ func (x *Raster) AsGdal(format string, options []*Text, srid int32) (unsafe.Poin
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	return functions.TakeBytes(_r0, _size), nil
 }
 
 // AsTIFF is MEOS raster_as_tiff.
-func (x *Raster) AsTIFF(options []*Text, srid int32) (unsafe.Pointer, error) {
+func (x *Raster) AsTIFF(options []*Text, srid int32) ([]byte, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(options)
 	_ptrs_options := make([]unsafe.Pointer, len(options))
@@ -85,11 +89,11 @@ func (x *Raster) AsTIFF(options []*Text, srid int32) (unsafe.Pointer, error) {
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	return functions.TakeBytes(_r0, _size), nil
 }
 
 // AsPNG is MEOS raster_as_png.
-func (x *Raster) AsPNG(options []*Text) (unsafe.Pointer, error) {
+func (x *Raster) AsPNG(options []*Text) ([]byte, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(options)
 	_ptrs_options := make([]unsafe.Pointer, len(options))
@@ -105,11 +109,11 @@ func (x *Raster) AsPNG(options []*Text) (unsafe.Pointer, error) {
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	return functions.TakeBytes(_r0, _size), nil
 }
 
 // AsJPEG is MEOS raster_as_jpeg.
-func (x *Raster) AsJPEG(options []*Text) (unsafe.Pointer, error) {
+func (x *Raster) AsJPEG(options []*Text) ([]byte, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(options)
 	_ptrs_options := make([]unsafe.Pointer, len(options))
@@ -125,12 +129,16 @@ func (x *Raster) AsJPEG(options []*Text) (unsafe.Pointer, error) {
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	return functions.TakeBytes(_r0, _size), nil
 }
 
 // RasterFromGdal is MEOS raster_from_gdal.
-func RasterFromGdal(data unsafe.Pointer, size uint, srid int32) (*Raster, error) {
-	_r0, _err := functions.RasterFromGdal(data, size, srid)
+func RasterFromGdal(data []byte, srid int32) (*Raster, error) {
+	var _p_data unsafe.Pointer
+	if len(data) > 0 {
+		_p_data = unsafe.Pointer(&data[0])
+	}
+	_r0, _err := functions.RasterFromGdal(_p_data, uint(len(data)), srid)
 	if _err != nil {
 		return nil, _err
 	}
@@ -147,14 +155,14 @@ func RasterFromHexWKB(hexwkb string) (*Raster, error) {
 }
 
 // AsBinary is MEOS raster_as_wkb.
-func (x *Raster) AsBinary(variant uint8) (unsafe.Pointer, error) {
+func (x *Raster) AsBinary(variant uint8) ([]byte, error) {
 	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.RasterAsWKB(x.Pointer(), variant, unsafe.Pointer(&_size))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	return functions.TakeBytes(_r0, _size), nil
 }
 
 // AsHexWKB is MEOS raster_as_hexwkb.
@@ -178,8 +186,12 @@ func (x *Raster) Copy() (*Raster, error) {
 }
 
 // RasterMake is MEOS raster_make.
-func RasterMake(width int, height int, upperleftx float64, upperlefty float64, scalex float64, scaley float64, skewx float64, skewy float64, srid int32, pixeltype string, nodataval float64, has_nodata bool, pixels unsafe.Pointer, size uint) (*Raster, error) {
-	_r0, _err := functions.RasterMake(width, height, upperleftx, upperlefty, scalex, scaley, skewx, skewy, srid, pixeltype, nodataval, has_nodata, pixels, size)
+func RasterMake(width int, height int, upperleftx float64, upperlefty float64, scalex float64, scaley float64, skewx float64, skewy float64, srid int32, pixeltype string, nodataval float64, has_nodata bool, pixels []byte) (*Raster, error) {
+	var _p_pixels unsafe.Pointer
+	if len(pixels) > 0 {
+		_p_pixels = unsafe.Pointer(&pixels[0])
+	}
+	_r0, _err := functions.RasterMake(width, height, upperleftx, upperlefty, scalex, scaley, skewx, skewy, srid, pixeltype, nodataval, has_nodata, _p_pixels, uint(len(pixels)))
 	if _err != nil {
 		return nil, _err
 	}
@@ -360,14 +372,14 @@ func (x *Raster) BandNoDataValue(band int) (float64, bool, error) {
 }
 
 // BandPixels is MEOS raster_band_pixels.
-func (x *Raster) BandPixels(band int) (unsafe.Pointer, error) {
+func (x *Raster) BandPixels(band int) ([]byte, error) {
 	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.RasterBandPixels(x.Pointer(), band, unsafe.Pointer(&_size))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	return functions.TakeBytes(_r0, _size), nil
 }
 
 // Clip is MEOS raster_clip.
@@ -734,13 +746,17 @@ func RasterAValueGdal(traj *Temporal, path string, band int, vspan *Span) (int, 
 }
 
 // RasterTileValueQuadbin is MEOS raster_tile_value_quadbin.
-func RasterTileValueQuadbin(traj *Temporal, pixels unsafe.Pointer, pixels_size uint, width int32, height int32, quadbin Quadbin, pixtype string, nodata float64, has_nodata bool) (*Temporal, error) {
+func RasterTileValueQuadbin(traj *Temporal, pixels []byte, width int32, height int32, quadbin Quadbin, pixtype string, nodata float64, has_nodata bool) (*Temporal, error) {
 	defer runtime.KeepAlive(traj)
+	var _p_pixels unsafe.Pointer
+	if len(pixels) > 0 {
+		_p_pixels = unsafe.Pointer(&pixels[0])
+	}
 	_e_pixtype, _err := functions.MeospixtypeFromString(pixtype)
 	if _err != nil {
 		return nil, _err
 	}
-	_r0, _err := functions.RasterTileValueQuadbin(functions.TemporalFromPointer(traj.Pointer()), pixels, pixels_size, width, height, functions.Quadbin(quadbin), _e_pixtype, nodata, has_nodata)
+	_r0, _err := functions.RasterTileValueQuadbin(functions.TemporalFromPointer(traj.Pointer()), _p_pixels, uint(len(pixels)), width, height, functions.Quadbin(quadbin), _e_pixtype, nodata, has_nodata)
 	if _err != nil {
 		return nil, _err
 	}

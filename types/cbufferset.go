@@ -98,8 +98,8 @@ func (x *CBufferSet) Values() ([]*CBuffer, error) {
 }
 
 // CBufferSetFromEWKB is the portable fromEWKB of MEOS set_from_wkb.
-func CBufferSetFromEWKB(wkb unsafe.Pointer, size uint) (*CBufferSet, error) {
-	r, err := SetFromBinary(wkb, size)
+func CBufferSetFromEWKB(wkb []byte) (*CBufferSet, error) {
+	r, err := SetFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}
@@ -130,8 +130,8 @@ func CBufferSetFromHexWKB(hexwkb string) (*CBufferSet, error) {
 }
 
 // CBufferSetFromBinary is the portable fromBinary of MEOS set_from_wkb.
-func CBufferSetFromBinary(wkb unsafe.Pointer, size uint) (*CBufferSet, error) {
-	r, err := SetFromBinary(wkb, size)
+func CBufferSetFromBinary(wkb []byte) (*CBufferSet, error) {
+	r, err := SetFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}

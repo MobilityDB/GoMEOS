@@ -344,8 +344,8 @@ func (x *TNPoint) MinusStbox(bbox *STBox, border_inc bool) (*Temporal, error) {
 }
 
 // TNPointFromEWKB is the portable fromEWKB of MEOS temporal_from_wkb.
-func TNPointFromEWKB(wkb unsafe.Pointer, size uint) (*TNPoint, error) {
-	r, err := TemporalFromBinary(wkb, size)
+func TNPointFromEWKB(wkb []byte) (*TNPoint, error) {
+	r, err := TemporalFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}
@@ -376,8 +376,8 @@ func TNPointFromHexWKB(hexwkb string) (*TNPoint, error) {
 }
 
 // TNPointFromBinary is the portable fromBinary of MEOS temporal_from_wkb.
-func TNPointFromBinary(wkb unsafe.Pointer, size uint) (*TNPoint, error) {
-	r, err := TemporalFromBinary(wkb, size)
+func TNPointFromBinary(wkb []byte) (*TNPoint, error) {
+	r, err := TemporalFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}

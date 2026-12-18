@@ -203,8 +203,8 @@ func (x *TS2Cell) GridDistance(dest *Temporal) (*Temporal, error) {
 }
 
 // TS2CellFromEWKB is the portable fromEWKB of MEOS temporal_from_wkb.
-func TS2CellFromEWKB(wkb unsafe.Pointer, size uint) (*TS2Cell, error) {
-	r, err := TemporalFromBinary(wkb, size)
+func TS2CellFromEWKB(wkb []byte) (*TS2Cell, error) {
+	r, err := TemporalFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}
@@ -235,8 +235,8 @@ func TS2CellFromHexWKB(hexwkb string) (*TS2Cell, error) {
 }
 
 // TS2CellFromBinary is the portable fromBinary of MEOS temporal_from_wkb.
-func TS2CellFromBinary(wkb unsafe.Pointer, size uint) (*TS2Cell, error) {
-	r, err := TemporalFromBinary(wkb, size)
+func TS2CellFromBinary(wkb []byte) (*TS2Cell, error) {
+	r, err := TemporalFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}

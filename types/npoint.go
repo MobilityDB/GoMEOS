@@ -28,14 +28,14 @@ func NPointFromPointer(p unsafe.Pointer) *NPoint {
 }
 
 // AsEWKB is MEOS npoint_as_ewkb.
-func (x *NPoint) AsEWKB(variant uint8) (unsafe.Pointer, error) {
+func (x *NPoint) AsEWKB(variant uint8) ([]byte, error) {
 	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.NpointAsEWKB(functions.NpointFromPointer(x.Pointer()), variant, unsafe.Pointer(&_size))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	return functions.TakeBytes(_r0, _size), nil
 }
 
 // AsEWKT is MEOS npoint_as_ewkt.
@@ -79,14 +79,14 @@ func (x *NPoint) AsText(maxdd int) (string, error) {
 }
 
 // AsBinary is MEOS npoint_as_wkb.
-func (x *NPoint) AsBinary(variant uint8) (unsafe.Pointer, error) {
+func (x *NPoint) AsBinary(variant uint8) ([]byte, error) {
 	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.NpointAsWKB(functions.NpointFromPointer(x.Pointer()), variant, unsafe.Pointer(&_size))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	return functions.TakeBytes(_r0, _size), nil
 }
 
 // NPointFromHexWKB is MEOS npoint_from_hexwkb.
@@ -99,8 +99,12 @@ func NPointFromHexWKB(hexwkb string) (*NPoint, error) {
 }
 
 // NPointFromBinary is MEOS npoint_from_wkb.
-func NPointFromBinary(wkb unsafe.Pointer, size uint) (*NPoint, error) {
-	_r0, _err := functions.NpointFromWKB(wkb, size)
+func NPointFromBinary(wkb []byte) (*NPoint, error) {
+	var _p_wkb unsafe.Pointer
+	if len(wkb) > 0 {
+		_p_wkb = unsafe.Pointer(&wkb[0])
+	}
+	_r0, _err := functions.NpointFromWKB(_p_wkb, uint(len(wkb)))
 	if _err != nil {
 		return nil, _err
 	}
@@ -343,8 +347,8 @@ func NPointFromGeompointTolerance(gs *Geo, tolerance float64) (*NPoint, error) {
 }
 
 // NPointFromEWKB is the portable fromEWKB of MEOS npoint_from_wkb.
-func NPointFromEWKB(wkb unsafe.Pointer, size uint) (*NPoint, error) {
-	return NPointFromBinary(wkb, size)
+func NPointFromEWKB(wkb []byte) (*NPoint, error) {
+	return NPointFromBinary(wkb)
 }
 
 // NPointFromEWKT is the portable fromEWKT of MEOS npoint_in.

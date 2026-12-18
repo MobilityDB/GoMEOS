@@ -161,8 +161,8 @@ func DateSetFromHexWKB(hexwkb string) (*DateSet, error) {
 }
 
 // DateSetFromBinary is the portable fromBinary of MEOS set_from_wkb.
-func DateSetFromBinary(wkb unsafe.Pointer, size uint) (*DateSet, error) {
-	r, err := SetFromBinary(wkb, size)
+func DateSetFromBinary(wkb []byte) (*DateSet, error) {
+	r, err := SetFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}

@@ -66,8 +66,8 @@ func (x *TGeography) ToTgeometry() (*Temporal, error) {
 }
 
 // TGeographyFromEWKB is the portable fromEWKB of MEOS temporal_from_wkb.
-func TGeographyFromEWKB(wkb unsafe.Pointer, size uint) (*TGeography, error) {
-	r, err := TemporalFromBinary(wkb, size)
+func TGeographyFromEWKB(wkb []byte) (*TGeography, error) {
+	r, err := TemporalFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}
@@ -98,8 +98,8 @@ func TGeographyFromHexWKB(hexwkb string) (*TGeography, error) {
 }
 
 // TGeographyFromBinary is the portable fromBinary of MEOS temporal_from_wkb.
-func TGeographyFromBinary(wkb unsafe.Pointer, size uint) (*TGeography, error) {
-	r, err := TemporalFromBinary(wkb, size)
+func TGeographyFromBinary(wkb []byte) (*TGeography, error) {
+	r, err := TemporalFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}

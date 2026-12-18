@@ -261,8 +261,8 @@ func (x *TPCPoint) Pcid() (uint32, error) {
 }
 
 // TPCPointFromEWKB is the portable fromEWKB of MEOS temporal_from_wkb.
-func TPCPointFromEWKB(wkb unsafe.Pointer, size uint) (*TPCPoint, error) {
-	r, err := TemporalFromBinary(wkb, size)
+func TPCPointFromEWKB(wkb []byte) (*TPCPoint, error) {
+	r, err := TemporalFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}
@@ -293,8 +293,8 @@ func TPCPointFromHexWKB(hexwkb string) (*TPCPoint, error) {
 }
 
 // TPCPointFromBinary is the portable fromBinary of MEOS temporal_from_wkb.
-func TPCPointFromBinary(wkb unsafe.Pointer, size uint) (*TPCPoint, error) {
-	r, err := TemporalFromBinary(wkb, size)
+func TPCPointFromBinary(wkb []byte) (*TPCPoint, error) {
+	r, err := TemporalFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}

@@ -340,8 +340,8 @@ func TIntFromHexWKB(hexwkb string) (*TInt, error) {
 }
 
 // TIntFromBinary is the portable fromBinary of MEOS temporal_from_wkb.
-func TIntFromBinary(wkb unsafe.Pointer, size uint) (*TInt, error) {
-	r, err := TemporalFromBinary(wkb, size)
+func TIntFromBinary(wkb []byte) (*TInt, error) {
+	r, err := TemporalFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}

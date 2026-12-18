@@ -35,8 +35,12 @@ func (x *SkipList) Free() error {
 }
 
 // SkipListDeserialize is MEOS taggstate_deserialize.
-func SkipListDeserialize(bytes unsafe.Pointer, size uint) (*SkipList, error) {
-	_r0, _err := functions.TaggstateDeserialize(bytes, size)
+func SkipListDeserialize(bytes []byte) (*SkipList, error) {
+	var _p_bytes unsafe.Pointer
+	if len(bytes) > 0 {
+		_p_bytes = unsafe.Pointer(&bytes[0])
+	}
+	_r0, _err := functions.TaggstateDeserialize(_p_bytes, uint(len(bytes)))
 	if _err != nil {
 		return nil, _err
 	}
@@ -44,12 +48,12 @@ func SkipListDeserialize(bytes unsafe.Pointer, size uint) (*SkipList, error) {
 }
 
 // Serialize is MEOS taggstate_serialize.
-func (x *SkipList) Serialize() (unsafe.Pointer, error) {
+func (x *SkipList) Serialize() ([]byte, error) {
 	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.TaggstateSerialize(functions.SkipListFromPointer(x.Pointer()), unsafe.Pointer(&_size))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	return functions.TakeBytes(_r0, _size), nil
 }

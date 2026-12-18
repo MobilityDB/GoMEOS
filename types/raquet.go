@@ -41,8 +41,12 @@ func RaQuetPixtypeSize(pixtype string) (uint, error) {
 }
 
 // RaQuetFromBinary is MEOS raquet_from_wkb.
-func RaQuetFromBinary(wkb unsafe.Pointer, size uint) (*RaQuet, error) {
-	_r0, _err := functions.RaquetFromWKB(wkb, size)
+func RaQuetFromBinary(wkb []byte) (*RaQuet, error) {
+	var _p_wkb unsafe.Pointer
+	if len(wkb) > 0 {
+		_p_wkb = unsafe.Pointer(&wkb[0])
+	}
+	_r0, _err := functions.RaquetFromWKB(_p_wkb, uint(len(wkb)))
 	if _err != nil {
 		return nil, _err
 	}
@@ -59,14 +63,14 @@ func RaQuetFromHexWKB(hexwkb string) (*RaQuet, error) {
 }
 
 // AsBinary is MEOS raquet_as_wkb.
-func (x *RaQuet) AsBinary(variant uint8) (unsafe.Pointer, error) {
+func (x *RaQuet) AsBinary(variant uint8) ([]byte, error) {
 	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.RaquetAsWKB(x.Pointer(), variant, unsafe.Pointer(&_size))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	return functions.TakeBytes(_r0, _size), nil
 }
 
 // AsHexWKB is MEOS raquet_as_hexwkb.
@@ -90,12 +94,16 @@ func (x *RaQuet) AsCoverageJSON() (string, error) {
 }
 
 // RaQuetMake is MEOS raquet_make.
-func RaQuetMake(quadbin Quadbin, width int32, height int32, pixtype string, nodata float64, has_nodata bool, pixels unsafe.Pointer, pixels_size uint) (*RaQuet, error) {
+func RaQuetMake(quadbin Quadbin, width int32, height int32, pixtype string, nodata float64, has_nodata bool, pixels []byte) (*RaQuet, error) {
+	var _p_pixels unsafe.Pointer
+	if len(pixels) > 0 {
+		_p_pixels = unsafe.Pointer(&pixels[0])
+	}
 	_e_pixtype, _err := functions.MeospixtypeFromString(pixtype)
 	if _err != nil {
 		return nil, _err
 	}
-	_r0, _err := functions.RaquetMake(functions.Quadbin(quadbin), width, height, _e_pixtype, nodata, has_nodata, pixels, pixels_size)
+	_r0, _err := functions.RaquetMake(functions.Quadbin(quadbin), width, height, _e_pixtype, nodata, has_nodata, _p_pixels, uint(len(pixels)))
 	if _err != nil {
 		return nil, _err
 	}
@@ -122,8 +130,12 @@ func RaQuetRead(path string, quadbin Quadbin) (*RaQuet, error) {
 }
 
 // RaQuetReadBytes is MEOS raquet_read_bytes.
-func RaQuetReadBytes(data unsafe.Pointer, size uint, quadbin Quadbin) (*RaQuet, error) {
-	_r0, _err := functions.RaquetReadBytes(data, size, functions.Quadbin(quadbin))
+func RaQuetReadBytes(data []byte, quadbin Quadbin) (*RaQuet, error) {
+	var _p_data unsafe.Pointer
+	if len(data) > 0 {
+		_p_data = unsafe.Pointer(&data[0])
+	}
+	_r0, _err := functions.RaquetReadBytes(_p_data, uint(len(data)), functions.Quadbin(quadbin))
 	if _err != nil {
 		return nil, _err
 	}
@@ -131,8 +143,12 @@ func RaQuetReadBytes(data unsafe.Pointer, size uint, quadbin Quadbin) (*RaQuet, 
 }
 
 // RaQuetFromRow is MEOS raquet_from_row.
-func RaQuetFromRow(block Quadbin, data unsafe.Pointer, size uint, metadata string, band int) (*RaQuet, error) {
-	_r0, _err := functions.RaquetFromRow(functions.Quadbin(block), data, size, metadata, band)
+func RaQuetFromRow(block Quadbin, data []byte, metadata string, band int) (*RaQuet, error) {
+	var _p_data unsafe.Pointer
+	if len(data) > 0 {
+		_p_data = unsafe.Pointer(&data[0])
+	}
+	_r0, _err := functions.RaquetFromRow(functions.Quadbin(block), _p_data, uint(len(data)), metadata, band)
 	if _err != nil {
 		return nil, _err
 	}
@@ -203,14 +219,14 @@ func (x *RaQuet) BandNoDataValue() (float64, bool, error) {
 }
 
 // Pixels is MEOS raquet_pixels.
-func (x *RaQuet) Pixels() (unsafe.Pointer, error) {
+func (x *RaQuet) Pixels() ([]byte, error) {
 	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.RaquetPixels(x.Pointer(), unsafe.Pointer(&_size))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	return functions.TakeBytes(_r0, _size), nil
 }
 
 // Hash is MEOS raquet_hash.
@@ -331,12 +347,12 @@ func (x *RaQuet) Gt(rq2 *RaQuet) (bool, error) {
 }
 
 // Sortkey is MEOS raquet_sortkey.
-func (x *RaQuet) Sortkey() (unsafe.Pointer, error) {
+func (x *RaQuet) Sortkey() ([]byte, error) {
 	defer runtime.KeepAlive(x)
 	var _size uint64
 	_r0, _err := functions.RaquetSortkey(x.Pointer(), unsafe.Pointer(&_size))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	return functions.TakeBytes(_r0, _size), nil
 }

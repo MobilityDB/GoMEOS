@@ -108,8 +108,8 @@ func (x *NPointSet) Values() ([]*NPoint, error) {
 }
 
 // NPointSetFromEWKB is the portable fromEWKB of MEOS set_from_wkb.
-func NPointSetFromEWKB(wkb unsafe.Pointer, size uint) (*NPointSet, error) {
-	r, err := SetFromBinary(wkb, size)
+func NPointSetFromEWKB(wkb []byte) (*NPointSet, error) {
+	r, err := SetFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}
@@ -140,8 +140,8 @@ func NPointSetFromHexWKB(hexwkb string) (*NPointSet, error) {
 }
 
 // NPointSetFromBinary is the portable fromBinary of MEOS set_from_wkb.
-func NPointSetFromBinary(wkb unsafe.Pointer, size uint) (*NPointSet, error) {
-	r, err := SetFromBinary(wkb, size)
+func NPointSetFromBinary(wkb []byte) (*NPointSet, error) {
+	r, err := SetFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}

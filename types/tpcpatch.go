@@ -284,8 +284,8 @@ func (x *TPCPatch) Swath(maxt *functions.Interval) (*Geo, error) {
 }
 
 // TPCPatchFromEWKB is the portable fromEWKB of MEOS temporal_from_wkb.
-func TPCPatchFromEWKB(wkb unsafe.Pointer, size uint) (*TPCPatch, error) {
-	r, err := TemporalFromBinary(wkb, size)
+func TPCPatchFromEWKB(wkb []byte) (*TPCPatch, error) {
+	r, err := TemporalFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}
@@ -316,8 +316,8 @@ func TPCPatchFromHexWKB(hexwkb string) (*TPCPatch, error) {
 }
 
 // TPCPatchFromBinary is the portable fromBinary of MEOS temporal_from_wkb.
-func TPCPatchFromBinary(wkb unsafe.Pointer, size uint) (*TPCPatch, error) {
-	r, err := TemporalFromBinary(wkb, size)
+func TPCPatchFromBinary(wkb []byte) (*TPCPatch, error) {
+	r, err := TemporalFromBinary(wkb)
 	if err != nil || r == nil {
 		return nil, err
 	}
