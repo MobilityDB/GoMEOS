@@ -1157,7 +1157,7 @@ func TnpointseqFromBaseTstzset(np *Npoint, s *Set) (_r0 *TSequence, _err error) 
 }
 
 // TnpointseqFromBaseTstzspan wraps MEOS C function tnpointseq_from_base_tstzspan.
-func TnpointseqFromBaseTstzspan(np *Npoint, s *Span, interp Interpolation) (_r0 *TSequence, _err error) {
+func TnpointseqFromBaseTstzspan(np *Npoint, s *Span, interp InterpType) (_r0 *TSequence, _err error) {
 	C.meos_errno_reset()
 	_cret := C.tnpointseq_from_base_tstzspan(np._inner, s._inner, C.interpType(interp))
 	if _err = meosError(); _err != nil {
@@ -1167,7 +1167,7 @@ func TnpointseqFromBaseTstzspan(np *Npoint, s *Span, interp Interpolation) (_r0 
 }
 
 // TnpointseqsetFromBaseTstzspanset wraps MEOS C function tnpointseqset_from_base_tstzspanset.
-func TnpointseqsetFromBaseTstzspanset(np *Npoint, ss *SpanSet, interp Interpolation) (_r0 *TSequenceSet, _err error) {
+func TnpointseqsetFromBaseTstzspanset(np *Npoint, ss *SpanSet, interp InterpType) (_r0 *TSequenceSet, _err error) {
 	C.meos_errno_reset()
 	_cret := C.tnpointseqset_from_base_tstzspanset(np._inner, ss._inner, C.interpType(interp))
 	if _err = meosError(); _err != nil {

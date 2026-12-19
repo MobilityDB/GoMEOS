@@ -349,7 +349,7 @@ class Generator:
         """A passthrough type as this package must spell it.
 
         The flat generator declares the catalog's enums and named scalars as Go types
-        of its OWN package -- `Interpolation`, `NullHandleType`, `MeosType` -- so a
+        of its OWN package -- `InterpType`, `NullHandleType`, `MeosType` -- so a
         method carrying one names it `functions.X` here. Go's predeclared types are all
         lower case, which is the discriminator, so a new enum needs no list entry.
         """

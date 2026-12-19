@@ -140,14 +140,428 @@ func takeString(p *C.char, size C.size_t) string {
 	return string(unsafe.Slice((*byte)(unsafe.Pointer(p)), size-1))
 }
 
-// MeosError reports that the MEOS call behind a wrapper failed, carrying the
-// error code MEOS recorded for it.
-type MeosError struct {
+// MeosException reports that the MEOS call behind a wrapper failed, carrying the
+// error code MEOS recorded for it. Each code has a type of its own under it.
+type MeosException struct {
 	Code int
 }
 
-func (e *MeosError) Error() string {
+func (e *MeosException) Error() string {
 	return fmt.Sprintf("meos: error %d", e.Code)
+}
+
+// MeosInternalErrorException reports MEOS_ERR_INTERNAL_ERROR: Unspecified internal error.
+type MeosInternalErrorException struct {
+	MeosException
+}
+
+func (e *MeosInternalErrorException) Unwrap() error {
+	return &e.MeosException
+}
+
+// MeosInternalTypeErrorException reports MEOS_ERR_INTERNAL_TYPE_ERROR: Internal type error.
+type MeosInternalTypeErrorException struct {
+	MeosException
+}
+
+func (e *MeosInternalTypeErrorException) Unwrap() error {
+	return &e.MeosException
+}
+
+// MeosValueOutOfRangeException reports MEOS_ERR_VALUE_OUT_OF_RANGE: Numeric value out of range.
+type MeosValueOutOfRangeException struct {
+	MeosException
+}
+
+func (e *MeosValueOutOfRangeException) Unwrap() error {
+	return &e.MeosException
+}
+
+// MeosDivisionByZeroException reports MEOS_ERR_DIVISION_BY_ZERO: Internal division by zero error.
+type MeosDivisionByZeroException struct {
+	MeosException
+}
+
+func (e *MeosDivisionByZeroException) Unwrap() error {
+	return &e.MeosException
+}
+
+// MeosMemoryAllocErrorException reports MEOS_ERR_MEMORY_ALLOC_ERROR: Internal malloc error.
+type MeosMemoryAllocErrorException struct {
+	MeosException
+}
+
+func (e *MeosMemoryAllocErrorException) Unwrap() error {
+	return &e.MeosException
+}
+
+// MeosAggregationErrorException reports MEOS_ERR_AGGREGATION_ERROR: Internal aggregation error.
+type MeosAggregationErrorException struct {
+	MeosException
+}
+
+func (e *MeosAggregationErrorException) Unwrap() error {
+	return &e.MeosException
+}
+
+// MeosDirectoryErrorException reports MEOS_ERR_DIRECTORY_ERROR: Internal directory error.
+type MeosDirectoryErrorException struct {
+	MeosException
+}
+
+func (e *MeosDirectoryErrorException) Unwrap() error {
+	return &e.MeosException
+}
+
+// MeosFileErrorException reports MEOS_ERR_FILE_ERROR: Internal file error.
+type MeosFileErrorException struct {
+	MeosException
+}
+
+func (e *MeosFileErrorException) Unwrap() error {
+	return &e.MeosException
+}
+
+// MeosOutOfMemoryException reports MEOS_ERR_OUT_OF_MEMORY: Out of memory error.
+type MeosOutOfMemoryException struct {
+	MeosException
+}
+
+func (e *MeosOutOfMemoryException) Unwrap() error {
+	return &e.MeosException
+}
+
+// MeosInvalidArgException reports MEOS_ERR_INVALID_ARG: Invalid argument.
+type MeosInvalidArgException struct {
+	MeosException
+}
+
+func (e *MeosInvalidArgException) Unwrap() error {
+	return &e.MeosException
+}
+
+// MeosInvalidArgTypeException reports MEOS_ERR_INVALID_ARG_TYPE: Invalid argument type.
+type MeosInvalidArgTypeException struct {
+	MeosException
+}
+
+func (e *MeosInvalidArgTypeException) Unwrap() error {
+	return &e.MeosException
+}
+
+// MeosInvalidArgValueException reports MEOS_ERR_INVALID_ARG_VALUE: Invalid argument value.
+type MeosInvalidArgValueException struct {
+	MeosException
+}
+
+func (e *MeosInvalidArgValueException) Unwrap() error {
+	return &e.MeosException
+}
+
+// MeosFeatureNotSupportedException reports MEOS_ERR_FEATURE_NOT_SUPPORTED: Feature not currently supported.
+type MeosFeatureNotSupportedException struct {
+	MeosException
+}
+
+func (e *MeosFeatureNotSupportedException) Unwrap() error {
+	return &e.MeosException
+}
+
+// MeosIndeterminateCollationException reports MEOS_ERR_INDETERMINATE_COLLATION: Indeterminate collation.
+type MeosIndeterminateCollationException struct {
+	MeosException
+}
+
+func (e *MeosIndeterminateCollationException) Unwrap() error {
+	return &e.MeosException
+}
+
+// MeosSyntaxErrorException reports MEOS_ERR_SYNTAX_ERROR: Syntax error.
+type MeosSyntaxErrorException struct {
+	MeosException
+}
+
+func (e *MeosSyntaxErrorException) Unwrap() error {
+	return &e.MeosException
+}
+
+// MeosNullResultException reports MEOS_ERR_NULL_RESULT: Operation returned null.
+type MeosNullResultException struct {
+	MeosException
+}
+
+func (e *MeosNullResultException) Unwrap() error {
+	return &e.MeosException
+}
+
+// MeosMFJSONInputException reports MEOS_ERR_MFJSON_INPUT: MFJSON input error.
+type MeosMFJSONInputException struct {
+	MeosException
+}
+
+func (e *MeosMFJSONInputException) Unwrap() error {
+	return &e.MeosException
+}
+
+// MeosMFJSONOutputException reports MEOS_ERR_MFJSON_OUTPUT: MFJSON output error.
+type MeosMFJSONOutputException struct {
+	MeosException
+}
+
+func (e *MeosMFJSONOutputException) Unwrap() error {
+	return &e.MeosException
+}
+
+// MeosTextInputException reports MEOS_ERR_TEXT_INPUT: Text input error.
+type MeosTextInputException struct {
+	MeosException
+}
+
+func (e *MeosTextInputException) Unwrap() error {
+	return &e.MeosException
+}
+
+// MeosTextOutputException reports MEOS_ERR_TEXT_OUTPUT: Text output error.
+type MeosTextOutputException struct {
+	MeosException
+}
+
+func (e *MeosTextOutputException) Unwrap() error {
+	return &e.MeosException
+}
+
+// MeosWKBInputException reports MEOS_ERR_WKB_INPUT: WKB input error.
+type MeosWKBInputException struct {
+	MeosException
+}
+
+func (e *MeosWKBInputException) Unwrap() error {
+	return &e.MeosException
+}
+
+// MeosWKBOutputException reports MEOS_ERR_WKB_OUTPUT: WKB output error.
+type MeosWKBOutputException struct {
+	MeosException
+}
+
+func (e *MeosWKBOutputException) Unwrap() error {
+	return &e.MeosException
+}
+
+// MeosGeoJSONInputException reports MEOS_ERR_GEOJSON_INPUT: GEOJSON input error.
+type MeosGeoJSONInputException struct {
+	MeosException
+}
+
+func (e *MeosGeoJSONInputException) Unwrap() error {
+	return &e.MeosException
+}
+
+// MeosGeoJSONOutputException reports MEOS_ERR_GEOJSON_OUTPUT: GEOJSON output error.
+type MeosGeoJSONOutputException struct {
+	MeosException
+}
+
+func (e *MeosGeoJSONOutputException) Unwrap() error {
+	return &e.MeosException
+}
+
+// MeosInvalidRegularExpressionException reports MEOS_ERR_INVALID_REGULAR_EXPRESSION: Regular expression error.
+type MeosInvalidRegularExpressionException struct {
+	MeosException
+}
+
+func (e *MeosInvalidRegularExpressionException) Unwrap() error {
+	return &e.MeosException
+}
+
+// MeosDatetimeOutOfRangeException reports MEOS_ERR_DATETIME_OUT_OF_RANGE: Date or time value out of range.
+type MeosDatetimeOutOfRangeException struct {
+	MeosException
+}
+
+func (e *MeosDatetimeOutOfRangeException) Unwrap() error {
+	return &e.MeosException
+}
+
+// MeosNonNumericSQLJSONItemException reports MEOS_ERR_NON_NUMERIC_SQL_JSON_ITEM: Non-numeric SQL/JSON item.
+type MeosNonNumericSQLJSONItemException struct {
+	MeosException
+}
+
+func (e *MeosNonNumericSQLJSONItemException) Unwrap() error {
+	return &e.MeosException
+}
+
+// MeosInvalidArgumentForSQLJSONDatetimeFunctionException reports MEOS_ERR_INVALID_ARGUMENT_FOR_SQL_JSON_DATETIME_FUNCTION: Invalid argument for an SQL/JSON datetime function.
+type MeosInvalidArgumentForSQLJSONDatetimeFunctionException struct {
+	MeosException
+}
+
+func (e *MeosInvalidArgumentForSQLJSONDatetimeFunctionException) Unwrap() error {
+	return &e.MeosException
+}
+
+// MeosMoreThanOneSQLJSONItemException reports MEOS_ERR_MORE_THAN_ONE_SQL_JSON_ITEM: More than one SQL/JSON item.
+type MeosMoreThanOneSQLJSONItemException struct {
+	MeosException
+}
+
+func (e *MeosMoreThanOneSQLJSONItemException) Unwrap() error {
+	return &e.MeosException
+}
+
+// MeosSingletonSQLJSONItemRequiredException reports MEOS_ERR_SINGLETON_SQL_JSON_ITEM_REQUIRED: Singleton SQL/JSON item required.
+type MeosSingletonSQLJSONItemRequiredException struct {
+	MeosException
+}
+
+func (e *MeosSingletonSQLJSONItemRequiredException) Unwrap() error {
+	return &e.MeosException
+}
+
+// MeosSQLJSONArrayNotFoundException reports MEOS_ERR_SQL_JSON_ARRAY_NOT_FOUND: SQL/JSON array not found.
+type MeosSQLJSONArrayNotFoundException struct {
+	MeosException
+}
+
+func (e *MeosSQLJSONArrayNotFoundException) Unwrap() error {
+	return &e.MeosException
+}
+
+// MeosInvalidSQLJSONSubscriptException reports MEOS_ERR_INVALID_SQL_JSON_SUBSCRIPT: Invalid SQL/JSON subscript.
+type MeosInvalidSQLJSONSubscriptException struct {
+	MeosException
+}
+
+func (e *MeosInvalidSQLJSONSubscriptException) Unwrap() error {
+	return &e.MeosException
+}
+
+// MeosSQLJSONObjectNotFoundException reports MEOS_ERR_SQL_JSON_OBJECT_NOT_FOUND: SQL/JSON object not found.
+type MeosSQLJSONObjectNotFoundException struct {
+	MeosException
+}
+
+func (e *MeosSQLJSONObjectNotFoundException) Unwrap() error {
+	return &e.MeosException
+}
+
+// MeosSQLJSONMemberNotFoundException reports MEOS_ERR_SQL_JSON_MEMBER_NOT_FOUND: SQL/JSON member not found.
+type MeosSQLJSONMemberNotFoundException struct {
+	MeosException
+}
+
+func (e *MeosSQLJSONMemberNotFoundException) Unwrap() error {
+	return &e.MeosException
+}
+
+// MeosSQLJSONNumberNotFoundException reports MEOS_ERR_SQL_JSON_NUMBER_NOT_FOUND: SQL/JSON number not found.
+type MeosSQLJSONNumberNotFoundException struct {
+	MeosException
+}
+
+func (e *MeosSQLJSONNumberNotFoundException) Unwrap() error {
+	return &e.MeosException
+}
+
+// MeosDuplicateJSONObjectKeyValueException reports MEOS_ERR_DUPLICATE_JSON_OBJECT_KEY_VALUE: Duplicate JSON object key value.
+type MeosDuplicateJSONObjectKeyValueException struct {
+	MeosException
+}
+
+func (e *MeosDuplicateJSONObjectKeyValueException) Unwrap() error {
+	return &e.MeosException
+}
+
+// MeosUndefinedObjectException reports MEOS_ERR_UNDEFINED_OBJECT: Undefined object.
+type MeosUndefinedObjectException struct {
+	MeosException
+}
+
+func (e *MeosUndefinedObjectException) Unwrap() error {
+	return &e.MeosException
+}
+
+// newMeosException answers the error of the type of a MEOS error code.
+func newMeosException(code int) error {
+	switch code {
+	case 1:
+		return &MeosInternalErrorException{MeosException{Code: code}}
+	case 2:
+		return &MeosInternalTypeErrorException{MeosException{Code: code}}
+	case 3:
+		return &MeosValueOutOfRangeException{MeosException{Code: code}}
+	case 4:
+		return &MeosDivisionByZeroException{MeosException{Code: code}}
+	case 5:
+		return &MeosMemoryAllocErrorException{MeosException{Code: code}}
+	case 6:
+		return &MeosAggregationErrorException{MeosException{Code: code}}
+	case 7:
+		return &MeosDirectoryErrorException{MeosException{Code: code}}
+	case 8:
+		return &MeosFileErrorException{MeosException{Code: code}}
+	case 9:
+		return &MeosOutOfMemoryException{MeosException{Code: code}}
+	case 10:
+		return &MeosInvalidArgException{MeosException{Code: code}}
+	case 11:
+		return &MeosInvalidArgTypeException{MeosException{Code: code}}
+	case 12:
+		return &MeosInvalidArgValueException{MeosException{Code: code}}
+	case 13:
+		return &MeosFeatureNotSupportedException{MeosException{Code: code}}
+	case 14:
+		return &MeosIndeterminateCollationException{MeosException{Code: code}}
+	case 15:
+		return &MeosSyntaxErrorException{MeosException{Code: code}}
+	case 16:
+		return &MeosNullResultException{MeosException{Code: code}}
+	case 20:
+		return &MeosMFJSONInputException{MeosException{Code: code}}
+	case 21:
+		return &MeosMFJSONOutputException{MeosException{Code: code}}
+	case 22:
+		return &MeosTextInputException{MeosException{Code: code}}
+	case 23:
+		return &MeosTextOutputException{MeosException{Code: code}}
+	case 24:
+		return &MeosWKBInputException{MeosException{Code: code}}
+	case 25:
+		return &MeosWKBOutputException{MeosException{Code: code}}
+	case 26:
+		return &MeosGeoJSONInputException{MeosException{Code: code}}
+	case 27:
+		return &MeosGeoJSONOutputException{MeosException{Code: code}}
+	case 29:
+		return &MeosInvalidRegularExpressionException{MeosException{Code: code}}
+	case 30:
+		return &MeosDatetimeOutOfRangeException{MeosException{Code: code}}
+	case 31:
+		return &MeosNonNumericSQLJSONItemException{MeosException{Code: code}}
+	case 32:
+		return &MeosInvalidArgumentForSQLJSONDatetimeFunctionException{MeosException{Code: code}}
+	case 33:
+		return &MeosMoreThanOneSQLJSONItemException{MeosException{Code: code}}
+	case 34:
+		return &MeosSingletonSQLJSONItemRequiredException{MeosException{Code: code}}
+	case 35:
+		return &MeosSQLJSONArrayNotFoundException{MeosException{Code: code}}
+	case 36:
+		return &MeosInvalidSQLJSONSubscriptException{MeosException{Code: code}}
+	case 37:
+		return &MeosSQLJSONObjectNotFoundException{MeosException{Code: code}}
+	case 38:
+		return &MeosSQLJSONMemberNotFoundException{MeosException{Code: code}}
+	case 39:
+		return &MeosSQLJSONNumberNotFoundException{MeosException{Code: code}}
+	case 40:
+		return &MeosDuplicateJSONObjectKeyValueException{MeosException{Code: code}}
+	case 41:
+		return &MeosUndefinedObjectException{MeosException{Code: code}}
+	}
+	return &MeosException{Code: code}
 }
 
 // meosError reads the out-of-band state MEOS sets when a call fails, and
@@ -166,7 +580,7 @@ func (e *MeosError) Error() string {
 func meosError() error {
 	if code := int(C.meos_errno()); code != 0 {
 		C.meos_errno_reset()
-		return &MeosError{Code: code}
+		return newMeosException(code)
 	}
 	return nil
 }

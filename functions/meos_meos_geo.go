@@ -3187,7 +3187,7 @@ func TgeoseqFromBaseTstzset(gs *Geom, s *Set) (_r0 *TSequence, _err error) {
 }
 
 // TgeoseqFromBaseTstzspan wraps MEOS C function tgeoseq_from_base_tstzspan.
-func TgeoseqFromBaseTstzspan(gs *Geom, s *Span, interp Interpolation) (_r0 *TSequence, _err error) {
+func TgeoseqFromBaseTstzspan(gs *Geom, s *Span, interp InterpType) (_r0 *TSequence, _err error) {
 	C.meos_errno_reset()
 	_cret := C.tgeoseq_from_base_tstzspan(gs._inner, s._inner, C.interpType(interp))
 	if _err = meosError(); _err != nil {
@@ -3197,7 +3197,7 @@ func TgeoseqFromBaseTstzspan(gs *Geom, s *Span, interp Interpolation) (_r0 *TSeq
 }
 
 // TgeoseqsetFromBaseTstzspanset wraps MEOS C function tgeoseqset_from_base_tstzspanset.
-func TgeoseqsetFromBaseTstzspanset(gs *Geom, ss *SpanSet, interp Interpolation) (_r0 *TSequenceSet, _err error) {
+func TgeoseqsetFromBaseTstzspanset(gs *Geom, ss *SpanSet, interp InterpType) (_r0 *TSequenceSet, _err error) {
 	C.meos_errno_reset()
 	_cret := C.tgeoseqset_from_base_tstzspanset(gs._inner, ss._inner, C.interpType(interp))
 	if _err = meosError(); _err != nil {
@@ -3237,7 +3237,7 @@ func TpointseqFromBaseTstzset(gs *Geom, s *Set) (_r0 *TSequence, _err error) {
 }
 
 // TpointseqFromBaseTstzspan wraps MEOS C function tpointseq_from_base_tstzspan.
-func TpointseqFromBaseTstzspan(gs *Geom, s *Span, interp Interpolation) (_r0 *TSequence, _err error) {
+func TpointseqFromBaseTstzspan(gs *Geom, s *Span, interp InterpType) (_r0 *TSequence, _err error) {
 	C.meos_errno_reset()
 	_cret := C.tpointseq_from_base_tstzspan(gs._inner, s._inner, C.interpType(interp))
 	if _err = meosError(); _err != nil {
@@ -3247,7 +3247,7 @@ func TpointseqFromBaseTstzspan(gs *Geom, s *Span, interp Interpolation) (_r0 *TS
 }
 
 // TpointseqMakeCoords wraps MEOS C function tpointseq_make_coords.
-func TpointseqMakeCoords(xcoords unsafe.Pointer, ycoords unsafe.Pointer, zcoords unsafe.Pointer, times unsafe.Pointer, count int, srid int32, geodetic bool, lower_inc bool, upper_inc bool, interp Interpolation, normalize bool) (_r0 *TSequence, _err error) {
+func TpointseqMakeCoords(xcoords unsafe.Pointer, ycoords unsafe.Pointer, zcoords unsafe.Pointer, times unsafe.Pointer, count int, srid int32, geodetic bool, lower_inc bool, upper_inc bool, interp InterpType, normalize bool) (_r0 *TSequence, _err error) {
 	var _n_count int32
 	if _n_count, _err = Int32Of(count, "TpointseqMakeCoords(count)"); _err != nil {
 		return
@@ -3261,7 +3261,7 @@ func TpointseqMakeCoords(xcoords unsafe.Pointer, ycoords unsafe.Pointer, zcoords
 }
 
 // TpointseqsetFromBaseTstzspanset wraps MEOS C function tpointseqset_from_base_tstzspanset.
-func TpointseqsetFromBaseTstzspanset(gs *Geom, ss *SpanSet, interp Interpolation) (_r0 *TSequenceSet, _err error) {
+func TpointseqsetFromBaseTstzspanset(gs *Geom, ss *SpanSet, interp InterpType) (_r0 *TSequenceSet, _err error) {
 	C.meos_errno_reset()
 	_cret := C.tpointseqset_from_base_tstzspanset(gs._inner, ss._inner, C.interpType(interp))
 	if _err = meosError(); _err != nil {

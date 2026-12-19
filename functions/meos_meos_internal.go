@@ -2199,7 +2199,7 @@ func TboolinstIn(str string) (_r0 *TInstant, _err error) {
 }
 
 // TboolseqIn wraps MEOS C function tboolseq_in.
-func TboolseqIn(str string, interp Interpolation) (_r0 *TSequence, _err error) {
+func TboolseqIn(str string, interp InterpType) (_r0 *TSequence, _err error) {
 	_c_str := C.CString(str)
 	defer C.free(unsafe.Pointer(_c_str))
 	C.meos_errno_reset()
@@ -2247,7 +2247,7 @@ func TfloatinstIn(str string) (_r0 *TInstant, _err error) {
 }
 
 // TfloatseqIn wraps MEOS C function tfloatseq_in.
-func TfloatseqIn(str string, interp Interpolation) (_r0 *TSequence, _err error) {
+func TfloatseqIn(str string, interp InterpType) (_r0 *TSequence, _err error) {
 	_c_str := C.CString(str)
 	defer C.free(unsafe.Pointer(_c_str))
 	C.meos_errno_reset()
@@ -2311,7 +2311,7 @@ func TbigintinstIn(str string) (_r0 *TInstant, _err error) {
 }
 
 // TbigintseqIn wraps MEOS C function tbigintseq_in.
-func TbigintseqIn(str string, interp Interpolation) (_r0 *TSequence, _err error) {
+func TbigintseqIn(str string, interp InterpType) (_r0 *TSequence, _err error) {
 	_c_str := C.CString(str)
 	defer C.free(unsafe.Pointer(_c_str))
 	C.meos_errno_reset()
@@ -2347,7 +2347,7 @@ func TintinstIn(str string) (_r0 *TInstant, _err error) {
 }
 
 // TintseqIn wraps MEOS C function tintseq_in.
-func TintseqIn(str string, interp Interpolation) (_r0 *TSequence, _err error) {
+func TintseqIn(str string, interp InterpType) (_r0 *TSequence, _err error) {
 	_c_str := C.CString(str)
 	defer C.free(unsafe.Pointer(_c_str))
 	C.meos_errno_reset()
@@ -2371,7 +2371,7 @@ func TintseqsetIn(str string) (_r0 *TSequenceSet, _err error) {
 }
 
 // TsequenceIn wraps MEOS C function tsequence_in.
-func TsequenceIn(str string, temptype MeosType, interp Interpolation) (_r0 *TSequence, _err error) {
+func TsequenceIn(str string, temptype MeosType, interp InterpType) (_r0 *TSequence, _err error) {
 	_c_str := C.CString(str)
 	defer C.free(unsafe.Pointer(_c_str))
 	C.meos_errno_reset()
@@ -2399,7 +2399,7 @@ func TsequenceOut(seq *TSequence, maxdd int) (_r0 string, _err error) {
 }
 
 // TsequencesetIn wraps MEOS C function tsequenceset_in.
-func TsequencesetIn(str string, temptype MeosType, interp Interpolation) (_r0 *TSequenceSet, _err error) {
+func TsequencesetIn(str string, temptype MeosType, interp InterpType) (_r0 *TSequenceSet, _err error) {
 	_c_str := C.CString(str)
 	defer C.free(unsafe.Pointer(_c_str))
 	C.meos_errno_reset()
@@ -2439,7 +2439,7 @@ func TtextinstIn(str string) (_r0 *TInstant, _err error) {
 }
 
 // TtextseqIn wraps MEOS C function ttextseq_in.
-func TtextseqIn(str string, interp Interpolation) (_r0 *TSequence, _err error) {
+func TtextseqIn(str string, interp InterpType) (_r0 *TSequence, _err error) {
 	_c_str := C.CString(str)
 	defer C.free(unsafe.Pointer(_c_str))
 	C.meos_errno_reset()
@@ -2565,7 +2565,7 @@ func TsequenceFromBaseTstzset(value uintptr, temptype MeosType, s *Set) (_r0 *TS
 }
 
 // TsequenceFromBaseTstzspan wraps MEOS C function tsequence_from_base_tstzspan.
-func TsequenceFromBaseTstzspan(value uintptr, temptype MeosType, s *Span, interp Interpolation) (_r0 *TSequence, _err error) {
+func TsequenceFromBaseTstzspan(value uintptr, temptype MeosType, s *Span, interp InterpType) (_r0 *TSequence, _err error) {
 	C.meos_errno_reset()
 	_cret := C.tsequence_from_base_tstzspan(C.Datum(value), C.MeosType(temptype), s._inner, C.interpType(interp))
 	if _err = meosError(); _err != nil {
@@ -2575,7 +2575,7 @@ func TsequenceFromBaseTstzspan(value uintptr, temptype MeosType, s *Span, interp
 }
 
 // TsequenceMakeExp wraps MEOS C function tsequence_make_exp.
-func TsequenceMakeExp(instants unsafe.Pointer, count int, maxcount int, lower_inc bool, upper_inc bool, interp Interpolation, normalize bool) (_r0 *TSequence, _err error) {
+func TsequenceMakeExp(instants unsafe.Pointer, count int, maxcount int, lower_inc bool, upper_inc bool, interp InterpType, normalize bool) (_r0 *TSequence, _err error) {
 	var _n_count int32
 	if _n_count, _err = Int32Of(count, "TsequenceMakeExp(count)"); _err != nil {
 		return
@@ -2593,7 +2593,7 @@ func TsequenceMakeExp(instants unsafe.Pointer, count int, maxcount int, lower_in
 }
 
 // TsequenceMakeFree wraps MEOS C function tsequence_make_free.
-func TsequenceMakeFree(instants unsafe.Pointer, count int, lower_inc bool, upper_inc bool, interp Interpolation, normalize bool) (_r0 *TSequence, _err error) {
+func TsequenceMakeFree(instants unsafe.Pointer, count int, lower_inc bool, upper_inc bool, interp InterpType, normalize bool) (_r0 *TSequence, _err error) {
 	var _n_count int32
 	if _n_count, _err = Int32Of(count, "TsequenceMakeFree(count)"); _err != nil {
 		return
@@ -2655,7 +2655,7 @@ func TsequencesetFromBaseTemp(value uintptr, temptype MeosType, ss *TSequenceSet
 }
 
 // TsequencesetFromBaseTstzspanset wraps MEOS C function tsequenceset_from_base_tstzspanset.
-func TsequencesetFromBaseTstzspanset(value uintptr, temptype MeosType, ss *SpanSet, interp Interpolation) (_r0 *TSequenceSet, _err error) {
+func TsequencesetFromBaseTstzspanset(value uintptr, temptype MeosType, ss *SpanSet, interp InterpType) (_r0 *TSequenceSet, _err error) {
 	C.meos_errno_reset()
 	_cret := C.tsequenceset_from_base_tstzspanset(C.Datum(value), C.MeosType(temptype), ss._inner, C.interpType(interp))
 	if _err = meosError(); _err != nil {
@@ -3836,7 +3836,7 @@ func TemporalRestart(temp *Temporal, count int) (_err error) {
 }
 
 // TemporalTsequence wraps MEOS C function temporal_tsequence.
-func TemporalTsequence(temp *Temporal, interp Interpolation) (_r0 *TSequence, _err error) {
+func TemporalTsequence(temp *Temporal, interp InterpType) (_r0 *TSequence, _err error) {
 	C.meos_errno_reset()
 	_cret := C.temporal_tsequence(temp._inner, C.interpType(interp))
 	if _err = meosError(); _err != nil {
@@ -3846,7 +3846,7 @@ func TemporalTsequence(temp *Temporal, interp Interpolation) (_r0 *TSequence, _e
 }
 
 // TemporalTsequenceset wraps MEOS C function temporal_tsequenceset.
-func TemporalTsequenceset(temp *Temporal, interp Interpolation) (_r0 *TSequenceSet, _err error) {
+func TemporalTsequenceset(temp *Temporal, interp InterpType) (_r0 *TSequenceSet, _err error) {
 	C.meos_errno_reset()
 	_cret := C.temporal_tsequenceset(temp._inner, C.interpType(interp))
 	if _err = meosError(); _err != nil {
@@ -3876,7 +3876,7 @@ func TinstantShiftTime(inst *TInstant, interv *Interval) (_r0 *TInstant, _err er
 }
 
 // TinstantAsTsequence wraps MEOS C function tinstant_as_tsequence.
-func TinstantAsTsequence(inst *TInstant, interp Interpolation) (_r0 *TSequence, _err error) {
+func TinstantAsTsequence(inst *TInstant, interp InterpType) (_r0 *TSequence, _err error) {
 	C.meos_errno_reset()
 	_cret := C.tinstant_as_tsequence(inst._inner, C.interpType(interp))
 	if _err = meosError(); _err != nil {
@@ -3886,7 +3886,7 @@ func TinstantAsTsequence(inst *TInstant, interp Interpolation) (_r0 *TSequence, 
 }
 
 // TinstantToTsequenceFree wraps MEOS C function tinstant_to_tsequence_free.
-func TinstantToTsequenceFree(inst *TInstant, interp Interpolation) (_r0 *TSequence, _err error) {
+func TinstantToTsequenceFree(inst *TInstant, interp InterpType) (_r0 *TSequence, _err error) {
 	C.meos_errno_reset()
 	_cret := C.tinstant_to_tsequence_free(inst._inner, C.interpType(interp))
 	if _err = meosError(); _err != nil {
@@ -3896,7 +3896,7 @@ func TinstantToTsequenceFree(inst *TInstant, interp Interpolation) (_r0 *TSequen
 }
 
 // TinstantAsTsequenceset wraps MEOS C function tinstant_as_tsequenceset.
-func TinstantAsTsequenceset(inst *TInstant, interp Interpolation) (_r0 *TSequenceSet, _err error) {
+func TinstantAsTsequenceset(inst *TInstant, interp InterpType) (_r0 *TSequenceSet, _err error) {
 	C.meos_errno_reset()
 	_cret := C.tinstant_as_tsequenceset(inst._inner, C.interpType(interp))
 	if _err = meosError(); _err != nil {
@@ -3970,7 +3970,7 @@ func TsequenceRestart(seq *TSequence, count int) (_err error) {
 }
 
 // TsequenceSetInterp wraps MEOS C function tsequence_set_interp.
-func TsequenceSetInterp(seq *TSequence, interp Interpolation) (_r0 *Temporal, _err error) {
+func TsequenceSetInterp(seq *TSequence, interp InterpType) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
 	_cret := C.tsequence_set_interp(seq._inner, C.interpType(interp))
 	if _err = meosError(); _err != nil {
@@ -4038,7 +4038,7 @@ func TsequenceToTsequencesetFree(seq *TSequence) (_r0 *TSequenceSet, _err error)
 }
 
 // TsequenceToTsequencesetInterp wraps MEOS C function tsequence_to_tsequenceset_interp.
-func TsequenceToTsequencesetInterp(seq *TSequence, interp Interpolation) (_r0 *TSequenceSet, _err error) {
+func TsequenceToTsequencesetInterp(seq *TSequence, interp InterpType) (_r0 *TSequenceSet, _err error) {
 	C.meos_errno_reset()
 	_cret := C.tsequence_to_tsequenceset_interp(seq._inner, C.interpType(interp))
 	if _err = meosError(); _err != nil {
@@ -4062,7 +4062,7 @@ func TsequencesetRestart(ss *TSequenceSet, count int) (_err error) {
 }
 
 // TsequencesetSetInterp wraps MEOS C function tsequenceset_set_interp.
-func TsequencesetSetInterp(ss *TSequenceSet, interp Interpolation) (_r0 *Temporal, _err error) {
+func TsequencesetSetInterp(ss *TSequenceSet, interp InterpType) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
 	_cret := C.tsequenceset_set_interp(ss._inner, C.interpType(interp))
 	if _err = meosError(); _err != nil {

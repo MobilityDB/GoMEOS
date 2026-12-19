@@ -2023,7 +2023,7 @@ func TpcpointinstIn(str string) (_r0 *TInstant, _err error) {
 }
 
 // TpcpointseqIn wraps MEOS C function tpcpointseq_in.
-func TpcpointseqIn(str string, interp Interpolation) (_r0 *TSequence, _err error) {
+func TpcpointseqIn(str string, interp InterpType) (_r0 *TSequence, _err error) {
 	_c_str := C.CString(str)
 	defer C.free(unsafe.Pointer(_c_str))
 	C.meos_errno_reset()
@@ -2059,7 +2059,7 @@ func TpcpatchinstIn(str string) (_r0 *TInstant, _err error) {
 }
 
 // TpcpatchseqIn wraps MEOS C function tpcpatchseq_in.
-func TpcpatchseqIn(str string, interp Interpolation) (_r0 *TSequence, _err error) {
+func TpcpatchseqIn(str string, interp InterpType) (_r0 *TSequence, _err error) {
 	_c_str := C.CString(str)
 	defer C.free(unsafe.Pointer(_c_str))
 	C.meos_errno_reset()
@@ -2143,7 +2143,7 @@ func TpcpointseqFromBaseTstzset(pt *Pcpoint, s *Set) (_r0 *TSequence, _err error
 }
 
 // TpcpointseqFromBaseTstzspan wraps MEOS C function tpcpointseq_from_base_tstzspan.
-func TpcpointseqFromBaseTstzspan(pt *Pcpoint, sp *Span, interp Interpolation) (_r0 *TSequence, _err error) {
+func TpcpointseqFromBaseTstzspan(pt *Pcpoint, sp *Span, interp InterpType) (_r0 *TSequence, _err error) {
 	C.meos_errno_reset()
 	_cret := C.tpcpointseq_from_base_tstzspan(pt._inner, sp._inner, C.interpType(interp))
 	if _err = meosError(); _err != nil {
@@ -2153,7 +2153,7 @@ func TpcpointseqFromBaseTstzspan(pt *Pcpoint, sp *Span, interp Interpolation) (_
 }
 
 // TpcpointseqsetFromBaseTstzspanset wraps MEOS C function tpcpointseqset_from_base_tstzspanset.
-func TpcpointseqsetFromBaseTstzspanset(pt *Pcpoint, ss *SpanSet, interp Interpolation) (_r0 *TSequenceSet, _err error) {
+func TpcpointseqsetFromBaseTstzspanset(pt *Pcpoint, ss *SpanSet, interp InterpType) (_r0 *TSequenceSet, _err error) {
 	C.meos_errno_reset()
 	_cret := C.tpcpointseqset_from_base_tstzspanset(pt._inner, ss._inner, C.interpType(interp))
 	if _err = meosError(); _err != nil {
