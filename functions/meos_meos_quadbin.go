@@ -845,7 +845,7 @@ func TquadbininstIn(str string) (_r0 *TInstant, _err error) {
 }
 
 // TquadbinseqIn wraps MEOS C function tquadbinseq_in.
-func TquadbinseqIn(str string, interp Interpolation) (_r0 *TSequence, _err error) {
+func TquadbinseqIn(str string, interp InterpType) (_r0 *TSequence, _err error) {
 	_c_str := C.CString(str)
 	defer C.free(unsafe.Pointer(_c_str))
 	C.meos_errno_reset()

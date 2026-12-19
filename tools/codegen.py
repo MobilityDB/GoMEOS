@@ -319,22 +319,15 @@ WRAPPER_TYPES: dict[str, tuple[str, str]] = {
 }
 
 
-# CODEGEN-REGULAR-EXCEPTION: ENUM_GO_NAME is a NAME MAP, not an exclusion.
-# emit_types() iterates EVERY catalog enum and emits a Go type for each, and
-# configure() maps every one of them for parameters and results; this dict only
-# fixes the Go SPELLING where PascalCase would not produce the name the package
-# already publishes -- `interpType` reaches Go as `Interpolation`, which no
-# mechanical rule yields and which is a published name
-# ([[never-change-api-surface-autonomously]]). Every other enum falls back to
-# `_go_name(c_name)`. Zero enums are dropped or left unclassified.
-ENUM_GO_NAME: dict[str, str] = {
-    "interpType": "Interpolation",
-    "MeosType": "MeosType",
-    "MeosOper": "MeosOper",
-    "nullHandleType": "NullHandleType",
-    "tempSubtype": "TempSubtype",
-    "SkipListType": "SkipListType",
-}
+def enum_go_name(c_name: str) -> str:
+    """The Go name of a catalog enum: the catalog's own name with the one change Go
+    requires of an exported name, its first letter in upper case (`interpType`
+    reads `InterpType`, `MeosType` stays). Its members keep the catalog's names
+    (`INTERP_NONE`), which C already makes unique across every enum, as JMEOS,
+    PyMEOS-CFFI and MEOS.NET name them. It sits beside #_go_name, which spells a
+    function, whose snake_case C name Go must re-case whole; an enum's name is
+    already a type name and needs only the capital."""
+    return c_name[:1].upper() + c_name[1:]
 
 # The catalog's enums, filled in by ``configure``. An enum crosses cgo as its own
 # Go type, and taking the SET from the catalog is what keeps an enum MEOS adds
@@ -366,9 +359,8 @@ def configure(idl: dict) -> None:
 
     A HAND LIST GOES SHORT AND ALSO GOES STALE, in both directions at once, so no
     row naming a catalog type is written by hand.  Each enum crosses cgo as a Go
-    type of its own, its spelling from ENUM_GO_NAME where the published name is
-    not what PascalCase yields, so this and ``emit_types`` cannot disagree about
-    a name.  Each callback is a C function pointer, which cgo represents
+    type of its own, under ``enum_go_name``, so this and ``emit_types`` cannot
+    disagree about a name.  Each callback is a C function pointer, which cgo represents
     uniformly as ``*[0]byte``: the Go side is an opaque unsafe.Pointer cast to it
     at the call, as JMEOS surfaces it as an opaque Pointer.  Each name the
     catalog keeps (``typedefs``: ``TimestampTz`` is ``int64_t``, ``Oid`` is
@@ -385,7 +377,7 @@ def configure(idl: dict) -> None:
     ENUM_TYPES.clear()
     ENUM_TYPES.update(e["name"] for e in idl.get("enums", []) if e.get("name"))
     for c_name in ENUM_TYPES:
-        go_name = ENUM_GO_NAME.get(c_name, _go_name(c_name))
+        go_name = enum_go_name(c_name)
         TYPE_MAP[c_name] = TypeMapping(
             go_name, f"C.{c_name}({{}})", f"{go_name}({{}})")
     for cb in idl.get("callbacks", []):
@@ -521,7 +513,7 @@ def emit_types(idl: dict, corpus: str, include_block: str) -> str:
     first_enum = True
     for e in idl.get("enums", []):
         c_name = e["name"]
-        go_name = ENUM_GO_NAME.get(c_name, _go_name(c_name))
+        go_name = enum_go_name(c_name)
         if not referenced(go_name):
             continue
         # As gofmt writes them: a blank line between two declarations, the first under
@@ -530,7 +522,7 @@ def emit_types(idl: dict, corpus: str, include_block: str) -> str:
         first_enum = False
         values = e.get("values", [])
         if values:
-            names = [f"{go_name}_{v['name']}" for v in values]
+            names = [v["name"] for v in values]
             width = max(len(n) for n in names)
             out.append("\nconst (")
             for n, v in zip(names, values):
@@ -768,6 +760,41 @@ def array_element(entry: dict) -> str | None:
 # ``ARRAY_TAKERS["double"] == ("TakeDoubleArray", "float64", "scalar")``.
 # #array_takers fills it from the catalog; tools/objectgen.py reads it.
 ARRAY_TAKERS: dict[str, tuple[str, str, str]] = {}
+
+
+def meos_errors(idl: dict) -> str:
+    """The Go source of the errors a MEOS call reports, from the catalog's error
+    contract (`objectModel.errors`), written into cgo.go beside the helpers
+    #array_takers writes, as the error types of MEOS.js and MEOS.NET are written
+    from the same contract: the base the contract names (`MeosException`)
+    carrying the code, one type per code under the code's `exception` name
+    (`MeosInvalidArgException`), each unwrapping to the base so `errors.As`
+    reaches either, and `newMeosException`, which answers the type of a code. A
+    contract without its base or a code without its name stops the run."""
+    errors = idl.get("objectModel", {}).get("errors", {})
+    base = errors.get("base")
+    codes = [c for c in errors.get("codes", []) if c.get("value")]
+    if not base or not codes:
+        raise SystemExit("codegen: the catalog states no error base or no error codes")
+    out = [f"// {base} reports that the MEOS call behind a wrapper failed, carrying the",
+           "// error code MEOS recorded for it. Each code has a type of its own under it.",
+           f"type {base} struct {{", "\tCode int", "}", "",
+           f"func (e *{base}) Error() string {{",
+           '\treturn fmt.Sprintf("meos: error %d", e.Code)', "}"]
+    for c in codes:
+        name = c.get("exception")
+        if not name:
+            raise SystemExit(f"codegen: the catalog states no exception for {c['name']}")
+        out += ["", f"// {name} reports {c['name']}: {c.get('meaning', '').rstrip('.')}.",
+                f"type {name} struct {{", f"\t{base}", "}", "",
+                f"func (e *{name}) Unwrap() error {{", f"\treturn &e.{base}", "}"]
+    out += ["", "// newMeosException answers the error of the type of a MEOS error code.",
+            "func newMeosException(code int) error {", "\tswitch code {"]
+    for c in codes:
+        out += [f"\tcase {int(c['value'])}:",
+                f"\t\treturn &{c['exception']}{{{base}{{Code: code}}}}"]
+    out += ["\t}", f"\treturn &{base}{{Code: code}}", "}", ""]
+    return "\n".join(out)
 
 _POINTER_TAKER = '''
 // TakePointerArray copies the n pointers of the array a MEOS function answered at
@@ -1546,16 +1573,7 @@ func takeString(p *C.char, size C.size_t) string {
 	return string(unsafe.Slice((*byte)(unsafe.Pointer(p)), size-1))
 }
 
-// MeosError reports that the MEOS call behind a wrapper failed, carrying the
-// error code MEOS recorded for it.
-type MeosError struct {
-	Code int
-}
-
-func (e *MeosError) Error() string {
-	return fmt.Sprintf("meos: error %d", e.Code)
-}
-
+@ERRORS@
 // meosError reads the out-of-band state MEOS sets when a call fails, and
 // clears it so a stale code cannot condemn the next, innocent call.  It
 // returns nil when the call succeeded.
@@ -1572,7 +1590,7 @@ func (e *MeosError) Error() string {
 func meosError() error {
 	if code := int(C.meos_errno()); code != 0 {
 		C.meos_errno_reset()
-		return &MeosError{Code: code}
+		return newMeosException(code)
 	}
 	return nil
 }
@@ -1664,7 +1682,7 @@ def generate(idl_path: Path, out_dir: Path) -> dict:
     # generated wrappers; Go's cgo machinery merges directives across files.
     # with the copy helpers of the array returns (#array_takers)
     (out_dir / "cgo.go").write_text(
-        render("go") + _CGO_FILE.replace("@INCLUDES@", include_block) + array_takers(idl))
+        render("go") + _CGO_FILE.replace("@INCLUDES@", include_block).replace("@ERRORS@", meos_errors(idl)) + array_takers(idl))
 
     # The casts of the time types of Go through the wrappers of the MEOS
     # conversions, copied verbatim beside them (as PyMEOS-CFFI copies

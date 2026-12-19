@@ -931,7 +931,7 @@ func TcbufferseqFromBaseTstzset(cb *Cbuffer, s *Set) (_r0 *TSequence, _err error
 }
 
 // TcbufferseqFromBaseTstzspan wraps MEOS C function tcbufferseq_from_base_tstzspan.
-func TcbufferseqFromBaseTstzspan(cb *Cbuffer, s *Span, interp Interpolation) (_r0 *TSequence, _err error) {
+func TcbufferseqFromBaseTstzspan(cb *Cbuffer, s *Span, interp InterpType) (_r0 *TSequence, _err error) {
 	C.meos_errno_reset()
 	_cret := C.tcbufferseq_from_base_tstzspan(cb._inner, s._inner, C.interpType(interp))
 	if _err = meosError(); _err != nil {
@@ -941,7 +941,7 @@ func TcbufferseqFromBaseTstzspan(cb *Cbuffer, s *Span, interp Interpolation) (_r
 }
 
 // TcbufferseqsetFromBaseTstzspanset wraps MEOS C function tcbufferseqset_from_base_tstzspanset.
-func TcbufferseqsetFromBaseTstzspanset(cb *Cbuffer, ss *SpanSet, interp Interpolation) (_r0 *TSequenceSet, _err error) {
+func TcbufferseqsetFromBaseTstzspanset(cb *Cbuffer, ss *SpanSet, interp InterpType) (_r0 *TSequenceSet, _err error) {
 	C.meos_errno_reset()
 	_cret := C.tcbufferseqset_from_base_tstzspanset(cb._inner, ss._inner, C.interpType(interp))
 	if _err = meosError(); _err != nil {

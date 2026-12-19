@@ -839,7 +839,7 @@ func Ts2cellinstIn(str string) (_r0 *TInstant, _err error) {
 }
 
 // Ts2cellseqIn wraps MEOS C function ts2cellseq_in.
-func Ts2cellseqIn(str string, interp Interpolation) (_r0 *TSequence, _err error) {
+func Ts2cellseqIn(str string, interp InterpType) (_r0 *TSequence, _err error) {
 	_c_str := C.CString(str)
 	defer C.free(unsafe.Pointer(_c_str))
 	C.meos_errno_reset()

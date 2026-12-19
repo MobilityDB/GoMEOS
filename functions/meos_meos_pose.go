@@ -1233,7 +1233,7 @@ func TposeseqFromBaseTstzset(pose *Pose, s *Set) (_r0 *TSequence, _err error) {
 }
 
 // TposeseqFromBaseTstzspan wraps MEOS C function tposeseq_from_base_tstzspan.
-func TposeseqFromBaseTstzspan(pose *Pose, s *Span, interp Interpolation) (_r0 *TSequence, _err error) {
+func TposeseqFromBaseTstzspan(pose *Pose, s *Span, interp InterpType) (_r0 *TSequence, _err error) {
 	C.meos_errno_reset()
 	_cret := C.tposeseq_from_base_tstzspan(pose._inner, s._inner, C.interpType(interp))
 	if _err = meosError(); _err != nil {
@@ -1243,7 +1243,7 @@ func TposeseqFromBaseTstzspan(pose *Pose, s *Span, interp Interpolation) (_r0 *T
 }
 
 // TposeseqsetFromBaseTstzspanset wraps MEOS C function tposeseqset_from_base_tstzspanset.
-func TposeseqsetFromBaseTstzspanset(pose *Pose, ss *SpanSet, interp Interpolation) (_r0 *TSequenceSet, _err error) {
+func TposeseqsetFromBaseTstzspanset(pose *Pose, ss *SpanSet, interp InterpType) (_r0 *TSequenceSet, _err error) {
 	C.meos_errno_reset()
 	_cret := C.tposeseqset_from_base_tstzspanset(pose._inner, ss._inner, C.interpType(interp))
 	if _err = meosError(); _err != nil {
@@ -2660,7 +2660,7 @@ func TposechainseqFromBaseTstzset(pc unsafe.Pointer, s *Set) (_r0 *TSequence, _e
 }
 
 // TposechainseqFromBaseTstzspan wraps MEOS C function tposechainseq_from_base_tstzspan.
-func TposechainseqFromBaseTstzspan(pc unsafe.Pointer, s *Span, interp Interpolation) (_r0 *TSequence, _err error) {
+func TposechainseqFromBaseTstzspan(pc unsafe.Pointer, s *Span, interp InterpType) (_r0 *TSequence, _err error) {
 	C.meos_errno_reset()
 	_cret := C.tposechainseq_from_base_tstzspan((*C.struct_PoseChain)(unsafe.Pointer(pc)), s._inner, C.interpType(interp))
 	if _err = meosError(); _err != nil {
@@ -2670,7 +2670,7 @@ func TposechainseqFromBaseTstzspan(pc unsafe.Pointer, s *Span, interp Interpolat
 }
 
 // TposechainseqsetFromBaseTstzspanset wraps MEOS C function tposechainseqset_from_base_tstzspanset.
-func TposechainseqsetFromBaseTstzspanset(pc unsafe.Pointer, ss *SpanSet, interp Interpolation) (_r0 *TSequenceSet, _err error) {
+func TposechainseqsetFromBaseTstzspanset(pc unsafe.Pointer, ss *SpanSet, interp InterpType) (_r0 *TSequenceSet, _err error) {
 	C.meos_errno_reset()
 	_cret := C.tposechainseqset_from_base_tstzspanset((*C.struct_PoseChain)(unsafe.Pointer(pc)), ss._inner, C.interpType(interp))
 	if _err = meosError(); _err != nil {

@@ -1709,7 +1709,7 @@ func TjsonbinstIn(str string) (_r0 *TInstant, _err error) {
 }
 
 // TjsonbseqIn wraps MEOS C function tjsonbseq_in.
-func TjsonbseqIn(str string, interp Interpolation) (_r0 *TSequence, _err error) {
+func TjsonbseqIn(str string, interp InterpType) (_r0 *TSequence, _err error) {
 	_c_str := C.CString(str)
 	defer C.free(unsafe.Pointer(_c_str))
 	C.meos_errno_reset()
@@ -2377,7 +2377,7 @@ func TjsonbToTbool(temp *Temporal, key string, null_handle NullHandleType) (_r0 
 }
 
 // TjsonbToTfloat wraps MEOS C function tjsonb_to_tfloat.
-func TjsonbToTfloat(temp *Temporal, key string, interp Interpolation, null_handle NullHandleType) (_r0 *Temporal, _err error) {
+func TjsonbToTfloat(temp *Temporal, key string, interp InterpType, null_handle NullHandleType) (_r0 *Temporal, _err error) {
 	_c_key := C.CString(key)
 	defer C.free(unsafe.Pointer(_c_key))
 	C.meos_errno_reset()
@@ -2389,7 +2389,7 @@ func TjsonbToTfloat(temp *Temporal, key string, interp Interpolation, null_handl
 }
 
 // TjsonbToTgeogpoint wraps MEOS C function tjsonb_to_tgeogpoint.
-func TjsonbToTgeogpoint(temp *Temporal, key string, interp Interpolation, null_handle NullHandleType) (_r0 *Temporal, _err error) {
+func TjsonbToTgeogpoint(temp *Temporal, key string, interp InterpType, null_handle NullHandleType) (_r0 *Temporal, _err error) {
 	_c_key := C.CString(key)
 	defer C.free(unsafe.Pointer(_c_key))
 	C.meos_errno_reset()
@@ -2425,7 +2425,7 @@ func TjsonbToTgeometry(temp *Temporal, key string, null_handle NullHandleType) (
 }
 
 // TjsonbToTgeompoint wraps MEOS C function tjsonb_to_tgeompoint.
-func TjsonbToTgeompoint(temp *Temporal, key string, interp Interpolation, null_handle NullHandleType) (_r0 *Temporal, _err error) {
+func TjsonbToTgeompoint(temp *Temporal, key string, interp InterpType, null_handle NullHandleType) (_r0 *Temporal, _err error) {
 	_c_key := C.CString(key)
 	defer C.free(unsafe.Pointer(_c_key))
 	C.meos_errno_reset()

@@ -10276,7 +10276,7 @@ func WKBVariantFromEndian(endian *string) (_r0 uint8, _err error) {
 }
 
 // InterptypeName wraps MEOS C function interptype_name.
-func InterptypeName(interp Interpolation) (_r0 string, _err error) {
+func InterptypeName(interp InterpType) (_r0 string, _err error) {
 	C.meos_errno_reset()
 	_cret := C.interptype_name(C.interpType(interp))
 	if _err = meosError(); _err != nil {
@@ -10286,7 +10286,7 @@ func InterptypeName(interp Interpolation) (_r0 string, _err error) {
 }
 
 // InterptypeFromString wraps MEOS C function interptype_from_string.
-func InterptypeFromString(str string) (_r0 Interpolation, _err error) {
+func InterptypeFromString(str string) (_r0 InterpType, _err error) {
 	_c_str := C.CString(str)
 	defer C.free(unsafe.Pointer(_c_str))
 	C.meos_errno_reset()
@@ -10294,7 +10294,7 @@ func InterptypeFromString(str string) (_r0 Interpolation, _err error) {
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return Interpolation(_cret), nil
+	return InterpType(_cret), nil
 }
 
 // TempsubtypeName wraps MEOS C function tempsubtype_name.
@@ -10562,7 +10562,7 @@ func TfloatseqFromBaseTstzset(d float64, s *Set) (_r0 *TSequence, _err error) {
 }
 
 // TfloatseqFromBaseTstzspan wraps MEOS C function tfloatseq_from_base_tstzspan.
-func TfloatseqFromBaseTstzspan(d float64, s *Span, interp Interpolation) (_r0 *TSequence, _err error) {
+func TfloatseqFromBaseTstzspan(d float64, s *Span, interp InterpType) (_r0 *TSequence, _err error) {
 	C.meos_errno_reset()
 	_cret := C.tfloatseq_from_base_tstzspan(C.double(d), s._inner, C.interpType(interp))
 	if _err = meosError(); _err != nil {
@@ -10572,7 +10572,7 @@ func TfloatseqFromBaseTstzspan(d float64, s *Span, interp Interpolation) (_r0 *T
 }
 
 // TfloatseqsetFromBaseTstzspanset wraps MEOS C function tfloatseqset_from_base_tstzspanset.
-func TfloatseqsetFromBaseTstzspanset(d float64, ss *SpanSet, interp Interpolation) (_r0 *TSequenceSet, _err error) {
+func TfloatseqsetFromBaseTstzspanset(d float64, ss *SpanSet, interp InterpType) (_r0 *TSequenceSet, _err error) {
 	C.meos_errno_reset()
 	_cret := C.tfloatseqset_from_base_tstzspanset(C.double(d), ss._inner, C.interpType(interp))
 	if _err = meosError(); _err != nil {
@@ -10698,7 +10698,7 @@ func TbigintseqsetFromBaseTstzspanset(i int64, ss *SpanSet) (_r0 *TSequenceSet, 
 }
 
 // TsequenceMake wraps MEOS C function tsequence_make.
-func TsequenceMake(instants unsafe.Pointer, count int, lower_inc bool, upper_inc bool, interp Interpolation, normalize bool) (_r0 *TSequence, _err error) {
+func TsequenceMake(instants unsafe.Pointer, count int, lower_inc bool, upper_inc bool, interp InterpType, normalize bool) (_r0 *TSequence, _err error) {
 	var _n_count int32
 	if _n_count, _err = Int32Of(count, "TsequenceMake(count)"); _err != nil {
 		return
@@ -10726,7 +10726,7 @@ func TsequencesetMake(sequences unsafe.Pointer, count int, normalize bool) (_r0 
 }
 
 // TsequencesetMakeGaps wraps MEOS C function tsequenceset_make_gaps.
-func TsequencesetMakeGaps(instants unsafe.Pointer, count int, interp Interpolation, maxt *Interval, maxdist float64) (_r0 *TSequenceSet, _err error) {
+func TsequencesetMakeGaps(instants unsafe.Pointer, count int, interp InterpType, maxt *Interval, maxdist float64) (_r0 *TSequenceSet, _err error) {
 	var _n_count int32
 	if _n_count, _err = Int32Of(count, "TsequencesetMakeGaps(count)"); _err != nil {
 		return
@@ -11849,7 +11849,7 @@ func TemporalScaleTime(temp *Temporal, duration *Interval) (_r0 *Temporal, _err 
 }
 
 // TemporalSetInterp wraps MEOS C function temporal_set_interp.
-func TemporalSetInterp(temp *Temporal, interp Interpolation) (_r0 *Temporal, _err error) {
+func TemporalSetInterp(temp *Temporal, interp InterpType) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
 	_cret := C.temporal_set_interp(temp._inner, C.interpType(interp))
 	if _err = meosError(); _err != nil {
@@ -11889,7 +11889,7 @@ func TemporalAsTinstant(temp *Temporal) (_r0 *TInstant, _err error) {
 }
 
 // TemporalAsTsequence wraps MEOS C function temporal_as_tsequence.
-func TemporalAsTsequence(temp *Temporal, interp Interpolation) (_r0 *TSequence, _err error) {
+func TemporalAsTsequence(temp *Temporal, interp InterpType) (_r0 *TSequence, _err error) {
 	C.meos_errno_reset()
 	_cret := C.temporal_as_tsequence(temp._inner, C.interpType(interp))
 	if _err = meosError(); _err != nil {
@@ -11899,7 +11899,7 @@ func TemporalAsTsequence(temp *Temporal, interp Interpolation) (_r0 *TSequence, 
 }
 
 // TemporalAsTsequenceset wraps MEOS C function temporal_as_tsequenceset.
-func TemporalAsTsequenceset(temp *Temporal, interp Interpolation) (_r0 *TSequenceSet, _err error) {
+func TemporalAsTsequenceset(temp *Temporal, interp InterpType) (_r0 *TSequenceSet, _err error) {
 	C.meos_errno_reset()
 	_cret := C.temporal_as_tsequenceset(temp._inner, C.interpType(interp))
 	if _err = meosError(); _err != nil {
@@ -12039,7 +12039,7 @@ func TbigintShiftValue(temp *Temporal, shift int64) (_r0 *Temporal, _err error) 
 }
 
 // TemporalAppendTinstant wraps MEOS C function temporal_append_tinstant.
-func TemporalAppendTinstant(temp *Temporal, inst *TInstant, interp Interpolation, maxdist float64, maxt *Interval, expand bool) (_r0 *Temporal, _err error) {
+func TemporalAppendTinstant(temp *Temporal, inst *TInstant, interp InterpType, maxdist float64, maxt *Interval, expand bool) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
 	_cret := C.temporal_append_tinstant(temp._inner, inst._inner, C.interpType(interp), C.double(maxdist), maxt.Inner(), C.bool(expand))
 	if _err = meosError(); _err != nil {
@@ -16589,7 +16589,7 @@ func TboolTorCombinefn(state1 *SkipList, state2 *SkipList) (_r0 *SkipList, _err 
 }
 
 // TemporalAppTinstTransfn wraps MEOS C function temporal_app_tinst_transfn.
-func TemporalAppTinstTransfn(state *Temporal, inst *TInstant, interp Interpolation, maxdist float64, maxt *Interval) (_r0 *Temporal, _err error) {
+func TemporalAppTinstTransfn(state *Temporal, inst *TInstant, interp InterpType, maxdist float64, maxt *Interval) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
 	_cret := C.temporal_app_tinst_transfn(state.Inner(), inst._inner, C.interpType(interp), C.double(maxdist), maxt.Inner())
 	if _err = meosError(); _err != nil {
@@ -17019,7 +17019,7 @@ func TemporalTprecision(temp *Temporal, duration *Interval, torigin int64) (_r0 
 }
 
 // TemporalTsample wraps MEOS C function temporal_tsample.
-func TemporalTsample(temp *Temporal, duration *Interval, torigin int64, interp Interpolation) (_r0 *Temporal, _err error) {
+func TemporalTsample(temp *Temporal, duration *Interval, torigin int64, interp InterpType) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
 	_cret := C.temporal_tsample(temp._inner, duration._inner, C.TimestampTz(torigin), C.interpType(interp))
 	if _err = meosError(); _err != nil {

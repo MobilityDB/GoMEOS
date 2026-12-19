@@ -218,7 +218,7 @@ func TrgeometryinstMake(geom *Geom, pose *Pose, t int64) (_r0 *TInstant, _err er
 }
 
 // TrgeometryseqMake wraps MEOS C function trgeometryseq_make.
-func TrgeometryseqMake(geom *Geom, instants unsafe.Pointer, count int, lower_inc bool, upper_inc bool, interp Interpolation, normalize bool) (_r0 *TSequence, _err error) {
+func TrgeometryseqMake(geom *Geom, instants unsafe.Pointer, count int, lower_inc bool, upper_inc bool, interp InterpType, normalize bool) (_r0 *TSequence, _err error) {
 	var _n_count int32
 	if _n_count, _err = Int32Of(count, "TrgeometryseqMake(count)"); _err != nil {
 		return
@@ -246,7 +246,7 @@ func TrgeometryseqsetMake(geom *Geom, sequences unsafe.Pointer, count int, norma
 }
 
 // TrgeometryseqsetMakeGaps wraps MEOS C function trgeometryseqset_make_gaps.
-func TrgeometryseqsetMakeGaps(geom *Geom, instants unsafe.Pointer, count int, interp Interpolation, maxt *Interval, maxdist float64) (_r0 *TSequenceSet, _err error) {
+func TrgeometryseqsetMakeGaps(geom *Geom, instants unsafe.Pointer, count int, interp InterpType, maxt *Interval, maxdist float64) (_r0 *TSequenceSet, _err error) {
 	var _n_count int32
 	if _n_count, _err = Int32Of(count, "TrgeometryseqsetMakeGaps(count)"); _err != nil {
 		return
@@ -722,7 +722,7 @@ func TrgeometryAsTinstant(temp *Temporal) (_r0 *TInstant, _err error) {
 }
 
 // TrgeometryAsTsequence wraps MEOS C function trgeometry_as_tsequence.
-func TrgeometryAsTsequence(temp *Temporal, interp Interpolation) (_r0 *TSequence, _err error) {
+func TrgeometryAsTsequence(temp *Temporal, interp InterpType) (_r0 *TSequence, _err error) {
 	C.meos_errno_reset()
 	_cret := C.trgeometry_as_tsequence(temp._inner, C.interpType(interp))
 	if _err = meosError(); _err != nil {
@@ -732,7 +732,7 @@ func TrgeometryAsTsequence(temp *Temporal, interp Interpolation) (_r0 *TSequence
 }
 
 // TrgeometryAsTsequenceset wraps MEOS C function trgeometry_as_tsequenceset.
-func TrgeometryAsTsequenceset(temp *Temporal, interp Interpolation) (_r0 *TSequenceSet, _err error) {
+func TrgeometryAsTsequenceset(temp *Temporal, interp InterpType) (_r0 *TSequenceSet, _err error) {
 	C.meos_errno_reset()
 	_cret := C.trgeometry_as_tsequenceset(temp._inner, C.interpType(interp))
 	if _err = meosError(); _err != nil {

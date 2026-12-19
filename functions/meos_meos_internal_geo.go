@@ -1004,7 +1004,7 @@ func TgeogpointinstIn(str string) (_r0 *TInstant, _err error) {
 }
 
 // TgeogpointseqIn wraps MEOS C function tgeogpointseq_in.
-func TgeogpointseqIn(str string, interp Interpolation) (_r0 *TSequence, _err error) {
+func TgeogpointseqIn(str string, interp InterpType) (_r0 *TSequence, _err error) {
 	_c_str := C.CString(str)
 	defer C.free(unsafe.Pointer(_c_str))
 	C.meos_errno_reset()
@@ -1040,7 +1040,7 @@ func TgeompointinstIn(str string) (_r0 *TInstant, _err error) {
 }
 
 // TgeompointseqIn wraps MEOS C function tgeompointseq_in.
-func TgeompointseqIn(str string, interp Interpolation) (_r0 *TSequence, _err error) {
+func TgeompointseqIn(str string, interp InterpType) (_r0 *TSequence, _err error) {
 	_c_str := C.CString(str)
 	defer C.free(unsafe.Pointer(_c_str))
 	C.meos_errno_reset()
@@ -1076,7 +1076,7 @@ func TgeographyinstIn(str string) (_r0 *TInstant, _err error) {
 }
 
 // TgeographyseqIn wraps MEOS C function tgeographyseq_in.
-func TgeographyseqIn(str string, interp Interpolation) (_r0 *TSequence, _err error) {
+func TgeographyseqIn(str string, interp InterpType) (_r0 *TSequence, _err error) {
 	_c_str := C.CString(str)
 	defer C.free(unsafe.Pointer(_c_str))
 	C.meos_errno_reset()
@@ -1112,7 +1112,7 @@ func TgeometryinstIn(str string) (_r0 *TInstant, _err error) {
 }
 
 // TgeometryseqIn wraps MEOS C function tgeometryseq_in.
-func TgeometryseqIn(str string, interp Interpolation) (_r0 *TSequence, _err error) {
+func TgeometryseqIn(str string, interp InterpType) (_r0 *TSequence, _err error) {
 	_c_str := C.CString(str)
 	defer C.free(unsafe.Pointer(_c_str))
 	C.meos_errno_reset()

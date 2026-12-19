@@ -514,7 +514,7 @@ func Th3indexinstIn(str string) (_r0 *TInstant, _err error) {
 }
 
 // Th3indexseqIn wraps MEOS C function th3indexseq_in.
-func Th3indexseqIn(str string, interp Interpolation) (_r0 *TSequence, _err error) {
+func Th3indexseqIn(str string, interp InterpType) (_r0 *TSequence, _err error) {
 	_c_str := C.CString(str)
 	defer C.free(unsafe.Pointer(_c_str))
 	C.meos_errno_reset()
