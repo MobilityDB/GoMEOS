@@ -762,6 +762,31 @@ def array_element(entry: dict) -> str | None:
 ARRAY_TAKERS: dict[str, tuple[str, str, str]] = {}
 
 
+BINDING = "GoMEOS"
+
+
+def binding_version() -> str:
+    """The Go source of the version pair of this binding under its own name, beside
+    the version pair of the MEOS it links (`MeosVersion`, `MeosFullVersion`, generated
+    from the catalog), as `binding_version` of MobilityDuck's tools/codegen_duck_udfs.py
+    writes `mobilityduckVersion` and as #meos_errors writes the errors: from #BINDING
+    come `GomeosVersion` and `GomeosFullVersion`, the binding's name with only its
+    first letter in upper case as every exported Go name is, the text they answer
+    (`GoMEOS <module version>`) and the module path, the one go.mod states, which the
+    build information names the version under. tools/templates/version.go.tmpl holds
+    the source, its names written @BINDING@, @Binding@, @binding@ and @MODULE@. A
+    go.mod stating no module stops the run."""
+    go_mod = (Path(__file__).resolve().parent.parent / "go.mod").read_text()
+    module = next((line.split()[1] for line in go_mod.splitlines()
+                   if line.startswith("module ")), None)
+    if not module:
+        raise SystemExit("codegen: go.mod states no module")
+    lower = BINDING.lower()
+    template = (Path(__file__).parent / "templates" / "version.go.tmpl").read_text()
+    return (template.replace("@MODULE@", module).replace("@BINDING@", BINDING)
+            .replace("@Binding@", lower.capitalize()).replace("@binding@", lower))
+
+
 def meos_errors(idl: dict) -> str:
     """The Go source of the errors a MEOS call reports, from the catalog's error
     contract (`objectModel.errors`), written into cgo.go beside the helpers
@@ -1690,10 +1715,8 @@ def generate(idl_path: Path, out_dir: Path) -> dict:
     (out_dir / "casts.go").write_text(
         render("go") + (Path(__file__).parent / "templates" / "casts.go.tmpl").read_text())
 
-    # The version of GoMEOS under its own name, beside the generated MeosVersion,
-    # copied verbatim as the casts are
-    (out_dir / "version.go").write_text(
-        render("go") + (Path(__file__).parent / "templates" / "version.go.tmpl").read_text())
+    # The version of GoMEOS under its own name, beside the generated MeosVersion
+    (out_dir / "version.go").write_text(render("go") + binding_version())
 
     # The type layer (opaque handle structs + enums) the wrappers depend on,
     # restricted to the types the emitted wrappers actually reference.

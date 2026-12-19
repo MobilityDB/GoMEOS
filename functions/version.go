@@ -34,9 +34,9 @@ package functions
 // as the main module GoMEOS has no such tag and the build information reads
 // (devel). A go test binary records no module at all, while every program that
 // requires GoMEOS names it, so a build information naming no GoMEOS is that of
-// its own tests and reads (devel) as well. tools/codegen.py copies this file,
-// tools/templates/version.go.tmpl, verbatim into functions/version.go, as it
-// copies tools/templates/casts.go.tmpl into functions/casts.go.
+// its own tests and reads (devel) as well. tools/codegen.py writes this file,
+// tools/templates/version.go.tmpl, into functions/version.go, its names and
+// module path read from the binding's name and go.mod (#binding_version).
 
 import "runtime/debug"
 
