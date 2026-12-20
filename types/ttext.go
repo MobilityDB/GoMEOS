@@ -132,8 +132,8 @@ func (x *TText) Value() (string, error) {
 	return _r0, nil
 }
 
-// ValueAtTimestamptz is MEOS ttext_value_at_timestamptz.
-func (x *TText) ValueAtTimestamptz(t int64, strict bool) (string, bool, error) {
+// ValueAtTimestamp is MEOS ttext_value_at_timestamptz.
+func (x *TText) ValueAtTimestamp(t int64, strict bool) (string, bool, error) {
 	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TtextValueAtTimestamptz(functions.TemporalFromPointer(x.Pointer()), t, strict)
 	if _err != nil {

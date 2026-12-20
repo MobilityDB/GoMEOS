@@ -177,8 +177,8 @@ func (x *TCBuffer) Value() (*CBuffer, error) {
 	return CBufferFromPointer(_r0.Pointer()), nil
 }
 
-// ValueAtTimestamptz is MEOS tcbuffer_value_at_timestamptz.
-func (x *TCBuffer) ValueAtTimestamptz(t int64, strict bool) (*CBuffer, bool, error) {
+// ValueAtTimestamp is MEOS tcbuffer_value_at_timestamptz.
+func (x *TCBuffer) ValueAtTimestamp(t int64, strict bool) (*CBuffer, bool, error) {
 	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TcbufferValueAtTimestamptz(functions.TemporalFromPointer(x.Pointer()), t, strict)
 	if _err != nil {
@@ -305,8 +305,8 @@ func (x *TCBuffer) Translate(deltax float64, deltay float64) (*Temporal, error) 
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// AtCbuffer is MEOS tcbuffer_at_cbuffer.
-func (x *TCBuffer) AtCbuffer(cb *CBuffer) (*Temporal, error) {
+// AtValue is MEOS tcbuffer_at_cbuffer.
+func (x *TCBuffer) AtValue(cb *CBuffer) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(cb)
 	_r0, _err := functions.TcbufferAtCbuffer(functions.TemporalFromPointer(x.Pointer()), functions.CbufferFromPointer(cb.Pointer()))
@@ -316,8 +316,8 @@ func (x *TCBuffer) AtCbuffer(cb *CBuffer) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// AtGeom is MEOS tcbuffer_at_geom.
-func (x *TCBuffer) AtGeom(gs *Geo) (*Temporal, error) {
+// AtGeometry is MEOS tcbuffer_at_geom.
+func (x *TCBuffer) AtGeometry(gs *Geo) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.TcbufferAtGeom(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
@@ -338,8 +338,8 @@ func (x *TCBuffer) AtStbox(bbox *STBox, border_inc bool) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// MinusCbuffer is MEOS tcbuffer_minus_cbuffer.
-func (x *TCBuffer) MinusCbuffer(cb *CBuffer) (*Temporal, error) {
+// MinusValue is MEOS tcbuffer_minus_cbuffer.
+func (x *TCBuffer) MinusValue(cb *CBuffer) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(cb)
 	_r0, _err := functions.TcbufferMinusCbuffer(functions.TemporalFromPointer(x.Pointer()), functions.CbufferFromPointer(cb.Pointer()))
@@ -349,8 +349,8 @@ func (x *TCBuffer) MinusCbuffer(cb *CBuffer) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// MinusGeom is MEOS tcbuffer_minus_geom.
-func (x *TCBuffer) MinusGeom(gs *Geo) (*Temporal, error) {
+// MinusGeometry is MEOS tcbuffer_minus_geom.
+func (x *TCBuffer) MinusGeometry(gs *Geo) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.TcbufferMinusGeom(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))

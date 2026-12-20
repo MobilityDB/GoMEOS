@@ -218,8 +218,8 @@ func (x *TPCPoint) Unnest(values unsafe.Pointer) ([]*SpanSet, error) {
 	return _out, nil
 }
 
-// ValueAtTimestamptz is MEOS tpcpoint_value_at_timestamptz.
-func (x *TPCPoint) ValueAtTimestamptz(t int64, strict bool) (*PCPoint, bool, error) {
+// ValueAtTimestamp is MEOS tpcpoint_value_at_timestamptz.
+func (x *TPCPoint) ValueAtTimestamp(t int64, strict bool) (*PCPoint, bool, error) {
 	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TpcpointValueAtTimestamptz(functions.TemporalFromPointer(x.Pointer()), t, strict)
 	if _err != nil {

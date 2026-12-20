@@ -191,8 +191,8 @@ func (x *TGeo) Value() (*Geo, error) {
 	return GeoFromPointer(_r0.Pointer()), nil
 }
 
-// ValueAtTimestamptz is MEOS tgeo_value_at_timestamptz.
-func (x *TGeo) ValueAtTimestamptz(t int64, strict bool) (*Geo, bool, error) {
+// ValueAtTimestamp is MEOS tgeo_value_at_timestamptz.
+func (x *TGeo) ValueAtTimestamp(t int64, strict bool) (*Geo, bool, error) {
 	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TgeoValueAtTimestamptz(functions.TemporalFromPointer(x.Pointer()), t, strict)
 	if _err != nil {
@@ -383,8 +383,8 @@ func (x *TGeo) Transscale(deltax float64, deltay float64, xfactor float64, yfact
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// AtGeom is MEOS tgeo_at_geom.
-func (x *TGeo) AtGeom(gs *Geo) (*Temporal, error) {
+// AtGeometry is MEOS tgeo_at_geom.
+func (x *TGeo) AtGeometry(gs *Geo) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.TgeoAtGeom(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
@@ -416,8 +416,8 @@ func (x *TGeo) AtValue(gs *Geo) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// MinusGeom is MEOS tgeo_minus_geom.
-func (x *TGeo) MinusGeom(gs *Geo) (*Temporal, error) {
+// MinusGeometry is MEOS tgeo_minus_geom.
+func (x *TGeo) MinusGeometry(gs *Geo) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.TgeoMinusGeom(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))

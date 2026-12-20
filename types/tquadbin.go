@@ -153,8 +153,8 @@ func (x *TQuadbin) Unnest(values unsafe.Pointer) ([]*SpanSet, error) {
 	return _out, nil
 }
 
-// ValueAtTimestamptz is MEOS tquadbin_value_at_timestamptz.
-func (x *TQuadbin) ValueAtTimestamptz(t int64, strict bool) (Quadbin, bool, error) {
+// ValueAtTimestamp is MEOS tquadbin_value_at_timestamptz.
+func (x *TQuadbin) ValueAtTimestamp(t int64, strict bool) (Quadbin, bool, error) {
 	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TquadbinValueAtTimestamptz(functions.TemporalFromPointer(x.Pointer()), t, strict)
 	if _err != nil {
