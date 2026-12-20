@@ -153,8 +153,8 @@ func (x *TH3Index) Unnest(values unsafe.Pointer) ([]*SpanSet, error) {
 	return _out, nil
 }
 
-// ValueAtTimestamptz is MEOS th3index_value_at_timestamptz.
-func (x *TH3Index) ValueAtTimestamptz(t int64, strict bool) (H3Index, bool, error) {
+// ValueAtTimestamp is MEOS th3index_value_at_timestamptz.
+func (x *TH3Index) ValueAtTimestamp(t int64, strict bool) (H3Index, bool, error) {
 	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.Th3indexValueAtTimestamptz(functions.TemporalFromPointer(x.Pointer()), t, strict)
 	if _err != nil {

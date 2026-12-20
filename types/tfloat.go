@@ -152,8 +152,8 @@ func (x *TFloat) Value() (float64, error) {
 	return _r0, nil
 }
 
-// ValueAtTimestamptz is MEOS tfloat_value_at_timestamptz.
-func (x *TFloat) ValueAtTimestamptz(t int64, strict bool) (float64, bool, error) {
+// ValueAtTimestamp is MEOS tfloat_value_at_timestamptz.
+func (x *TFloat) ValueAtTimestamp(t int64, strict bool) (float64, bool, error) {
 	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TfloatValueAtTimestamptz(functions.TemporalFromPointer(x.Pointer()), t, strict)
 	if _err != nil {

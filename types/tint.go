@@ -152,8 +152,8 @@ func (x *TInt) Value() (int32, error) {
 	return _r0, nil
 }
 
-// ValueAtTimestamptz is MEOS tint_value_at_timestamptz.
-func (x *TInt) ValueAtTimestamptz(t int64, strict bool) (int32, bool, error) {
+// ValueAtTimestamp is MEOS tint_value_at_timestamptz.
+func (x *TInt) ValueAtTimestamp(t int64, strict bool) (int32, bool, error) {
 	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TintValueAtTimestamptz(functions.TemporalFromPointer(x.Pointer()), t, strict)
 	if _err != nil {

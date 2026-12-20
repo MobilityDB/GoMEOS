@@ -153,8 +153,8 @@ func (x *TS2Cell) Unnest(values unsafe.Pointer) ([]*SpanSet, error) {
 	return _out, nil
 }
 
-// ValueAtTimestamptz is MEOS ts2cell_value_at_timestamptz.
-func (x *TS2Cell) ValueAtTimestamptz(t int64, strict bool) (S2Cell, bool, error) {
+// ValueAtTimestamp is MEOS ts2cell_value_at_timestamptz.
+func (x *TS2Cell) ValueAtTimestamp(t int64, strict bool) (S2Cell, bool, error) {
 	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.Ts2cellValueAtTimestamptz(functions.TemporalFromPointer(x.Pointer()), t, strict)
 	if _err != nil {

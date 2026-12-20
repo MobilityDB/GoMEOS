@@ -152,8 +152,8 @@ func (x *TBigInt) Value() (int64, error) {
 	return _r0, nil
 }
 
-// ValueAtTimestamptz is MEOS tbigint_value_at_timestamptz.
-func (x *TBigInt) ValueAtTimestamptz(t int64, strict bool) (int64, bool, error) {
+// ValueAtTimestamp is MEOS tbigint_value_at_timestamptz.
+func (x *TBigInt) ValueAtTimestamp(t int64, strict bool) (int64, bool, error) {
 	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TbigintValueAtTimestamptz(functions.TemporalFromPointer(x.Pointer()), t, strict)
 	if _err != nil {

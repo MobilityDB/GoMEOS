@@ -46,16 +46,16 @@ func outside() int64 {
 	return t
 }
 
-func ExampleTBool_ValueAtTimestamptz_absent() {
+func ExampleTBool_ValueAtTimestamp_absent() {
 	seq, _ := types.TBoolFromText("{FALSE@2022-10-01, FALSE@2022-10-02, TRUE@2022-10-03}")
-	fmt.Println(seq.ValueAtTimestamptz(outside(), true))
+	fmt.Println(seq.ValueAtTimestamp(outside(), true))
 	// Output:
 	// false false <nil>
 }
 
-func ExampleTFloat_ValueAtTimestamptz_absent() {
+func ExampleTFloat_ValueAtTimestamp_absent() {
 	seq, _ := types.TFloatFromText("{1.2@2022-10-01, 2.3@2022-10-02, 3.4@2022-10-03}")
-	fmt.Println(seq.ValueAtTimestamptz(outside(), true))
+	fmt.Println(seq.ValueAtTimestamp(outside(), true))
 	// Output:
 	// 0 false <nil>
 }

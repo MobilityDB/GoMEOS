@@ -212,8 +212,8 @@ func (x *TNPoint) Value() (*NPoint, error) {
 	return NPointFromPointer(_r0.Pointer()), nil
 }
 
-// ValueAtTimestamptz is MEOS tnpoint_value_at_timestamptz.
-func (x *TNPoint) ValueAtTimestamptz(t int64, strict bool) (*NPoint, bool, error) {
+// ValueAtTimestamp is MEOS tnpoint_value_at_timestamptz.
+func (x *TNPoint) ValueAtTimestamp(t int64, strict bool) (*NPoint, bool, error) {
 	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TnpointValueAtTimestamptz(functions.TemporalFromPointer(x.Pointer()), t, strict)
 	if _err != nil {
@@ -280,8 +280,8 @@ func (x *TNPoint) TwCentroid() (*Geo, error) {
 	return GeoFromPointer(_r0.Pointer()), nil
 }
 
-// AtGeom is MEOS tnpoint_at_geom.
-func (x *TNPoint) AtGeom(gs *Geo) (*Temporal, error) {
+// AtGeometry is MEOS tnpoint_at_geom.
+func (x *TNPoint) AtGeometry(gs *Geo) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.TnpointAtGeom(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
@@ -291,8 +291,8 @@ func (x *TNPoint) AtGeom(gs *Geo) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// AtNpoint is MEOS tnpoint_at_npoint.
-func (x *TNPoint) AtNpoint(np *NPoint) (*Temporal, error) {
+// AtValue is MEOS tnpoint_at_npoint.
+func (x *TNPoint) AtValue(np *NPoint) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(np)
 	_r0, _err := functions.TnpointAtNpoint(functions.TemporalFromPointer(x.Pointer()), functions.NpointFromPointer(np.Pointer()))
@@ -302,8 +302,8 @@ func (x *TNPoint) AtNpoint(np *NPoint) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// AtNpointset is MEOS tnpoint_at_npointset.
-func (x *TNPoint) AtNpointset(s *Set) (*Temporal, error) {
+// AtValues is MEOS tnpoint_at_npointset.
+func (x *TNPoint) AtValues(s *Set) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(s)
 	_r0, _err := functions.TnpointAtNpointset(functions.TemporalFromPointer(x.Pointer()), functions.SetFromPointer(s.Pointer()))
@@ -324,8 +324,8 @@ func (x *TNPoint) AtStbox(bbox *STBox, border_inc bool) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// MinusGeom is MEOS tnpoint_minus_geom.
-func (x *TNPoint) MinusGeom(gs *Geo) (*Temporal, error) {
+// MinusGeometry is MEOS tnpoint_minus_geom.
+func (x *TNPoint) MinusGeometry(gs *Geo) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.TnpointMinusGeom(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
@@ -335,8 +335,8 @@ func (x *TNPoint) MinusGeom(gs *Geo) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// MinusNpoint is MEOS tnpoint_minus_npoint.
-func (x *TNPoint) MinusNpoint(np *NPoint) (*Temporal, error) {
+// MinusValue is MEOS tnpoint_minus_npoint.
+func (x *TNPoint) MinusValue(np *NPoint) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(np)
 	_r0, _err := functions.TnpointMinusNpoint(functions.TemporalFromPointer(x.Pointer()), functions.NpointFromPointer(np.Pointer()))
@@ -346,8 +346,8 @@ func (x *TNPoint) MinusNpoint(np *NPoint) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// MinusNpointset is MEOS tnpoint_minus_npointset.
-func (x *TNPoint) MinusNpointset(s *Set) (*Temporal, error) {
+// MinusValues is MEOS tnpoint_minus_npointset.
+func (x *TNPoint) MinusValues(s *Set) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(s)
 	_r0, _err := functions.TnpointMinusNpointset(functions.TemporalFromPointer(x.Pointer()), functions.SetFromPointer(s.Pointer()))

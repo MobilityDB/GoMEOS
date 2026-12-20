@@ -377,8 +377,8 @@ func (x *TPose) Value() (*Pose, error) {
 	return PoseFromPointer(_r0.Pointer()), nil
 }
 
-// ValueAtTimestamptz is MEOS tpose_value_at_timestamptz.
-func (x *TPose) ValueAtTimestamptz(t int64, strict bool) (*Pose, bool, error) {
+// ValueAtTimestamp is MEOS tpose_value_at_timestamptz.
+func (x *TPose) ValueAtTimestamp(t int64, strict bool) (*Pose, bool, error) {
 	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TposeValueAtTimestamptz(functions.TemporalFromPointer(x.Pointer()), t, strict)
 	if _err != nil {
@@ -446,8 +446,8 @@ func (x *TPose) AtElevation(s *Span) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// AtGeom is MEOS tpose_at_geom.
-func (x *TPose) AtGeom(gs *Geo) (*Temporal, error) {
+// AtGeometry is MEOS tpose_at_geom.
+func (x *TPose) AtGeometry(gs *Geo) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.TposeAtGeom(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
@@ -468,8 +468,8 @@ func (x *TPose) AtStbox(bbox *STBox, border_inc bool) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// AtPose is MEOS tpose_at_pose.
-func (x *TPose) AtPose(pose *Pose) (*Temporal, error) {
+// AtValue is MEOS tpose_at_pose.
+func (x *TPose) AtValue(pose *Pose) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(pose)
 	_r0, _err := functions.TposeAtPose(functions.TemporalFromPointer(x.Pointer()), functions.PoseFromPointer(pose.Pointer()))
@@ -490,8 +490,8 @@ func (x *TPose) MinusElevation(s *Span) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// MinusGeom is MEOS tpose_minus_geom.
-func (x *TPose) MinusGeom(gs *Geo) (*Temporal, error) {
+// MinusGeometry is MEOS tpose_minus_geom.
+func (x *TPose) MinusGeometry(gs *Geo) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.TposeMinusGeom(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
@@ -501,8 +501,8 @@ func (x *TPose) MinusGeom(gs *Geo) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// MinusPose is MEOS tpose_minus_pose.
-func (x *TPose) MinusPose(pose *Pose) (*Temporal, error) {
+// MinusValue is MEOS tpose_minus_pose.
+func (x *TPose) MinusValue(pose *Pose) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(pose)
 	_r0, _err := functions.TposeMinusPose(functions.TemporalFromPointer(x.Pointer()), functions.PoseFromPointer(pose.Pointer()))

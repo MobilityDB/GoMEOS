@@ -63,11 +63,11 @@ func ExampleTBool_String() {
 	// t@2022-10-01 00:00:00+00
 }
 
-func ExampleTBool_ValueAtTimestamptz() {
+func ExampleTBool_ValueAtTimestamp() {
 	seq, _ := types.TBoolFromText("{FALSE@2022-10-01, FALSE@2022-10-02,TRUE@2022-10-03}")
 	date, _ := time.Parse("2006-01-02", "2022-10-01")
 	t, _ := functions.DatetimeToTimestamptz(date)
-	fmt.Println(seq.ValueAtTimestamptz(t, true))
+	fmt.Println(seq.ValueAtTimestamp(t, true))
 	// Output:
 	// false true <nil>
 }

@@ -123,8 +123,8 @@ func (x *TJsonb) Value() (*Jsonb, error) {
 	return JsonbFromPointer(_r0.Pointer()), nil
 }
 
-// ValueAtTimestamptz is MEOS tjsonb_value_at_timestamptz.
-func (x *TJsonb) ValueAtTimestamptz(t int64, strict bool) (*Jsonb, bool, error) {
+// ValueAtTimestamp is MEOS tjsonb_value_at_timestamptz.
+func (x *TJsonb) ValueAtTimestamp(t int64, strict bool) (*Jsonb, bool, error) {
 	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TjsonbValueAtTimestamptz(functions.TemporalFromPointer(x.Pointer()), t, strict)
 	if _err != nil {

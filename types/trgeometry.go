@@ -280,8 +280,8 @@ func (x *TRGeometry) ValueN(n int) (*Geo, bool, error) {
 	return GeoFromPointer(_value.Pointer()), true, nil
 }
 
-// ValueAtTimestamptz is MEOS trgeometry_value_at_timestamptz.
-func (x *TRGeometry) ValueAtTimestamptz(t int64, strict bool) (*Geo, bool, error) {
+// ValueAtTimestamp is MEOS trgeometry_value_at_timestamptz.
+func (x *TRGeometry) ValueAtTimestamp(t int64, strict bool) (*Geo, bool, error) {
 	defer runtime.KeepAlive(x)
 	_found, _value, _err := functions.TrgeometryValueAtTimestamptz(functions.TemporalFromPointer(x.Pointer()), t, strict)
 	if _err != nil {
@@ -634,8 +634,8 @@ func (x *TRGeometry) AsTsequenceset(interp string) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// AtGeom is MEOS trgeometry_at_geom.
-func (x *TRGeometry) AtGeom(gs *Geo) (*Temporal, error) {
+// AtGeometry is MEOS trgeometry_at_geom.
+func (x *TRGeometry) AtGeometry(gs *Geo) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.TrgeometryAtGeom(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
@@ -645,8 +645,8 @@ func (x *TRGeometry) AtGeom(gs *Geo) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// MinusGeom is MEOS trgeometry_minus_geom.
-func (x *TRGeometry) MinusGeom(gs *Geo) (*Temporal, error) {
+// MinusGeometry is MEOS trgeometry_minus_geom.
+func (x *TRGeometry) MinusGeometry(gs *Geo) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(gs)
 	_r0, _err := functions.TrgeometryMinusGeom(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))

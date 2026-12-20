@@ -330,7 +330,7 @@ func main() {
 			// fmt.Println("loop commune ", i)
 			// fmt.Println("trip:", tripRec.trip.TPointOut(5))
 			// fmt.Println("commune:", communes[i].geom.GeomOut())
-			atgeom, _ := tripRec.trip.AtGeom(communes[i].geom)
+			atgeom, _ := tripRec.trip.AtGeometry(communes[i].geom)
 			// fmt.Println("atgeomtime success!")
 			if atgeom != nil {
 				d = length(atgeom) / 1000
@@ -342,7 +342,7 @@ func main() {
 		}
 
 		// Compute the distance outside Brussels Region
-		minusgeom, _ := tripRec.trip.MinusGeom(brusselsRegion.geom)
+		minusgeom, _ := tripRec.trip.MinusGeometry(brusselsRegion.geom)
 		if minusgeom != nil {
 			// Calculate the distance of the trip outside Brussels Region
 			d := length(minusgeom) / 1000
