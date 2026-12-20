@@ -64,13 +64,13 @@ func ExampleTGeomPointFromHexEWKB() {
 
 func Example_sequenceAtGeometry() {
 	// A sequence carries the methods of its leaf, and a geometry argument is
-	// a *Geo: TGeomPointSeq reaches TPoint.AtGeom through TGeomPoint, whose
+	// a *Geo: TGeomPointSeq reaches TGeo.AtGeometry through TGeomPoint, whose
 	// restriction MEOS answers as a sequence set. It reads the value as
 	// #ExampleTGeomPointFromText does.
 	temp, _ := types.TGeomPointFromText("[Point(0 0)@2024-12-06, Point(2 0)@2024-12-08]")
 	seq := types.Cast[types.TGeomPointSeq](temp)
 	box, _ := types.GeometryFromText("Polygon((0 -1,1 -1,1 1,0 1,0 -1))")
-	at, err := seq.AtGeom(&box.Geo)
+	at, err := seq.AtGeometry(&box.Geo)
 	fmt.Println(types.Cast[types.TGeomPoint](at), err)
 	// Output:
 	// {[POINT(0 0)@2024-12-06 00:00:00+00, POINT(1 0)@2024-12-07 00:00:00+00]} <nil>

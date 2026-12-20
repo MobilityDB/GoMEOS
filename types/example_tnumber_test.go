@@ -65,11 +65,11 @@ func ExampleTFloat_Values() {
 	// [1.2 2.3 3.4] <nil>
 }
 
-func ExampleTFloat_ValueAtTimestamptz() {
+func ExampleTFloat_ValueAtTimestamp() {
 	seq, _ := types.TFloatFromText(tfloatSeq)
 	date, _ := time.Parse("2006-01-02", "2022-10-01")
 	t, _ := functions.DatetimeToTimestamptz(date)
-	fmt.Println(seq.ValueAtTimestamptz(t, true))
+	fmt.Println(seq.ValueAtTimestamp(t, true))
 	// Output:
 	// 1.2 true <nil>
 }
