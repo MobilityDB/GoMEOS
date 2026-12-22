@@ -605,16 +605,6 @@ func DistanceCbufferSTBOX(cb *Cbuffer, bbox *STBox) (_r0 float64, _err error) {
 	return float64(_cret), nil
 }
 
-// NadCbufferSTBOX wraps MEOS C function nad_cbuffer_stbox.
-func NadCbufferSTBOX(cb *Cbuffer, bbox *STBox) (_r0 float64, _err error) {
-	C.meos_errno_reset()
-	_cret := C.nad_cbuffer_stbox(cb._inner, bbox._inner)
-	if _err = meosError(); _err != nil {
-		return
-	}
-	return float64(_cret), nil
-}
-
 // CbufferCmp wraps MEOS C function cbuffer_cmp.
 func CbufferCmp(cb1 *Cbuffer, cb2 *Cbuffer) (_r0 int, _err error) {
 	C.meos_errno_reset()

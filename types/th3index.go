@@ -716,22 +716,11 @@ func (x *TH3Index) op_teq_th3index_h3index(cell H3Index) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// op_teq_th3index_th3index is MEOS teq_th3index_th3index.
-func (x *TH3Index) op_teq_th3index_th3index(temp2 *Temporal) (*Temporal, error) {
-	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(temp2)
-	_r0, _err := functions.TeqTh3indexTh3index(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return TemporalFromPointer(_r0.Pointer()), nil
-}
-
 // TEqual is the operator tEqual of TH3Index: it calls the MEOS function whose second operand has the type of other.
 func (x *TH3Index) TEqual(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *Temporal:
-		return x.op_teq_th3index_th3index(v)
+		return x.op_teq_temporal_temporal(v)
 	case H3Index:
 		return x.op_teq_th3index_h3index(v)
 	}
@@ -748,22 +737,11 @@ func (x *TH3Index) op_tne_th3index_h3index(cell H3Index) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// op_tne_th3index_th3index is MEOS tne_th3index_th3index.
-func (x *TH3Index) op_tne_th3index_th3index(temp2 *Temporal) (*Temporal, error) {
-	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(temp2)
-	_r0, _err := functions.TneTh3indexTh3index(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return TemporalFromPointer(_r0.Pointer()), nil
-}
-
 // TNotEqual is the operator tNotEqual of TH3Index: it calls the MEOS function whose second operand has the type of other.
 func (x *TH3Index) TNotEqual(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *Temporal:
-		return x.op_tne_th3index_th3index(v)
+		return x.op_tne_temporal_temporal(v)
 	case H3Index:
 		return x.op_tne_th3index_h3index(v)
 	}
@@ -774,7 +752,7 @@ func (x *TH3Index) TNotEqual(other any) (*Temporal, error) {
 func (x *TH3Index) TemporalEqual(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *Temporal:
-		return x.op_teq_th3index_th3index(v)
+		return x.op_teq_temporal_temporal(v)
 	case H3Index:
 		return x.op_teq_th3index_h3index(v)
 	}
@@ -785,7 +763,7 @@ func (x *TH3Index) TemporalEqual(other any) (*Temporal, error) {
 func (x *TH3Index) TemporalNotEqual(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *Temporal:
-		return x.op_tne_th3index_th3index(v)
+		return x.op_tne_temporal_temporal(v)
 	case H3Index:
 		return x.op_tne_th3index_h3index(v)
 	}

@@ -1268,16 +1268,6 @@ func TeqTs2cellS2cell(temp *Temporal, cell S2CellId) (_r0 *Temporal, _err error)
 	return &Temporal{_inner: _cret}, nil
 }
 
-// TeqTs2cellTs2cell wraps MEOS C function teq_ts2cell_ts2cell.
-func TeqTs2cellTs2cell(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
-	_cret := C.teq_ts2cell_ts2cell(temp1._inner, temp2._inner)
-	if _err = meosError(); _err != nil {
-		return
-	}
-	return &Temporal{_inner: _cret}, nil
-}
-
 // TneS2cellTs2cell wraps MEOS C function tne_s2cell_ts2cell.
 func TneS2cellTs2cell(cell S2CellId, temp *Temporal) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -1292,16 +1282,6 @@ func TneS2cellTs2cell(cell S2CellId, temp *Temporal) (_r0 *Temporal, _err error)
 func TneTs2cellS2cell(temp *Temporal, cell S2CellId) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
 	_cret := C.tne_ts2cell_s2cell(temp._inner, C.S2CellId(cell))
-	if _err = meosError(); _err != nil {
-		return
-	}
-	return &Temporal{_inner: _cret}, nil
-}
-
-// TneTs2cellTs2cell wraps MEOS C function tne_ts2cell_ts2cell.
-func TneTs2cellTs2cell(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
-	_cret := C.tne_ts2cell_ts2cell(temp1._inner, temp2._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}

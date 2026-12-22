@@ -705,14 +705,17 @@ func (x *CBuffer) op_distance_cbuffer_geo(gs *Geo) (float64, bool, error) {
 }
 
 // op_distance_cbuffer_stbox is MEOS distance_cbuffer_stbox.
-func (x *CBuffer) op_distance_cbuffer_stbox(bbox *STBox) (float64, error) {
+func (x *CBuffer) op_distance_cbuffer_stbox(bbox *STBox) (float64, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(bbox)
 	_r0, _err := functions.DistanceCbufferSTBOX(functions.CbufferFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
 	if _err != nil {
-		return 0, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
 }
 
 // Distance is the operator distance of CBuffer: it calls the MEOS function whose second operand has the type of other.
@@ -723,8 +726,7 @@ func (x *CBuffer) Distance(other any) (float64, bool, error) {
 	case *Geo:
 		return x.op_distance_cbuffer_geo(v)
 	case *STBox:
-		r, err := x.op_distance_cbuffer_stbox(v)
-		return r, err == nil, err
+		return x.op_distance_cbuffer_stbox(v)
 	}
 	return 0, false, fmt.Errorf("Distance of CBuffer takes no %T", other)
 }
@@ -989,25 +991,6 @@ func (x *CBuffer) op_minus_cbuffer_set(s *Set) (*Set, error) {
 // Minus is the operator minus of CBuffer, MEOS minus_cbuffer_set.
 func (x *CBuffer) Minus(s *Set) (*Set, error) {
 	return x.op_minus_cbuffer_set(s)
-}
-
-// op_nad_cbuffer_stbox is MEOS nad_cbuffer_stbox.
-func (x *CBuffer) op_nad_cbuffer_stbox(bbox *STBox) (float64, bool, error) {
-	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(bbox)
-	_r0, _err := functions.NadCbufferSTBOX(functions.CbufferFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
-	if _err != nil {
-		return 0, false, _err
-	}
-	if _r0 < 0 {
-		return 0, false, nil
-	}
-	return _r0, true, nil
-}
-
-// Nad is the operator nad of CBuffer, MEOS nad_cbuffer_stbox.
-func (x *CBuffer) Nad(bbox *STBox) (float64, bool, error) {
-	return x.op_nad_cbuffer_stbox(bbox)
 }
 
 // op_tcontains_cbuffer_tcbuffer is MEOS tcontains_cbuffer_tcbuffer.
