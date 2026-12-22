@@ -883,16 +883,6 @@ func TeqTh3indexH3index(temp *Temporal, cell H3Index) (_r0 *Temporal, _err error
 	return &Temporal{_inner: _cret}, nil
 }
 
-// TeqTh3indexTh3index wraps MEOS C function teq_th3index_th3index.
-func TeqTh3indexTh3index(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
-	_cret := C.teq_th3index_th3index(temp1._inner, temp2._inner)
-	if _err = meosError(); _err != nil {
-		return
-	}
-	return &Temporal{_inner: _cret}, nil
-}
-
 // TneH3indexTh3index wraps MEOS C function tne_h3index_th3index.
 func TneH3indexTh3index(cell H3Index, temp *Temporal) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -907,16 +897,6 @@ func TneH3indexTh3index(cell H3Index, temp *Temporal) (_r0 *Temporal, _err error
 func TneTh3indexH3index(temp *Temporal, cell H3Index) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
 	_cret := C.tne_th3index_h3index(temp._inner, C.H3Index(cell))
-	if _err = meosError(); _err != nil {
-		return
-	}
-	return &Temporal{_inner: _cret}, nil
-}
-
-// TneTh3indexTh3index wraps MEOS C function tne_th3index_th3index.
-func TneTh3indexTh3index(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
-	_cret := C.tne_th3index_th3index(temp1._inner, temp2._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}

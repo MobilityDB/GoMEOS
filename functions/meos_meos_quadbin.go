@@ -1234,16 +1234,6 @@ func TeqTquadbinQuadbin(temp *Temporal, cell Quadbin) (_r0 *Temporal, _err error
 	return &Temporal{_inner: _cret}, nil
 }
 
-// TeqTquadbinTquadbin wraps MEOS C function teq_tquadbin_tquadbin.
-func TeqTquadbinTquadbin(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
-	_cret := C.teq_tquadbin_tquadbin(temp1._inner, temp2._inner)
-	if _err = meosError(); _err != nil {
-		return
-	}
-	return &Temporal{_inner: _cret}, nil
-}
-
 // TneQuadbinTquadbin wraps MEOS C function tne_quadbin_tquadbin.
 func TneQuadbinTquadbin(cell Quadbin, temp *Temporal) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
@@ -1258,16 +1248,6 @@ func TneQuadbinTquadbin(cell Quadbin, temp *Temporal) (_r0 *Temporal, _err error
 func TneTquadbinQuadbin(temp *Temporal, cell Quadbin) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()
 	_cret := C.tne_tquadbin_quadbin(temp._inner, C.Quadbin(cell))
-	if _err = meosError(); _err != nil {
-		return
-	}
-	return &Temporal{_inner: _cret}, nil
-}
-
-// TneTquadbinTquadbin wraps MEOS C function tne_tquadbin_tquadbin.
-func TneTquadbinTquadbin(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
-	_cret := C.tne_tquadbin_tquadbin(temp1._inner, temp2._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}

@@ -82,6 +82,17 @@ func (x *DateSet) Origins(zone string) (*Set, error) {
 	return SetFromPointer(_r0.Pointer()), nil
 }
 
+// OriginsInterval is MEOS dateset_origins_interval.
+func (x *DateSet) OriginsInterval(zone string, local *functions.Interval) (*Set, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(local)
+	_r0, _err := functions.DatesetOriginsInterval(functions.SetFromPointer(x.Pointer()), zone, local)
+	if _err != nil {
+		return nil, _err
+	}
+	return SetFromPointer(_r0.Pointer()), nil
+}
+
 // ToTstzset is MEOS dateset_to_tstzset.
 func (x *DateSet) ToTstzset() (*Set, error) {
 	defer runtime.KeepAlive(x)

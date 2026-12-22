@@ -1945,6 +1945,18 @@ func DatesetOrigins(s *Set, zone string) (_r0 *Set, _err error) {
 	return &Set{_inner: _cret}, nil
 }
 
+// DatesetOriginsInterval wraps MEOS C function dateset_origins_interval.
+func DatesetOriginsInterval(s *Set, zone string, local *Interval) (_r0 *Set, _err error) {
+	_c_zone := C.cstring_to_text(C.CString(zone))
+	defer C.free(unsafe.Pointer(_c_zone))
+	C.meos_errno_reset()
+	_cret := C.dateset_origins_interval(s._inner, _c_zone, local._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Set{_inner: _cret}, nil
+}
+
 // DatesetToTstzset wraps MEOS C function dateset_to_tstzset.
 func DatesetToTstzset(s *Set) (_r0 *Set, _err error) {
 	C.meos_errno_reset()

@@ -511,22 +511,11 @@ func (x *TS2Cell) op_teq_ts2cell_s2cell(cell S2Cell) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// op_teq_ts2cell_ts2cell is MEOS teq_ts2cell_ts2cell.
-func (x *TS2Cell) op_teq_ts2cell_ts2cell(temp2 *Temporal) (*Temporal, error) {
-	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(temp2)
-	_r0, _err := functions.TeqTs2cellTs2cell(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return TemporalFromPointer(_r0.Pointer()), nil
-}
-
 // TEqual is the operator tEqual of TS2Cell: it calls the MEOS function whose second operand has the type of other.
 func (x *TS2Cell) TEqual(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *Temporal:
-		return x.op_teq_ts2cell_ts2cell(v)
+		return x.op_teq_temporal_temporal(v)
 	case S2Cell:
 		return x.op_teq_ts2cell_s2cell(v)
 	}
@@ -543,22 +532,11 @@ func (x *TS2Cell) op_tne_ts2cell_s2cell(cell S2Cell) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// op_tne_ts2cell_ts2cell is MEOS tne_ts2cell_ts2cell.
-func (x *TS2Cell) op_tne_ts2cell_ts2cell(temp2 *Temporal) (*Temporal, error) {
-	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(temp2)
-	_r0, _err := functions.TneTs2cellTs2cell(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
-	if _err != nil {
-		return nil, _err
-	}
-	return TemporalFromPointer(_r0.Pointer()), nil
-}
-
 // TNotEqual is the operator tNotEqual of TS2Cell: it calls the MEOS function whose second operand has the type of other.
 func (x *TS2Cell) TNotEqual(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *Temporal:
-		return x.op_tne_ts2cell_ts2cell(v)
+		return x.op_tne_temporal_temporal(v)
 	case S2Cell:
 		return x.op_tne_ts2cell_s2cell(v)
 	}
@@ -569,7 +547,7 @@ func (x *TS2Cell) TNotEqual(other any) (*Temporal, error) {
 func (x *TS2Cell) TemporalEqual(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *Temporal:
-		return x.op_teq_ts2cell_ts2cell(v)
+		return x.op_teq_temporal_temporal(v)
 	case S2Cell:
 		return x.op_teq_ts2cell_s2cell(v)
 	}
@@ -580,7 +558,7 @@ func (x *TS2Cell) TemporalEqual(other any) (*Temporal, error) {
 func (x *TS2Cell) TemporalNotEqual(other any) (*Temporal, error) {
 	switch v := other.(type) {
 	case *Temporal:
-		return x.op_tne_ts2cell_ts2cell(v)
+		return x.op_tne_temporal_temporal(v)
 	case S2Cell:
 		return x.op_tne_ts2cell_s2cell(v)
 	}
