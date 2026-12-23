@@ -48,7 +48,7 @@ func TBigIntInstFromPointer(p unsafe.Pointer) *TBigIntInst {
 		return nil
 	}
 	v := &TBigIntInst{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

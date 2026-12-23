@@ -48,7 +48,7 @@ func TBoolSeqFromPointer(p unsafe.Pointer) *TBoolSeq {
 		return nil
 	}
 	v := &TBoolSeq{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

@@ -48,7 +48,7 @@ func TGeographyInstFromPointer(p unsafe.Pointer) *TGeographyInst {
 		return nil
 	}
 	v := &TGeographyInst{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

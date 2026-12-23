@@ -50,7 +50,7 @@ func TQuadbinFromPointer(p unsafe.Pointer) *TQuadbin {
 		return nil
 	}
 	v := &TQuadbin{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

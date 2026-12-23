@@ -50,7 +50,7 @@ func SpanSetFromPointer(p unsafe.Pointer) *SpanSet {
 		return nil
 	}
 	v := &SpanSet{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

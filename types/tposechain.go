@@ -50,7 +50,7 @@ func TPoseChainFromPointer(p unsafe.Pointer) *TPoseChain {
 		return nil
 	}
 	v := &TPoseChain{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

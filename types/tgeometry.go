@@ -50,7 +50,7 @@ func TGeometryFromPointer(p unsafe.Pointer) *TGeometry {
 		return nil
 	}
 	v := &TGeometry{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

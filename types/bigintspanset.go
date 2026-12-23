@@ -50,7 +50,7 @@ func BigIntSpanSetFromPointer(p unsafe.Pointer) *BigIntSpanSet {
 		return nil
 	}
 	v := &BigIntSpanSet{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

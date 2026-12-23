@@ -50,7 +50,7 @@ func H3IndexSetFromPointer(p unsafe.Pointer) *H3IndexSet {
 		return nil
 	}
 	v := &H3IndexSet{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

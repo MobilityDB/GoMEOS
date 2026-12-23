@@ -48,7 +48,7 @@ func GeomSetFromPointer(p unsafe.Pointer) *GeomSet {
 		return nil
 	}
 	v := &GeomSet{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

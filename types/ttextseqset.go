@@ -48,7 +48,7 @@ func TTextSeqSetFromPointer(p unsafe.Pointer) *TTextSeqSet {
 		return nil
 	}
 	v := &TTextSeqSet{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

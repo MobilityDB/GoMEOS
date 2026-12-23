@@ -46,6 +46,6 @@ func TGeomPointSeqSetFromPointer(p unsafe.Pointer) *TGeomPointSeqSet {
 		return nil
 	}
 	v := &TGeomPointSeqSet{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }

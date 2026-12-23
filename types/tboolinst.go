@@ -48,7 +48,7 @@ func TBoolInstFromPointer(p unsafe.Pointer) *TBoolInst {
 		return nil
 	}
 	v := &TBoolInst{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

@@ -48,7 +48,7 @@ func TJsonbInstFromPointer(p unsafe.Pointer) *TJsonbInst {
 		return nil
 	}
 	v := &TJsonbInst{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

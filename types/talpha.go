@@ -52,7 +52,7 @@ func TAlphaFromPointer(p unsafe.Pointer) *TAlpha {
 		return nil
 	}
 	v := &TAlpha{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

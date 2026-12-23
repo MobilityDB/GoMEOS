@@ -48,7 +48,7 @@ func TJsonbSeqFromPointer(p unsafe.Pointer) *TJsonbSeq {
 		return nil
 	}
 	v := &TJsonbSeq{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

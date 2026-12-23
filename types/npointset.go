@@ -50,7 +50,7 @@ func NPointSetFromPointer(p unsafe.Pointer) *NPointSet {
 		return nil
 	}
 	v := &NPointSet{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

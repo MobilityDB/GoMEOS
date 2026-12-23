@@ -50,7 +50,7 @@ func TS2CellFromPointer(p unsafe.Pointer) *TS2Cell {
 		return nil
 	}
 	v := &TS2Cell{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

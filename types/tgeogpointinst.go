@@ -48,7 +48,7 @@ func TGeogPointInstFromPointer(p unsafe.Pointer) *TGeogPointInst {
 		return nil
 	}
 	v := &TGeogPointInst{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

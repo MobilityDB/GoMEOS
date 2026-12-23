@@ -50,7 +50,7 @@ func GeoSetFromPointer(p unsafe.Pointer) *GeoSet {
 		return nil
 	}
 	v := &GeoSet{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

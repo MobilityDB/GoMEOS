@@ -48,7 +48,7 @@ func TBigIntSeqFromPointer(p unsafe.Pointer) *TBigIntSeq {
 		return nil
 	}
 	v := &TBigIntSeq{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

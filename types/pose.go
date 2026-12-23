@@ -50,7 +50,7 @@ func PoseFromPointer(p unsafe.Pointer) *Pose {
 		return nil
 	}
 	v := &Pose{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

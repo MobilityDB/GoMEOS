@@ -48,7 +48,7 @@ func SpatialSetFromPointer(p unsafe.Pointer) *SpatialSet {
 		return nil
 	}
 	v := &SpatialSet{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

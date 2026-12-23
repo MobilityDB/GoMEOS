@@ -48,7 +48,7 @@ func GeoFromPointer(p unsafe.Pointer) *Geo {
 		return nil
 	}
 	v := &Geo{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

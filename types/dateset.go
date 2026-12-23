@@ -50,7 +50,7 @@ func DateSetFromPointer(p unsafe.Pointer) *DateSet {
 		return nil
 	}
 	v := &DateSet{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

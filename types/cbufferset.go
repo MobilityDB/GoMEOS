@@ -50,7 +50,7 @@ func CBufferSetFromPointer(p unsafe.Pointer) *CBufferSet {
 		return nil
 	}
 	v := &CBufferSet{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

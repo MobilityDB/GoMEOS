@@ -48,7 +48,7 @@ func TPCPointSeqFromPointer(p unsafe.Pointer) *TPCPointSeq {
 		return nil
 	}
 	v := &TPCPointSeq{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

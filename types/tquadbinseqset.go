@@ -48,7 +48,7 @@ func TQuadbinSeqSetFromPointer(p unsafe.Pointer) *TQuadbinSeqSet {
 		return nil
 	}
 	v := &TQuadbinSeqSet{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

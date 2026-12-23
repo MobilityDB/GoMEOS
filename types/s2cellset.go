@@ -50,7 +50,7 @@ func S2CellSetFromPointer(p unsafe.Pointer) *S2CellSet {
 		return nil
 	}
 	v := &S2CellSet{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

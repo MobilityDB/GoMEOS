@@ -48,7 +48,7 @@ func TSequenceFromPointer(p unsafe.Pointer) *TSequence {
 		return nil
 	}
 	v := &TSequence{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 
