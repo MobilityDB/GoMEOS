@@ -432,6 +432,36 @@ func TextcatTextText(txt1 string, txt2 string) (_r0 string, _err error) {
 	return C.GoString(C.text_to_cstring(_cret)), nil
 }
 
+// MeosInitializeAllocator wraps MEOS C function meos_initialize_allocator.
+func MeosInitializeAllocator(malloc_fn unsafe.Pointer, realloc_fn unsafe.Pointer, free_fn unsafe.Pointer) (_err error) {
+	C.meos_errno_reset()
+	C.meos_initialize_allocator((*[0]byte)(malloc_fn), (*[0]byte)(realloc_fn), (*[0]byte)(free_fn))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return nil
+}
+
+// MeosInitializeNoexitErrorHandler wraps MEOS C function meos_initialize_noexit_error_handler.
+func MeosInitializeNoexitErrorHandler() (_err error) {
+	C.meos_errno_reset()
+	C.meos_initialize_noexit_error_handler()
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return nil
+}
+
+// MeosInitializeInterruptHandler wraps MEOS C function meos_initialize_interrupt_handler.
+func MeosInitializeInterruptHandler(handler unsafe.Pointer) (_err error) {
+	C.meos_errno_reset()
+	C.meos_initialize_interrupt_handler((*[0]byte)(handler))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return nil
+}
+
 // MeosArrayCreate wraps MEOS C function meos_array_create.
 func MeosArrayCreate(elem_size int) (_r0 *MeosArray, _err error) {
 	var _n_elem_size int32
@@ -1055,36 +1085,6 @@ func SptreeNnCursorNext(cursor unsafe.Pointer, id_out unsafe.Pointer, dist_out u
 func SptreeNnCursorClose(cursor unsafe.Pointer) (_err error) {
 	C.meos_errno_reset()
 	C.sptree_nn_cursor_close((*C.struct_SPNNCursor)(unsafe.Pointer(cursor)))
-	if _err = meosError(); _err != nil {
-		return
-	}
-	return nil
-}
-
-// MeosInitializeInterruptHandler wraps MEOS C function meos_initialize_interrupt_handler.
-func MeosInitializeInterruptHandler(handler unsafe.Pointer) (_err error) {
-	C.meos_errno_reset()
-	C.meos_initialize_interrupt_handler((*[0]byte)(handler))
-	if _err = meosError(); _err != nil {
-		return
-	}
-	return nil
-}
-
-// MeosInitializeAllocator wraps MEOS C function meos_initialize_allocator.
-func MeosInitializeAllocator(malloc_fn unsafe.Pointer, realloc_fn unsafe.Pointer, free_fn unsafe.Pointer) (_err error) {
-	C.meos_errno_reset()
-	C.meos_initialize_allocator((*[0]byte)(malloc_fn), (*[0]byte)(realloc_fn), (*[0]byte)(free_fn))
-	if _err = meosError(); _err != nil {
-		return
-	}
-	return nil
-}
-
-// MeosInitializeNoexitErrorHandler wraps MEOS C function meos_initialize_noexit_error_handler.
-func MeosInitializeNoexitErrorHandler() (_err error) {
-	C.meos_errno_reset()
-	C.meos_initialize_noexit_error_handler()
 	if _err = meosError(); _err != nil {
 		return
 	}
