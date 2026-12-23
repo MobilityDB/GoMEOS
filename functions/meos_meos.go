@@ -155,7 +155,7 @@ func BoolOut(b bool) (_r0 string, _err error) {
 	if _err = meosError(); _err != nil {
 		return
 	}
-	defer C.free(unsafe.Pointer(_cret))
+	defer C.meos_free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
 
@@ -171,7 +171,7 @@ func Float8Out(num float64, maxdd int) (_r0 string, _err error) {
 	if _err = meosError(); _err != nil {
 		return
 	}
-	defer C.free(unsafe.Pointer(_cret))
+	defer C.meos_free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
 
@@ -195,7 +195,7 @@ func DateOut(date int32) (_r0 string, _err error) {
 	if _err = meosError(); _err != nil {
 		return
 	}
-	defer C.free(unsafe.Pointer(_cret))
+	defer C.meos_free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
 
@@ -229,7 +229,7 @@ func IntervalOut(interv *Interval) (_r0 string, _err error) {
 	if _err = meosError(); _err != nil {
 		return
 	}
-	defer C.free(unsafe.Pointer(_cret))
+	defer C.meos_free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
 
@@ -253,7 +253,7 @@ func TimeOut(time int64) (_r0 string, _err error) {
 	if _err = meosError(); _err != nil {
 		return
 	}
-	defer C.free(unsafe.Pointer(_cret))
+	defer C.meos_free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
 
@@ -277,7 +277,7 @@ func TimestampOut(ts int64) (_r0 string, _err error) {
 	if _err = meosError(); _err != nil {
 		return
 	}
-	defer C.free(unsafe.Pointer(_cret))
+	defer C.meos_free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
 
@@ -301,7 +301,7 @@ func TimestamptzOut(tstz int64) (_r0 string, _err error) {
 	if _err = meosError(); _err != nil {
 		return
 	}
-	defer C.free(unsafe.Pointer(_cret))
+	defer C.meos_free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
 
@@ -326,7 +326,7 @@ func TextToCstring(txt string) (_r0 string, _err error) {
 	if _err = meosError(); _err != nil {
 		return
 	}
-	defer C.free(unsafe.Pointer(_cret))
+	defer C.meos_free(unsafe.Pointer(_cret))
 	return C.GoString(_cret), nil
 }
 
@@ -352,7 +352,7 @@ func TextOut(txt string) (_r0 string, _err error) {
 	if _err = meosError(); _err != nil {
 		return
 	}
-	defer C.free(unsafe.Pointer(_cret))
+	defer C.meos_free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
 
@@ -1209,7 +1209,7 @@ func MeosGetDatestyle() (_r0 string, _err error) {
 	if _err = meosError(); _err != nil {
 		return
 	}
-	defer C.free(unsafe.Pointer(_cret))
+	defer C.meos_free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
 
@@ -1221,7 +1221,7 @@ func MeosGetIntervalstyle() (_r0 string, _err error) {
 	if _err = meosError(); _err != nil {
 		return
 	}
-	defer C.free(unsafe.Pointer(_cret))
+	defer C.meos_free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
 
@@ -1277,7 +1277,7 @@ func MeosVersion() (_r0 string, _err error) {
 	if _err = meosError(); _err != nil {
 		return
 	}
-	defer C.free(unsafe.Pointer(_cret))
+	defer C.meos_free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
 
@@ -1289,7 +1289,7 @@ func MeosFullVersion() (_r0 string, _err error) {
 	if _err = meosError(); _err != nil {
 		return
 	}
-	defer C.free(unsafe.Pointer(_cret))
+	defer C.meos_free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
 
@@ -1475,7 +1475,7 @@ func SetAsHexwkb(s *Set, variant uint8) (_r0 string, _err error) {
 	if _err = meosError(); _err != nil {
 		return
 	}
-	defer C.free(unsafe.Pointer(_cret))
+	defer C.meos_free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
 
@@ -1523,7 +1523,7 @@ func SetOut(s *Set, maxdd int) (_r0 string, _err error) {
 	if _err = meosError(); _err != nil {
 		return
 	}
-	defer C.free(unsafe.Pointer(_cret))
+	defer C.meos_free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
 
@@ -1535,7 +1535,7 @@ func SpanAsHexwkb(s *Span, variant uint8) (_r0 string, _err error) {
 	if _err = meosError(); _err != nil {
 		return
 	}
-	defer C.free(unsafe.Pointer(_cret))
+	defer C.meos_free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
 
@@ -1583,7 +1583,7 @@ func SpanOut(s *Span, maxdd int) (_r0 string, _err error) {
 	if _err = meosError(); _err != nil {
 		return
 	}
-	defer C.free(unsafe.Pointer(_cret))
+	defer C.meos_free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
 
@@ -1595,7 +1595,7 @@ func SpansetAsHexwkb(ss *SpanSet, variant uint8) (_r0 string, _err error) {
 	if _err = meosError(); _err != nil {
 		return
 	}
-	defer C.free(unsafe.Pointer(_cret))
+	defer C.meos_free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
 
@@ -1643,7 +1643,7 @@ func SpansetOut(ss *SpanSet, maxdd int) (_r0 string, _err error) {
 	if _err = meosError(); _err != nil {
 		return
 	}
-	defer C.free(unsafe.Pointer(_cret))
+	defer C.meos_free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
 
@@ -8765,7 +8765,7 @@ func TBOXAsHexwkb(bbox *TBox, variant uint8) (_r0 string, _err error) {
 	if _err = meosError(); _err != nil {
 		return
 	}
-	defer C.free(unsafe.Pointer(_cret))
+	defer C.meos_free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
 
@@ -8825,7 +8825,7 @@ func TBOXOut(bbox *TBox, maxdd int) (_r0 string, _err error) {
 	if _err = meosError(); _err != nil {
 		return
 	}
-	defer C.free(unsafe.Pointer(_cret))
+	defer C.meos_free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
 
@@ -10239,7 +10239,7 @@ func TemporalAsHexwkb(temp *Temporal, variant uint8) (_r0 string, _err error) {
 	if _err = meosError(); _err != nil {
 		return
 	}
-	defer C.free(unsafe.Pointer(_cret))
+	defer C.meos_free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
 
@@ -10268,7 +10268,7 @@ func TemporalAsMFJSON(temp *Temporal, option int, flags int, maxdd int, srs *str
 	if _err = meosError(); _err != nil {
 		return
 	}
-	defer C.free(unsafe.Pointer(_cret))
+	defer C.meos_free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
 
@@ -10375,7 +10375,7 @@ func TemporalOut(temp *Temporal, maxdd int) (_r0 string, _err error) {
 	if _err = meosError(); _err != nil {
 		return
 	}
-	defer C.free(unsafe.Pointer(_cret))
+	defer C.meos_free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
 

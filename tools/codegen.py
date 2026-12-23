@@ -159,7 +159,7 @@ def _free_returned_string(return_c: str) -> str:
     after the errno guard so a failed call -- which returns no buffer -- never
     reaches it.
     """
-    return "\n\tdefer C.free(unsafe.Pointer(_cret))" if return_c == "char *" else ""
+    return "\n\tdefer C.meos_free(unsafe.Pointer(_cret))" if return_c == "char *" else ""
 
 
 def _result_signature(all_returns: list[str]) -> str:
@@ -829,7 +829,7 @@ func TakePointerArray(p unsafe.Pointer, n int32) []unsafe.Pointer {
 \tif p == nil {
 \t\treturn nil
 \t}
-\tdefer C.free(p)
+\tdefer C.meos_free(p)
 \treturn append([]unsafe.Pointer(nil), unsafe.Slice((*unsafe.Pointer)(p), int(n))...)
 }
 '''
@@ -845,6 +845,9 @@ def array_takers(idl: dict) -> str:
     pointer answered addresses and which outlives the array."""
     ARRAY_TAKERS.clear()
     out = []
+    # The functions the object model names a class's copy (span_copy, stbox_copy).
+    copies = {m["function"] for spec in ((idl.get("objectModel") or {}).get("classes") or {}).values()
+              for m in spec.get("methods") or [] if m.get("ooName") == "copy"}
     for entry in sorted(idl.get("functions", []), key=lambda e: e["name"]):
         element = array_element(entry) if entry["name"] in SIGNATURES else None
         if element is None:
@@ -861,19 +864,35 @@ def array_takers(idl: dict) -> str:
             named = WRAPPER_TYPES[base][0].lstrip("*") if base in WRAPPER_TYPES else _go_name(cname)
             key, taker, go_type, kind = base, f"Take{named}Array", "unsafe.Pointer", "struct"
             if key not in ARRAY_TAKERS:
+                # A structure whose class the object model gives a copy (`span_copy`) is
+                # copied by it, so that MEOS allocates the block and the class's release,
+                # meos_free, frees it, whichever allocator meos_initialize_allocator
+                # installed; any other is copied into a block of the C allocator, which
+                # functions.Free frees.
+                copy = next((f["name"] for f in idl.get("functions", [])
+                             if f["name"] in copies and len(f.get("params") or []) == 1
+                             and " ".join(f["params"][0]["canonical"].replace("struct ", "").split())
+                             == f"const {base.replace('struct ', '')} *"), None)
+                if copy:
+                    fill = (f"\t\tout[i] = unsafe.Pointer(C.{copy}((*C.{cname})(unsafe.Add(p, "
+                            f"uintptr(i)*uintptr(size)))))\n")
+                    owner = f"MEOS allocates by {copy} and meos_free frees"
+                else:
+                    fill = (f"\t\tout[i] = C.malloc(size)\n"
+                            f"\t\tC.memcpy(out[i], unsafe.Add(p, uintptr(i)*uintptr(size)), size)\n")
+                    owner = "the C allocator allocates and Free frees"
                 out.append(
                     f"\n// {taker} copies each of the n elements of C type {base} of the array\n"
-                    f"// a MEOS function answered at p into a block of its own, which the pointer\n"
-                    f"// answered addresses, and frees MEOS's array, as #TakeBytes copies a byte\n"
-                    f"// buffer. A nil array answers nil.\n"
+                    f"// a MEOS function answered at p into a block of its own, which {owner},\n"
+                    f"// the pointer answered addressing it, and frees MEOS's array, as #TakeBytes\n"
+                    f"// copies a byte buffer. A nil array answers nil.\n"
                     f"func {taker}(p unsafe.Pointer, n int32) []unsafe.Pointer {{\n"
                     f"\tif p == nil {{\n\t\treturn nil\n\t}}\n"
-                    f"\tdefer C.free(p)\n"
+                    f"\tdefer C.meos_free(p)\n"
                     f"\tsize := C.size_t(C.sizeof_{cname})\n"
                     f"\tout := make([]unsafe.Pointer, n)\n"
                     f"\tfor i := range out {{\n"
-                    f"\t\tout[i] = C.malloc(size)\n"
-                    f"\t\tC.memcpy(out[i], unsafe.Add(p, uintptr(i)*uintptr(size)), size)\n"
+                    + fill +
                     f"\t}}\n"
                     f"\treturn out\n}}\n")
         elif stars == 0 and base in TYPE_MAP \
@@ -887,7 +906,7 @@ def array_takers(idl: dict) -> str:
                     f"// #TakeBytes copies a byte buffer. A nil array answers nil.\n"
                     f"func {taker}(p unsafe.Pointer, n int32) []{go_type} {{\n"
                     f"\tif p == nil {{\n\t\treturn nil\n\t}}\n"
-                    f"\tdefer C.free(p)\n"
+                    f"\tdefer C.meos_free(p)\n"
                     f"\telems := unsafe.Slice((*C.{base})(p), int(n))\n"
                     f"\tout := make([]{go_type}, len(elems))\n"
                     f"\tfor i, e := range elems {{\n\t\tout[i] = {convert}\n\t}}\n"
@@ -1573,16 +1592,16 @@ func TakeBytes(p unsafe.Pointer, n uint64) []byte {
 	if p == nil {
 		return nil
 	}
-	defer C.free(p)
+	defer C.meos_free(p)
 	out := make([]byte, n)
 	copy(out, unsafe.Slice((*byte)(p), n))
 	return out
 }
 
-// Free releases a value MEOS allocated with the C allocator's free, the call
-// #TakeBytes defers on the buffer it copies: the object layer's handle calls it
-// when the value it owns is released or collected, for a class whose object
-// model states no release of its own.
+// Free releases a block the C allocator allocated: the copy a Take*Array helper
+// makes of an element of a structure the object model gives no copy. What MEOS
+// answers, meos_free releases (MeosFree), as #TakeBytes releases the buffer it
+// copies.
 func Free(p unsafe.Pointer) {
 	C.free(p)
 }

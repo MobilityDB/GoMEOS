@@ -165,7 +165,7 @@ func H3indexOut(cell H3Index) (_r0 string, _err error) {
 	if _err = meosError(); _err != nil {
 		return
 	}
-	defer C.free(unsafe.Pointer(_cret))
+	defer C.meos_free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
 
@@ -435,7 +435,7 @@ func H3indexAsHexwkb(cell H3Index, variant uint8) (_r0 string, _err error) {
 	if _err = meosError(); _err != nil {
 		return
 	}
-	defer C.free(unsafe.Pointer(_cret))
+	defer C.meos_free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
 

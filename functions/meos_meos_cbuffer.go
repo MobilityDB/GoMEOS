@@ -157,7 +157,7 @@ func CbufferAsEWKT(cb *Cbuffer, maxdd int) (_r0 string, _err error) {
 	if _err = meosError(); _err != nil {
 		return
 	}
-	defer C.free(unsafe.Pointer(_cret))
+	defer C.meos_free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
 
@@ -169,7 +169,7 @@ func CbufferAsHexewkb(cb *Cbuffer, variant uint8) (_r0 string, _err error) {
 	if _err = meosError(); _err != nil {
 		return
 	}
-	defer C.free(unsafe.Pointer(_cret))
+	defer C.meos_free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
 
@@ -181,7 +181,7 @@ func CbufferAsHexwkb(cb *Cbuffer, variant uint8) (_r0 string, _err error) {
 	if _err = meosError(); _err != nil {
 		return
 	}
-	defer C.free(unsafe.Pointer(_cret))
+	defer C.meos_free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
 
@@ -197,7 +197,7 @@ func CbufferAsText(cb *Cbuffer, maxdd int) (_r0 string, _err error) {
 	if _err = meosError(); _err != nil {
 		return
 	}
-	defer C.free(unsafe.Pointer(_cret))
+	defer C.meos_free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
 
@@ -293,7 +293,7 @@ func CbufferOut(cb *Cbuffer, maxdd int) (_r0 string, _err error) {
 	if _err = meosError(); _err != nil {
 		return
 	}
-	defer C.free(unsafe.Pointer(_cret))
+	defer C.meos_free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
 

@@ -46,6 +46,6 @@ func ValueFromPointer(p unsafe.Pointer) *Value {
 		return nil
 	}
 	v := &Value{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }

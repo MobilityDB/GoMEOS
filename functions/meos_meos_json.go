@@ -157,7 +157,7 @@ func JSONOut(js string) (_r0 string, _err error) {
 	if _err = meosError(); _err != nil {
 		return
 	}
-	defer C.free(unsafe.Pointer(_cret))
+	defer C.meos_free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
 
@@ -193,7 +193,7 @@ func JsonbOut(jb *Jsonb) (_r0 string, _err error) {
 	if _err = meosError(); _err != nil {
 		return
 	}
-	defer C.free(unsafe.Pointer(_cret))
+	defer C.meos_free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
 
@@ -281,7 +281,7 @@ func JsonbToCstring(jb *Jsonb) (_r0 string, _err error) {
 	if _err = meosError(); _err != nil {
 		return
 	}
-	defer C.free(unsafe.Pointer(_cret))
+	defer C.meos_free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
 
@@ -1047,7 +1047,7 @@ func JsonpathOut(jp *JsonPath) (_r0 string, _err error) {
 	if _err = meosError(); _err != nil {
 		return
 	}
-	defer C.free(unsafe.Pointer(_cret))
+	defer C.meos_free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
 

@@ -823,7 +823,7 @@ class Generator:
         """The release the catalog states for a value of the class, read on the C
         type of the class or of its nearest ancestor naming one: the one
         `release` every function answering one value of that type the caller
-        owns states (`free` or a releaser's name), else None, where it states
+        owns states (meos_free or a releaser's name), else None, where it states
         none or no single one. A `shape.arrayReturn` answers views into one
         block and states none. #release_of of MEOS.NET's tools/objectgen.py."""
         if not hasattr(self, "_release_by_ctype"):
@@ -852,28 +852,28 @@ class Generator:
             return next(iter(stated)) if len(stated) == 1 else None
         # A class whose chain names no C type (Value, Box, Collection) holds the
         # values of its subclasses, released as MEOS.NET's base constructor
-        # releases them, with the C allocator's free.
-        return "free"
+        # releases them, with meos_free, the release the catalog states for a
+        # value MEOS answers in one block.
+        return "meos_free"
 
     def release_function(self, cls: str) -> str | None:
         """The function releasing a value of the class, where the catalog states
-        one other than `free` (rtree_free, sptree_free, skiplist_free, a
-        cursor's close) and the flat layer wraps it."""
+        one (meos_free, rtree_free, sptree_free, skiplist_free, a cursor's
+        close) and the flat layer wraps it."""
         release = self.catalog_release(cls)
-        if release in (None, "free"):
+        if release is None:
             return None
         return release if codegen.SIGNATURES.get(release) else None
 
     def release_of(self, cls: str) -> str:
         """The Go function a handle of the class releases its value with: the
         flat wrapper of the releaser the catalog states (#release_function),
-        its receiver converted as #map_param converts a handle; the C
-        allocator's free (functions.Free) where the catalog states `free`; and
-        nil, which releases nothing, for a value the catalog states no release
-        of (a struct without a body, a value no single function frees)."""
+        its receiver converted as #map_param converts a handle; and nil, which
+        releases nothing, for a value the catalog states no release of (a struct
+        without a body, a value no single function frees)."""
         fn = self.release_function(cls)
         if fn is None:
-            return "functions.Free" if self.catalog_release(cls) == "free" else "nil"
+            return "nil"
         sig = codegen.SIGNATURES[fn]
         ptype = sig.params[0][1]
         handle = self.handle_of.get(self.struct_of.get(ptype, ""))
