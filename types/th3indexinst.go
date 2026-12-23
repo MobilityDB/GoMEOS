@@ -48,7 +48,7 @@ func TH3IndexInstFromPointer(p unsafe.Pointer) *TH3IndexInst {
 		return nil
 	}
 	v := &TH3IndexInst{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

@@ -48,7 +48,7 @@ func TCBufferSeqFromPointer(p unsafe.Pointer) *TCBufferSeq {
 		return nil
 	}
 	v := &TCBufferSeq{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

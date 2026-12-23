@@ -48,7 +48,7 @@ func JsonbFromPointer(p unsafe.Pointer) *Jsonb {
 		return nil
 	}
 	v := &Jsonb{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

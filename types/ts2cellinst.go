@@ -48,7 +48,7 @@ func TS2CellInstFromPointer(p unsafe.Pointer) *TS2CellInst {
 		return nil
 	}
 	v := &TS2CellInst{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

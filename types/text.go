@@ -46,7 +46,7 @@ func TextFromPointer(p unsafe.Pointer) *Text {
 		return nil
 	}
 	v := &Text{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

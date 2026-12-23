@@ -48,7 +48,7 @@ func TIntInstFromPointer(p unsafe.Pointer) *TIntInst {
 		return nil
 	}
 	v := &TIntInst{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

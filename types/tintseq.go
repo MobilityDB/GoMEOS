@@ -48,7 +48,7 @@ func TIntSeqFromPointer(p unsafe.Pointer) *TIntSeq {
 		return nil
 	}
 	v := &TIntSeq{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

@@ -48,7 +48,7 @@ func TPCPatchInstFromPointer(p unsafe.Pointer) *TPCPatchInst {
 		return nil
 	}
 	v := &TPCPatchInst{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

@@ -48,7 +48,7 @@ func JsonPathFromPointer(p unsafe.Pointer) *JsonPath {
 		return nil
 	}
 	v := &JsonPath{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

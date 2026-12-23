@@ -46,6 +46,6 @@ func TGeographySeqFromPointer(p unsafe.Pointer) *TGeographySeq {
 		return nil
 	}
 	v := &TGeographySeq{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }

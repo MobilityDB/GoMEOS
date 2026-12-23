@@ -50,7 +50,7 @@ func TPCPointFromPointer(p unsafe.Pointer) *TPCPoint {
 		return nil
 	}
 	v := &TPCPoint{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

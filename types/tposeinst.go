@@ -48,7 +48,7 @@ func TPoseInstFromPointer(p unsafe.Pointer) *TPoseInst {
 		return nil
 	}
 	v := &TPoseInst{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

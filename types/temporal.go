@@ -52,7 +52,7 @@ func TemporalFromPointer(p unsafe.Pointer) *Temporal {
 		return nil
 	}
 	v := &Temporal{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

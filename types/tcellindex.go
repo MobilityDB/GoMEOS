@@ -50,7 +50,7 @@ func TCellIndexFromPointer(p unsafe.Pointer) *TCellIndex {
 		return nil
 	}
 	v := &TCellIndex{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

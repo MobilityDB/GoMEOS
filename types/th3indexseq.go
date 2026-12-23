@@ -48,7 +48,7 @@ func TH3IndexSeqFromPointer(p unsafe.Pointer) *TH3IndexSeq {
 		return nil
 	}
 	v := &TH3IndexSeq{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

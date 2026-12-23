@@ -48,7 +48,7 @@ func TNPointSeqSetFromPointer(p unsafe.Pointer) *TNPointSeqSet {
 		return nil
 	}
 	v := &TNPointSeqSet{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

@@ -48,7 +48,7 @@ func PCPointFromPointer(p unsafe.Pointer) *PCPoint {
 		return nil
 	}
 	v := &PCPoint{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

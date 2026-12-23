@@ -50,7 +50,7 @@ func TsTzSpanSetFromPointer(p unsafe.Pointer) *TsTzSpanSet {
 		return nil
 	}
 	v := &TsTzSpanSet{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

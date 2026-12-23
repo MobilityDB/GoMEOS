@@ -52,7 +52,7 @@ func TGeoFromPointer(p unsafe.Pointer) *TGeo {
 		return nil
 	}
 	v := &TGeo{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

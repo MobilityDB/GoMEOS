@@ -48,7 +48,7 @@ func TRGeometrySeqSetFromPointer(p unsafe.Pointer) *TRGeometrySeqSet {
 		return nil
 	}
 	v := &TRGeometrySeqSet{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

@@ -52,7 +52,7 @@ func TSpatialFromPointer(p unsafe.Pointer) *TSpatial {
 		return nil
 	}
 	v := &TSpatial{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

@@ -48,7 +48,7 @@ func TInstantFromPointer(p unsafe.Pointer) *TInstant {
 		return nil
 	}
 	v := &TInstant{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

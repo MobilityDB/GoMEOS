@@ -48,7 +48,7 @@ func TPoseSeqFromPointer(p unsafe.Pointer) *TPoseSeq {
 		return nil
 	}
 	v := &TPoseSeq{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

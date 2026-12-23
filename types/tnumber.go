@@ -52,7 +52,7 @@ func TNumberFromPointer(p unsafe.Pointer) *TNumber {
 		return nil
 	}
 	v := &TNumber{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

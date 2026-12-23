@@ -50,7 +50,7 @@ func FloatSpanSetFromPointer(p unsafe.Pointer) *FloatSpanSet {
 		return nil
 	}
 	v := &FloatSpanSet{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

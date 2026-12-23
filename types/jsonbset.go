@@ -50,7 +50,7 @@ func JsonbSetFromPointer(p unsafe.Pointer) *JsonbSet {
 		return nil
 	}
 	v := &JsonbSet{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

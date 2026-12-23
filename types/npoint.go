@@ -48,7 +48,7 @@ func NPointFromPointer(p unsafe.Pointer) *NPoint {
 		return nil
 	}
 	v := &NPoint{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

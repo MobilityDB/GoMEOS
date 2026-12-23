@@ -442,6 +442,16 @@ func MeosInitializeAllocator(malloc_fn unsafe.Pointer, realloc_fn unsafe.Pointer
 	return nil
 }
 
+// MeosFree wraps MEOS C function meos_free.
+func MeosFree(ptr unsafe.Pointer) (_err error) {
+	C.meos_errno_reset()
+	C.meos_free(unsafe.Pointer(ptr))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return nil
+}
+
 // MeosArrayCreate wraps MEOS C function meos_array_create.
 func MeosArrayCreate(elem_size int) (_r0 *MeosArray, _err error) {
 	var _n_elem_size int32

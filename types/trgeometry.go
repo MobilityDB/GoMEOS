@@ -50,7 +50,7 @@ func TRGeometryFromPointer(p unsafe.Pointer) *TRGeometry {
 		return nil
 	}
 	v := &TRGeometry{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

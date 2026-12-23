@@ -48,7 +48,7 @@ func TNPointInstFromPointer(p unsafe.Pointer) *TNPointInst {
 		return nil
 	}
 	v := &TNPointInst{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

@@ -48,7 +48,7 @@ func TS2CellSeqFromPointer(p unsafe.Pointer) *TS2CellSeq {
 		return nil
 	}
 	v := &TS2CellSeq{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

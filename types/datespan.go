@@ -50,7 +50,7 @@ func DateSpanFromPointer(p unsafe.Pointer) *DateSpan {
 		return nil
 	}
 	v := &DateSpan{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

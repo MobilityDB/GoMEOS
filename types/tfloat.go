@@ -50,7 +50,7 @@ func TFloatFromPointer(p unsafe.Pointer) *TFloat {
 		return nil
 	}
 	v := &TFloat{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 

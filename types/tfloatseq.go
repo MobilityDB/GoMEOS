@@ -48,7 +48,7 @@ func TFloatSeqFromPointer(p unsafe.Pointer) *TFloatSeq {
 		return nil
 	}
 	v := &TFloatSeq{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 
