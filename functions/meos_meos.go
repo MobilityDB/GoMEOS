@@ -442,26 +442,6 @@ func MeosInitializeAllocator(malloc_fn unsafe.Pointer, realloc_fn unsafe.Pointer
 	return nil
 }
 
-// MeosInitializeNoexitErrorHandler wraps MEOS C function meos_initialize_noexit_error_handler.
-func MeosInitializeNoexitErrorHandler() (_err error) {
-	C.meos_errno_reset()
-	C.meos_initialize_noexit_error_handler()
-	if _err = meosError(); _err != nil {
-		return
-	}
-	return nil
-}
-
-// MeosInitializeInterruptHandler wraps MEOS C function meos_initialize_interrupt_handler.
-func MeosInitializeInterruptHandler(handler unsafe.Pointer) (_err error) {
-	C.meos_errno_reset()
-	C.meos_initialize_interrupt_handler((*[0]byte)(handler))
-	if _err = meosError(); _err != nil {
-		return
-	}
-	return nil
-}
-
 // MeosArrayCreate wraps MEOS C function meos_array_create.
 func MeosArrayCreate(elem_size int) (_r0 *MeosArray, _err error) {
 	var _n_elem_size int32
@@ -544,6 +524,26 @@ func MeosArrayDestroy(array *MeosArray) (_err error) {
 func MeosArrayDestroyFree(array *MeosArray) (_err error) {
 	C.meos_errno_reset()
 	C.meos_array_destroy_free(array.Inner())
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return nil
+}
+
+// MeosInitializeNoexitErrorHandler wraps MEOS C function meos_initialize_noexit_error_handler.
+func MeosInitializeNoexitErrorHandler() (_err error) {
+	C.meos_errno_reset()
+	C.meos_initialize_noexit_error_handler()
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return nil
+}
+
+// MeosInitializeInterruptHandler wraps MEOS C function meos_initialize_interrupt_handler.
+func MeosInitializeInterruptHandler(handler unsafe.Pointer) (_err error) {
+	C.meos_errno_reset()
+	C.meos_initialize_interrupt_handler((*[0]byte)(handler))
 	if _err = meosError(); _err != nil {
 		return
 	}
