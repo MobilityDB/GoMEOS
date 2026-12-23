@@ -187,7 +187,7 @@ func RaquetOut(rq unsafe.Pointer) (_r0 string, _err error) {
 	if _err = meosError(); _err != nil {
 		return
 	}
-	defer C.free(unsafe.Pointer(_cret))
+	defer C.meos_free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
 
@@ -231,7 +231,7 @@ func RaquetAsHexwkb(rq unsafe.Pointer, variant uint8) (_r0 string, _err error) {
 	if _err = meosError(); _err != nil {
 		return
 	}
-	defer C.free(unsafe.Pointer(_cret))
+	defer C.meos_free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
 
@@ -243,7 +243,7 @@ func RaquetAsCoveragejson(rq unsafe.Pointer) (_r0 string, _err error) {
 	if _err = meosError(); _err != nil {
 		return
 	}
-	defer C.free(unsafe.Pointer(_cret))
+	defer C.meos_free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
 
@@ -343,7 +343,7 @@ func RaquetBandPixelType(rq unsafe.Pointer) (_r0 string, _err error) {
 	if _err = meosError(); _err != nil {
 		return
 	}
-	defer C.free(unsafe.Pointer(_cret))
+	defer C.meos_free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
 
@@ -426,7 +426,7 @@ func RasterAsCoveragejson(rast unsafe.Pointer) (_r0 string, _err error) {
 	if _err = meosError(); _err != nil {
 		return
 	}
-	defer C.free(unsafe.Pointer(_cret))
+	defer C.meos_free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
 
@@ -528,7 +528,7 @@ func RasterAsHexwkb(rast unsafe.Pointer, variant uint8) (_r0 string, _err error)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	defer C.free(unsafe.Pointer(_cret))
+	defer C.meos_free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
 
@@ -736,7 +736,7 @@ func RasterBandPixelType(rast unsafe.Pointer, band int) (_r0 string, _err error)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	defer C.free(unsafe.Pointer(_cret))
+	defer C.meos_free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
 
@@ -868,7 +868,7 @@ func BandstatsOut(stats unsafe.Pointer) (_r0 string, _err error) {
 	if _err = meosError(); _err != nil {
 		return
 	}
-	defer C.free(unsafe.Pointer(_cret))
+	defer C.meos_free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
 
@@ -1326,7 +1326,7 @@ func RasterNotSameAlignmentReason(rast1 unsafe.Pointer, rast2 unsafe.Pointer) (_
 	if _err = meosError(); _err != nil {
 		return
 	}
-	defer C.free(unsafe.Pointer(_cret))
+	defer C.meos_free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
 
@@ -1803,7 +1803,7 @@ func TfloatAsCoveragejson(temp *Temporal, traj *Temporal) (_r0 string, _err erro
 	if _err = meosError(); _err != nil {
 		return
 	}
-	defer C.free(unsafe.Pointer(_cret))
+	defer C.meos_free(unsafe.Pointer(_cret))
 	return takeString(_cret, _size), nil
 }
 

@@ -324,7 +324,7 @@ func Float4Out(num float32) (_r0 string, _err error) {
 	if _err = meosError(); _err != nil {
 		return
 	}
-	defer C.free(unsafe.Pointer(_cret))
+	defer C.meos_free(unsafe.Pointer(_cret))
 	return C.GoString(_cret), nil
 }
 

@@ -52,8 +52,8 @@ through `Cast[T](v)`, never a second `FromPointer` of the same pointer, which wo
 What the owner does is read from the catalog (MEOS-API's `parser/ownership.py`), as every binding
 reads it:
 
-- `release`: the releaser every function answering one value of a class's C type states. `free`
-  releases with `functions.Free`; a named releaser (`rtree_free`, `sptree_free`, `skiplist_free`, a
+- `release`: the releaser every function answering one value of a class's C type states. `meos_free`
+  releases with `functions.MeosFree`; a named releaser (`rtree_free`, `sptree_free`, `skiplist_free`, a
   cursor's `close`) is the class's release. A class the catalog states no release of (`MeosArray`,
   `Pcschema`, `Raster`) is left unreleased.
 - `params[].ownership` `freed` or `replaced`: the call frees the argument or its answer replaces it

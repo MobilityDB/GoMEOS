@@ -46,6 +46,6 @@ func CollectionFromPointer(p unsafe.Pointer) *Collection {
 		return nil
 	}
 	v := &Collection{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }

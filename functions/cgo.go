@@ -115,16 +115,16 @@ func TakeBytes(p unsafe.Pointer, n uint64) []byte {
 	if p == nil {
 		return nil
 	}
-	defer C.free(p)
+	defer C.meos_free(p)
 	out := make([]byte, n)
 	copy(out, unsafe.Slice((*byte)(p), n))
 	return out
 }
 
-// Free releases a value MEOS allocated with the C allocator's free, the call
-// #TakeBytes defers on the buffer it copies: the object layer's handle calls it
-// when the value it owns is released or collected, for a class whose object
-// model states no release of its own.
+// Free releases a block the C allocator allocated: the copy a Take*Array helper
+// makes of an element of a structure the object model gives no copy. What MEOS
+// answers, meos_free releases (MeosFree), as #TakeBytes releases the buffer it
+// copies.
 func Free(p unsafe.Pointer) {
 	C.free(p)
 }
@@ -592,7 +592,7 @@ func TakeIntArray(p unsafe.Pointer, n int32) []int {
 	if p == nil {
 		return nil
 	}
-	defer C.free(p)
+	defer C.meos_free(p)
 	elems := unsafe.Slice((*C.int)(p), int(n))
 	out := make([]int, len(elems))
 	for i, e := range elems {
@@ -608,7 +608,7 @@ func TakeInt64TArray(p unsafe.Pointer, n int32) []int64 {
 	if p == nil {
 		return nil
 	}
-	defer C.free(p)
+	defer C.meos_free(p)
 	elems := unsafe.Slice((*C.int64_t)(p), int(n))
 	out := make([]int64, len(elems))
 	for i, e := range elems {
@@ -618,19 +618,18 @@ func TakeInt64TArray(p unsafe.Pointer, n int32) []int64 {
 }
 
 // TakeSpanArray copies each of the n elements of C type Span of the array
-// a MEOS function answered at p into a block of its own, which the pointer
-// answered addresses, and frees MEOS's array, as #TakeBytes copies a byte
-// buffer. A nil array answers nil.
+// a MEOS function answered at p into a block of its own, which MEOS allocates by span_copy and meos_free frees,
+// the pointer answered addressing it, and frees MEOS's array, as #TakeBytes
+// copies a byte buffer. A nil array answers nil.
 func TakeSpanArray(p unsafe.Pointer, n int32) []unsafe.Pointer {
 	if p == nil {
 		return nil
 	}
-	defer C.free(p)
+	defer C.meos_free(p)
 	size := C.size_t(C.sizeof_Span)
 	out := make([]unsafe.Pointer, n)
 	for i := range out {
-		out[i] = C.malloc(size)
-		C.memcpy(out[i], unsafe.Add(p, uintptr(i)*uintptr(size)), size)
+		out[i] = unsafe.Pointer(C.span_copy((*C.Span)(unsafe.Add(p, uintptr(i)*uintptr(size)))))
 	}
 	return out
 }
@@ -642,7 +641,7 @@ func TakePointerArray(p unsafe.Pointer, n int32) []unsafe.Pointer {
 	if p == nil {
 		return nil
 	}
-	defer C.free(p)
+	defer C.meos_free(p)
 	return append([]unsafe.Pointer(nil), unsafe.Slice((*unsafe.Pointer)(p), int(n))...)
 }
 
@@ -653,7 +652,7 @@ func TakeDateADTArray(p unsafe.Pointer, n int32) []int32 {
 	if p == nil {
 		return nil
 	}
-	defer C.free(p)
+	defer C.meos_free(p)
 	elems := unsafe.Slice((*C.DateADT)(p), int(n))
 	out := make([]int32, len(elems))
 	for i, e := range elems {
@@ -669,7 +668,7 @@ func TakeDoubleArray(p unsafe.Pointer, n int32) []float64 {
 	if p == nil {
 		return nil
 	}
-	defer C.free(p)
+	defer C.meos_free(p)
 	elems := unsafe.Slice((*C.double)(p), int(n))
 	out := make([]float64, len(elems))
 	for i, e := range elems {
@@ -685,7 +684,7 @@ func TakeUint32TArray(p unsafe.Pointer, n int32) []uint32 {
 	if p == nil {
 		return nil
 	}
-	defer C.free(p)
+	defer C.meos_free(p)
 	elems := unsafe.Slice((*C.uint32_t)(p), int(n))
 	out := make([]uint32, len(elems))
 	for i, e := range elems {
@@ -695,32 +694,31 @@ func TakeUint32TArray(p unsafe.Pointer, n int32) []uint32 {
 }
 
 // TakeSTBoxArray copies each of the n elements of C type STBox of the array
-// a MEOS function answered at p into a block of its own, which the pointer
-// answered addresses, and frees MEOS's array, as #TakeBytes copies a byte
-// buffer. A nil array answers nil.
+// a MEOS function answered at p into a block of its own, which MEOS allocates by stbox_copy and meos_free frees,
+// the pointer answered addressing it, and frees MEOS's array, as #TakeBytes
+// copies a byte buffer. A nil array answers nil.
 func TakeSTBoxArray(p unsafe.Pointer, n int32) []unsafe.Pointer {
 	if p == nil {
 		return nil
 	}
-	defer C.free(p)
+	defer C.meos_free(p)
 	size := C.size_t(C.sizeof_STBox)
 	out := make([]unsafe.Pointer, n)
 	for i := range out {
-		out[i] = C.malloc(size)
-		C.memcpy(out[i], unsafe.Add(p, uintptr(i)*uintptr(size)), size)
+		out[i] = unsafe.Pointer(C.stbox_copy((*C.STBox)(unsafe.Add(p, uintptr(i)*uintptr(size)))))
 	}
 	return out
 }
 
 // TakeGeoPoseFrameArray copies each of the n elements of C type GeoPoseFrame of the array
-// a MEOS function answered at p into a block of its own, which the pointer
-// answered addresses, and frees MEOS's array, as #TakeBytes copies a byte
-// buffer. A nil array answers nil.
+// a MEOS function answered at p into a block of its own, which the C allocator allocates and Free frees,
+// the pointer answered addressing it, and frees MEOS's array, as #TakeBytes
+// copies a byte buffer. A nil array answers nil.
 func TakeGeoPoseFrameArray(p unsafe.Pointer, n int32) []unsafe.Pointer {
 	if p == nil {
 		return nil
 	}
-	defer C.free(p)
+	defer C.meos_free(p)
 	size := C.size_t(C.sizeof_GeoPoseFrame)
 	out := make([]unsafe.Pointer, n)
 	for i := range out {
@@ -737,7 +735,7 @@ func TakeUint64TArray(p unsafe.Pointer, n int32) []uint64 {
 	if p == nil {
 		return nil
 	}
-	defer C.free(p)
+	defer C.meos_free(p)
 	elems := unsafe.Slice((*C.uint64_t)(p), int(n))
 	out := make([]uint64, len(elems))
 	for i, e := range elems {
@@ -753,7 +751,7 @@ func TakeInt32TArray(p unsafe.Pointer, n int32) []int32 {
 	if p == nil {
 		return nil
 	}
-	defer C.free(p)
+	defer C.meos_free(p)
 	elems := unsafe.Slice((*C.int32_t)(p), int(n))
 	out := make([]int32, len(elems))
 	for i, e := range elems {
@@ -769,7 +767,7 @@ func TakeBoolArray(p unsafe.Pointer, n int32) []bool {
 	if p == nil {
 		return nil
 	}
-	defer C.free(p)
+	defer C.meos_free(p)
 	elems := unsafe.Slice((*C.bool)(p), int(n))
 	out := make([]bool, len(elems))
 	for i, e := range elems {
@@ -779,14 +777,14 @@ func TakeBoolArray(p unsafe.Pointer, n int32) []bool {
 }
 
 // TakeGeomValArray copies each of the n elements of C type GeomVal of the array
-// a MEOS function answered at p into a block of its own, which the pointer
-// answered addresses, and frees MEOS's array, as #TakeBytes copies a byte
-// buffer. A nil array answers nil.
+// a MEOS function answered at p into a block of its own, which the C allocator allocates and Free frees,
+// the pointer answered addressing it, and frees MEOS's array, as #TakeBytes
+// copies a byte buffer. A nil array answers nil.
 func TakeGeomValArray(p unsafe.Pointer, n int32) []unsafe.Pointer {
 	if p == nil {
 		return nil
 	}
-	defer C.free(p)
+	defer C.meos_free(p)
 	size := C.size_t(C.sizeof_GeomVal)
 	out := make([]unsafe.Pointer, n)
 	for i := range out {
@@ -797,14 +795,14 @@ func TakeGeomValArray(p unsafe.Pointer, n int32) []unsafe.Pointer {
 }
 
 // TakePixelArray copies each of the n elements of C type Pixel of the array
-// a MEOS function answered at p into a block of its own, which the pointer
-// answered addresses, and frees MEOS's array, as #TakeBytes copies a byte
-// buffer. A nil array answers nil.
+// a MEOS function answered at p into a block of its own, which the C allocator allocates and Free frees,
+// the pointer answered addressing it, and frees MEOS's array, as #TakeBytes
+// copies a byte buffer. A nil array answers nil.
 func TakePixelArray(p unsafe.Pointer, n int32) []unsafe.Pointer {
 	if p == nil {
 		return nil
 	}
-	defer C.free(p)
+	defer C.meos_free(p)
 	size := C.size_t(C.sizeof_Pixel)
 	out := make([]unsafe.Pointer, n)
 	for i := range out {
@@ -815,14 +813,14 @@ func TakePixelArray(p unsafe.Pointer, n int32) []unsafe.Pointer {
 }
 
 // TakeValueCountArray copies each of the n elements of C type ValueCount of the array
-// a MEOS function answered at p into a block of its own, which the pointer
-// answered addresses, and frees MEOS's array, as #TakeBytes copies a byte
-// buffer. A nil array answers nil.
+// a MEOS function answered at p into a block of its own, which the C allocator allocates and Free frees,
+// the pointer answered addressing it, and frees MEOS's array, as #TakeBytes
+// copies a byte buffer. A nil array answers nil.
 func TakeValueCountArray(p unsafe.Pointer, n int32) []unsafe.Pointer {
 	if p == nil {
 		return nil
 	}
-	defer C.free(p)
+	defer C.meos_free(p)
 	size := C.size_t(C.sizeof_ValueCount)
 	out := make([]unsafe.Pointer, n)
 	for i := range out {
@@ -839,7 +837,7 @@ func TakeDatumArray(p unsafe.Pointer, n int32) []uintptr {
 	if p == nil {
 		return nil
 	}
-	defer C.free(p)
+	defer C.meos_free(p)
 	elems := unsafe.Slice((*C.Datum)(p), int(n))
 	out := make([]uintptr, len(elems))
 	for i, e := range elems {
@@ -849,32 +847,31 @@ func TakeDatumArray(p unsafe.Pointer, n int32) []uintptr {
 }
 
 // TakeTBoxArray copies each of the n elements of C type TBox of the array
-// a MEOS function answered at p into a block of its own, which the pointer
-// answered addresses, and frees MEOS's array, as #TakeBytes copies a byte
-// buffer. A nil array answers nil.
+// a MEOS function answered at p into a block of its own, which MEOS allocates by tbox_copy and meos_free frees,
+// the pointer answered addressing it, and frees MEOS's array, as #TakeBytes
+// copies a byte buffer. A nil array answers nil.
 func TakeTBoxArray(p unsafe.Pointer, n int32) []unsafe.Pointer {
 	if p == nil {
 		return nil
 	}
-	defer C.free(p)
+	defer C.meos_free(p)
 	size := C.size_t(C.sizeof_TBox)
 	out := make([]unsafe.Pointer, n)
 	for i := range out {
-		out[i] = C.malloc(size)
-		C.memcpy(out[i], unsafe.Add(p, uintptr(i)*uintptr(size)), size)
+		out[i] = unsafe.Pointer(C.tbox_copy((*C.TBox)(unsafe.Add(p, uintptr(i)*uintptr(size)))))
 	}
 	return out
 }
 
 // TakeMatchArray copies each of the n elements of C type Match of the array
-// a MEOS function answered at p into a block of its own, which the pointer
-// answered addresses, and frees MEOS's array, as #TakeBytes copies a byte
-// buffer. A nil array answers nil.
+// a MEOS function answered at p into a block of its own, which the C allocator allocates and Free frees,
+// the pointer answered addressing it, and frees MEOS's array, as #TakeBytes
+// copies a byte buffer. A nil array answers nil.
 func TakeMatchArray(p unsafe.Pointer, n int32) []unsafe.Pointer {
 	if p == nil {
 		return nil
 	}
-	defer C.free(p)
+	defer C.meos_free(p)
 	size := C.size_t(C.sizeof_Match)
 	out := make([]unsafe.Pointer, n)
 	for i := range out {
@@ -891,7 +888,7 @@ func TakeTimestampTzArray(p unsafe.Pointer, n int32) []int64 {
 	if p == nil {
 		return nil
 	}
-	defer C.free(p)
+	defer C.meos_free(p)
 	elems := unsafe.Slice((*C.TimestampTz)(p), int(n))
 	out := make([]int64, len(elems))
 	for i, e := range elems {
@@ -901,19 +898,18 @@ func TakeTimestampTzArray(p unsafe.Pointer, n int32) []int64 {
 }
 
 // TakeTPCBoxArray copies each of the n elements of C type TPCBox of the array
-// a MEOS function answered at p into a block of its own, which the pointer
-// answered addresses, and frees MEOS's array, as #TakeBytes copies a byte
-// buffer. A nil array answers nil.
+// a MEOS function answered at p into a block of its own, which MEOS allocates by tpcbox_copy and meos_free frees,
+// the pointer answered addressing it, and frees MEOS's array, as #TakeBytes
+// copies a byte buffer. A nil array answers nil.
 func TakeTPCBoxArray(p unsafe.Pointer, n int32) []unsafe.Pointer {
 	if p == nil {
 		return nil
 	}
-	defer C.free(p)
+	defer C.meos_free(p)
 	size := C.size_t(C.sizeof_TPCBox)
 	out := make([]unsafe.Pointer, n)
 	for i := range out {
-		out[i] = C.malloc(size)
-		C.memcpy(out[i], unsafe.Add(p, uintptr(i)*uintptr(size)), size)
+		out[i] = unsafe.Pointer(C.tpcbox_copy((*C.TPCBox)(unsafe.Add(p, uintptr(i)*uintptr(size)))))
 	}
 	return out
 }

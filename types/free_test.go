@@ -55,6 +55,36 @@ func TestUnreachableValuesAreReleased(t *testing.T) {
 	}
 }
 
+// TestArrayElementsAreReleasedOnce reads #freed, as
+// #TestUnreachableValuesAreReleased does, over the spans a MEOS array answers:
+// TakeSpanArray copies each by span_copy before it frees the array, so each
+// span keeps its value and its owner releases it once, by meos_free, as it
+// releases every span MEOS answers.
+func TestArrayElementsAreReleasedOnce(t *testing.T) {
+	const n = 100
+	before := freed.Load()
+	for i := 0; i < n; i++ {
+		s, err := FloatSpanFromText("[0, 4)")
+		if err != nil {
+			t.Fatal(err)
+		}
+		bins, err := s.Bins(1, 0, true)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if len(bins) != 4 {
+			t.Fatalf("%d bins, want 4", len(bins))
+		}
+		if text, _ := Cast[FloatSpan](bins[3]).AsText(1); text != "[3, 4)" {
+			t.Fatalf("the last bin reads %s, want [3, 4)", text)
+		}
+	}
+	// Each span read, then its four bins.
+	if got := releasedAtLeast(before, 5*n); got != 5*n {
+		t.Fatalf("%d spans and their bins released %d values, want %d", n, got, 5*n)
+	}
+}
+
 // TestFreeReleasesOnce reads #freed: Free releases the value at once, and a
 // second Free, or the collector afterwards, releases nothing more.
 func TestFreeReleasesOnce(t *testing.T) {

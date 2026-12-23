@@ -46,6 +46,6 @@ func BoxFromPointer(p unsafe.Pointer) *Box {
 		return nil
 	}
 	v := &Box{}
-	v.own(p, functions.Free)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
