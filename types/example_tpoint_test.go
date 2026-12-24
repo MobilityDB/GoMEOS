@@ -45,7 +45,7 @@ func ExampleTPoint_Trajectory() {
 	srs := "EPSG:4326"
 	fmt.Println(text(traj.AsGeoJSON(1, 15, &srs)))
 	// Output:
-	// {"type":"MultiPoint","crs":{"type":"name","properties":{"name":"EPSG:4326"}},"bbox":[1.000000000000000,1.000000000000000,2.000000000000000,2.000000000000000],"coordinates":[[1,1],[2,2]]}
+	// {"type":"MultiPoint","crs":{"type":"name","properties":{"name":"EPSG:4326"}},"bbox":[1,1,2,2],"coordinates":[[1,1],[2,2]]}
 }
 
 func ExampleTGeo_Values() {
@@ -93,7 +93,7 @@ func ExampleGeo_AsGeoJSON() {
 	srs := "EPSG:4326"
 	fmt.Println(text(polygon().AsGeoJSON(1, 6, &srs)))
 	// Output:
-	// {"type":"Polygon","crs":{"type":"name","properties":{"name":"EPSG:4326"}},"bbox":[1.000000,1.000000,2.000000,2.000000],"coordinates":[[[1,1],[1,2],[2,2],[2,1],[1,1]]]}
+	// {"type":"Polygon","crs":{"type":"name","properties":{"name":"EPSG:4326"}},"bbox":[1,1,2,2],"coordinates":[[[1,1],[1,2],[2,2],[2,1],[1,1]]]}
 }
 
 // The writer takes the WKB variant, as #ExampleTemporal_AsHexWKB passes it, read
