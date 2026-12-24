@@ -1004,6 +1004,29 @@ func (x *TBigInt) TAdd(other any) (*Temporal, error) {
 	return nil, fmt.Errorf("TAdd of TBigInt takes no %T", other)
 }
 
+// op_tdistance_tbigint_bigint is MEOS tdistance_tbigint_bigint.
+func (x *TBigInt) op_tdistance_tbigint_bigint(i int64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	_r0, _err := functions.TdistanceTbigintBigint(functions.TemporalFromPointer(x.Pointer()), i)
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// TDistance is the operator tDistance of TBigInt: it calls the MEOS function whose second operand has the type of other.
+func (x *TBigInt) TDistance(other any) (*Temporal, error) {
+	switch v := other.(type) {
+	case *Temporal:
+		return x.op_tdistance_tnumber_tnumber(v)
+	case int:
+		return x.op_tdistance_tbigint_bigint(int64(v))
+	case int64:
+		return x.op_tdistance_tbigint_bigint(v)
+	}
+	return nil, fmt.Errorf("TDistance of TBigInt takes no %T", other)
+}
+
 // op_div_tbigint_bigint is MEOS div_tbigint_bigint.
 func (x *TBigInt) op_div_tbigint_bigint(i int64) (*Temporal, error) {
 	defer runtime.KeepAlive(x)

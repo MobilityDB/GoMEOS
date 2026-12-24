@@ -16246,6 +16246,16 @@ func TtextLower(temp *Temporal) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
+// TdistanceTbigintBigint wraps MEOS C function tdistance_tbigint_bigint.
+func TdistanceTbigintBigint(temp *Temporal, i int64) (_r0 *Temporal, _err error) {
+	C.meos_errno_reset()
+	_cret := C.tdistance_tbigint_bigint(temp._inner, C.int64_t(i))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Temporal{_inner: _cret}, nil
+}
+
 // TdistanceTfloatFloat wraps MEOS C function tdistance_tfloat_float.
 func TdistanceTfloatFloat(temp *Temporal, d float64) (_r0 *Temporal, _err error) {
 	C.meos_errno_reset()

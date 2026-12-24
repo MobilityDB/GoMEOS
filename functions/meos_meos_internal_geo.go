@@ -800,6 +800,16 @@ func STBOXAdjacent(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
+// STBOXContiguous wraps MEOS C function stbox_contiguous.
+func STBOXContiguous(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.stbox_contiguous(box1._inner, box2._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
 // STBOXLeft wraps MEOS C function stbox_left.
 func STBOXLeft(box1 *STBox, box2 *STBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
