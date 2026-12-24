@@ -971,16 +971,6 @@ func ContainsSpansetValue(ss *SpanSet, value uintptr) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
-// OvadjSpanSpan wraps MEOS C function ovadj_span_span.
-func OvadjSpanSpan(s1 *Span, s2 *Span) (_r0 bool, _err error) {
-	C.meos_errno_reset()
-	_cret := C.ovadj_span_span(s1._inner, s2._inner)
-	if _err = meosError(); _err != nil {
-		return
-	}
-	return bool(_cret), nil
-}
-
 // LeftSetValue wraps MEOS C function left_set_value.
 func LeftSetValue(s *Set, value uintptr) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -1035,16 +1025,6 @@ func LeftValueSpan(value uintptr, s *Span) (_r0 bool, _err error) {
 func LeftValueSpanset(value uintptr, ss *SpanSet) (_r0 bool, _err error) {
 	C.meos_errno_reset()
 	_cret := C.left_value_spanset(C.Datum(value), ss._inner)
-	if _err = meosError(); _err != nil {
-		return
-	}
-	return bool(_cret), nil
-}
-
-// LfnadjSpanSpan wraps MEOS C function lfnadj_span_span.
-func LfnadjSpanSpan(s1 *Span, s2 *Span) (_r0 bool, _err error) {
-	C.meos_errno_reset()
-	_cret := C.lfnadj_span_span(s1._inner, s2._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1498,10 +1478,30 @@ func SpanAdjacent(s1 *Span, s2 *Span) (_r0 bool, _err error) {
 	return bool(_cret), nil
 }
 
+// SpanContiguous wraps MEOS C function span_contiguous.
+func SpanContiguous(s1 *Span, s2 *Span) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.span_contiguous(s1._inner, s2._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
 // SpanLeft wraps MEOS C function span_left.
 func SpanLeft(s1 *Span, s2 *Span) (_r0 bool, _err error) {
 	C.meos_errno_reset()
 	_cret := C.span_left(s1._inner, s2._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// SpanLeftGap wraps MEOS C function span_left_gap.
+func SpanLeftGap(s1 *Span, s2 *Span) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.span_left_gap(s1._inner, s2._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2079,6 +2079,16 @@ func TBOXSame(box1 *TBox, box2 *TBox) (_r0 bool, _err error) {
 func TBOXAdjacent(box1 *TBox, box2 *TBox) (_r0 bool, _err error) {
 	C.meos_errno_reset()
 	_cret := C.tbox_adjacent(box1._inner, box2._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// TBOXContiguous wraps MEOS C function tbox_contiguous.
+func TBOXContiguous(box1 *TBox, box2 *TBox) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.tbox_contiguous(box1._inner, box2._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
