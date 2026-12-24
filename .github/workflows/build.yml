@@ -120,7 +120,13 @@ jobs:
           PKG_CONFIG_PATH: /usr/local/lib/pkgconfig
           LD_LIBRARY_PATH: /usr/local/lib
           TZ: UTC
-        run: go test -v ./types ./functions 2>&1 | tee test.log
+        # `pipefail` is what makes the tee honest: without it the step's status
+        # is tee's, so a suite that FAILED would report success and the guard
+        # below would read a log nobody was failing on.
+        shell: bash
+        run: |
+          set -o pipefail
+          go test -v ./types ./functions 2>&1 | tee test.log
 
       # Refuse the two ways this suite could stop covering the binding while the
       # job still reports success: a test that skips, and a suite that shrank.
