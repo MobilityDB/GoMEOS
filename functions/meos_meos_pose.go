@@ -683,6 +683,20 @@ func PoseToSTBOX(pose *Pose) (_r0 *STBox, _err error) {
 	return &STBox{_inner: _cret}, nil
 }
 
+// PosearrPoints wraps MEOS C function posearr_points.
+func PosearrPoints(posearr unsafe.Pointer, count int) (_r0 *Geom, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "PosearrPoints(count)"); _err != nil {
+		return
+	}
+	C.meos_errno_reset()
+	_cret := C.posearr_points((**C.Pose)(unsafe.Pointer(posearr)), C.int(_n_count))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Geom{_inner: _cret}, nil
+}
+
 // PoseHash wraps MEOS C function pose_hash.
 func PoseHash(pose *Pose) (_r0 uint32, _err error) {
 	C.meos_errno_reset()
