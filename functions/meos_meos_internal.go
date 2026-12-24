@@ -135,6 +135,88 @@ import (
 
 var _ = unsafe.Pointer(nil)
 
+// MeosAlloc wraps MEOS C function meos_alloc.
+func MeosAlloc(size uint) (_r0 unsafe.Pointer, _err error) {
+	C.meos_errno_reset()
+	_cret := C.meos_alloc(C.size_t(size))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return unsafe.Pointer(_cret), nil
+}
+
+// MeosAlloc0 wraps MEOS C function meos_alloc0.
+func MeosAlloc0(size uint) (_r0 unsafe.Pointer, _err error) {
+	C.meos_errno_reset()
+	_cret := C.meos_alloc0(C.size_t(size))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return unsafe.Pointer(_cret), nil
+}
+
+// MeosAllocNoexit wraps MEOS C function meos_alloc_noexit.
+func MeosAllocNoexit(size uint) (_r0 unsafe.Pointer, _err error) {
+	C.meos_errno_reset()
+	_cret := C.meos_alloc_noexit(C.size_t(size))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return unsafe.Pointer(_cret), nil
+}
+
+// MeosRealloc wraps MEOS C function meos_realloc.
+func MeosRealloc(ptr unsafe.Pointer, size uint) (_r0 unsafe.Pointer, _err error) {
+	C.meos_errno_reset()
+	_cret := C.meos_realloc(unsafe.Pointer(ptr), C.size_t(size))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return unsafe.Pointer(_cret), nil
+}
+
+// MeosInitializeMemory wraps MEOS C function meos_initialize_memory.
+func MeosInitializeMemory(create_fn unsafe.Pointer, aggregate_fn unsafe.Pointer, switch_fn unsafe.Pointer) (_err error) {
+	C.meos_errno_reset()
+	C.meos_initialize_memory((*[0]byte)(create_fn), (*[0]byte)(aggregate_fn), (*[0]byte)(switch_fn))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return nil
+}
+
+// MeosMemoryCreate wraps MEOS C function meos_memory_create.
+func MeosMemoryCreate(name string) (_r0 unsafe.Pointer, _err error) {
+	_c_name := C.CString(name)
+	defer C.free(unsafe.Pointer(_c_name))
+	C.meos_errno_reset()
+	_cret := C.meos_memory_create(_c_name)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return unsafe.Pointer(_cret), nil
+}
+
+// MeosMemoryAggregate wraps MEOS C function meos_memory_aggregate.
+func MeosMemoryAggregate() (_r0 unsafe.Pointer, _err error) {
+	C.meos_errno_reset()
+	_cret := C.meos_memory_aggregate()
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return unsafe.Pointer(_cret), nil
+}
+
+// MeosMemorySwitch wraps MEOS C function meos_memory_switch.
+func MeosMemorySwitch(memory unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
+	C.meos_errno_reset()
+	_cret := C.meos_memory_switch((*C.struct_MeosMemory)(unsafe.Pointer(memory)))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return unsafe.Pointer(_cret), nil
+}
+
 // MeosArrayAddIntl wraps MEOS C function meos_array_add_intl.
 func MeosArrayAddIntl(array *MeosArray, value unsafe.Pointer) (_err error) {
 	C.meos_errno_reset()
