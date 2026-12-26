@@ -52,15 +52,6 @@ func PCSchemaFromPointer(p unsafe.Pointer) *PCSchema {
 	return v
 }
 
-// PCSchemaGet is MEOS meos_pc_schema.
-func PCSchemaGet(pcid uint32) (*PCSchema, error) {
-	_r0, _err := functions.MeosPcSchema(pcid)
-	if _err != nil {
-		return nil, _err
-	}
-	return PCSchemaFromPointer(_r0.Pointer()), nil
-}
-
 // PCSchemaRegister is MEOS meos_pc_schema_register.
 func PCSchemaRegister(pcid uint32, schema *PCSchema) error {
 	defer runtime.KeepAlive(schema)

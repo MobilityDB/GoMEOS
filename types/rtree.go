@@ -152,26 +152,6 @@ func (x *RTree) Height() (int, error) {
 	return _r0, nil
 }
 
-// Insert is MEOS rtree_insert.
-func (x *RTree) Insert(bbox unsafe.Pointer, id int64) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.RtreeInsert(functions.RTreeFromPointer(x.Pointer()), bbox, id)
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
-// Load is MEOS rtree_load.
-func (x *RTree) Load(boxes unsafe.Pointer, ids unsafe.Pointer, count int) (bool, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.RtreeLoad(functions.RTreeFromPointer(x.Pointer()), boxes, ids, count)
-	if _err != nil {
-		return false, _err
-	}
-	return _r0, nil
-}
-
 // InsertTemporal is MEOS rtree_insert_temporal.
 func (x *RTree) InsertTemporal(temp *Temporal, id int64) (bool, error) {
 	defer runtime.KeepAlive(x)
@@ -192,20 +172,6 @@ func (x *RTree) InsertTemporalSplit(temp *Temporal, id int64, maxboxes int) (boo
 		return false, _err
 	}
 	return _r0, nil
-}
-
-// Search is MEOS rtree_search.
-func (x *RTree) Search(op string, query unsafe.Pointer) (int, *MeosArray, error) {
-	defer runtime.KeepAlive(x)
-	_e_op, _err := functions.IndexsearchopFromString(op)
-	if _err != nil {
-		return 0, nil, _err
-	}
-	_r0, _r1, _err := functions.RtreeSearch(functions.RTreeFromPointer(x.Pointer()), _e_op, query)
-	if _err != nil {
-		return 0, nil, _err
-	}
-	return _r0, MeosArrayFromPointer(_r1.Pointer()), nil
 }
 
 // Join is MEOS rtree_join.
@@ -253,6 +219,117 @@ func (x *RTree) SearchTemporalDedup(op string, temp *Temporal, maxboxes int) (in
 	return _r0, MeosArrayFromPointer(_r1.Pointer()), nil
 }
 
+// InsertSpan is MEOS rtree_insert_span.
+func (x *RTree) InsertSpan(bbox *Span, id int64) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.RtreeInsertSpan(functions.RTreeFromPointer(x.Pointer()), functions.SpanFromPointer(bbox.Pointer()), id)
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// LoadSpan is MEOS rtree_load_span.
+func (x *RTree) LoadSpan(boxes *Span, ids unsafe.Pointer, count int) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(boxes)
+	_r0, _err := functions.RtreeLoadSpan(functions.RTreeFromPointer(x.Pointer()), functions.SpanFromPointer(boxes.Pointer()), ids, count)
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// SearchSpan is MEOS rtree_search_span.
+func (x *RTree) SearchSpan(op string, query *Span) (int, *MeosArray, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(query)
+	_e_op, _err := functions.IndexsearchopFromString(op)
+	if _err != nil {
+		return 0, nil, _err
+	}
+	_r0, _r1, _err := functions.RtreeSearchSpan(functions.RTreeFromPointer(x.Pointer()), _e_op, functions.SpanFromPointer(query.Pointer()))
+	if _err != nil {
+		return 0, nil, _err
+	}
+	return _r0, MeosArrayFromPointer(_r1.Pointer()), nil
+}
+
+// InsertTbox is MEOS rtree_insert_tbox.
+func (x *RTree) InsertTbox(bbox *TBox, id int64) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.RtreeInsertTBOX(functions.RTreeFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()), id)
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// LoadTbox is MEOS rtree_load_tbox.
+func (x *RTree) LoadTbox(boxes *TBox, ids unsafe.Pointer, count int) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(boxes)
+	_r0, _err := functions.RtreeLoadTBOX(functions.RTreeFromPointer(x.Pointer()), functions.TBoxFromPointer(boxes.Pointer()), ids, count)
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// SearchTbox is MEOS rtree_search_tbox.
+func (x *RTree) SearchTbox(op string, query *TBox) (int, *MeosArray, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(query)
+	_e_op, _err := functions.IndexsearchopFromString(op)
+	if _err != nil {
+		return 0, nil, _err
+	}
+	_r0, _r1, _err := functions.RtreeSearchTBOX(functions.RTreeFromPointer(x.Pointer()), _e_op, functions.TBoxFromPointer(query.Pointer()))
+	if _err != nil {
+		return 0, nil, _err
+	}
+	return _r0, MeosArrayFromPointer(_r1.Pointer()), nil
+}
+
+// InsertStbox is MEOS rtree_insert_stbox.
+func (x *RTree) InsertStbox(bbox *STBox, id int64) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.RtreeInsertSTBOX(functions.RTreeFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()), id)
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// LoadStbox is MEOS rtree_load_stbox.
+func (x *RTree) LoadStbox(boxes *STBox, ids unsafe.Pointer, count int) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(boxes)
+	_r0, _err := functions.RtreeLoadSTBOX(functions.RTreeFromPointer(x.Pointer()), functions.STBoxFromPointer(boxes.Pointer()), ids, count)
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// SearchStbox is MEOS rtree_search_stbox.
+func (x *RTree) SearchStbox(op string, query *STBox) (int, *MeosArray, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(query)
+	_e_op, _err := functions.IndexsearchopFromString(op)
+	if _err != nil {
+		return 0, nil, _err
+	}
+	_r0, _r1, _err := functions.RtreeSearchSTBOX(functions.RTreeFromPointer(x.Pointer()), _e_op, functions.STBoxFromPointer(query.Pointer()))
+	if _err != nil {
+		return 0, nil, _err
+	}
+	return _r0, MeosArrayFromPointer(_r1.Pointer()), nil
+}
+
 // RTreeCreateTpcbox is MEOS rtree_create_tpcbox.
 func RTreeCreateTpcbox() (*RTree, error) {
 	_r0, _err := functions.RtreeCreateTpcbox()
@@ -260,4 +337,41 @@ func RTreeCreateTpcbox() (*RTree, error) {
 		return nil, _err
 	}
 	return RTreeFromPointer(_r0.Pointer()), nil
+}
+
+// InsertTpcbox is MEOS rtree_insert_tpcbox.
+func (x *RTree) InsertTpcbox(bbox *TPCBox, id int64) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.RtreeInsertTpcbox(functions.RTreeFromPointer(x.Pointer()), functions.TPCBoxFromPointer(bbox.Pointer()), id)
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// LoadTpcbox is MEOS rtree_load_tpcbox.
+func (x *RTree) LoadTpcbox(boxes *TPCBox, ids unsafe.Pointer, count int) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(boxes)
+	_r0, _err := functions.RtreeLoadTpcbox(functions.RTreeFromPointer(x.Pointer()), functions.TPCBoxFromPointer(boxes.Pointer()), ids, count)
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// SearchTpcbox is MEOS rtree_search_tpcbox.
+func (x *RTree) SearchTpcbox(op string, query *TPCBox) (int, *MeosArray, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(query)
+	_e_op, _err := functions.IndexsearchopFromString(op)
+	if _err != nil {
+		return 0, nil, _err
+	}
+	_r0, _r1, _err := functions.RtreeSearchTpcbox(functions.RTreeFromPointer(x.Pointer()), _e_op, functions.TPCBoxFromPointer(query.Pointer()))
+	if _err != nil {
+		return 0, nil, _err
+	}
+	return _r0, MeosArrayFromPointer(_r1.Pointer()), nil
 }
