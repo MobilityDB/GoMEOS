@@ -1615,6 +1615,12 @@ class Generator:
             cases = dict(base[1]) if base else {}
             own_types = [em.decl[0].split(" ", 1)[1] for _, em in built]
             if len(set(own_types)) != len(own_types):
+                entry_of = {e["function"]: e for e in groups[oo]}
+                built = [self.typed_by_sql(cls, entry_of[em.function], code, em)
+                         if own_types.count(t) > 1 else (code, em)
+                         for (code, em), t in zip(built, own_types)]
+                own_types = [em.decl[0].split(" ", 1)[1] for _, em in built]
+            if len(set(own_types)) != len(own_types):
                 self.deferred[cls].append(f"{oo}: two overloads take the same Go type")
                 continue
             for (code, em), gotype in zip(built, own_types):
@@ -1676,6 +1682,41 @@ class Generator:
             return False
         params = (self.m.functions.get(entry["function"]) or {}).get("params") or []
         return bool(params) and c_type(params[0]).replace("const ", "").replace(" ", "") == "text*"
+
+    def typed_by_sql(self, cls: str, entry: dict, code: str, em: Emitted) -> tuple[str, Emitted]:
+        """An overload of an operator whose operand has the Go type of another
+        overload's (`tintersects_geo_tcbuffer` and `tintersects_geo_trgeometry` both
+        take a *Temporal), its operand typed as the class its SQL signatures state,
+        as #operandClass of JMEOS's ObjectClassGenerator types such members: the
+        class of the SQL type each signature gives at the operand's position, the
+        nearest common class when several apply (#column_class), and only a class
+        below the class of the C type, which the operand keeps otherwise. The
+        signatures read are those over the class, a class above it or a class below
+        it, every one when none is (#applicableSignatures). Each MEOS function is then a case of its own, as MEOS.js
+        codegen/ObjectGenerator.ts tells the overloads apart by the class of the
+        argument (`Geometry.tIntersects(TCBuffer)`)."""
+        name, gotype = em.decl[0].split(" ", 1)
+        held = self.class_of_handle(gotype) or self.class_of_pointer(gotype, None)
+        if held is None:
+            return code, em
+        recv_at, at = (1, 0) if entry.get("receiver") == "right" else (0, 1)
+        f = self.m.functions.get(em.function) or {}
+        sigs = [s.get("args") or [] for s in f.get("sqlSignatures") or []]
+        sigs = [a for a in sigs if len(a) > max(recv_at, at)]
+
+        def over(args: list) -> bool:
+            # A signature over the class, a class above it or a class below it, the
+            # test `over` of #row_signatures makes
+            c = self.sql_class.get(args[recv_at])
+            return bool(c) and (self.at_or_above(cls, c) or self.at_or_above(c, cls))
+
+        types = [a[at] for a in ([a for a in sigs if over(a)] or sigs)]
+        typed = self.column_class(types) if types else None
+        if typed is None or typed == held or not self.at_or_above(held, typed):
+            return code, em
+        decl = [f"{name} *{typed}"] + em.decl[1:]
+        code = code.replace(f"{name} {gotype}", f"{name} *{typed}", 1)
+        return code, Emitted(em.function, em.name, decl, em.args, em.result, em.instance)
 
     def int_operand(self, em: Emitted) -> str | None:
         """How the one operand of the operator #method_for emitted as `em` is

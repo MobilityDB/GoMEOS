@@ -990,6 +990,125 @@ func (x *STBox) String() string {
 	return s
 }
 
+// op_always_overlaps_stbox_tgeo is MEOS always_overlaps_stbox_tgeo.
+func (x *STBox) op_always_overlaps_stbox_tgeo(temp *TGeo) (int, bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.AlwaysOverlapsSTBOXTgeo(functions.STBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, false, _err
+	}
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
+}
+
+// op_always_overlaps_stbox_tcbuffer is MEOS always_overlaps_stbox_tcbuffer.
+func (x *STBox) op_always_overlaps_stbox_tcbuffer(temp *TCBuffer) (int, bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.AlwaysOverlapsSTBOXTcbuffer(functions.STBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, false, _err
+	}
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
+}
+
+// op_always_overlaps_stbox_tcellindex is MEOS always_overlaps_stbox_tcellindex.
+func (x *STBox) op_always_overlaps_stbox_tcellindex(temp *TQuadbin) (int, bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.AlwaysOverlapsSTBOXTcellindex(functions.STBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, false, _err
+	}
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
+}
+
+// op_always_overlaps_stbox_tnpoint is MEOS always_overlaps_stbox_tnpoint.
+func (x *STBox) op_always_overlaps_stbox_tnpoint(temp *TNPoint) (int, bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.AlwaysOverlapsSTBOXTnpoint(functions.STBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, false, _err
+	}
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
+}
+
+// op_always_overlaps_stbox_tpose is MEOS always_overlaps_stbox_tpose.
+func (x *STBox) op_always_overlaps_stbox_tpose(temp *TPose) (int, bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.AlwaysOverlapsSTBOXTpose(functions.STBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, false, _err
+	}
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
+}
+
+// op_always_overlaps_stbox_tposechain is MEOS always_overlaps_stbox_tposechain.
+func (x *STBox) op_always_overlaps_stbox_tposechain(temp *TPoseChain) (int, bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.AlwaysOverlapsSTBOXTposechain(functions.STBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, false, _err
+	}
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
+}
+
+// op_always_overlaps_stbox_trgeometry is MEOS always_overlaps_stbox_trgeometry.
+func (x *STBox) op_always_overlaps_stbox_trgeometry(temp *TRGeometry) (int, bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.AlwaysOverlapsSTBOXTrgeometry(functions.STBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, false, _err
+	}
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
+}
+
+// AOverlaps is the operator aOverlaps of STBox: it calls the MEOS function whose second operand has the type of other.
+func (x *STBox) AOverlaps(other any) (int, bool, error) {
+	switch v := other.(type) {
+	case *TCBuffer:
+		return x.op_always_overlaps_stbox_tcbuffer(v)
+	case *TGeo:
+		return x.op_always_overlaps_stbox_tgeo(v)
+	case *TNPoint:
+		return x.op_always_overlaps_stbox_tnpoint(v)
+	case *TPose:
+		return x.op_always_overlaps_stbox_tpose(v)
+	case *TPoseChain:
+		return x.op_always_overlaps_stbox_tposechain(v)
+	case *TQuadbin:
+		return x.op_always_overlaps_stbox_tcellindex(v)
+	case *TRGeometry:
+		return x.op_always_overlaps_stbox_trgeometry(v)
+	}
+	return 0, false, fmt.Errorf("AOverlaps of STBox takes no %T", other)
+}
+
 // op_above_stbox_stbox is MEOS above_stbox_stbox.
 func (x *STBox) op_above_stbox_stbox(box2 *STBox) (bool, error) {
 	defer runtime.KeepAlive(x)
@@ -1139,6 +1258,27 @@ func (x *STBox) After(other any) (bool, error) {
 		return x.op_after_stbox_tspatial(v)
 	}
 	return false, fmt.Errorf("After of STBox takes no %T", other)
+}
+
+// AlwaysOverlaps is the operator alwaysOverlaps of STBox: it calls the MEOS function whose second operand has the type of other.
+func (x *STBox) AlwaysOverlaps(other any) (int, bool, error) {
+	switch v := other.(type) {
+	case *TCBuffer:
+		return x.op_always_overlaps_stbox_tcbuffer(v)
+	case *TGeo:
+		return x.op_always_overlaps_stbox_tgeo(v)
+	case *TNPoint:
+		return x.op_always_overlaps_stbox_tnpoint(v)
+	case *TPose:
+		return x.op_always_overlaps_stbox_tpose(v)
+	case *TPoseChain:
+		return x.op_always_overlaps_stbox_tposechain(v)
+	case *TQuadbin:
+		return x.op_always_overlaps_stbox_tcellindex(v)
+	case *TRGeometry:
+		return x.op_always_overlaps_stbox_trgeometry(v)
+	}
+	return 0, false, fmt.Errorf("AlwaysOverlaps of STBox takes no %T", other)
 }
 
 // op_back_stbox_stbox is MEOS back_stbox_stbox.
@@ -1382,6 +1522,146 @@ func (x *STBox) Contains(other any) (bool, error) {
 		return x.op_contains_stbox_tspatial(v)
 	}
 	return false, fmt.Errorf("Contains of STBox takes no %T", other)
+}
+
+// op_ever_overlaps_stbox_tgeo is MEOS ever_overlaps_stbox_tgeo.
+func (x *STBox) op_ever_overlaps_stbox_tgeo(temp *TGeo) (int, bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.EverOverlapsSTBOXTgeo(functions.STBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, false, _err
+	}
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
+}
+
+// op_ever_overlaps_stbox_tcbuffer is MEOS ever_overlaps_stbox_tcbuffer.
+func (x *STBox) op_ever_overlaps_stbox_tcbuffer(temp *TCBuffer) (int, bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.EverOverlapsSTBOXTcbuffer(functions.STBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, false, _err
+	}
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
+}
+
+// op_ever_overlaps_stbox_tcellindex is MEOS ever_overlaps_stbox_tcellindex.
+func (x *STBox) op_ever_overlaps_stbox_tcellindex(temp *TQuadbin) (int, bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.EverOverlapsSTBOXTcellindex(functions.STBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, false, _err
+	}
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
+}
+
+// op_ever_overlaps_stbox_tnpoint is MEOS ever_overlaps_stbox_tnpoint.
+func (x *STBox) op_ever_overlaps_stbox_tnpoint(temp *TNPoint) (int, bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.EverOverlapsSTBOXTnpoint(functions.STBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, false, _err
+	}
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
+}
+
+// op_ever_overlaps_stbox_tpose is MEOS ever_overlaps_stbox_tpose.
+func (x *STBox) op_ever_overlaps_stbox_tpose(temp *TPose) (int, bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.EverOverlapsSTBOXTpose(functions.STBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, false, _err
+	}
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
+}
+
+// op_ever_overlaps_stbox_tposechain is MEOS ever_overlaps_stbox_tposechain.
+func (x *STBox) op_ever_overlaps_stbox_tposechain(temp *TPoseChain) (int, bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.EverOverlapsSTBOXTposechain(functions.STBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, false, _err
+	}
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
+}
+
+// op_ever_overlaps_stbox_trgeometry is MEOS ever_overlaps_stbox_trgeometry.
+func (x *STBox) op_ever_overlaps_stbox_trgeometry(temp *TRGeometry) (int, bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.EverOverlapsSTBOXTrgeometry(functions.STBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, false, _err
+	}
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
+}
+
+// EOverlaps is the operator eOverlaps of STBox: it calls the MEOS function whose second operand has the type of other.
+func (x *STBox) EOverlaps(other any) (int, bool, error) {
+	switch v := other.(type) {
+	case *TCBuffer:
+		return x.op_ever_overlaps_stbox_tcbuffer(v)
+	case *TGeo:
+		return x.op_ever_overlaps_stbox_tgeo(v)
+	case *TNPoint:
+		return x.op_ever_overlaps_stbox_tnpoint(v)
+	case *TPose:
+		return x.op_ever_overlaps_stbox_tpose(v)
+	case *TPoseChain:
+		return x.op_ever_overlaps_stbox_tposechain(v)
+	case *TQuadbin:
+		return x.op_ever_overlaps_stbox_tcellindex(v)
+	case *TRGeometry:
+		return x.op_ever_overlaps_stbox_trgeometry(v)
+	}
+	return 0, false, fmt.Errorf("EOverlaps of STBox takes no %T", other)
+}
+
+// EverOverlaps is the operator everOverlaps of STBox: it calls the MEOS function whose second operand has the type of other.
+func (x *STBox) EverOverlaps(other any) (int, bool, error) {
+	switch v := other.(type) {
+	case *TCBuffer:
+		return x.op_ever_overlaps_stbox_tcbuffer(v)
+	case *TGeo:
+		return x.op_ever_overlaps_stbox_tgeo(v)
+	case *TNPoint:
+		return x.op_ever_overlaps_stbox_tnpoint(v)
+	case *TPose:
+		return x.op_ever_overlaps_stbox_tpose(v)
+	case *TPoseChain:
+		return x.op_ever_overlaps_stbox_tposechain(v)
+	case *TQuadbin:
+		return x.op_ever_overlaps_stbox_tcellindex(v)
+	case *TRGeometry:
+		return x.op_ever_overlaps_stbox_trgeometry(v)
+	}
+	return 0, false, fmt.Errorf("EverOverlaps of STBox takes no %T", other)
 }
 
 // op_front_stbox_stbox is MEOS front_stbox_stbox.
