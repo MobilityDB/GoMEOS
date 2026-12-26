@@ -203,48 +203,51 @@ func (x *SPTree) InsertTemporalSplit(temp *Temporal, id int64, maxboxes int) (bo
 }
 
 // Join is MEOS sptree_join.
-func (x *SPTree) Join(sptree2 *SPTree, op string) (int, *MeosArray, error) {
+func (x *SPTree) Join(sptree2 *SPTree, op string, result *MeosArray) (int, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(sptree2)
+	defer runtime.KeepAlive(result)
 	_e_op, _err := functions.IndexsearchopFromString(op)
 	if _err != nil {
-		return 0, nil, _err
+		return 0, _err
 	}
-	_r0, _r1, _err := functions.SptreeJoin(x.Pointer(), sptree2.Pointer(), _e_op)
+	_r0, _err := functions.SptreeJoin(x.Pointer(), sptree2.Pointer(), _e_op, functions.MeosArrayFromPointer(result.Pointer()))
 	if _err != nil {
-		return 0, nil, _err
+		return 0, _err
 	}
-	return _r0, MeosArrayFromPointer(_r1.Pointer()), nil
+	return _r0, nil
 }
 
 // SearchTemporal is MEOS sptree_search_temporal.
-func (x *SPTree) SearchTemporal(op string, temp *Temporal) (int, *MeosArray, error) {
+func (x *SPTree) SearchTemporal(op string, temp *Temporal, result *MeosArray) (int, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp)
+	defer runtime.KeepAlive(result)
 	_e_op, _err := functions.IndexsearchopFromString(op)
 	if _err != nil {
-		return 0, nil, _err
+		return 0, _err
 	}
-	_r0, _r1, _err := functions.SptreeSearchTemporal(x.Pointer(), _e_op, functions.TemporalFromPointer(temp.Pointer()))
+	_r0, _err := functions.SptreeSearchTemporal(x.Pointer(), _e_op, functions.TemporalFromPointer(temp.Pointer()), functions.MeosArrayFromPointer(result.Pointer()))
 	if _err != nil {
-		return 0, nil, _err
+		return 0, _err
 	}
-	return _r0, MeosArrayFromPointer(_r1.Pointer()), nil
+	return _r0, nil
 }
 
 // SearchTemporalDedup is MEOS sptree_search_temporal_dedup.
-func (x *SPTree) SearchTemporalDedup(op string, temp *Temporal, maxboxes int) (int, *MeosArray, error) {
+func (x *SPTree) SearchTemporalDedup(op string, temp *Temporal, maxboxes int, result *MeosArray) (int, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp)
+	defer runtime.KeepAlive(result)
 	_e_op, _err := functions.IndexsearchopFromString(op)
 	if _err != nil {
-		return 0, nil, _err
+		return 0, _err
 	}
-	_r0, _r1, _err := functions.SptreeSearchTemporalDedup(x.Pointer(), _e_op, functions.TemporalFromPointer(temp.Pointer()), maxboxes)
+	_r0, _err := functions.SptreeSearchTemporalDedup(x.Pointer(), _e_op, functions.TemporalFromPointer(temp.Pointer()), maxboxes, functions.MeosArrayFromPointer(result.Pointer()))
 	if _err != nil {
-		return 0, nil, _err
+		return 0, _err
 	}
-	return _r0, MeosArrayFromPointer(_r1.Pointer()), nil
+	return _r0, nil
 }
 
 // InsertSpan is MEOS sptree_insert_span.
@@ -270,18 +273,19 @@ func (x *SPTree) LoadSpan(boxes *Span, ids unsafe.Pointer, count int) (bool, err
 }
 
 // SearchSpan is MEOS sptree_search_span.
-func (x *SPTree) SearchSpan(op string, query *Span) (int, *MeosArray, error) {
+func (x *SPTree) SearchSpan(op string, query *Span, result *MeosArray) (int, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(query)
+	defer runtime.KeepAlive(result)
 	_e_op, _err := functions.IndexsearchopFromString(op)
 	if _err != nil {
-		return 0, nil, _err
+		return 0, _err
 	}
-	_r0, _r1, _err := functions.SptreeSearchSpan(x.Pointer(), _e_op, functions.SpanFromPointer(query.Pointer()))
+	_r0, _err := functions.SptreeSearchSpan(x.Pointer(), _e_op, functions.SpanFromPointer(query.Pointer()), functions.MeosArrayFromPointer(result.Pointer()))
 	if _err != nil {
-		return 0, nil, _err
+		return 0, _err
 	}
-	return _r0, MeosArrayFromPointer(_r1.Pointer()), nil
+	return _r0, nil
 }
 
 // InsertTbox is MEOS sptree_insert_tbox.
@@ -307,18 +311,19 @@ func (x *SPTree) LoadTbox(boxes *TBox, ids unsafe.Pointer, count int) (bool, err
 }
 
 // SearchTbox is MEOS sptree_search_tbox.
-func (x *SPTree) SearchTbox(op string, query *TBox) (int, *MeosArray, error) {
+func (x *SPTree) SearchTbox(op string, query *TBox, result *MeosArray) (int, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(query)
+	defer runtime.KeepAlive(result)
 	_e_op, _err := functions.IndexsearchopFromString(op)
 	if _err != nil {
-		return 0, nil, _err
+		return 0, _err
 	}
-	_r0, _r1, _err := functions.SptreeSearchTBOX(x.Pointer(), _e_op, functions.TBoxFromPointer(query.Pointer()))
+	_r0, _err := functions.SptreeSearchTBOX(x.Pointer(), _e_op, functions.TBoxFromPointer(query.Pointer()), functions.MeosArrayFromPointer(result.Pointer()))
 	if _err != nil {
-		return 0, nil, _err
+		return 0, _err
 	}
-	return _r0, MeosArrayFromPointer(_r1.Pointer()), nil
+	return _r0, nil
 }
 
 // InsertStbox is MEOS sptree_insert_stbox.
@@ -344,18 +349,19 @@ func (x *SPTree) LoadStbox(boxes *STBox, ids unsafe.Pointer, count int) (bool, e
 }
 
 // SearchStbox is MEOS sptree_search_stbox.
-func (x *SPTree) SearchStbox(op string, query *STBox) (int, *MeosArray, error) {
+func (x *SPTree) SearchStbox(op string, query *STBox, result *MeosArray) (int, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(query)
+	defer runtime.KeepAlive(result)
 	_e_op, _err := functions.IndexsearchopFromString(op)
 	if _err != nil {
-		return 0, nil, _err
+		return 0, _err
 	}
-	_r0, _r1, _err := functions.SptreeSearchSTBOX(x.Pointer(), _e_op, functions.STBoxFromPointer(query.Pointer()))
+	_r0, _err := functions.SptreeSearchSTBOX(x.Pointer(), _e_op, functions.STBoxFromPointer(query.Pointer()), functions.MeosArrayFromPointer(result.Pointer()))
 	if _err != nil {
-		return 0, nil, _err
+		return 0, _err
 	}
-	return _r0, MeosArrayFromPointer(_r1.Pointer()), nil
+	return _r0, nil
 }
 
 // SPTreeCreateTpcbox is MEOS sptree_create_tpcbox.
@@ -394,16 +400,17 @@ func (x *SPTree) LoadTpcbox(boxes *TPCBox, ids unsafe.Pointer, count int) (bool,
 }
 
 // SearchTpcbox is MEOS sptree_search_tpcbox.
-func (x *SPTree) SearchTpcbox(op string, query *TPCBox) (int, *MeosArray, error) {
+func (x *SPTree) SearchTpcbox(op string, query *TPCBox, result *MeosArray) (int, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(query)
+	defer runtime.KeepAlive(result)
 	_e_op, _err := functions.IndexsearchopFromString(op)
 	if _err != nil {
-		return 0, nil, _err
+		return 0, _err
 	}
-	_r0, _r1, _err := functions.SptreeSearchTpcbox(x.Pointer(), _e_op, functions.TPCBoxFromPointer(query.Pointer()))
+	_r0, _err := functions.SptreeSearchTpcbox(x.Pointer(), _e_op, functions.TPCBoxFromPointer(query.Pointer()), functions.MeosArrayFromPointer(result.Pointer()))
 	if _err != nil {
-		return 0, nil, _err
+		return 0, _err
 	}
-	return _r0, MeosArrayFromPointer(_r1.Pointer()), nil
+	return _r0, nil
 }

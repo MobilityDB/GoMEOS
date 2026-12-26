@@ -666,8 +666,13 @@ def _classify_param(p: dict, outs: set[str]) -> str:
     ``result``.  A ``void *`` is never a typed output that can be allocated, and
     every other parameter -- array pointers ``T **`` and their ``count`` companions
     included -- is a flat opaque INPUT, passed through as a handle for a higher
-    layer to convert."""
+    layer to convert.  A pointer to a structure the public headers declare opaque,
+    which the catalog spells by its tag (``struct MeosArray *``), is the value
+    itself, made by MEOS and handed over for the call to fill, so it is an INPUT
+    too, as #method_for of MEOS.NET's tools/objectgen.py reads it."""
     base, stars = _strip_qualifiers(p["cType"])
+    if re.fullmatch(r"struct \w+ \*", p["canonical"]):
+        return "INPUT"
     if stars >= 1 and p["name"] in outs and base != "void":
         return "OUTPUT_SCALAR"
     return "INPUT"
