@@ -222,5 +222,5 @@ func BoolToText(b bool) (_r0 string, _err error) {
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return C.GoString(C.text_to_cstring(_cret)), nil
+	return goText(_cret), nil
 }

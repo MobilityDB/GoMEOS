@@ -227,7 +227,7 @@ func TimeEq(time1 int64, time2 int64) (_r0 bool, _err error) {
 
 // TimeExtract wraps MEOS C function time_extract.
 func TimeExtract(time int64, units string) (_r0 unsafe.Pointer, _err error) {
-	_c_units := C.cstring_to_text(C.CString(units))
+	_c_units := cText(units)
 	defer C.free(unsafe.Pointer(_c_units))
 	C.meos_errno_reset()
 	_cret := C.time_extract(C.TimeADT(time), _c_units)
@@ -357,7 +357,7 @@ func TimeOverlaps(ts1 int64, te1 int64, ts2 int64, te2 int64) (_r0 bool, _err er
 
 // TimePart wraps MEOS C function time_part.
 func TimePart(time int64, units string) (_r0 float64, _err error) {
-	_c_units := C.cstring_to_text(C.CString(units))
+	_c_units := cText(units)
 	defer C.free(unsafe.Pointer(_c_units))
 	C.meos_errno_reset()
 	_cret := C.time_part(C.TimeADT(time), _c_units)
@@ -479,7 +479,7 @@ func TimetzEq(timetz1 unsafe.Pointer, timetz2 unsafe.Pointer) (_r0 bool, _err er
 
 // TimetzExtract wraps MEOS C function timetz_extract.
 func TimetzExtract(timetz unsafe.Pointer, units string) (_r0 unsafe.Pointer, _err error) {
-	_c_units := C.cstring_to_text(C.CString(units))
+	_c_units := cText(units)
 	defer C.free(unsafe.Pointer(_c_units))
 	C.meos_errno_reset()
 	_cret := C.timetz_extract((*C.TimeTzADT)(unsafe.Pointer(timetz)), _c_units)
@@ -635,7 +635,7 @@ func TimetzOverlaps(ts1 unsafe.Pointer, te1 unsafe.Pointer, ts2 unsafe.Pointer, 
 
 // TimetzPart wraps MEOS C function timetz_part.
 func TimetzPart(timetz unsafe.Pointer, units string) (_r0 float64, _err error) {
-	_c_units := C.cstring_to_text(C.CString(units))
+	_c_units := cText(units)
 	defer C.free(unsafe.Pointer(_c_units))
 	C.meos_errno_reset()
 	_cret := C.timetz_part((*C.TimeTzADT)(unsafe.Pointer(timetz)), _c_units)
@@ -687,7 +687,7 @@ func TimetzToTime(timetz unsafe.Pointer) (_r0 int64, _err error) {
 
 // TimetzZone wraps MEOS C function timetz_zone.
 func TimetzZone(timetz unsafe.Pointer, zone string) (_r0 unsafe.Pointer, _err error) {
-	_c_zone := C.cstring_to_text(C.CString(zone))
+	_c_zone := cText(zone)
 	defer C.free(unsafe.Pointer(_c_zone))
 	C.meos_errno_reset()
 	_cret := C.timetz_zone((*C.TimeTzADT)(unsafe.Pointer(timetz)), _c_zone)

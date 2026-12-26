@@ -134,13 +134,31 @@ func Free(p unsafe.Pointer) {
 // it: a text crosses as a Go string, alone (TYPE_MAP's `text *`) or as an
 // element of an array. A nil text answers "".
 func TakeText(p unsafe.Pointer) string {
-	if p == nil {
+	return goText((*C.text)(p))
+}
+
+// goText copies the string of a text MEOS answered, which the caller owns (the
+// catalog's `ownership: caller` of every function answering a `text *`), and
+// frees the text with the string text_to_cstring makes of it, as a wrapper frees
+// a `char *` it answers once C.GoString has copied it (#_free_returned_string).
+// A nil text answers "".
+func goText(t *C.text) string {
+	if t == nil {
 		return ""
 	}
-	defer C.meos_free(p)
-	s := C.text_to_cstring((*C.text)(p))
+	defer C.meos_free(unsafe.Pointer(t))
+	s := C.text_to_cstring(t)
 	defer C.meos_free(unsafe.Pointer(s))
 	return C.GoString(s)
+}
+
+// cText answers the text cstring_to_text makes of s for a MEOS function taking
+// it, freeing the C string it is made from; the wrapper frees the text once
+// the call returns.
+func cText(s string) *C.text {
+	cs := C.CString(s)
+	defer C.free(unsafe.Pointer(cs))
+	return C.cstring_to_text(cs)
 }
 
 // MakeTexts answers the texts cstring_to_text makes of the strings, an array of
@@ -149,9 +167,7 @@ func TakeText(p unsafe.Pointer) string {
 func MakeTexts(strs []string) ([]unsafe.Pointer, func()) {
 	out := make([]unsafe.Pointer, len(strs))
 	for i, str := range strs {
-		cs := C.CString(str)
-		out[i] = unsafe.Pointer(C.cstring_to_text(cs))
-		C.free(unsafe.Pointer(cs))
+		out[i] = unsafe.Pointer(cText(str))
 	}
 	return out, func() {
 		for _, t := range out {

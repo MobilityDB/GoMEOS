@@ -314,12 +314,12 @@ func CstringToText(str string) (_r0 string, _err error) {
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return C.GoString(C.text_to_cstring(_cret)), nil
+	return goText(_cret), nil
 }
 
 // TextToCstring wraps MEOS C function text_to_cstring.
 func TextToCstring(txt string) (_r0 string, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.text_to_cstring(_c_txt)
@@ -339,12 +339,12 @@ func TextIn(str string) (_r0 string, _err error) {
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return C.GoString(C.text_to_cstring(_cret)), nil
+	return goText(_cret), nil
 }
 
 // TextOut wraps MEOS C function text_out.
 func TextOut(txt string) (_r0 string, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	var _size C.size_t
 	C.meos_errno_reset()
@@ -358,9 +358,9 @@ func TextOut(txt string) (_r0 string, _err error) {
 
 // TextCmp wraps MEOS C function text_cmp.
 func TextCmp(txt1 string, txt2 string, collid uint32) (_r0 int, _err error) {
-	_c_txt1 := C.cstring_to_text(C.CString(txt1))
+	_c_txt1 := cText(txt1)
 	defer C.free(unsafe.Pointer(_c_txt1))
-	_c_txt2 := C.cstring_to_text(C.CString(txt2))
+	_c_txt2 := cText(txt2)
 	defer C.free(unsafe.Pointer(_c_txt2))
 	C.meos_errno_reset()
 	_cret := C.text_cmp(_c_txt1, _c_txt2, C.Oid(collid))
@@ -372,64 +372,64 @@ func TextCmp(txt1 string, txt2 string, collid uint32) (_r0 int, _err error) {
 
 // TextCopy wraps MEOS C function text_copy.
 func TextCopy(txt string) (_r0 string, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.text_copy(_c_txt)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return C.GoString(C.text_to_cstring(_cret)), nil
+	return goText(_cret), nil
 }
 
 // TextInitcap wraps MEOS C function text_initcap.
 func TextInitcap(txt string) (_r0 string, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.text_initcap(_c_txt)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return C.GoString(C.text_to_cstring(_cret)), nil
+	return goText(_cret), nil
 }
 
 // TextLower wraps MEOS C function text_lower.
 func TextLower(txt string) (_r0 string, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.text_lower(_c_txt)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return C.GoString(C.text_to_cstring(_cret)), nil
+	return goText(_cret), nil
 }
 
 // TextUpper wraps MEOS C function text_upper.
 func TextUpper(txt string) (_r0 string, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.text_upper(_c_txt)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return C.GoString(C.text_to_cstring(_cret)), nil
+	return goText(_cret), nil
 }
 
 // TextcatTextText wraps MEOS C function textcat_text_text.
 func TextcatTextText(txt1 string, txt2 string) (_r0 string, _err error) {
-	_c_txt1 := C.cstring_to_text(C.CString(txt1))
+	_c_txt1 := cText(txt1)
 	defer C.free(unsafe.Pointer(_c_txt1))
-	_c_txt2 := C.cstring_to_text(C.CString(txt2))
+	_c_txt2 := cText(txt2)
 	defer C.free(unsafe.Pointer(_c_txt2))
 	C.meos_errno_reset()
 	_cret := C.textcat_text_text(_c_txt1, _c_txt2)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return C.GoString(C.text_to_cstring(_cret)), nil
+	return goText(_cret), nil
 }
 
 // MeosInitializeAllocator wraps MEOS C function meos_initialize_allocator.
@@ -1945,7 +1945,7 @@ func DateToUnixDays(d int32) (_r0 int32, _err error) {
 
 // DatesetOrigins wraps MEOS C function dateset_origins.
 func DatesetOrigins(s *Set, zone string) (_r0 *Set, _err error) {
-	_c_zone := C.cstring_to_text(C.CString(zone))
+	_c_zone := cText(zone)
 	defer C.free(unsafe.Pointer(_c_zone))
 	C.meos_errno_reset()
 	_cret := C.dateset_origins(s._inner, _c_zone)
@@ -1957,7 +1957,7 @@ func DatesetOrigins(s *Set, zone string) (_r0 *Set, _err error) {
 
 // DatesetOriginsInterval wraps MEOS C function dateset_origins_interval.
 func DatesetOriginsInterval(s *Set, zone string, local *Interval) (_r0 *Set, _err error) {
-	_c_zone := C.cstring_to_text(C.CString(zone))
+	_c_zone := cText(zone)
 	defer C.free(unsafe.Pointer(_c_zone))
 	C.meos_errno_reset()
 	_cret := C.dateset_origins_interval(s._inner, _c_zone, local._inner)
@@ -2223,7 +2223,7 @@ func SpanToSpanset(s *Span) (_r0 *SpanSet, _err error) {
 
 // TextToSet wraps MEOS C function text_to_set.
 func TextToSet(txt string) (_r0 *Set, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.text_to_set(_c_txt)
@@ -3039,7 +3039,7 @@ func TextsetEndValue(s *Set) (_r0 string, _err error) {
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return C.GoString(C.text_to_cstring(_cret)), nil
+	return goText(_cret), nil
 }
 
 // TextsetStartValue wraps MEOS C function textset_start_value.
@@ -3049,7 +3049,7 @@ func TextsetStartValue(s *Set) (_r0 string, _err error) {
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return C.GoString(C.text_to_cstring(_cret)), nil
+	return goText(_cret), nil
 }
 
 // TextsetValueN wraps MEOS C function textset_value_n.
@@ -3064,7 +3064,7 @@ func TextsetValueN(s *Set, n int) (_r0 bool, _r1 string, _err error) {
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return bool(_cret), C.GoString(C.text_to_cstring(_out_result)), nil
+	return bool(_cret), goText(_out_result), nil
 }
 
 // TextsetValues wraps MEOS C function textset_values.
@@ -3819,7 +3819,7 @@ func SetRound(s *Set, maxdd int) (_r0 *Set, _err error) {
 
 // TextcatTextTextset wraps MEOS C function textcat_text_textset.
 func TextcatTextTextset(txt string, s *Set) (_r0 *Set, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.textcat_text_textset(_c_txt, s._inner)
@@ -3831,7 +3831,7 @@ func TextcatTextTextset(txt string, s *Set) (_r0 *Set, _err error) {
 
 // TextcatTextsetText wraps MEOS C function textcat_textset_text.
 func TextcatTextsetText(s *Set, txt string) (_r0 *Set, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.textcat_textset_text(s._inner, _c_txt)
@@ -4805,7 +4805,7 @@ func ContainedSpansetSpanset(ss1 *SpanSet, ss2 *SpanSet) (_r0 bool, _err error) 
 
 // ContainedTextSet wraps MEOS C function contained_text_set.
 func ContainedTextSet(txt string, s *Set) (_r0 bool, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.contained_text_set(_c_txt, s._inner)
@@ -4897,7 +4897,7 @@ func ContainsSetSet(s1 *Set, s2 *Set) (_r0 bool, _err error) {
 
 // ContainsSetText wraps MEOS C function contains_set_text.
 func ContainsSetText(s *Set, t string) (_r0 bool, _err error) {
-	_c_t := C.cstring_to_text(C.CString(t))
+	_c_t := cText(t)
 	defer C.free(unsafe.Pointer(_c_t))
 	C.meos_errno_reset()
 	_cret := C.contains_set_text(s._inner, _c_t)
@@ -5489,7 +5489,7 @@ func LeftSetSet(s1 *Set, s2 *Set) (_r0 bool, _err error) {
 
 // LeftSetText wraps MEOS C function left_set_text.
 func LeftSetText(s *Set, txt string) (_r0 bool, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.left_set_text(s._inner, _c_txt)
@@ -5601,7 +5601,7 @@ func LeftSpansetSpanset(ss1 *SpanSet, ss2 *SpanSet) (_r0 bool, _err error) {
 
 // LeftTextSet wraps MEOS C function left_text_set.
 func LeftTextSet(txt string, s *Set) (_r0 bool, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.left_text_set(_c_txt, s._inner)
@@ -5983,7 +5983,7 @@ func OverleftSetSet(s1 *Set, s2 *Set) (_r0 bool, _err error) {
 
 // OverleftSetText wraps MEOS C function overleft_set_text.
 func OverleftSetText(s *Set, txt string) (_r0 bool, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.overleft_set_text(s._inner, _c_txt)
@@ -6095,7 +6095,7 @@ func OverleftSpansetSpanset(ss1 *SpanSet, ss2 *SpanSet) (_r0 bool, _err error) {
 
 // OverleftTextSet wraps MEOS C function overleft_text_set.
 func OverleftTextSet(txt string, s *Set) (_r0 bool, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.overleft_text_set(_c_txt, s._inner)
@@ -6237,7 +6237,7 @@ func OverrightSetSet(s1 *Set, s2 *Set) (_r0 bool, _err error) {
 
 // OverrightSetText wraps MEOS C function overright_set_text.
 func OverrightSetText(s *Set, txt string) (_r0 bool, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.overright_set_text(s._inner, _c_txt)
@@ -6349,7 +6349,7 @@ func OverrightSpansetSpanset(ss1 *SpanSet, ss2 *SpanSet) (_r0 bool, _err error) 
 
 // OverrightTextSet wraps MEOS C function overright_text_set.
 func OverrightTextSet(txt string, s *Set) (_r0 bool, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.overright_text_set(_c_txt, s._inner)
@@ -6491,7 +6491,7 @@ func RightSetSet(s1 *Set, s2 *Set) (_r0 bool, _err error) {
 
 // RightSetText wraps MEOS C function right_set_text.
 func RightSetText(s *Set, txt string) (_r0 bool, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.right_set_text(s._inner, _c_txt)
@@ -6603,7 +6603,7 @@ func RightSpansetSpanset(ss1 *SpanSet, ss2 *SpanSet) (_r0 bool, _err error) {
 
 // RightTextSet wraps MEOS C function right_text_set.
 func RightTextSet(txt string, s *Set) (_r0 bool, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.right_text_set(_c_txt, s._inner)
@@ -6805,7 +6805,7 @@ func IntersectionSetSpanset(set *Set, ss *SpanSet) (_r0 *SpanSet, _err error) {
 
 // IntersectionSetText wraps MEOS C function intersection_set_text.
 func IntersectionSetText(s *Set, txt string) (_r0 *Set, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.intersection_set_text(s._inner, _c_txt)
@@ -6987,7 +6987,7 @@ func IntersectionSpansetTimestamptz(ss *SpanSet, t int64) (_r0 *SpanSet, _err er
 
 // IntersectionTextSet wraps MEOS C function intersection_text_set.
 func IntersectionTextSet(txt string, s *Set) (_r0 *Set, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.intersection_text_set(_c_txt, s._inner)
@@ -7219,7 +7219,7 @@ func MinusSetSpanset(set *Set, ss *SpanSet) (_r0 *SpanSet, _err error) {
 
 // MinusSetText wraps MEOS C function minus_set_text.
 func MinusSetText(s *Set, txt string) (_r0 *Set, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.minus_set_text(s._inner, _c_txt)
@@ -7401,7 +7401,7 @@ func MinusSpansetTimestamptz(ss *SpanSet, t int64) (_r0 *SpanSet, _err error) {
 
 // MinusTextSet wraps MEOS C function minus_text_set.
 func MinusTextSet(txt string, s *Set) (_r0 *Set, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.minus_text_set(_c_txt, s._inner)
@@ -7633,7 +7633,7 @@ func UnionSetSpanset(set *Set, ss *SpanSet) (_r0 *SpanSet, _err error) {
 
 // UnionSetText wraps MEOS C function union_set_text.
 func UnionSetText(s *Set, txt string) (_r0 *Set, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.gunion_set_text(s._inner, _c_txt)
@@ -7815,7 +7815,7 @@ func UnionSpansetTimestamptz(ss *SpanSet, t int64) (_r0 *SpanSet, _err error) {
 
 // UnionTextSet wraps MEOS C function union_text_set.
 func UnionTextSet(txt string, s *Set) (_r0 *Set, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.gunion_text_set(_c_txt, s._inner)
@@ -8527,7 +8527,7 @@ func SpansetstateSerialize(state *SpanSet, size_out unsafe.Pointer) (_r0 unsafe.
 
 // TextUnionTransfn wraps MEOS C function text_union_transfn.
 func TextUnionTransfn(state *Set, txt string) (_r0 *Set, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.text_union_transfn(state.Inner(), _c_txt)
@@ -10763,7 +10763,7 @@ func TsequencesetMakeGaps(instants unsafe.Pointer, count int, interp InterpType,
 
 // TtextFromBaseTemp wraps MEOS C function ttext_from_base_temp.
 func TtextFromBaseTemp(txt string, temp *Temporal) (_r0 *Temporal, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.ttext_from_base_temp(_c_txt, temp._inner)
@@ -10775,7 +10775,7 @@ func TtextFromBaseTemp(txt string, temp *Temporal) (_r0 *Temporal, _err error) {
 
 // TtextinstMake wraps MEOS C function ttextinst_make.
 func TtextinstMake(txt string, t int64) (_r0 *TInstant, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.ttextinst_make(_c_txt, C.TimestampTz(t))
@@ -10787,7 +10787,7 @@ func TtextinstMake(txt string, t int64) (_r0 *TInstant, _err error) {
 
 // TtextseqFromBaseTstzset wraps MEOS C function ttextseq_from_base_tstzset.
 func TtextseqFromBaseTstzset(txt string, s *Set) (_r0 *TSequence, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.ttextseq_from_base_tstzset(_c_txt, s._inner)
@@ -10799,7 +10799,7 @@ func TtextseqFromBaseTstzset(txt string, s *Set) (_r0 *TSequence, _err error) {
 
 // TtextseqFromBaseTstzspan wraps MEOS C function ttextseq_from_base_tstzspan.
 func TtextseqFromBaseTstzspan(txt string, s *Span) (_r0 *TSequence, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.ttextseq_from_base_tstzspan(_c_txt, s._inner)
@@ -10811,7 +10811,7 @@ func TtextseqFromBaseTstzspan(txt string, s *Span) (_r0 *TSequence, _err error) 
 
 // TtextseqsetFromBaseTstzspanset wraps MEOS C function ttextseqset_from_base_tstzspanset.
 func TtextseqsetFromBaseTstzspanset(txt string, ss *SpanSet) (_r0 *TSequenceSet, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.ttextseqset_from_base_tstzspanset(_c_txt, ss._inner)
@@ -11675,7 +11675,7 @@ func TtextEndValue(temp *Temporal) (_r0 string, _err error) {
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return C.GoString(C.text_to_cstring(_cret)), nil
+	return goText(_cret), nil
 }
 
 // TtextMaxValue wraps MEOS C function ttext_max_value.
@@ -11685,7 +11685,7 @@ func TtextMaxValue(temp *Temporal) (_r0 string, _err error) {
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return C.GoString(C.text_to_cstring(_cret)), nil
+	return goText(_cret), nil
 }
 
 // TtextMinValue wraps MEOS C function ttext_min_value.
@@ -11695,7 +11695,7 @@ func TtextMinValue(temp *Temporal) (_r0 string, _err error) {
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return C.GoString(C.text_to_cstring(_cret)), nil
+	return goText(_cret), nil
 }
 
 // TtextStartValue wraps MEOS C function ttext_start_value.
@@ -11705,7 +11705,7 @@ func TtextStartValue(temp *Temporal) (_r0 string, _err error) {
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return C.GoString(C.text_to_cstring(_cret)), nil
+	return goText(_cret), nil
 }
 
 // TtextValue wraps MEOS C function ttext_value.
@@ -11715,7 +11715,7 @@ func TtextValue(temp *Temporal) (_r0 string, _err error) {
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return C.GoString(C.text_to_cstring(_cret)), nil
+	return goText(_cret), nil
 }
 
 // TtextValueAtTimestamptz wraps MEOS C function ttext_value_at_timestamptz.
@@ -11726,7 +11726,7 @@ func TtextValueAtTimestamptz(temp *Temporal, t int64, strict bool) (_r0 bool, _r
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return bool(_cret), C.GoString(C.text_to_cstring(_out_value)), nil
+	return bool(_cret), goText(_out_value), nil
 }
 
 // TtextValueN wraps MEOS C function ttext_value_n.
@@ -11741,7 +11741,7 @@ func TtextValueN(temp *Temporal, n int) (_r0 bool, _r1 string, _err error) {
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return bool(_cret), C.GoString(C.text_to_cstring(_out_result)), nil
+	return bool(_cret), goText(_out_result), nil
 }
 
 // TtextValues wraps MEOS C function ttext_values.
@@ -12466,7 +12466,7 @@ func TnumberMinusTBOX(temp *Temporal, bbox *TBox) (_r0 *Temporal, _err error) {
 
 // TtextAtValue wraps MEOS C function ttext_at_value.
 func TtextAtValue(temp *Temporal, txt string) (_r0 *Temporal, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.ttext_at_value(temp._inner, _c_txt)
@@ -12478,7 +12478,7 @@ func TtextAtValue(temp *Temporal, txt string) (_r0 *Temporal, _err error) {
 
 // TtextMinusValue wraps MEOS C function ttext_minus_value.
 func TtextMinusValue(temp *Temporal, txt string) (_r0 *Temporal, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.ttext_minus_value(temp._inner, _c_txt)
@@ -12620,7 +12620,7 @@ func AlwaysEqTemporalTemporal(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err e
 
 // AlwaysEqTextTtext wraps MEOS C function always_eq_text_ttext.
 func AlwaysEqTextTtext(txt string, temp *Temporal) (_r0 int, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.always_eq_text_ttext(_c_txt, temp._inner)
@@ -12672,7 +12672,7 @@ func AlwaysEqTbigintBigint(temp *Temporal, i int64) (_r0 int, _err error) {
 
 // AlwaysEqTtextText wraps MEOS C function always_eq_ttext_text.
 func AlwaysEqTtextText(temp *Temporal, txt string) (_r0 int, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.always_eq_ttext_text(temp._inner, _c_txt)
@@ -12714,7 +12714,7 @@ func AlwaysGeTemporalTemporal(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err e
 
 // AlwaysGeTextTtext wraps MEOS C function always_ge_text_ttext.
 func AlwaysGeTextTtext(txt string, temp *Temporal) (_r0 int, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.always_ge_text_ttext(_c_txt, temp._inner)
@@ -12766,7 +12766,7 @@ func AlwaysGeTbigintBigint(temp *Temporal, i int64) (_r0 int, _err error) {
 
 // AlwaysGeTtextText wraps MEOS C function always_ge_ttext_text.
 func AlwaysGeTtextText(temp *Temporal, txt string) (_r0 int, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.always_ge_ttext_text(temp._inner, _c_txt)
@@ -12808,7 +12808,7 @@ func AlwaysGtTemporalTemporal(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err e
 
 // AlwaysGtTextTtext wraps MEOS C function always_gt_text_ttext.
 func AlwaysGtTextTtext(txt string, temp *Temporal) (_r0 int, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.always_gt_text_ttext(_c_txt, temp._inner)
@@ -12860,7 +12860,7 @@ func AlwaysGtTbigintBigint(temp *Temporal, i int64) (_r0 int, _err error) {
 
 // AlwaysGtTtextText wraps MEOS C function always_gt_ttext_text.
 func AlwaysGtTtextText(temp *Temporal, txt string) (_r0 int, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.always_gt_ttext_text(temp._inner, _c_txt)
@@ -12902,7 +12902,7 @@ func AlwaysLeTemporalTemporal(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err e
 
 // AlwaysLeTextTtext wraps MEOS C function always_le_text_ttext.
 func AlwaysLeTextTtext(txt string, temp *Temporal) (_r0 int, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.always_le_text_ttext(_c_txt, temp._inner)
@@ -12954,7 +12954,7 @@ func AlwaysLeTbigintBigint(temp *Temporal, i int64) (_r0 int, _err error) {
 
 // AlwaysLeTtextText wraps MEOS C function always_le_ttext_text.
 func AlwaysLeTtextText(temp *Temporal, txt string) (_r0 int, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.always_le_ttext_text(temp._inner, _c_txt)
@@ -12996,7 +12996,7 @@ func AlwaysLtTemporalTemporal(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err e
 
 // AlwaysLtTextTtext wraps MEOS C function always_lt_text_ttext.
 func AlwaysLtTextTtext(txt string, temp *Temporal) (_r0 int, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.always_lt_text_ttext(_c_txt, temp._inner)
@@ -13048,7 +13048,7 @@ func AlwaysLtTbigintBigint(temp *Temporal, i int64) (_r0 int, _err error) {
 
 // AlwaysLtTtextText wraps MEOS C function always_lt_ttext_text.
 func AlwaysLtTtextText(temp *Temporal, txt string) (_r0 int, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.always_lt_ttext_text(temp._inner, _c_txt)
@@ -13110,7 +13110,7 @@ func AlwaysNeTemporalTemporal(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err e
 
 // AlwaysNeTextTtext wraps MEOS C function always_ne_text_ttext.
 func AlwaysNeTextTtext(txt string, temp *Temporal) (_r0 int, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.always_ne_text_ttext(_c_txt, temp._inner)
@@ -13162,7 +13162,7 @@ func AlwaysNeTbigintBigint(temp *Temporal, i int64) (_r0 int, _err error) {
 
 // AlwaysNeTtextText wraps MEOS C function always_ne_ttext_text.
 func AlwaysNeTtextText(temp *Temporal, txt string) (_r0 int, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.always_ne_ttext_text(temp._inner, _c_txt)
@@ -13294,7 +13294,7 @@ func EverEqTemporalTemporal(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err err
 
 // EverEqTextTtext wraps MEOS C function ever_eq_text_ttext.
 func EverEqTextTtext(txt string, temp *Temporal) (_r0 int, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.ever_eq_text_ttext(_c_txt, temp._inner)
@@ -13346,7 +13346,7 @@ func EverEqTbigintBigint(temp *Temporal, i int64) (_r0 int, _err error) {
 
 // EverEqTtextText wraps MEOS C function ever_eq_ttext_text.
 func EverEqTtextText(temp *Temporal, txt string) (_r0 int, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.ever_eq_ttext_text(temp._inner, _c_txt)
@@ -13388,7 +13388,7 @@ func EverGeTemporalTemporal(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err err
 
 // EverGeTextTtext wraps MEOS C function ever_ge_text_ttext.
 func EverGeTextTtext(txt string, temp *Temporal) (_r0 int, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.ever_ge_text_ttext(_c_txt, temp._inner)
@@ -13440,7 +13440,7 @@ func EverGeTbigintBigint(temp *Temporal, i int64) (_r0 int, _err error) {
 
 // EverGeTtextText wraps MEOS C function ever_ge_ttext_text.
 func EverGeTtextText(temp *Temporal, txt string) (_r0 int, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.ever_ge_ttext_text(temp._inner, _c_txt)
@@ -13482,7 +13482,7 @@ func EverGtTemporalTemporal(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err err
 
 // EverGtTextTtext wraps MEOS C function ever_gt_text_ttext.
 func EverGtTextTtext(txt string, temp *Temporal) (_r0 int, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.ever_gt_text_ttext(_c_txt, temp._inner)
@@ -13534,7 +13534,7 @@ func EverGtTbigintBigint(temp *Temporal, i int64) (_r0 int, _err error) {
 
 // EverGtTtextText wraps MEOS C function ever_gt_ttext_text.
 func EverGtTtextText(temp *Temporal, txt string) (_r0 int, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.ever_gt_ttext_text(temp._inner, _c_txt)
@@ -13576,7 +13576,7 @@ func EverLeTemporalTemporal(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err err
 
 // EverLeTextTtext wraps MEOS C function ever_le_text_ttext.
 func EverLeTextTtext(txt string, temp *Temporal) (_r0 int, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.ever_le_text_ttext(_c_txt, temp._inner)
@@ -13628,7 +13628,7 @@ func EverLeTbigintBigint(temp *Temporal, i int64) (_r0 int, _err error) {
 
 // EverLeTtextText wraps MEOS C function ever_le_ttext_text.
 func EverLeTtextText(temp *Temporal, txt string) (_r0 int, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.ever_le_ttext_text(temp._inner, _c_txt)
@@ -13670,7 +13670,7 @@ func EverLtTemporalTemporal(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err err
 
 // EverLtTextTtext wraps MEOS C function ever_lt_text_ttext.
 func EverLtTextTtext(txt string, temp *Temporal) (_r0 int, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.ever_lt_text_ttext(_c_txt, temp._inner)
@@ -13722,7 +13722,7 @@ func EverLtTbigintBigint(temp *Temporal, i int64) (_r0 int, _err error) {
 
 // EverLtTtextText wraps MEOS C function ever_lt_ttext_text.
 func EverLtTtextText(temp *Temporal, txt string) (_r0 int, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.ever_lt_ttext_text(temp._inner, _c_txt)
@@ -13784,7 +13784,7 @@ func EverNeTemporalTemporal(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err err
 
 // EverNeTextTtext wraps MEOS C function ever_ne_text_ttext.
 func EverNeTextTtext(txt string, temp *Temporal) (_r0 int, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.ever_ne_text_ttext(_c_txt, temp._inner)
@@ -13836,7 +13836,7 @@ func EverNeTbigintBigint(temp *Temporal, i int64) (_r0 int, _err error) {
 
 // EverNeTtextText wraps MEOS C function ever_ne_ttext_text.
 func EverNeTtextText(temp *Temporal, txt string) (_r0 int, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.ever_ne_ttext_text(temp._inner, _c_txt)
@@ -13988,7 +13988,7 @@ func TeqTemporalTemporal(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _err 
 
 // TeqTextTtext wraps MEOS C function teq_text_ttext.
 func TeqTextTtext(txt string, temp *Temporal) (_r0 *Temporal, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.teq_text_ttext(_c_txt, temp._inner)
@@ -14020,7 +14020,7 @@ func TeqTintInt(temp *Temporal, i int32) (_r0 *Temporal, _err error) {
 
 // TeqTtextText wraps MEOS C function teq_ttext_text.
 func TeqTtextText(temp *Temporal, txt string) (_r0 *Temporal, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.teq_ttext_text(temp._inner, _c_txt)
@@ -14072,7 +14072,7 @@ func TgeTemporalTemporal(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _err 
 
 // TgeTextTtext wraps MEOS C function tge_text_ttext.
 func TgeTextTtext(txt string, temp *Temporal) (_r0 *Temporal, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.tge_text_ttext(_c_txt, temp._inner)
@@ -14114,7 +14114,7 @@ func TgeTintInt(temp *Temporal, i int32) (_r0 *Temporal, _err error) {
 
 // TgeTtextText wraps MEOS C function tge_ttext_text.
 func TgeTtextText(temp *Temporal, txt string) (_r0 *Temporal, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.tge_ttext_text(temp._inner, _c_txt)
@@ -14166,7 +14166,7 @@ func TgtTemporalTemporal(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _err 
 
 // TgtTextTtext wraps MEOS C function tgt_text_ttext.
 func TgtTextTtext(txt string, temp *Temporal) (_r0 *Temporal, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.tgt_text_ttext(_c_txt, temp._inner)
@@ -14208,7 +14208,7 @@ func TgtTintInt(temp *Temporal, i int32) (_r0 *Temporal, _err error) {
 
 // TgtTtextText wraps MEOS C function tgt_ttext_text.
 func TgtTtextText(temp *Temporal, txt string) (_r0 *Temporal, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.tgt_ttext_text(temp._inner, _c_txt)
@@ -14260,7 +14260,7 @@ func TleTemporalTemporal(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _err 
 
 // TleTextTtext wraps MEOS C function tle_text_ttext.
 func TleTextTtext(txt string, temp *Temporal) (_r0 *Temporal, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.tle_text_ttext(_c_txt, temp._inner)
@@ -14302,7 +14302,7 @@ func TleTintInt(temp *Temporal, i int32) (_r0 *Temporal, _err error) {
 
 // TleTtextText wraps MEOS C function tle_ttext_text.
 func TleTtextText(temp *Temporal, txt string) (_r0 *Temporal, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.tle_ttext_text(temp._inner, _c_txt)
@@ -14354,7 +14354,7 @@ func TltTemporalTemporal(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _err 
 
 // TltTextTtext wraps MEOS C function tlt_text_ttext.
 func TltTextTtext(txt string, temp *Temporal) (_r0 *Temporal, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.tlt_text_ttext(_c_txt, temp._inner)
@@ -14396,7 +14396,7 @@ func TltTintInt(temp *Temporal, i int32) (_r0 *Temporal, _err error) {
 
 // TltTtextText wraps MEOS C function tlt_ttext_text.
 func TltTtextText(temp *Temporal, txt string) (_r0 *Temporal, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.tlt_ttext_text(temp._inner, _c_txt)
@@ -14478,7 +14478,7 @@ func TneTemporalTemporal(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _err 
 
 // TneTextTtext wraps MEOS C function tne_text_ttext.
 func TneTextTtext(txt string, temp *Temporal) (_r0 *Temporal, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.tne_text_ttext(_c_txt, temp._inner)
@@ -14510,7 +14510,7 @@ func TneTintInt(temp *Temporal, i int32) (_r0 *Temporal, _err error) {
 
 // TneTtextText wraps MEOS C function tne_ttext_text.
 func TneTtextText(temp *Temporal, txt string) (_r0 *Temporal, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.tne_ttext_text(temp._inner, _c_txt)
@@ -16184,7 +16184,7 @@ func TnumberDeltaValue(temp *Temporal) (_r0 *Temporal, _err error) {
 
 // TextcatTextTtext wraps MEOS C function textcat_text_ttext.
 func TextcatTextTtext(txt string, temp *Temporal) (_r0 *Temporal, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.textcat_text_ttext(_c_txt, temp._inner)
@@ -16196,7 +16196,7 @@ func TextcatTextTtext(txt string, temp *Temporal) (_r0 *Temporal, _err error) {
 
 // TextcatTtextText wraps MEOS C function textcat_ttext_text.
 func TextcatTtextText(temp *Temporal, txt string) (_r0 *Temporal, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.textcat_ttext_text(temp._inner, _c_txt)

@@ -943,7 +943,7 @@ func TBOXExpandValue(bbox *TBox, value uintptr, basetyp MeosType) (_r0 *TBox, _e
 
 // TextcatTextsetTextCommon wraps MEOS C function textcat_textset_text_common.
 func TextcatTextsetTextCommon(s *Set, txt string, invert bool) (_r0 *Set, _err error) {
-	_c_txt := C.cstring_to_text(C.CString(txt))
+	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
 	C.meos_errno_reset()
 	_cret := C.textcat_textset_text_common(s._inner, _c_txt, C.bool(invert))

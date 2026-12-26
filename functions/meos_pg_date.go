@@ -207,7 +207,7 @@ func CmpTimestamptzDate(tstz int64, date int32) (_r0 int32, _err error) {
 
 // DateExtract wraps MEOS C function date_extract.
 func DateExtract(date int32, units string) (_r0 unsafe.Pointer, _err error) {
-	_c_units := C.cstring_to_text(C.CString(units))
+	_c_units := cText(units)
 	defer C.free(unsafe.Pointer(_c_units))
 	C.meos_errno_reset()
 	_cret := C.date_extract(C.DateADT(date), _c_units)
