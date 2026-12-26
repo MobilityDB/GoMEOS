@@ -38,6 +38,18 @@ This document states the rule every MobilityDB binding follows, as MobilityDB's
    class of each element, or of the scalar it is. An operator the object model makes static, an
    operation with no SQL commutator onto its right operand (`receiver: none`), is a function of its
    class taking the operands in SQL order: `Raster.sub(10, r)` is `types.RasterSub(10, r)`.
+   A function whose catalog signatures state the columns of its rows (`sqlSignatures[].columns`)
+   answers a slice of records, one a row, or the record of its one row with whether there is one,
+   as every binding does (#rows_body): the arrays MEOS fills are read inside the method, and the
+   record, declared in `types/rows.go`, is a struct whose fields are the columns, in their order,
+   in Go's exported spelling (`W` is `W`, `frame_id` is `FrameID`). It is named after the SQL type
+   of the row, each word spelled as the class of that name spells it (`time_tfloat` is
+   `TimeTFloat`, `int_tstzspanset` is `IntTsTzSpanSet`) or a type of a structure as the structure
+   is (`geomval` is `GeomVal`), or after the SQL function where the row is a `record`
+   (`jsonbEach` is `JsonbEach`). A field of a structure MEOS answers is read at the offset the
+   catalog states. A member whose signatures over a class name several records goes to the
+   classes below it, each answering its own (`TFloat.TimeSplit` answers `[]TimeTFloat`). Over
+   the catalog of MobilityDB `b4b85824c2` the layer declares 67 records.
    `python3 tools/objectgen.py --report` names each function the object model assigns a class and
    the object layer leaves out, with its reason.
 

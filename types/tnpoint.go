@@ -255,19 +255,21 @@ func (x *TNPoint) Values() ([]*NPoint, error) {
 }
 
 // Unnest is MEOS tnpoint_unnest.
-func (x *TNPoint) Unnest(values unsafe.Pointer) ([]*SpanSet, error) {
+func (x *TNPoint) Unnest() ([]NPointTsTzSpanSet, error) {
 	defer runtime.KeepAlive(x)
+	var _o_values unsafe.Pointer
 	var _count int32
-	_r0, _err := functions.TnpointUnnest(functions.TemporalFromPointer(x.Pointer()), values, unsafe.Pointer(&_count))
+	_r0, _err := functions.TnpointUnnest(functions.TemporalFromPointer(x.Pointer()), unsafe.Pointer(&_o_values), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	_elems := functions.TakePointerArray(_r0, _count)
-	_out := make([]*SpanSet, len(_elems))
-	for _i, _e := range _elems {
-		_out[_i] = SpanSetFromPointer(_e)
+	_a_return := functions.TakePointerArray(_r0, _count)
+	_a_values := functions.TakePointerArray(_o_values, _count)
+	_rows := make([]NPointTsTzSpanSet, len(_a_return))
+	for _i := range _rows {
+		_rows[_i] = NPointTsTzSpanSet{Value: NPointFromPointer(_a_values[_i]), Time: TsTzSpanSetFromPointer(_a_return[_i])}
 	}
-	return _out, nil
+	return _rows, nil
 }
 
 // TwCentroid is MEOS tnpoint_twcentroid.
@@ -366,6 +368,25 @@ func (x *TNPoint) MinusStbox(bbox *STBox, border_inc bool) (*Temporal, error) {
 		return nil, _err
 	}
 	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// TimeSplit is MEOS temporal_time_split.
+func (x *TNPoint) TimeSplit(duration *functions.Interval, torigin int64, border_inc bool) ([]TimeTNPoint, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(duration)
+	var _o_bins unsafe.Pointer
+	var _count int32
+	_r0, _err := functions.TemporalTimeSplit(functions.TemporalFromPointer(x.Pointer()), duration, torigin, border_inc, unsafe.Pointer(&_o_bins), unsafe.Pointer(&_count))
+	if _err != nil {
+		return nil, _err
+	}
+	_a_return := functions.TakePointerArray(_r0, _count)
+	_a_bins := functions.TakeTimestampTzArray(_o_bins, _count)
+	_rows := make([]TimeTNPoint, len(_a_return))
+	for _i := range _rows {
+		_rows[_i] = TimeTNPoint{Time: _a_bins[_i], Temp: TNPointFromPointer(_a_return[_i])}
+	}
+	return _rows, nil
 }
 
 // TNPointFromEWKB is the portable fromEWKB of MEOS temporal_from_wkb.

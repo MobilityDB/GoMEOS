@@ -299,35 +299,39 @@ func (x *Jsonb) Contains(jb2 *Jsonb) (bool, error) {
 }
 
 // Each is MEOS jsonb_each.
-func (x *Jsonb) Each(values unsafe.Pointer) ([]*Text, error) {
+func (x *Jsonb) Each() ([]JsonbEach, error) {
 	defer runtime.KeepAlive(x)
+	var _o_values unsafe.Pointer
 	var _count int32
-	_r0, _err := functions.JsonbEach(functions.JsonbFromPointer(x.Pointer()), values, unsafe.Pointer(&_count))
+	_r0, _err := functions.JsonbEach(functions.JsonbFromPointer(x.Pointer()), unsafe.Pointer(&_o_values), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	_elems := functions.TakePointerArray(_r0, _count)
-	_out := make([]*Text, len(_elems))
-	for _i, _e := range _elems {
-		_out[_i] = TextFromPointer(_e)
+	_a_return := functions.TakePointerArray(_r0, _count)
+	_a_values := functions.TakePointerArray(_o_values, _count)
+	_rows := make([]JsonbEach, len(_a_return))
+	for _i := range _rows {
+		_rows[_i] = JsonbEach{Key: TextFromPointer(_a_return[_i]), Value: JsonbFromPointer(_a_values[_i])}
 	}
-	return _out, nil
+	return _rows, nil
 }
 
 // EachText is MEOS jsonb_each_text.
-func (x *Jsonb) EachText(values unsafe.Pointer) ([]*Text, error) {
+func (x *Jsonb) EachText() ([]JsonbEachText, error) {
 	defer runtime.KeepAlive(x)
+	var _o_values unsafe.Pointer
 	var _count int32
-	_r0, _err := functions.JsonbEachText(functions.JsonbFromPointer(x.Pointer()), values, unsafe.Pointer(&_count))
+	_r0, _err := functions.JsonbEachText(functions.JsonbFromPointer(x.Pointer()), unsafe.Pointer(&_o_values), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	_elems := functions.TakePointerArray(_r0, _count)
-	_out := make([]*Text, len(_elems))
-	for _i, _e := range _elems {
-		_out[_i] = TextFromPointer(_e)
+	_a_return := functions.TakePointerArray(_r0, _count)
+	_a_values := functions.TakePointerArray(_o_values, _count)
+	_rows := make([]JsonbEachText, len(_a_return))
+	for _i := range _rows {
+		_rows[_i] = JsonbEachText{Key: TextFromPointer(_a_return[_i]), Value: TextFromPointer(_a_values[_i])}
 	}
-	return _out, nil
+	return _rows, nil
 }
 
 // Exists is MEOS jsonb_exists.

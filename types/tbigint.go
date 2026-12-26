@@ -191,19 +191,21 @@ func (x *TBigInt) Values() ([]int64, error) {
 }
 
 // Unnest is MEOS tbigint_unnest.
-func (x *TBigInt) Unnest(values unsafe.Pointer) ([]*SpanSet, error) {
+func (x *TBigInt) Unnest() ([]BigintTsTzSpanSet, error) {
 	defer runtime.KeepAlive(x)
+	var _o_values unsafe.Pointer
 	var _count int32
-	_r0, _err := functions.TbigintUnnest(functions.TemporalFromPointer(x.Pointer()), values, unsafe.Pointer(&_count))
+	_r0, _err := functions.TbigintUnnest(functions.TemporalFromPointer(x.Pointer()), unsafe.Pointer(&_o_values), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	_elems := functions.TakePointerArray(_r0, _count)
-	_out := make([]*SpanSet, len(_elems))
-	for _i, _e := range _elems {
-		_out[_i] = SpanSetFromPointer(_e)
+	_a_return := functions.TakePointerArray(_r0, _count)
+	_a_values := functions.TakeInt64TArray(_o_values, _count)
+	_rows := make([]BigintTsTzSpanSet, len(_a_return))
+	for _i := range _rows {
+		_rows[_i] = BigintTsTzSpanSet{Value: _a_values[_i], Time: TsTzSpanSetFromPointer(_a_return[_i])}
 	}
-	return _out, nil
+	return _rows, nil
 }
 
 // ScaleValue is MEOS tbigint_scale_value.
@@ -306,19 +308,21 @@ func (x *TBigInt) ValueBoxes(vsize int64, vorigin int64, border_inc bool) ([]*TB
 }
 
 // ValueSplit is MEOS tbigint_value_split.
-func (x *TBigInt) ValueSplit(vsize int64, vorigin int64, border_inc bool, bins unsafe.Pointer) ([]*Temporal, error) {
+func (x *TBigInt) ValueSplit(vsize int64, vorigin int64, border_inc bool) ([]NumberTBigInt, error) {
 	defer runtime.KeepAlive(x)
+	var _o_bins unsafe.Pointer
 	var _count int32
-	_r0, _err := functions.TbigintValueSplit(functions.TemporalFromPointer(x.Pointer()), vsize, vorigin, border_inc, bins, unsafe.Pointer(&_count))
+	_r0, _err := functions.TbigintValueSplit(functions.TemporalFromPointer(x.Pointer()), vsize, vorigin, border_inc, unsafe.Pointer(&_o_bins), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	_elems := functions.TakePointerArray(_r0, _count)
-	_out := make([]*Temporal, len(_elems))
-	for _i, _e := range _elems {
-		_out[_i] = TemporalFromPointer(_e)
+	_a_return := functions.TakePointerArray(_r0, _count)
+	_a_bins := functions.TakeInt64TArray(_o_bins, _count)
+	_rows := make([]NumberTBigInt, len(_a_return))
+	for _i := range _rows {
+		_rows[_i] = NumberTBigInt{Number: _a_bins[_i], Tnumber: TBigIntFromPointer(_a_return[_i])}
 	}
-	return _out, nil
+	return _rows, nil
 }
 
 // ValueTimeBoxes is MEOS tbigint_value_time_boxes.
@@ -339,20 +343,24 @@ func (x *TBigInt) ValueTimeBoxes(vsize int64, duration *functions.Interval, vori
 }
 
 // ValueTimeSplit is MEOS tbigint_value_time_split.
-func (x *TBigInt) ValueTimeSplit(vsize int64, duration *functions.Interval, vorigin int64, torigin int64, border_inc bool, value_bins unsafe.Pointer, time_bins unsafe.Pointer) ([]*Temporal, error) {
+func (x *TBigInt) ValueTimeSplit(vsize int64, duration *functions.Interval, vorigin int64, torigin int64, border_inc bool) ([]NumberTimeTBigInt, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(duration)
+	var _o_value_bins unsafe.Pointer
+	var _o_time_bins unsafe.Pointer
 	var _count int32
-	_r0, _err := functions.TbigintValueTimeSplit(functions.TemporalFromPointer(x.Pointer()), vsize, duration, vorigin, torigin, border_inc, value_bins, time_bins, unsafe.Pointer(&_count))
+	_r0, _err := functions.TbigintValueTimeSplit(functions.TemporalFromPointer(x.Pointer()), vsize, duration, vorigin, torigin, border_inc, unsafe.Pointer(&_o_value_bins), unsafe.Pointer(&_o_time_bins), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	_elems := functions.TakePointerArray(_r0, _count)
-	_out := make([]*Temporal, len(_elems))
-	for _i, _e := range _elems {
-		_out[_i] = TemporalFromPointer(_e)
+	_a_return := functions.TakePointerArray(_r0, _count)
+	_a_value_bins := functions.TakeInt64TArray(_o_value_bins, _count)
+	_a_time_bins := functions.TakeTimestampTzArray(_o_time_bins, _count)
+	_rows := make([]NumberTimeTBigInt, len(_a_return))
+	for _i := range _rows {
+		_rows[_i] = NumberTimeTBigInt{Number: _a_value_bins[_i], Time: _a_time_bins[_i], Tnumber: TBigIntFromPointer(_a_return[_i])}
 	}
-	return _out, nil
+	return _rows, nil
 }
 
 // ToTh3index is MEOS tbigint_to_th3index.
@@ -383,6 +391,25 @@ func (x *TBigInt) ToTs2cell() (*Temporal, error) {
 		return nil, _err
 	}
 	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// TimeSplit is MEOS temporal_time_split.
+func (x *TBigInt) TimeSplit(duration *functions.Interval, torigin int64, border_inc bool) ([]TimeTBigInt, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(duration)
+	var _o_bins unsafe.Pointer
+	var _count int32
+	_r0, _err := functions.TemporalTimeSplit(functions.TemporalFromPointer(x.Pointer()), duration, torigin, border_inc, unsafe.Pointer(&_o_bins), unsafe.Pointer(&_count))
+	if _err != nil {
+		return nil, _err
+	}
+	_a_return := functions.TakePointerArray(_r0, _count)
+	_a_bins := functions.TakeTimestampTzArray(_o_bins, _count)
+	_rows := make([]TimeTBigInt, len(_a_return))
+	for _i := range _rows {
+		_rows[_i] = TimeTBigInt{Time: _a_bins[_i], Temp: TBigIntFromPointer(_a_return[_i])}
+	}
+	return _rows, nil
 }
 
 // TBigIntFromHexWKB is the portable fromHexWKB of MEOS temporal_from_hexwkb.

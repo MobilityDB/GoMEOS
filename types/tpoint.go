@@ -130,14 +130,21 @@ func TPointFromBaseTstzspanset(gs *Geo, ss *SpanSet, interp string) (*Temporal, 
 }
 
 // AsMVTGeom is MEOS tpoint_as_mvtgeom.
-func (x *TPoint) AsMVTGeom(bounds *STBox, extent int32, buffer int32, clip_geom bool, timesarr unsafe.Pointer, count unsafe.Pointer) (*Geo, error) {
+func (x *TPoint) AsMVTGeom(bounds *STBox, extent int32, buffer int32, clip_geom bool) (GeomTimes, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(bounds)
-	_r0, _err := functions.TpointAsMvtgeom(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bounds.Pointer()), extent, buffer, clip_geom, timesarr, count)
+	var _o_timesarr unsafe.Pointer
+	var _count int32
+	_r0, _err := functions.TpointAsMvtgeom(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bounds.Pointer()), extent, buffer, clip_geom, unsafe.Pointer(&_o_timesarr), unsafe.Pointer(&_count))
 	if _err != nil {
-		return nil, _err
+		return GeomTimes{}, false, _err
 	}
-	return GeoFromPointer(_r0.Pointer()), nil
+	if _r0 == nil {
+		return GeomTimes{}, false, nil
+	}
+	_res := GeoFromPointer(_r0.Pointer())
+	_a_timesarr := functions.TakeInt64TArray(_o_timesarr, _count)
+	return GeomTimes{Geom: _res, Times: _a_timesarr}, true, nil
 }
 
 // TfloatToGeomeas is MEOS tpoint_tfloat_to_geomeas.

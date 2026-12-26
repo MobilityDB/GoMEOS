@@ -138,19 +138,21 @@ func (x *TQuadbin) Values() ([]uint64, error) {
 }
 
 // Unnest is MEOS tquadbin_unnest.
-func (x *TQuadbin) Unnest(values unsafe.Pointer) ([]*SpanSet, error) {
+func (x *TQuadbin) Unnest() ([]QuadbinTsTzSpanSet, error) {
 	defer runtime.KeepAlive(x)
+	var _o_values unsafe.Pointer
 	var _count int32
-	_r0, _err := functions.TquadbinUnnest(functions.TemporalFromPointer(x.Pointer()), values, unsafe.Pointer(&_count))
+	_r0, _err := functions.TquadbinUnnest(functions.TemporalFromPointer(x.Pointer()), unsafe.Pointer(&_o_values), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	_elems := functions.TakePointerArray(_r0, _count)
-	_out := make([]*SpanSet, len(_elems))
-	for _i, _e := range _elems {
-		_out[_i] = SpanSetFromPointer(_e)
+	_a_return := functions.TakePointerArray(_r0, _count)
+	_a_values := functions.TakeUint64TArray(_o_values, _count)
+	_rows := make([]QuadbinTsTzSpanSet, len(_a_return))
+	for _i := range _rows {
+		_rows[_i] = QuadbinTsTzSpanSet{Value: _a_values[_i], Time: TsTzSpanSetFromPointer(_a_return[_i])}
 	}
-	return _out, nil
+	return _rows, nil
 }
 
 // ValueAtTimestamp is MEOS tquadbin_value_at_timestamptz.
@@ -225,6 +227,25 @@ func (x *TQuadbin) GridDistance(dest *Temporal) (*Temporal, error) {
 		return nil, _err
 	}
 	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// TimeSplit is MEOS temporal_time_split.
+func (x *TQuadbin) TimeSplit(duration *functions.Interval, torigin int64, border_inc bool) ([]TimeTQuadbin, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(duration)
+	var _o_bins unsafe.Pointer
+	var _count int32
+	_r0, _err := functions.TemporalTimeSplit(functions.TemporalFromPointer(x.Pointer()), duration, torigin, border_inc, unsafe.Pointer(&_o_bins), unsafe.Pointer(&_count))
+	if _err != nil {
+		return nil, _err
+	}
+	_a_return := functions.TakePointerArray(_r0, _count)
+	_a_bins := functions.TakeTimestampTzArray(_o_bins, _count)
+	_rows := make([]TimeTQuadbin, len(_a_return))
+	for _i := range _rows {
+		_rows[_i] = TimeTQuadbin{Time: _a_bins[_i], Temp: TQuadbinFromPointer(_a_return[_i])}
+	}
+	return _rows, nil
 }
 
 // TQuadbinFromEWKB is the portable fromEWKB of MEOS temporal_from_wkb.

@@ -103,19 +103,21 @@ func (x *TGeomPoint) ToTh3index(resolution int32, border_inc bool) (*Temporal, e
 }
 
 // H3indexSplit is MEOS tgeompoint_h3index_split.
-func (x *TGeomPoint) H3indexSplit(resolution int32, border_inc bool, cells unsafe.Pointer) ([]*Temporal, error) {
+func (x *TGeomPoint) H3indexSplit(resolution int32, border_inc bool) ([]H3IndexTPoint, error) {
 	defer runtime.KeepAlive(x)
+	var _o_cells unsafe.Pointer
 	var _count int32
-	_r0, _err := functions.TgeompointH3indexSplit(functions.TemporalFromPointer(x.Pointer()), resolution, border_inc, cells, unsafe.Pointer(&_count))
+	_r0, _err := functions.TgeompointH3indexSplit(functions.TemporalFromPointer(x.Pointer()), resolution, border_inc, unsafe.Pointer(&_o_cells), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	_elems := functions.TakePointerArray(_r0, _count)
-	_out := make([]*Temporal, len(_elems))
-	for _i, _e := range _elems {
-		_out[_i] = TemporalFromPointer(_e)
+	_a_return := functions.TakePointerArray(_r0, _count)
+	_a_cells := functions.TakeUint64TArray(_o_cells, _count)
+	_rows := make([]H3IndexTPoint, len(_a_return))
+	for _i := range _rows {
+		_rows[_i] = H3IndexTPoint{Cell: _a_cells[_i], Tpoint: TGeomPointFromPointer(_a_return[_i])}
 	}
-	return _out, nil
+	return _rows, nil
 }
 
 // ToTnpoint is MEOS tgeompoint_to_tnpoint.
@@ -139,19 +141,21 @@ func (x *TGeomPoint) ToTquadbin(resolution int32, border_inc bool) (*Temporal, e
 }
 
 // QuadbinSplit is MEOS tgeompoint_quadbin_split.
-func (x *TGeomPoint) QuadbinSplit(resolution int32, border_inc bool, cells unsafe.Pointer) ([]*Temporal, error) {
+func (x *TGeomPoint) QuadbinSplit(resolution int32, border_inc bool) ([]QuadbinTPoint, error) {
 	defer runtime.KeepAlive(x)
+	var _o_cells unsafe.Pointer
 	var _count int32
-	_r0, _err := functions.TgeompointQuadbinSplit(functions.TemporalFromPointer(x.Pointer()), resolution, border_inc, cells, unsafe.Pointer(&_count))
+	_r0, _err := functions.TgeompointQuadbinSplit(functions.TemporalFromPointer(x.Pointer()), resolution, border_inc, unsafe.Pointer(&_o_cells), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	_elems := functions.TakePointerArray(_r0, _count)
-	_out := make([]*Temporal, len(_elems))
-	for _i, _e := range _elems {
-		_out[_i] = TemporalFromPointer(_e)
+	_a_return := functions.TakePointerArray(_r0, _count)
+	_a_cells := functions.TakeUint64TArray(_o_cells, _count)
+	_rows := make([]QuadbinTPoint, len(_a_return))
+	for _i := range _rows {
+		_rows[_i] = QuadbinTPoint{Cell: _a_cells[_i], Tpoint: TGeomPointFromPointer(_a_return[_i])}
 	}
-	return _out, nil
+	return _rows, nil
 }
 
 // ToTs2cell is MEOS tgeompoint_to_ts2cell.
@@ -165,19 +169,99 @@ func (x *TGeomPoint) ToTs2cell(resolution int32, border_inc bool) (*Temporal, er
 }
 
 // S2cellSplit is MEOS tgeompoint_s2cell_split.
-func (x *TGeomPoint) S2cellSplit(resolution int32, border_inc bool, cells unsafe.Pointer) ([]*Temporal, error) {
+func (x *TGeomPoint) S2cellSplit(resolution int32, border_inc bool) ([]S2CellTPoint, error) {
 	defer runtime.KeepAlive(x)
+	var _o_cells unsafe.Pointer
 	var _count int32
-	_r0, _err := functions.TgeompointS2cellSplit(functions.TemporalFromPointer(x.Pointer()), resolution, border_inc, cells, unsafe.Pointer(&_count))
+	_r0, _err := functions.TgeompointS2cellSplit(functions.TemporalFromPointer(x.Pointer()), resolution, border_inc, unsafe.Pointer(&_o_cells), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	_elems := functions.TakePointerArray(_r0, _count)
-	_out := make([]*Temporal, len(_elems))
-	for _i, _e := range _elems {
-		_out[_i] = TemporalFromPointer(_e)
+	_a_return := functions.TakePointerArray(_r0, _count)
+	_a_cells := functions.TakeUint64TArray(_o_cells, _count)
+	_rows := make([]S2CellTPoint, len(_a_return))
+	for _i := range _rows {
+		_rows[_i] = S2CellTPoint{Cell: _a_cells[_i], Tpoint: TGeomPointFromPointer(_a_return[_i])}
 	}
-	return _out, nil
+	return _rows, nil
+}
+
+// Unnest is MEOS tgeo_unnest.
+func (x *TGeomPoint) Unnest() ([]GeomTsTzSpanSet, error) {
+	defer runtime.KeepAlive(x)
+	var _o_values unsafe.Pointer
+	var _count int32
+	_r0, _err := functions.TgeoUnnest(functions.TemporalFromPointer(x.Pointer()), unsafe.Pointer(&_o_values), unsafe.Pointer(&_count))
+	if _err != nil {
+		return nil, _err
+	}
+	_a_return := functions.TakePointerArray(_r0, _count)
+	_a_values := functions.TakePointerArray(_o_values, _count)
+	_rows := make([]GeomTsTzSpanSet, len(_a_return))
+	for _i := range _rows {
+		_rows[_i] = GeomTsTzSpanSet{Value: GeometryFromPointer(_a_values[_i]), Time: TsTzSpanSetFromPointer(_a_return[_i])}
+	}
+	return _rows, nil
+}
+
+// SpaceSplit is MEOS tgeo_space_split.
+func (x *TGeomPoint) SpaceSplit(xsize float64, ysize float64, zsize float64, sorigin *Geo, bitmatrix bool, border_inc bool) ([]PointTPoint, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(sorigin)
+	var _o_space_bins unsafe.Pointer
+	var _count int32
+	_r0, _err := functions.TgeoSpaceSplit(functions.TemporalFromPointer(x.Pointer()), xsize, ysize, zsize, functions.GeomFromPointer(sorigin.Pointer()), bitmatrix, border_inc, unsafe.Pointer(&_o_space_bins), unsafe.Pointer(&_count))
+	if _err != nil {
+		return nil, _err
+	}
+	_a_return := functions.TakePointerArray(_r0, _count)
+	_a_space_bins := functions.TakePointerArray(_o_space_bins, _count)
+	_rows := make([]PointTPoint, len(_a_return))
+	for _i := range _rows {
+		_rows[_i] = PointTPoint{Point: GeometryFromPointer(_a_space_bins[_i]), Tpoint: TGeomPointFromPointer(_a_return[_i])}
+	}
+	return _rows, nil
+}
+
+// SpaceTimeSplit is MEOS tgeo_space_time_split.
+func (x *TGeomPoint) SpaceTimeSplit(xsize float64, ysize float64, zsize float64, duration *functions.Interval, sorigin *Geo, torigin int64, bitmatrix bool, border_inc bool) ([]PointTimeTPoint, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(duration)
+	defer runtime.KeepAlive(sorigin)
+	var _o_space_bins unsafe.Pointer
+	var _o_time_bins unsafe.Pointer
+	var _count int32
+	_r0, _err := functions.TgeoSpaceTimeSplit(functions.TemporalFromPointer(x.Pointer()), xsize, ysize, zsize, duration, functions.GeomFromPointer(sorigin.Pointer()), torigin, bitmatrix, border_inc, unsafe.Pointer(&_o_space_bins), unsafe.Pointer(&_o_time_bins), unsafe.Pointer(&_count))
+	if _err != nil {
+		return nil, _err
+	}
+	_a_return := functions.TakePointerArray(_r0, _count)
+	_a_space_bins := functions.TakePointerArray(_o_space_bins, _count)
+	_a_time_bins := functions.TakeTimestampTzArray(_o_time_bins, _count)
+	_rows := make([]PointTimeTPoint, len(_a_return))
+	for _i := range _rows {
+		_rows[_i] = PointTimeTPoint{Point: GeometryFromPointer(_a_space_bins[_i]), Time: _a_time_bins[_i], Tpoint: TGeomPointFromPointer(_a_return[_i])}
+	}
+	return _rows, nil
+}
+
+// TimeSplit is MEOS temporal_time_split.
+func (x *TGeomPoint) TimeSplit(duration *functions.Interval, torigin int64, border_inc bool) ([]TimeTGeomPoint, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(duration)
+	var _o_bins unsafe.Pointer
+	var _count int32
+	_r0, _err := functions.TemporalTimeSplit(functions.TemporalFromPointer(x.Pointer()), duration, torigin, border_inc, unsafe.Pointer(&_o_bins), unsafe.Pointer(&_count))
+	if _err != nil {
+		return nil, _err
+	}
+	_a_return := functions.TakePointerArray(_r0, _count)
+	_a_bins := functions.TakeTimestampTzArray(_o_bins, _count)
+	_rows := make([]TimeTGeomPoint, len(_a_return))
+	for _i := range _rows {
+		_rows[_i] = TimeTGeomPoint{Time: _a_bins[_i], Temp: TGeomPointFromPointer(_a_return[_i])}
+	}
+	return _rows, nil
 }
 
 // TGeomPointFromEWKB is the portable fromEWKB of MEOS temporal_from_wkb.

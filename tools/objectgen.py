@@ -313,6 +313,14 @@ class Generator:
                          if model.om["classes"].get(cls, {}).get("byValue")
                          and ct in codegen.TYPEDEF_ALIASES}
         self.byvalue = set(self.value_of.values())
+        # The records of the rows the members answer (#rows_body): name -> its fields
+        # and the SQL type of its row; and per class, the members an ancestor hands
+        # down to it, its signatures naming one record a class.
+        self.records: dict[str, tuple[list[tuple[str, str]], str]] = {}
+        self.handed: dict[str, list[dict]] = defaultdict(list)
+        # SQL type -> the class of its values (`tfloat` -> TFloat), read off each
+        # class's MEOS type.
+        self.sql_class = {t[2:].lower(): c for c, t in model.meostype.items()}
 
     def receiver(self, cls: str) -> str:
         """The receiver a method of the class is declared on, beside
@@ -528,6 +536,20 @@ class Generator:
                 array_take = (taker[0], taker[1], mapped,
                               "_r0" if sig.returns[0] == "unsafe.Pointer" else "_r0.Pointer()")
         prelude = []
+        # The rows of a function whose catalog signatures state their columns
+        # (#rows_body): the arrays MEOS fills are read here rather than handed in,
+        # each through a slot of its own, with the count MEOS writes for all of them.
+        rows = self.has_rows(f)
+        row_slots, row_count = {}, None
+        if rows:
+            array_count = array_take = None
+            for a in shape.get("outputArrays") or []:
+                row_slots[codegen._go_param_name(a["param"])] = a["param"]
+            length = ((shape.get("arrayReturn") or {}).get("lengthFrom")
+                      or next((a.get("lengthFrom") for a in shape.get("outputArrays") or []
+                               if a.get("lengthFrom")), None) or {})
+            if length.get("kind") == "param":
+                row_count = codegen._go_param_name(length["name"])
 
         args, decl = [], []
         # The parameters MEOS accepts as NULL, by the Go name the flat layer gives them.
@@ -540,6 +562,14 @@ class Generator:
         # checked reader (functions.Int32Of, functions.Uint32Of).
         narrowed: list[tuple[str, str, str]] = []
         for pname, ptype in params:
+            if pname in row_slots:
+                prelude.append(f"\tvar _o_{pname} unsafe.Pointer")
+                args.append(f"unsafe.Pointer(&_o_{pname})")
+                continue
+            if rows and pname == row_count:
+                prelude.append("\tvar _count int32")
+                args.append("unsafe.Pointer(&_count)")
+                continue
             if pname == length_out:
                 prelude.append("\tvar _size uint64")
                 args.append("unsafe.Pointer(&_size)")
@@ -649,7 +679,18 @@ class Generator:
         kept = [go_value(n) for n in self.borrowed_params(f)]
         give_up = f"\tgiveUp({', '.join(taken)})" if taken else None
 
-        if not sig.returns and give_up:
+        if rows:
+            if taken or kept:
+                self.deferred[cls].append(
+                    f"{oo}: {fname} takes or keeps an argument and its answer is read beside others")
+                return None
+            got = self.rows_body(cls, entry, f, sig, call, recv_at if recv is not None else -1,
+                                 row_slots, row_count)
+            if got is None:
+                return None
+            rets, lines = got
+            body.extend(lines)
+        elif not sig.returns and give_up:
             body.append(f"\tif _err := {call}; _err != nil {{\n\t\treturn _err\n\t}}")
             body.append(give_up)
             body.append("\treturn nil")
@@ -757,6 +798,322 @@ class Generator:
         self.last = Emitted(fname, name, decl, [d.split(" ", 1)[0] for d in decl],
                             result, recv is not None)
         return f"// {name} is MEOS {fname}.\n{head}\n" + "\n".join(body) + "\n}\n"
+
+    # -- rows ---------------------------------------------------------------
+
+    # The Go width a scalar field of a structure is read at, by its C type: C's
+    # `int` is 32 bits where Go's is the word, so a field is read at its own width
+    # and converted to the type the flat layer gives it (#codegen.TYPE_MAP).
+    FIELD_WIDTH = {"int": "int32", "int32_t": "int32", "uint32_t": "uint32", "int64_t": "int64",
+                   "uint64_t": "uint64", "double": "float64", "float": "float32", "bool": "bool",
+                   "int16_t": "int16", "uint8_t": "uint8"}
+
+    def has_rows(self, f: dict) -> bool:
+        """Whether a signature of the function states the columns of the rows it answers."""
+        return any(s.get("columns") for s in f.get("sqlSignatures") or [])
+
+    @staticmethod
+    def sql_fn(f: dict, sig: dict) -> str:
+        """The SQL name of the function a signature of f states."""
+        return sig.get("sqlName") or f.get("sqlfn") or ""
+
+    def at_or_above(self, above: str, cls: str) -> bool:
+        """Whether `above` is the class or one of its ancestors."""
+        return above == cls or above in self.m.ancestors(cls)
+
+    def column_class(self, types: list[str]) -> str | None:
+        """The nearest class above the classes of a column's SQL types over the
+        signatures (`tint` and `tfloat` give TNumber), or None when one of them has
+        no class, as #column_class of PyMEOS's tools/oo_codegen/classgen.py reads it."""
+        common = None
+        for t in types:
+            c = self.sql_class.get(t)
+            if c is None:
+                return None
+            common = c if common is None else next(
+                (a for a in [common, *self.m.ancestors(common)] if self.at_or_above(a, c)), None)
+            if common is None:
+                return None
+        return common
+
+    def row_signatures(self, f: dict, name: str, receiver: int, cls: str) -> list[dict]:
+        """The signatures stating the rows a member of the class answers: those over
+        the class, a class above it or a class below it, or every one when none is
+        over a type of a class (a raster); of these, when they are of several SQL
+        functions (`valueCount` and `valuePercent` over `raster_value_count`), those of
+        the SQL function the member is named as."""
+        sigs = f.get("sqlSignatures") or []
+
+        def over(s: dict) -> str | None:
+            args = s.get("args") or []
+            return self.sql_class.get(args[receiver]) if 0 <= receiver < len(args) else None
+
+        classed = any(over(s) for s in sigs)
+        out = [s for s in sigs if s.get("columns") and (
+            receiver < 0 or not classed
+            or (over(s) and (self.at_or_above(cls, over(s)) or self.at_or_above(over(s), cls))))]
+        if len({self.sql_fn(f, s) for s in out}) > 1:
+            out = [s for s in out if self.sql_fn(f, s) == name]
+        return out
+
+    def row_name(self, f: dict, sig: dict) -> str:
+        """The name of the record a row of the signature is: its SQL type (`ret`), each
+        word spelled as the class of that name spells it (`int_tstzspanset` is
+        IntTsTzSpanSet), else the SQL name of the function when the type is `record`
+        (`jsonbEach` is JsonbEach)."""
+        ret = sig.get("ret") or "record"
+        if ret == "record":
+            n = self.sql_fn(f, sig)
+            return n[:1].upper() + n[1:]
+        # A type the catalog states a structure of is spelled as the structure is
+        # (`geomval` is GeomVal), as MEOS.NET and MEOS.js name that record.
+        struct = next((x["name"] for x in self.m.idl.get("structs") or [] if x["name"].lower() == ret), None)
+        if struct:
+            return struct
+        spelled = {c.lower(): c for c in [*self.m.om["classes"], *self.m.om["lattice"]]}
+        return "".join(spelled.get(w, w[:1].upper() + w[1:]) for w in ret.split("_"))
+
+    def row_element(self, element: str, at: str) -> tuple[str, str, str | None] | None:
+        """(Go type, expression, class) of an element of C type `element` of an array
+        a taker of the flat layer read into `at` (#codegen.array_takers): a scalar
+        converted as a scalar result is, a pointer or a structure wrapped in the class
+        of its C type, or, for a structure no class wraps, its block, whose fields
+        #row_field reads (class None, type the structure's name)."""
+        base, stars = codegen._strip_qualifiers(element)
+        taker = codegen.ARRAY_TAKERS.get("*" if stars == 1 else base)
+        if taker is None:
+            return None
+        if taker[2] in ("pointer", "struct"):
+            held = self.class_of_pointer("unsafe.Pointer", element if taker[2] == "pointer" else f"{base} *")
+            if held:
+                return f"*{held}", f"{held}FromPointer({at})", held
+            if taker[2] == "struct":
+                return base, at, None
+            return None
+        mapped = self.map_return(taker[1], at, base)
+        return (mapped[0], mapped[1], None) if mapped else None
+
+    def row_field(self, struct: str, field: str, at: str) -> tuple[str, str] | None:
+        """(Go type, expression) of a field of a structure block at `at`, read at the
+        offset the catalog states (`structs[].fields[].offset_bits`): a scalar at its
+        own width, a pointer wrapped in the class of its C type, as MEOS.js's
+        codegen/ObjectGenerator.ts reads a value struct through a DataView."""
+        s = next((x for x in self.m.idl.get("structs") or [] if x["name"] == struct), None)
+        fld = next((x for x in (s or {}).get("fields") or [] if x["name"] == field), None)
+        if fld is None or fld.get("offset_bits", 0) % 8:
+            return None
+        where = f"unsafe.Add({at}, {fld['offset_bits'] // 8})"
+        ctype = (fld.get("canonical") or "").replace("const ", "").strip()
+        held = self.class_of_pointer("unsafe.Pointer", ctype)
+        if held:
+            return f"*{held}", f"{held}FromPointer(*(*unsafe.Pointer)({where}))"
+        width = self.FIELD_WIDTH.get(ctype)
+        scalar = codegen.TYPE_MAP.get(ctype)
+        if width is None or scalar is None:
+            return None
+        read = f"*(*{width})({where})"
+        return scalar.go_type, read if scalar.go_type == width else f"{scalar.go_type}({read})"
+
+    def rows_body(self, cls: str, entry: dict, f: dict, sig, call: str, receiver: int,
+                  slots: dict, count: str | None) -> tuple[list[str], list[str]] | None:
+        """(results, body) of a member answering the rows of a function, as the
+        catalog's signatures over the class state them (`sqlSignatures[].columns`): a
+        slice of records, one a row, or the record of the one row a signature not
+        `retSet` answers with whether there is one, as every binding answers them,
+        #rows of PyMEOS's tools/oo_codegen/classgen.py among them. The record is named
+        as #row_name names it, its fields the columns, in their order, each read as
+        the catalog states its source (`from`): the row's number (`ordinal`); an
+        element of the array MEOS answers, a field of it (`field`), a value of a group
+        of its elements (`element`, `offset`); the value answered beside the arrays
+        MEOS fills; an element of one of these, or the whole of it for the one row of
+        a function answering one. A value is wrapped in the class of its column. A
+        member over a class whose signatures name several records goes to the classes
+        below it, each answering the record its own signatures name."""
+        oo, fname = entry["ooName"], f["name"]
+        handed = entry in self.handed.get(cls, [])
+        if handed and receiver < 0:
+            # A member handed down is a member of the classes whose values it is
+            # called on; a template subtype below Temporal is none of them.
+            return None
+        sigs = self.row_signatures(f, oo, receiver, cls)
+        names = sorted({self.row_name(f, s) for s in sigs})
+        if len(names) > 1:
+            below = [c for c in self.m.classes() if self.m.parent.get(c) == cls]
+            for c in below:
+                self.handed[c].append(entry)
+            if not below:
+                self.deferred[cls].append(f"{oo}: {fname} answers the rows of {', '.join(names)}")
+            return None
+        if not names:
+            if not handed:
+                self.deferred[cls].append(f"{oo}: no signature of {fname} states its rows")
+            return None
+        rec = names[0]
+        if rec in self.m.classes():
+            self.deferred[cls].append(f"{oo}: the record {rec} of {fname} is the name of a class")
+            return None
+        row = sigs[0]
+        ret_set = bool(row.get("retSet"))
+        shape = f.get("shape") or {}
+        params = {p["name"]: p for p in f.get("params") or []}
+        if count is None or len(sig.returns) != 1:
+            self.deferred[cls].append(f"{oo}: {fname} answers rows of no count this layer reads")
+            return None
+
+        # The pieces the rows are read off, by the source a column names: the array
+        # MEOS answers or the value it answers beside the arrays it fills, then each
+        # array it fills, each read once into a slice.
+        lines = []
+        pieces: dict[str, tuple[str, str, str | None, bool]] = {}
+        element = codegen.array_element(f)
+        if shape.get("arrayReturn"):
+            if element is None:
+                self.deferred[cls].append(f"{oo}: {fname} answers an array of no element this layer reads")
+                return None
+            got = self.row_element(element, "_e")
+            if got is None:
+                self.deferred[cls].append(f"{oo}: {fname} answers an array of {element}")
+                return None
+            base, stars = codegen._strip_qualifiers(element)
+            taker = codegen.ARRAY_TAKERS["*" if stars == 1 else base][0]
+            array = "_r0" if sig.returns[0] == "unsafe.Pointer" else "_r0.Pointer()"
+            lines.append(f"\t_a_return := functions.{taker}({array}, _count)")
+            pieces["return"] = ("_a_return", got[0], got[1], True)
+            struct_return = got[2] is None and got[1] == "_e" and got[0] == base
+        else:
+            mapped = self.map_return(sig.returns[0], "_r0", c_type(f.get("returnType")))
+            if mapped is None:
+                self.deferred[cls].append(f"{oo}: result {sig.returns[0]}")
+                return None
+            pieces["return"] = ("_res", mapped[0], mapped[1], False)
+            struct_return = False
+        for go_name, c_name in slots.items():
+            ptype = (params.get(c_name) or {}).get("canonical") or ""
+            elem = ptype.replace("const ", "").strip()
+            if not elem.endswith("**"):
+                self.deferred[cls].append(f"{oo}: out-parameter {c_name} is {ptype}")
+                return None
+            # `TYPE **bins` points at the slot of an array of TYPE: `int64_t **values`
+            # at one of int64_t, `Jsonb ***values` at one of Jsonb *.
+            elem = elem[:-2].strip()
+            got = self.row_element(elem, "_e")
+            if got is None or got[2] is None and got[1] == "_e" and got[0] not in self.scalars:
+                self.deferred[cls].append(f"{oo}: out-parameter {c_name} is an array of {elem}")
+                return None
+            base, stars = codegen._strip_qualifiers(elem)
+            taker = codegen.ARRAY_TAKERS["*" if stars == 1 else base][0]
+            lines.append(f"\t_a_{go_name} := functions.{taker}(_o_{go_name}, _count)")
+            pieces[c_name] = (f"_a_{go_name}", got[0], got[1], True)
+
+        fields, exprs = [], []
+        group = (shape.get("arrayReturn") or {}).get("groupSize")
+        for k, col in enumerate(row["columns"]):
+            types = []
+            for s in sigs:
+                other = (s.get("columns") or [])[k] if k < len(s.get("columns") or []) else {}
+                if other.get("name") != col["name"] or other.get("from") != col["from"]:
+                    self.deferred[cls].append(f"{oo}: the columns of {rec} differ between its signatures")
+                    return None
+                types.append(other.get("type"))
+            src = col["from"]
+            if src == "ordinal":
+                fields.append((pascal(col["name"]), "int"))
+                exprs.append("_i + 1" if ret_set else "1")
+                continue
+            piece = pieces.get(src)
+            if piece is None:
+                self.deferred[cls].append(f"{oo}: column {col['name']} of {rec} from {fname}")
+                return None
+            at, gotype, expr, array = piece
+            if not array:
+                if ret_set:
+                    self.deferred[cls].append(f"{oo}: column {col['name']} of {rec} from {fname}")
+                    return None
+                fields.append((pascal(col["name"]), gotype))
+                exprs.append(at)
+                lines_value = (at, expr)
+                continue
+            if "field" in col:
+                got = self.row_field(gotype, col["field"], f"{at}[_i]") if ret_set and struct_return else None
+                if got is None:
+                    self.deferred[cls].append(f"{oo}: column {col['name']} of {rec} from {fname}")
+                    return None
+                fields.append((pascal(col["name"]), got[0]))
+                exprs.append(got[1])
+                continue
+            if "element" in col:
+                idx = (f"_i*{group} + {col['element']}" if group else None) if ret_set else str(col["element"])
+                if idx is None:
+                    self.deferred[cls].append(f"{oo}: column {col['name']} of {rec} from {fname}")
+                    return None
+                one = re.sub(r"\b_e\b", f"{at}[{idx}]", expr)
+                if col.get("offset"):
+                    one = f"{one} + {col['offset']}"
+                fields.append((pascal(col["name"]), gotype))
+                exprs.append(one)
+                continue
+            if not ret_set:
+                listed = f"[]{gotype}"
+                if expr == "_e":
+                    exprs.append(at)
+                else:
+                    lines.append(f"\t_l_{len(exprs)} := make({listed}, len({at}))\n"
+                                 f"\tfor _j, _e := range {at} {{\n\t\t_l_{len(exprs)}[_j] = {expr}\n\t}}")
+                    exprs.append(f"_l_{len(exprs)}")
+                fields.append((pascal(col["name"]), listed))
+                continue
+            one = re.sub(r"\b_e\b", f"{at}[_i]", expr)
+            narrow = self.column_class(types)
+            held = gotype.lstrip("*")
+            if (narrow and narrow != held and held in self.m.ancestors(narrow)
+                    and narrow not in self.byvalue and one.startswith(f"{held}FromPointer(")):
+                one = f"{narrow}FromPointer(" + one[len(held) + len("FromPointer("):]
+                gotype = f"*{narrow}"
+            fields.append((pascal(col["name"]), gotype))
+            exprs.append(one)
+
+        known = self.records.get(rec)
+        if known is not None and known[0] != fields:
+            self.deferred[cls].append(f"{oo}: the record {rec} has other fields elsewhere")
+            return None
+        of = self.sql_fn(f, row) if (row.get("ret") or "record") == "record" else row["ret"]
+        self.records[rec] = (fields, of)
+
+        make = f"{rec}{{" + ", ".join(f"{n}: {e}" for (n, _), e in zip(fields, exprs)) + "}"
+        body = [f"\t_r0, _err := {call}"]
+        if ret_set:
+            body.append("\tif _err != nil {\n\t\treturn nil, _err\n\t}")
+            body += lines
+            first = next(p for p in pieces.values() if p[3])[0]
+            n = f"len({first}) / {group}" if group and any("element" in c for c in row["columns"]) else f"len({first})"
+            body.append(f"\t_rows := make([]{rec}, {n})")
+            body.append(f"\tfor _i := range _rows {{\n\t\t_rows[_i] = {make}\n\t}}")
+            if struct_return:
+                body.append("\tfor _, _e := range _a_return {\n\t\tfunctions.Free(_e)\n\t}")
+            body.append("\treturn _rows, nil")
+            return [f"[]{rec}"], body
+        body.append(f"\tif _err != nil {{\n\t\treturn {rec}{{}}, false, _err\n\t}}")
+        if not pieces["return"][3]:
+            body.append(f"\tif _r0 == nil {{\n\t\treturn {rec}{{}}, false, nil\n\t}}")
+            body.append(f"\t_res := {pieces['return'][2]}")
+        body += lines
+        need = max((c["element"] for c in row["columns"] if "element" in c), default=None)
+        if need is not None:
+            body.append(f"\tif len(_a_return) <= {need} {{\n\t\treturn {rec}{{}}, false, nil\n\t}}")
+        body.append(f"\treturn {make}, true, nil")
+        return [rec, "bool"], body
+
+    def rows_file(self) -> str:
+        """The Go source of the records of the rows the members answer, each a row of
+        its SQL type, its fields the columns in their order."""
+        out = [f"package {PACKAGE}\n",
+               "// Code generated by tools/objectgen.py from meos-idl.json. DO NOT EDIT.\n"]
+        for name, (fields, of) in sorted(self.records.items()):
+            # The field types in one column, as gofmt aligns them.
+            width = max(len(n) for n, _ in fields)
+            out.append(f"// {name} is a row of {of}.\ntype {name} struct {{\n"
+                       + "".join(f"\t{n.ljust(width)} {t}\n" for n, t in fields) + "}\n")
+        return "\n".join(out)
 
     # The portable spelling of each encoding the catalog's typeEncodings names,
     # the SQL dialect's (asText, asEWKT, asBinary, asHexWKB, asEWKB, asHexEWKB,
@@ -1448,7 +1805,7 @@ class Generator:
 
         methods, seen, own, entries = [], set(), [], []
         release_fn = self.release_function(cls)
-        for entry in spec["methods"]:
+        for entry in [*spec["methods"], *self.handed.get(cls, [])]:
             if entry.get("ooExclude") or self.plumbing(entry):
                 continue
             if self.takes_an_array(self.m.functions.get(entry["function"]) or {}):
@@ -1665,6 +2022,7 @@ def main() -> int:
     for cls in sorted(model.classes(), key=lambda c: (model.depth(c), c)):
         (out_dir / f"{cls.lower()}.go").write_text(render("go") + gen.emit_class(cls))
 
+    (out_dir / "rows.go").write_text(render("go") + gen.rows_file())
     total_deferred = sum(len(v) for v in gen.deferred.values())
     print(f"Object layer: {len(model.classes())} classes, {gen.emitted} methods, "
           f"{total_deferred} deferred", file=sys.stderr)
