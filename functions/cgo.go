@@ -129,6 +129,37 @@ func Free(p unsafe.Pointer) {
 	C.free(p)
 }
 
+// TakeText copies the string of the text MEOS answered at p, an element of an
+// array of texts, and frees the text with the string text_to_cstring makes of
+// it: a text crosses as a Go string, alone (TYPE_MAP's `text *`) or as an
+// element of an array. A nil text answers "".
+func TakeText(p unsafe.Pointer) string {
+	if p == nil {
+		return ""
+	}
+	defer C.meos_free(p)
+	s := C.text_to_cstring((*C.text)(p))
+	defer C.meos_free(unsafe.Pointer(s))
+	return C.GoString(s)
+}
+
+// MakeTexts answers the texts cstring_to_text makes of the strings, an array of
+// texts a MEOS function takes, and the function freeing them once the call
+// returns.
+func MakeTexts(strs []string) ([]unsafe.Pointer, func()) {
+	out := make([]unsafe.Pointer, len(strs))
+	for i, str := range strs {
+		cs := C.CString(str)
+		out[i] = unsafe.Pointer(C.cstring_to_text(cs))
+		C.free(unsafe.Pointer(cs))
+	}
+	return out, func() {
+		for _, t := range out {
+			C.meos_free(t)
+		}
+	}
+}
+
 // takeString copies the string a MEOS writer answered at p into Go memory for the
 // size MEOS states through its size_t * out-parameter, the terminator included, as
 // #TakeBytes copies a buffer for its length. A nil string, for which MEOS wrote no

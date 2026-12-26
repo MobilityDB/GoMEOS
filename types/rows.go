@@ -113,14 +113,14 @@ type IntTsTzSpanSet struct {
 
 // JsonbEach is a row of jsonbEach.
 type JsonbEach struct {
-	Key   *Text
+	Key   string
 	Value *Jsonb
 }
 
 // JsonbEachText is a row of jsonbEachText.
 type JsonbEachText struct {
-	Key   *Text
-	Value *Text
+	Key   string
+	Value string
 }
 
 // JsonbTsTzSpanSet is a row of jsonb_tstzspanset.
@@ -297,7 +297,7 @@ type S2CellTsTzSpanSet struct {
 
 // TextTsTzSpanSet is a row of text_tstzspanset.
 type TextTsTzSpanSet struct {
-	Value *Text
+	Value string
 	Time  *TsTzSpanSet
 }
 

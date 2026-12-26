@@ -528,7 +528,7 @@ class Generator:
             if taker is not None and taker[2] in ("pointer", "struct"):
                 held = self.class_of_pointer(
                     "unsafe.Pointer", element if taker[2] == "pointer" else f"{base} *")
-                mapped = (f"*{held}", f"{held}FromPointer(_e)") if held else None
+                mapped = self.held_element(held, "_e") if held else None
             elif taker is not None:
                 mapped = self.map_return(taker[1], "_e")
             if mapped is not None:
@@ -584,6 +584,18 @@ class Generator:
                                f"\tif len({ident(pname)}) > 0 {{\n"
                                f"\t\t{local} = unsafe.Pointer(&{ident(pname)}[0])\n\t}}")
                 decl.append(f"{ident(pname)} []byte")
+                args.append(local)
+                continue
+            if pname in class_inputs and class_inputs[pname][1] == "Text":
+                # An array of texts is a []string, as a `text *` alone is a string:
+                # each is made a text (functions.MakeTexts) and freed after the call.
+                local, ptrs = f"_p_{pname}", f"_ptrs_{pname}"
+                prelude.append(f"\t{ptrs}, _free_{pname} := functions.MakeTexts({ident(pname)})\n"
+                               f"\tdefer _free_{pname}()\n"
+                               f"\tvar {local} unsafe.Pointer\n"
+                               f"\tif len({ptrs}) > 0 {{\n"
+                               f"\t\t{local} = unsafe.Pointer(&{ptrs}[0])\n\t}}")
+                decl.append(f"{ident(pname)} []string")
                 args.append(local)
                 continue
             if pname in class_inputs:
@@ -886,12 +898,22 @@ class Generator:
         if taker[2] in ("pointer", "struct"):
             held = self.class_of_pointer("unsafe.Pointer", element if taker[2] == "pointer" else f"{base} *")
             if held:
-                return f"*{held}", f"{held}FromPointer({at})", held
+                return (*self.held_element(held, at), None if held == "Text" else held)
             if taker[2] == "struct":
                 return base, at, None
             return None
         mapped = self.map_return(taker[1], at, base)
         return (mapped[0], mapped[1], None) if mapped else None
+
+    @staticmethod
+    def held_element(held: str, at: str) -> tuple[str, str]:
+        """(Go type, expression) of an element at `at` of an array MEOS answers whose
+        C type the class `held` wraps: a text is a string, as the flat layer answers
+        a `text *` alone (TYPE_MAP of tools/codegen.py), read and freed by
+        functions.TakeText; every other element is wrapped in its class."""
+        if held == "Text":
+            return "string", f"functions.TakeText({at})"
+        return f"*{held}", f"{held}FromPointer({at})"
 
     def row_field(self, struct: str, field: str, at: str) -> tuple[str, str] | None:
         """(Go type, expression) of a field of a structure block at `at`, read at the

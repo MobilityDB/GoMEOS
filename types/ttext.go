@@ -159,7 +159,7 @@ func (x *TText) ValueN(n int) (string, bool, error) {
 }
 
 // Values is MEOS ttext_values.
-func (x *TText) Values() ([]*Text, error) {
+func (x *TText) Values() ([]string, error) {
 	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TtextValues(functions.TemporalFromPointer(x.Pointer()), unsafe.Pointer(&_count))
@@ -167,9 +167,9 @@ func (x *TText) Values() ([]*Text, error) {
 		return nil, _err
 	}
 	_elems := functions.TakePointerArray(_r0, _count)
-	_out := make([]*Text, len(_elems))
+	_out := make([]string, len(_elems))
 	for _i, _e := range _elems {
-		_out[_i] = TextFromPointer(_e)
+		_out[_i] = functions.TakeText(_e)
 	}
 	return _out, nil
 }
@@ -187,7 +187,7 @@ func (x *TText) Unnest() ([]TextTsTzSpanSet, error) {
 	_a_values := functions.TakePointerArray(_o_values, _count)
 	_rows := make([]TextTsTzSpanSet, len(_a_return))
 	for _i := range _rows {
-		_rows[_i] = TextTsTzSpanSet{Value: TextFromPointer(_a_values[_i]), Time: TsTzSpanSetFromPointer(_a_return[_i])}
+		_rows[_i] = TextTsTzSpanSet{Value: functions.TakeText(_a_values[_i]), Time: TsTzSpanSetFromPointer(_a_return[_i])}
 	}
 	return _rows, nil
 }

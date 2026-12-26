@@ -78,13 +78,10 @@ func (x *Raster) AsCoverageJSON() (string, error) {
 }
 
 // AsGdal is MEOS raster_as_gdal.
-func (x *Raster) AsGdal(format string, options []*Text, srid int32) ([]byte, error) {
+func (x *Raster) AsGdal(format string, options []string, srid int32) ([]byte, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(options)
-	_ptrs_options := make([]unsafe.Pointer, len(options))
-	for _i, _v := range options {
-		_ptrs_options[_i] = _v.Pointer()
-	}
+	_ptrs_options, _free_options := functions.MakeTexts(options)
+	defer _free_options()
 	var _p_options unsafe.Pointer
 	if len(_ptrs_options) > 0 {
 		_p_options = unsafe.Pointer(&_ptrs_options[0])
@@ -102,13 +99,10 @@ func (x *Raster) AsGdal(format string, options []*Text, srid int32) ([]byte, err
 }
 
 // AsTIFF is MEOS raster_as_tiff.
-func (x *Raster) AsTIFF(options []*Text, srid int32) ([]byte, error) {
+func (x *Raster) AsTIFF(options []string, srid int32) ([]byte, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(options)
-	_ptrs_options := make([]unsafe.Pointer, len(options))
-	for _i, _v := range options {
-		_ptrs_options[_i] = _v.Pointer()
-	}
+	_ptrs_options, _free_options := functions.MakeTexts(options)
+	defer _free_options()
 	var _p_options unsafe.Pointer
 	if len(_ptrs_options) > 0 {
 		_p_options = unsafe.Pointer(&_ptrs_options[0])
@@ -126,13 +120,10 @@ func (x *Raster) AsTIFF(options []*Text, srid int32) ([]byte, error) {
 }
 
 // AsPNG is MEOS raster_as_png.
-func (x *Raster) AsPNG(options []*Text) ([]byte, error) {
+func (x *Raster) AsPNG(options []string) ([]byte, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(options)
-	_ptrs_options := make([]unsafe.Pointer, len(options))
-	for _i, _v := range options {
-		_ptrs_options[_i] = _v.Pointer()
-	}
+	_ptrs_options, _free_options := functions.MakeTexts(options)
+	defer _free_options()
 	var _p_options unsafe.Pointer
 	if len(_ptrs_options) > 0 {
 		_p_options = unsafe.Pointer(&_ptrs_options[0])
@@ -150,13 +141,10 @@ func (x *Raster) AsPNG(options []*Text) ([]byte, error) {
 }
 
 // AsJPEG is MEOS raster_as_jpeg.
-func (x *Raster) AsJPEG(options []*Text) ([]byte, error) {
+func (x *Raster) AsJPEG(options []string) ([]byte, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(options)
-	_ptrs_options := make([]unsafe.Pointer, len(options))
-	for _i, _v := range options {
-		_ptrs_options[_i] = _v.Pointer()
-	}
+	_ptrs_options, _free_options := functions.MakeTexts(options)
+	defer _free_options()
 	var _p_options unsafe.Pointer
 	if len(_ptrs_options) > 0 {
 		_p_options = unsafe.Pointer(&_ptrs_options[0])
