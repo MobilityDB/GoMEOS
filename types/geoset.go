@@ -157,6 +157,45 @@ func (x *GeoSet) Contains(other any) (bool, error) {
 	return false, fmt.Errorf("Contains of GeoSet takes no %T", other)
 }
 
+// op_distance_geoset_geoset is MEOS distance_geoset_geoset.
+func (x *GeoSet) op_distance_geoset_geoset(s2 *Set, spheroid bool) (float64, bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s2)
+	_r0, _err := functions.DistanceGeosetGeoset(functions.SetFromPointer(x.Pointer()), functions.SetFromPointer(s2.Pointer()), spheroid)
+	if _err != nil {
+		return 0, false, _err
+	}
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
+}
+
+// op_distance_set_geo is MEOS distance_set_geo.
+func (x *GeoSet) op_distance_set_geo(gs *Geo, spheroid bool) (float64, bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
+	_r0, _err := functions.DistanceSetGeo(functions.SetFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()), spheroid)
+	if _err != nil {
+		return 0, false, _err
+	}
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
+}
+
+// Distance is the operator distance of GeoSet: it calls the MEOS function whose second operand has the type of other.
+func (x *GeoSet) Distance(other any, spheroid bool) (float64, bool, error) {
+	switch v := other.(type) {
+	case *Geo:
+		return x.op_distance_set_geo(v, spheroid)
+	case *Set:
+		return x.op_distance_geoset_geoset(v, spheroid)
+	}
+	return 0, false, fmt.Errorf("Distance of GeoSet takes no %T", other)
+}
+
 // op_intersection_set_geo is MEOS intersection_set_geo.
 func (x *GeoSet) op_intersection_set_geo(gs *Geo) (*Set, error) {
 	defer runtime.KeepAlive(x)

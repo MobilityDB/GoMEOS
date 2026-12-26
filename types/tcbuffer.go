@@ -607,6 +607,61 @@ func (x *TCBuffer) ADisjoint(other any) (int, bool, error) {
 	return 0, false, fmt.Errorf("ADisjoint of TCBuffer takes no %T", other)
 }
 
+// op_adwithin_tcbuffer_geo is MEOS adwithin_tcbuffer_geo.
+func (x *TCBuffer) op_adwithin_tcbuffer_geo(gs *Geo, dist float64) (int, bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
+	_r0, _err := functions.AdwithinTcbufferGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()), dist)
+	if _err != nil {
+		return 0, false, _err
+	}
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
+}
+
+// op_adwithin_tcbuffer_cbuffer is MEOS adwithin_tcbuffer_cbuffer.
+func (x *TCBuffer) op_adwithin_tcbuffer_cbuffer(cb *CBuffer, dist float64) (int, bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(cb)
+	_r0, _err := functions.AdwithinTcbufferCbuffer(functions.TemporalFromPointer(x.Pointer()), functions.CbufferFromPointer(cb.Pointer()), dist)
+	if _err != nil {
+		return 0, false, _err
+	}
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
+}
+
+// op_adwithin_tcbuffer_tcbuffer is MEOS adwithin_tcbuffer_tcbuffer.
+func (x *TCBuffer) op_adwithin_tcbuffer_tcbuffer(temp2 *Temporal, dist float64) (int, bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
+	_r0, _err := functions.AdwithinTcbufferTcbuffer(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()), dist)
+	if _err != nil {
+		return 0, false, _err
+	}
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
+}
+
+// ADwithin is the operator aDwithin of TCBuffer: it calls the MEOS function whose second operand has the type of other.
+func (x *TCBuffer) ADwithin(other any, dist float64) (int, bool, error) {
+	switch v := other.(type) {
+	case *CBuffer:
+		return x.op_adwithin_tcbuffer_cbuffer(v, dist)
+	case *Geo:
+		return x.op_adwithin_tcbuffer_geo(v, dist)
+	case *Temporal:
+		return x.op_adwithin_tcbuffer_tcbuffer(v, dist)
+	}
+	return 0, false, fmt.Errorf("ADwithin of TCBuffer takes no %T", other)
+}
+
 // op_always_eq_tcbuffer_cbuffer is MEOS always_eq_tcbuffer_cbuffer.
 func (x *TCBuffer) op_always_eq_tcbuffer_cbuffer(cb *CBuffer) (int, bool, error) {
 	defer runtime.KeepAlive(x)
@@ -873,6 +928,19 @@ func (x *TCBuffer) AlwaysDisjoint(other any) (int, bool, error) {
 	return 0, false, fmt.Errorf("AlwaysDisjoint of TCBuffer takes no %T", other)
 }
 
+// AlwaysDwithin is the operator alwaysDwithin of TCBuffer: it calls the MEOS function whose second operand has the type of other.
+func (x *TCBuffer) AlwaysDwithin(other any, dist float64) (int, bool, error) {
+	switch v := other.(type) {
+	case *CBuffer:
+		return x.op_adwithin_tcbuffer_cbuffer(v, dist)
+	case *Geo:
+		return x.op_adwithin_tcbuffer_geo(v, dist)
+	case *Temporal:
+		return x.op_adwithin_tcbuffer_tcbuffer(v, dist)
+	}
+	return 0, false, fmt.Errorf("AlwaysDwithin of TCBuffer takes no %T", other)
+}
+
 // AlwaysEqual is the operator alwaysEqual of TCBuffer: it calls the MEOS function whose second operand has the type of other.
 func (x *TCBuffer) AlwaysEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
@@ -1095,6 +1163,61 @@ func (x *TCBuffer) EDisjoint(other any) (int, bool, error) {
 		return x.op_edisjoint_tcbuffer_tcbuffer(v)
 	}
 	return 0, false, fmt.Errorf("EDisjoint of TCBuffer takes no %T", other)
+}
+
+// op_edwithin_tcbuffer_geo is MEOS edwithin_tcbuffer_geo.
+func (x *TCBuffer) op_edwithin_tcbuffer_geo(gs *Geo, dist float64) (int, bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
+	_r0, _err := functions.EdwithinTcbufferGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()), dist)
+	if _err != nil {
+		return 0, false, _err
+	}
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
+}
+
+// op_edwithin_tcbuffer_cbuffer is MEOS edwithin_tcbuffer_cbuffer.
+func (x *TCBuffer) op_edwithin_tcbuffer_cbuffer(cb *CBuffer, dist float64) (int, bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(cb)
+	_r0, _err := functions.EdwithinTcbufferCbuffer(functions.TemporalFromPointer(x.Pointer()), functions.CbufferFromPointer(cb.Pointer()), dist)
+	if _err != nil {
+		return 0, false, _err
+	}
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
+}
+
+// op_edwithin_tcbuffer_tcbuffer is MEOS edwithin_tcbuffer_tcbuffer.
+func (x *TCBuffer) op_edwithin_tcbuffer_tcbuffer(temp2 *Temporal, dist float64) (int, bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
+	_r0, _err := functions.EdwithinTcbufferTcbuffer(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()), dist)
+	if _err != nil {
+		return 0, false, _err
+	}
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
+}
+
+// EDwithin is the operator eDwithin of TCBuffer: it calls the MEOS function whose second operand has the type of other.
+func (x *TCBuffer) EDwithin(other any, dist float64) (int, bool, error) {
+	switch v := other.(type) {
+	case *CBuffer:
+		return x.op_edwithin_tcbuffer_cbuffer(v, dist)
+	case *Geo:
+		return x.op_edwithin_tcbuffer_geo(v, dist)
+	case *Temporal:
+		return x.op_edwithin_tcbuffer_tcbuffer(v, dist)
+	}
+	return 0, false, fmt.Errorf("EDwithin of TCBuffer takes no %T", other)
 }
 
 // op_ever_eq_tcbuffer_cbuffer is MEOS ever_eq_tcbuffer_cbuffer.
@@ -1361,6 +1484,19 @@ func (x *TCBuffer) EverDisjoint(other any) (int, bool, error) {
 		return x.op_edisjoint_tcbuffer_tcbuffer(v)
 	}
 	return 0, false, fmt.Errorf("EverDisjoint of TCBuffer takes no %T", other)
+}
+
+// EverDwithin is the operator everDwithin of TCBuffer: it calls the MEOS function whose second operand has the type of other.
+func (x *TCBuffer) EverDwithin(other any, dist float64) (int, bool, error) {
+	switch v := other.(type) {
+	case *CBuffer:
+		return x.op_edwithin_tcbuffer_cbuffer(v, dist)
+	case *Geo:
+		return x.op_edwithin_tcbuffer_geo(v, dist)
+	case *Temporal:
+		return x.op_edwithin_tcbuffer_tcbuffer(v, dist)
+	}
+	return 0, false, fmt.Errorf("EverDwithin of TCBuffer takes no %T", other)
 }
 
 // EverEqual is the operator everEqual of TCBuffer: it calls the MEOS function whose second operand has the type of other.
@@ -1785,6 +1921,52 @@ func (x *TCBuffer) TDistance(other any) (*Temporal, error) {
 	return nil, fmt.Errorf("TDistance of TCBuffer takes no %T", other)
 }
 
+// op_tdwithin_tcbuffer_geo is MEOS tdwithin_tcbuffer_geo.
+func (x *TCBuffer) op_tdwithin_tcbuffer_geo(gs *Geo, dist float64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
+	_r0, _err := functions.TdwithinTcbufferGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()), dist)
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// op_tdwithin_tcbuffer_cbuffer is MEOS tdwithin_tcbuffer_cbuffer.
+func (x *TCBuffer) op_tdwithin_tcbuffer_cbuffer(cb *CBuffer, dist float64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(cb)
+	_r0, _err := functions.TdwithinTcbufferCbuffer(functions.TemporalFromPointer(x.Pointer()), functions.CbufferFromPointer(cb.Pointer()), dist)
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// op_tdwithin_tcbuffer_tcbuffer is MEOS tdwithin_tcbuffer_tcbuffer.
+func (x *TCBuffer) op_tdwithin_tcbuffer_tcbuffer(temp2 *Temporal, dist float64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
+	_r0, _err := functions.TdwithinTcbufferTcbuffer(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()), dist)
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// TDwithin is the operator tDwithin of TCBuffer: it calls the MEOS function whose second operand has the type of other.
+func (x *TCBuffer) TDwithin(other any, dist float64) (*Temporal, error) {
+	switch v := other.(type) {
+	case *CBuffer:
+		return x.op_tdwithin_tcbuffer_cbuffer(v, dist)
+	case *Geo:
+		return x.op_tdwithin_tcbuffer_geo(v, dist)
+	case *Temporal:
+		return x.op_tdwithin_tcbuffer_tcbuffer(v, dist)
+	}
+	return nil, fmt.Errorf("TDwithin of TCBuffer takes no %T", other)
+}
+
 // op_teq_tcbuffer_cbuffer is MEOS teq_tcbuffer_cbuffer.
 func (x *TCBuffer) op_teq_tcbuffer_cbuffer(cb *CBuffer) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
@@ -1958,6 +2140,19 @@ func (x *TCBuffer) TemporalDisjoint(other any) (*Temporal, error) {
 		return x.op_tdisjoint_tcbuffer_tcbuffer(v)
 	}
 	return nil, fmt.Errorf("TemporalDisjoint of TCBuffer takes no %T", other)
+}
+
+// TemporalDwithin is the operator temporalDwithin of TCBuffer: it calls the MEOS function whose second operand has the type of other.
+func (x *TCBuffer) TemporalDwithin(other any, dist float64) (*Temporal, error) {
+	switch v := other.(type) {
+	case *CBuffer:
+		return x.op_tdwithin_tcbuffer_cbuffer(v, dist)
+	case *Geo:
+		return x.op_tdwithin_tcbuffer_geo(v, dist)
+	case *Temporal:
+		return x.op_tdwithin_tcbuffer_tcbuffer(v, dist)
+	}
+	return nil, fmt.Errorf("TemporalDwithin of TCBuffer takes no %T", other)
 }
 
 // TemporalEqual is the operator temporalEqual of TCBuffer: it calls the MEOS function whose second operand has the type of other.

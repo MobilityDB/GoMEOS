@@ -621,6 +621,45 @@ func (x *TGeo) ADisjoint(other any) (int, bool, error) {
 	return 0, false, fmt.Errorf("ADisjoint of TGeo takes no %T", other)
 }
 
+// op_adwithin_tgeo_geo is MEOS adwithin_tgeo_geo.
+func (x *TGeo) op_adwithin_tgeo_geo(gs *Geo, dist float64, spheroid bool) (int, bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
+	_r0, _err := functions.AdwithinTgeoGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()), dist, spheroid)
+	if _err != nil {
+		return 0, false, _err
+	}
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
+}
+
+// op_adwithin_tgeo_tgeo is MEOS adwithin_tgeo_tgeo.
+func (x *TGeo) op_adwithin_tgeo_tgeo(temp2 *Temporal, dist float64, spheroid bool) (int, bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
+	_r0, _err := functions.AdwithinTgeoTgeo(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()), dist, spheroid)
+	if _err != nil {
+		return 0, false, _err
+	}
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
+}
+
+// ADwithin is the operator aDwithin of TGeo: it calls the MEOS function whose second operand has the type of other.
+func (x *TGeo) ADwithin(other any, dist float64, spheroid bool) (int, bool, error) {
+	switch v := other.(type) {
+	case *Geo:
+		return x.op_adwithin_tgeo_geo(v, dist, spheroid)
+	case *Temporal:
+		return x.op_adwithin_tgeo_tgeo(v, dist, spheroid)
+	}
+	return 0, false, fmt.Errorf("ADwithin of TGeo takes no %T", other)
+}
+
 // op_always_eq_tgeo_geo is MEOS always_eq_tgeo_geo.
 func (x *TGeo) op_always_eq_tgeo_geo(gs *Geo) (int, bool, error) {
 	defer runtime.KeepAlive(x)
@@ -788,6 +827,17 @@ func (x *TGeo) AlwaysDisjoint(other any) (int, bool, error) {
 	return 0, false, fmt.Errorf("AlwaysDisjoint of TGeo takes no %T", other)
 }
 
+// AlwaysDwithin is the operator alwaysDwithin of TGeo: it calls the MEOS function whose second operand has the type of other.
+func (x *TGeo) AlwaysDwithin(other any, dist float64, spheroid bool) (int, bool, error) {
+	switch v := other.(type) {
+	case *Geo:
+		return x.op_adwithin_tgeo_geo(v, dist, spheroid)
+	case *Temporal:
+		return x.op_adwithin_tgeo_tgeo(v, dist, spheroid)
+	}
+	return 0, false, fmt.Errorf("AlwaysDwithin of TGeo takes no %T", other)
+}
+
 // AlwaysEqual is the operator alwaysEqual of TGeo: it calls the MEOS function whose second operand has the type of other.
 func (x *TGeo) AlwaysEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
@@ -869,6 +919,45 @@ func (x *TGeo) EDisjoint(other any) (int, bool, error) {
 		return x.op_edisjoint_tgeo_tgeo(v)
 	}
 	return 0, false, fmt.Errorf("EDisjoint of TGeo takes no %T", other)
+}
+
+// op_edwithin_tgeo_geo is MEOS edwithin_tgeo_geo.
+func (x *TGeo) op_edwithin_tgeo_geo(gs *Geo, dist float64, spheroid bool) (int, bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
+	_r0, _err := functions.EdwithinTgeoGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()), dist, spheroid)
+	if _err != nil {
+		return 0, false, _err
+	}
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
+}
+
+// op_edwithin_tgeo_tgeo is MEOS edwithin_tgeo_tgeo.
+func (x *TGeo) op_edwithin_tgeo_tgeo(temp2 *Temporal, dist float64, spheroid bool) (int, bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
+	_r0, _err := functions.EdwithinTgeoTgeo(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()), dist, spheroid)
+	if _err != nil {
+		return 0, false, _err
+	}
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
+}
+
+// EDwithin is the operator eDwithin of TGeo: it calls the MEOS function whose second operand has the type of other.
+func (x *TGeo) EDwithin(other any, dist float64, spheroid bool) (int, bool, error) {
+	switch v := other.(type) {
+	case *Geo:
+		return x.op_edwithin_tgeo_geo(v, dist, spheroid)
+	case *Temporal:
+		return x.op_edwithin_tgeo_tgeo(v, dist, spheroid)
+	}
+	return 0, false, fmt.Errorf("EDwithin of TGeo takes no %T", other)
 }
 
 // op_ever_eq_tgeo_geo is MEOS ever_eq_tgeo_geo.
@@ -1038,6 +1127,17 @@ func (x *TGeo) EverDisjoint(other any) (int, bool, error) {
 	return 0, false, fmt.Errorf("EverDisjoint of TGeo takes no %T", other)
 }
 
+// EverDwithin is the operator everDwithin of TGeo: it calls the MEOS function whose second operand has the type of other.
+func (x *TGeo) EverDwithin(other any, dist float64, spheroid bool) (int, bool, error) {
+	switch v := other.(type) {
+	case *Geo:
+		return x.op_edwithin_tgeo_geo(v, dist, spheroid)
+	case *Temporal:
+		return x.op_edwithin_tgeo_tgeo(v, dist, spheroid)
+	}
+	return 0, false, fmt.Errorf("EverDwithin of TGeo takes no %T", other)
+}
+
 // EverEqual is the operator everEqual of TGeo: it calls the MEOS function whose second operand has the type of other.
 func (x *TGeo) EverEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
@@ -1082,6 +1182,127 @@ func (x *TGeo) EverOverlaps(other any) (int, bool, error) {
 	return 0, false, fmt.Errorf("EverOverlaps of TGeo takes no %T", other)
 }
 
+// op_nad_tgeo_geo is MEOS nad_tgeo_geo.
+func (x *TGeo) op_nad_tgeo_geo(gs *Geo, spheroid bool) (float64, bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
+	_r0, _err := functions.NadTgeoGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()), spheroid)
+	if _err != nil {
+		return 0, false, _err
+	}
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
+}
+
+// op_nad_tgeo_stbox is MEOS nad_tgeo_stbox.
+func (x *TGeo) op_nad_tgeo_stbox(bbox *STBox, spheroid bool) (float64, bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.NadTgeoSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()), spheroid)
+	if _err != nil {
+		return 0, false, _err
+	}
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
+}
+
+// op_nad_tgeo_tgeo is MEOS nad_tgeo_tgeo.
+func (x *TGeo) op_nad_tgeo_tgeo(temp2 *Temporal, spheroid bool) (float64, bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
+	_r0, _err := functions.NadTgeoTgeo(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()), spheroid)
+	if _err != nil {
+		return 0, false, _err
+	}
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
+}
+
+// Nad is the operator nad of TGeo: it calls the MEOS function whose second operand has the type of other.
+func (x *TGeo) Nad(other any, spheroid bool) (float64, bool, error) {
+	switch v := other.(type) {
+	case *Geo:
+		return x.op_nad_tgeo_geo(v, spheroid)
+	case *STBox:
+		return x.op_nad_tgeo_stbox(v, spheroid)
+	case *Temporal:
+		return x.op_nad_tgeo_tgeo(v, spheroid)
+	}
+	return 0, false, fmt.Errorf("Nad of TGeo takes no %T", other)
+}
+
+// op_nai_tgeo_geo is MEOS nai_tgeo_geo.
+func (x *TGeo) op_nai_tgeo_geo(gs *Geo, spheroid bool) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
+	_r0, _err := functions.NaiTgeoGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()), spheroid)
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// op_nai_tgeo_tgeo is MEOS nai_tgeo_tgeo.
+func (x *TGeo) op_nai_tgeo_tgeo(temp2 *Temporal, spheroid bool) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
+	_r0, _err := functions.NaiTgeoTgeo(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()), spheroid)
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// Nai is the operator nai of TGeo: it calls the MEOS function whose second operand has the type of other.
+func (x *TGeo) Nai(other any, spheroid bool) (*Temporal, error) {
+	switch v := other.(type) {
+	case *Geo:
+		return x.op_nai_tgeo_geo(v, spheroid)
+	case *Temporal:
+		return x.op_nai_tgeo_tgeo(v, spheroid)
+	}
+	return nil, fmt.Errorf("Nai of TGeo takes no %T", other)
+}
+
+// op_shortestline_tgeo_geo is MEOS shortestline_tgeo_geo.
+func (x *TGeo) op_shortestline_tgeo_geo(gs *Geo, spheroid bool) (*Geo, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
+	_r0, _err := functions.ShortestlineTgeoGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()), spheroid)
+	if _err != nil {
+		return nil, _err
+	}
+	return GeoFromPointer(_r0.Pointer()), nil
+}
+
+// op_shortestline_tgeo_tgeo is MEOS shortestline_tgeo_tgeo.
+func (x *TGeo) op_shortestline_tgeo_tgeo(temp2 *Temporal, spheroid bool) (*Geo, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
+	_r0, _err := functions.ShortestlineTgeoTgeo(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()), spheroid)
+	if _err != nil {
+		return nil, _err
+	}
+	return GeoFromPointer(_r0.Pointer()), nil
+}
+
+// ShortestLine is the operator shortestLine of TGeo: it calls the MEOS function whose second operand has the type of other.
+func (x *TGeo) ShortestLine(other any, spheroid bool) (*Geo, error) {
+	switch v := other.(type) {
+	case *Geo:
+		return x.op_shortestline_tgeo_geo(v, spheroid)
+	case *Temporal:
+		return x.op_shortestline_tgeo_tgeo(v, spheroid)
+	}
+	return nil, fmt.Errorf("ShortestLine of TGeo takes no %T", other)
+}
+
 // op_tdisjoint_tgeo_geo is MEOS tdisjoint_tgeo_geo.
 func (x *TGeo) op_tdisjoint_tgeo_geo(gs *Geo) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
@@ -1113,6 +1334,72 @@ func (x *TGeo) TDisjoint(other any) (*Temporal, error) {
 		return x.op_tdisjoint_tgeo_tgeo(v)
 	}
 	return nil, fmt.Errorf("TDisjoint of TGeo takes no %T", other)
+}
+
+// op_tdistance_tgeo_geo is MEOS tdistance_tgeo_geo.
+func (x *TGeo) op_tdistance_tgeo_geo(gs *Geo, spheroid bool) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
+	_r0, _err := functions.TdistanceTgeoGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()), spheroid)
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// op_tdistance_tgeo_tgeo is MEOS tdistance_tgeo_tgeo.
+func (x *TGeo) op_tdistance_tgeo_tgeo(temp2 *Temporal, spheroid bool) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
+	_r0, _err := functions.TdistanceTgeoTgeo(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()), spheroid)
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// TDistance is the operator tDistance of TGeo: it calls the MEOS function whose second operand has the type of other.
+func (x *TGeo) TDistance(other any, spheroid bool) (*Temporal, error) {
+	switch v := other.(type) {
+	case *Geo:
+		return x.op_tdistance_tgeo_geo(v, spheroid)
+	case *Temporal:
+		return x.op_tdistance_tgeo_tgeo(v, spheroid)
+	}
+	return nil, fmt.Errorf("TDistance of TGeo takes no %T", other)
+}
+
+// op_tdwithin_tgeo_geo is MEOS tdwithin_tgeo_geo.
+func (x *TGeo) op_tdwithin_tgeo_geo(gs *Geo, dist float64, spheroid bool) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
+	_r0, _err := functions.TdwithinTgeoGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()), dist, spheroid)
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// op_tdwithin_tgeo_tgeo is MEOS tdwithin_tgeo_tgeo.
+func (x *TGeo) op_tdwithin_tgeo_tgeo(temp2 *Temporal, dist float64, spheroid bool) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
+	_r0, _err := functions.TdwithinTgeoTgeo(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()), dist, spheroid)
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// TDwithin is the operator tDwithin of TGeo: it calls the MEOS function whose second operand has the type of other.
+func (x *TGeo) TDwithin(other any, dist float64, spheroid bool) (*Temporal, error) {
+	switch v := other.(type) {
+	case *Geo:
+		return x.op_tdwithin_tgeo_geo(v, dist, spheroid)
+	case *Temporal:
+		return x.op_tdwithin_tgeo_tgeo(v, dist, spheroid)
+	}
+	return nil, fmt.Errorf("TDwithin of TGeo takes no %T", other)
 }
 
 // op_teq_tgeo_geo is MEOS teq_tgeo_geo.
@@ -1217,6 +1504,17 @@ func (x *TGeo) TemporalDisjoint(other any) (*Temporal, error) {
 		return x.op_tdisjoint_tgeo_tgeo(v)
 	}
 	return nil, fmt.Errorf("TemporalDisjoint of TGeo takes no %T", other)
+}
+
+// TemporalDwithin is the operator temporalDwithin of TGeo: it calls the MEOS function whose second operand has the type of other.
+func (x *TGeo) TemporalDwithin(other any, dist float64, spheroid bool) (*Temporal, error) {
+	switch v := other.(type) {
+	case *Geo:
+		return x.op_tdwithin_tgeo_geo(v, dist, spheroid)
+	case *Temporal:
+		return x.op_tdwithin_tgeo_tgeo(v, dist, spheroid)
+	}
+	return nil, fmt.Errorf("TemporalDwithin of TGeo takes no %T", other)
 }
 
 // TemporalEqual is the operator temporalEqual of TGeo: it calls the MEOS function whose second operand has the type of other.
