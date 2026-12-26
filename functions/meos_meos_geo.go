@@ -1068,13 +1068,14 @@ func GeomIntersection2dColl(gs1 *Geom, gs2 *Geom) (_r0 *Geom, _err error) {
 }
 
 // GeomMinimumBoundingRadius wraps MEOS C function geom_minimum_bounding_radius.
-func GeomMinimumBoundingRadius(geom *Geom, radius unsafe.Pointer) (_r0 *Geom, _err error) {
+func GeomMinimumBoundingRadius(geom *Geom) (_r0 *Geom, _r1 float64, _err error) {
+	var _out_radius C.double
 	C.meos_errno_reset()
-	_cret := C.geom_minimum_bounding_radius(geom._inner, (*C.double)(unsafe.Pointer(radius)))
+	_cret := C.geom_minimum_bounding_radius(geom._inner, &_out_radius)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return &Geom{_inner: _cret}, nil
+	return &Geom{_inner: _cret}, float64(_out_radius), nil
 }
 
 // GeomOrientedEnvelope wraps MEOS C function geom_oriented_envelope.

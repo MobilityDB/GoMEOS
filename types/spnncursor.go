@@ -67,13 +67,16 @@ func SPNNCursorOpen(sptree *SPTree, query unsafe.Pointer) (*SPNNCursor, error) {
 }
 
 // Next is MEOS sptree_nn_cursor_next.
-func (x *SPNNCursor) Next(id_out unsafe.Pointer, dist_out unsafe.Pointer) (bool, error) {
+func (x *SPNNCursor) Next() (int64, float64, bool, error) {
 	defer runtime.KeepAlive(x)
-	_r0, _err := functions.SptreeNnCursorNext(x.Pointer(), id_out, dist_out)
+	_found, _value1, _value2, _err := functions.SptreeNnCursorNext(x.Pointer())
 	if _err != nil {
-		return false, _err
+		return 0, 0, false, _err
 	}
-	return _r0, nil
+	if !_found {
+		return 0, 0, false, nil
+	}
+	return _value1, _value2, true, nil
 }
 
 // Close is MEOS sptree_nn_cursor_close: it releases the value now,

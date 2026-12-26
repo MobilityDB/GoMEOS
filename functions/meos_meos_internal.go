@@ -577,13 +577,14 @@ func SetSpanset(s *Set) (_r0 *SpanSet, _err error) {
 }
 
 // ValueSetSpan wraps MEOS C function value_set_span.
-func ValueSetSpan(value uintptr, basetype MeosType, s *Span) (_err error) {
+func ValueSetSpan(value uintptr, basetype MeosType) (_r0 *Span, _err error) {
+	var _out_s C.Span
 	C.meos_errno_reset()
-	C.value_set_span(C.Datum(value), C.MeosType(basetype), s._inner)
+	C.value_set_span(C.Datum(value), C.MeosType(basetype), &_out_s)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return nil
+	return &Span{_inner: &_out_s}, nil
 }
 
 // ValueSet wraps MEOS C function value_set.
@@ -1444,14 +1445,13 @@ func IndexDistanceApply(bboxtype MeosType, bbox unsafe.Pointer, query unsafe.Poi
 }
 
 // EnsureIndexResult wraps MEOS C function ensure_index_result.
-func EnsureIndexResult() (_r0 bool, _r1 *MeosArray, _err error) {
-	var _out_result C.MeosArray
+func EnsureIndexResult(result *MeosArray) (_r0 bool, _err error) {
 	C.meos_errno_reset()
-	_cret := C.ensure_index_result(&_out_result)
+	_cret := C.ensure_index_result(result._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return bool(_cret), &MeosArray{_inner: &_out_result}, nil
+	return bool(_cret), nil
 }
 
 // RtreeCreate wraps MEOS C function rtree_create.
@@ -1974,47 +1974,51 @@ func NumberTimestamptzToTBOX(d uintptr, basetype MeosType, t int64) (_r0 *TBox, 
 }
 
 // TBOXSet wraps MEOS C function tbox_set.
-func TBOXSet(s *Span, p *Span, bbox *TBox) (_err error) {
+func TBOXSet(s *Span, p *Span) (_r0 *TBox, _err error) {
+	var _out_bbox C.TBox
 	C.meos_errno_reset()
-	C.tbox_set(s._inner, p._inner, bbox._inner)
+	C.tbox_set(s._inner, p._inner, &_out_bbox)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return nil
+	return &TBox{_inner: &_out_bbox}, nil
 }
 
 // FloatSetTBOX wraps MEOS C function float_set_tbox.
-func FloatSetTBOX(d float64, bbox *TBox) (_err error) {
+func FloatSetTBOX(d float64) (_r0 *TBox, _err error) {
+	var _out_bbox C.TBox
 	C.meos_errno_reset()
-	C.float_set_tbox(C.double(d), bbox._inner)
+	C.float_set_tbox(C.double(d), &_out_bbox)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return nil
+	return &TBox{_inner: &_out_bbox}, nil
 }
 
 // IntSetTBOX wraps MEOS C function int_set_tbox.
-func IntSetTBOX(i int, bbox *TBox) (_err error) {
+func IntSetTBOX(i int) (_r0 *TBox, _err error) {
 	var _n_i int32
 	if _n_i, _err = Int32Of(i, "IntSetTBOX(i)"); _err != nil {
 		return
 	}
+	var _out_bbox C.TBox
 	C.meos_errno_reset()
-	C.int_set_tbox(C.int(_n_i), bbox._inner)
+	C.int_set_tbox(C.int(_n_i), &_out_bbox)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return nil
+	return &TBox{_inner: &_out_bbox}, nil
 }
 
 // NumberSetTBOX wraps MEOS C function number_set_tbox.
-func NumberSetTBOX(d uintptr, basetype MeosType, bbox *TBox) (_err error) {
+func NumberSetTBOX(d uintptr, basetype MeosType) (_r0 *TBox, _err error) {
+	var _out_bbox C.TBox
 	C.meos_errno_reset()
-	C.number_set_tbox(C.Datum(d), C.MeosType(basetype), bbox._inner)
+	C.number_set_tbox(C.Datum(d), C.MeosType(basetype), &_out_bbox)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return nil
+	return &TBox{_inner: &_out_bbox}, nil
 }
 
 // NumberTBOX wraps MEOS C function number_tbox.
@@ -2028,63 +2032,69 @@ func NumberTBOX(value uintptr, basetype MeosType) (_r0 *TBox, _err error) {
 }
 
 // NumsetSetTBOX wraps MEOS C function numset_set_tbox.
-func NumsetSetTBOX(s *Set, bbox *TBox) (_err error) {
+func NumsetSetTBOX(s *Set) (_r0 *TBox, _err error) {
+	var _out_bbox C.TBox
 	C.meos_errno_reset()
-	C.numset_set_tbox(s._inner, bbox._inner)
+	C.numset_set_tbox(s._inner, &_out_bbox)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return nil
+	return &TBox{_inner: &_out_bbox}, nil
 }
 
 // NumspanSetTBOX wraps MEOS C function numspan_set_tbox.
-func NumspanSetTBOX(span *Span, bbox *TBox) (_err error) {
+func NumspanSetTBOX(span *Span) (_r0 *TBox, _err error) {
+	var _out_bbox C.TBox
 	C.meos_errno_reset()
-	C.numspan_set_tbox(span._inner, bbox._inner)
+	C.numspan_set_tbox(span._inner, &_out_bbox)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return nil
+	return &TBox{_inner: &_out_bbox}, nil
 }
 
 // TimestamptzSetTBOX wraps MEOS C function timestamptz_set_tbox.
-func TimestamptzSetTBOX(t int64, bbox *TBox) (_err error) {
+func TimestamptzSetTBOX(t int64) (_r0 *TBox, _err error) {
+	var _out_bbox C.TBox
 	C.meos_errno_reset()
-	C.timestamptz_set_tbox(C.TimestampTz(t), bbox._inner)
+	C.timestamptz_set_tbox(C.TimestampTz(t), &_out_bbox)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return nil
+	return &TBox{_inner: &_out_bbox}, nil
 }
 
 // TstzsetSetTBOX wraps MEOS C function tstzset_set_tbox.
-func TstzsetSetTBOX(s *Set, bbox *TBox) (_err error) {
+func TstzsetSetTBOX(s *Set) (_r0 *TBox, _err error) {
+	var _out_bbox C.TBox
 	C.meos_errno_reset()
-	C.tstzset_set_tbox(s._inner, bbox._inner)
+	C.tstzset_set_tbox(s._inner, &_out_bbox)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return nil
+	return &TBox{_inner: &_out_bbox}, nil
 }
 
 // TstzspanSetTBOX wraps MEOS C function tstzspan_set_tbox.
-func TstzspanSetTBOX(s *Span, bbox *TBox) (_err error) {
+func TstzspanSetTBOX(s *Span) (_r0 *TBox, _err error) {
+	var _out_bbox C.TBox
 	C.meos_errno_reset()
-	C.tstzspan_set_tbox(s._inner, bbox._inner)
+	C.tstzspan_set_tbox(s._inner, &_out_bbox)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return nil
+	return &TBox{_inner: &_out_bbox}, nil
 }
 
 // TstzspansetSetTBOX wraps MEOS C function tstzspanset_set_tbox.
-func TstzspansetSetTBOX(ss *SpanSet, bbox *TBox) (_err error) {
+func TstzspansetSetTBOX(ss *SpanSet) (_r0 *TBox, _err error) {
+	var _out_bbox C.TBox
 	C.meos_errno_reset()
-	C.tstzspanset_set_tbox(ss._inner, bbox._inner)
+	C.tstzspanset_set_tbox(ss._inner, &_out_bbox)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return nil
+	return &TBox{_inner: &_out_bbox}, nil
 }
 
 // TBOXShiftScaleTimeIntl wraps MEOS C function tbox_shift_scale_time_intl.
@@ -2789,83 +2799,91 @@ func TsequencesetMakeFree(sequences unsafe.Pointer, count int, normalize bool) (
 }
 
 // TemporalSetTstzspan wraps MEOS C function temporal_set_tstzspan.
-func TemporalSetTstzspan(temp *Temporal, s *Span) (_err error) {
+func TemporalSetTstzspan(temp *Temporal) (_r0 *Span, _err error) {
+	var _out_s C.Span
 	C.meos_errno_reset()
-	C.temporal_set_tstzspan(temp._inner, s._inner)
+	C.temporal_set_tstzspan(temp._inner, &_out_s)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return nil
+	return &Span{_inner: &_out_s}, nil
 }
 
 // TinstantSetTstzspan wraps MEOS C function tinstant_set_tstzspan.
-func TinstantSetTstzspan(inst *TInstant, s *Span) (_err error) {
+func TinstantSetTstzspan(inst *TInstant) (_r0 *Span, _err error) {
+	var _out_s C.Span
 	C.meos_errno_reset()
-	C.tinstant_set_tstzspan(inst._inner, s._inner)
+	C.tinstant_set_tstzspan(inst._inner, &_out_s)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return nil
+	return &Span{_inner: &_out_s}, nil
 }
 
 // TnumberSetTBOX wraps MEOS C function tnumber_set_tbox.
-func TnumberSetTBOX(temp *Temporal, bbox *TBox) (_err error) {
+func TnumberSetTBOX(temp *Temporal) (_r0 *TBox, _err error) {
+	var _out_bbox C.TBox
 	C.meos_errno_reset()
-	C.tnumber_set_tbox(temp._inner, bbox._inner)
+	C.tnumber_set_tbox(temp._inner, &_out_bbox)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return nil
+	return &TBox{_inner: &_out_bbox}, nil
 }
 
 // TnumberinstSetTBOX wraps MEOS C function tnumberinst_set_tbox.
-func TnumberinstSetTBOX(inst *TInstant, bbox *TBox) (_err error) {
+func TnumberinstSetTBOX(inst *TInstant) (_r0 *TBox, _err error) {
+	var _out_bbox C.TBox
 	C.meos_errno_reset()
-	C.tnumberinst_set_tbox(inst._inner, bbox._inner)
+	C.tnumberinst_set_tbox(inst._inner, &_out_bbox)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return nil
+	return &TBox{_inner: &_out_bbox}, nil
 }
 
 // TnumberseqSetTBOX wraps MEOS C function tnumberseq_set_tbox.
-func TnumberseqSetTBOX(seq *TSequence, bbox *TBox) (_err error) {
+func TnumberseqSetTBOX(seq *TSequence) (_r0 *TBox, _err error) {
+	var _out_bbox C.TBox
 	C.meos_errno_reset()
-	C.tnumberseq_set_tbox(seq._inner, bbox._inner)
+	C.tnumberseq_set_tbox(seq._inner, &_out_bbox)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return nil
+	return &TBox{_inner: &_out_bbox}, nil
 }
 
 // TnumberseqsetSetTBOX wraps MEOS C function tnumberseqset_set_tbox.
-func TnumberseqsetSetTBOX(ss *TSequenceSet, bbox *TBox) (_err error) {
+func TnumberseqsetSetTBOX(ss *TSequenceSet) (_r0 *TBox, _err error) {
+	var _out_bbox C.TBox
 	C.meos_errno_reset()
-	C.tnumberseqset_set_tbox(ss._inner, bbox._inner)
+	C.tnumberseqset_set_tbox(ss._inner, &_out_bbox)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return nil
+	return &TBox{_inner: &_out_bbox}, nil
 }
 
 // TsequenceSetTstzspan wraps MEOS C function tsequence_set_tstzspan.
-func TsequenceSetTstzspan(seq *TSequence, s *Span) (_err error) {
+func TsequenceSetTstzspan(seq *TSequence) (_r0 *Span, _err error) {
+	var _out_s C.Span
 	C.meos_errno_reset()
-	C.tsequence_set_tstzspan(seq._inner, s._inner)
+	C.tsequence_set_tstzspan(seq._inner, &_out_s)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return nil
+	return &Span{_inner: &_out_s}, nil
 }
 
 // TsequencesetSetTstzspan wraps MEOS C function tsequenceset_set_tstzspan.
-func TsequencesetSetTstzspan(ss *TSequenceSet, s *Span) (_err error) {
+func TsequencesetSetTstzspan(ss *TSequenceSet) (_r0 *Span, _err error) {
+	var _out_s C.Span
 	C.meos_errno_reset()
-	C.tsequenceset_set_tstzspan(ss._inner, s._inner)
+	C.tsequenceset_set_tstzspan(ss._inner, &_out_s)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return nil
+	return &Span{_inner: &_out_s}, nil
 }
 
 // TinstantSpans wraps MEOS C function tinstant_spans.
@@ -3453,13 +3471,14 @@ func TinstantValuesP(inst *TInstant, count unsafe.Pointer) (_r0 unsafe.Pointer, 
 }
 
 // TnumberSetSpan wraps MEOS C function tnumber_set_span.
-func TnumberSetSpan(temp *Temporal, s *Span) (_err error) {
+func TnumberSetSpan(temp *Temporal) (_r0 *Span, _err error) {
+	var _out_s C.Span
 	C.meos_errno_reset()
-	C.tnumber_set_span(temp._inner, s._inner)
+	C.tnumber_set_span(temp._inner, &_out_s)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return nil
+	return &Span{_inner: &_out_s}, nil
 }
 
 // TnumberinstValuespans wraps MEOS C function tnumberinst_valuespans.

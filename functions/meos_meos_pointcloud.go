@@ -272,45 +272,49 @@ func PcpointMemSize(pt *Pcpoint) (_r0 int, _err error) {
 }
 
 // PcpointGetX wraps MEOS C function pcpoint_get_x.
-func PcpointGetX(pt *Pcpoint, output unsafe.Pointer) (_r0 bool, _err error) {
+func PcpointGetX(pt *Pcpoint) (_r0 bool, _r1 float64, _err error) {
+	var _out_output C.double
 	C.meos_errno_reset()
-	_cret := C.pcpoint_get_x(pt._inner, (*C.double)(unsafe.Pointer(output)))
+	_cret := C.pcpoint_get_x(pt._inner, &_out_output)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return bool(_cret), nil
+	return bool(_cret), float64(_out_output), nil
 }
 
 // PcpointGetY wraps MEOS C function pcpoint_get_y.
-func PcpointGetY(pt *Pcpoint, output unsafe.Pointer) (_r0 bool, _err error) {
+func PcpointGetY(pt *Pcpoint) (_r0 bool, _r1 float64, _err error) {
+	var _out_output C.double
 	C.meos_errno_reset()
-	_cret := C.pcpoint_get_y(pt._inner, (*C.double)(unsafe.Pointer(output)))
+	_cret := C.pcpoint_get_y(pt._inner, &_out_output)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return bool(_cret), nil
+	return bool(_cret), float64(_out_output), nil
 }
 
 // PcpointGetZ wraps MEOS C function pcpoint_get_z.
-func PcpointGetZ(pt *Pcpoint, output unsafe.Pointer) (_r0 bool, _err error) {
+func PcpointGetZ(pt *Pcpoint) (_r0 bool, _r1 float64, _err error) {
+	var _out_output C.double
 	C.meos_errno_reset()
-	_cret := C.pcpoint_get_z(pt._inner, (*C.double)(unsafe.Pointer(output)))
+	_cret := C.pcpoint_get_z(pt._inner, &_out_output)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return bool(_cret), nil
+	return bool(_cret), float64(_out_output), nil
 }
 
 // PcpointGetDim wraps MEOS C function pcpoint_get_dim.
-func PcpointGetDim(pt *Pcpoint, name string, output unsafe.Pointer) (_r0 bool, _err error) {
+func PcpointGetDim(pt *Pcpoint, name string) (_r0 bool, _r1 float64, _err error) {
 	_c_name := C.CString(name)
 	defer C.free(unsafe.Pointer(_c_name))
+	var _out_output C.double
 	C.meos_errno_reset()
-	_cret := C.pcpoint_get_dim(pt._inner, _c_name, (*C.double)(unsafe.Pointer(output)))
+	_cret := C.pcpoint_get_dim(pt._inner, _c_name, &_out_output)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return bool(_cret), nil
+	return bool(_cret), float64(_out_output), nil
 }
 
 // PcpointToTpcbox wraps MEOS C function pcpoint_to_tpcbox.

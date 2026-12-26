@@ -192,13 +192,13 @@ func (x *Geometry) Intersection2dColl(gs2 *Geo) (*Geo, error) {
 }
 
 // MinimumBoundingRadius is MEOS geom_minimum_bounding_radius.
-func (x *Geometry) MinimumBoundingRadius(radius unsafe.Pointer) (*Geo, error) {
+func (x *Geometry) MinimumBoundingRadius() (*Geo, float64, error) {
 	defer runtime.KeepAlive(x)
-	_r0, _err := functions.GeomMinimumBoundingRadius(functions.GeomFromPointer(x.Pointer()), radius)
+	_r0, _r1, _err := functions.GeomMinimumBoundingRadius(functions.GeomFromPointer(x.Pointer()))
 	if _err != nil {
-		return nil, _err
+		return nil, 0, _err
 	}
-	return GeoFromPointer(_r0.Pointer()), nil
+	return GeoFromPointer(_r0.Pointer()), _r1, nil
 }
 
 // OrientedEnvelope is MEOS geom_oriented_envelope.

@@ -1178,33 +1178,36 @@ func TspatialSetSTBOX(temp *Temporal) (_r0 *STBox, _err error) {
 }
 
 // TgeoinstSetSTBOX wraps MEOS C function tgeoinst_set_stbox.
-func TgeoinstSetSTBOX(inst *TInstant, bbox *STBox) (_err error) {
+func TgeoinstSetSTBOX(inst *TInstant) (_r0 *STBox, _err error) {
+	var _out_bbox C.STBox
 	C.meos_errno_reset()
-	C.tgeoinst_set_stbox(inst._inner, bbox._inner)
+	C.tgeoinst_set_stbox(inst._inner, &_out_bbox)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return nil
+	return &STBox{_inner: &_out_bbox}, nil
 }
 
 // TspatialseqSetSTBOX wraps MEOS C function tspatialseq_set_stbox.
-func TspatialseqSetSTBOX(seq *TSequence, bbox *STBox) (_err error) {
+func TspatialseqSetSTBOX(seq *TSequence) (_r0 *STBox, _err error) {
+	var _out_bbox C.STBox
 	C.meos_errno_reset()
-	C.tspatialseq_set_stbox(seq._inner, bbox._inner)
+	C.tspatialseq_set_stbox(seq._inner, &_out_bbox)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return nil
+	return &STBox{_inner: &_out_bbox}, nil
 }
 
 // TspatialseqsetSetSTBOX wraps MEOS C function tspatialseqset_set_stbox.
-func TspatialseqsetSetSTBOX(ss *TSequenceSet, bbox *STBox) (_err error) {
+func TspatialseqsetSetSTBOX(ss *TSequenceSet) (_r0 *STBox, _err error) {
+	var _out_bbox C.STBox
 	C.meos_errno_reset()
-	C.tspatialseqset_set_stbox(ss._inner, bbox._inner)
+	C.tspatialseqset_set_stbox(ss._inner, &_out_bbox)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return nil
+	return &STBox{_inner: &_out_bbox}, nil
 }
 
 // TgeoRestrictElevation wraps MEOS C function tgeo_restrict_elevation.

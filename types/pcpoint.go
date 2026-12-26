@@ -174,43 +174,55 @@ func (x *PCPoint) MemSize() (int, error) {
 }
 
 // GetX is MEOS pcpoint_get_x.
-func (x *PCPoint) GetX(output unsafe.Pointer) (bool, error) {
+func (x *PCPoint) GetX() (float64, bool, error) {
 	defer runtime.KeepAlive(x)
-	_r0, _err := functions.PcpointGetX(functions.PcpointFromPointer(x.Pointer()), output)
+	_found, _value, _err := functions.PcpointGetX(functions.PcpointFromPointer(x.Pointer()))
 	if _err != nil {
-		return false, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if !_found {
+		return 0, false, nil
+	}
+	return _value, true, nil
 }
 
 // GetY is MEOS pcpoint_get_y.
-func (x *PCPoint) GetY(output unsafe.Pointer) (bool, error) {
+func (x *PCPoint) GetY() (float64, bool, error) {
 	defer runtime.KeepAlive(x)
-	_r0, _err := functions.PcpointGetY(functions.PcpointFromPointer(x.Pointer()), output)
+	_found, _value, _err := functions.PcpointGetY(functions.PcpointFromPointer(x.Pointer()))
 	if _err != nil {
-		return false, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if !_found {
+		return 0, false, nil
+	}
+	return _value, true, nil
 }
 
 // GetZ is MEOS pcpoint_get_z.
-func (x *PCPoint) GetZ(output unsafe.Pointer) (bool, error) {
+func (x *PCPoint) GetZ() (float64, bool, error) {
 	defer runtime.KeepAlive(x)
-	_r0, _err := functions.PcpointGetZ(functions.PcpointFromPointer(x.Pointer()), output)
+	_found, _value, _err := functions.PcpointGetZ(functions.PcpointFromPointer(x.Pointer()))
 	if _err != nil {
-		return false, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if !_found {
+		return 0, false, nil
+	}
+	return _value, true, nil
 }
 
 // GetDim is MEOS pcpoint_get_dim.
-func (x *PCPoint) GetDim(name string, output unsafe.Pointer) (bool, error) {
+func (x *PCPoint) GetDim(name string) (float64, bool, error) {
 	defer runtime.KeepAlive(x)
-	_r0, _err := functions.PcpointGetDim(functions.PcpointFromPointer(x.Pointer()), name, output)
+	_found, _value, _err := functions.PcpointGetDim(functions.PcpointFromPointer(x.Pointer()), name)
 	if _err != nil {
-		return false, _err
+		return 0, false, _err
 	}
-	return _r0, nil
+	if !_found {
+		return 0, false, nil
+	}
+	return _value, true, nil
 }
 
 // ToTpcbox is MEOS pcpoint_to_tpcbox.

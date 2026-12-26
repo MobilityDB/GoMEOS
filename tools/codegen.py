@@ -656,39 +656,20 @@ def _union_alias_block(idl: dict) -> str:
 
 # Parameter classification ---------------------------------------------
 
-# Param-name heuristics for the MEOS C convention: these names, paired with
-# the right pointer level, signal an out-parameter or a length-of-array
-# companion to the preceding pointer-of-pointers input.
-_OUT_NAMES = {"result", "value"}
-_LENGTH_NAMES = {"count", "size", "ngeoms", "wkb_size"}
-_SIZE_OUT_NAMES = {"size_out", "size", "len"}
+def _classify_param(p: dict, outs: set[str]) -> str:
+    """Return ``OUTPUT_SCALAR`` for a parameter MEOS writes and ``INPUT`` otherwise.
 
-
-def _classify_param(p: dict, params: list[dict], i: int) -> str:
-    """Return one of ``INPUT`` / ``OUTPUT_SCALAR`` / ``OUTPUT_COUNT`` /
-    ``OUTPUT_SIZE`` / ``ARRAY_INPUT`` / ``ARRAY_LENGTH``.
-
-    The classification follows the MEOS C convention: parameters named
-    ``count`` / ``size`` paired with a preceding double-pointer or array
-    pointer are array lengths; pointer parameters named ``result`` /
-    ``value`` are out-parameters; ``int *count`` / ``size_t *size_out`` at
-    the tail are count outputs."""
-    name = p["name"]
-    ctype = p["cType"]
-    base, stars = _strip_qualifiers(ctype)
-
-    # ``T *result`` / ``T *value`` with a concrete scalar/wrapper base -> a
-    # hidden out-parameter the wrapper allocates and returns (JMEOS hides
-    # ``result`` the same way).  A ``void *`` is never a typed output we can
-    # allocate -- it is an opaque INPUT (e.g. meos_array_add's ``void *value``).
-    if stars >= 1 and name in _OUT_NAMES and base != "void":
+    A parameter is an out-parameter when the catalog's ``shape.outParams`` lists it,
+    as MEOS.NET's and JMEOS's generators read it: MEOS writes through it and the
+    wrapper allocates it and answers it as an extra result.  Its name says nothing:
+    ``geom_minimum_bounding_radius`` writes ``radius`` and ``index_result_id`` reads
+    ``result``.  A ``void *`` is never a typed output that can be allocated, and
+    every other parameter -- array pointers ``T **`` and their ``count`` companions
+    included -- is a flat opaque INPUT, passed through as a handle for a higher
+    layer to convert."""
+    base, stars = _strip_qualifiers(p["cType"])
+    if stars >= 1 and p["name"] in outs and base != "void":
         return "OUTPUT_SCALAR"
-
-    # Everything else -- including array pointers ``T **`` and their ``count``
-    # companions -- is a flat opaque INPUT.  Mirroring JMEOS, the generated FFI
-    # does NOT unpack arrays into Go slices or return the count as an extra
-    # value; the caller passes the array/count pointers through as opaque
-    # handles (a higher layer does the collection conversion).
     return "INPUT"
 
 
@@ -1039,10 +1020,6 @@ def emit_function(entry: dict) -> EmittedFunc:
     return_c = entry["returnType"]["c"]
     params = entry["params"]
 
-    # Metadata can mark scalar parameters as outputs even when their name is
-    # not the canonical ``result`` / ``value``.  Carry the set down to
-    # ``_classify_param`` via a closure-friendly local override.
-    named_outputs = set(shape.get("namedOutputs", []))
     nullable = set(shape.get("nullable", []))
 
     # ``shape.arrayInputGroup`` describes N parallel input arrays that share
@@ -1072,12 +1049,24 @@ def emit_function(entry: dict) -> EmittedFunc:
             if p["name"] in (shape.get("outParams") or [])
             and p["cType"].replace(" ", "") == "size_t*"}
 
+    # The out-parameters answered as extra results: those the shape lists in
+    # ``outParams``, save the length of an array the call answers or fills and the
+    # ``size_t *`` size of a byte buffer it answers, each of which sizes the array
+    # or buffer it goes with (objectgen.py reads a buffer's as #method_for does),
+    # and the arrays the shape lists in ``outputArrays``, which pass through as
+    # handles.
+    lengths = {(a.get("lengthFrom") or {}).get("name")
+               for a in [shape.get("arrayReturn") or {}] + list(shape.get("outputArrays") or [])
+               if (a.get("lengthFrom") or {}).get("kind") == "param"}
+    if return_c.replace(" ", "").replace("const", "") == "uint8_t*":
+        lengths |= {p["name"] for p in params if p["cType"].replace(" ", "") == "size_t*"}
+    scalar_outs = (set(shape.get("outParams") or []) - lengths
+                   - {a["param"] for a in shape.get("outputArrays") or []})
+
     def classify_one(p, i):
         if p["name"] in string_size_outs:
             return "STRING_SIZE"
-        if p["name"] in named_outputs:
-            return "OUTPUT_SCALAR"
-        return _classify_param(p, params, i)
+        return _classify_param(p, scalar_outs)
     classes = [classify_one(p, i) for i, p in enumerate(params)]
 
     # Identify a paired array return.  Three shapes, in priority order:

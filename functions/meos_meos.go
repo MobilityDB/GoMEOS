@@ -593,18 +593,18 @@ func IndexResultCreate() (_r0 *MeosArray, _err error) {
 }
 
 // IndexResultID wraps MEOS C function index_result_id.
-func IndexResultID(n int, id unsafe.Pointer) (_r0 bool, _r1 *MeosArray, _err error) {
-	var _out_result C.MeosArray
+func IndexResultID(result *MeosArray, n int) (_r0 bool, _r1 int64, _err error) {
 	var _n_n int32
 	if _n_n, _err = Int32Of(n, "IndexResultID(n)"); _err != nil {
 		return
 	}
+	var _out_id C.int64_t
 	C.meos_errno_reset()
-	_cret := C.index_result_id(&_out_result, C.int(_n_n), (*C.int64_t)(unsafe.Pointer(id)))
+	_cret := C.index_result_id(result._inner, C.int(_n_n), &_out_id)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return bool(_cret), &MeosArray{_inner: &_out_result}, nil
+	return bool(_cret), int64(_out_id), nil
 }
 
 // RtreeCreateIntspan wraps MEOS C function rtree_create_intspan.
@@ -824,13 +824,15 @@ func RtreeNnCursorOpen(rtree *RTree, query unsafe.Pointer) (_r0 unsafe.Pointer, 
 }
 
 // RtreeNnCursorNext wraps MEOS C function rtree_nn_cursor_next.
-func RtreeNnCursorNext(cursor unsafe.Pointer, id_out unsafe.Pointer, dist_out unsafe.Pointer) (_r0 bool, _err error) {
+func RtreeNnCursorNext(cursor unsafe.Pointer) (_r0 bool, _r1 int64, _r2 float64, _err error) {
+	var _out_id_out C.int64_t
+	var _out_dist_out C.double
 	C.meos_errno_reset()
-	_cret := C.rtree_nn_cursor_next((*C.struct_RTreeNNCursor)(unsafe.Pointer(cursor)), (*C.int64_t)(unsafe.Pointer(id_out)), (*C.double)(unsafe.Pointer(dist_out)))
+	_cret := C.rtree_nn_cursor_next((*C.struct_RTreeNNCursor)(unsafe.Pointer(cursor)), &_out_id_out, &_out_dist_out)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return bool(_cret), nil
+	return bool(_cret), int64(_out_id_out), float64(_out_dist_out), nil
 }
 
 // RtreeNnCursorClose wraps MEOS C function rtree_nn_cursor_close.
@@ -1082,13 +1084,15 @@ func SptreeNnCursorOpen(sptree unsafe.Pointer, query unsafe.Pointer) (_r0 unsafe
 }
 
 // SptreeNnCursorNext wraps MEOS C function sptree_nn_cursor_next.
-func SptreeNnCursorNext(cursor unsafe.Pointer, id_out unsafe.Pointer, dist_out unsafe.Pointer) (_r0 bool, _err error) {
+func SptreeNnCursorNext(cursor unsafe.Pointer) (_r0 bool, _r1 int64, _r2 float64, _err error) {
+	var _out_id_out C.int64_t
+	var _out_dist_out C.double
 	C.meos_errno_reset()
-	_cret := C.sptree_nn_cursor_next((*C.struct_SPNNCursor)(unsafe.Pointer(cursor)), (*C.int64_t)(unsafe.Pointer(id_out)), (*C.double)(unsafe.Pointer(dist_out)))
+	_cret := C.sptree_nn_cursor_next((*C.struct_SPNNCursor)(unsafe.Pointer(cursor)), &_out_id_out, &_out_dist_out)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return bool(_cret), nil
+	return bool(_cret), int64(_out_id_out), float64(_out_dist_out), nil
 }
 
 // SptreeNnCursorClose wraps MEOS C function sptree_nn_cursor_close.
@@ -2182,13 +2186,16 @@ func IntervalFromParts(months int32, days int32, us int64) (_r0 *Interval, _err 
 }
 
 // IntervalToParts wraps MEOS C function interval_to_parts.
-func IntervalToParts(interv *Interval, months unsafe.Pointer, days unsafe.Pointer, us unsafe.Pointer) (_r0 bool, _err error) {
+func IntervalToParts(interv *Interval) (_r0 bool, _r1 int32, _r2 int32, _r3 int64, _err error) {
+	var _out_months C.int32_t
+	var _out_days C.int32_t
+	var _out_us C.int64_t
 	C.meos_errno_reset()
-	_cret := C.interval_to_parts(interv._inner, (*C.int32_t)(unsafe.Pointer(months)), (*C.int32_t)(unsafe.Pointer(days)), (*C.int64_t)(unsafe.Pointer(us)))
+	_cret := C.interval_to_parts(interv._inner, &_out_months, &_out_days, &_out_us)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return bool(_cret), nil
+	return bool(_cret), int32(_out_months), int32(_out_days), int64(_out_us), nil
 }
 
 // SetToSpan wraps MEOS C function set_to_span.

@@ -670,10 +670,11 @@ class Generator:
             name = pascal(f.get("sqlfn") or cls[:1].lower() + cls[1:] + name)
 
         # THE OUT-PARAMETER FOLD, and the shape is the repository's own: MEOS answers
-        # a bool saying whether a value is there and writes the value out, so the
-        # wrapper returns (found, value, error) and the method answers (value, ok,
-        # error) -- absence is an optional result, never an error.
-        folded = (len(sig.returns) == 2 and sig.returns[0] == "bool"
+        # a bool saying whether the values are there and writes them out, so the
+        # wrapper returns (found, values..., error) and the method answers (values...,
+        # ok, error) -- absence is an optional result, never an error.  A cursor's
+        # next entry is one: rtree_nn_cursor_next writes an id and a distance.
+        folded = (len(sig.returns) >= 2 and sig.returns[0] == "bool"
                   and c_type(f["returnType"]).replace("const ", "").strip() == "bool")
 
         rets, body = [], list(prelude)
@@ -731,16 +732,22 @@ class Generator:
             body.append("\tif _err != nil {\n\t\treturn nil, _err\n\t}")
             body.append("\treturn functions.TakeBytes(_r0, _size), nil")
         elif folded:
-            mapped = self.map_return(sig.returns[1], "_value")
-            if mapped is None:
-                self.deferred[cls].append(f"{oo}: result {sig.returns[1]}")
-                return None
-            gotype, expr = mapped
-            rets = [gotype, "bool"]
-            body.append(f"\t_found, _value, _err := {call}")
-            body.append(f"\tif _err != nil {{\n\t\treturn {zero(gotype)}, false, _err\n\t}}")
-            body.append(f"\tif !_found {{\n\t\treturn {zero(gotype)}, false, nil\n\t}}")
-            body.append(f"\treturn {expr}, true, nil")
+            values = ["_value"] if len(sig.returns) == 2 else [
+                f"_value{i}" for i in range(1, len(sig.returns))]
+            exprs = []
+            for rt, v in zip(sig.returns[1:], values):
+                mapped = self.map_return(rt, v)
+                if mapped is None:
+                    self.deferred[cls].append(f"{oo}: result {rt}")
+                    return None
+                rets.append(mapped[0])
+                exprs.append(mapped[1])
+            zeros = ", ".join(zero(t) for t in rets)
+            rets.append("bool")
+            body.append(f"\t_found, {', '.join(values)}, _err := {call}")
+            body.append(f"\tif _err != nil {{\n\t\treturn {zeros}, false, _err\n\t}}")
+            body.append(f"\tif !_found {{\n\t\treturn {zeros}, false, nil\n\t}}")
+            body.append(f"\treturn {', '.join(exprs)}, true, nil")
         else:
             names = [f"_r{i}" for i in range(len(sig.returns))]
             outs = []
