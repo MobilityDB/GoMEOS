@@ -1450,6 +1450,169 @@ func (x *TRGeometry) EverTouches(gs *Geo) (int, bool, error) {
 	return x.op_etouches_trgeometry_geo(gs)
 }
 
+// op_nad_trgeometry_geo is MEOS nad_trgeometry_geo.
+func (x *TRGeometry) op_nad_trgeometry_geo(gs *Geo) (float64, bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
+	_r0, _err := functions.NadTrgeometryGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
+	if _err != nil {
+		return 0, false, _err
+	}
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
+}
+
+// op_nad_trgeometry_stbox is MEOS nad_trgeometry_stbox.
+func (x *TRGeometry) op_nad_trgeometry_stbox(bbox *STBox) (float64, bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.NadTrgeometrySTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
+	if _err != nil {
+		return 0, false, _err
+	}
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
+}
+
+// op_nad_trgeometry_tpoint is MEOS nad_trgeometry_tpoint.
+func (x *TRGeometry) op_nad_trgeometry_tpoint(temp2 *TGeomPoint) (float64, bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
+	_r0, _err := functions.NadTrgeometryTpoint(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
+	if _err != nil {
+		return 0, false, _err
+	}
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
+}
+
+// op_nad_trgeometry_trgeometry is MEOS nad_trgeometry_trgeometry.
+func (x *TRGeometry) op_nad_trgeometry_trgeometry(temp2 *TRGeometry) (float64, bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
+	_r0, _err := functions.NadTrgeometryTrgeometry(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
+	if _err != nil {
+		return 0, false, _err
+	}
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
+}
+
+// Nad is the operator nad of TRGeometry: it calls the MEOS function whose second operand has the type of other.
+func (x *TRGeometry) Nad(other any) (float64, bool, error) {
+	switch v := other.(type) {
+	case *Geo:
+		return x.op_nad_trgeometry_geo(v)
+	case *STBox:
+		return x.op_nad_trgeometry_stbox(v)
+	case *TGeomPoint:
+		return x.op_nad_trgeometry_tpoint(v)
+	case *TRGeometry:
+		return x.op_nad_trgeometry_trgeometry(v)
+	}
+	return 0, false, fmt.Errorf("Nad of TRGeometry takes no %T", other)
+}
+
+// op_nai_trgeometry_geo is MEOS nai_trgeometry_geo.
+func (x *TRGeometry) op_nai_trgeometry_geo(gs *Geo) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
+	_r0, _err := functions.NaiTrgeometryGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// op_nai_trgeometry_tpoint is MEOS nai_trgeometry_tpoint.
+func (x *TRGeometry) op_nai_trgeometry_tpoint(temp2 *TGeomPoint) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
+	_r0, _err := functions.NaiTrgeometryTpoint(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// op_nai_trgeometry_trgeometry is MEOS nai_trgeometry_trgeometry.
+func (x *TRGeometry) op_nai_trgeometry_trgeometry(temp2 *TRGeometry) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
+	_r0, _err := functions.NaiTrgeometryTrgeometry(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// Nai is the operator nai of TRGeometry: it calls the MEOS function whose second operand has the type of other.
+func (x *TRGeometry) Nai(other any) (*Temporal, error) {
+	switch v := other.(type) {
+	case *Geo:
+		return x.op_nai_trgeometry_geo(v)
+	case *TGeomPoint:
+		return x.op_nai_trgeometry_tpoint(v)
+	case *TRGeometry:
+		return x.op_nai_trgeometry_trgeometry(v)
+	}
+	return nil, fmt.Errorf("Nai of TRGeometry takes no %T", other)
+}
+
+// op_shortestline_trgeometry_geo is MEOS shortestline_trgeometry_geo.
+func (x *TRGeometry) op_shortestline_trgeometry_geo(gs *Geo) (*Geo, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
+	_r0, _err := functions.ShortestlineTrgeometryGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return GeoFromPointer(_r0.Pointer()), nil
+}
+
+// op_shortestline_trgeometry_tpoint is MEOS shortestline_trgeometry_tpoint.
+func (x *TRGeometry) op_shortestline_trgeometry_tpoint(temp2 *TGeomPoint) (*Geo, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
+	_r0, _err := functions.ShortestlineTrgeometryTpoint(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return GeoFromPointer(_r0.Pointer()), nil
+}
+
+// op_shortestline_trgeometry_trgeometry is MEOS shortestline_trgeometry_trgeometry.
+func (x *TRGeometry) op_shortestline_trgeometry_trgeometry(temp2 *TRGeometry) (*Geo, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
+	_r0, _err := functions.ShortestlineTrgeometryTrgeometry(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return GeoFromPointer(_r0.Pointer()), nil
+}
+
+// ShortestLine is the operator shortestLine of TRGeometry: it calls the MEOS function whose second operand has the type of other.
+func (x *TRGeometry) ShortestLine(other any) (*Geo, error) {
+	switch v := other.(type) {
+	case *Geo:
+		return x.op_shortestline_trgeometry_geo(v)
+	case *TGeomPoint:
+		return x.op_shortestline_trgeometry_tpoint(v)
+	case *TRGeometry:
+		return x.op_shortestline_trgeometry_trgeometry(v)
+	}
+	return nil, fmt.Errorf("ShortestLine of TRGeometry takes no %T", other)
+}
+
 // op_tdisjoint_trgeometry_geo is MEOS tdisjoint_trgeometry_geo.
 func (x *TRGeometry) op_tdisjoint_trgeometry_geo(gs *Geo) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
@@ -1481,6 +1644,52 @@ func (x *TRGeometry) TDisjoint(other any) (*Temporal, error) {
 		return x.op_tdisjoint_trgeometry_trgeometry(v)
 	}
 	return nil, fmt.Errorf("TDisjoint of TRGeometry takes no %T", other)
+}
+
+// op_tdistance_trgeometry_geo is MEOS tdistance_trgeometry_geo.
+func (x *TRGeometry) op_tdistance_trgeometry_geo(gs *Geo) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
+	_r0, _err := functions.TdistanceTrgeometryGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// op_tdistance_trgeometry_tpoint is MEOS tdistance_trgeometry_tpoint.
+func (x *TRGeometry) op_tdistance_trgeometry_tpoint(temp2 *TGeomPoint) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
+	_r0, _err := functions.TdistanceTrgeometryTpoint(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// op_tdistance_trgeometry_trgeometry is MEOS tdistance_trgeometry_trgeometry.
+func (x *TRGeometry) op_tdistance_trgeometry_trgeometry(temp2 *TRGeometry) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
+	_r0, _err := functions.TdistanceTrgeometryTrgeometry(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// TDistance is the operator tDistance of TRGeometry: it calls the MEOS function whose second operand has the type of other.
+func (x *TRGeometry) TDistance(other any) (*Temporal, error) {
+	switch v := other.(type) {
+	case *Geo:
+		return x.op_tdistance_trgeometry_geo(v)
+	case *TGeomPoint:
+		return x.op_tdistance_trgeometry_tpoint(v)
+	case *TRGeometry:
+		return x.op_tdistance_trgeometry_trgeometry(v)
+	}
+	return nil, fmt.Errorf("TDistance of TRGeometry takes no %T", other)
 }
 
 // op_tdwithin_trgeometry_geo is MEOS tdwithin_trgeometry_geo.

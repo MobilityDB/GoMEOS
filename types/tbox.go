@@ -940,6 +940,78 @@ func (x *TBox) AOverlaps(temp *Temporal) (int, bool, error) {
 	return x.op_always_overlaps_tbox_tnumber(temp)
 }
 
+// op_adjacent_tbox_tbox is MEOS adjacent_tbox_tbox.
+func (x *TBox) op_adjacent_tbox_tbox(box2 *TBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box2)
+	_r0, _err := functions.AdjacentTBOXTBOX(functions.TBoxFromPointer(x.Pointer()), functions.TBoxFromPointer(box2.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_adjacent_tbox_numspan is MEOS adjacent_tbox_numspan.
+func (x *TBox) op_adjacent_tbox_numspan(s *Span) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
+	_r0, _err := functions.AdjacentTBOXNumspan(functions.TBoxFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_adjacent_tbox_tstzspan is MEOS adjacent_tbox_tstzspan.
+func (x *TBox) op_adjacent_tbox_tstzspan(s *TsTzSpan) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
+	_r0, _err := functions.AdjacentTBOXTstzspan(functions.TBoxFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_adjacent_tbox_tstzspanset is MEOS adjacent_tbox_tstzspanset.
+func (x *TBox) op_adjacent_tbox_tstzspanset(ss *SpanSet) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(ss)
+	_r0, _err := functions.AdjacentTBOXTstzspanset(functions.TBoxFromPointer(x.Pointer()), functions.SpanSetFromPointer(ss.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_adjacent_tbox_tnumber is MEOS adjacent_tbox_tnumber.
+func (x *TBox) op_adjacent_tbox_tnumber(temp *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.AdjacentTBOXTnumber(functions.TBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// Adjacent is the operator adjacent of TBox: it calls the MEOS function whose second operand has the type of other.
+func (x *TBox) Adjacent(other any) (bool, error) {
+	switch v := other.(type) {
+	case *Span:
+		return x.op_adjacent_tbox_numspan(v)
+	case *SpanSet:
+		return x.op_adjacent_tbox_tstzspanset(v)
+	case *TBox:
+		return x.op_adjacent_tbox_tbox(v)
+	case *Temporal:
+		return x.op_adjacent_tbox_tnumber(v)
+	case *TsTzSpan:
+		return x.op_adjacent_tbox_tstzspan(v)
+	}
+	return false, fmt.Errorf("Adjacent of TBox takes no %T", other)
+}
+
 // op_after_tbox_tbox is MEOS after_tbox_tbox.
 func (x *TBox) op_after_tbox_tbox(box2 *TBox) (bool, error) {
 	defer runtime.KeepAlive(x)
@@ -1061,6 +1133,150 @@ func (x *TBox) Before(other any) (bool, error) {
 		return x.op_before_tbox_tnumber(v)
 	}
 	return false, fmt.Errorf("Before of TBox takes no %T", other)
+}
+
+// op_contained_tbox_tbox is MEOS contained_tbox_tbox.
+func (x *TBox) op_contained_tbox_tbox(box2 *TBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box2)
+	_r0, _err := functions.ContainedTBOXTBOX(functions.TBoxFromPointer(x.Pointer()), functions.TBoxFromPointer(box2.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_contained_tbox_numspan is MEOS contained_tbox_numspan.
+func (x *TBox) op_contained_tbox_numspan(s *Span) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
+	_r0, _err := functions.ContainedTBOXNumspan(functions.TBoxFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_contained_tbox_tstzspan is MEOS contained_tbox_tstzspan.
+func (x *TBox) op_contained_tbox_tstzspan(s *TsTzSpan) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
+	_r0, _err := functions.ContainedTBOXTstzspan(functions.TBoxFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_contained_tbox_tstzspanset is MEOS contained_tbox_tstzspanset.
+func (x *TBox) op_contained_tbox_tstzspanset(ss *SpanSet) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(ss)
+	_r0, _err := functions.ContainedTBOXTstzspanset(functions.TBoxFromPointer(x.Pointer()), functions.SpanSetFromPointer(ss.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_contained_tbox_tnumber is MEOS contained_tbox_tnumber.
+func (x *TBox) op_contained_tbox_tnumber(temp *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.ContainedTBOXTnumber(functions.TBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// Contained is the operator contained of TBox: it calls the MEOS function whose second operand has the type of other.
+func (x *TBox) Contained(other any) (bool, error) {
+	switch v := other.(type) {
+	case *Span:
+		return x.op_contained_tbox_numspan(v)
+	case *SpanSet:
+		return x.op_contained_tbox_tstzspanset(v)
+	case *TBox:
+		return x.op_contained_tbox_tbox(v)
+	case *Temporal:
+		return x.op_contained_tbox_tnumber(v)
+	case *TsTzSpan:
+		return x.op_contained_tbox_tstzspan(v)
+	}
+	return false, fmt.Errorf("Contained of TBox takes no %T", other)
+}
+
+// op_contains_tbox_tbox is MEOS contains_tbox_tbox.
+func (x *TBox) op_contains_tbox_tbox(box2 *TBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box2)
+	_r0, _err := functions.ContainsTBOXTBOX(functions.TBoxFromPointer(x.Pointer()), functions.TBoxFromPointer(box2.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_contains_tbox_numspan is MEOS contains_tbox_numspan.
+func (x *TBox) op_contains_tbox_numspan(s *Span) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
+	_r0, _err := functions.ContainsTBOXNumspan(functions.TBoxFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_contains_tbox_tstzspan is MEOS contains_tbox_tstzspan.
+func (x *TBox) op_contains_tbox_tstzspan(s *TsTzSpan) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
+	_r0, _err := functions.ContainsTBOXTstzspan(functions.TBoxFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_contains_tbox_tstzspanset is MEOS contains_tbox_tstzspanset.
+func (x *TBox) op_contains_tbox_tstzspanset(ss *SpanSet) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(ss)
+	_r0, _err := functions.ContainsTBOXTstzspanset(functions.TBoxFromPointer(x.Pointer()), functions.SpanSetFromPointer(ss.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_contains_tbox_tnumber is MEOS contains_tbox_tnumber.
+func (x *TBox) op_contains_tbox_tnumber(temp *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.ContainsTBOXTnumber(functions.TBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// Contains is the operator contains of TBox: it calls the MEOS function whose second operand has the type of other.
+func (x *TBox) Contains(other any) (bool, error) {
+	switch v := other.(type) {
+	case *Span:
+		return x.op_contains_tbox_numspan(v)
+	case *SpanSet:
+		return x.op_contains_tbox_tstzspanset(v)
+	case *TBox:
+		return x.op_contains_tbox_tbox(v)
+	case *Temporal:
+		return x.op_contains_tbox_tnumber(v)
+	case *TsTzSpan:
+		return x.op_contains_tbox_tstzspan(v)
+	}
+	return false, fmt.Errorf("Contains of TBox takes no %T", other)
 }
 
 // op_ever_overlaps_tbox_tnumber is MEOS ever_overlaps_tbox_tnumber.
@@ -1286,6 +1502,78 @@ func (x *TBox) Overbefore(other any) (bool, error) {
 	return false, fmt.Errorf("Overbefore of TBox takes no %T", other)
 }
 
+// op_overlaps_tbox_tbox is MEOS overlaps_tbox_tbox.
+func (x *TBox) op_overlaps_tbox_tbox(box2 *TBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box2)
+	_r0, _err := functions.OverlapsTBOXTBOX(functions.TBoxFromPointer(x.Pointer()), functions.TBoxFromPointer(box2.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_overlaps_tbox_numspan is MEOS overlaps_tbox_numspan.
+func (x *TBox) op_overlaps_tbox_numspan(s *Span) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
+	_r0, _err := functions.OverlapsTBOXNumspan(functions.TBoxFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_overlaps_tbox_tstzspan is MEOS overlaps_tbox_tstzspan.
+func (x *TBox) op_overlaps_tbox_tstzspan(s *TsTzSpan) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
+	_r0, _err := functions.OverlapsTBOXTstzspan(functions.TBoxFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_overlaps_tbox_tstzspanset is MEOS overlaps_tbox_tstzspanset.
+func (x *TBox) op_overlaps_tbox_tstzspanset(ss *SpanSet) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(ss)
+	_r0, _err := functions.OverlapsTBOXTstzspanset(functions.TBoxFromPointer(x.Pointer()), functions.SpanSetFromPointer(ss.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_overlaps_tbox_tnumber is MEOS overlaps_tbox_tnumber.
+func (x *TBox) op_overlaps_tbox_tnumber(temp *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.OverlapsTBOXTnumber(functions.TBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// Overlaps is the operator overlaps of TBox: it calls the MEOS function whose second operand has the type of other.
+func (x *TBox) Overlaps(other any) (bool, error) {
+	switch v := other.(type) {
+	case *Span:
+		return x.op_overlaps_tbox_numspan(v)
+	case *SpanSet:
+		return x.op_overlaps_tbox_tstzspanset(v)
+	case *TBox:
+		return x.op_overlaps_tbox_tbox(v)
+	case *Temporal:
+		return x.op_overlaps_tbox_tnumber(v)
+	case *TsTzSpan:
+		return x.op_overlaps_tbox_tstzspan(v)
+	}
+	return false, fmt.Errorf("Overlaps of TBox takes no %T", other)
+}
+
 // op_overleft_tbox_tbox is MEOS overleft_tbox_tbox.
 func (x *TBox) op_overleft_tbox_tbox(box2 *TBox) (bool, error) {
 	defer runtime.KeepAlive(x)
@@ -1422,6 +1710,78 @@ func (x *TBox) Right(other any) (bool, error) {
 		return x.op_right_tbox_tnumber(v)
 	}
 	return false, fmt.Errorf("Right of TBox takes no %T", other)
+}
+
+// op_same_tbox_tbox is MEOS same_tbox_tbox.
+func (x *TBox) op_same_tbox_tbox(box2 *TBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(box2)
+	_r0, _err := functions.SameTBOXTBOX(functions.TBoxFromPointer(x.Pointer()), functions.TBoxFromPointer(box2.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_same_tbox_numspan is MEOS same_tbox_numspan.
+func (x *TBox) op_same_tbox_numspan(s *Span) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
+	_r0, _err := functions.SameTBOXNumspan(functions.TBoxFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_same_tbox_tstzspan is MEOS same_tbox_tstzspan.
+func (x *TBox) op_same_tbox_tstzspan(s *TsTzSpan) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
+	_r0, _err := functions.SameTBOXTstzspan(functions.TBoxFromPointer(x.Pointer()), functions.SpanFromPointer(s.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_same_tbox_tstzspanset is MEOS same_tbox_tstzspanset.
+func (x *TBox) op_same_tbox_tstzspanset(ss *SpanSet) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(ss)
+	_r0, _err := functions.SameTBOXTstzspanset(functions.TBoxFromPointer(x.Pointer()), functions.SpanSetFromPointer(ss.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_same_tbox_tnumber is MEOS same_tbox_tnumber.
+func (x *TBox) op_same_tbox_tnumber(temp *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.SameTBOXTnumber(functions.TBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// Same is the operator same of TBox: it calls the MEOS function whose second operand has the type of other.
+func (x *TBox) Same(other any) (bool, error) {
+	switch v := other.(type) {
+	case *Span:
+		return x.op_same_tbox_numspan(v)
+	case *SpanSet:
+		return x.op_same_tbox_tstzspanset(v)
+	case *TBox:
+		return x.op_same_tbox_tbox(v)
+	case *Temporal:
+		return x.op_same_tbox_tnumber(v)
+	case *TsTzSpan:
+		return x.op_same_tbox_tstzspan(v)
+	}
+	return false, fmt.Errorf("Same of TBox takes no %T", other)
 }
 
 // op_union_tbox_tbox is MEOS union_tbox_tbox.

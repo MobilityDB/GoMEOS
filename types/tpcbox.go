@@ -513,6 +513,45 @@ func (x *TPCBox) String() string {
 	return s
 }
 
+// op_always_overlaps_tpcbox_tpcpoint is MEOS always_overlaps_tpcbox_tpcpoint.
+func (x *TPCBox) op_always_overlaps_tpcbox_tpcpoint(temp *TPCPoint) (int, bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.AlwaysOverlapsTpcboxTpcpoint(functions.TPCBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, false, _err
+	}
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
+}
+
+// op_always_overlaps_tpcbox_tpcpatch is MEOS always_overlaps_tpcbox_tpcpatch.
+func (x *TPCBox) op_always_overlaps_tpcbox_tpcpatch(temp *TPCPatch) (int, bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.AlwaysOverlapsTpcboxTpcpatch(functions.TPCBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, false, _err
+	}
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
+}
+
+// AOverlaps is the operator aOverlaps of TPCBox: it calls the MEOS function whose second operand has the type of other.
+func (x *TPCBox) AOverlaps(other any) (int, bool, error) {
+	switch v := other.(type) {
+	case *TPCPatch:
+		return x.op_always_overlaps_tpcbox_tpcpatch(v)
+	case *TPCPoint:
+		return x.op_always_overlaps_tpcbox_tpcpoint(v)
+	}
+	return 0, false, fmt.Errorf("AOverlaps of TPCBox takes no %T", other)
+}
+
 // op_above_tpcbox_tpcbox is MEOS above_tpcbox_tpcbox.
 func (x *TPCBox) op_above_tpcbox_tpcbox(box2 *TPCBox) (bool, error) {
 	defer runtime.KeepAlive(x)
@@ -610,6 +649,17 @@ func (x *TPCBox) After(other any) (bool, error) {
 		return x.op_after_tpcbox_tpointcloud(v)
 	}
 	return false, fmt.Errorf("After of TPCBox takes no %T", other)
+}
+
+// AlwaysOverlaps is the operator alwaysOverlaps of TPCBox: it calls the MEOS function whose second operand has the type of other.
+func (x *TPCBox) AlwaysOverlaps(other any) (int, bool, error) {
+	switch v := other.(type) {
+	case *TPCPatch:
+		return x.op_always_overlaps_tpcbox_tpcpatch(v)
+	case *TPCPoint:
+		return x.op_always_overlaps_tpcbox_tpcpoint(v)
+	}
+	return 0, false, fmt.Errorf("AlwaysOverlaps of TPCBox takes no %T", other)
 }
 
 // op_back_tpcbox_tpcbox is MEOS back_tpcbox_tpcbox.
@@ -775,6 +825,56 @@ func (x *TPCBox) Contains(other any) (bool, error) {
 		return x.op_contains_tpcbox_tpointcloud(v)
 	}
 	return false, fmt.Errorf("Contains of TPCBox takes no %T", other)
+}
+
+// op_ever_overlaps_tpcbox_tpcpoint is MEOS ever_overlaps_tpcbox_tpcpoint.
+func (x *TPCBox) op_ever_overlaps_tpcbox_tpcpoint(temp *TPCPoint) (int, bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.EverOverlapsTpcboxTpcpoint(functions.TPCBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, false, _err
+	}
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
+}
+
+// op_ever_overlaps_tpcbox_tpcpatch is MEOS ever_overlaps_tpcbox_tpcpatch.
+func (x *TPCBox) op_ever_overlaps_tpcbox_tpcpatch(temp *TPCPatch) (int, bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.EverOverlapsTpcboxTpcpatch(functions.TPCBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return 0, false, _err
+	}
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
+}
+
+// EOverlaps is the operator eOverlaps of TPCBox: it calls the MEOS function whose second operand has the type of other.
+func (x *TPCBox) EOverlaps(other any) (int, bool, error) {
+	switch v := other.(type) {
+	case *TPCPatch:
+		return x.op_ever_overlaps_tpcbox_tpcpatch(v)
+	case *TPCPoint:
+		return x.op_ever_overlaps_tpcbox_tpcpoint(v)
+	}
+	return 0, false, fmt.Errorf("EOverlaps of TPCBox takes no %T", other)
+}
+
+// EverOverlaps is the operator everOverlaps of TPCBox: it calls the MEOS function whose second operand has the type of other.
+func (x *TPCBox) EverOverlaps(other any) (int, bool, error) {
+	switch v := other.(type) {
+	case *TPCPatch:
+		return x.op_ever_overlaps_tpcbox_tpcpatch(v)
+	case *TPCPoint:
+		return x.op_ever_overlaps_tpcbox_tpcpoint(v)
+	}
+	return 0, false, fmt.Errorf("EverOverlaps of TPCBox takes no %T", other)
 }
 
 // op_front_tpcbox_tpcbox is MEOS front_tpcbox_tpcbox.
