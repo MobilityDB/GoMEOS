@@ -509,21 +509,23 @@ func (x *Temporal) OccurrenceOrigins(reference int64, origins *Set, s *Span) (*S
 }
 
 // Occurrences is MEOS temporal_occurrences.
-func (x *Temporal) Occurrences(reference int64, origins *Set, s *Span, occ_origins unsafe.Pointer) ([]*Temporal, error) {
+func (x *Temporal) Occurrences(reference int64, origins *Set, s *Span) ([]Occurrences, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(origins)
 	defer runtime.KeepAlive(s)
+	var _o_occ_origins unsafe.Pointer
 	var _count int32
-	_r0, _err := functions.TemporalOccurrences(functions.TemporalFromPointer(x.Pointer()), reference, functions.SetFromPointer(origins.Pointer()), functions.SpanFromPointer(s.Pointer()), occ_origins, unsafe.Pointer(&_count))
+	_r0, _err := functions.TemporalOccurrences(functions.TemporalFromPointer(x.Pointer()), reference, functions.SetFromPointer(origins.Pointer()), functions.SpanFromPointer(s.Pointer()), unsafe.Pointer(&_o_occ_origins), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	_elems := functions.TakePointerArray(_r0, _count)
-	_out := make([]*Temporal, len(_elems))
-	for _i, _e := range _elems {
-		_out[_i] = TemporalFromPointer(_e)
+	_a_return := functions.TakePointerArray(_r0, _count)
+	_a_occ_origins := functions.TakeTimestampTzArray(_o_occ_origins, _count)
+	_rows := make([]Occurrences, len(_a_return))
+	for _i := range _rows {
+		_rows[_i] = Occurrences{Origin: _a_occ_origins[_i], Occurrence: TemporalFromPointer(_a_return[_i])}
 	}
-	return _out, nil
+	return _rows, nil
 }
 
 // TemporalOccurrencesRows is MEOS temporal_occurrences_rows.
@@ -1220,14 +1222,23 @@ func (x *Temporal) DynTimeWarpDistance(temp2 *Temporal, spheroid bool) (float64,
 }
 
 // DynTimeWarpPath is MEOS temporal_dyn_time_warp_path.
-func (x *Temporal) DynTimeWarpPath(temp2 *Temporal, spheroid bool, count unsafe.Pointer) (*functions.Match, error) {
+func (x *Temporal) DynTimeWarpPath(temp2 *Temporal, spheroid bool) ([]Warp, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp2)
-	_r0, _err := functions.TemporalDynTimeWarpPath(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()), spheroid, count)
+	var _count int32
+	_r0, _err := functions.TemporalDynTimeWarpPath(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()), spheroid, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_a_return := functions.TakeMatchArray(_r0.Pointer(), _count)
+	_rows := make([]Warp, len(_a_return))
+	for _i := range _rows {
+		_rows[_i] = Warp{I: int(*(*int32)(unsafe.Add(_a_return[_i], 0))), J: int(*(*int32)(unsafe.Add(_a_return[_i], 4)))}
+	}
+	for _, _e := range _a_return {
+		functions.Free(_e)
+	}
+	return _rows, nil
 }
 
 // FrechetDistance is MEOS temporal_frechet_distance.
@@ -1245,14 +1256,23 @@ func (x *Temporal) FrechetDistance(temp2 *Temporal, spheroid bool) (float64, boo
 }
 
 // FrechetDistancePath is MEOS temporal_frechet_distance_path.
-func (x *Temporal) FrechetDistancePath(temp2 *Temporal, spheroid bool, count unsafe.Pointer) (*functions.Match, error) {
+func (x *Temporal) FrechetDistancePath(temp2 *Temporal, spheroid bool) ([]Warp, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp2)
-	_r0, _err := functions.TemporalFrechetDistancePath(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()), spheroid, count)
+	var _count int32
+	_r0, _err := functions.TemporalFrechetDistancePath(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()), spheroid, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_a_return := functions.TakeMatchArray(_r0.Pointer(), _count)
+	_rows := make([]Warp, len(_a_return))
+	for _i := range _rows {
+		_rows[_i] = Warp{I: int(*(*int32)(unsafe.Add(_a_return[_i], 0))), J: int(*(*int32)(unsafe.Add(_a_return[_i], 4)))}
+	}
+	for _, _e := range _a_return {
+		functions.Free(_e)
+	}
+	return _rows, nil
 }
 
 // HausdorffDistance is MEOS temporal_hausdorff_distance.
@@ -1330,23 +1350,6 @@ func (x *Temporal) TimeBins(duration *functions.Interval, torigin int64, border_
 	_out := make([]*Span, len(_elems))
 	for _i, _e := range _elems {
 		_out[_i] = SpanFromPointer(_e)
-	}
-	return _out, nil
-}
-
-// TimeSplit is MEOS temporal_time_split.
-func (x *Temporal) TimeSplit(duration *functions.Interval, torigin int64, border_inc bool, bins unsafe.Pointer) ([]*Temporal, error) {
-	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(duration)
-	var _count int32
-	_r0, _err := functions.TemporalTimeSplit(functions.TemporalFromPointer(x.Pointer()), duration, torigin, border_inc, bins, unsafe.Pointer(&_count))
-	if _err != nil {
-		return nil, _err
-	}
-	_elems := functions.TakePointerArray(_r0, _count)
-	_out := make([]*Temporal, len(_elems))
-	for _i, _e := range _elems {
-		_out[_i] = TemporalFromPointer(_e)
 	}
 	return _out, nil
 }

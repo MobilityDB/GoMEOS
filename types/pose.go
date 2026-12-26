@@ -307,27 +307,33 @@ func (x *Pose) MemSize() (int, error) {
 }
 
 // Quaternion is MEOS pose_quaternion.
-func (x *Pose) Quaternion() ([]float64, error) {
+func (x *Pose) Quaternion() (Quaternion, bool, error) {
 	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.PoseQuaternion(functions.PoseFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
-		return nil, _err
+		return Quaternion{}, false, _err
 	}
-	_elems := functions.TakeDoubleArray(_r0, _count)
-	return _elems, nil
+	_a_return := functions.TakeDoubleArray(_r0, _count)
+	if len(_a_return) <= 3 {
+		return Quaternion{}, false, nil
+	}
+	return Quaternion{W: _a_return[0], X: _a_return[1], Y: _a_return[2], Z: _a_return[3]}, true, nil
 }
 
 // Ypr is MEOS pose_ypr.
-func (x *Pose) Ypr() ([]float64, error) {
+func (x *Pose) Ypr() (Ypr, bool, error) {
 	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.PoseYpr(functions.PoseFromPointer(x.Pointer()), unsafe.Pointer(&_count))
 	if _err != nil {
-		return nil, _err
+		return Ypr{}, false, _err
 	}
-	_elems := functions.TakeDoubleArray(_r0, _count)
-	return _elems, nil
+	_a_return := functions.TakeDoubleArray(_r0, _count)
+	if len(_a_return) <= 2 {
+		return Ypr{}, false, nil
+	}
+	return Ypr{Yaw: _a_return[0], Pitch: _a_return[1], Roll: _a_return[2]}, true, nil
 }
 
 // Yaw is MEOS pose_yaw.

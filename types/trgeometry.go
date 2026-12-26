@@ -252,19 +252,21 @@ func (x *TRGeometry) Values() ([]*Pose, error) {
 }
 
 // Unnest is MEOS trgeometry_unnest.
-func (x *TRGeometry) Unnest(values unsafe.Pointer) ([]*SpanSet, error) {
+func (x *TRGeometry) Unnest() ([]GeomTsTzSpanSet, error) {
 	defer runtime.KeepAlive(x)
+	var _o_values unsafe.Pointer
 	var _count int32
-	_r0, _err := functions.TrgeometryUnnest(functions.TemporalFromPointer(x.Pointer()), values, unsafe.Pointer(&_count))
+	_r0, _err := functions.TrgeometryUnnest(functions.TemporalFromPointer(x.Pointer()), unsafe.Pointer(&_o_values), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	_elems := functions.TakePointerArray(_r0, _count)
-	_out := make([]*SpanSet, len(_elems))
-	for _i, _e := range _elems {
-		_out[_i] = SpanSetFromPointer(_e)
+	_a_return := functions.TakePointerArray(_r0, _count)
+	_a_values := functions.TakePointerArray(_o_values, _count)
+	_rows := make([]GeomTsTzSpanSet, len(_a_return))
+	for _i := range _rows {
+		_rows[_i] = GeomTsTzSpanSet{Value: GeometryFromPointer(_a_values[_i]), Time: TsTzSpanSetFromPointer(_a_return[_i])}
 	}
-	return _out, nil
+	return _rows, nil
 }
 
 // ValueN is MEOS trgeometry_value_n.
@@ -709,6 +711,25 @@ func TRGeometryFromGeometryTpose(gs *Geo, temp *Temporal) (*Temporal, error) {
 		return nil, _err
 	}
 	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// TimeSplit is MEOS temporal_time_split.
+func (x *TRGeometry) TimeSplit(duration *functions.Interval, torigin int64, border_inc bool) ([]TimeTRGeometry, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(duration)
+	var _o_bins unsafe.Pointer
+	var _count int32
+	_r0, _err := functions.TemporalTimeSplit(functions.TemporalFromPointer(x.Pointer()), duration, torigin, border_inc, unsafe.Pointer(&_o_bins), unsafe.Pointer(&_count))
+	if _err != nil {
+		return nil, _err
+	}
+	_a_return := functions.TakePointerArray(_r0, _count)
+	_a_bins := functions.TakeTimestampTzArray(_o_bins, _count)
+	_rows := make([]TimeTRGeometry, len(_a_return))
+	for _i := range _rows {
+		_rows[_i] = TimeTRGeometry{Time: _a_bins[_i], Temp: TRGeometryFromPointer(_a_return[_i])}
+	}
+	return _rows, nil
 }
 
 // TRGeometryFromEWKB is the portable fromEWKB of MEOS temporal_from_wkb.

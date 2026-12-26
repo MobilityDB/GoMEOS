@@ -233,22 +233,6 @@ func (x *TGeo) Values() ([]*Geo, error) {
 	return _out, nil
 }
 
-// Unnest is MEOS tgeo_unnest.
-func (x *TGeo) Unnest(values unsafe.Pointer) ([]*SpanSet, error) {
-	defer runtime.KeepAlive(x)
-	var _count int32
-	_r0, _err := functions.TgeoUnnest(functions.TemporalFromPointer(x.Pointer()), values, unsafe.Pointer(&_count))
-	if _err != nil {
-		return nil, _err
-	}
-	_elems := functions.TakePointerArray(_r0, _count)
-	_out := make([]*SpanSet, len(_elems))
-	for _i, _e := range _elems {
-		_out[_i] = SpanSetFromPointer(_e)
-	}
-	return _out, nil
-}
-
 // Affine is MEOS tgeo_affine.
 func (x *TGeo) Affine(a float64, b float64, c float64, d float64, e float64, f float64, g float64, h float64, i float64, xoff float64, yoff float64, zoff float64) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
@@ -594,41 +578,6 @@ func (x *TGeo) SplitNStboxes(box_count int) ([]*STBox, error) {
 	_out := make([]*STBox, len(_elems))
 	for _i, _e := range _elems {
 		_out[_i] = STBoxFromPointer(_e)
-	}
-	return _out, nil
-}
-
-// SpaceSplit is MEOS tgeo_space_split.
-func (x *TGeo) SpaceSplit(xsize float64, ysize float64, zsize float64, sorigin *Geo, bitmatrix bool, border_inc bool, space_bins unsafe.Pointer) ([]*Temporal, error) {
-	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(sorigin)
-	var _count int32
-	_r0, _err := functions.TgeoSpaceSplit(functions.TemporalFromPointer(x.Pointer()), xsize, ysize, zsize, functions.GeomFromPointer(sorigin.Pointer()), bitmatrix, border_inc, space_bins, unsafe.Pointer(&_count))
-	if _err != nil {
-		return nil, _err
-	}
-	_elems := functions.TakePointerArray(_r0, _count)
-	_out := make([]*Temporal, len(_elems))
-	for _i, _e := range _elems {
-		_out[_i] = TemporalFromPointer(_e)
-	}
-	return _out, nil
-}
-
-// SpaceTimeSplit is MEOS tgeo_space_time_split.
-func (x *TGeo) SpaceTimeSplit(xsize float64, ysize float64, zsize float64, duration *functions.Interval, sorigin *Geo, torigin int64, bitmatrix bool, border_inc bool, space_bins unsafe.Pointer, time_bins unsafe.Pointer) ([]*Temporal, error) {
-	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(duration)
-	defer runtime.KeepAlive(sorigin)
-	var _count int32
-	_r0, _err := functions.TgeoSpaceTimeSplit(functions.TemporalFromPointer(x.Pointer()), xsize, ysize, zsize, duration, functions.GeomFromPointer(sorigin.Pointer()), torigin, bitmatrix, border_inc, space_bins, time_bins, unsafe.Pointer(&_count))
-	if _err != nil {
-		return nil, _err
-	}
-	_elems := functions.TakePointerArray(_r0, _count)
-	_out := make([]*Temporal, len(_elems))
-	for _i, _e := range _elems {
-		_out[_i] = TemporalFromPointer(_e)
 	}
 	return _out, nil
 }

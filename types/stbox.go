@@ -724,7 +724,7 @@ func STBoxGetTimeTile(t int64, duration *functions.Interval, torigin int64) (*ST
 }
 
 // SpaceTiles is MEOS stbox_space_tiles.
-func (x *STBox) SpaceTiles(xsize float64, ysize float64, zsize float64, sorigin *Geo, border_inc bool) ([]*STBox, error) {
+func (x *STBox) SpaceTiles(xsize float64, ysize float64, zsize float64, sorigin *Geo, border_inc bool) ([]IndexSTBox, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(sorigin)
 	var _count int32
@@ -732,16 +732,16 @@ func (x *STBox) SpaceTiles(xsize float64, ysize float64, zsize float64, sorigin 
 	if _err != nil {
 		return nil, _err
 	}
-	_elems := functions.TakeSTBoxArray(_r0.Pointer(), _count)
-	_out := make([]*STBox, len(_elems))
-	for _i, _e := range _elems {
-		_out[_i] = STBoxFromPointer(_e)
+	_a_return := functions.TakeSTBoxArray(_r0.Pointer(), _count)
+	_rows := make([]IndexSTBox, len(_a_return))
+	for _i := range _rows {
+		_rows[_i] = IndexSTBox{Index: _i + 1, Tile: STBoxFromPointer(_a_return[_i])}
 	}
-	return _out, nil
+	return _rows, nil
 }
 
 // SpaceTimeTiles is MEOS stbox_space_time_tiles.
-func (x *STBox) SpaceTimeTiles(xsize float64, ysize float64, zsize float64, duration *functions.Interval, sorigin *Geo, torigin int64, border_inc bool) ([]*STBox, error) {
+func (x *STBox) SpaceTimeTiles(xsize float64, ysize float64, zsize float64, duration *functions.Interval, sorigin *Geo, torigin int64, border_inc bool) ([]IndexSTBox, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(duration)
 	defer runtime.KeepAlive(sorigin)
@@ -750,16 +750,16 @@ func (x *STBox) SpaceTimeTiles(xsize float64, ysize float64, zsize float64, dura
 	if _err != nil {
 		return nil, _err
 	}
-	_elems := functions.TakeSTBoxArray(_r0.Pointer(), _count)
-	_out := make([]*STBox, len(_elems))
-	for _i, _e := range _elems {
-		_out[_i] = STBoxFromPointer(_e)
+	_a_return := functions.TakeSTBoxArray(_r0.Pointer(), _count)
+	_rows := make([]IndexSTBox, len(_a_return))
+	for _i := range _rows {
+		_rows[_i] = IndexSTBox{Index: _i + 1, Tile: STBoxFromPointer(_a_return[_i])}
 	}
-	return _out, nil
+	return _rows, nil
 }
 
 // TimeTiles is MEOS stbox_time_tiles.
-func (x *STBox) TimeTiles(duration *functions.Interval, torigin int64, border_inc bool) ([]*STBox, error) {
+func (x *STBox) TimeTiles(duration *functions.Interval, torigin int64, border_inc bool) ([]IndexSTBox, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(duration)
 	var _count int32
@@ -767,12 +767,12 @@ func (x *STBox) TimeTiles(duration *functions.Interval, torigin int64, border_in
 	if _err != nil {
 		return nil, _err
 	}
-	_elems := functions.TakeSTBoxArray(_r0.Pointer(), _count)
-	_out := make([]*STBox, len(_elems))
-	for _i, _e := range _elems {
-		_out[_i] = STBoxFromPointer(_e)
+	_a_return := functions.TakeSTBoxArray(_r0.Pointer(), _count)
+	_rows := make([]IndexSTBox, len(_a_return))
+	for _i := range _rows {
+		_rows[_i] = IndexSTBox{Index: _i + 1, Tile: STBoxFromPointer(_a_return[_i])}
 	}
-	return _out, nil
+	return _rows, nil
 }
 
 // STBoxFromGeoTimestamptz is MEOS geo_timestamptz_to_stbox.

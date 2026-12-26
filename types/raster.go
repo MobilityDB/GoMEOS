@@ -476,13 +476,22 @@ func (x *Raster) Rescale(scale_x float64, scale_y float64, algorithm string, max
 }
 
 // DumpAsPolygons is MEOS raster_dump_as_polygons.
-func (x *Raster) DumpAsPolygons(band int, exclude_nodata bool, count unsafe.Pointer) (unsafe.Pointer, error) {
+func (x *Raster) DumpAsPolygons(band int, exclude_nodata bool) ([]GeomVal, error) {
 	defer runtime.KeepAlive(x)
-	_r0, _err := functions.RasterDumpAsPolygons(x.Pointer(), band, exclude_nodata, count)
+	var _count int32
+	_r0, _err := functions.RasterDumpAsPolygons(x.Pointer(), band, exclude_nodata, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_a_return := functions.TakeGeomValArray(_r0, _count)
+	_rows := make([]GeomVal, len(_a_return))
+	for _i := range _rows {
+		_rows[_i] = GeomVal{Geom: GeoFromPointer(*(*unsafe.Pointer)(unsafe.Add(_a_return[_i], 0))), Val: *(*float64)(unsafe.Add(_a_return[_i], 8))}
+	}
+	for _, _e := range _a_return {
+		functions.Free(_e)
+	}
+	return _rows, nil
 }
 
 // DumpValues is MEOS raster_dump_values.
@@ -498,13 +507,22 @@ func (x *Raster) DumpValues(band int, exclude_nodata bool, nodata unsafe.Pointer
 }
 
 // PixelAsPoints is MEOS raster_pixel_as_points.
-func (x *Raster) PixelAsPoints(band int, exclude_nodata bool, count unsafe.Pointer) (unsafe.Pointer, error) {
+func (x *Raster) PixelAsPoints(band int, exclude_nodata bool) ([]PixelAsPoints, error) {
 	defer runtime.KeepAlive(x)
-	_r0, _err := functions.RasterPixelAsPoints(x.Pointer(), band, exclude_nodata, count)
+	var _count int32
+	_r0, _err := functions.RasterPixelAsPoints(x.Pointer(), band, exclude_nodata, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_a_return := functions.TakePixelArray(_r0, _count)
+	_rows := make([]PixelAsPoints, len(_a_return))
+	for _i := range _rows {
+		_rows[_i] = PixelAsPoints{Geom: GeoFromPointer(*(*unsafe.Pointer)(unsafe.Add(_a_return[_i], 24))), Val: *(*float64)(unsafe.Add(_a_return[_i], 16)), X: int(*(*int32)(unsafe.Add(_a_return[_i], 0))), Y: int(*(*int32)(unsafe.Add(_a_return[_i], 4)))}
+	}
+	for _, _e := range _a_return {
+		functions.Free(_e)
+	}
+	return _rows, nil
 }
 
 // SummaryStats is MEOS raster_summary_stats.
@@ -518,13 +536,22 @@ func (x *Raster) SummaryStats(band int, exclude_nodata bool) (*BandStats, error)
 }
 
 // ValueCount is MEOS raster_value_count.
-func (x *Raster) ValueCount(band int, exclude_nodata bool, searchvalues unsafe.Pointer, nsearch int, roundto float64, count unsafe.Pointer) (unsafe.Pointer, error) {
+func (x *Raster) ValueCount(band int, exclude_nodata bool, searchvalues unsafe.Pointer, nsearch int, roundto float64) ([]ValueCount, error) {
 	defer runtime.KeepAlive(x)
-	_r0, _err := functions.RasterValueCount(x.Pointer(), band, exclude_nodata, searchvalues, nsearch, roundto, count)
+	var _count int32
+	_r0, _err := functions.RasterValueCount(x.Pointer(), band, exclude_nodata, searchvalues, nsearch, roundto, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
-	return _r0, nil
+	_a_return := functions.TakeValueCountArray(_r0, _count)
+	_rows := make([]ValueCount, len(_a_return))
+	for _i := range _rows {
+		_rows[_i] = ValueCount{Value: *(*float64)(unsafe.Add(_a_return[_i], 0)), Count: *(*uint32)(unsafe.Add(_a_return[_i], 8))}
+	}
+	for _, _e := range _a_return {
+		functions.Free(_e)
+	}
+	return _rows, nil
 }
 
 // SetValues is MEOS raster_set_values.
