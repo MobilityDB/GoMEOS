@@ -94,8 +94,14 @@ func S2CellSetFromText(str string) (*S2CellSet, error) {
 }
 
 // S2CellSetMake is MEOS s2cellset_make.
-func S2CellSetMake(values unsafe.Pointer, count int) (*Set, error) {
-	_r0, _err := functions.S2cellsetMake(values, count)
+func S2CellSetMake(values []uint64) (*Set, error) {
+	_p_values, _free_values := functions.MakeUint64TArray(values)
+	defer _free_values()
+	_n_count, _err := functions.Int32Of(len(values), "len(values) of S2CellSetMake")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.S2cellsetMake(_p_values, int(_n_count))
 	if _err != nil {
 		return nil, _err
 	}

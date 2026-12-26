@@ -64,8 +64,14 @@ func BigIntSetFromText(str string) (*BigIntSet, error) {
 }
 
 // BigIntSetMake is MEOS bigintset_make.
-func BigIntSetMake(values unsafe.Pointer, count int) (*Set, error) {
-	_r0, _err := functions.BigintsetMake(values, count)
+func BigIntSetMake(values []int64) (*Set, error) {
+	_p_values, _free_values := functions.MakeInt64TArray(values)
+	defer _free_values()
+	_n_count, _err := functions.Int32Of(len(values), "len(values) of BigIntSetMake")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.BigintsetMake(_p_values, int(_n_count))
 	if _err != nil {
 		return nil, _err
 	}

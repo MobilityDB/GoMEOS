@@ -904,6 +904,49 @@ def array_takers(idl: dict) -> str:
     return "".join(out)
 
 
+# The helper making the C array of each element type an emitted function takes an
+# array of, keyed and valued as ARRAY_TAKERS is, by which #array_makers fills it.
+ARRAY_MAKERS: dict[str, tuple[str, str, str]] = {}
+
+
+def array_makers(idl: dict) -> str:
+    """The Go source of the helper making the C array of each element type an
+    emitted function takes an array of (``shape.inputArrays``), which fills
+    ARRAY_MAKERS, the counterpart of #array_takers. A scalar element is written at
+    the width of its C type and a structure element is copied into the array."""
+    ARRAY_MAKERS.clear()
+    out = []
+    for entry in sorted(idl.get("functions", []), key=lambda e: e["name"]):
+        if entry["name"] not in SIGNATURES:
+            continue
+        for a in (entry.get("shape") or {}).get("inputArrays") or []:
+            base, stars = _strip_qualifiers((a.get("element") or {}).get("canonical") or "")
+            if stars or base in ARRAY_MAKERS:
+                continue
+            if base in WRAPPER_TYPES:
+                cname = base.replace("struct ", "struct_")
+                named, go_type, kind = WRAPPER_TYPES[base][0].lstrip("*"), "unsafe.Pointer", "struct"
+                fill = f"\t\tout[i] = *(*C.{cname})(e)\n"
+            elif base in TYPE_MAP and TYPE_MAP[base].go_type not in ("", "unsafe.Pointer"):
+                cname, named, go_type, kind = base, _go_name(base), TYPE_MAP[base].go_type, "scalar"
+                fill = f"\t\tout[i] = {(TYPE_MAP[base].c_cast or '{}').replace('{}', 'e')}\n"
+            else:
+                continue
+            maker = f"Make{named}Array"
+            ARRAY_MAKERS[base] = (maker, go_type, kind)
+            out.append(
+                f"\n// {maker} answers the C array of the elements, of C type {base}, a MEOS\n"
+                f"// function takes, and the function freeing it once the call returns, as\n"
+                f"// #MakeTexts answers an array of texts. No element answers a nil array.\n"
+                f"func {maker}(elems []{go_type}) (unsafe.Pointer, func()) {{\n"
+                f"\tif len(elems) == 0 {{\n\t\treturn nil, func() {{}}\n\t}}\n"
+                f"\tp := C.malloc(C.size_t(len(elems)) * C.size_t(C.sizeof_{cname}))\n"
+                f"\tout := unsafe.Slice((*C.{cname})(p), len(elems))\n"
+                f"\tfor i, e := range elems {{\n" + fill + "\t}\n"
+                f"\treturn p, func() {{ C.free(p) }}\n}}\n")
+    return "".join(out)
+
+
 def _emit_array_input_group(entry: dict, group: dict) -> EmittedFunc:
     """Emit a wrapper for functions that take N parallel input arrays sharing
     one count parameter (e.g. ``tpointseq_make_coords``).  Each array param
@@ -1649,6 +1692,17 @@ func MakeTexts(strs []string) ([]unsafe.Pointer, func()) {
 	}
 }
 
+// InStep answers an error when an array holds m elements and the one MEOS reads it
+// in step with, off the one count the call states, holds n: MEOS reads the shorter
+// one past its end. The names are those of the two arrays.
+func InStep(first string, n int, other string, m int) error {
+	if n != m {
+		return fmt.Errorf("%s and %s are read in step, so they hold the same number of elements, not %d and %d",
+			first, other, n, m)
+	}
+	return nil
+}
+
 // takeString copies the string a MEOS writer answered at p into Go memory for the
 // size MEOS states through its size_t * out-parameter, the terminator included, as
 // #TakeBytes copies a buffer for its length. A nil string, for which MEOS wrote no
@@ -1769,7 +1823,8 @@ def generate(idl_path: Path, out_dir: Path) -> dict:
     # generated wrappers; Go's cgo machinery merges directives across files.
     # with the copy helpers of the array returns (#array_takers)
     (out_dir / "cgo.go").write_text(
-        render("go") + _CGO_FILE.replace("@INCLUDES@", include_block).replace("@ERRORS@", meos_errors(idl)) + array_takers(idl))
+        render("go") + _CGO_FILE.replace("@INCLUDES@", include_block).replace("@ERRORS@", meos_errors(idl)) + array_takers(idl)
+        + array_makers(idl))
 
     # The casts of the time types of Go through the wrappers of the MEOS
     # conversions, copied verbatim beside them (as PyMEOS-CFFI copies

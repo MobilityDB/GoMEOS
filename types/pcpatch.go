@@ -137,8 +137,14 @@ func PCPatchMake(points []*PCPoint) (*PCPatch, error) {
 }
 
 // PCPatchMakeCoords is MEOS pcpatch_make_coords.
-func PCPatchMakeCoords(pcid uint32, values unsafe.Pointer, count int) (*PCPatch, error) {
-	_r0, _err := functions.PcpatchMakeCoords(pcid, values, count)
+func PCPatchMakeCoords(pcid uint32, values []float64) (*PCPatch, error) {
+	_p_values, _free_values := functions.MakeDoubleArray(values)
+	defer _free_values()
+	_n_count, _err := functions.Int32Of(len(values), "len(values) of PCPatchMakeCoords")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.PcpatchMakeCoords(pcid, _p_values, int(_n_count))
 	if _err != nil {
 		return nil, _err
 	}

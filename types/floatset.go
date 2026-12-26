@@ -64,8 +64,14 @@ func FloatSetFromText(str string) (*FloatSet, error) {
 }
 
 // FloatSetMake is MEOS floatset_make.
-func FloatSetMake(values unsafe.Pointer, count int) (*Set, error) {
-	_r0, _err := functions.FloatsetMake(values, count)
+func FloatSetMake(values []float64) (*Set, error) {
+	_p_values, _free_values := functions.MakeDoubleArray(values)
+	defer _free_values()
+	_n_count, _err := functions.Int32Of(len(values), "len(values) of FloatSetMake")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.FloatsetMake(_p_values, int(_n_count))
 	if _err != nil {
 		return nil, _err
 	}

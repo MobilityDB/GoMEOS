@@ -64,8 +64,14 @@ func TsTzSetFromText(str string) (*TsTzSet, error) {
 }
 
 // TsTzSetMake is MEOS tstzset_make.
-func TsTzSetMake(values unsafe.Pointer, count int) (*Set, error) {
-	_r0, _err := functions.TstzsetMake(values, count)
+func TsTzSetMake(values []int64) (*Set, error) {
+	_p_values, _free_values := functions.MakeTimestampTzArray(values)
+	defer _free_values()
+	_n_count, _err := functions.Int32Of(len(values), "len(values) of TsTzSetMake")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TstzsetMake(_p_values, int(_n_count))
 	if _err != nil {
 		return nil, _err
 	}

@@ -234,10 +234,25 @@ func (x *RTree) InsertSpan(bbox *Span, id int64) (bool, error) {
 }
 
 // LoadSpan is MEOS rtree_load_span.
-func (x *RTree) LoadSpan(boxes *Span, ids unsafe.Pointer, count int) (bool, error) {
+func (x *RTree) LoadSpan(boxes []*Span, ids []int64) (bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(boxes)
-	_r0, _err := functions.RtreeLoadSpan(functions.RTreeFromPointer(x.Pointer()), functions.SpanFromPointer(boxes.Pointer()), ids, count)
+	if _err := functions.InStep("ids", len(ids), "boxes", len(boxes)); _err != nil {
+		return false, _err
+	}
+	_ptrs_boxes := make([]unsafe.Pointer, len(boxes))
+	for _i, _v := range boxes {
+		_ptrs_boxes[_i] = _v.Pointer()
+	}
+	_p_boxes, _free_boxes := functions.MakeSpanArray(_ptrs_boxes)
+	defer _free_boxes()
+	_p_ids, _free_ids := functions.MakeInt64TArray(ids)
+	defer _free_ids()
+	_n_count, _err := functions.Int32Of(len(ids), "len(ids) of LoadSpan")
+	if _err != nil {
+		return false, _err
+	}
+	_r0, _err := functions.RtreeLoadSpan(functions.RTreeFromPointer(x.Pointer()), functions.SpanFromPointer(_p_boxes), _p_ids, int(_n_count))
 	if _err != nil {
 		return false, _err
 	}
@@ -272,10 +287,25 @@ func (x *RTree) InsertTbox(bbox *TBox, id int64) (bool, error) {
 }
 
 // LoadTbox is MEOS rtree_load_tbox.
-func (x *RTree) LoadTbox(boxes *TBox, ids unsafe.Pointer, count int) (bool, error) {
+func (x *RTree) LoadTbox(boxes []*TBox, ids []int64) (bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(boxes)
-	_r0, _err := functions.RtreeLoadTBOX(functions.RTreeFromPointer(x.Pointer()), functions.TBoxFromPointer(boxes.Pointer()), ids, count)
+	if _err := functions.InStep("ids", len(ids), "boxes", len(boxes)); _err != nil {
+		return false, _err
+	}
+	_ptrs_boxes := make([]unsafe.Pointer, len(boxes))
+	for _i, _v := range boxes {
+		_ptrs_boxes[_i] = _v.Pointer()
+	}
+	_p_boxes, _free_boxes := functions.MakeTBoxArray(_ptrs_boxes)
+	defer _free_boxes()
+	_p_ids, _free_ids := functions.MakeInt64TArray(ids)
+	defer _free_ids()
+	_n_count, _err := functions.Int32Of(len(ids), "len(ids) of LoadTbox")
+	if _err != nil {
+		return false, _err
+	}
+	_r0, _err := functions.RtreeLoadTBOX(functions.RTreeFromPointer(x.Pointer()), functions.TBoxFromPointer(_p_boxes), _p_ids, int(_n_count))
 	if _err != nil {
 		return false, _err
 	}
@@ -310,10 +340,25 @@ func (x *RTree) InsertStbox(bbox *STBox, id int64) (bool, error) {
 }
 
 // LoadStbox is MEOS rtree_load_stbox.
-func (x *RTree) LoadStbox(boxes *STBox, ids unsafe.Pointer, count int) (bool, error) {
+func (x *RTree) LoadStbox(boxes []*STBox, ids []int64) (bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(boxes)
-	_r0, _err := functions.RtreeLoadSTBOX(functions.RTreeFromPointer(x.Pointer()), functions.STBoxFromPointer(boxes.Pointer()), ids, count)
+	if _err := functions.InStep("ids", len(ids), "boxes", len(boxes)); _err != nil {
+		return false, _err
+	}
+	_ptrs_boxes := make([]unsafe.Pointer, len(boxes))
+	for _i, _v := range boxes {
+		_ptrs_boxes[_i] = _v.Pointer()
+	}
+	_p_boxes, _free_boxes := functions.MakeSTBoxArray(_ptrs_boxes)
+	defer _free_boxes()
+	_p_ids, _free_ids := functions.MakeInt64TArray(ids)
+	defer _free_ids()
+	_n_count, _err := functions.Int32Of(len(ids), "len(ids) of LoadStbox")
+	if _err != nil {
+		return false, _err
+	}
+	_r0, _err := functions.RtreeLoadSTBOX(functions.RTreeFromPointer(x.Pointer()), functions.STBoxFromPointer(_p_boxes), _p_ids, int(_n_count))
 	if _err != nil {
 		return false, _err
 	}
@@ -357,10 +402,25 @@ func (x *RTree) InsertTpcbox(bbox *TPCBox, id int64) (bool, error) {
 }
 
 // LoadTpcbox is MEOS rtree_load_tpcbox.
-func (x *RTree) LoadTpcbox(boxes *TPCBox, ids unsafe.Pointer, count int) (bool, error) {
+func (x *RTree) LoadTpcbox(boxes []*TPCBox, ids []int64) (bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(boxes)
-	_r0, _err := functions.RtreeLoadTpcbox(functions.RTreeFromPointer(x.Pointer()), functions.TPCBoxFromPointer(boxes.Pointer()), ids, count)
+	if _err := functions.InStep("ids", len(ids), "boxes", len(boxes)); _err != nil {
+		return false, _err
+	}
+	_ptrs_boxes := make([]unsafe.Pointer, len(boxes))
+	for _i, _v := range boxes {
+		_ptrs_boxes[_i] = _v.Pointer()
+	}
+	_p_boxes, _free_boxes := functions.MakeTPCBoxArray(_ptrs_boxes)
+	defer _free_boxes()
+	_p_ids, _free_ids := functions.MakeInt64TArray(ids)
+	defer _free_ids()
+	_n_count, _err := functions.Int32Of(len(ids), "len(ids) of LoadTpcbox")
+	if _err != nil {
+		return false, _err
+	}
+	_r0, _err := functions.RtreeLoadTpcbox(functions.RTreeFromPointer(x.Pointer()), functions.TPCBoxFromPointer(_p_boxes), _p_ids, int(_n_count))
 	if _err != nil {
 		return false, _err
 	}

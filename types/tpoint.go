@@ -102,12 +102,35 @@ func TPointFromBaseTstzspan(gs *Geo, s *Span, interp string) (*Temporal, error) 
 }
 
 // TPointMakeCoords is MEOS tpointseq_make_coords.
-func TPointMakeCoords(xcoords unsafe.Pointer, ycoords unsafe.Pointer, zcoords unsafe.Pointer, times unsafe.Pointer, count int, srid int32, geodetic bool, lower_inc bool, upper_inc bool, interp string, normalize bool) (*Temporal, error) {
+func TPointMakeCoords(xcoords []float64, ycoords []float64, zcoords []float64, times []int64, srid int32, geodetic bool, lower_inc bool, upper_inc bool, interp string, normalize bool) (*Temporal, error) {
+	if _err := functions.InStep("xcoords", len(xcoords), "ycoords", len(ycoords)); _err != nil {
+		return nil, _err
+	}
+	if _err := functions.InStep("xcoords", len(xcoords), "times", len(times)); _err != nil {
+		return nil, _err
+	}
+	if zcoords != nil {
+		if _err := functions.InStep("xcoords", len(xcoords), "zcoords", len(zcoords)); _err != nil {
+			return nil, _err
+		}
+	}
+	_p_xcoords, _free_xcoords := functions.MakeDoubleArray(xcoords)
+	defer _free_xcoords()
+	_p_ycoords, _free_ycoords := functions.MakeDoubleArray(ycoords)
+	defer _free_ycoords()
+	_p_zcoords, _free_zcoords := functions.MakeDoubleArray(zcoords)
+	defer _free_zcoords()
+	_p_times, _free_times := functions.MakeTimestampTzArray(times)
+	defer _free_times()
+	_n_count, _err := functions.Int32Of(len(xcoords), "len(xcoords) of TPointMakeCoords")
+	if _err != nil {
+		return nil, _err
+	}
 	_e_interp, _err := functions.InterptypeFromString(interp)
 	if _err != nil {
 		return nil, _err
 	}
-	_r0, _err := functions.TpointseqMakeCoords(xcoords, ycoords, zcoords, times, count, srid, geodetic, lower_inc, upper_inc, _e_interp, normalize)
+	_r0, _err := functions.TpointseqMakeCoords(_p_xcoords, _p_ycoords, _p_zcoords, _p_times, int(_n_count), srid, geodetic, lower_inc, upper_inc, _e_interp, normalize)
 	if _err != nil {
 		return nil, _err
 	}

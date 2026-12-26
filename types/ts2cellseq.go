@@ -73,8 +73,19 @@ func TS2CellSeqFromBaseTstzspan(value S2Cell, s *Span) (*Temporal, error) {
 }
 
 // TS2CellSeqMake is MEOS ts2cellseq_make.
-func TS2CellSeqMake(values unsafe.Pointer, times unsafe.Pointer, count int, lower_inc bool, upper_inc bool) (*Temporal, error) {
-	_r0, _err := functions.Ts2cellseqMake(values, times, count, lower_inc, upper_inc)
+func TS2CellSeqMake(values []uint64, times []int64, lower_inc bool, upper_inc bool) (*Temporal, error) {
+	if _err := functions.InStep("values", len(values), "times", len(times)); _err != nil {
+		return nil, _err
+	}
+	_p_values, _free_values := functions.MakeUint64TArray(values)
+	defer _free_values()
+	_p_times, _free_times := functions.MakeTimestampTzArray(times)
+	defer _free_times()
+	_n_count, _err := functions.Int32Of(len(values), "len(values) of TS2CellSeqMake")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.Ts2cellseqMake(_p_values, _p_times, int(_n_count), lower_inc, upper_inc)
 	if _err != nil {
 		return nil, _err
 	}

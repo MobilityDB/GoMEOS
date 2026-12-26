@@ -118,9 +118,19 @@ func (x *SpanSet) Copy() (*SpanSet, error) {
 }
 
 // SpanSetMake is MEOS spanset_make.
-func SpanSetMake(spans *Span, count int) (*SpanSet, error) {
+func SpanSetMake(spans []*Span) (*SpanSet, error) {
 	defer runtime.KeepAlive(spans)
-	_r0, _err := functions.SpansetMake(functions.SpanFromPointer(spans.Pointer()), count)
+	_ptrs_spans := make([]unsafe.Pointer, len(spans))
+	for _i, _v := range spans {
+		_ptrs_spans[_i] = _v.Pointer()
+	}
+	_p_spans, _free_spans := functions.MakeSpanArray(_ptrs_spans)
+	defer _free_spans()
+	_n_count, _err := functions.Int32Of(len(spans), "len(spans) of SpanSetMake")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.SpansetMake(functions.SpanFromPointer(_p_spans), int(_n_count))
 	if _err != nil {
 		return nil, _err
 	}
