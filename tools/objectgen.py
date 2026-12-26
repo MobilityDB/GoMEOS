@@ -1547,6 +1547,14 @@ class Generator:
                 code = self.method_for(cls, e, receiver=e.get("receiver"))
                 if code is not None and self.last.instance:
                     built.append((code, self.last))
+                elif code is not None and self.text_first(e):
+                    # A `text *` receiver crosses as a Go string, which no handle
+                    # holds: the operator is a function of the class taking the
+                    # text first (`TextEEqual(txt, temp)`), as the class's other
+                    # members on a text are (`TextLower(txt)`), and as #method of
+                    # MEOS.js codegen/ObjectGenerator.ts makes an operator on a
+                    # text a static of Text
+                    out.append(code)
                 elif code is not None:
                     self.deferred[cls].append(f"{oo}: {e['function']} takes no {cls} as its receiver")
             if not built:
@@ -1640,6 +1648,15 @@ class Generator:
         self.method_names[cls] = (taken | set(self._METHOD_NAME.findall("\n".join(out)))
                                   ) - set(cases_of_cls) - set(inherited)
         return out
+
+    def text_first(self, entry: dict) -> bool:
+        """Whether an operator stands on a `text *` it takes first, which the flat
+        layer takes as a Go string (`ever_eq_text_ttext`), as the condition of
+        #method of MEOS.js codegen/ObjectGenerator.ts reads its receiver."""
+        if entry.get("receiver") == "right":
+            return False
+        params = (self.m.functions.get(entry["function"]) or {}).get("params") or []
+        return bool(params) and c_type(params[0]).replace("const ", "").replace(" ", "") == "text*"
 
     def int_operand(self, em: Emitted) -> str | None:
         """How the one operand of the operator #method_for emitted as `em` is
