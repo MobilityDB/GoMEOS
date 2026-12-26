@@ -90,11 +90,11 @@ func ExampleJsonb_Each() {
 		fmt.Println(text(r.Value.AsText()))
 	}
 	texts, _ := jb.EachText()
-	fmt.Println(len(texts), err)
+	fmt.Println(texts, err)
 	// Output:
 	// 1
 	// "x"
-	// 2 <nil>
+	// [{a 1} {b x}] <nil>
 }
 
 // MobilityDB's 025_temporal_tile regression: the value tiles of the box, numbered

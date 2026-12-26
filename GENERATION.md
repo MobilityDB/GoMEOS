@@ -50,6 +50,12 @@ This document states the rule every MobilityDB binding follows, as MobilityDB's
    catalog states. A member whose signatures over a class name several records goes to the
    classes below it, each answering its own (`TFloat.TimeSplit` answers `[]TimeTFloat`). Over
    the catalog of MobilityDB `b4b85824c2` the layer declares 67 records.
+   A text is a Go string wherever it crosses, alone or as an element of an array: the flat
+   layer converts a `text *` it takes or answers alone (`cstring_to_text`, `text_to_cstring`),
+   and the object layer converts each element of an array of `text *` through the two helpers
+   of `functions/cgo.go` that do the same (#held_element): `functions.MakeTexts` for an array it
+   takes, freed after the call, and `functions.TakeText` for an array MEOS answers, which frees
+   each text, so `TText.Values()` answers `[]string` and `Jsonb.DeleteArray(keys)` takes one.
    `python3 tools/objectgen.py --report` names each function the object model assigns a class and
    the object layer leaves out, with its reason.
 

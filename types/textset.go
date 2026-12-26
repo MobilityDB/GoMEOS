@@ -64,12 +64,9 @@ func TextSetFromText(str string) (*TextSet, error) {
 }
 
 // TextSetMake is MEOS textset_make.
-func TextSetMake(values []*Text) (*Set, error) {
-	defer runtime.KeepAlive(values)
-	_ptrs_values := make([]unsafe.Pointer, len(values))
-	for _i, _v := range values {
-		_ptrs_values[_i] = _v.Pointer()
-	}
+func TextSetMake(values []string) (*Set, error) {
+	_ptrs_values, _free_values := functions.MakeTexts(values)
+	defer _free_values()
 	var _p_values unsafe.Pointer
 	if len(_ptrs_values) > 0 {
 		_p_values = unsafe.Pointer(&_ptrs_values[0])
@@ -119,7 +116,7 @@ func (x *TextSet) ValueN(n int) (string, bool, error) {
 }
 
 // Values is MEOS textset_values.
-func (x *TextSet) Values() ([]*Text, error) {
+func (x *TextSet) Values() ([]string, error) {
 	defer runtime.KeepAlive(x)
 	var _count int32
 	_r0, _err := functions.TextsetValues(functions.SetFromPointer(x.Pointer()), unsafe.Pointer(&_count))
@@ -127,9 +124,9 @@ func (x *TextSet) Values() ([]*Text, error) {
 		return nil, _err
 	}
 	_elems := functions.TakePointerArray(_r0, _count)
-	_out := make([]*Text, len(_elems))
+	_out := make([]string, len(_elems))
 	for _i, _e := range _elems {
-		_out[_i] = TextFromPointer(_e)
+		_out[_i] = functions.TakeText(_e)
 	}
 	return _out, nil
 }
