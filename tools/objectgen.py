@@ -1503,10 +1503,13 @@ class Generator:
         the class, and a class's method of a name shadows its ancestor's. The
         method answers #common_result of its overloads' results, so every overload is
         a case of it, as every binding without overloading takes them all.
-        A group is deferred, naming why, when its name is a method the class or an
-        ancestor declares otherwise, when an overload takes other than one argument
-        beside its receiver, when its overloads answer values of no common class, or
-        when two take the same Go type.
+        The overloads are chosen by the operand after the receiver; the arguments
+        after it are the method's own parameters, passed to the overload chosen
+        (`EDwithin(other, dist, spheroid)`), so a group whose overloads differ in
+        them is deferred (#trailing). A group is deferred, naming why, also when its
+        name is a method the class or an ancestor declares otherwise, when its
+        overloads answer values of no common class, or when two take the same Go
+        type.
         An operator the object model makes static (`receiver: none`, an operation
         with no SQL commutator onto its right operand, `sub_float_raster`) takes
         its operands in SQL order and is a function of the class, as #method_for
@@ -1574,14 +1577,29 @@ class Generator:
                 out.append(f"// {name} is the operator {oo} of {cls}, MEOS {em.function}.\n"
                            f"func ({self.receiver(cls)}) {name}({', '.join(em.decl)}) "
                            f"{em.result} {{\n\treturn {call}\n}}\n")
-                if len(em.decl) == 1:
+                if em.decl:
                     cases_of_cls[name] = (em.result,
                                           {em.decl[0].split(" ", 1)[1]:
-                                           (helper, em.result, self.int_operand(em))})
+                                           (helper, em.result, self.int_operand(em))},
+                                          tuple(em.decl[1:]))
                 continue
-            if any(len(em.decl) != 1 for _, em in built):
-                self.deferred[cls].append(f"{oo}: its overloads take other than one argument")
+            # The operand the overloads differ by is the first after the receiver;
+            # the arguments after it (`dist` and `spheroid` of adwithin_tgeo_geo and
+            # adwithin_tgeo_tgeo) are the method's own parameters, passed to the
+            # overload the first one's type selects, so their Go types are the same
+            # in every overload, an ancestor's included (#trailing)
+            if any(not em.decl for _, em in built):
+                self.deferred[cls].append(f"{oo}: an overload takes no argument")
                 continue
+            tails = {self.trailing(em.decl) for _, em in built}
+            if base:
+                tails.add(self.trailing(list(base[2]) if len(base) > 2 else []))
+            if len(tails) != 1:
+                self.deferred[cls].append(
+                    f"{oo}: its overloads take other arguments after the first")
+                continue
+            tail = tuple(built[0][1].decl[1:])
+            rest = "".join(f", {d.split(' ', 1)[0]}" for d in tail)
             # Go overloads no method, so the operator is one method over every overload,
             # as in every binding without overloading (PyMEOS, MEOS.js): its result is
             # #common_result of its overloads' (a set and a span answer a span set, so
@@ -1612,7 +1630,8 @@ class Generator:
                 f'fmt.Errorf("{name} of {cls} takes no %T", other)'])
             lines = [f"// {name} is the operator {oo} of {cls}: it calls the MEOS function "
                      f"whose second operand has the type of other.",
-                     f"func ({self.receiver(cls)}) {name}(other any) {result} {{",
+                     f"func ({self.receiver(cls)}) {name}({', '.join(('other any',) + tail)}) "
+                     f"{result} {{",
                      "\tswitch v := other.(type) {"]
             # A Go int reaches a 32-bit C operand (#int_operand) through
             # functions.Int32Of, which refuses a value out of the int32 range with an
@@ -1624,26 +1643,26 @@ class Generator:
             arms = {}
             for gotype, (helper, answered, narrow) in cases.items():
                 if narrow is None:
-                    arms[gotype] = self.dispatch_arm(gotype, "v", helper, answered, result)
+                    arms[gotype] = self.dispatch_arm(gotype, "v", helper, answered, result, rest)
                     continue
                 if gotype in ("int32", "int64"):
-                    arms[gotype] = self.dispatch_arm(gotype, "v", helper, answered, result)
+                    arms[gotype] = self.dispatch_arm(gotype, "v", helper, answered, result, rest)
                     if "int" in cases:
                         continue
                 if gotype == "int64":
                     arms["int"] = self.dispatch_arm("int", narrow.format("v"), helper,
-                                                    answered, result)
+                                                    answered, result, rest)
                     continue
                 arms["int"] = (
                     f"\tcase int:\n\t\tw, err := functions.Int32Of(v, \"{name} of {cls}\")\n"
                     f"\t\tif err != nil {{\n\t\t\treturn "
                     f"{', '.join([zero(r) for r in rets] + ['err'])}\n\t\t}}\n"
-                    + self.dispatch_arm(gotype, narrow.format("w"), helper, answered, result)
-                    .split("\n", 1)[1])
+                    + self.dispatch_arm(gotype, narrow.format("w"), helper, answered, result,
+                                        rest).split("\n", 1)[1])
             lines += [arms[gotype] for gotype in sorted(arms)]
             lines += ["\t}", f"\treturn {fail}", "}\n"]
             out.append("\n".join(lines))
-            cases_of_cls[name] = (result, cases)
+            cases_of_cls[name] = (result, cases, tail)
         self.operator_cases[cls] = {**inherited, **cases_of_cls}
         self.method_names[cls] = (taken | set(self._METHOD_NAME.findall("\n".join(out)))
                                   ) - set(cases_of_cls) - set(inherited)
@@ -1681,16 +1700,27 @@ class Generator:
         return "{}" if gotype == "int32" else "int({})"
 
     @staticmethod
-    def dispatch_arm(gotype: str, var: str, helper: str, answered: str, result: str) -> str:
-        """The case of a dispatching operator calling `helper` on `var`, its answer
-        stated as the operator's `result`."""
+    def trailing(decl: list) -> tuple:
+        """The Go types of the parameters an overload of an operator takes after the
+        operand it is chosen by, which every overload of a dispatching operator
+        shares (#operator_methods), as #method of MEOS.js
+        codegen/ObjectGenerator.ts passes each argument after the first to the
+        overload the arguments' types choose."""
+        return tuple(d.split(" ", 1)[1] for d in decl[1:])
+
+    @staticmethod
+    def dispatch_arm(gotype: str, var: str, helper: str, answered: str, result: str,
+                     rest: str = "") -> str:
+        """The case of a dispatching operator calling `helper` on `var` and the
+        arguments after it (`rest`, each led by its comma), its answer stated as the
+        operator's `result`."""
         if answered == result:
-            return f"\tcase {gotype}:\n\t\treturn x.{helper}({var})"
+            return f"\tcase {gotype}:\n\t\treturn x.{helper}({var}{rest})"
         if result.endswith(", bool, error)"):
-            return (f"\tcase {gotype}:\n\t\tr, err := x.{helper}({var})\n"
+            return (f"\tcase {gotype}:\n\t\tr, err := x.{helper}({var}{rest})\n"
                     f"\t\treturn r, err == nil, err")
         common = result[2:].split(",", 1)[0]
-        return (f"\tcase {gotype}:\n\t\tr, err := x.{helper}({var})\n"
+        return (f"\tcase {gotype}:\n\t\tr, err := x.{helper}({var}{rest})\n"
                 f"\t\tif err != nil || r == nil {{\n\t\t\treturn nil, err\n\t\t}}\n"
                 f"\t\treturn Cast[{common}](r), nil")
 

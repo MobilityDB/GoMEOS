@@ -840,6 +840,45 @@ func (x *TRGeometry) ADisjoint(other any) (int, bool, error) {
 	return 0, false, fmt.Errorf("ADisjoint of TRGeometry takes no %T", other)
 }
 
+// op_adwithin_trgeometry_geo is MEOS adwithin_trgeometry_geo.
+func (x *TRGeometry) op_adwithin_trgeometry_geo(gs *Geo, dist float64) (int, bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
+	_r0, _err := functions.AdwithinTrgeometryGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()), dist)
+	if _err != nil {
+		return 0, false, _err
+	}
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
+}
+
+// op_adwithin_trgeometry_trgeometry is MEOS adwithin_trgeometry_trgeometry.
+func (x *TRGeometry) op_adwithin_trgeometry_trgeometry(temp2 *Temporal, dist float64) (int, bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
+	_r0, _err := functions.AdwithinTrgeometryTrgeometry(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()), dist)
+	if _err != nil {
+		return 0, false, _err
+	}
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
+}
+
+// ADwithin is the operator aDwithin of TRGeometry: it calls the MEOS function whose second operand has the type of other.
+func (x *TRGeometry) ADwithin(other any, dist float64) (int, bool, error) {
+	switch v := other.(type) {
+	case *Geo:
+		return x.op_adwithin_trgeometry_geo(v, dist)
+	case *Temporal:
+		return x.op_adwithin_trgeometry_trgeometry(v, dist)
+	}
+	return 0, false, fmt.Errorf("ADwithin of TRGeometry takes no %T", other)
+}
+
 // op_always_eq_trgeometry_geo is MEOS always_eq_trgeometry_geo.
 func (x *TRGeometry) op_always_eq_trgeometry_geo(gs *Geo) (int, bool, error) {
 	defer runtime.KeepAlive(x)
@@ -1017,6 +1056,17 @@ func (x *TRGeometry) AlwaysDisjoint(other any) (int, bool, error) {
 	return 0, false, fmt.Errorf("AlwaysDisjoint of TRGeometry takes no %T", other)
 }
 
+// AlwaysDwithin is the operator alwaysDwithin of TRGeometry: it calls the MEOS function whose second operand has the type of other.
+func (x *TRGeometry) AlwaysDwithin(other any, dist float64) (int, bool, error) {
+	switch v := other.(type) {
+	case *Geo:
+		return x.op_adwithin_trgeometry_geo(v, dist)
+	case *Temporal:
+		return x.op_adwithin_trgeometry_trgeometry(v, dist)
+	}
+	return 0, false, fmt.Errorf("AlwaysDwithin of TRGeometry takes no %T", other)
+}
+
 // AlwaysEqual is the operator alwaysEqual of TRGeometry: it calls the MEOS function whose second operand has the type of other.
 func (x *TRGeometry) AlwaysEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
@@ -1122,6 +1172,45 @@ func (x *TRGeometry) EDisjoint(other any) (int, bool, error) {
 		return x.op_edisjoint_trgeometry_trgeometry(v)
 	}
 	return 0, false, fmt.Errorf("EDisjoint of TRGeometry takes no %T", other)
+}
+
+// op_edwithin_trgeometry_geo is MEOS edwithin_trgeometry_geo.
+func (x *TRGeometry) op_edwithin_trgeometry_geo(gs *Geo, dist float64) (int, bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
+	_r0, _err := functions.EdwithinTrgeometryGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()), dist)
+	if _err != nil {
+		return 0, false, _err
+	}
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
+}
+
+// op_edwithin_trgeometry_trgeometry is MEOS edwithin_trgeometry_trgeometry.
+func (x *TRGeometry) op_edwithin_trgeometry_trgeometry(temp2 *Temporal, dist float64) (int, bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
+	_r0, _err := functions.EdwithinTrgeometryTrgeometry(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()), dist)
+	if _err != nil {
+		return 0, false, _err
+	}
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
+}
+
+// EDwithin is the operator eDwithin of TRGeometry: it calls the MEOS function whose second operand has the type of other.
+func (x *TRGeometry) EDwithin(other any, dist float64) (int, bool, error) {
+	switch v := other.(type) {
+	case *Geo:
+		return x.op_edwithin_trgeometry_geo(v, dist)
+	case *Temporal:
+		return x.op_edwithin_trgeometry_trgeometry(v, dist)
+	}
+	return 0, false, fmt.Errorf("EDwithin of TRGeometry takes no %T", other)
 }
 
 // op_ever_eq_trgeometry_geo is MEOS ever_eq_trgeometry_geo.
@@ -1301,6 +1390,17 @@ func (x *TRGeometry) EverDisjoint(other any) (int, bool, error) {
 	return 0, false, fmt.Errorf("EverDisjoint of TRGeometry takes no %T", other)
 }
 
+// EverDwithin is the operator everDwithin of TRGeometry: it calls the MEOS function whose second operand has the type of other.
+func (x *TRGeometry) EverDwithin(other any, dist float64) (int, bool, error) {
+	switch v := other.(type) {
+	case *Geo:
+		return x.op_edwithin_trgeometry_geo(v, dist)
+	case *Temporal:
+		return x.op_edwithin_trgeometry_trgeometry(v, dist)
+	}
+	return 0, false, fmt.Errorf("EverDwithin of TRGeometry takes no %T", other)
+}
+
 // EverEqual is the operator everEqual of TRGeometry: it calls the MEOS function whose second operand has the type of other.
 func (x *TRGeometry) EverEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
@@ -1381,6 +1481,39 @@ func (x *TRGeometry) TDisjoint(other any) (*Temporal, error) {
 		return x.op_tdisjoint_trgeometry_trgeometry(v)
 	}
 	return nil, fmt.Errorf("TDisjoint of TRGeometry takes no %T", other)
+}
+
+// op_tdwithin_trgeometry_geo is MEOS tdwithin_trgeometry_geo.
+func (x *TRGeometry) op_tdwithin_trgeometry_geo(gs *Geo, dist float64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
+	_r0, _err := functions.TdwithinTrgeometryGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()), dist)
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// op_tdwithin_trgeometry_trgeometry is MEOS tdwithin_trgeometry_trgeometry.
+func (x *TRGeometry) op_tdwithin_trgeometry_trgeometry(temp2 *Temporal, dist float64) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
+	_r0, _err := functions.TdwithinTrgeometryTrgeometry(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()), dist)
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// TDwithin is the operator tDwithin of TRGeometry: it calls the MEOS function whose second operand has the type of other.
+func (x *TRGeometry) TDwithin(other any, dist float64) (*Temporal, error) {
+	switch v := other.(type) {
+	case *Geo:
+		return x.op_tdwithin_trgeometry_geo(v, dist)
+	case *Temporal:
+		return x.op_tdwithin_trgeometry_trgeometry(v, dist)
+	}
+	return nil, fmt.Errorf("TDwithin of TRGeometry takes no %T", other)
 }
 
 // op_teq_trgeometry_geo is MEOS teq_trgeometry_geo.
@@ -1469,6 +1602,17 @@ func (x *TRGeometry) TemporalDisjoint(other any) (*Temporal, error) {
 		return x.op_tdisjoint_trgeometry_trgeometry(v)
 	}
 	return nil, fmt.Errorf("TemporalDisjoint of TRGeometry takes no %T", other)
+}
+
+// TemporalDwithin is the operator temporalDwithin of TRGeometry: it calls the MEOS function whose second operand has the type of other.
+func (x *TRGeometry) TemporalDwithin(other any, dist float64) (*Temporal, error) {
+	switch v := other.(type) {
+	case *Geo:
+		return x.op_tdwithin_trgeometry_geo(v, dist)
+	case *Temporal:
+		return x.op_tdwithin_trgeometry_trgeometry(v, dist)
+	}
+	return nil, fmt.Errorf("TemporalDwithin of TRGeometry takes no %T", other)
 }
 
 // TemporalEqual is the operator temporalEqual of TRGeometry: it calls the MEOS function whose second operand has the type of other.
