@@ -742,40 +742,37 @@ func RtreeInsertTemporalSplit(rtree *RTree, temp *Temporal, id int64, maxboxes i
 }
 
 // RtreeJoin wraps MEOS C function rtree_join.
-func RtreeJoin(rtree1 *RTree, rtree2 *RTree, op IndexSearchOp) (_r0 int, _r1 *MeosArray, _err error) {
-	var _out_result C.MeosArray
+func RtreeJoin(rtree1 *RTree, rtree2 *RTree, op IndexSearchOp, result *MeosArray) (_r0 int, _err error) {
 	C.meos_errno_reset()
-	_cret := C.rtree_join(rtree1._inner, rtree2._inner, C.IndexSearchOp(op), &_out_result)
+	_cret := C.rtree_join(rtree1._inner, rtree2._inner, C.IndexSearchOp(op), result._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return int(_cret), &MeosArray{_inner: &_out_result}, nil
+	return int(_cret), nil
 }
 
 // RtreeSearchTemporal wraps MEOS C function rtree_search_temporal.
-func RtreeSearchTemporal(rtree *RTree, op IndexSearchOp, temp *Temporal) (_r0 int, _r1 *MeosArray, _err error) {
-	var _out_result C.MeosArray
+func RtreeSearchTemporal(rtree *RTree, op IndexSearchOp, temp *Temporal, result *MeosArray) (_r0 int, _err error) {
 	C.meos_errno_reset()
-	_cret := C.rtree_search_temporal(rtree._inner, C.IndexSearchOp(op), temp._inner, &_out_result)
+	_cret := C.rtree_search_temporal(rtree._inner, C.IndexSearchOp(op), temp._inner, result._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return int(_cret), &MeosArray{_inner: &_out_result}, nil
+	return int(_cret), nil
 }
 
 // RtreeSearchTemporalDedup wraps MEOS C function rtree_search_temporal_dedup.
-func RtreeSearchTemporalDedup(rtree *RTree, op IndexSearchOp, temp *Temporal, maxboxes int) (_r0 int, _r1 *MeosArray, _err error) {
+func RtreeSearchTemporalDedup(rtree *RTree, op IndexSearchOp, temp *Temporal, maxboxes int, result *MeosArray) (_r0 int, _err error) {
 	var _n_maxboxes int32
 	if _n_maxboxes, _err = Int32Of(maxboxes, "RtreeSearchTemporalDedup(maxboxes)"); _err != nil {
 		return
 	}
-	var _out_result C.MeosArray
 	C.meos_errno_reset()
-	_cret := C.rtree_search_temporal_dedup(rtree._inner, C.IndexSearchOp(op), temp._inner, C.int(_n_maxboxes), &_out_result)
+	_cret := C.rtree_search_temporal_dedup(rtree._inner, C.IndexSearchOp(op), temp._inner, C.int(_n_maxboxes), result._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return int(_cret), &MeosArray{_inner: &_out_result}, nil
+	return int(_cret), nil
 }
 
 // RtreeNnCursorNext wraps MEOS C function rtree_nn_cursor_next.
@@ -825,14 +822,13 @@ func RtreeLoadSpan(rtree *RTree, boxes *Span, ids unsafe.Pointer, count int) (_r
 }
 
 // RtreeSearchSpan wraps MEOS C function rtree_search_span.
-func RtreeSearchSpan(rtree *RTree, op IndexSearchOp, query *Span) (_r0 int, _r1 *MeosArray, _err error) {
-	var _out_result C.MeosArray
+func RtreeSearchSpan(rtree *RTree, op IndexSearchOp, query *Span, result *MeosArray) (_r0 int, _err error) {
 	C.meos_errno_reset()
-	_cret := C.rtree_search_span(rtree._inner, C.IndexSearchOp(op), query._inner, &_out_result)
+	_cret := C.rtree_search_span(rtree._inner, C.IndexSearchOp(op), query._inner, result._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return int(_cret), &MeosArray{_inner: &_out_result}, nil
+	return int(_cret), nil
 }
 
 // RtreeNnCursorOpenSpan wraps MEOS C function rtree_nn_cursor_open_span.
@@ -870,14 +866,13 @@ func RtreeLoadTBOX(rtree *RTree, boxes *TBox, ids unsafe.Pointer, count int) (_r
 }
 
 // RtreeSearchTBOX wraps MEOS C function rtree_search_tbox.
-func RtreeSearchTBOX(rtree *RTree, op IndexSearchOp, query *TBox) (_r0 int, _r1 *MeosArray, _err error) {
-	var _out_result C.MeosArray
+func RtreeSearchTBOX(rtree *RTree, op IndexSearchOp, query *TBox, result *MeosArray) (_r0 int, _err error) {
 	C.meos_errno_reset()
-	_cret := C.rtree_search_tbox(rtree._inner, C.IndexSearchOp(op), query._inner, &_out_result)
+	_cret := C.rtree_search_tbox(rtree._inner, C.IndexSearchOp(op), query._inner, result._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return int(_cret), &MeosArray{_inner: &_out_result}, nil
+	return int(_cret), nil
 }
 
 // RtreeNnCursorOpenTBOX wraps MEOS C function rtree_nn_cursor_open_tbox.
@@ -915,14 +910,13 @@ func RtreeLoadSTBOX(rtree *RTree, boxes *STBox, ids unsafe.Pointer, count int) (
 }
 
 // RtreeSearchSTBOX wraps MEOS C function rtree_search_stbox.
-func RtreeSearchSTBOX(rtree *RTree, op IndexSearchOp, query *STBox) (_r0 int, _r1 *MeosArray, _err error) {
-	var _out_result C.MeosArray
+func RtreeSearchSTBOX(rtree *RTree, op IndexSearchOp, query *STBox, result *MeosArray) (_r0 int, _err error) {
 	C.meos_errno_reset()
-	_cret := C.rtree_search_stbox(rtree._inner, C.IndexSearchOp(op), query._inner, &_out_result)
+	_cret := C.rtree_search_stbox(rtree._inner, C.IndexSearchOp(op), query._inner, result._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return int(_cret), &MeosArray{_inner: &_out_result}, nil
+	return int(_cret), nil
 }
 
 // RtreeNnCursorOpenSTBOX wraps MEOS C function rtree_nn_cursor_open_stbox.
@@ -1092,40 +1086,37 @@ func SptreeInsertTemporalSplit(sptree unsafe.Pointer, temp *Temporal, id int64, 
 }
 
 // SptreeJoin wraps MEOS C function sptree_join.
-func SptreeJoin(sptree1 unsafe.Pointer, sptree2 unsafe.Pointer, op IndexSearchOp) (_r0 int, _r1 *MeosArray, _err error) {
-	var _out_result C.MeosArray
+func SptreeJoin(sptree1 unsafe.Pointer, sptree2 unsafe.Pointer, op IndexSearchOp, result *MeosArray) (_r0 int, _err error) {
 	C.meos_errno_reset()
-	_cret := C.sptree_join((*C.struct_SPTree)(unsafe.Pointer(sptree1)), (*C.struct_SPTree)(unsafe.Pointer(sptree2)), C.IndexSearchOp(op), &_out_result)
+	_cret := C.sptree_join((*C.struct_SPTree)(unsafe.Pointer(sptree1)), (*C.struct_SPTree)(unsafe.Pointer(sptree2)), C.IndexSearchOp(op), result._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return int(_cret), &MeosArray{_inner: &_out_result}, nil
+	return int(_cret), nil
 }
 
 // SptreeSearchTemporal wraps MEOS C function sptree_search_temporal.
-func SptreeSearchTemporal(sptree unsafe.Pointer, op IndexSearchOp, temp *Temporal) (_r0 int, _r1 *MeosArray, _err error) {
-	var _out_result C.MeosArray
+func SptreeSearchTemporal(sptree unsafe.Pointer, op IndexSearchOp, temp *Temporal, result *MeosArray) (_r0 int, _err error) {
 	C.meos_errno_reset()
-	_cret := C.sptree_search_temporal((*C.struct_SPTree)(unsafe.Pointer(sptree)), C.IndexSearchOp(op), temp._inner, &_out_result)
+	_cret := C.sptree_search_temporal((*C.struct_SPTree)(unsafe.Pointer(sptree)), C.IndexSearchOp(op), temp._inner, result._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return int(_cret), &MeosArray{_inner: &_out_result}, nil
+	return int(_cret), nil
 }
 
 // SptreeSearchTemporalDedup wraps MEOS C function sptree_search_temporal_dedup.
-func SptreeSearchTemporalDedup(sptree unsafe.Pointer, op IndexSearchOp, temp *Temporal, maxboxes int) (_r0 int, _r1 *MeosArray, _err error) {
+func SptreeSearchTemporalDedup(sptree unsafe.Pointer, op IndexSearchOp, temp *Temporal, maxboxes int, result *MeosArray) (_r0 int, _err error) {
 	var _n_maxboxes int32
 	if _n_maxboxes, _err = Int32Of(maxboxes, "SptreeSearchTemporalDedup(maxboxes)"); _err != nil {
 		return
 	}
-	var _out_result C.MeosArray
 	C.meos_errno_reset()
-	_cret := C.sptree_search_temporal_dedup((*C.struct_SPTree)(unsafe.Pointer(sptree)), C.IndexSearchOp(op), temp._inner, C.int(_n_maxboxes), &_out_result)
+	_cret := C.sptree_search_temporal_dedup((*C.struct_SPTree)(unsafe.Pointer(sptree)), C.IndexSearchOp(op), temp._inner, C.int(_n_maxboxes), result._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return int(_cret), &MeosArray{_inner: &_out_result}, nil
+	return int(_cret), nil
 }
 
 // SptreeNnCursorNext wraps MEOS C function sptree_nn_cursor_next.
@@ -1175,14 +1166,13 @@ func SptreeLoadSpan(sptree unsafe.Pointer, boxes *Span, ids unsafe.Pointer, coun
 }
 
 // SptreeSearchSpan wraps MEOS C function sptree_search_span.
-func SptreeSearchSpan(sptree unsafe.Pointer, op IndexSearchOp, query *Span) (_r0 int, _r1 *MeosArray, _err error) {
-	var _out_result C.MeosArray
+func SptreeSearchSpan(sptree unsafe.Pointer, op IndexSearchOp, query *Span, result *MeosArray) (_r0 int, _err error) {
 	C.meos_errno_reset()
-	_cret := C.sptree_search_span((*C.struct_SPTree)(unsafe.Pointer(sptree)), C.IndexSearchOp(op), query._inner, &_out_result)
+	_cret := C.sptree_search_span((*C.struct_SPTree)(unsafe.Pointer(sptree)), C.IndexSearchOp(op), query._inner, result._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return int(_cret), &MeosArray{_inner: &_out_result}, nil
+	return int(_cret), nil
 }
 
 // SptreeNnCursorOpenSpan wraps MEOS C function sptree_nn_cursor_open_span.
@@ -1220,14 +1210,13 @@ func SptreeLoadTBOX(sptree unsafe.Pointer, boxes *TBox, ids unsafe.Pointer, coun
 }
 
 // SptreeSearchTBOX wraps MEOS C function sptree_search_tbox.
-func SptreeSearchTBOX(sptree unsafe.Pointer, op IndexSearchOp, query *TBox) (_r0 int, _r1 *MeosArray, _err error) {
-	var _out_result C.MeosArray
+func SptreeSearchTBOX(sptree unsafe.Pointer, op IndexSearchOp, query *TBox, result *MeosArray) (_r0 int, _err error) {
 	C.meos_errno_reset()
-	_cret := C.sptree_search_tbox((*C.struct_SPTree)(unsafe.Pointer(sptree)), C.IndexSearchOp(op), query._inner, &_out_result)
+	_cret := C.sptree_search_tbox((*C.struct_SPTree)(unsafe.Pointer(sptree)), C.IndexSearchOp(op), query._inner, result._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return int(_cret), &MeosArray{_inner: &_out_result}, nil
+	return int(_cret), nil
 }
 
 // SptreeNnCursorOpenTBOX wraps MEOS C function sptree_nn_cursor_open_tbox.
@@ -1265,14 +1254,13 @@ func SptreeLoadSTBOX(sptree unsafe.Pointer, boxes *STBox, ids unsafe.Pointer, co
 }
 
 // SptreeSearchSTBOX wraps MEOS C function sptree_search_stbox.
-func SptreeSearchSTBOX(sptree unsafe.Pointer, op IndexSearchOp, query *STBox) (_r0 int, _r1 *MeosArray, _err error) {
-	var _out_result C.MeosArray
+func SptreeSearchSTBOX(sptree unsafe.Pointer, op IndexSearchOp, query *STBox, result *MeosArray) (_r0 int, _err error) {
 	C.meos_errno_reset()
-	_cret := C.sptree_search_stbox((*C.struct_SPTree)(unsafe.Pointer(sptree)), C.IndexSearchOp(op), query._inner, &_out_result)
+	_cret := C.sptree_search_stbox((*C.struct_SPTree)(unsafe.Pointer(sptree)), C.IndexSearchOp(op), query._inner, result._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return int(_cret), &MeosArray{_inner: &_out_result}, nil
+	return int(_cret), nil
 }
 
 // SptreeNnCursorOpenSTBOX wraps MEOS C function sptree_nn_cursor_open_stbox.

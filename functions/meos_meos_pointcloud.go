@@ -524,14 +524,13 @@ func RtreeLoadTpcbox(rtree *RTree, boxes *TPCBox, ids unsafe.Pointer, count int)
 }
 
 // RtreeSearchTpcbox wraps MEOS C function rtree_search_tpcbox.
-func RtreeSearchTpcbox(rtree *RTree, op IndexSearchOp, query *TPCBox) (_r0 int, _r1 *MeosArray, _err error) {
-	var _out_result C.MeosArray
+func RtreeSearchTpcbox(rtree *RTree, op IndexSearchOp, query *TPCBox, result *MeosArray) (_r0 int, _err error) {
 	C.meos_errno_reset()
-	_cret := C.rtree_search_tpcbox(rtree._inner, C.IndexSearchOp(op), query._inner, &_out_result)
+	_cret := C.rtree_search_tpcbox(rtree._inner, C.IndexSearchOp(op), query._inner, result._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return int(_cret), &MeosArray{_inner: &_out_result}, nil
+	return int(_cret), nil
 }
 
 // RtreeNnCursorOpenTpcbox wraps MEOS C function rtree_nn_cursor_open_tpcbox.
@@ -569,14 +568,13 @@ func SptreeLoadTpcbox(sptree unsafe.Pointer, boxes *TPCBox, ids unsafe.Pointer, 
 }
 
 // SptreeSearchTpcbox wraps MEOS C function sptree_search_tpcbox.
-func SptreeSearchTpcbox(sptree unsafe.Pointer, op IndexSearchOp, query *TPCBox) (_r0 int, _r1 *MeosArray, _err error) {
-	var _out_result C.MeosArray
+func SptreeSearchTpcbox(sptree unsafe.Pointer, op IndexSearchOp, query *TPCBox, result *MeosArray) (_r0 int, _err error) {
 	C.meos_errno_reset()
-	_cret := C.sptree_search_tpcbox((*C.struct_SPTree)(unsafe.Pointer(sptree)), C.IndexSearchOp(op), query._inner, &_out_result)
+	_cret := C.sptree_search_tpcbox((*C.struct_SPTree)(unsafe.Pointer(sptree)), C.IndexSearchOp(op), query._inner, result._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return int(_cret), &MeosArray{_inner: &_out_result}, nil
+	return int(_cret), nil
 }
 
 // SptreeNnCursorOpenTpcbox wraps MEOS C function sptree_nn_cursor_open_tpcbox.
