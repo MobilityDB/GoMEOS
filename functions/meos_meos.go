@@ -717,30 +717,6 @@ func RtreeHeight(rtree *RTree) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
-// RtreeInsert wraps MEOS C function rtree_insert.
-func RtreeInsert(rtree *RTree, bbox unsafe.Pointer, id int64) (_r0 bool, _err error) {
-	C.meos_errno_reset()
-	_cret := C.rtree_insert(rtree._inner, unsafe.Pointer(bbox), C.int64_t(id))
-	if _err = meosError(); _err != nil {
-		return
-	}
-	return bool(_cret), nil
-}
-
-// RtreeLoad wraps MEOS C function rtree_load.
-func RtreeLoad(rtree *RTree, boxes unsafe.Pointer, ids unsafe.Pointer, count int) (_r0 bool, _err error) {
-	var _n_count int32
-	if _n_count, _err = Int32Of(count, "RtreeLoad(count)"); _err != nil {
-		return
-	}
-	C.meos_errno_reset()
-	_cret := C.rtree_load(rtree._inner, unsafe.Pointer(boxes), (*C.int64_t)(unsafe.Pointer(ids)), C.int(_n_count))
-	if _err = meosError(); _err != nil {
-		return
-	}
-	return bool(_cret), nil
-}
-
 // RtreeInsertTemporal wraps MEOS C function rtree_insert_temporal.
 func RtreeInsertTemporal(rtree *RTree, temp *Temporal, id int64) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -763,17 +739,6 @@ func RtreeInsertTemporalSplit(rtree *RTree, temp *Temporal, id int64, maxboxes i
 		return
 	}
 	return bool(_cret), nil
-}
-
-// RtreeSearch wraps MEOS C function rtree_search.
-func RtreeSearch(rtree *RTree, op IndexSearchOp, query unsafe.Pointer) (_r0 int, _r1 *MeosArray, _err error) {
-	var _out_result C.MeosArray
-	C.meos_errno_reset()
-	_cret := C.rtree_search(rtree._inner, C.IndexSearchOp(op), unsafe.Pointer(query), &_out_result)
-	if _err = meosError(); _err != nil {
-		return
-	}
-	return int(_cret), &MeosArray{_inner: &_out_result}, nil
 }
 
 // RtreeJoin wraps MEOS C function rtree_join.
@@ -813,16 +778,6 @@ func RtreeSearchTemporalDedup(rtree *RTree, op IndexSearchOp, temp *Temporal, ma
 	return int(_cret), &MeosArray{_inner: &_out_result}, nil
 }
 
-// RtreeNnCursorOpen wraps MEOS C function rtree_nn_cursor_open.
-func RtreeNnCursorOpen(rtree *RTree, query unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
-	C.meos_errno_reset()
-	_cret := C.rtree_nn_cursor_open(rtree._inner, unsafe.Pointer(query))
-	if _err = meosError(); _err != nil {
-		return
-	}
-	return unsafe.Pointer(_cret), nil
-}
-
 // RtreeNnCursorNext wraps MEOS C function rtree_nn_cursor_next.
 func RtreeNnCursorNext(cursor unsafe.Pointer) (_r0 bool, _r1 int64, _r2 float64, _err error) {
 	var _out_id_out C.int64_t
@@ -843,6 +798,141 @@ func RtreeNnCursorClose(cursor unsafe.Pointer) (_err error) {
 		return
 	}
 	return nil
+}
+
+// RtreeInsertSpan wraps MEOS C function rtree_insert_span.
+func RtreeInsertSpan(rtree *RTree, bbox *Span, id int64) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.rtree_insert_span(rtree._inner, bbox._inner, C.int64_t(id))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// RtreeLoadSpan wraps MEOS C function rtree_load_span.
+func RtreeLoadSpan(rtree *RTree, boxes *Span, ids unsafe.Pointer, count int) (_r0 bool, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "RtreeLoadSpan(count)"); _err != nil {
+		return
+	}
+	C.meos_errno_reset()
+	_cret := C.rtree_load_span(rtree._inner, boxes._inner, (*C.int64_t)(unsafe.Pointer(ids)), C.int(_n_count))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// RtreeSearchSpan wraps MEOS C function rtree_search_span.
+func RtreeSearchSpan(rtree *RTree, op IndexSearchOp, query *Span) (_r0 int, _r1 *MeosArray, _err error) {
+	var _out_result C.MeosArray
+	C.meos_errno_reset()
+	_cret := C.rtree_search_span(rtree._inner, C.IndexSearchOp(op), query._inner, &_out_result)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return int(_cret), &MeosArray{_inner: &_out_result}, nil
+}
+
+// RtreeNnCursorOpenSpan wraps MEOS C function rtree_nn_cursor_open_span.
+func RtreeNnCursorOpenSpan(rtree *RTree, query *Span) (_r0 unsafe.Pointer, _err error) {
+	C.meos_errno_reset()
+	_cret := C.rtree_nn_cursor_open_span(rtree._inner, query._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return unsafe.Pointer(_cret), nil
+}
+
+// RtreeInsertTBOX wraps MEOS C function rtree_insert_tbox.
+func RtreeInsertTBOX(rtree *RTree, bbox *TBox, id int64) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.rtree_insert_tbox(rtree._inner, bbox._inner, C.int64_t(id))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// RtreeLoadTBOX wraps MEOS C function rtree_load_tbox.
+func RtreeLoadTBOX(rtree *RTree, boxes *TBox, ids unsafe.Pointer, count int) (_r0 bool, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "RtreeLoadTBOX(count)"); _err != nil {
+		return
+	}
+	C.meos_errno_reset()
+	_cret := C.rtree_load_tbox(rtree._inner, boxes._inner, (*C.int64_t)(unsafe.Pointer(ids)), C.int(_n_count))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// RtreeSearchTBOX wraps MEOS C function rtree_search_tbox.
+func RtreeSearchTBOX(rtree *RTree, op IndexSearchOp, query *TBox) (_r0 int, _r1 *MeosArray, _err error) {
+	var _out_result C.MeosArray
+	C.meos_errno_reset()
+	_cret := C.rtree_search_tbox(rtree._inner, C.IndexSearchOp(op), query._inner, &_out_result)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return int(_cret), &MeosArray{_inner: &_out_result}, nil
+}
+
+// RtreeNnCursorOpenTBOX wraps MEOS C function rtree_nn_cursor_open_tbox.
+func RtreeNnCursorOpenTBOX(rtree *RTree, query *TBox) (_r0 unsafe.Pointer, _err error) {
+	C.meos_errno_reset()
+	_cret := C.rtree_nn_cursor_open_tbox(rtree._inner, query._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return unsafe.Pointer(_cret), nil
+}
+
+// RtreeInsertSTBOX wraps MEOS C function rtree_insert_stbox.
+func RtreeInsertSTBOX(rtree *RTree, bbox *STBox, id int64) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.rtree_insert_stbox(rtree._inner, bbox._inner, C.int64_t(id))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// RtreeLoadSTBOX wraps MEOS C function rtree_load_stbox.
+func RtreeLoadSTBOX(rtree *RTree, boxes *STBox, ids unsafe.Pointer, count int) (_r0 bool, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "RtreeLoadSTBOX(count)"); _err != nil {
+		return
+	}
+	C.meos_errno_reset()
+	_cret := C.rtree_load_stbox(rtree._inner, boxes._inner, (*C.int64_t)(unsafe.Pointer(ids)), C.int(_n_count))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// RtreeSearchSTBOX wraps MEOS C function rtree_search_stbox.
+func RtreeSearchSTBOX(rtree *RTree, op IndexSearchOp, query *STBox) (_r0 int, _r1 *MeosArray, _err error) {
+	var _out_result C.MeosArray
+	C.meos_errno_reset()
+	_cret := C.rtree_search_stbox(rtree._inner, C.IndexSearchOp(op), query._inner, &_out_result)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return int(_cret), &MeosArray{_inner: &_out_result}, nil
+}
+
+// RtreeNnCursorOpenSTBOX wraps MEOS C function rtree_nn_cursor_open_stbox.
+func RtreeNnCursorOpenSTBOX(rtree *RTree, query *STBox) (_r0 unsafe.Pointer, _err error) {
+	C.meos_errno_reset()
+	_cret := C.rtree_nn_cursor_open_stbox(rtree._inner, query._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return unsafe.Pointer(_cret), nil
 }
 
 // SptreekindName wraps MEOS C function sptreekind_name.
@@ -977,30 +1067,6 @@ func SptreeHeight(sptree unsafe.Pointer) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
-// SptreeInsert wraps MEOS C function sptree_insert.
-func SptreeInsert(sptree unsafe.Pointer, bbox unsafe.Pointer, id int64) (_r0 bool, _err error) {
-	C.meos_errno_reset()
-	_cret := C.sptree_insert((*C.struct_SPTree)(unsafe.Pointer(sptree)), unsafe.Pointer(bbox), C.int64_t(id))
-	if _err = meosError(); _err != nil {
-		return
-	}
-	return bool(_cret), nil
-}
-
-// SptreeLoad wraps MEOS C function sptree_load.
-func SptreeLoad(sptree unsafe.Pointer, boxes unsafe.Pointer, ids unsafe.Pointer, count int) (_r0 bool, _err error) {
-	var _n_count int32
-	if _n_count, _err = Int32Of(count, "SptreeLoad(count)"); _err != nil {
-		return
-	}
-	C.meos_errno_reset()
-	_cret := C.sptree_load((*C.struct_SPTree)(unsafe.Pointer(sptree)), unsafe.Pointer(boxes), (*C.int64_t)(unsafe.Pointer(ids)), C.int(_n_count))
-	if _err = meosError(); _err != nil {
-		return
-	}
-	return bool(_cret), nil
-}
-
 // SptreeInsertTemporal wraps MEOS C function sptree_insert_temporal.
 func SptreeInsertTemporal(sptree unsafe.Pointer, temp *Temporal, id int64) (_r0 bool, _err error) {
 	C.meos_errno_reset()
@@ -1023,17 +1089,6 @@ func SptreeInsertTemporalSplit(sptree unsafe.Pointer, temp *Temporal, id int64, 
 		return
 	}
 	return bool(_cret), nil
-}
-
-// SptreeSearch wraps MEOS C function sptree_search.
-func SptreeSearch(sptree unsafe.Pointer, op IndexSearchOp, query unsafe.Pointer) (_r0 int, _r1 *MeosArray, _err error) {
-	var _out_result C.MeosArray
-	C.meos_errno_reset()
-	_cret := C.sptree_search((*C.struct_SPTree)(unsafe.Pointer(sptree)), C.IndexSearchOp(op), unsafe.Pointer(query), &_out_result)
-	if _err = meosError(); _err != nil {
-		return
-	}
-	return int(_cret), &MeosArray{_inner: &_out_result}, nil
 }
 
 // SptreeJoin wraps MEOS C function sptree_join.
@@ -1073,16 +1128,6 @@ func SptreeSearchTemporalDedup(sptree unsafe.Pointer, op IndexSearchOp, temp *Te
 	return int(_cret), &MeosArray{_inner: &_out_result}, nil
 }
 
-// SptreeNnCursorOpen wraps MEOS C function sptree_nn_cursor_open.
-func SptreeNnCursorOpen(sptree unsafe.Pointer, query unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
-	C.meos_errno_reset()
-	_cret := C.sptree_nn_cursor_open((*C.struct_SPTree)(unsafe.Pointer(sptree)), unsafe.Pointer(query))
-	if _err = meosError(); _err != nil {
-		return
-	}
-	return unsafe.Pointer(_cret), nil
-}
-
 // SptreeNnCursorNext wraps MEOS C function sptree_nn_cursor_next.
 func SptreeNnCursorNext(cursor unsafe.Pointer) (_r0 bool, _r1 int64, _r2 float64, _err error) {
 	var _out_id_out C.int64_t
@@ -1103,6 +1148,141 @@ func SptreeNnCursorClose(cursor unsafe.Pointer) (_err error) {
 		return
 	}
 	return nil
+}
+
+// SptreeInsertSpan wraps MEOS C function sptree_insert_span.
+func SptreeInsertSpan(sptree unsafe.Pointer, bbox *Span, id int64) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.sptree_insert_span((*C.struct_SPTree)(unsafe.Pointer(sptree)), bbox._inner, C.int64_t(id))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// SptreeLoadSpan wraps MEOS C function sptree_load_span.
+func SptreeLoadSpan(sptree unsafe.Pointer, boxes *Span, ids unsafe.Pointer, count int) (_r0 bool, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "SptreeLoadSpan(count)"); _err != nil {
+		return
+	}
+	C.meos_errno_reset()
+	_cret := C.sptree_load_span((*C.struct_SPTree)(unsafe.Pointer(sptree)), boxes._inner, (*C.int64_t)(unsafe.Pointer(ids)), C.int(_n_count))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// SptreeSearchSpan wraps MEOS C function sptree_search_span.
+func SptreeSearchSpan(sptree unsafe.Pointer, op IndexSearchOp, query *Span) (_r0 int, _r1 *MeosArray, _err error) {
+	var _out_result C.MeosArray
+	C.meos_errno_reset()
+	_cret := C.sptree_search_span((*C.struct_SPTree)(unsafe.Pointer(sptree)), C.IndexSearchOp(op), query._inner, &_out_result)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return int(_cret), &MeosArray{_inner: &_out_result}, nil
+}
+
+// SptreeNnCursorOpenSpan wraps MEOS C function sptree_nn_cursor_open_span.
+func SptreeNnCursorOpenSpan(sptree unsafe.Pointer, query *Span) (_r0 unsafe.Pointer, _err error) {
+	C.meos_errno_reset()
+	_cret := C.sptree_nn_cursor_open_span((*C.struct_SPTree)(unsafe.Pointer(sptree)), query._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return unsafe.Pointer(_cret), nil
+}
+
+// SptreeInsertTBOX wraps MEOS C function sptree_insert_tbox.
+func SptreeInsertTBOX(sptree unsafe.Pointer, bbox *TBox, id int64) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.sptree_insert_tbox((*C.struct_SPTree)(unsafe.Pointer(sptree)), bbox._inner, C.int64_t(id))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// SptreeLoadTBOX wraps MEOS C function sptree_load_tbox.
+func SptreeLoadTBOX(sptree unsafe.Pointer, boxes *TBox, ids unsafe.Pointer, count int) (_r0 bool, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "SptreeLoadTBOX(count)"); _err != nil {
+		return
+	}
+	C.meos_errno_reset()
+	_cret := C.sptree_load_tbox((*C.struct_SPTree)(unsafe.Pointer(sptree)), boxes._inner, (*C.int64_t)(unsafe.Pointer(ids)), C.int(_n_count))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// SptreeSearchTBOX wraps MEOS C function sptree_search_tbox.
+func SptreeSearchTBOX(sptree unsafe.Pointer, op IndexSearchOp, query *TBox) (_r0 int, _r1 *MeosArray, _err error) {
+	var _out_result C.MeosArray
+	C.meos_errno_reset()
+	_cret := C.sptree_search_tbox((*C.struct_SPTree)(unsafe.Pointer(sptree)), C.IndexSearchOp(op), query._inner, &_out_result)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return int(_cret), &MeosArray{_inner: &_out_result}, nil
+}
+
+// SptreeNnCursorOpenTBOX wraps MEOS C function sptree_nn_cursor_open_tbox.
+func SptreeNnCursorOpenTBOX(sptree unsafe.Pointer, query *TBox) (_r0 unsafe.Pointer, _err error) {
+	C.meos_errno_reset()
+	_cret := C.sptree_nn_cursor_open_tbox((*C.struct_SPTree)(unsafe.Pointer(sptree)), query._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return unsafe.Pointer(_cret), nil
+}
+
+// SptreeInsertSTBOX wraps MEOS C function sptree_insert_stbox.
+func SptreeInsertSTBOX(sptree unsafe.Pointer, bbox *STBox, id int64) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.sptree_insert_stbox((*C.struct_SPTree)(unsafe.Pointer(sptree)), bbox._inner, C.int64_t(id))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// SptreeLoadSTBOX wraps MEOS C function sptree_load_stbox.
+func SptreeLoadSTBOX(sptree unsafe.Pointer, boxes *STBox, ids unsafe.Pointer, count int) (_r0 bool, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "SptreeLoadSTBOX(count)"); _err != nil {
+		return
+	}
+	C.meos_errno_reset()
+	_cret := C.sptree_load_stbox((*C.struct_SPTree)(unsafe.Pointer(sptree)), boxes._inner, (*C.int64_t)(unsafe.Pointer(ids)), C.int(_n_count))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// SptreeSearchSTBOX wraps MEOS C function sptree_search_stbox.
+func SptreeSearchSTBOX(sptree unsafe.Pointer, op IndexSearchOp, query *STBox) (_r0 int, _r1 *MeosArray, _err error) {
+	var _out_result C.MeosArray
+	C.meos_errno_reset()
+	_cret := C.sptree_search_stbox((*C.struct_SPTree)(unsafe.Pointer(sptree)), C.IndexSearchOp(op), query._inner, &_out_result)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return int(_cret), &MeosArray{_inner: &_out_result}, nil
+}
+
+// SptreeNnCursorOpenSTBOX wraps MEOS C function sptree_nn_cursor_open_stbox.
+func SptreeNnCursorOpenSTBOX(sptree unsafe.Pointer, query *STBox) (_r0 unsafe.Pointer, _err error) {
+	C.meos_errno_reset()
+	_cret := C.sptree_nn_cursor_open_stbox((*C.struct_SPTree)(unsafe.Pointer(sptree)), query._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return unsafe.Pointer(_cret), nil
 }
 
 // MeosInitializeTimezone wraps MEOS C function meos_initialize_timezone.

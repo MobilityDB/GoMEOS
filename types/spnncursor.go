@@ -52,20 +52,6 @@ func SPNNCursorFromPointer(p unsafe.Pointer) *SPNNCursor {
 	return v
 }
 
-// SPNNCursorOpen is MEOS sptree_nn_cursor_open.
-func SPNNCursorOpen(sptree *SPTree, query unsafe.Pointer) (*SPNNCursor, error) {
-	defer runtime.KeepAlive(sptree)
-	_r0, _err := functions.SptreeNnCursorOpen(sptree.Pointer(), query)
-	if _err != nil {
-		return nil, _err
-	}
-	_res := SPNNCursorFromPointer(_r0)
-	if _res != nil {
-		keepAlive(_res, sptree)
-	}
-	return _res, nil
-}
-
 // Next is MEOS sptree_nn_cursor_next.
 func (x *SPNNCursor) Next() (int64, float64, bool, error) {
 	defer runtime.KeepAlive(x)
@@ -84,4 +70,64 @@ func (x *SPNNCursor) Next() (int64, float64, bool, error) {
 func (x *SPNNCursor) Close() error {
 	x.handle.Free()
 	return nil
+}
+
+// SPNNCursorOpenSpan is MEOS sptree_nn_cursor_open_span.
+func SPNNCursorOpenSpan(sptree *SPTree, query *Span) (*SPNNCursor, error) {
+	defer runtime.KeepAlive(sptree)
+	defer runtime.KeepAlive(query)
+	_r0, _err := functions.SptreeNnCursorOpenSpan(sptree.Pointer(), functions.SpanFromPointer(query.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	_res := SPNNCursorFromPointer(_r0)
+	if _res != nil {
+		keepAlive(_res, sptree)
+	}
+	return _res, nil
+}
+
+// SPNNCursorOpenTbox is MEOS sptree_nn_cursor_open_tbox.
+func SPNNCursorOpenTbox(sptree *SPTree, query *TBox) (*SPNNCursor, error) {
+	defer runtime.KeepAlive(sptree)
+	defer runtime.KeepAlive(query)
+	_r0, _err := functions.SptreeNnCursorOpenTBOX(sptree.Pointer(), functions.TBoxFromPointer(query.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	_res := SPNNCursorFromPointer(_r0)
+	if _res != nil {
+		keepAlive(_res, sptree)
+	}
+	return _res, nil
+}
+
+// SPNNCursorOpenStbox is MEOS sptree_nn_cursor_open_stbox.
+func SPNNCursorOpenStbox(sptree *SPTree, query *STBox) (*SPNNCursor, error) {
+	defer runtime.KeepAlive(sptree)
+	defer runtime.KeepAlive(query)
+	_r0, _err := functions.SptreeNnCursorOpenSTBOX(sptree.Pointer(), functions.STBoxFromPointer(query.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	_res := SPNNCursorFromPointer(_r0)
+	if _res != nil {
+		keepAlive(_res, sptree)
+	}
+	return _res, nil
+}
+
+// SPNNCursorOpenTpcbox is MEOS sptree_nn_cursor_open_tpcbox.
+func SPNNCursorOpenTpcbox(sptree *SPTree, query *TPCBox) (*SPNNCursor, error) {
+	defer runtime.KeepAlive(sptree)
+	defer runtime.KeepAlive(query)
+	_r0, _err := functions.SptreeNnCursorOpenTpcbox(sptree.Pointer(), functions.TPCBoxFromPointer(query.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	_res := SPNNCursorFromPointer(_r0)
+	if _res != nil {
+		keepAlive(_res, sptree)
+	}
+	return _res, nil
 }

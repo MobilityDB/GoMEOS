@@ -52,20 +52,6 @@ func RTreeNNCursorFromPointer(p unsafe.Pointer) *RTreeNNCursor {
 	return v
 }
 
-// RTreeNNCursorOpen is MEOS rtree_nn_cursor_open.
-func RTreeNNCursorOpen(rtree *RTree, query unsafe.Pointer) (*RTreeNNCursor, error) {
-	defer runtime.KeepAlive(rtree)
-	_r0, _err := functions.RtreeNnCursorOpen(functions.RTreeFromPointer(rtree.Pointer()), query)
-	if _err != nil {
-		return nil, _err
-	}
-	_res := RTreeNNCursorFromPointer(_r0)
-	if _res != nil {
-		keepAlive(_res, rtree)
-	}
-	return _res, nil
-}
-
 // Next is MEOS rtree_nn_cursor_next.
 func (x *RTreeNNCursor) Next() (int64, float64, bool, error) {
 	defer runtime.KeepAlive(x)
@@ -84,4 +70,64 @@ func (x *RTreeNNCursor) Next() (int64, float64, bool, error) {
 func (x *RTreeNNCursor) Close() error {
 	x.handle.Free()
 	return nil
+}
+
+// RTreeNNCursorOpenSpan is MEOS rtree_nn_cursor_open_span.
+func RTreeNNCursorOpenSpan(rtree *RTree, query *Span) (*RTreeNNCursor, error) {
+	defer runtime.KeepAlive(rtree)
+	defer runtime.KeepAlive(query)
+	_r0, _err := functions.RtreeNnCursorOpenSpan(functions.RTreeFromPointer(rtree.Pointer()), functions.SpanFromPointer(query.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	_res := RTreeNNCursorFromPointer(_r0)
+	if _res != nil {
+		keepAlive(_res, rtree)
+	}
+	return _res, nil
+}
+
+// RTreeNNCursorOpenTbox is MEOS rtree_nn_cursor_open_tbox.
+func RTreeNNCursorOpenTbox(rtree *RTree, query *TBox) (*RTreeNNCursor, error) {
+	defer runtime.KeepAlive(rtree)
+	defer runtime.KeepAlive(query)
+	_r0, _err := functions.RtreeNnCursorOpenTBOX(functions.RTreeFromPointer(rtree.Pointer()), functions.TBoxFromPointer(query.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	_res := RTreeNNCursorFromPointer(_r0)
+	if _res != nil {
+		keepAlive(_res, rtree)
+	}
+	return _res, nil
+}
+
+// RTreeNNCursorOpenStbox is MEOS rtree_nn_cursor_open_stbox.
+func RTreeNNCursorOpenStbox(rtree *RTree, query *STBox) (*RTreeNNCursor, error) {
+	defer runtime.KeepAlive(rtree)
+	defer runtime.KeepAlive(query)
+	_r0, _err := functions.RtreeNnCursorOpenSTBOX(functions.RTreeFromPointer(rtree.Pointer()), functions.STBoxFromPointer(query.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	_res := RTreeNNCursorFromPointer(_r0)
+	if _res != nil {
+		keepAlive(_res, rtree)
+	}
+	return _res, nil
+}
+
+// RTreeNNCursorOpenTpcbox is MEOS rtree_nn_cursor_open_tpcbox.
+func RTreeNNCursorOpenTpcbox(rtree *RTree, query *TPCBox) (*RTreeNNCursor, error) {
+	defer runtime.KeepAlive(rtree)
+	defer runtime.KeepAlive(query)
+	_r0, _err := functions.RtreeNnCursorOpenTpcbox(functions.RTreeFromPointer(rtree.Pointer()), functions.TPCBoxFromPointer(query.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	_res := RTreeNNCursorFromPointer(_r0)
+	if _res != nil {
+		keepAlive(_res, rtree)
+	}
+	return _res, nil
 }

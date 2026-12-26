@@ -156,7 +156,7 @@ func TestCursorKeepsItsTree(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			if _, err := tree.Insert(s.Pointer(), int64(i+1)); err != nil {
+			if _, err := tree.InsertSpan(&s.Span, int64(i+1)); err != nil {
 				t.Fatal(err)
 			}
 			runtime.KeepAlive(s)
@@ -165,7 +165,7 @@ func TestCursorKeepsItsTree(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		c, err := RTreeNNCursorOpen(tree, q.Pointer())
+		c, err := RTreeNNCursorOpenSpan(tree, &q.Span)
 		if err != nil {
 			t.Fatal(err)
 		}
