@@ -262,12 +262,13 @@ TYPE_MAP: dict[str, TypeMapping] = {
     "const char *":      TypeMapping("string",   "C.CString({})",                     "C.GoString({})"),
     # PostgreSQL ``text`` is a varlena envelope around a Go string. MEOS
     # exposes the canonical converters ``cstring_to_text`` / ``text_to_cstring``
-    # (public, exported, in the catalog): a Go string becomes
-    # ``C.cstring_to_text(C.CString(s))`` in and ``C.GoString(C.text_to_cstring(t))``
-    # out.  The catalog keeps the name ``text`` and defines it as ``struct varlena``;
-    # the binding answers the kept name with a string rather than the envelope.
-    "text *":            TypeMapping("string",   "C.cstring_to_text(C.CString({}))",  "C.GoString(C.text_to_cstring({}))"),
-    "const text *":      TypeMapping("string",   "C.cstring_to_text(C.CString({}))",  "C.GoString(C.text_to_cstring({}))"),
+    # (public, exported, in the catalog): a Go string becomes ``cText(s)`` in,
+    # which frees the C string it is made from, and ``goText(t)`` out, which frees
+    # the text MEOS answers and the string made of it (cgo.go).  The catalog keeps
+    # the name ``text`` and defines it as ``struct varlena``; the binding answers
+    # the kept name with a string rather than the envelope.
+    "text *":            TypeMapping("string",   "cText({})",  "goText({})"),
+    "const text *":      TypeMapping("string",   "cText({})",  "goText({})"),
 }
 
 # Opaque MEOS struct pointers mapped to GoMEOS wrapper types.  When the
@@ -723,8 +724,8 @@ def _go_slice_elem(base: str, stars: int) -> tuple[str, str] | None:
         # ``char **`` -> []string; each element is a C string.
         return "string", "C.GoString($x)"
     if stars == 2 and base == "text":
-        # ``text **`` -> []string via text2cstring per element.
-        return "string", "C.GoString(C.text_to_cstring($x))"
+        # ``text **`` -> []string, each element read and freed by goText.
+        return "string", "goText($x)"
     if stars == 1:
         scalar = TYPE_MAP.get(base)
         if scalar is not None:
@@ -1099,7 +1100,7 @@ def emit_function(entry: dict) -> EmittedFunc:
             elem = _go_slice_elem(base, stars)
             if elem is None and stars == 2 and base == "text":
                 # ``text **`` array returns lower to []string.
-                elem = ("string", "C.GoString(C.text_to_cstring($x))")
+                elem = ("string", "goText($x)")
             if elem is not None:
                 is_array_return = True
                 array_elem_go, array_elem_ctor = elem
@@ -1204,7 +1205,7 @@ def emit_function(entry: dict) -> EmittedFunc:
                 local = f"_out_{pname}"
                 deferred.append(f"var {local} *C.text")
                 inner_args.append(f"&{local}")
-                extra_returns.append(("string", local, f"C.GoString(C.text_to_cstring({local}))"))
+                extra_returns.append(("string", local, f"goText({local})"))
                 continue
             # Scalar slice output (``TimestampTz **time_bins`` and friends)
             # is left as TODO: the parallel output array needs post-call
@@ -1293,7 +1294,8 @@ def emit_function(entry: dict) -> EmittedFunc:
         if stars == 2 and base == "text" and i + 1 < len(params) and classes[i + 1] == "ARRAY_LENGTH":
             local = f"_c_{pname}"
             deferred.append(f"{local} := make([]*C.text, len({pname}))")
-            deferred.append(f"for _i, _v := range {pname} {{ {local}[_i] = C.cstring_to_text(C.CString(_v)) }}")
+            deferred.append(f"for _i, _v := range {pname} {{ {local}[_i] = cText(_v) }}")
+            deferred.append(f"defer func() {{ for _, _t := range {local} {{ C.free(unsafe.Pointer(_t)) }} }}()")
             go_args.append(f"{pname} []string")
             inner_args.append(f"(**C.text)(unsafe.Pointer(&{local}[0]))")
             continue
@@ -1611,13 +1613,31 @@ func Free(p unsafe.Pointer) {
 // it: a text crosses as a Go string, alone (TYPE_MAP's `text *`) or as an
 // element of an array. A nil text answers "".
 func TakeText(p unsafe.Pointer) string {
-	if p == nil {
+	return goText((*C.text)(p))
+}
+
+// goText copies the string of a text MEOS answered, which the caller owns (the
+// catalog's `ownership: caller` of every function answering a `text *`), and
+// frees the text with the string text_to_cstring makes of it, as a wrapper frees
+// a `char *` it answers once C.GoString has copied it (#_free_returned_string).
+// A nil text answers "".
+func goText(t *C.text) string {
+	if t == nil {
 		return ""
 	}
-	defer C.meos_free(p)
-	s := C.text_to_cstring((*C.text)(p))
+	defer C.meos_free(unsafe.Pointer(t))
+	s := C.text_to_cstring(t)
 	defer C.meos_free(unsafe.Pointer(s))
 	return C.GoString(s)
+}
+
+// cText answers the text cstring_to_text makes of s for a MEOS function taking
+// it, freeing the C string it is made from; the wrapper frees the text once
+// the call returns.
+func cText(s string) *C.text {
+	cs := C.CString(s)
+	defer C.free(unsafe.Pointer(cs))
+	return C.cstring_to_text(cs)
 }
 
 // MakeTexts answers the texts cstring_to_text makes of the strings, an array of
@@ -1626,9 +1646,7 @@ func TakeText(p unsafe.Pointer) string {
 func MakeTexts(strs []string) ([]unsafe.Pointer, func()) {
 	out := make([]unsafe.Pointer, len(strs))
 	for i, str := range strs {
-		cs := C.CString(str)
-		out[i] = unsafe.Pointer(C.cstring_to_text(cs))
-		C.free(unsafe.Pointer(cs))
+		out[i] = unsafe.Pointer(cText(str))
 	}
 	return out, func() {
 		for _, t := range out {

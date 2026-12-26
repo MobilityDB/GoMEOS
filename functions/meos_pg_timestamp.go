@@ -157,7 +157,7 @@ func AddTimestamptzInterval(tstz int64, interv *Interval) (_r0 int64, _err error
 
 // AddTimestamptzIntervalAtZone wraps MEOS C function add_timestamptz_interval_at_zone.
 func AddTimestamptzIntervalAtZone(tstz int64, interv *Interval, zone string) (_r0 int64, _err error) {
-	_c_zone := C.cstring_to_text(C.CString(zone))
+	_c_zone := cText(zone)
 	defer C.free(unsafe.Pointer(_c_zone))
 	C.meos_errno_reset()
 	_cret := C.add_timestamptz_interval_at_zone(C.TimestampTz(tstz), interv._inner, _c_zone)
@@ -399,7 +399,7 @@ func MinusTimestamptzInterval(tstz int64, interv *Interval) (_r0 int64, _err err
 
 // MinusTimestamptzIntervalAtZone wraps MEOS C function minus_timestamptz_interval_at_zone.
 func MinusTimestamptzIntervalAtZone(tstz int64, interv *Interval, zone string) (_r0 int64, _err error) {
-	_c_zone := C.cstring_to_text(C.CString(zone))
+	_c_zone := cText(zone)
 	defer C.free(unsafe.Pointer(_c_zone))
 	C.meos_errno_reset()
 	_cret := C.minus_timestamptz_interval_at_zone(C.TimestampTz(tstz), interv._inner, _c_zone)
@@ -481,7 +481,7 @@ func TimestampBin(ts int64, stride *Interval, origin int64) (_r0 int64, _err err
 
 // TimestampExtract wraps MEOS C function timestamp_extract.
 func TimestampExtract(ts int64, units string) (_r0 unsafe.Pointer, _err error) {
-	_c_units := C.cstring_to_text(C.CString(units))
+	_c_units := cText(units)
 	defer C.free(unsafe.Pointer(_c_units))
 	C.meos_errno_reset()
 	_cret := C.timestamp_extract(C.Timestamp(ts), _c_units)
@@ -538,7 +538,7 @@ func TimeOfDay() (_r0 string, _err error) {
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return C.GoString(C.text_to_cstring(_cret)), nil
+	return goText(_cret), nil
 }
 
 // TimestampLarger wraps MEOS C function timestamp_larger.
@@ -573,7 +573,7 @@ func TimestampOverlaps(ts1 int64, te1 int64, ts2 int64, te2 int64) (_r0 bool, _e
 
 // TimestampPart wraps MEOS C function timestamp_part.
 func TimestampPart(ts int64, units string) (_r0 float64, _err error) {
-	_c_units := C.cstring_to_text(C.CString(units))
+	_c_units := cText(units)
 	defer C.free(unsafe.Pointer(_c_units))
 	C.meos_errno_reset()
 	_cret := C.timestamp_part(C.Timestamp(ts), _c_units)
@@ -615,7 +615,7 @@ func TimestampToTimestamptz(ts int64) (_r0 int64, _err error) {
 
 // TimestampTrunc wraps MEOS C function timestamp_trunc.
 func TimestampTrunc(ts int64, units string) (_r0 int64, _err error) {
-	_c_units := C.cstring_to_text(C.CString(units))
+	_c_units := cText(units)
 	defer C.free(unsafe.Pointer(_c_units))
 	C.meos_errno_reset()
 	_cret := C.timestamp_trunc(C.Timestamp(ts), _c_units)
@@ -627,7 +627,7 @@ func TimestampTrunc(ts int64, units string) (_r0 int64, _err error) {
 
 // TimestampZone wraps MEOS C function timestamp_zone.
 func TimestampZone(ts int64, zone string) (_r0 int64, _err error) {
-	_c_zone := C.cstring_to_text(C.CString(zone))
+	_c_zone := cText(zone)
 	defer C.free(unsafe.Pointer(_c_zone))
 	C.meos_errno_reset()
 	_cret := C.timestamp_zone(C.Timestamp(ts), _c_zone)
@@ -669,7 +669,7 @@ func TimestamptzBin(tstz int64, stride *Interval, origin int64) (_r0 int64, _err
 
 // TimestamptzExtract wraps MEOS C function timestamptz_extract.
 func TimestamptzExtract(tstz int64, units string) (_r0 unsafe.Pointer, _err error) {
-	_c_units := C.cstring_to_text(C.CString(units))
+	_c_units := cText(units)
 	defer C.free(unsafe.Pointer(_c_units))
 	C.meos_errno_reset()
 	_cret := C.timestamptz_extract(C.TimestampTz(tstz), _c_units)
@@ -721,7 +721,7 @@ func TimestamptzMake(year int32, month int32, day int32, hour int32, min int32, 
 
 // TimestamptzMakeAtTimezone wraps MEOS C function timestamptz_make_at_timezone.
 func TimestamptzMakeAtTimezone(year int32, month int32, day int32, hour int32, min int32, sec float64, zone string) (_r0 int64, _err error) {
-	_c_zone := C.cstring_to_text(C.CString(zone))
+	_c_zone := cText(zone)
 	defer C.free(unsafe.Pointer(_c_zone))
 	C.meos_errno_reset()
 	_cret := C.timestamptz_make_at_timezone(C.int32_t(year), C.int32_t(month), C.int32_t(day), C.int32_t(hour), C.int32_t(min), C.double(sec), _c_zone)
@@ -743,7 +743,7 @@ func TimestamptzOverlaps(ts1 int64, te1 int64, ts2 int64, te2 int64) (_r0 bool, 
 
 // TimestamptzPart wraps MEOS C function timestamptz_part.
 func TimestamptzPart(tstz int64, units string) (_r0 float64, _err error) {
-	_c_units := C.cstring_to_text(C.CString(units))
+	_c_units := cText(units)
 	defer C.free(unsafe.Pointer(_c_units))
 	C.meos_errno_reset()
 	_cret := C.timestamptz_part(C.TimestampTz(tstz), _c_units)
@@ -785,7 +785,7 @@ func TimestamptzToTimestamp(tstz int64) (_r0 int64, _err error) {
 
 // TimestamptzTrunc wraps MEOS C function timestamptz_trunc.
 func TimestamptzTrunc(tstz int64, units string) (_r0 int64, _err error) {
-	_c_units := C.cstring_to_text(C.CString(units))
+	_c_units := cText(units)
 	defer C.free(unsafe.Pointer(_c_units))
 	C.meos_errno_reset()
 	_cret := C.timestamptz_trunc(C.TimestampTz(tstz), _c_units)
@@ -797,9 +797,9 @@ func TimestamptzTrunc(tstz int64, units string) (_r0 int64, _err error) {
 
 // TimestamptzTruncZone wraps MEOS C function timestamptz_trunc_zone.
 func TimestamptzTruncZone(tstz int64, units string, zone string) (_r0 int64, _err error) {
-	_c_units := C.cstring_to_text(C.CString(units))
+	_c_units := cText(units)
 	defer C.free(unsafe.Pointer(_c_units))
-	_c_zone := C.cstring_to_text(C.CString(zone))
+	_c_zone := cText(zone)
 	defer C.free(unsafe.Pointer(_c_zone))
 	C.meos_errno_reset()
 	_cret := C.timestamptz_trunc_zone(C.TimestampTz(tstz), _c_units, _c_zone)
@@ -811,7 +811,7 @@ func TimestamptzTruncZone(tstz int64, units string, zone string) (_r0 int64, _er
 
 // TimestamptzZone wraps MEOS C function timestamptz_zone.
 func TimestamptzZone(tstz int64, zone string) (_r0 int64, _err error) {
-	_c_zone := C.cstring_to_text(C.CString(zone))
+	_c_zone := cText(zone)
 	defer C.free(unsafe.Pointer(_c_zone))
 	C.meos_errno_reset()
 	_cret := C.timestamptz_zone(C.TimestampTz(tstz), _c_zone)

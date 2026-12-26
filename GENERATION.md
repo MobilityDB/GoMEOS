@@ -84,6 +84,13 @@ reads it:
 
 A method takes every argument of its MEOS function (`AppendTinstant` takes `expand`).
 
+A value the generated package converts to and from a Go value is released by the wrapper that
+converts it. A string MEOS takes as a `text *` is made by `cText`, which frees the C string it is made
+from, and the text is freed once the call returns; a `text *` MEOS answers, alone, through an
+out-parameter or as an element of an array, is copied and freed with the string made of it by
+`goText`, since every function answering one states `ownership` `caller`; a `char *` MEOS answers is
+freed once `C.GoString` has copied it, and a `const char *` it answers is its own.
+
 ## What is open
 
 - Rule 3: the flat layer declares each C prototype from its catalog signature, so a cgo preamble

@@ -177,7 +177,7 @@ func IntervalEq(interv1 *Interval, interv2 *Interval) (_r0 bool, _err error) {
 
 // IntervalExtract wraps MEOS C function interval_extract.
 func IntervalExtract(interv *Interval, units string) (_r0 unsafe.Pointer, _err error) {
-	_c_units := C.cstring_to_text(C.CString(units))
+	_c_units := cText(units)
 	defer C.free(unsafe.Pointer(_c_units))
 	C.meos_errno_reset()
 	_cret := C.interval_extract(interv._inner, _c_units)
@@ -329,7 +329,7 @@ func IntervalNegate(interv *Interval) (_r0 *Interval, _err error) {
 
 // IntervalPart wraps MEOS C function interval_part.
 func IntervalPart(interv *Interval, units string) (_r0 float64, _err error) {
-	_c_units := C.cstring_to_text(C.CString(units))
+	_c_units := cText(units)
 	defer C.free(unsafe.Pointer(_c_units))
 	C.meos_errno_reset()
 	_cret := C.interval_part(interv._inner, _c_units)
@@ -361,7 +361,7 @@ func IntervalSmaller(interv1 *Interval, interv2 *Interval) (_r0 *Interval, _err 
 
 // IntervalTrunc wraps MEOS C function interval_trunc.
 func IntervalTrunc(interv *Interval, units string) (_r0 *Interval, _err error) {
-	_c_units := C.cstring_to_text(C.CString(units))
+	_c_units := cText(units)
 	defer C.free(unsafe.Pointer(_c_units))
 	C.meos_errno_reset()
 	_cret := C.interval_trunc(interv._inner, _c_units)
