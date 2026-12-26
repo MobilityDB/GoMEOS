@@ -30,7 +30,6 @@ import (
 	"runtime"
 	"testing"
 	"time"
-	"unsafe"
 )
 
 // TestUnreachableValuesAreReleased reads #freed, the count of values an owner
@@ -177,10 +176,8 @@ func TestCursorKeepsItsTree(t *testing.T) {
 	if got := releasedAtLeast(before, 4); got != 4 {
 		t.Fatalf("%d values released before the cursor closes, want 4", got)
 	}
-	var id int64
-	var dist float64
 	for want := int64(1); want <= 2; want++ {
-		found, err := cursor.Next(unsafe.Pointer(&id), unsafe.Pointer(&dist))
+		id, _, found, err := cursor.Next()
 		if err != nil || !found || id != want {
 			t.Fatalf("cursor answered %d (found %v, %v), want %d", id, found, err, want)
 		}

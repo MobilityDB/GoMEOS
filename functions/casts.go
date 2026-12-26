@@ -145,10 +145,8 @@ func TimedeltaToInterval(d time.Duration) (*Interval, error) {
 // IntervalToTimedelta casts an interval through interval_to_parts; an interval
 // with months, or beyond the range of a time.Duration, is refused.
 func IntervalToTimedelta(interv *Interval) (time.Duration, error) {
-	var months, days C.int32
-	var us C.int64
-	if _, err := IntervalToParts(interv, unsafe.Pointer(&months), unsafe.Pointer(&days),
-		unsafe.Pointer(&us)); err != nil {
+	_, months, days, us, err := IntervalToParts(interv)
+	if err != nil {
 		return 0, err
 	}
 	if months != 0 {
@@ -188,11 +186,11 @@ func TimeToTimeADT(t time.Time) (int64, error) {
 
 // TimeADTToTime casts a time through time_to_parts.
 func TimeADTToTime(t int64) (time.Time, error) {
-	var us C.int64
-	if _, err := TimeToParts(t, unsafe.Pointer(&us)); err != nil {
+	_, us, err := TimeToParts(t)
+	if err != nil {
 		return time.Time{}, err
 	}
-	return clockTime(int64(us), time.UTC)
+	return clockTime(us, time.UTC)
 }
 
 // TimetzToTimetzADT casts the clock of t and the offset of its zone through
@@ -213,10 +211,9 @@ func TimetzToTimetzADT(t time.Time) (unsafe.Pointer, error) {
 // TimetzADTToTimetz casts a time with time zone through timetz_to_parts, its
 // offset as a fixed zone.
 func TimetzADTToTimetz(timetz unsafe.Pointer) (time.Time, error) {
-	var us C.int64
-	var offset C.int32
-	if _, err := TimetzToParts(timetz, unsafe.Pointer(&us), unsafe.Pointer(&offset)); err != nil {
+	_, us, offset, err := TimetzToParts(timetz)
+	if err != nil {
 		return time.Time{}, err
 	}
-	return clockTime(int64(us), time.FixedZone("", int(offset)))
+	return clockTime(us, time.FixedZone("", int(offset)))
 }

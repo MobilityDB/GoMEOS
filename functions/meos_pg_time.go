@@ -398,13 +398,14 @@ func TimeToInterval(time int64) (_r0 *Interval, _err error) {
 }
 
 // TimeToParts wraps MEOS C function time_to_parts.
-func TimeToParts(time int64, us unsafe.Pointer) (_r0 bool, _err error) {
+func TimeToParts(time int64) (_r0 bool, _r1 int64, _err error) {
+	var _out_us C.int64_t
 	C.meos_errno_reset()
-	_cret := C.time_to_parts(C.TimeADT(time), (*C.int64_t)(unsafe.Pointer(us)))
+	_cret := C.time_to_parts(C.TimeADT(time), &_out_us)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return bool(_cret), nil
+	return bool(_cret), int64(_out_us), nil
 }
 
 // TimeToTimetz wraps MEOS C function time_to_timetz.
@@ -666,13 +667,15 @@ func TimetzSmaller(timetz1 unsafe.Pointer, timetz2 unsafe.Pointer) (_r0 unsafe.P
 }
 
 // TimetzToParts wraps MEOS C function timetz_to_parts.
-func TimetzToParts(timetz unsafe.Pointer, us unsafe.Pointer, offset unsafe.Pointer) (_r0 bool, _err error) {
+func TimetzToParts(timetz unsafe.Pointer) (_r0 bool, _r1 int64, _r2 int32, _err error) {
+	var _out_us C.int64_t
+	var _out_offset C.int32_t
 	C.meos_errno_reset()
-	_cret := C.timetz_to_parts((*C.TimeTzADT)(unsafe.Pointer(timetz)), (*C.int64_t)(unsafe.Pointer(us)), (*C.int32_t)(unsafe.Pointer(offset)))
+	_cret := C.timetz_to_parts((*C.TimeTzADT)(unsafe.Pointer(timetz)), &_out_us, &_out_offset)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return bool(_cret), nil
+	return bool(_cret), int64(_out_us), int32(_out_offset), nil
 }
 
 // TimetzToTime wraps MEOS C function timetz_to_time.
