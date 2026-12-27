@@ -28,8 +28,6 @@ package types
 import (
 	"fmt"
 	"testing"
-
-	"github.com/MobilityDB/GoMEOS/functions"
 )
 
 // A search appends the ids it finds to the array it is given, which
@@ -52,11 +50,10 @@ func TestSearchFillsTheArrayItIsGiven(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	result, err := functions.IndexResultCreate()
+	found, err := MeosArrayCreateIndexResult()
 	if err != nil {
 		t.Fatal(err)
 	}
-	found := MeosArrayFromPointer(result.Pointer())
 	n, err := tree.SearchSpan("overlaps", &query.Span, found)
 	if err != nil {
 		t.Fatal(err)
@@ -66,7 +63,7 @@ func TestSearchFillsTheArrayItIsGiven(t *testing.T) {
 	}
 	sum := int64(0)
 	for i := 0; i < n; i++ {
-		ok, id, err := functions.IndexResultID(result, i)
+		id, ok, err := found.ID(i)
 		if err != nil || !ok {
 			t.Fatalf("id %d is not answered (%v)", i, err)
 		}

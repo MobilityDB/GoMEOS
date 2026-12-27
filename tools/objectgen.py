@@ -318,6 +318,9 @@ class Generator:
         # down to it, its signatures naming one record a class.
         self.records: dict[str, tuple[list[tuple[str, str]], str]] = {}
         self.handed: dict[str, list[dict]] = defaultdict(list)
+        # What the catalog says of each record of values answered together
+        # (#answered_record).
+        self.record_docs: dict[str, str] = {}
         # SQL type -> the class of its values (`tfloat` -> TFloat), read off each
         # class's MEOS type.
         self.sql_class = {t[2:].lower(): c for c, t in model.meostype.items()}
@@ -786,7 +789,10 @@ class Generator:
                     return None
                 rets.append(mapped[0])
                 exprs.append(mapped[1])
-            zeros = ", ".join(zero(t) for t in rets)
+            record = self.answered_record(entry, f, list(zip(rets, exprs)))
+            if record:
+                rets, exprs = [record[0]], [record[1]]
+            zeros = f"{record[0]}{{}}" if record else ", ".join(zero(t) for t in rets)
             rets.append("bool")
             body.append(f"\t_found, {', '.join(values)}, _err := {call}")
             body.append(f"\tif _err != nil {{\n\t\treturn {zeros}, false, _err\n\t}}")
@@ -825,9 +831,13 @@ class Generator:
                 body.append(f"\treturn {outs[0]}, true, nil")
                 rets.append("bool")
             else:
+                record = self.answered_record(entry, f, list(zip(rets[1:], outs[1:])), (rets[0], outs[0]))
+                if record:
+                    rets, outs = [record[0]], [record[1]]
                 body.append(f"\t{', '.join(names)}, _err := {call}")
                 body.append("\tif _err != nil {\n\t\treturn "
-                            + ", ".join(zero(r) for r in rets) + ", _err\n\t}")
+                            + (f"{record[0]}{{}}" if record else ", ".join(zero(r) for r in rets))
+                            + ", _err\n\t}")
             if not optional and (taken or kept):
                 # The answer reads the borrowed arguments until it is released, so
                 # its handle keeps theirs (#keepAlive); the arguments the call
@@ -873,6 +883,36 @@ class Generator:
         return f"// {name} is MEOS {fname}.\n{head}\n" + "\n".join(body) + "\n}\n"
 
     # -- rows ---------------------------------------------------------------
+
+    def answered_record(self, entry: dict, f: dict, written: list[tuple[str, str]],
+                        result: tuple[str, str] | None = None) -> tuple[str, str] | None:
+        """`(type, expression)` of the record holding the values a member answers
+        together, as the catalog states it (`methods[].record`,
+        `objectModel.records`): each field is the value MEOS writes through the
+        parameter it names, or the function's own result. `written` gives the Go type
+        and expression of each value written, in the order of its parameters, and
+        `result` those of the result. None for a member the catalog names no record
+        of."""
+        stated = entry.get("record")
+        if not stated:
+            return None
+        outs = [p["name"] for p in f["params"]
+                if p["name"] in ((f.get("shape") or {}).get("outParams") or [])]
+        if len(outs) != len(written):
+            raise ValueError(f"{f['name']}: {len(outs)} parameters are written and "
+                             f"{len(written)} values are read")
+        values = dict(zip(outs, written))
+        rec, fields, exprs = stated["name"], [], []
+        for field in stated["fields"]:
+            value = result if field.get("result") else values.get(field["param"])
+            if value is None:
+                raise ValueError(f"{f['name']}: no value answers the field {field['name']} of {rec}")
+            fields.append((pascal(field["name"]), value[0]))
+            exprs.append(value[1])
+        if self.records.setdefault(rec, (fields, f["name"]))[0] != fields:
+            raise ValueError(f"{f['name']}: the record {rec} has other fields elsewhere")
+        self.record_docs[rec] = self.m.om["records"][rec]["doc"]
+        return rec, f"{rec}{{" + ", ".join(f"{n}: {e}" for (n, _), e in zip(fields, exprs)) + "}"
 
     # The Go width a scalar field of a structure is read at, by its C type: C's
     # `int` is 32 bits where Go's is the word, so a field is read at its own width
@@ -1194,7 +1234,9 @@ class Generator:
         for name, (fields, of) in sorted(self.records.items()):
             # The field types in one column, as gofmt aligns them.
             width = max(len(n) for n, _ in fields)
-            out.append(f"// {name} is a row of {of}.\ntype {name} struct {{\n"
+            doc = self.record_docs.get(name)
+            said = f"{doc[0].lower()}{doc[1:]}" if doc else f"a row of {of}."
+            out.append(f"// {name} is {said}\ntype {name} struct {{\n"
                        + "".join(f"\t{n.ljust(width)} {t}\n" for n, t in fields) + "}\n")
         return "\n".join(out)
 

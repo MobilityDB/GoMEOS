@@ -53,16 +53,16 @@ func SPNNCursorFromPointer(p unsafe.Pointer) *SPNNCursor {
 }
 
 // Next is MEOS sptree_nn_cursor_next.
-func (x *SPNNCursor) Next() (int64, float64, bool, error) {
+func (x *SPNNCursor) Next() (IndexNeighbor, bool, error) {
 	defer runtime.KeepAlive(x)
 	_found, _value1, _value2, _err := functions.SptreeNnCursorNext(x.Pointer())
 	if _err != nil {
-		return 0, 0, false, _err
+		return IndexNeighbor{}, false, _err
 	}
 	if !_found {
-		return 0, 0, false, nil
+		return IndexNeighbor{}, false, nil
 	}
-	return _value1, _value2, true, nil
+	return IndexNeighbor{ID: _value1, Distance: _value2}, true, nil
 }
 
 // Close is MEOS sptree_nn_cursor_close: it releases the value now,

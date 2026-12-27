@@ -55,18 +55,17 @@ func TestLoadTakesOneBoxForEachID(t *testing.T) {
 	if _, err := tree.LoadSpan(boxes, []int64{10, 20, 40}); err != nil {
 		t.Fatal(err)
 	}
-	result, err := functions.IndexResultCreate()
+	found, err := MeosArrayCreateIndexResult()
 	if err != nil {
 		t.Fatal(err)
 	}
-	found := MeosArrayFromPointer(result.Pointer())
 	n, err := tree.SearchSpan("overlaps", intSpans(t, "[1, 3)")[0], found)
 	if err != nil {
 		t.Fatal(err)
 	}
 	sum := int64(0)
 	for i := 0; i < n; i++ {
-		_, id, err := functions.IndexResultID(result, i)
+		id, _, err := found.ID(i)
 		if err != nil {
 			t.Fatal(err)
 		}

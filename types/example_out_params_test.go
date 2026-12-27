@@ -26,9 +26,10 @@
 package types_test
 
 // A value MEOS writes through a parameter the catalog lists in shape.outParams
-// reaches Go as an extra result, never as a pointer the caller allocates: the
-// circle bounding a geometry answers its centre and its radius, and a bool
-// function answers its values with an ok that is false when there are none.
+// reaches Go as an extra result, never as a pointer the caller allocates: a bool
+// function answers its values with an ok that is false when there are none, and the
+// values the catalog names a record of are that record, as the center and the
+// radius of the circle bounding a geometry are.
 
 import (
 	"fmt"
@@ -38,9 +39,9 @@ import (
 
 func ExampleGeometry_MinimumBoundingRadius() {
 	line, _ := types.GeometryFromText("LINESTRING(0 0,2 0)")
-	centre, radius, err := line.MinimumBoundingRadius()
-	text, _ := centre.AsText(6)
-	fmt.Println(text, radius, err)
+	circle, err := line.MinimumBoundingRadius()
+	text, _ := circle.Center.AsText(6)
+	fmt.Println(text, circle.Radius, err)
 	// Output:
 	// POINT(1 0) 1 <nil>
 }
