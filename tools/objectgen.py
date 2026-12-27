@@ -441,6 +441,33 @@ class Generator:
             return (self.qualify(go_type), expr)
         return None
 
+    def blocks_of(self, f: dict, c_of: dict[str, str]) -> tuple[dict[str, dict], dict[str, str]]:
+        """The blocks of rows a function takes, read as #blocks_of of MEOS.NET's
+        tools/objectgen.py reads them: a layout a SQL signature states
+        (`sqlSignatures[].inputShape`) with rows or columns is one slice of rows to the
+        caller, and to MEOS its elements row by row, its rows, its columns, its count
+        and either its NULL flags or the value a NULL element passes
+        (`raster_set_values` takes the pixels of a block and the pixels it leaves).
+        Answers the blocks by the parameter holding their elements and, by parameter,
+        what the call passes for each other part."""
+        blocks: dict[str, dict] = {}
+        parts: dict[str, str] = {}
+        for s in f.get("sqlSignatures") or []:
+            for lay in (s.get("inputShape") or {}).values():
+                if not (lay.get("rows") or lay.get("columns")):
+                    continue
+                name = codegen._go_param_name(lay["values"])
+                base, _ = codegen._strip_qualifiers(c_of[name])
+                maker, element, _kind = codegen.ARRAY_MAKERS[base]
+                nulls = codegen._go_param_name(lay["nulls"]) if lay.get("nulls") else None
+                blocks[name] = {"maker": maker, "element": element, "nulls": nulls,
+                                "null": lay.get("nullElement") or ("false" if element == "bool" else "0")}
+                for part, local in (("rows", f"_height_{name}"), ("columns", f"_width_{name}"),
+                                    ("count", f"len(_elems_{name})"), ("nulls", f"_p_{nulls}")):
+                    if lay.get(part):
+                        parts[codegen._go_param_name(lay[part])] = local
+        return blocks, parts
+
     # -- emission ---------------------------------------------------------
 
     def method_for(self, cls: str, entry: dict, receiver: str | None = None) -> str | None:
@@ -509,16 +536,15 @@ class Generator:
         length_of.update({length: arr for arr, (length, _) in class_inputs.items()})
         # An array of scalars or of structures the shape lists in `inputArrays` is
         # taken as a slice, written into the C array the call reads (#array_makers of
-        # tools/codegen.py). A function whose SQL signatures state a block of
-        # values (`inputShape`) counts more than one array, so it takes its pointers.
+        # tools/codegen.py).
         value_inputs = {}
-        blocks = any(sig_.get("inputShape") for sig_ in f.get("sqlSignatures") or [])
+        blocks, block_parts = self.blocks_of(f, c_of)
         in_sig = {n for n, _ in sig.params}
         nullable_arrays = set(shape.get("nullable") or [])
         steps: dict[str, list[tuple[str, bool]]] = {}
         for a in shape.get("inputArrays") or []:
             arr, length = codegen._go_param_name(a["param"]), a.get("lengthFrom") or {}
-            if length.get("kind") != "param" or blocks:
+            if length.get("kind") != "param" or arr in blocks or arr in block_parts:
                 continue
             count = codegen._go_param_name(length["name"])
             maker = codegen.ARRAY_MAKERS.get(
@@ -527,7 +553,7 @@ class Generator:
             if arr not in byte_inputs and arr not in class_inputs and maker and {arr, count} <= in_sig:
                 held = (self.class_of_pointer("unsafe.Pointer", f"{a['element']['canonical']} *")
                         if maker[2] == "struct" else None)
-                if maker[2] == "scalar" or held:
+                if maker[2] in ("scalar", "written") or held:
                     value_inputs[arr] = (count, maker, held)
             if arr in byte_inputs or arr in class_inputs or arr in value_inputs:
                 steps.setdefault(count, []).append((arr, a["param"] in nullable_arrays))
@@ -639,8 +665,30 @@ class Generator:
                 decl.append(f"{ident(pname)} []*{held}")
                 args.append(local)
                 continue
+            if pname in blocks:
+                b = blocks[pname]
+                nulls = f"_nulls_{pname}" if b["nulls"] else "_"
+                prelude.append(
+                    f"\t_elems_{pname}, {nulls}, _height_{pname}, _width_{pname}, _err := "
+                    f"functions.Block(\"{ident(pname)}\", {ident(pname)}, {b['null']}, "
+                    f"{'true' if pname in nullable else 'false'})\n"
+                    f"\tif _err != nil {{\n\t\t@FAILED@\n\t}}\n"
+                    f"\t_p_{pname}, _free_{pname} := functions.{b['maker']}(_elems_{pname})\n"
+                    f"\tdefer _free_{pname}()")
+                if b["nulls"]:
+                    prelude.append(
+                        f"\t_p_{b['nulls']}, _free_{b['nulls']} := functions.MakeBoolArray({nulls})\n"
+                        f"\tdefer _free_{b['nulls']}()")
+                decl.append(f"{ident(pname)} [][]*{b['element']}")
+                args.append(f"_p_{pname}")
+                continue
+            if pname in block_parts:
+                args.append(block_parts[pname])
+                continue
             if pname in value_inputs:
                 _, (maker, elem, kind), held = value_inputs[pname]
+                if kind == "written":
+                    elem = f"functions.{elem}"
                 local, given = f"_p_{pname}", ident(pname)
                 if kind == "struct":
                     given = f"_ptrs_{pname}"
@@ -863,6 +911,7 @@ class Generator:
                 checks.append(f"\tif {o} != nil {{\n\t\t" + test.replace("\n", "\n\t") + "\n\t}"
                               if optional_ else "\t" + test)
         body[0:0] = checks
+        body = [line.replace("@FAILED@", failed) for line in body]
         head = (f"func ({self.receiver(cls)}) {name}({', '.join(decl)}) {result} {{"
                 if recv is not None else
                 f"func {name}({', '.join(decl)}) {result} {{")

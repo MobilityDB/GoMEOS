@@ -187,6 +187,36 @@ func InStep(first string, n int, other string, m int) error {
 	return nil
 }
 
+// Block lays out a block of values, the rows a caller states as one slice each, as
+// the elements MEOS reads row by row, with its height and its width. A nil element
+// is a NULL: it passes the value null and its flag is set. The rows hold the same
+// number of elements, and name is the argument a refusal names; a nil block is one
+// the call goes without where MEOS accepts it (optional).
+func Block[T any](name string, block [][]*T, null T, optional bool) (elems []T, nulls []bool, height, width int, err error) {
+	if block == nil && optional {
+		return nil, nil, 0, 0, nil
+	}
+	if len(block) == 0 || len(block[0]) == 0 {
+		return nil, nil, 0, 0, fmt.Errorf("%s is a block of one row or more, each of one element or more", name)
+	}
+	height, width = len(block), len(block[0])
+	for _, row := range block {
+		if len(row) != width {
+			return nil, nil, 0, 0, fmt.Errorf("the rows of %s hold the same number of elements, not %d and %d",
+				name, width, len(row))
+		}
+		for _, e := range row {
+			nulls = append(nulls, e == nil)
+			if e == nil {
+				elems = append(elems, null)
+			} else {
+				elems = append(elems, *e)
+			}
+		}
+	}
+	return elems, nulls, height, width, nil
+}
+
 // takeString copies the string a MEOS writer answered at p into Go memory for the
 // size MEOS states through its size_t * out-parameter, the terminator included, as
 // #TakeBytes copies a buffer for its length. A nil string, for which MEOS wrote no
@@ -1090,6 +1120,51 @@ func MakeInt32TArray(elems []int32) (unsafe.Pointer, func()) {
 		out[i] = C.int32_t(e)
 	}
 	return p, func() { C.free(p) }
+}
+
+// PCDimensionSpec is a value of the MEOS C structure PCDimensionSpec.
+type PCDimensionSpec struct {
+	Name           string
+	Description    *string
+	Position       int32
+	Interpretation string
+	Scale          float64
+	Offset         float64
+	Active         bool
+}
+
+// MakePCDimensionSpecArray answers the C array of the values a MEOS function reads in
+// place, and the function freeing it and the copies of its strings once the call
+// returns, MEOS copying what it keeps. No value answers a nil array.
+func MakePCDimensionSpecArray(elems []PCDimensionSpec) (unsafe.Pointer, func()) {
+	if len(elems) == 0 {
+		return nil, func() {}
+	}
+	var texts []unsafe.Pointer
+	text := func(s string) *C.char {
+		c := C.CString(s)
+		texts = append(texts, unsafe.Pointer(c))
+		return c
+	}
+	p := C.calloc(C.size_t(len(elems)), C.size_t(C.sizeof_PCDimensionSpec))
+	out := unsafe.Slice((*C.PCDimensionSpec)(p), len(elems))
+	for i, e := range elems {
+		out[i].name = text(e.Name)
+		if e.Description != nil {
+			out[i].description = text(*e.Description)
+		}
+		out[i].position = C.int32_t(e.Position)
+		out[i].interpretation = text(e.Interpretation)
+		out[i].scale = C.double(e.Scale)
+		out[i].offset = C.double(e.Offset)
+		out[i].active = C.bool(e.Active)
+	}
+	return p, func() {
+		for _, t := range texts {
+			C.free(t)
+		}
+		C.free(p)
+	}
 }
 
 // MakeNpointArray answers the C array of the elements, of C type Npoint, a MEOS
