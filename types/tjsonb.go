@@ -399,8 +399,8 @@ func (x *TJsonb) ExtractPathText(path_elems []string, null_handle string) (*Temp
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// Insert is MEOS tjsonb_insert.
-func (x *TJsonb) Insert(keys []string, newjb *Jsonb, after bool) (*Temporal, error) {
+// TjsonbInsert is MEOS tjsonb_insert.
+func (x *TJsonb) TjsonbInsert(keys []string, newjb *Jsonb, after bool) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(newjb)
 	_ptrs_keys, _free_keys := functions.MakeTexts(keys)
@@ -409,7 +409,7 @@ func (x *TJsonb) Insert(keys []string, newjb *Jsonb, after bool) (*Temporal, err
 	if len(_ptrs_keys) > 0 {
 		_p_keys = unsafe.Pointer(&_ptrs_keys[0])
 	}
-	_n_count, _err := functions.Int32Of(len(keys), "len(keys) of Insert")
+	_n_count, _err := functions.Int32Of(len(keys), "len(keys) of TjsonbInsert")
 	if _err != nil {
 		return nil, _err
 	}

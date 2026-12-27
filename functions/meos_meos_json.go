@@ -531,6 +531,26 @@ func JSONTypeof(js string) (_r0 string, _err error) {
 	return goText(_cret), nil
 }
 
+// ContainedJsonbJsonb wraps MEOS C function contained_jsonb_jsonb.
+func ContainedJsonbJsonb(jb1 *Jsonb, jb2 *Jsonb) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.contained_jsonb_jsonb(jb1._inner, jb2._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// ContainsJsonbJsonb wraps MEOS C function contains_jsonb_jsonb.
+func ContainsJsonbJsonb(jb1 *Jsonb, jb2 *Jsonb) (_r0 bool, _err error) {
+	C.meos_errno_reset()
+	_cret := C.contains_jsonb_jsonb(jb1._inner, jb2._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
 // JsonbArrayElement wraps MEOS C function jsonb_array_element.
 func JsonbArrayElement(jb *Jsonb, element int) (_r0 *Jsonb, _err error) {
 	var _n_element int32
@@ -587,26 +607,6 @@ func JsonbArrayLength(jb *Jsonb) (_r0 int, _err error) {
 		return
 	}
 	return int(_cret), nil
-}
-
-// JsonbContained wraps MEOS C function jsonb_contained.
-func JsonbContained(jb1 *Jsonb, jb2 *Jsonb) (_r0 bool, _err error) {
-	C.meos_errno_reset()
-	_cret := C.jsonb_contained(jb1._inner, jb2._inner)
-	if _err = meosError(); _err != nil {
-		return
-	}
-	return bool(_cret), nil
-}
-
-// JsonbContains wraps MEOS C function jsonb_contains.
-func JsonbContains(jb1 *Jsonb, jb2 *Jsonb) (_r0 bool, _err error) {
-	C.meos_errno_reset()
-	_cret := C.jsonb_contains(jb1._inner, jb2._inner)
-	if _err = meosError(); _err != nil {
-		return
-	}
-	return bool(_cret), nil
 }
 
 // JsonbEach wraps MEOS C function jsonb_each.
