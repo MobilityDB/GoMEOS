@@ -909,6 +909,50 @@ def array_takers(idl: dict) -> str:
 ARRAY_MAKERS: dict[str, tuple[str, str, str]] = {}
 
 
+def written_maker(struct: dict) -> str | None:
+    """The Go structure standing for a catalog structure of scalars and strings no
+    class wraps, and the helper making the C array of them a function reads in place
+    (#array_makers), as #written_struct of MEOS.NET's tools/objectgen.py lays one out;
+    or None when a field is anything else. A string is a copy the call frees, and one
+    the catalog states MEOS accepts as NULL is a ``*string``."""
+    name, declared, writes = struct["name"], [], []
+    for f in struct.get("fields") or []:
+        base, stars = _strip_qualifiers(f["canonical"])
+        field, at = _go_name(f["name"]), f"out[i].{f['name']}"
+        if base == "char" and stars == 1 and f.get("nullable"):
+            declared.append((field, "*string"))
+            writes.append(f"\t\tif e.{field} != nil {{\n\t\t\t{at} = text(*e.{field})\n\t\t}}\n")
+        elif base == "char" and stars == 1:
+            declared.append((field, "string"))
+            writes.append(f"\t\t{at} = text(e.{field})\n")
+        elif stars == 0 and base in TYPE_MAP and TYPE_MAP[base].go_type not in ("", "unsafe.Pointer"):
+            declared.append((field, TYPE_MAP[base].go_type))
+            writes.append(f"\t\t{at} = {(TYPE_MAP[base].c_cast or '{}').replace('{}', f'e.{field}')}\n")
+        else:
+            return None
+    if not declared:
+        return None
+    # gofmt aligns the types of the fields
+    wide = max(len(field) for field, _ in declared)
+    return (
+        f"\n// {name} is a value of the MEOS C structure {name}.\n"
+        f"type {name} struct {{\n"
+        + "".join(f"\t{field:<{wide}} {go}\n" for field, go in declared) + "}\n"
+        f"\n// Make{name}Array answers the C array of the values a MEOS function reads in\n"
+        f"// place, and the function freeing it and the copies of its strings once the call\n"
+        f"// returns, MEOS copying what it keeps. No value answers a nil array.\n"
+        f"func Make{name}Array(elems []{name}) (unsafe.Pointer, func()) {{\n"
+        f"\tif len(elems) == 0 {{\n\t\treturn nil, func() {{}}\n\t}}\n"
+        f"\tvar texts []unsafe.Pointer\n"
+        f"\ttext := func(s string) *C.char {{\n"
+        f"\t\tc := C.CString(s)\n\t\ttexts = append(texts, unsafe.Pointer(c))\n\t\treturn c\n\t}}\n"
+        f"\tp := C.calloc(C.size_t(len(elems)), C.size_t(C.sizeof_{name}))\n"
+        f"\tout := unsafe.Slice((*C.{name})(p), len(elems))\n"
+        f"\tfor i, e := range elems {{\n" + "".join(writes) + "\t}\n"
+        f"\treturn p, func() {{\n"
+        f"\t\tfor _, t := range texts {{\n\t\t\tC.free(t)\n\t\t}}\n\t\tC.free(p)\n\t}}\n}}\n")
+
+
 def array_makers(idl: dict) -> str:
     """The Go source of the helper making the C array of each element type an
     emitted function takes an array of (``shape.inputArrays``), which fills
@@ -916,12 +960,21 @@ def array_makers(idl: dict) -> str:
     the width of its C type and a structure element is copied into the array."""
     ARRAY_MAKERS.clear()
     out = []
+    structs = {s["name"]: s for s in idl.get("structs", []) if s.get("name")}
     for entry in sorted(idl.get("functions", []), key=lambda e: e["name"]):
         if entry["name"] not in SIGNATURES:
             continue
+        # An array the call frees is one MEOS made, so no caller writes it
+        freed = {p["name"] for p in entry["params"] if p.get("ownership") == "freed"}
         for a in (entry.get("shape") or {}).get("inputArrays") or []:
             base, stars = _strip_qualifiers((a.get("element") or {}).get("canonical") or "")
             if stars or base in ARRAY_MAKERS:
+                continue
+            if base in structs and base not in WRAPPER_TYPES:
+                code = None if a["param"] in freed else written_maker(structs[base])
+                if code:
+                    ARRAY_MAKERS[base] = (f"Make{base}Array", base, "written")
+                    out.append(code)
                 continue
             if base in WRAPPER_TYPES:
                 cname = base.replace("struct ", "struct_")
@@ -1701,6 +1754,36 @@ func InStep(first string, n int, other string, m int) error {
 			first, other, n, m)
 	}
 	return nil
+}
+
+// Block lays out a block of values, the rows a caller states as one slice each, as
+// the elements MEOS reads row by row, with its height and its width. A nil element
+// is a NULL: it passes the value null and its flag is set. The rows hold the same
+// number of elements, and name is the argument a refusal names; a nil block is one
+// the call goes without where MEOS accepts it (optional).
+func Block[T any](name string, block [][]*T, null T, optional bool) (elems []T, nulls []bool, height, width int, err error) {
+	if block == nil && optional {
+		return nil, nil, 0, 0, nil
+	}
+	if len(block) == 0 || len(block[0]) == 0 {
+		return nil, nil, 0, 0, fmt.Errorf("%s is a block of one row or more, each of one element or more", name)
+	}
+	height, width = len(block), len(block[0])
+	for _, row := range block {
+		if len(row) != width {
+			return nil, nil, 0, 0, fmt.Errorf("the rows of %s hold the same number of elements, not %d and %d",
+				name, width, len(row))
+		}
+		for _, e := range row {
+			nulls = append(nulls, e == nil)
+			if e == nil {
+				elems = append(elems, null)
+			} else {
+				elems = append(elems, *e)
+			}
+		}
+	}
+	return elems, nulls, height, width, nil
 }
 
 // takeString copies the string a MEOS writer answered at p into Go memory for the

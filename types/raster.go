@@ -561,9 +561,23 @@ func (x *Raster) ValueCount(band int, exclude_nodata bool, searchvalues []float6
 }
 
 // SetValues is MEOS raster_set_values.
-func (x *Raster) SetValues(band int, x_ int, y int, width int, height int, values unsafe.Pointer, nodata unsafe.Pointer, noset unsafe.Pointer, nosetwidth int, nosetheight int, count int, keepnodata bool) (*Raster, error) {
+func (x *Raster) SetValues(band int, x_ int, y int, values [][]*float64, noset [][]*bool, keepnodata bool) (*Raster, error) {
 	defer runtime.KeepAlive(x)
-	_r0, _err := functions.RasterSetValues(x.Pointer(), band, x_, y, width, height, values, nodata, noset, nosetwidth, nosetheight, count, keepnodata)
+	_elems_values, _nulls_values, _height_values, _width_values, _err := functions.Block("values", values, 0, false)
+	if _err != nil {
+		return nil, _err
+	}
+	_p_values, _free_values := functions.MakeDoubleArray(_elems_values)
+	defer _free_values()
+	_p_nodata, _free_nodata := functions.MakeBoolArray(_nulls_values)
+	defer _free_nodata()
+	_elems_noset, _, _height_noset, _width_noset, _err := functions.Block("noset", noset, false, true)
+	if _err != nil {
+		return nil, _err
+	}
+	_p_noset, _free_noset := functions.MakeBoolArray(_elems_noset)
+	defer _free_noset()
+	_r0, _err := functions.RasterSetValues(x.Pointer(), band, x_, y, _width_values, _height_values, _p_values, _p_nodata, _p_noset, _width_noset, _height_noset, len(_elems_values), keepnodata)
 	if _err != nil {
 		return nil, _err
 	}

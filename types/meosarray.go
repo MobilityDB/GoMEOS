@@ -61,22 +61,6 @@ func MeosArrayCreate(elem_size int) (*MeosArray, error) {
 	return MeosArrayFromPointer(_r0.Pointer()), nil
 }
 
-// Add is MEOS meos_array_add.
-func (x *MeosArray) Add(value unsafe.Pointer) error {
-	defer runtime.KeepAlive(x)
-	return functions.MeosArrayAdd(functions.MeosArrayFromPointer(x.Pointer()), value)
-}
-
-// Get is MEOS meos_array_get.
-func (x *MeosArray) Get(n int) (unsafe.Pointer, error) {
-	defer runtime.KeepAlive(x)
-	_r0, _err := functions.MeosArrayGet(functions.MeosArrayFromPointer(x.Pointer()), n)
-	if _err != nil {
-		return nil, _err
-	}
-	return _r0, nil
-}
-
 // Count is MEOS meos_array_count.
 func (x *MeosArray) Count() (int, error) {
 	defer runtime.KeepAlive(x)
@@ -117,4 +101,26 @@ func (x *MeosArray) DestroyFree() error {
 	}
 	giveUp(x)
 	return nil
+}
+
+// MeosArrayCreateIndexResult is MEOS index_result_create.
+func MeosArrayCreateIndexResult() (*MeosArray, error) {
+	_r0, _err := functions.IndexResultCreate()
+	if _err != nil {
+		return nil, _err
+	}
+	return MeosArrayFromPointer(_r0.Pointer()), nil
+}
+
+// ID is MEOS index_result_id.
+func (x *MeosArray) ID(n int) (int64, bool, error) {
+	defer runtime.KeepAlive(x)
+	_found, _value, _err := functions.IndexResultID(functions.MeosArrayFromPointer(x.Pointer()), n)
+	if _err != nil {
+		return 0, false, _err
+	}
+	if !_found {
+		return 0, false, nil
+	}
+	return _value, true, nil
 }

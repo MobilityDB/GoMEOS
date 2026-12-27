@@ -59,9 +59,15 @@ func PCSchemaRegister(pcid uint32, schema *PCSchema) error {
 }
 
 // PCSchemaFromDims is MEOS meos_pc_schema_from_dims.
-func PCSchemaFromDims(pcid uint32, srid int32, compression *string, dims unsafe.Pointer, ndims int) (*PCSchema, error) {
+func PCSchemaFromDims(pcid uint32, srid int32, compression *string, dims []functions.PCDimensionSpec) (*PCSchema, error) {
 	defer runtime.KeepAlive(compression)
-	_r0, _err := functions.MeosPcSchemaFromDims(pcid, srid, compression, dims, ndims)
+	_p_dims, _free_dims := functions.MakePCDimensionSpecArray(dims)
+	defer _free_dims()
+	_n_ndims, _err := functions.Int32Of(len(dims), "len(dims) of PCSchemaFromDims")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.MeosPcSchemaFromDims(pcid, srid, compression, _p_dims, int(_n_ndims))
 	if _err != nil {
 		return nil, _err
 	}
@@ -69,8 +75,14 @@ func PCSchemaFromDims(pcid uint32, srid int32, compression *string, dims unsafe.
 }
 
 // PCSchemaRegisterDims is MEOS meos_pc_schema_register_dims.
-func PCSchemaRegisterDims(pcid uint32, srid int32, compression string, dims unsafe.Pointer, ndims int) (bool, error) {
-	_r0, _err := functions.MeosPcSchemaRegisterDims(pcid, srid, compression, dims, ndims)
+func PCSchemaRegisterDims(pcid uint32, srid int32, compression string, dims []functions.PCDimensionSpec) (bool, error) {
+	_p_dims, _free_dims := functions.MakePCDimensionSpecArray(dims)
+	defer _free_dims()
+	_n_ndims, _err := functions.Int32Of(len(dims), "len(dims) of PCSchemaRegisterDims")
+	if _err != nil {
+		return false, _err
+	}
+	_r0, _err := functions.MeosPcSchemaRegisterDims(pcid, srid, compression, _p_dims, int(_n_ndims))
 	if _err != nil {
 		return false, _err
 	}
