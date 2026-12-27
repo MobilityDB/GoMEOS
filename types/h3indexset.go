@@ -64,8 +64,14 @@ func H3IndexSetFromText(str string) (*H3IndexSet, error) {
 }
 
 // H3IndexSetMake is MEOS h3indexset_make.
-func H3IndexSetMake(values unsafe.Pointer, count int) (*Set, error) {
-	_r0, _err := functions.H3indexsetMake(values, count)
+func H3IndexSetMake(values []uint64) (*Set, error) {
+	_p_values, _free_values := functions.MakeUint64TArray(values)
+	defer _free_values()
+	_n_count, _err := functions.Int32Of(len(values), "len(values) of H3IndexSetMake")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.H3indexsetMake(_p_values, int(_n_count))
 	if _err != nil {
 		return nil, _err
 	}

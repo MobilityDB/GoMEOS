@@ -104,8 +104,14 @@ func QuadbinSetFromText(str string) (*QuadbinSet, error) {
 }
 
 // QuadbinSetMake is MEOS quadbinset_make.
-func QuadbinSetMake(values unsafe.Pointer, count int) (*Set, error) {
-	_r0, _err := functions.QuadbinsetMake(values, count)
+func QuadbinSetMake(values []uint64) (*Set, error) {
+	_p_values, _free_values := functions.MakeUint64TArray(values)
+	defer _free_values()
+	_n_count, _err := functions.Int32Of(len(values), "len(values) of QuadbinSetMake")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.QuadbinsetMake(_p_values, int(_n_count))
 	if _err != nil {
 		return nil, _err
 	}

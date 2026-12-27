@@ -102,6 +102,9 @@ func JsonbMake(keys_vals []string) (*Jsonb, error) {
 
 // JsonbMakeTwoArg is MEOS jsonb_make_two_arg.
 func JsonbMakeTwoArg(keys []string, values []string) (*Jsonb, error) {
+	if _err := functions.InStep("keys", len(keys), "values", len(values)); _err != nil {
+		return nil, _err
+	}
 	_ptrs_keys, _free_keys := functions.MakeTexts(keys)
 	defer _free_keys()
 	var _p_keys unsafe.Pointer
@@ -114,7 +117,7 @@ func JsonbMakeTwoArg(keys []string, values []string) (*Jsonb, error) {
 	if len(_ptrs_values) > 0 {
 		_p_values = unsafe.Pointer(&_ptrs_values[0])
 	}
-	_n_count, _err := functions.Int32Of(len(values), "len(values) of JsonbMakeTwoArg")
+	_n_count, _err := functions.Int32Of(len(keys), "len(keys) of JsonbMakeTwoArg")
 	if _err != nil {
 		return nil, _err
 	}

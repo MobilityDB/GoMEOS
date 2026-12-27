@@ -64,8 +64,14 @@ func IntSetFromText(str string) (*IntSet, error) {
 }
 
 // IntSetMake is MEOS intset_make.
-func IntSetMake(values unsafe.Pointer, count int) (*Set, error) {
-	_r0, _err := functions.IntsetMake(values, count)
+func IntSetMake(values []int32) (*Set, error) {
+	_p_values, _free_values := functions.MakeInt32TArray(values)
+	defer _free_values()
+	_n_count, _err := functions.Int32Of(len(values), "len(values) of IntSetMake")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.IntsetMake(_p_values, int(_n_count))
 	if _err != nil {
 		return nil, _err
 	}

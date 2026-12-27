@@ -507,6 +507,36 @@ class Generator:
                     codegen._go_param_name(a["lengthFrom"]["name"]), held)
         length_of = {length: arr for arr, length in byte_inputs.items()}
         length_of.update({length: arr for arr, (length, _) in class_inputs.items()})
+        # An array of scalars or of structures the shape lists in `inputArrays` is
+        # taken as a slice, written into the C array the call reads (#array_makers of
+        # tools/codegen.py). A function whose SQL signatures state a block of
+        # values (`inputShape`) counts more than one array, so it takes its pointers.
+        value_inputs = {}
+        blocks = any(sig_.get("inputShape") for sig_ in f.get("sqlSignatures") or [])
+        in_sig = {n for n, _ in sig.params}
+        nullable_arrays = set(shape.get("nullable") or [])
+        steps: dict[str, list[tuple[str, bool]]] = {}
+        for a in shape.get("inputArrays") or []:
+            arr, length = codegen._go_param_name(a["param"]), a.get("lengthFrom") or {}
+            if length.get("kind") != "param" or blocks:
+                continue
+            count = codegen._go_param_name(length["name"])
+            maker = codegen.ARRAY_MAKERS.get(
+                codegen._strip_qualifiers((a.get("element") or {}).get("canonical") or "")[0]
+                if not (a.get("element") or {}).get("canonical", "").rstrip().endswith("*") else "")
+            if arr not in byte_inputs and arr not in class_inputs and maker and {arr, count} <= in_sig:
+                held = (self.class_of_pointer("unsafe.Pointer", f"{a['element']['canonical']} *")
+                        if maker[2] == "struct" else None)
+                if maker[2] == "scalar" or held:
+                    value_inputs[arr] = (count, maker, held)
+            if arr in byte_inputs or arr in class_inputs or arr in value_inputs:
+                steps.setdefault(count, []).append((arr, a["param"] in nullable_arrays))
+        # The arrays of one count are read in step: the count is the length of the
+        # first one MEOS requires, and each other array given holds as many
+        # (functions.InStep), as #call_body of MEOS.NET's tools/objectgen.py reads them.
+        for count, arrays in steps.items():
+            arrays.sort(key=lambda x: x[1])
+            length_of[count] = arrays[0][0]
         # An array MEOS answers with its length written through an `int *`
         # out-parameter, as the shape's `arrayReturn` states it (#array_element of
         # tools/codegen.py), travels as a Go slice, as a byte buffer does: the
@@ -608,6 +638,20 @@ class Generator:
                                f"\t\t{local} = unsafe.Pointer(&{ptrs}[0])\n\t}}")
                 decl.append(f"{ident(pname)} []*{held}")
                 args.append(local)
+                continue
+            if pname in value_inputs:
+                _, (maker, elem, kind), held = value_inputs[pname]
+                local, given = f"_p_{pname}", ident(pname)
+                if kind == "struct":
+                    given = f"_ptrs_{pname}"
+                    prelude.append(f"\t{given} := make([]unsafe.Pointer, len({ident(pname)}))\n"
+                                   f"\tfor _i, _v := range {ident(pname)} {{\n"
+                                   f"\t\t{given}[_i] = _v.Pointer()\n\t}}")
+                prelude.append(f"\t{local}, _free_{pname} := functions.{maker}({given})\n"
+                               f"\tdefer _free_{pname}()")
+                decl.append(f"{ident(pname)} []{'*' + held if held else elem}")
+                handle = self.handle_of.get(self.struct_of.get(ptype, "")) if held else None
+                args.append(f"functions.{handle}FromPointer({local})" if handle else local)
                 continue
             if pname in length_of:
                 # A length crossing as a 32-bit Go integer is read through
@@ -809,6 +853,16 @@ class Generator:
             f"\t{local}, _err := functions.{reader}({length}, \"{length} of {name}\")\n"
             f"\tif _err != nil {{\n\t\t{failed}\n\t}}"
             for local, length, reader in narrowed]
+        checks = []
+        for arrays in steps.values():
+            first = ident(arrays[0][0])
+            for other, optional_ in arrays[1:]:
+                o = ident(other)
+                test = (f'if _err := functions.InStep("{first}", len({first}), "{o}", len({o})); '
+                        f"_err != nil {{\n\t\t{failed}\n\t}}")
+                checks.append(f"\tif {o} != nil {{\n\t\t" + test.replace("\n", "\n\t") + "\n\t}"
+                              if optional_ else "\t" + test)
+        body[0:0] = checks
         head = (f"func ({self.receiver(cls)}) {name}({', '.join(decl)}) {result} {{"
                 if recv is not None else
                 f"func {name}({', '.join(decl)}) {result} {{")

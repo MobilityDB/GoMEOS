@@ -64,8 +64,14 @@ func DateSetFromText(str string) (*DateSet, error) {
 }
 
 // DateSetMake is MEOS dateset_make.
-func DateSetMake(values unsafe.Pointer, count int) (*Set, error) {
-	_r0, _err := functions.DatesetMake(values, count)
+func DateSetMake(values []int32) (*Set, error) {
+	_p_values, _free_values := functions.MakeDateADTArray(values)
+	defer _free_values()
+	_n_count, _err := functions.Int32Of(len(values), "len(values) of DateSetMake")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.DatesetMake(_p_values, int(_n_count))
 	if _err != nil {
 		return nil, _err
 	}

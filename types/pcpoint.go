@@ -115,8 +115,14 @@ func PCPointFromBinary(wkb []byte) (*PCPoint, error) {
 }
 
 // PCPointMake is MEOS pcpoint_make.
-func PCPointMake(pcid uint32, values unsafe.Pointer, count int) (*PCPoint, error) {
-	_r0, _err := functions.PcpointMake(pcid, values, count)
+func PCPointMake(pcid uint32, values []float64) (*PCPoint, error) {
+	_p_values, _free_values := functions.MakeDoubleArray(values)
+	defer _free_values()
+	_n_count, _err := functions.Int32Of(len(values), "len(values) of PCPointMake")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.PcpointMake(pcid, _p_values, int(_n_count))
 	if _err != nil {
 		return nil, _err
 	}

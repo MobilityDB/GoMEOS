@@ -176,6 +176,17 @@ func MakeTexts(strs []string) ([]unsafe.Pointer, func()) {
 	}
 }
 
+// InStep answers an error when an array holds m elements and the one MEOS reads it
+// in step with, off the one count the call states, holds n: MEOS reads the shorter
+// one past its end. The names are those of the two arrays.
+func InStep(first string, n int, other string, m int) error {
+	if n != m {
+		return fmt.Errorf("%s and %s are read in step, so they hold the same number of elements, not %d and %d",
+			first, other, n, m)
+	}
+	return nil
+}
+
 // takeString copies the string a MEOS writer answered at p into Go memory for the
 // size MEOS states through its size_t * out-parameter, the terminator included, as
 // #TakeBytes copies a buffer for its length. A nil string, for which MEOS wrote no
@@ -959,4 +970,229 @@ func TakeTPCBoxArray(p unsafe.Pointer, n int32) []unsafe.Pointer {
 		out[i] = unsafe.Pointer(C.tpcbox_copy((*C.TPCBox)(unsafe.Add(p, uintptr(i)*uintptr(size)))))
 	}
 	return out
+}
+
+// MakeSpanArray answers the C array of the elements, of C type Span, a MEOS
+// function takes, and the function freeing it once the call returns, as
+// #MakeTexts answers an array of texts. No element answers a nil array.
+func MakeSpanArray(elems []unsafe.Pointer) (unsafe.Pointer, func()) {
+	if len(elems) == 0 {
+		return nil, func() {}
+	}
+	p := C.malloc(C.size_t(len(elems)) * C.size_t(C.sizeof_Span))
+	out := unsafe.Slice((*C.Span)(p), len(elems))
+	for i, e := range elems {
+		out[i] = *(*C.Span)(e)
+	}
+	return p, func() { C.free(p) }
+}
+
+// MakeInt64TArray answers the C array of the elements, of C type int64_t, a MEOS
+// function takes, and the function freeing it once the call returns, as
+// #MakeTexts answers an array of texts. No element answers a nil array.
+func MakeInt64TArray(elems []int64) (unsafe.Pointer, func()) {
+	if len(elems) == 0 {
+		return nil, func() {}
+	}
+	p := C.malloc(C.size_t(len(elems)) * C.size_t(C.sizeof_int64_t))
+	out := unsafe.Slice((*C.int64_t)(p), len(elems))
+	for i, e := range elems {
+		out[i] = C.int64_t(e)
+	}
+	return p, func() { C.free(p) }
+}
+
+// MakeUint8TArray answers the C array of the elements, of C type uint8_t, a MEOS
+// function takes, and the function freeing it once the call returns, as
+// #MakeTexts answers an array of texts. No element answers a nil array.
+func MakeUint8TArray(elems []uint8) (unsafe.Pointer, func()) {
+	if len(elems) == 0 {
+		return nil, func() {}
+	}
+	p := C.malloc(C.size_t(len(elems)) * C.size_t(C.sizeof_uint8_t))
+	out := unsafe.Slice((*C.uint8_t)(p), len(elems))
+	for i, e := range elems {
+		out[i] = C.uint8_t(e)
+	}
+	return p, func() { C.free(p) }
+}
+
+// MakeDateADTArray answers the C array of the elements, of C type DateADT, a MEOS
+// function takes, and the function freeing it once the call returns, as
+// #MakeTexts answers an array of texts. No element answers a nil array.
+func MakeDateADTArray(elems []int32) (unsafe.Pointer, func()) {
+	if len(elems) == 0 {
+		return nil, func() {}
+	}
+	p := C.malloc(C.size_t(len(elems)) * C.size_t(C.sizeof_DateADT))
+	out := unsafe.Slice((*C.DateADT)(p), len(elems))
+	for i, e := range elems {
+		out[i] = C.DateADT(e)
+	}
+	return p, func() { C.free(p) }
+}
+
+// MakeDoubleArray answers the C array of the elements, of C type double, a MEOS
+// function takes, and the function freeing it once the call returns, as
+// #MakeTexts answers an array of texts. No element answers a nil array.
+func MakeDoubleArray(elems []float64) (unsafe.Pointer, func()) {
+	if len(elems) == 0 {
+		return nil, func() {}
+	}
+	p := C.malloc(C.size_t(len(elems)) * C.size_t(C.sizeof_double))
+	out := unsafe.Slice((*C.double)(p), len(elems))
+	for i, e := range elems {
+		out[i] = C.double(e)
+	}
+	return p, func() { C.free(p) }
+}
+
+// MakeDatumArray answers the C array of the elements, of C type Datum, a MEOS
+// function takes, and the function freeing it once the call returns, as
+// #MakeTexts answers an array of texts. No element answers a nil array.
+func MakeDatumArray(elems []uintptr) (unsafe.Pointer, func()) {
+	if len(elems) == 0 {
+		return nil, func() {}
+	}
+	p := C.malloc(C.size_t(len(elems)) * C.size_t(C.sizeof_Datum))
+	out := unsafe.Slice((*C.Datum)(p), len(elems))
+	for i, e := range elems {
+		out[i] = C.Datum(e)
+	}
+	return p, func() { C.free(p) }
+}
+
+// MakeUint64TArray answers the C array of the elements, of C type uint64_t, a MEOS
+// function takes, and the function freeing it once the call returns, as
+// #MakeTexts answers an array of texts. No element answers a nil array.
+func MakeUint64TArray(elems []uint64) (unsafe.Pointer, func()) {
+	if len(elems) == 0 {
+		return nil, func() {}
+	}
+	p := C.malloc(C.size_t(len(elems)) * C.size_t(C.sizeof_uint64_t))
+	out := unsafe.Slice((*C.uint64_t)(p), len(elems))
+	for i, e := range elems {
+		out[i] = C.uint64_t(e)
+	}
+	return p, func() { C.free(p) }
+}
+
+// MakeInt32TArray answers the C array of the elements, of C type int32_t, a MEOS
+// function takes, and the function freeing it once the call returns, as
+// #MakeTexts answers an array of texts. No element answers a nil array.
+func MakeInt32TArray(elems []int32) (unsafe.Pointer, func()) {
+	if len(elems) == 0 {
+		return nil, func() {}
+	}
+	p := C.malloc(C.size_t(len(elems)) * C.size_t(C.sizeof_int32_t))
+	out := unsafe.Slice((*C.int32_t)(p), len(elems))
+	for i, e := range elems {
+		out[i] = C.int32_t(e)
+	}
+	return p, func() { C.free(p) }
+}
+
+// MakeNpointArray answers the C array of the elements, of C type Npoint, a MEOS
+// function takes, and the function freeing it once the call returns, as
+// #MakeTexts answers an array of texts. No element answers a nil array.
+func MakeNpointArray(elems []unsafe.Pointer) (unsafe.Pointer, func()) {
+	if len(elems) == 0 {
+		return nil, func() {}
+	}
+	p := C.malloc(C.size_t(len(elems)) * C.size_t(C.sizeof_Npoint))
+	out := unsafe.Slice((*C.Npoint)(p), len(elems))
+	for i, e := range elems {
+		out[i] = *(*C.Npoint)(e)
+	}
+	return p, func() { C.free(p) }
+}
+
+// MakeIntArray answers the C array of the elements, of C type int, a MEOS
+// function takes, and the function freeing it once the call returns, as
+// #MakeTexts answers an array of texts. No element answers a nil array.
+func MakeIntArray(elems []int) (unsafe.Pointer, func()) {
+	if len(elems) == 0 {
+		return nil, func() {}
+	}
+	p := C.malloc(C.size_t(len(elems)) * C.size_t(C.sizeof_int))
+	out := unsafe.Slice((*C.int)(p), len(elems))
+	for i, e := range elems {
+		out[i] = C.int(e)
+	}
+	return p, func() { C.free(p) }
+}
+
+// MakeBoolArray answers the C array of the elements, of C type bool, a MEOS
+// function takes, and the function freeing it once the call returns, as
+// #MakeTexts answers an array of texts. No element answers a nil array.
+func MakeBoolArray(elems []bool) (unsafe.Pointer, func()) {
+	if len(elems) == 0 {
+		return nil, func() {}
+	}
+	p := C.malloc(C.size_t(len(elems)) * C.size_t(C.sizeof_bool))
+	out := unsafe.Slice((*C.bool)(p), len(elems))
+	for i, e := range elems {
+		out[i] = C.bool(e)
+	}
+	return p, func() { C.free(p) }
+}
+
+// MakeSTBoxArray answers the C array of the elements, of C type STBox, a MEOS
+// function takes, and the function freeing it once the call returns, as
+// #MakeTexts answers an array of texts. No element answers a nil array.
+func MakeSTBoxArray(elems []unsafe.Pointer) (unsafe.Pointer, func()) {
+	if len(elems) == 0 {
+		return nil, func() {}
+	}
+	p := C.malloc(C.size_t(len(elems)) * C.size_t(C.sizeof_STBox))
+	out := unsafe.Slice((*C.STBox)(p), len(elems))
+	for i, e := range elems {
+		out[i] = *(*C.STBox)(e)
+	}
+	return p, func() { C.free(p) }
+}
+
+// MakeTBoxArray answers the C array of the elements, of C type TBox, a MEOS
+// function takes, and the function freeing it once the call returns, as
+// #MakeTexts answers an array of texts. No element answers a nil array.
+func MakeTBoxArray(elems []unsafe.Pointer) (unsafe.Pointer, func()) {
+	if len(elems) == 0 {
+		return nil, func() {}
+	}
+	p := C.malloc(C.size_t(len(elems)) * C.size_t(C.sizeof_TBox))
+	out := unsafe.Slice((*C.TBox)(p), len(elems))
+	for i, e := range elems {
+		out[i] = *(*C.TBox)(e)
+	}
+	return p, func() { C.free(p) }
+}
+
+// MakeTPCBoxArray answers the C array of the elements, of C type TPCBox, a MEOS
+// function takes, and the function freeing it once the call returns, as
+// #MakeTexts answers an array of texts. No element answers a nil array.
+func MakeTPCBoxArray(elems []unsafe.Pointer) (unsafe.Pointer, func()) {
+	if len(elems) == 0 {
+		return nil, func() {}
+	}
+	p := C.malloc(C.size_t(len(elems)) * C.size_t(C.sizeof_TPCBox))
+	out := unsafe.Slice((*C.TPCBox)(p), len(elems))
+	for i, e := range elems {
+		out[i] = *(*C.TPCBox)(e)
+	}
+	return p, func() { C.free(p) }
+}
+
+// MakeTimestampTzArray answers the C array of the elements, of C type TimestampTz, a MEOS
+// function takes, and the function freeing it once the call returns, as
+// #MakeTexts answers an array of texts. No element answers a nil array.
+func MakeTimestampTzArray(elems []int64) (unsafe.Pointer, func()) {
+	if len(elems) == 0 {
+		return nil, func() {}
+	}
+	p := C.malloc(C.size_t(len(elems)) * C.size_t(C.sizeof_TimestampTz))
+	out := unsafe.Slice((*C.TimestampTz)(p), len(elems))
+	for i, e := range elems {
+		out[i] = C.TimestampTz(e)
+	}
+	return p, func() { C.free(p) }
 }
