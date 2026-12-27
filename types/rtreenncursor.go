@@ -53,16 +53,16 @@ func RTreeNNCursorFromPointer(p unsafe.Pointer) *RTreeNNCursor {
 }
 
 // Next is MEOS rtree_nn_cursor_next.
-func (x *RTreeNNCursor) Next() (int64, float64, bool, error) {
+func (x *RTreeNNCursor) Next() (IndexNeighbor, bool, error) {
 	defer runtime.KeepAlive(x)
 	_found, _value1, _value2, _err := functions.RtreeNnCursorNext(x.Pointer())
 	if _err != nil {
-		return 0, 0, false, _err
+		return IndexNeighbor{}, false, _err
 	}
 	if !_found {
-		return 0, 0, false, nil
+		return IndexNeighbor{}, false, nil
 	}
-	return _value1, _value2, true, nil
+	return IndexNeighbor{ID: _value1, Distance: _value2}, true, nil
 }
 
 // Close is MEOS rtree_nn_cursor_close: it releases the value now,

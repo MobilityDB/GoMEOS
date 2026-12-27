@@ -39,6 +39,12 @@ type BoolTsTzSpanSet struct {
 	Time  *TsTzSpanSet
 }
 
+// BoundingCircle is the smallest circle that contains a geometry: its center point and its radius.
+type BoundingCircle struct {
+	Center *Geo
+	Radius float64
+}
+
 // CBufferTsTzSpanSet is a row of cbuffer_tstzspanset.
 type CBufferTsTzSpanSet struct {
 	Value *CBuffer
@@ -91,6 +97,12 @@ type H3IndexTPoint struct {
 type H3IndexTsTzSpanSet struct {
 	Value uint64
 	Time  *TsTzSpanSet
+}
+
+// IndexNeighbor is an entry a nearest-neighbour walk of an index answers: its id and its distance to the query.
+type IndexNeighbor struct {
+	ID       int64
+	Distance float64
 }
 
 // IndexSTBox is a row of index_stbox.

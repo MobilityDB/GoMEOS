@@ -177,9 +177,9 @@ func TestCursorKeepsItsTree(t *testing.T) {
 		t.Fatalf("%d values released before the cursor closes, want 4", got)
 	}
 	for want := int64(1); want <= 2; want++ {
-		id, _, found, err := cursor.Next()
-		if err != nil || !found || id != want {
-			t.Fatalf("cursor answered %d (found %v, %v), want %d", id, found, err, want)
+		next, found, err := cursor.Next()
+		if err != nil || !found || next.ID != want {
+			t.Fatalf("cursor answered %d (found %v, %v), want %d", next.ID, found, err, want)
 		}
 	}
 	cursor.Free()
