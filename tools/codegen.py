@@ -1294,6 +1294,14 @@ def emit_function(entry: dict) -> EmittedFunc:
                 inner_args.append(f"&{local}")
                 extra_returns.append(("string", local, f"goText({local})"))
                 continue
+            # A structure with no handle in this package (``PoseChain **result``)
+            # -> the unsafe.Pointer a function returning one answers
+            if stars == 2 and base.startswith("struct_"):
+                local = f"_out_{pname}"
+                deferred.append(f"var {local} *C.{base}")
+                inner_args.append(f"&{local}")
+                extra_returns.append(("unsafe.Pointer", local, f"unsafe.Pointer({local})"))
+                continue
             # Scalar slice output (``TimestampTz **time_bins`` and friends)
             # is left as TODO: the parallel output array needs post-call
             # unsafe.Slice + element conversion alongside the primary array

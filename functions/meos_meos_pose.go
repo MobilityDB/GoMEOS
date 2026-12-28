@@ -2508,8 +2508,20 @@ func PosechainsetStartValue(s *Set) (_r0 unsafe.Pointer, _err error) {
 	return unsafe.Pointer(_cret), nil
 }
 
-// TODO posechainset_value_n: unhandled OUTPUT_SCALAR shape struct_PoseChain **
-// func PosechainsetValueN(...) { /* not yet handled by codegen */ }
+// PosechainsetValueN wraps MEOS C function posechainset_value_n.
+func PosechainsetValueN(s *Set, n int) (_r0 bool, _r1 unsafe.Pointer, _err error) {
+	var _n_n int32
+	if _n_n, _err = Int32Of(n, "PosechainsetValueN(n)"); _err != nil {
+		return
+	}
+	var _out_result *C.struct_PoseChain
+	C.meos_errno_reset()
+	_cret := C.posechainset_value_n(s._inner, C.int(_n_n), &_out_result)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), unsafe.Pointer(_out_result), nil
+}
 
 // PosechainsetValues wraps MEOS C function posechainset_values.
 func PosechainsetValues(s *Set, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
@@ -2765,11 +2777,31 @@ func TposechainValue(temp *Temporal) (_r0 unsafe.Pointer, _err error) {
 	return unsafe.Pointer(_cret), nil
 }
 
-// TODO tposechain_value_at_timestamptz: unhandled OUTPUT_SCALAR shape struct_PoseChain **
-// func TposechainValueAtTimestamptz(...) { /* not yet handled by codegen */ }
+// TposechainValueAtTimestamptz wraps MEOS C function tposechain_value_at_timestamptz.
+func TposechainValueAtTimestamptz(temp *Temporal, t int64, strict bool) (_r0 bool, _r1 unsafe.Pointer, _err error) {
+	var _out_result *C.struct_PoseChain
+	C.meos_errno_reset()
+	_cret := C.tposechain_value_at_timestamptz(temp._inner, C.TimestampTz(t), C.bool(strict), &_out_result)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), unsafe.Pointer(_out_result), nil
+}
 
-// TODO tposechain_value_n: unhandled OUTPUT_SCALAR shape struct_PoseChain **
-// func TposechainValueN(...) { /* not yet handled by codegen */ }
+// TposechainValueN wraps MEOS C function tposechain_value_n.
+func TposechainValueN(temp *Temporal, n int) (_r0 bool, _r1 unsafe.Pointer, _err error) {
+	var _n_n int32
+	if _n_n, _err = Int32Of(n, "TposechainValueN(n)"); _err != nil {
+		return
+	}
+	var _out_result *C.struct_PoseChain
+	C.meos_errno_reset()
+	_cret := C.tposechain_value_n(temp._inner, C.int(_n_n), &_out_result)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), unsafe.Pointer(_out_result), nil
+}
 
 // TposechainValues wraps MEOS C function tposechain_values.
 func TposechainValues(temp *Temporal, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {

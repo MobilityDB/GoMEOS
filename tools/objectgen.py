@@ -829,9 +829,15 @@ class Generator:
         elif folded:
             values = ["_value"] if len(sig.returns) == 2 else [
                 f"_value{i}" for i in range(1, len(sig.returns))]
+            # A value written through `T **` is the `T *` a function returning one answers
+            written = [c_type(p).removesuffix("*").strip() for p in f["params"]
+                       if p["name"] in (shape.get("outParams") or [])]
+            if len(written) != len(values):
+                raise ValueError(f"{fname}: {len(written)} parameters are written and "
+                                 f"{len(values)} values are read")
             exprs = []
-            for rt, v in zip(sig.returns[1:], values):
-                mapped = self.map_return(rt, v)
+            for rt, v, ctype in zip(sig.returns[1:], values, written):
+                mapped = self.map_return(rt, v, ctype)
                 if mapped is None:
                     self.deferred[cls].append(f"{oo}: result {rt}")
                     return None
