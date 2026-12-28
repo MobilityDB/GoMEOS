@@ -172,6 +172,32 @@ func (x *TPoseChain) Value() (*PoseChain, error) {
 	return PoseChainFromPointer(_r0), nil
 }
 
+// ValueAtTimestamp is MEOS tposechain_value_at_timestamptz.
+func (x *TPoseChain) ValueAtTimestamp(t int64, strict bool) (*PoseChain, bool, error) {
+	defer runtime.KeepAlive(x)
+	_found, _value, _err := functions.TposechainValueAtTimestamptz(functions.TemporalFromPointer(x.Pointer()), t, strict)
+	if _err != nil {
+		return nil, false, _err
+	}
+	if !_found {
+		return nil, false, nil
+	}
+	return PoseChainFromPointer(_value), true, nil
+}
+
+// ValueN is MEOS tposechain_value_n.
+func (x *TPoseChain) ValueN(n int) (*PoseChain, bool, error) {
+	defer runtime.KeepAlive(x)
+	_found, _value, _err := functions.TposechainValueN(functions.TemporalFromPointer(x.Pointer()), n)
+	if _err != nil {
+		return nil, false, _err
+	}
+	if !_found {
+		return nil, false, nil
+	}
+	return PoseChainFromPointer(_value), true, nil
+}
+
 // Values is MEOS tposechain_values.
 func (x *TPoseChain) Values() ([]*PoseChain, error) {
 	defer runtime.KeepAlive(x)

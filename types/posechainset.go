@@ -105,6 +105,19 @@ func (x *PoseChainSet) StartValue() (*PoseChain, error) {
 	return PoseChainFromPointer(_r0), nil
 }
 
+// ValueN is MEOS posechainset_value_n.
+func (x *PoseChainSet) ValueN(n int) (*PoseChain, bool, error) {
+	defer runtime.KeepAlive(x)
+	_found, _value, _err := functions.PosechainsetValueN(functions.SetFromPointer(x.Pointer()), n)
+	if _err != nil {
+		return nil, false, _err
+	}
+	if !_found {
+		return nil, false, nil
+	}
+	return PoseChainFromPointer(_value), true, nil
+}
+
 // Values is MEOS posechainset_values.
 func (x *PoseChainSet) Values() ([]*PoseChain, error) {
 	defer runtime.KeepAlive(x)
