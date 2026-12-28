@@ -135,7 +135,11 @@ SKIPPED_FUNCTIONS = {
 # wrapper returns one.  This is applied to 100% of the emitted surface with no
 # per-function exception: a rule that held for only some functions would need
 # a hand-maintained list, and the property would stop being checkable.
-_ERRNO_RESET = "\tC.meos_errno_reset()"
+#
+# That state belongs to the operating-system thread, and Go may move a goroutine to
+# another thread between two cgo calls.  So a wrapper holds its thread from the
+# reset to its return: the reset, the call and the read are of one thread.
+_ERRNO_RESET = "\tbeginCall()\n\tdefer endCall()"
 _ERRNO_GUARD = "\tif _err = meosError(); _err != nil {\n\t\treturn\n\t}"
 
 
@@ -1654,6 +1658,7 @@ import "C"
 
 import (
 	"fmt"
+	"runtime"
 	"unsafe"
 )
 
@@ -1814,14 +1819,32 @@ func takeString(p *C.char, size C.size_t) string {
 //
 // Install meos_initialize_noexit_error_handler (wrapped as
 // MeosInitializeNoexitErrorHandler) once per process before calling anything
-// else, on every thread that calls MEOS: the default handler ends the
-// process, and meos_initialize resets the handler per thread.
+// else: the default handler ends the process. One handler serves every thread,
+// and meos_initialize keeps it.
+//
+// The state is of the operating-system thread, so the caller holds its thread,
+// as beginCall does.
 func meosError() error {
 	if code := int(C.meos_errno()); code != 0 {
 		C.meos_errno_reset()
 		return newMeosException(code)
 	}
 	return nil
+}
+
+// beginCall holds the goroutine on its operating-system thread and clears the
+// error state of that thread: MEOS keeps the state per thread, and Go may move
+// a goroutine to another thread between two cgo calls, where meosError would
+// read the state of another call. endCall releases the thread.
+func beginCall() {
+	runtime.LockOSThread()
+	C.meos_errno_reset()
+}
+
+// endCall releases the thread beginCall holds. The two nest, so a goroutine its
+// caller holds on a thread stays there.
+func endCall() {
+	runtime.UnlockOSThread()
 }
 """
 

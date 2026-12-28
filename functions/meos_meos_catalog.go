@@ -139,7 +139,8 @@ var _ = unsafe.Pointer(nil)
 
 // TemptypeSubtype wraps MEOS C function temptype_subtype.
 func TemptypeSubtype(subtype TempSubtype) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.temptype_subtype(C.tempSubtype(subtype))
 	if _err = meosError(); _err != nil {
 		return
@@ -149,7 +150,8 @@ func TemptypeSubtype(subtype TempSubtype) (_r0 bool, _err error) {
 
 // TemptypeSubtypeAll wraps MEOS C function temptype_subtype_all.
 func TemptypeSubtypeAll(subtype TempSubtype) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.temptype_subtype_all(C.tempSubtype(subtype))
 	if _err = meosError(); _err != nil {
 		return
@@ -161,7 +163,8 @@ func TemptypeSubtypeAll(subtype TempSubtype) (_r0 bool, _err error) {
 func TempsubtypeParse(str string, subtype unsafe.Pointer) (_r0 bool, _err error) {
 	_c_str := C.CString(str)
 	defer C.free(unsafe.Pointer(_c_str))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tempsubtype_parse(_c_str, (*C.int16_t)(unsafe.Pointer(subtype)))
 	if _err = meosError(); _err != nil {
 		return
@@ -171,7 +174,8 @@ func TempsubtypeParse(str string, subtype unsafe.Pointer) (_r0 bool, _err error)
 
 // MeosoperName wraps MEOS C function meosoper_name.
 func MeosoperName(oper MeosOper) (_r0 string, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.meosoper_name(C.MeosOper(oper))
 	if _err = meosError(); _err != nil {
 		return
@@ -183,7 +187,8 @@ func MeosoperName(oper MeosOper) (_r0 string, _err error) {
 func MeosoperFromString(name string) (_r0 MeosOper, _err error) {
 	_c_name := C.CString(name)
 	defer C.free(unsafe.Pointer(_c_name))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.meosoper_from_string(_c_name)
 	if _err = meosError(); _err != nil {
 		return
@@ -195,7 +200,8 @@ func MeosoperFromString(name string) (_r0 MeosOper, _err error) {
 func MeosTypeofHexwkb(hexwkb string) (_r0 MeosType, _err error) {
 	_c_hexwkb := C.CString(hexwkb)
 	defer C.free(unsafe.Pointer(_c_hexwkb))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.meos_typeof_hexwkb(_c_hexwkb)
 	if _err = meosError(); _err != nil {
 		return
@@ -205,7 +211,8 @@ func MeosTypeofHexwkb(hexwkb string) (_r0 MeosType, _err error) {
 
 // MeostypeName wraps MEOS C function meostype_name.
 func MeostypeName(type_ MeosType) (_r0 string, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.meostype_name(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -215,7 +222,8 @@ func MeostypeName(type_ MeosType) (_r0 string, _err error) {
 
 // MeostypeCamelName wraps MEOS C function meostype_camel_name.
 func MeostypeCamelName(type_ MeosType) (_r0 string, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.meostype_camel_name(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -227,7 +235,8 @@ func MeostypeCamelName(type_ MeosType) (_r0 string, _err error) {
 func MeostypeFromString(name string) (_r0 MeosType, _err error) {
 	_c_name := C.CString(name)
 	defer C.free(unsafe.Pointer(_c_name))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.meostype_from_string(_c_name)
 	if _err = meosError(); _err != nil {
 		return
@@ -237,7 +246,8 @@ func MeostypeFromString(name string) (_r0 MeosType, _err error) {
 
 // TemptypeBasetype wraps MEOS C function temptype_basetype.
 func TemptypeBasetype(type_ MeosType) (_r0 MeosType, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.temptype_basetype(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -247,7 +257,8 @@ func TemptypeBasetype(type_ MeosType) (_r0 MeosType, _err error) {
 
 // SettypeBasetype wraps MEOS C function settype_basetype.
 func SettypeBasetype(type_ MeosType) (_r0 MeosType, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.settype_basetype(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -257,7 +268,8 @@ func SettypeBasetype(type_ MeosType) (_r0 MeosType, _err error) {
 
 // SpantypeBasetype wraps MEOS C function spantype_basetype.
 func SpantypeBasetype(type_ MeosType) (_r0 MeosType, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.spantype_basetype(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -267,7 +279,8 @@ func SpantypeBasetype(type_ MeosType) (_r0 MeosType, _err error) {
 
 // SpantypeSpansettype wraps MEOS C function spantype_spansettype.
 func SpantypeSpansettype(type_ MeosType) (_r0 MeosType, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.spantype_spansettype(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -277,7 +290,8 @@ func SpantypeSpansettype(type_ MeosType) (_r0 MeosType, _err error) {
 
 // SpansettypeSpantype wraps MEOS C function spansettype_spantype.
 func SpansettypeSpantype(type_ MeosType) (_r0 MeosType, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.spansettype_spantype(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -287,7 +301,8 @@ func SpansettypeSpantype(type_ MeosType) (_r0 MeosType, _err error) {
 
 // BasetypeSpantype wraps MEOS C function basetype_spantype.
 func BasetypeSpantype(type_ MeosType) (_r0 MeosType, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.basetype_spantype(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -297,7 +312,8 @@ func BasetypeSpantype(type_ MeosType) (_r0 MeosType, _err error) {
 
 // BasetypeSettype wraps MEOS C function basetype_settype.
 func BasetypeSettype(type_ MeosType) (_r0 MeosType, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.basetype_settype(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -307,7 +323,8 @@ func BasetypeSettype(type_ MeosType) (_r0 MeosType, _err error) {
 
 // TnumberBasetype wraps MEOS C function tnumber_basetype.
 func TnumberBasetype(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tnumber_basetype(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -317,7 +334,8 @@ func TnumberBasetype(type_ MeosType) (_r0 bool, _err error) {
 
 // GeoBasetype wraps MEOS C function geo_basetype.
 func GeoBasetype(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.geo_basetype(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -327,7 +345,8 @@ func GeoBasetype(type_ MeosType) (_r0 bool, _err error) {
 
 // MeosBasetype wraps MEOS C function meos_basetype.
 func MeosBasetype(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.meos_basetype(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -337,7 +356,8 @@ func MeosBasetype(type_ MeosType) (_r0 bool, _err error) {
 
 // AlphanumBasetype wraps MEOS C function alphanum_basetype.
 func AlphanumBasetype(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.alphanum_basetype(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -347,7 +367,8 @@ func AlphanumBasetype(type_ MeosType) (_r0 bool, _err error) {
 
 // EnsureAlphanumBasetype wraps MEOS C function ensure_alphanum_basetype.
 func EnsureAlphanumBasetype(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ensure_alphanum_basetype(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -357,7 +378,8 @@ func EnsureAlphanumBasetype(type_ MeosType) (_r0 bool, _err error) {
 
 // AlphanumTemptype wraps MEOS C function alphanum_temptype.
 func AlphanumTemptype(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.alphanum_temptype(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -367,7 +389,8 @@ func AlphanumTemptype(type_ MeosType) (_r0 bool, _err error) {
 
 // TimeType wraps MEOS C function time_type.
 func TimeType(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.time_type(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -377,7 +400,8 @@ func TimeType(type_ MeosType) (_r0 bool, _err error) {
 
 // SetBasetype wraps MEOS C function set_basetype.
 func SetBasetype(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.set_basetype(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -387,7 +411,8 @@ func SetBasetype(type_ MeosType) (_r0 bool, _err error) {
 
 // SetType wraps MEOS C function set_type.
 func SetType(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.set_type(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -397,7 +422,8 @@ func SetType(type_ MeosType) (_r0 bool, _err error) {
 
 // NumsetType wraps MEOS C function numset_type.
 func NumsetType(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.numset_type(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -407,7 +433,8 @@ func NumsetType(type_ MeosType) (_r0 bool, _err error) {
 
 // EnsureNumsetType wraps MEOS C function ensure_numset_type.
 func EnsureNumsetType(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ensure_numset_type(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -417,7 +444,8 @@ func EnsureNumsetType(type_ MeosType) (_r0 bool, _err error) {
 
 // TimesetType wraps MEOS C function timeset_type.
 func TimesetType(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.timeset_type(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -427,7 +455,8 @@ func TimesetType(type_ MeosType) (_r0 bool, _err error) {
 
 // SetSpantype wraps MEOS C function set_spantype.
 func SetSpantype(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.set_spantype(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -437,7 +466,8 @@ func SetSpantype(type_ MeosType) (_r0 bool, _err error) {
 
 // EnsureSetSpantype wraps MEOS C function ensure_set_spantype.
 func EnsureSetSpantype(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ensure_set_spantype(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -447,7 +477,8 @@ func EnsureSetSpantype(type_ MeosType) (_r0 bool, _err error) {
 
 // AlphanumsetType wraps MEOS C function alphanumset_type.
 func AlphanumsetType(settype MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.alphanumset_type(C.MeosType(settype))
 	if _err = meosError(); _err != nil {
 		return
@@ -457,7 +488,8 @@ func AlphanumsetType(settype MeosType) (_r0 bool, _err error) {
 
 // GeosetType wraps MEOS C function geoset_type.
 func GeosetType(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.geoset_type(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -467,7 +499,8 @@ func GeosetType(type_ MeosType) (_r0 bool, _err error) {
 
 // EnsureGeosetType wraps MEOS C function ensure_geoset_type.
 func EnsureGeosetType(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ensure_geoset_type(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -477,7 +510,8 @@ func EnsureGeosetType(type_ MeosType) (_r0 bool, _err error) {
 
 // SpatialsetType wraps MEOS C function spatialset_type.
 func SpatialsetType(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.spatialset_type(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -487,7 +521,8 @@ func SpatialsetType(type_ MeosType) (_r0 bool, _err error) {
 
 // EnsureSpatialsetType wraps MEOS C function ensure_spatialset_type.
 func EnsureSpatialsetType(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ensure_spatialset_type(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -497,7 +532,8 @@ func EnsureSpatialsetType(type_ MeosType) (_r0 bool, _err error) {
 
 // PointcloudBasetype wraps MEOS C function pointcloud_basetype.
 func PointcloudBasetype(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.pointcloud_basetype(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -507,7 +543,8 @@ func PointcloudBasetype(type_ MeosType) (_r0 bool, _err error) {
 
 // PointcloudsetType wraps MEOS C function pointcloudset_type.
 func PointcloudsetType(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.pointcloudset_type(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -517,7 +554,8 @@ func PointcloudsetType(type_ MeosType) (_r0 bool, _err error) {
 
 // TpointcloudTemptype wraps MEOS C function tpointcloud_temptype.
 func TpointcloudTemptype(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tpointcloud_temptype(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -527,7 +565,8 @@ func TpointcloudTemptype(type_ MeosType) (_r0 bool, _err error) {
 
 // EnsureTpointcloudTemptype wraps MEOS C function ensure_tpointcloud_temptype.
 func EnsureTpointcloudTemptype(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ensure_tpointcloud_temptype(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -537,7 +576,8 @@ func EnsureTpointcloudTemptype(type_ MeosType) (_r0 bool, _err error) {
 
 // SpanBasetype wraps MEOS C function span_basetype.
 func SpanBasetype(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.span_basetype(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -547,7 +587,8 @@ func SpanBasetype(type_ MeosType) (_r0 bool, _err error) {
 
 // SpanCanonBasetype wraps MEOS C function span_canon_basetype.
 func SpanCanonBasetype(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.span_canon_basetype(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -557,7 +598,8 @@ func SpanCanonBasetype(type_ MeosType) (_r0 bool, _err error) {
 
 // SpanType wraps MEOS C function span_type.
 func SpanType(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.span_type(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -567,7 +609,8 @@ func SpanType(type_ MeosType) (_r0 bool, _err error) {
 
 // TypeSpanBbox wraps MEOS C function type_span_bbox.
 func TypeSpanBbox(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.type_span_bbox(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -577,7 +620,8 @@ func TypeSpanBbox(type_ MeosType) (_r0 bool, _err error) {
 
 // TypeBboxtype wraps MEOS C function type_bboxtype.
 func TypeBboxtype(type_ MeosType) (_r0 MeosType, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.type_bboxtype(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -587,7 +631,8 @@ func TypeBboxtype(type_ MeosType) (_r0 MeosType, _err error) {
 
 // SpanTBOXType wraps MEOS C function span_tbox_type.
 func SpanTBOXType(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.span_tbox_type(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -597,7 +642,8 @@ func SpanTBOXType(type_ MeosType) (_r0 bool, _err error) {
 
 // EnsureSpanTBOXType wraps MEOS C function ensure_span_tbox_type.
 func EnsureSpanTBOXType(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ensure_span_tbox_type(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -607,7 +653,8 @@ func EnsureSpanTBOXType(type_ MeosType) (_r0 bool, _err error) {
 
 // NumspanBasetype wraps MEOS C function numspan_basetype.
 func NumspanBasetype(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.numspan_basetype(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -617,7 +664,8 @@ func NumspanBasetype(type_ MeosType) (_r0 bool, _err error) {
 
 // NumspanType wraps MEOS C function numspan_type.
 func NumspanType(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.numspan_type(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -627,7 +675,8 @@ func NumspanType(type_ MeosType) (_r0 bool, _err error) {
 
 // EnsureNumspanType wraps MEOS C function ensure_numspan_type.
 func EnsureNumspanType(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ensure_numspan_type(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -637,7 +686,8 @@ func EnsureNumspanType(type_ MeosType) (_r0 bool, _err error) {
 
 // TimespanBasetype wraps MEOS C function timespan_basetype.
 func TimespanBasetype(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.timespan_basetype(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -647,7 +697,8 @@ func TimespanBasetype(type_ MeosType) (_r0 bool, _err error) {
 
 // TimespanType wraps MEOS C function timespan_type.
 func TimespanType(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.timespan_type(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -657,7 +708,8 @@ func TimespanType(type_ MeosType) (_r0 bool, _err error) {
 
 // SpansetType wraps MEOS C function spanset_type.
 func SpansetType(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.spanset_type(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -667,7 +719,8 @@ func SpansetType(type_ MeosType) (_r0 bool, _err error) {
 
 // NumspansetType wraps MEOS C function numspanset_type.
 func NumspansetType(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.numspanset_type(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -677,7 +730,8 @@ func NumspansetType(type_ MeosType) (_r0 bool, _err error) {
 
 // EnsureNumspansetType wraps MEOS C function ensure_numspanset_type.
 func EnsureNumspansetType(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ensure_numspanset_type(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -687,7 +741,8 @@ func EnsureNumspansetType(type_ MeosType) (_r0 bool, _err error) {
 
 // TimespansetType wraps MEOS C function timespanset_type.
 func TimespansetType(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.timespanset_type(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -697,7 +752,8 @@ func TimespansetType(type_ MeosType) (_r0 bool, _err error) {
 
 // EnsureTimespansetType wraps MEOS C function ensure_timespanset_type.
 func EnsureTimespansetType(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ensure_timespanset_type(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -707,7 +763,8 @@ func EnsureTimespansetType(type_ MeosType) (_r0 bool, _err error) {
 
 // TemporalType wraps MEOS C function temporal_type.
 func TemporalType(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.temporal_type(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -717,7 +774,8 @@ func TemporalType(type_ MeosType) (_r0 bool, _err error) {
 
 // TemporalBasetype wraps MEOS C function temporal_basetype.
 func TemporalBasetype(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.temporal_basetype(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -727,7 +785,8 @@ func TemporalBasetype(type_ MeosType) (_r0 bool, _err error) {
 
 // TemptypeSupportsLinear wraps MEOS C function temptype_supports_linear.
 func TemptypeSupportsLinear(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.temptype_supports_linear(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -737,7 +796,8 @@ func TemptypeSupportsLinear(type_ MeosType) (_r0 bool, _err error) {
 
 // BasetypeByvalue wraps MEOS C function basetype_byvalue.
 func BasetypeByvalue(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.basetype_byvalue(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -747,7 +807,8 @@ func BasetypeByvalue(type_ MeosType) (_r0 bool, _err error) {
 
 // BasetypeVarlength wraps MEOS C function basetype_varlength.
 func BasetypeVarlength(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.basetype_varlength(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -757,7 +818,8 @@ func BasetypeVarlength(type_ MeosType) (_r0 bool, _err error) {
 
 // MeostypeLength wraps MEOS C function meostype_length.
 func MeostypeLength(type_ MeosType) (_r0 int16, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.meostype_length(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -767,7 +829,8 @@ func MeostypeLength(type_ MeosType) (_r0 int16, _err error) {
 
 // WKBHeaderStatesType wraps MEOS C function wkb_header_states_type.
 func WKBHeaderStatesType(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.wkb_header_states_type(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -777,7 +840,8 @@ func WKBHeaderStatesType(type_ MeosType) (_r0 bool, _err error) {
 
 // TalphanumType wraps MEOS C function talphanum_type.
 func TalphanumType(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.talphanum_type(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -787,7 +851,8 @@ func TalphanumType(type_ MeosType) (_r0 bool, _err error) {
 
 // TalphaType wraps MEOS C function talpha_type.
 func TalphaType(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.talpha_type(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -797,7 +862,8 @@ func TalphaType(type_ MeosType) (_r0 bool, _err error) {
 
 // TnumberType wraps MEOS C function tnumber_type.
 func TnumberType(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tnumber_type(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -807,7 +873,8 @@ func TnumberType(type_ MeosType) (_r0 bool, _err error) {
 
 // EnsureTnumberType wraps MEOS C function ensure_tnumber_type.
 func EnsureTnumberType(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ensure_tnumber_type(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -817,7 +884,8 @@ func EnsureTnumberType(type_ MeosType) (_r0 bool, _err error) {
 
 // TorderType wraps MEOS C function torder_type.
 func TorderType(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.torder_type(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -827,7 +895,8 @@ func TorderType(type_ MeosType) (_r0 bool, _err error) {
 
 // EnsureTorderType wraps MEOS C function ensure_torder_type.
 func EnsureTorderType(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ensure_torder_type(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -837,7 +906,8 @@ func EnsureTorderType(type_ MeosType) (_r0 bool, _err error) {
 
 // EnsureTnumberBasetype wraps MEOS C function ensure_tnumber_basetype.
 func EnsureTnumberBasetype(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ensure_tnumber_basetype(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -847,7 +917,8 @@ func EnsureTnumberBasetype(type_ MeosType) (_r0 bool, _err error) {
 
 // TnumberSpantype wraps MEOS C function tnumber_spantype.
 func TnumberSpantype(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tnumber_spantype(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -857,7 +928,8 @@ func TnumberSpantype(type_ MeosType) (_r0 bool, _err error) {
 
 // SpatialBasetype wraps MEOS C function spatial_basetype.
 func SpatialBasetype(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.spatial_basetype(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -867,7 +939,8 @@ func SpatialBasetype(type_ MeosType) (_r0 bool, _err error) {
 
 // TspatialType wraps MEOS C function tspatial_type.
 func TspatialType(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tspatial_type(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -877,7 +950,8 @@ func TspatialType(type_ MeosType) (_r0 bool, _err error) {
 
 // EnsureTspatialType wraps MEOS C function ensure_tspatial_type.
 func EnsureTspatialType(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ensure_tspatial_type(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -887,7 +961,8 @@ func EnsureTspatialType(type_ MeosType) (_r0 bool, _err error) {
 
 // TpointType wraps MEOS C function tpoint_type.
 func TpointType(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tpoint_type(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -897,7 +972,8 @@ func TpointType(type_ MeosType) (_r0 bool, _err error) {
 
 // EnsureTpointType wraps MEOS C function ensure_tpoint_type.
 func EnsureTpointType(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ensure_tpoint_type(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -907,7 +983,8 @@ func EnsureTpointType(type_ MeosType) (_r0 bool, _err error) {
 
 // TgeoType wraps MEOS C function tgeo_type.
 func TgeoType(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tgeo_type(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -917,7 +994,8 @@ func TgeoType(type_ MeosType) (_r0 bool, _err error) {
 
 // EnsureTgeoType wraps MEOS C function ensure_tgeo_type.
 func EnsureTgeoType(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ensure_tgeo_type(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -927,7 +1005,8 @@ func EnsureTgeoType(type_ MeosType) (_r0 bool, _err error) {
 
 // TspatialBodyType wraps MEOS C function tspatial_body_type.
 func TspatialBodyType(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tspatial_body_type(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -937,7 +1016,8 @@ func TspatialBodyType(type_ MeosType) (_r0 bool, _err error) {
 
 // TgeoTypeAll wraps MEOS C function tgeo_type_all.
 func TgeoTypeAll(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tgeo_type_all(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -947,7 +1027,8 @@ func TgeoTypeAll(type_ MeosType) (_r0 bool, _err error) {
 
 // EnsureTgeoTypeAll wraps MEOS C function ensure_tgeo_type_all.
 func EnsureTgeoTypeAll(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ensure_tgeo_type_all(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -957,7 +1038,8 @@ func EnsureTgeoTypeAll(type_ MeosType) (_r0 bool, _err error) {
 
 // TgeometryType wraps MEOS C function tgeometry_type.
 func TgeometryType(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tgeometry_type(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -967,7 +1049,8 @@ func TgeometryType(type_ MeosType) (_r0 bool, _err error) {
 
 // EnsureTgeometryType wraps MEOS C function ensure_tgeometry_type.
 func EnsureTgeometryType(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ensure_tgeometry_type(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -977,7 +1060,8 @@ func EnsureTgeometryType(type_ MeosType) (_r0 bool, _err error) {
 
 // TgeodeticType wraps MEOS C function tgeodetic_type.
 func TgeodeticType(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tgeodetic_type(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -987,7 +1071,8 @@ func TgeodeticType(type_ MeosType) (_r0 bool, _err error) {
 
 // EnsureTgeodeticType wraps MEOS C function ensure_tgeodetic_type.
 func EnsureTgeodeticType(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ensure_tgeodetic_type(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return
@@ -997,7 +1082,8 @@ func EnsureTgeodeticType(type_ MeosType) (_r0 bool, _err error) {
 
 // EnsureTnumberTpointType wraps MEOS C function ensure_tnumber_tpoint_type.
 func EnsureTnumberTpointType(type_ MeosType) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ensure_tnumber_tpoint_type(C.MeosType(type_))
 	if _err = meosError(); _err != nil {
 		return

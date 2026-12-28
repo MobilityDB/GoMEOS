@@ -139,7 +139,8 @@ var _ = unsafe.Pointer(nil)
 
 // CbufferAsEWKB wraps MEOS C function cbuffer_as_ewkb.
 func CbufferAsEWKB(cb *Cbuffer, variant uint8, size_out unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.cbuffer_as_ewkb(cb._inner, C.uint8_t(variant), (*C.size_t)(unsafe.Pointer(size_out)))
 	if _err = meosError(); _err != nil {
 		return
@@ -154,7 +155,8 @@ func CbufferAsEWKT(cb *Cbuffer, maxdd int) (_r0 string, _err error) {
 		return
 	}
 	var _size C.size_t
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.cbuffer_as_ewkt(cb._inner, C.int(_n_maxdd), &_size)
 	if _err = meosError(); _err != nil {
 		return
@@ -166,7 +168,8 @@ func CbufferAsEWKT(cb *Cbuffer, maxdd int) (_r0 string, _err error) {
 // CbufferAsHexewkb wraps MEOS C function cbuffer_as_hexewkb.
 func CbufferAsHexewkb(cb *Cbuffer, variant uint8) (_r0 string, _err error) {
 	var _size C.size_t
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.cbuffer_as_hexewkb(cb._inner, C.uint8_t(variant), &_size)
 	if _err = meosError(); _err != nil {
 		return
@@ -178,7 +181,8 @@ func CbufferAsHexewkb(cb *Cbuffer, variant uint8) (_r0 string, _err error) {
 // CbufferAsHexwkb wraps MEOS C function cbuffer_as_hexwkb.
 func CbufferAsHexwkb(cb *Cbuffer, variant uint8) (_r0 string, _err error) {
 	var _size C.size_t
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.cbuffer_as_hexwkb(cb._inner, C.uint8_t(variant), &_size)
 	if _err = meosError(); _err != nil {
 		return
@@ -194,7 +198,8 @@ func CbufferAsText(cb *Cbuffer, maxdd int) (_r0 string, _err error) {
 		return
 	}
 	var _size C.size_t
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.cbuffer_as_text(cb._inner, C.int(_n_maxdd), &_size)
 	if _err = meosError(); _err != nil {
 		return
@@ -213,7 +218,8 @@ func CbufferarrAsEWKT(cbarr unsafe.Pointer, count int, maxdd int) (_r0 unsafe.Po
 	if _n_maxdd, _err = Int32Of(maxdd, "CbufferarrAsEWKT(maxdd)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.cbufferarr_as_ewkt((**C.Cbuffer)(unsafe.Pointer(cbarr)), C.int(_n_count), C.int(_n_maxdd))
 	if _err = meosError(); _err != nil {
 		return
@@ -231,7 +237,8 @@ func CbufferarrAsText(cbarr unsafe.Pointer, count int, maxdd int) (_r0 unsafe.Po
 	if _n_maxdd, _err = Int32Of(maxdd, "CbufferarrAsText(maxdd)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.cbufferarr_as_text((**C.Cbuffer)(unsafe.Pointer(cbarr)), C.int(_n_count), C.int(_n_maxdd))
 	if _err = meosError(); _err != nil {
 		return
@@ -241,7 +248,8 @@ func CbufferarrAsText(cbarr unsafe.Pointer, count int, maxdd int) (_r0 unsafe.Po
 
 // CbufferAsWKB wraps MEOS C function cbuffer_as_wkb.
 func CbufferAsWKB(cb *Cbuffer, variant uint8, size_out unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.cbuffer_as_wkb(cb._inner, C.uint8_t(variant), (*C.size_t)(unsafe.Pointer(size_out)))
 	if _err = meosError(); _err != nil {
 		return
@@ -253,7 +261,8 @@ func CbufferAsWKB(cb *Cbuffer, variant uint8, size_out unsafe.Pointer) (_r0 unsa
 func CbufferFromHexwkb(hexwkb string) (_r0 *Cbuffer, _err error) {
 	_c_hexwkb := C.CString(hexwkb)
 	defer C.free(unsafe.Pointer(_c_hexwkb))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.cbuffer_from_hexwkb(_c_hexwkb)
 	if _err = meosError(); _err != nil {
 		return
@@ -263,7 +272,8 @@ func CbufferFromHexwkb(hexwkb string) (_r0 *Cbuffer, _err error) {
 
 // CbufferFromWKB wraps MEOS C function cbuffer_from_wkb.
 func CbufferFromWKB(wkb unsafe.Pointer, size uint) (_r0 *Cbuffer, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.cbuffer_from_wkb((*C.uint8_t)(unsafe.Pointer(wkb)), C.size_t(size))
 	if _err = meosError(); _err != nil {
 		return
@@ -275,7 +285,8 @@ func CbufferFromWKB(wkb unsafe.Pointer, size uint) (_r0 *Cbuffer, _err error) {
 func CbufferIn(str string) (_r0 *Cbuffer, _err error) {
 	_c_str := C.CString(str)
 	defer C.free(unsafe.Pointer(_c_str))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.cbuffer_in(_c_str)
 	if _err = meosError(); _err != nil {
 		return
@@ -290,7 +301,8 @@ func CbufferOut(cb *Cbuffer, maxdd int) (_r0 string, _err error) {
 		return
 	}
 	var _size C.size_t
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.cbuffer_out(cb._inner, C.int(_n_maxdd), &_size)
 	if _err = meosError(); _err != nil {
 		return
@@ -301,7 +313,8 @@ func CbufferOut(cb *Cbuffer, maxdd int) (_r0 string, _err error) {
 
 // CbufferCopy wraps MEOS C function cbuffer_copy.
 func CbufferCopy(cb *Cbuffer) (_r0 *Cbuffer, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.cbuffer_copy(cb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -311,7 +324,8 @@ func CbufferCopy(cb *Cbuffer) (_r0 *Cbuffer, _err error) {
 
 // CbufferMake wraps MEOS C function cbuffer_make.
 func CbufferMake(point *Geom, radius float64) (_r0 *Cbuffer, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.cbuffer_make(point._inner, C.double(radius))
 	if _err = meosError(); _err != nil {
 		return
@@ -321,7 +335,8 @@ func CbufferMake(point *Geom, radius float64) (_r0 *Cbuffer, _err error) {
 
 // CbufferToGeom wraps MEOS C function cbuffer_to_geom.
 func CbufferToGeom(cb *Cbuffer) (_r0 *Geom, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.cbuffer_to_geom(cb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -331,7 +346,8 @@ func CbufferToGeom(cb *Cbuffer) (_r0 *Geom, _err error) {
 
 // CbufferToGeog wraps MEOS C function cbuffer_to_geog.
 func CbufferToGeog(cb *Cbuffer) (_r0 *Geom, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.cbuffer_to_geog(cb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -341,7 +357,8 @@ func CbufferToGeog(cb *Cbuffer) (_r0 *Geom, _err error) {
 
 // CbufferToSTBOX wraps MEOS C function cbuffer_to_stbox.
 func CbufferToSTBOX(cb *Cbuffer) (_r0 *STBox, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.cbuffer_to_stbox(cb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -355,7 +372,8 @@ func CbufferarrToGeom(cbarr unsafe.Pointer, count int) (_r0 *Geom, _err error) {
 	if _n_count, _err = Int32Of(count, "CbufferarrToGeom(count)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.cbufferarr_to_geom((**C.Cbuffer)(unsafe.Pointer(cbarr)), C.int(_n_count))
 	if _err = meosError(); _err != nil {
 		return
@@ -365,7 +383,8 @@ func CbufferarrToGeom(cbarr unsafe.Pointer, count int) (_r0 *Geom, _err error) {
 
 // GeomToCbuffer wraps MEOS C function geom_to_cbuffer.
 func GeomToCbuffer(gs *Geom) (_r0 *Cbuffer, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.geom_to_cbuffer(gs._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -375,7 +394,8 @@ func GeomToCbuffer(gs *Geom) (_r0 *Cbuffer, _err error) {
 
 // CbufferHash wraps MEOS C function cbuffer_hash.
 func CbufferHash(cb *Cbuffer) (_r0 uint32, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.cbuffer_hash(cb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -385,7 +405,8 @@ func CbufferHash(cb *Cbuffer) (_r0 uint32, _err error) {
 
 // CbufferHashExtended wraps MEOS C function cbuffer_hash_extended.
 func CbufferHashExtended(cb *Cbuffer, seed uint64) (_r0 uint64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.cbuffer_hash_extended(cb._inner, C.uint64_t(seed))
 	if _err = meosError(); _err != nil {
 		return
@@ -395,7 +416,8 @@ func CbufferHashExtended(cb *Cbuffer, seed uint64) (_r0 uint64, _err error) {
 
 // CbufferMemSize wraps MEOS C function cbuffer_mem_size.
 func CbufferMemSize(cb *Cbuffer) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.cbuffer_mem_size(cb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -405,7 +427,8 @@ func CbufferMemSize(cb *Cbuffer) (_r0 int, _err error) {
 
 // CbufferPoint wraps MEOS C function cbuffer_point.
 func CbufferPoint(cb *Cbuffer) (_r0 *Geom, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.cbuffer_point(cb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -415,7 +438,8 @@ func CbufferPoint(cb *Cbuffer) (_r0 *Geom, _err error) {
 
 // CbufferRadius wraps MEOS C function cbuffer_radius.
 func CbufferRadius(cb *Cbuffer) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.cbuffer_radius(cb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -429,7 +453,8 @@ func CbufferRound(cb *Cbuffer, maxdd int) (_r0 *Cbuffer, _err error) {
 	if _n_maxdd, _err = Int32Of(maxdd, "CbufferRound(maxdd)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.cbuffer_round(cb._inner, C.int(_n_maxdd))
 	if _err = meosError(); _err != nil {
 		return
@@ -447,7 +472,8 @@ func CbufferarrRound(cbarr unsafe.Pointer, count int, maxdd int) (_r0 unsafe.Poi
 	if _n_maxdd, _err = Int32Of(maxdd, "CbufferarrRound(maxdd)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.cbufferarr_round((**C.Cbuffer)(unsafe.Pointer(cbarr)), C.int(_n_count), C.int(_n_maxdd))
 	if _err = meosError(); _err != nil {
 		return
@@ -457,7 +483,8 @@ func CbufferarrRound(cbarr unsafe.Pointer, count int, maxdd int) (_r0 unsafe.Poi
 
 // CbufferSetSRID wraps MEOS C function cbuffer_set_srid.
 func CbufferSetSRID(cb *Cbuffer, srid int32) (_r0 *Cbuffer, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.cbuffer_set_srid(cb._inner, C.int32_t(srid))
 	if _err = meosError(); _err != nil {
 		return
@@ -467,7 +494,8 @@ func CbufferSetSRID(cb *Cbuffer, srid int32) (_r0 *Cbuffer, _err error) {
 
 // CbufferSRID wraps MEOS C function cbuffer_srid.
 func CbufferSRID(cb *Cbuffer) (_r0 int32, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.cbuffer_srid(cb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -477,7 +505,8 @@ func CbufferSRID(cb *Cbuffer) (_r0 int32, _err error) {
 
 // CbufferTransform wraps MEOS C function cbuffer_transform.
 func CbufferTransform(cb *Cbuffer, srid int32) (_r0 *Cbuffer, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.cbuffer_transform(cb._inner, C.int32_t(srid))
 	if _err = meosError(); _err != nil {
 		return
@@ -489,7 +518,8 @@ func CbufferTransform(cb *Cbuffer, srid int32) (_r0 *Cbuffer, _err error) {
 func CbufferTransformPipeline(cb *Cbuffer, pipelinestr string, srid int32, is_forward bool) (_r0 *Cbuffer, _err error) {
 	_c_pipelinestr := C.CString(pipelinestr)
 	defer C.free(unsafe.Pointer(_c_pipelinestr))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.cbuffer_transform_pipeline(cb._inner, _c_pipelinestr, C.int32_t(srid), C.bool(is_forward))
 	if _err = meosError(); _err != nil {
 		return
@@ -499,7 +529,8 @@ func CbufferTransformPipeline(cb *Cbuffer, pipelinestr string, srid int32, is_fo
 
 // ContainsCbufferCbuffer wraps MEOS C function contains_cbuffer_cbuffer.
 func ContainsCbufferCbuffer(cb1 *Cbuffer, cb2 *Cbuffer) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.contains_cbuffer_cbuffer(cb1._inner, cb2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -509,7 +540,8 @@ func ContainsCbufferCbuffer(cb1 *Cbuffer, cb2 *Cbuffer) (_r0 int, _err error) {
 
 // CoversCbufferCbuffer wraps MEOS C function covers_cbuffer_cbuffer.
 func CoversCbufferCbuffer(cb1 *Cbuffer, cb2 *Cbuffer) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.covers_cbuffer_cbuffer(cb1._inner, cb2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -519,7 +551,8 @@ func CoversCbufferCbuffer(cb1 *Cbuffer, cb2 *Cbuffer) (_r0 int, _err error) {
 
 // DisjointCbufferCbuffer wraps MEOS C function disjoint_cbuffer_cbuffer.
 func DisjointCbufferCbuffer(cb1 *Cbuffer, cb2 *Cbuffer) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.disjoint_cbuffer_cbuffer(cb1._inner, cb2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -529,7 +562,8 @@ func DisjointCbufferCbuffer(cb1 *Cbuffer, cb2 *Cbuffer) (_r0 int, _err error) {
 
 // DwithinCbufferCbuffer wraps MEOS C function dwithin_cbuffer_cbuffer.
 func DwithinCbufferCbuffer(cb1 *Cbuffer, cb2 *Cbuffer, dist float64) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.dwithin_cbuffer_cbuffer(cb1._inner, cb2._inner, C.double(dist))
 	if _err = meosError(); _err != nil {
 		return
@@ -539,7 +573,8 @@ func DwithinCbufferCbuffer(cb1 *Cbuffer, cb2 *Cbuffer, dist float64) (_r0 int, _
 
 // IntersectsCbufferCbuffer wraps MEOS C function intersects_cbuffer_cbuffer.
 func IntersectsCbufferCbuffer(cb1 *Cbuffer, cb2 *Cbuffer) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.intersects_cbuffer_cbuffer(cb1._inner, cb2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -549,7 +584,8 @@ func IntersectsCbufferCbuffer(cb1 *Cbuffer, cb2 *Cbuffer) (_r0 int, _err error) 
 
 // TouchesCbufferCbuffer wraps MEOS C function touches_cbuffer_cbuffer.
 func TouchesCbufferCbuffer(cb1 *Cbuffer, cb2 *Cbuffer) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.touches_cbuffer_cbuffer(cb1._inner, cb2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -559,7 +595,8 @@ func TouchesCbufferCbuffer(cb1 *Cbuffer, cb2 *Cbuffer) (_r0 int, _err error) {
 
 // CbufferTstzspanToSTBOX wraps MEOS C function cbuffer_tstzspan_to_stbox.
 func CbufferTstzspanToSTBOX(cb *Cbuffer, s *Span) (_r0 *STBox, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.cbuffer_tstzspan_to_stbox(cb._inner, s._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -569,7 +606,8 @@ func CbufferTstzspanToSTBOX(cb *Cbuffer, s *Span) (_r0 *STBox, _err error) {
 
 // CbufferTimestamptzToSTBOX wraps MEOS C function cbuffer_timestamptz_to_stbox.
 func CbufferTimestamptzToSTBOX(cb *Cbuffer, t int64) (_r0 *STBox, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.cbuffer_timestamptz_to_stbox(cb._inner, C.TimestampTz(t))
 	if _err = meosError(); _err != nil {
 		return
@@ -579,7 +617,8 @@ func CbufferTimestamptzToSTBOX(cb *Cbuffer, t int64) (_r0 *STBox, _err error) {
 
 // DistanceCbufferCbuffer wraps MEOS C function distance_cbuffer_cbuffer.
 func DistanceCbufferCbuffer(cb1 *Cbuffer, cb2 *Cbuffer) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.distance_cbuffer_cbuffer(cb1._inner, cb2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -589,7 +628,8 @@ func DistanceCbufferCbuffer(cb1 *Cbuffer, cb2 *Cbuffer) (_r0 float64, _err error
 
 // DistanceCbufferGeo wraps MEOS C function distance_cbuffer_geo.
 func DistanceCbufferGeo(cb *Cbuffer, gs *Geom) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.distance_cbuffer_geo(cb._inner, gs._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -599,7 +639,8 @@ func DistanceCbufferGeo(cb *Cbuffer, gs *Geom) (_r0 float64, _err error) {
 
 // DistanceCbufferSTBOX wraps MEOS C function distance_cbuffer_stbox.
 func DistanceCbufferSTBOX(cb *Cbuffer, bbox *STBox) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.distance_cbuffer_stbox(cb._inner, bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -609,7 +650,8 @@ func DistanceCbufferSTBOX(cb *Cbuffer, bbox *STBox) (_r0 float64, _err error) {
 
 // CbufferCmp wraps MEOS C function cbuffer_cmp.
 func CbufferCmp(cb1 *Cbuffer, cb2 *Cbuffer) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.cbuffer_cmp(cb1._inner, cb2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -619,7 +661,8 @@ func CbufferCmp(cb1 *Cbuffer, cb2 *Cbuffer) (_r0 int, _err error) {
 
 // CbufferEq wraps MEOS C function cbuffer_eq.
 func CbufferEq(cb1 *Cbuffer, cb2 *Cbuffer) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.cbuffer_eq(cb1._inner, cb2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -629,7 +672,8 @@ func CbufferEq(cb1 *Cbuffer, cb2 *Cbuffer) (_r0 bool, _err error) {
 
 // CbufferGe wraps MEOS C function cbuffer_ge.
 func CbufferGe(cb1 *Cbuffer, cb2 *Cbuffer) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.cbuffer_ge(cb1._inner, cb2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -639,7 +683,8 @@ func CbufferGe(cb1 *Cbuffer, cb2 *Cbuffer) (_r0 bool, _err error) {
 
 // CbufferGt wraps MEOS C function cbuffer_gt.
 func CbufferGt(cb1 *Cbuffer, cb2 *Cbuffer) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.cbuffer_gt(cb1._inner, cb2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -649,7 +694,8 @@ func CbufferGt(cb1 *Cbuffer, cb2 *Cbuffer) (_r0 bool, _err error) {
 
 // CbufferLe wraps MEOS C function cbuffer_le.
 func CbufferLe(cb1 *Cbuffer, cb2 *Cbuffer) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.cbuffer_le(cb1._inner, cb2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -659,7 +705,8 @@ func CbufferLe(cb1 *Cbuffer, cb2 *Cbuffer) (_r0 bool, _err error) {
 
 // CbufferLt wraps MEOS C function cbuffer_lt.
 func CbufferLt(cb1 *Cbuffer, cb2 *Cbuffer) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.cbuffer_lt(cb1._inner, cb2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -669,7 +716,8 @@ func CbufferLt(cb1 *Cbuffer, cb2 *Cbuffer) (_r0 bool, _err error) {
 
 // CbufferNe wraps MEOS C function cbuffer_ne.
 func CbufferNe(cb1 *Cbuffer, cb2 *Cbuffer) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.cbuffer_ne(cb1._inner, cb2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -681,7 +729,8 @@ func CbufferNe(cb1 *Cbuffer, cb2 *Cbuffer) (_r0 bool, _err error) {
 func CbuffersetIn(str string) (_r0 *Set, _err error) {
 	_c_str := C.CString(str)
 	defer C.free(unsafe.Pointer(_c_str))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.cbufferset_in(_c_str)
 	if _err = meosError(); _err != nil {
 		return
@@ -695,7 +744,8 @@ func CbuffersetMake(values *Cbuffer, count int) (_r0 *Set, _err error) {
 	if _n_count, _err = Int32Of(count, "CbuffersetMake(count)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.cbufferset_make(values._inner, C.int(_n_count))
 	if _err = meosError(); _err != nil {
 		return
@@ -705,7 +755,8 @@ func CbuffersetMake(values *Cbuffer, count int) (_r0 *Set, _err error) {
 
 // CbufferToSet wraps MEOS C function cbuffer_to_set.
 func CbufferToSet(cb *Cbuffer) (_r0 *Set, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.cbuffer_to_set(cb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -715,7 +766,8 @@ func CbufferToSet(cb *Cbuffer) (_r0 *Set, _err error) {
 
 // CbuffersetEndValue wraps MEOS C function cbufferset_end_value.
 func CbuffersetEndValue(s *Set) (_r0 *Cbuffer, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.cbufferset_end_value(s._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -725,7 +777,8 @@ func CbuffersetEndValue(s *Set) (_r0 *Cbuffer, _err error) {
 
 // CbuffersetStartValue wraps MEOS C function cbufferset_start_value.
 func CbuffersetStartValue(s *Set) (_r0 *Cbuffer, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.cbufferset_start_value(s._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -740,7 +793,8 @@ func CbuffersetValueN(s *Set, n int) (_r0 bool, _r1 *Cbuffer, _err error) {
 		return
 	}
 	var _out_result *C.Cbuffer
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.cbufferset_value_n(s._inner, C.int(_n_n), &_out_result)
 	if _err = meosError(); _err != nil {
 		return
@@ -750,7 +804,8 @@ func CbuffersetValueN(s *Set, n int) (_r0 bool, _r1 *Cbuffer, _err error) {
 
 // CbuffersetValues wraps MEOS C function cbufferset_values.
 func CbuffersetValues(s *Set, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.cbufferset_values(s._inner, (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
@@ -760,7 +815,8 @@ func CbuffersetValues(s *Set, count unsafe.Pointer) (_r0 unsafe.Pointer, _err er
 
 // CbufferUnionTransfn wraps MEOS C function cbuffer_union_transfn.
 func CbufferUnionTransfn(state *Set, cb *Cbuffer) (_r0 *Set, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.cbuffer_union_transfn(state.Inner(), cb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -770,7 +826,8 @@ func CbufferUnionTransfn(state *Set, cb *Cbuffer) (_r0 *Set, _err error) {
 
 // ContainedCbufferSet wraps MEOS C function contained_cbuffer_set.
 func ContainedCbufferSet(cb *Cbuffer, s *Set) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.contained_cbuffer_set(cb._inner, s._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -780,7 +837,8 @@ func ContainedCbufferSet(cb *Cbuffer, s *Set) (_r0 bool, _err error) {
 
 // ContainsSetCbuffer wraps MEOS C function contains_set_cbuffer.
 func ContainsSetCbuffer(s *Set, cb *Cbuffer) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.contains_set_cbuffer(s._inner, cb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -790,7 +848,8 @@ func ContainsSetCbuffer(s *Set, cb *Cbuffer) (_r0 bool, _err error) {
 
 // IntersectionCbufferSet wraps MEOS C function intersection_cbuffer_set.
 func IntersectionCbufferSet(cb *Cbuffer, s *Set) (_r0 *Set, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.intersection_cbuffer_set(cb._inner, s._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -800,7 +859,8 @@ func IntersectionCbufferSet(cb *Cbuffer, s *Set) (_r0 *Set, _err error) {
 
 // IntersectionSetCbuffer wraps MEOS C function intersection_set_cbuffer.
 func IntersectionSetCbuffer(s *Set, cb *Cbuffer) (_r0 *Set, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.intersection_set_cbuffer(s._inner, cb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -810,7 +870,8 @@ func IntersectionSetCbuffer(s *Set, cb *Cbuffer) (_r0 *Set, _err error) {
 
 // MinusCbufferSet wraps MEOS C function minus_cbuffer_set.
 func MinusCbufferSet(cb *Cbuffer, s *Set) (_r0 *Set, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.minus_cbuffer_set(cb._inner, s._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -820,7 +881,8 @@ func MinusCbufferSet(cb *Cbuffer, s *Set) (_r0 *Set, _err error) {
 
 // MinusSetCbuffer wraps MEOS C function minus_set_cbuffer.
 func MinusSetCbuffer(s *Set, cb *Cbuffer) (_r0 *Set, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.minus_set_cbuffer(s._inner, cb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -830,7 +892,8 @@ func MinusSetCbuffer(s *Set, cb *Cbuffer) (_r0 *Set, _err error) {
 
 // UnionCbufferSet wraps MEOS C function union_cbuffer_set.
 func UnionCbufferSet(cb *Cbuffer, s *Set) (_r0 *Set, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.gunion_cbuffer_set(cb._inner, s._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -840,7 +903,8 @@ func UnionCbufferSet(cb *Cbuffer, s *Set) (_r0 *Set, _err error) {
 
 // UnionSetCbuffer wraps MEOS C function union_set_cbuffer.
 func UnionSetCbuffer(s *Set, cb *Cbuffer) (_r0 *Set, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.gunion_set_cbuffer(s._inner, cb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -850,7 +914,8 @@ func UnionSetCbuffer(s *Set, cb *Cbuffer) (_r0 *Set, _err error) {
 
 // DistanceCbuffersetCbufferset wraps MEOS C function distance_cbufferset_cbufferset.
 func DistanceCbuffersetCbufferset(s1 *Set, s2 *Set) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.distance_cbufferset_cbufferset(s1._inner, s2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -862,7 +927,8 @@ func DistanceCbuffersetCbufferset(s1 *Set, s2 *Set) (_r0 float64, _err error) {
 func TcbufferIn(str string) (_r0 *Temporal, _err error) {
 	_c_str := C.CString(str)
 	defer C.free(unsafe.Pointer(_c_str))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tcbuffer_in(_c_str)
 	if _err = meosError(); _err != nil {
 		return
@@ -874,7 +940,8 @@ func TcbufferIn(str string) (_r0 *Temporal, _err error) {
 func TcbufferFromMFJSON(mfjson string) (_r0 *Temporal, _err error) {
 	_c_mfjson := C.CString(mfjson)
 	defer C.free(unsafe.Pointer(_c_mfjson))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tcbuffer_from_mfjson(_c_mfjson)
 	if _err = meosError(); _err != nil {
 		return
@@ -884,7 +951,8 @@ func TcbufferFromMFJSON(mfjson string) (_r0 *Temporal, _err error) {
 
 // TcbufferinstMake wraps MEOS C function tcbufferinst_make.
 func TcbufferinstMake(cb *Cbuffer, t int64) (_r0 *TInstant, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tcbufferinst_make(cb._inner, C.TimestampTz(t))
 	if _err = meosError(); _err != nil {
 		return
@@ -894,7 +962,8 @@ func TcbufferinstMake(cb *Cbuffer, t int64) (_r0 *TInstant, _err error) {
 
 // TcbufferMake wraps MEOS C function tcbuffer_make.
 func TcbufferMake(tpoint *Temporal, tfloat *Temporal) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tcbuffer_make(tpoint._inner, tfloat._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -904,7 +973,8 @@ func TcbufferMake(tpoint *Temporal, tfloat *Temporal) (_r0 *Temporal, _err error
 
 // TcbufferFromBaseTemp wraps MEOS C function tcbuffer_from_base_temp.
 func TcbufferFromBaseTemp(cb *Cbuffer, temp *Temporal) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tcbuffer_from_base_temp(cb._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -914,7 +984,8 @@ func TcbufferFromBaseTemp(cb *Cbuffer, temp *Temporal) (_r0 *Temporal, _err erro
 
 // TcbufferseqFromBaseTstzset wraps MEOS C function tcbufferseq_from_base_tstzset.
 func TcbufferseqFromBaseTstzset(cb *Cbuffer, s *Set) (_r0 *TSequence, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tcbufferseq_from_base_tstzset(cb._inner, s._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -924,7 +995,8 @@ func TcbufferseqFromBaseTstzset(cb *Cbuffer, s *Set) (_r0 *TSequence, _err error
 
 // TcbufferseqFromBaseTstzspan wraps MEOS C function tcbufferseq_from_base_tstzspan.
 func TcbufferseqFromBaseTstzspan(cb *Cbuffer, s *Span, interp InterpType) (_r0 *TSequence, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tcbufferseq_from_base_tstzspan(cb._inner, s._inner, C.interpType(interp))
 	if _err = meosError(); _err != nil {
 		return
@@ -934,7 +1006,8 @@ func TcbufferseqFromBaseTstzspan(cb *Cbuffer, s *Span, interp InterpType) (_r0 *
 
 // TcbufferseqsetFromBaseTstzspanset wraps MEOS C function tcbufferseqset_from_base_tstzspanset.
 func TcbufferseqsetFromBaseTstzspanset(cb *Cbuffer, ss *SpanSet, interp InterpType) (_r0 *TSequenceSet, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tcbufferseqset_from_base_tstzspanset(cb._inner, ss._inner, C.interpType(interp))
 	if _err = meosError(); _err != nil {
 		return
@@ -944,7 +1017,8 @@ func TcbufferseqsetFromBaseTstzspanset(cb *Cbuffer, ss *SpanSet, interp InterpTy
 
 // TcbufferEndValue wraps MEOS C function tcbuffer_end_value.
 func TcbufferEndValue(temp *Temporal) (_r0 *Cbuffer, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tcbuffer_end_value(temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -954,7 +1028,8 @@ func TcbufferEndValue(temp *Temporal) (_r0 *Cbuffer, _err error) {
 
 // TcbufferPoints wraps MEOS C function tcbuffer_points.
 func TcbufferPoints(temp *Temporal) (_r0 *Set, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tcbuffer_points(temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -964,7 +1039,8 @@ func TcbufferPoints(temp *Temporal) (_r0 *Set, _err error) {
 
 // TcbufferRadius wraps MEOS C function tcbuffer_radius.
 func TcbufferRadius(temp *Temporal) (_r0 *Set, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tcbuffer_radius(temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -974,7 +1050,8 @@ func TcbufferRadius(temp *Temporal) (_r0 *Set, _err error) {
 
 // TcbufferSpaceTimeVolume wraps MEOS C function tcbuffer_space_time_volume.
 func TcbufferSpaceTimeVolume(temp *Temporal) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tcbuffer_space_time_volume(temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -984,7 +1061,8 @@ func TcbufferSpaceTimeVolume(temp *Temporal) (_r0 float64, _err error) {
 
 // TcbufferTraversedArea wraps MEOS C function tcbuffer_traversed_area.
 func TcbufferTraversedArea(temp *Temporal, unary_union bool) (_r0 *Geom, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tcbuffer_traversed_area(temp._inner, C.bool(unary_union))
 	if _err = meosError(); _err != nil {
 		return
@@ -994,7 +1072,8 @@ func TcbufferTraversedArea(temp *Temporal, unary_union bool) (_r0 *Geom, _err er
 
 // TcbufferConvexHull wraps MEOS C function tcbuffer_convex_hull.
 func TcbufferConvexHull(temp *Temporal) (_r0 *Geom, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tcbuffer_convex_hull(temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1004,7 +1083,8 @@ func TcbufferConvexHull(temp *Temporal) (_r0 *Geom, _err error) {
 
 // TcbufferStartValue wraps MEOS C function tcbuffer_start_value.
 func TcbufferStartValue(temp *Temporal) (_r0 *Cbuffer, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tcbuffer_start_value(temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1014,7 +1094,8 @@ func TcbufferStartValue(temp *Temporal) (_r0 *Cbuffer, _err error) {
 
 // TcbufferValue wraps MEOS C function tcbuffer_value.
 func TcbufferValue(temp *Temporal) (_r0 *Cbuffer, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tcbuffer_value(temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1025,7 +1106,8 @@ func TcbufferValue(temp *Temporal) (_r0 *Cbuffer, _err error) {
 // TcbufferValueAtTimestamptz wraps MEOS C function tcbuffer_value_at_timestamptz.
 func TcbufferValueAtTimestamptz(temp *Temporal, t int64, strict bool) (_r0 bool, _r1 *Cbuffer, _err error) {
 	var _out_value *C.Cbuffer
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tcbuffer_value_at_timestamptz(temp._inner, C.TimestampTz(t), C.bool(strict), &_out_value)
 	if _err = meosError(); _err != nil {
 		return
@@ -1040,7 +1122,8 @@ func TcbufferValueN(temp *Temporal, n int) (_r0 bool, _r1 *Cbuffer, _err error) 
 		return
 	}
 	var _out_result *C.Cbuffer
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tcbuffer_value_n(temp._inner, C.int(_n_n), &_out_result)
 	if _err = meosError(); _err != nil {
 		return
@@ -1050,7 +1133,8 @@ func TcbufferValueN(temp *Temporal, n int) (_r0 bool, _r1 *Cbuffer, _err error) 
 
 // TcbufferValues wraps MEOS C function tcbuffer_values.
 func TcbufferValues(temp *Temporal, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tcbuffer_values(temp._inner, (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
@@ -1060,7 +1144,8 @@ func TcbufferValues(temp *Temporal, count unsafe.Pointer) (_r0 unsafe.Pointer, _
 
 // TcbufferUnnest wraps MEOS C function tcbuffer_unnest.
 func TcbufferUnnest(temp *Temporal, values unsafe.Pointer, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tcbuffer_unnest(temp._inner, (***C.Cbuffer)(unsafe.Pointer(values)), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
@@ -1070,7 +1155,8 @@ func TcbufferUnnest(temp *Temporal, values unsafe.Pointer, count unsafe.Pointer)
 
 // TcbufferToTfloat wraps MEOS C function tcbuffer_to_tfloat.
 func TcbufferToTfloat(temp *Temporal) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tcbuffer_to_tfloat(temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1080,7 +1166,8 @@ func TcbufferToTfloat(temp *Temporal) (_r0 *Temporal, _err error) {
 
 // TcbufferToTgeompoint wraps MEOS C function tcbuffer_to_tgeompoint.
 func TcbufferToTgeompoint(temp *Temporal) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tcbuffer_to_tgeompoint(temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1090,7 +1177,8 @@ func TcbufferToTgeompoint(temp *Temporal) (_r0 *Temporal, _err error) {
 
 // TcbufferToTgeogpoint wraps MEOS C function tcbuffer_to_tgeogpoint.
 func TcbufferToTgeogpoint(temp *Temporal) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tcbuffer_to_tgeogpoint(temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1100,7 +1188,8 @@ func TcbufferToTgeogpoint(temp *Temporal) (_r0 *Temporal, _err error) {
 
 // TgeometryToTcbuffer wraps MEOS C function tgeometry_to_tcbuffer.
 func TgeometryToTcbuffer(temp *Temporal) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tgeometry_to_tcbuffer(temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1110,7 +1199,8 @@ func TgeometryToTcbuffer(temp *Temporal) (_r0 *Temporal, _err error) {
 
 // TcbufferExpand wraps MEOS C function tcbuffer_expand.
 func TcbufferExpand(temp *Temporal, dist float64) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tcbuffer_expand(temp._inner, C.double(dist))
 	if _err = meosError(); _err != nil {
 		return
@@ -1120,7 +1210,8 @@ func TcbufferExpand(temp *Temporal, dist float64) (_r0 *Temporal, _err error) {
 
 // TcbufferRotate wraps MEOS C function tcbuffer_rotate.
 func TcbufferRotate(temp *Temporal, angle float64, x0 float64, y0 float64) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tcbuffer_rotate(temp._inner, C.double(angle), C.double(x0), C.double(y0))
 	if _err = meosError(); _err != nil {
 		return
@@ -1130,7 +1221,8 @@ func TcbufferRotate(temp *Temporal, angle float64, x0 float64, y0 float64) (_r0 
 
 // TcbufferRotateZ wraps MEOS C function tcbuffer_rotate_z.
 func TcbufferRotateZ(temp *Temporal, angle float64) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tcbuffer_rotate_z(temp._inner, C.double(angle))
 	if _err = meosError(); _err != nil {
 		return
@@ -1140,7 +1232,8 @@ func TcbufferRotateZ(temp *Temporal, angle float64) (_r0 *Temporal, _err error) 
 
 // TcbufferTranslate wraps MEOS C function tcbuffer_translate.
 func TcbufferTranslate(temp *Temporal, deltax float64, deltay float64) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tcbuffer_translate(temp._inner, C.double(deltax), C.double(deltay))
 	if _err = meosError(); _err != nil {
 		return
@@ -1150,7 +1243,8 @@ func TcbufferTranslate(temp *Temporal, deltax float64, deltay float64) (_r0 *Tem
 
 // TcbufferAtCbuffer wraps MEOS C function tcbuffer_at_cbuffer.
 func TcbufferAtCbuffer(temp *Temporal, cb *Cbuffer) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tcbuffer_at_cbuffer(temp._inner, cb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1160,7 +1254,8 @@ func TcbufferAtCbuffer(temp *Temporal, cb *Cbuffer) (_r0 *Temporal, _err error) 
 
 // TcbufferAtGeom wraps MEOS C function tcbuffer_at_geom.
 func TcbufferAtGeom(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tcbuffer_at_geom(temp._inner, gs._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1170,7 +1265,8 @@ func TcbufferAtGeom(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
 
 // TcbufferAtSTBOX wraps MEOS C function tcbuffer_at_stbox.
 func TcbufferAtSTBOX(temp *Temporal, bbox *STBox, border_inc bool) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tcbuffer_at_stbox(temp._inner, bbox._inner, C.bool(border_inc))
 	if _err = meosError(); _err != nil {
 		return
@@ -1180,7 +1276,8 @@ func TcbufferAtSTBOX(temp *Temporal, bbox *STBox, border_inc bool) (_r0 *Tempora
 
 // TcbufferMinusCbuffer wraps MEOS C function tcbuffer_minus_cbuffer.
 func TcbufferMinusCbuffer(temp *Temporal, cb *Cbuffer) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tcbuffer_minus_cbuffer(temp._inner, cb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1190,7 +1287,8 @@ func TcbufferMinusCbuffer(temp *Temporal, cb *Cbuffer) (_r0 *Temporal, _err erro
 
 // TcbufferMinusGeom wraps MEOS C function tcbuffer_minus_geom.
 func TcbufferMinusGeom(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tcbuffer_minus_geom(temp._inner, gs._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1200,7 +1298,8 @@ func TcbufferMinusGeom(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
 
 // TcbufferMinusSTBOX wraps MEOS C function tcbuffer_minus_stbox.
 func TcbufferMinusSTBOX(temp *Temporal, bbox *STBox, border_inc bool) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tcbuffer_minus_stbox(temp._inner, bbox._inner, C.bool(border_inc))
 	if _err = meosError(); _err != nil {
 		return
@@ -1210,7 +1309,8 @@ func TcbufferMinusSTBOX(temp *Temporal, bbox *STBox, border_inc bool) (_r0 *Temp
 
 // TdistanceTcbufferCbuffer wraps MEOS C function tdistance_tcbuffer_cbuffer.
 func TdistanceTcbufferCbuffer(temp *Temporal, cb *Cbuffer) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tdistance_tcbuffer_cbuffer(temp._inner, cb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1220,7 +1320,8 @@ func TdistanceTcbufferCbuffer(temp *Temporal, cb *Cbuffer) (_r0 *Temporal, _err 
 
 // TdistanceTcbufferGeo wraps MEOS C function tdistance_tcbuffer_geo.
 func TdistanceTcbufferGeo(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tdistance_tcbuffer_geo(temp._inner, gs._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1230,7 +1331,8 @@ func TdistanceTcbufferGeo(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) 
 
 // TdistanceTcbufferTcbuffer wraps MEOS C function tdistance_tcbuffer_tcbuffer.
 func TdistanceTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tdistance_tcbuffer_tcbuffer(temp1._inner, temp2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1240,7 +1342,8 @@ func TdistanceTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal,
 
 // NadTcbufferCbuffer wraps MEOS C function nad_tcbuffer_cbuffer.
 func NadTcbufferCbuffer(temp *Temporal, cb *Cbuffer) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.nad_tcbuffer_cbuffer(temp._inner, cb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1250,7 +1353,8 @@ func NadTcbufferCbuffer(temp *Temporal, cb *Cbuffer) (_r0 float64, _err error) {
 
 // NadTcbufferGeo wraps MEOS C function nad_tcbuffer_geo.
 func NadTcbufferGeo(temp *Temporal, gs *Geom) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.nad_tcbuffer_geo(temp._inner, gs._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1260,7 +1364,8 @@ func NadTcbufferGeo(temp *Temporal, gs *Geom) (_r0 float64, _err error) {
 
 // NadTcbufferSTBOX wraps MEOS C function nad_tcbuffer_stbox.
 func NadTcbufferSTBOX(temp *Temporal, bbox *STBox) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.nad_tcbuffer_stbox(temp._inner, bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1270,7 +1375,8 @@ func NadTcbufferSTBOX(temp *Temporal, bbox *STBox) (_r0 float64, _err error) {
 
 // NadTcbufferTcbuffer wraps MEOS C function nad_tcbuffer_tcbuffer.
 func NadTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.nad_tcbuffer_tcbuffer(temp1._inner, temp2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1280,7 +1386,8 @@ func NadTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal) (_r0 float64, _err er
 
 // MindistanceTcbufferTcbuffer wraps MEOS C function mindistance_tcbuffer_tcbuffer.
 func MindistanceTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal, threshold float64) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.mindistance_tcbuffer_tcbuffer(temp1._inner, temp2._inner, C.double(threshold))
 	if _err = meosError(); _err != nil {
 		return
@@ -1298,7 +1405,8 @@ func MindistanceTcbufferarrTcbufferarr(arr1 unsafe.Pointer, count1 int, arr2 uns
 	if _n_count2, _err = Int32Of(count2, "MindistanceTcbufferarrTcbufferarr(count2)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.mindistance_tcbufferarr_tcbufferarr((**C.Temporal)(unsafe.Pointer(arr1)), C.int(_n_count1), (**C.Temporal)(unsafe.Pointer(arr2)), C.int(_n_count2))
 	if _err = meosError(); _err != nil {
 		return
@@ -1308,7 +1416,8 @@ func MindistanceTcbufferarrTcbufferarr(arr1 unsafe.Pointer, count1 int, arr2 uns
 
 // NaiTcbufferCbuffer wraps MEOS C function nai_tcbuffer_cbuffer.
 func NaiTcbufferCbuffer(temp *Temporal, cb *Cbuffer) (_r0 *TInstant, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.nai_tcbuffer_cbuffer(temp._inner, cb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1318,7 +1427,8 @@ func NaiTcbufferCbuffer(temp *Temporal, cb *Cbuffer) (_r0 *TInstant, _err error)
 
 // NaiTcbufferGeo wraps MEOS C function nai_tcbuffer_geo.
 func NaiTcbufferGeo(temp *Temporal, gs *Geom) (_r0 *TInstant, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.nai_tcbuffer_geo(temp._inner, gs._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1328,7 +1438,8 @@ func NaiTcbufferGeo(temp *Temporal, gs *Geom) (_r0 *TInstant, _err error) {
 
 // NaiTcbufferTcbuffer wraps MEOS C function nai_tcbuffer_tcbuffer.
 func NaiTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal) (_r0 *TInstant, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.nai_tcbuffer_tcbuffer(temp1._inner, temp2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1338,7 +1449,8 @@ func NaiTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal) (_r0 *TInstant, _err 
 
 // ShortestlineTcbufferCbuffer wraps MEOS C function shortestline_tcbuffer_cbuffer.
 func ShortestlineTcbufferCbuffer(temp *Temporal, cb *Cbuffer) (_r0 *Geom, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.shortestline_tcbuffer_cbuffer(temp._inner, cb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1348,7 +1460,8 @@ func ShortestlineTcbufferCbuffer(temp *Temporal, cb *Cbuffer) (_r0 *Geom, _err e
 
 // ShortestlineTcbufferGeo wraps MEOS C function shortestline_tcbuffer_geo.
 func ShortestlineTcbufferGeo(temp *Temporal, gs *Geom) (_r0 *Geom, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.shortestline_tcbuffer_geo(temp._inner, gs._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1358,7 +1471,8 @@ func ShortestlineTcbufferGeo(temp *Temporal, gs *Geom) (_r0 *Geom, _err error) {
 
 // ShortestlineTcbufferTcbuffer wraps MEOS C function shortestline_tcbuffer_tcbuffer.
 func ShortestlineTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal) (_r0 *Geom, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.shortestline_tcbuffer_tcbuffer(temp1._inner, temp2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1368,7 +1482,8 @@ func ShortestlineTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal) (_r0 *Geom, 
 
 // AlwaysEqCbufferTcbuffer wraps MEOS C function always_eq_cbuffer_tcbuffer.
 func AlwaysEqCbufferTcbuffer(cb *Cbuffer, temp *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.always_eq_cbuffer_tcbuffer(cb._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1378,7 +1493,8 @@ func AlwaysEqCbufferTcbuffer(cb *Cbuffer, temp *Temporal) (_r0 int, _err error) 
 
 // AlwaysEqTcbufferCbuffer wraps MEOS C function always_eq_tcbuffer_cbuffer.
 func AlwaysEqTcbufferCbuffer(temp *Temporal, cb *Cbuffer) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.always_eq_tcbuffer_cbuffer(temp._inner, cb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1388,7 +1504,8 @@ func AlwaysEqTcbufferCbuffer(temp *Temporal, cb *Cbuffer) (_r0 int, _err error) 
 
 // AlwaysEqTcbufferTcbuffer wraps MEOS C function always_eq_tcbuffer_tcbuffer.
 func AlwaysEqTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.always_eq_tcbuffer_tcbuffer(temp1._inner, temp2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1398,7 +1515,8 @@ func AlwaysEqTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err e
 
 // AlwaysNeCbufferTcbuffer wraps MEOS C function always_ne_cbuffer_tcbuffer.
 func AlwaysNeCbufferTcbuffer(cb *Cbuffer, temp *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.always_ne_cbuffer_tcbuffer(cb._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1408,7 +1526,8 @@ func AlwaysNeCbufferTcbuffer(cb *Cbuffer, temp *Temporal) (_r0 int, _err error) 
 
 // AlwaysNeTcbufferCbuffer wraps MEOS C function always_ne_tcbuffer_cbuffer.
 func AlwaysNeTcbufferCbuffer(temp *Temporal, cb *Cbuffer) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.always_ne_tcbuffer_cbuffer(temp._inner, cb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1418,7 +1537,8 @@ func AlwaysNeTcbufferCbuffer(temp *Temporal, cb *Cbuffer) (_r0 int, _err error) 
 
 // AlwaysNeTcbufferTcbuffer wraps MEOS C function always_ne_tcbuffer_tcbuffer.
 func AlwaysNeTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.always_ne_tcbuffer_tcbuffer(temp1._inner, temp2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1428,7 +1548,8 @@ func AlwaysNeTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err e
 
 // AlwaysOverlapsSTBOXTcbuffer wraps MEOS C function always_overlaps_stbox_tcbuffer.
 func AlwaysOverlapsSTBOXTcbuffer(bbox *STBox, temp *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.always_overlaps_stbox_tcbuffer(bbox._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1438,7 +1559,8 @@ func AlwaysOverlapsSTBOXTcbuffer(bbox *STBox, temp *Temporal) (_r0 int, _err err
 
 // AlwaysOverlapsTcbufferSTBOX wraps MEOS C function always_overlaps_tcbuffer_stbox.
 func AlwaysOverlapsTcbufferSTBOX(temp *Temporal, bbox *STBox) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.always_overlaps_tcbuffer_stbox(temp._inner, bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1448,7 +1570,8 @@ func AlwaysOverlapsTcbufferSTBOX(temp *Temporal, bbox *STBox) (_r0 int, _err err
 
 // AlwaysOverlapsTcbufferTcbuffer wraps MEOS C function always_overlaps_tcbuffer_tcbuffer.
 func AlwaysOverlapsTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.always_overlaps_tcbuffer_tcbuffer(temp1._inner, temp2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1458,7 +1581,8 @@ func AlwaysOverlapsTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal) (_r0 int, 
 
 // EverEqCbufferTcbuffer wraps MEOS C function ever_eq_cbuffer_tcbuffer.
 func EverEqCbufferTcbuffer(cb *Cbuffer, temp *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ever_eq_cbuffer_tcbuffer(cb._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1468,7 +1592,8 @@ func EverEqCbufferTcbuffer(cb *Cbuffer, temp *Temporal) (_r0 int, _err error) {
 
 // EverEqTcbufferCbuffer wraps MEOS C function ever_eq_tcbuffer_cbuffer.
 func EverEqTcbufferCbuffer(temp *Temporal, cb *Cbuffer) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ever_eq_tcbuffer_cbuffer(temp._inner, cb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1478,7 +1603,8 @@ func EverEqTcbufferCbuffer(temp *Temporal, cb *Cbuffer) (_r0 int, _err error) {
 
 // EverEqTcbufferTcbuffer wraps MEOS C function ever_eq_tcbuffer_tcbuffer.
 func EverEqTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ever_eq_tcbuffer_tcbuffer(temp1._inner, temp2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1488,7 +1614,8 @@ func EverEqTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err err
 
 // EverNeCbufferTcbuffer wraps MEOS C function ever_ne_cbuffer_tcbuffer.
 func EverNeCbufferTcbuffer(cb *Cbuffer, temp *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ever_ne_cbuffer_tcbuffer(cb._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1498,7 +1625,8 @@ func EverNeCbufferTcbuffer(cb *Cbuffer, temp *Temporal) (_r0 int, _err error) {
 
 // EverNeTcbufferCbuffer wraps MEOS C function ever_ne_tcbuffer_cbuffer.
 func EverNeTcbufferCbuffer(temp *Temporal, cb *Cbuffer) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ever_ne_tcbuffer_cbuffer(temp._inner, cb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1508,7 +1636,8 @@ func EverNeTcbufferCbuffer(temp *Temporal, cb *Cbuffer) (_r0 int, _err error) {
 
 // EverNeTcbufferTcbuffer wraps MEOS C function ever_ne_tcbuffer_tcbuffer.
 func EverNeTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ever_ne_tcbuffer_tcbuffer(temp1._inner, temp2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1518,7 +1647,8 @@ func EverNeTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err err
 
 // EverOverlapsSTBOXTcbuffer wraps MEOS C function ever_overlaps_stbox_tcbuffer.
 func EverOverlapsSTBOXTcbuffer(bbox *STBox, temp *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ever_overlaps_stbox_tcbuffer(bbox._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1528,7 +1658,8 @@ func EverOverlapsSTBOXTcbuffer(bbox *STBox, temp *Temporal) (_r0 int, _err error
 
 // EverOverlapsTcbufferSTBOX wraps MEOS C function ever_overlaps_tcbuffer_stbox.
 func EverOverlapsTcbufferSTBOX(temp *Temporal, bbox *STBox) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ever_overlaps_tcbuffer_stbox(temp._inner, bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1538,7 +1669,8 @@ func EverOverlapsTcbufferSTBOX(temp *Temporal, bbox *STBox) (_r0 int, _err error
 
 // EverOverlapsTcbufferTcbuffer wraps MEOS C function ever_overlaps_tcbuffer_tcbuffer.
 func EverOverlapsTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ever_overlaps_tcbuffer_tcbuffer(temp1._inner, temp2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1548,7 +1680,8 @@ func EverOverlapsTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal) (_r0 int, _e
 
 // TeqCbufferTcbuffer wraps MEOS C function teq_cbuffer_tcbuffer.
 func TeqCbufferTcbuffer(cb *Cbuffer, temp *Temporal) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.teq_cbuffer_tcbuffer(cb._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1558,7 +1691,8 @@ func TeqCbufferTcbuffer(cb *Cbuffer, temp *Temporal) (_r0 *Temporal, _err error)
 
 // TeqTcbufferCbuffer wraps MEOS C function teq_tcbuffer_cbuffer.
 func TeqTcbufferCbuffer(temp *Temporal, cb *Cbuffer) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.teq_tcbuffer_cbuffer(temp._inner, cb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1568,7 +1702,8 @@ func TeqTcbufferCbuffer(temp *Temporal, cb *Cbuffer) (_r0 *Temporal, _err error)
 
 // TneCbufferTcbuffer wraps MEOS C function tne_cbuffer_tcbuffer.
 func TneCbufferTcbuffer(cb *Cbuffer, temp *Temporal) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tne_cbuffer_tcbuffer(cb._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1578,7 +1713,8 @@ func TneCbufferTcbuffer(cb *Cbuffer, temp *Temporal) (_r0 *Temporal, _err error)
 
 // TneTcbufferCbuffer wraps MEOS C function tne_tcbuffer_cbuffer.
 func TneTcbufferCbuffer(temp *Temporal, cb *Cbuffer) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tne_tcbuffer_cbuffer(temp._inner, cb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1588,7 +1724,8 @@ func TneTcbufferCbuffer(temp *Temporal, cb *Cbuffer) (_r0 *Temporal, _err error)
 
 // AcontainsCbufferTcbuffer wraps MEOS C function acontains_cbuffer_tcbuffer.
 func AcontainsCbufferTcbuffer(cb *Cbuffer, temp *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.acontains_cbuffer_tcbuffer(cb._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1598,7 +1735,8 @@ func AcontainsCbufferTcbuffer(cb *Cbuffer, temp *Temporal) (_r0 int, _err error)
 
 // AcontainsGeoTcbuffer wraps MEOS C function acontains_geo_tcbuffer.
 func AcontainsGeoTcbuffer(gs *Geom, temp *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.acontains_geo_tcbuffer(gs._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1608,7 +1746,8 @@ func AcontainsGeoTcbuffer(gs *Geom, temp *Temporal) (_r0 int, _err error) {
 
 // AcontainsTcbufferCbuffer wraps MEOS C function acontains_tcbuffer_cbuffer.
 func AcontainsTcbufferCbuffer(temp *Temporal, cb *Cbuffer) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.acontains_tcbuffer_cbuffer(temp._inner, cb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1618,7 +1757,8 @@ func AcontainsTcbufferCbuffer(temp *Temporal, cb *Cbuffer) (_r0 int, _err error)
 
 // AcontainsTcbufferGeo wraps MEOS C function acontains_tcbuffer_geo.
 func AcontainsTcbufferGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.acontains_tcbuffer_geo(temp._inner, gs._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1628,7 +1768,8 @@ func AcontainsTcbufferGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 
 // AcontainsTcbufferTcbuffer wraps MEOS C function acontains_tcbuffer_tcbuffer.
 func AcontainsTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.acontains_tcbuffer_tcbuffer(temp1._inner, temp2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1638,7 +1779,8 @@ func AcontainsTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err 
 
 // AcoversCbufferTcbuffer wraps MEOS C function acovers_cbuffer_tcbuffer.
 func AcoversCbufferTcbuffer(cb *Cbuffer, temp *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.acovers_cbuffer_tcbuffer(cb._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1648,7 +1790,8 @@ func AcoversCbufferTcbuffer(cb *Cbuffer, temp *Temporal) (_r0 int, _err error) {
 
 // AcoversGeoTcbuffer wraps MEOS C function acovers_geo_tcbuffer.
 func AcoversGeoTcbuffer(gs *Geom, temp *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.acovers_geo_tcbuffer(gs._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1658,7 +1801,8 @@ func AcoversGeoTcbuffer(gs *Geom, temp *Temporal) (_r0 int, _err error) {
 
 // AcoversTcbufferCbuffer wraps MEOS C function acovers_tcbuffer_cbuffer.
 func AcoversTcbufferCbuffer(temp *Temporal, cb *Cbuffer) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.acovers_tcbuffer_cbuffer(temp._inner, cb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1668,7 +1812,8 @@ func AcoversTcbufferCbuffer(temp *Temporal, cb *Cbuffer) (_r0 int, _err error) {
 
 // AcoversTcbufferGeo wraps MEOS C function acovers_tcbuffer_geo.
 func AcoversTcbufferGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.acovers_tcbuffer_geo(temp._inner, gs._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1678,7 +1823,8 @@ func AcoversTcbufferGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 
 // AcoversTcbufferTcbuffer wraps MEOS C function acovers_tcbuffer_tcbuffer.
 func AcoversTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.acovers_tcbuffer_tcbuffer(temp1._inner, temp2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1688,7 +1834,8 @@ func AcoversTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err er
 
 // AdisjointCbufferTcbuffer wraps MEOS C function adisjoint_cbuffer_tcbuffer.
 func AdisjointCbufferTcbuffer(cb *Cbuffer, temp *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.adisjoint_cbuffer_tcbuffer(cb._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1698,7 +1845,8 @@ func AdisjointCbufferTcbuffer(cb *Cbuffer, temp *Temporal) (_r0 int, _err error)
 
 // AdisjointGeoTcbuffer wraps MEOS C function adisjoint_geo_tcbuffer.
 func AdisjointGeoTcbuffer(gs *Geom, temp *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.adisjoint_geo_tcbuffer(gs._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1708,7 +1856,8 @@ func AdisjointGeoTcbuffer(gs *Geom, temp *Temporal) (_r0 int, _err error) {
 
 // AdisjointTcbufferGeo wraps MEOS C function adisjoint_tcbuffer_geo.
 func AdisjointTcbufferGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.adisjoint_tcbuffer_geo(temp._inner, gs._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1718,7 +1867,8 @@ func AdisjointTcbufferGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 
 // AdisjointTcbufferCbuffer wraps MEOS C function adisjoint_tcbuffer_cbuffer.
 func AdisjointTcbufferCbuffer(temp *Temporal, cb *Cbuffer) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.adisjoint_tcbuffer_cbuffer(temp._inner, cb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1728,7 +1878,8 @@ func AdisjointTcbufferCbuffer(temp *Temporal, cb *Cbuffer) (_r0 int, _err error)
 
 // AdisjointTcbufferTcbuffer wraps MEOS C function adisjoint_tcbuffer_tcbuffer.
 func AdisjointTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.adisjoint_tcbuffer_tcbuffer(temp1._inner, temp2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1738,7 +1889,8 @@ func AdisjointTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err 
 
 // AdwithinCbufferTcbuffer wraps MEOS C function adwithin_cbuffer_tcbuffer.
 func AdwithinCbufferTcbuffer(cb *Cbuffer, temp *Temporal, dist float64) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.adwithin_cbuffer_tcbuffer(cb._inner, temp._inner, C.double(dist))
 	if _err = meosError(); _err != nil {
 		return
@@ -1748,7 +1900,8 @@ func AdwithinCbufferTcbuffer(cb *Cbuffer, temp *Temporal, dist float64) (_r0 int
 
 // AdwithinGeoTcbuffer wraps MEOS C function adwithin_geo_tcbuffer.
 func AdwithinGeoTcbuffer(gs *Geom, temp *Temporal, dist float64) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.adwithin_geo_tcbuffer(gs._inner, temp._inner, C.double(dist))
 	if _err = meosError(); _err != nil {
 		return
@@ -1758,7 +1911,8 @@ func AdwithinGeoTcbuffer(gs *Geom, temp *Temporal, dist float64) (_r0 int, _err 
 
 // AdwithinTcbufferGeo wraps MEOS C function adwithin_tcbuffer_geo.
 func AdwithinTcbufferGeo(temp *Temporal, gs *Geom, dist float64) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.adwithin_tcbuffer_geo(temp._inner, gs._inner, C.double(dist))
 	if _err = meosError(); _err != nil {
 		return
@@ -1768,7 +1922,8 @@ func AdwithinTcbufferGeo(temp *Temporal, gs *Geom, dist float64) (_r0 int, _err 
 
 // AdwithinTcbufferCbuffer wraps MEOS C function adwithin_tcbuffer_cbuffer.
 func AdwithinTcbufferCbuffer(temp *Temporal, cb *Cbuffer, dist float64) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.adwithin_tcbuffer_cbuffer(temp._inner, cb._inner, C.double(dist))
 	if _err = meosError(); _err != nil {
 		return
@@ -1778,7 +1933,8 @@ func AdwithinTcbufferCbuffer(temp *Temporal, cb *Cbuffer, dist float64) (_r0 int
 
 // AdwithinTcbufferTcbuffer wraps MEOS C function adwithin_tcbuffer_tcbuffer.
 func AdwithinTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal, dist float64) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.adwithin_tcbuffer_tcbuffer(temp1._inner, temp2._inner, C.double(dist))
 	if _err = meosError(); _err != nil {
 		return
@@ -1788,7 +1944,8 @@ func AdwithinTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal, dist float64) (_
 
 // AintersectsCbufferTcbuffer wraps MEOS C function aintersects_cbuffer_tcbuffer.
 func AintersectsCbufferTcbuffer(cb *Cbuffer, temp *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.aintersects_cbuffer_tcbuffer(cb._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1798,7 +1955,8 @@ func AintersectsCbufferTcbuffer(cb *Cbuffer, temp *Temporal) (_r0 int, _err erro
 
 // AintersectsGeoTcbuffer wraps MEOS C function aintersects_geo_tcbuffer.
 func AintersectsGeoTcbuffer(gs *Geom, temp *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.aintersects_geo_tcbuffer(gs._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1808,7 +1966,8 @@ func AintersectsGeoTcbuffer(gs *Geom, temp *Temporal) (_r0 int, _err error) {
 
 // AintersectsTcbufferGeo wraps MEOS C function aintersects_tcbuffer_geo.
 func AintersectsTcbufferGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.aintersects_tcbuffer_geo(temp._inner, gs._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1818,7 +1977,8 @@ func AintersectsTcbufferGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 
 // AintersectsTcbufferCbuffer wraps MEOS C function aintersects_tcbuffer_cbuffer.
 func AintersectsTcbufferCbuffer(temp *Temporal, cb *Cbuffer) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.aintersects_tcbuffer_cbuffer(temp._inner, cb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1828,7 +1988,8 @@ func AintersectsTcbufferCbuffer(temp *Temporal, cb *Cbuffer) (_r0 int, _err erro
 
 // AintersectsTcbufferTcbuffer wraps MEOS C function aintersects_tcbuffer_tcbuffer.
 func AintersectsTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.aintersects_tcbuffer_tcbuffer(temp1._inner, temp2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1838,7 +1999,8 @@ func AintersectsTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal) (_r0 int, _er
 
 // AtouchesCbufferTcbuffer wraps MEOS C function atouches_cbuffer_tcbuffer.
 func AtouchesCbufferTcbuffer(cb *Cbuffer, temp *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.atouches_cbuffer_tcbuffer(cb._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1848,7 +2010,8 @@ func AtouchesCbufferTcbuffer(cb *Cbuffer, temp *Temporal) (_r0 int, _err error) 
 
 // AtouchesGeoTcbuffer wraps MEOS C function atouches_geo_tcbuffer.
 func AtouchesGeoTcbuffer(gs *Geom, temp *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.atouches_geo_tcbuffer(gs._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1858,7 +2021,8 @@ func AtouchesGeoTcbuffer(gs *Geom, temp *Temporal) (_r0 int, _err error) {
 
 // AtouchesTcbufferGeo wraps MEOS C function atouches_tcbuffer_geo.
 func AtouchesTcbufferGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.atouches_tcbuffer_geo(temp._inner, gs._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1868,7 +2032,8 @@ func AtouchesTcbufferGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 
 // AtouchesTcbufferCbuffer wraps MEOS C function atouches_tcbuffer_cbuffer.
 func AtouchesTcbufferCbuffer(temp *Temporal, cb *Cbuffer) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.atouches_tcbuffer_cbuffer(temp._inner, cb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1878,7 +2043,8 @@ func AtouchesTcbufferCbuffer(temp *Temporal, cb *Cbuffer) (_r0 int, _err error) 
 
 // AtouchesTcbufferTcbuffer wraps MEOS C function atouches_tcbuffer_tcbuffer.
 func AtouchesTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.atouches_tcbuffer_tcbuffer(temp1._inner, temp2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1888,7 +2054,8 @@ func AtouchesTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err e
 
 // EcontainsCbufferTcbuffer wraps MEOS C function econtains_cbuffer_tcbuffer.
 func EcontainsCbufferTcbuffer(cb *Cbuffer, temp *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.econtains_cbuffer_tcbuffer(cb._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1898,7 +2065,8 @@ func EcontainsCbufferTcbuffer(cb *Cbuffer, temp *Temporal) (_r0 int, _err error)
 
 // EcontainsGeoTcbuffer wraps MEOS C function econtains_geo_tcbuffer.
 func EcontainsGeoTcbuffer(gs *Geom, temp *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.econtains_geo_tcbuffer(gs._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1908,7 +2076,8 @@ func EcontainsGeoTcbuffer(gs *Geom, temp *Temporal) (_r0 int, _err error) {
 
 // EcontainsTcbufferCbuffer wraps MEOS C function econtains_tcbuffer_cbuffer.
 func EcontainsTcbufferCbuffer(temp *Temporal, cb *Cbuffer) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.econtains_tcbuffer_cbuffer(temp._inner, cb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1918,7 +2087,8 @@ func EcontainsTcbufferCbuffer(temp *Temporal, cb *Cbuffer) (_r0 int, _err error)
 
 // EcontainsTcbufferGeo wraps MEOS C function econtains_tcbuffer_geo.
 func EcontainsTcbufferGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.econtains_tcbuffer_geo(temp._inner, gs._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1928,7 +2098,8 @@ func EcontainsTcbufferGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 
 // EcontainsTcbufferTcbuffer wraps MEOS C function econtains_tcbuffer_tcbuffer.
 func EcontainsTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.econtains_tcbuffer_tcbuffer(temp1._inner, temp2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1938,7 +2109,8 @@ func EcontainsTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err 
 
 // EcoversCbufferTcbuffer wraps MEOS C function ecovers_cbuffer_tcbuffer.
 func EcoversCbufferTcbuffer(cb *Cbuffer, temp *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ecovers_cbuffer_tcbuffer(cb._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1948,7 +2120,8 @@ func EcoversCbufferTcbuffer(cb *Cbuffer, temp *Temporal) (_r0 int, _err error) {
 
 // EcoversGeoTcbuffer wraps MEOS C function ecovers_geo_tcbuffer.
 func EcoversGeoTcbuffer(gs *Geom, temp *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ecovers_geo_tcbuffer(gs._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1958,7 +2131,8 @@ func EcoversGeoTcbuffer(gs *Geom, temp *Temporal) (_r0 int, _err error) {
 
 // EcoversTcbufferCbuffer wraps MEOS C function ecovers_tcbuffer_cbuffer.
 func EcoversTcbufferCbuffer(temp *Temporal, cb *Cbuffer) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ecovers_tcbuffer_cbuffer(temp._inner, cb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1968,7 +2142,8 @@ func EcoversTcbufferCbuffer(temp *Temporal, cb *Cbuffer) (_r0 int, _err error) {
 
 // EcoversTcbufferGeo wraps MEOS C function ecovers_tcbuffer_geo.
 func EcoversTcbufferGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ecovers_tcbuffer_geo(temp._inner, gs._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1978,7 +2153,8 @@ func EcoversTcbufferGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 
 // EcoversTcbufferTcbuffer wraps MEOS C function ecovers_tcbuffer_tcbuffer.
 func EcoversTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ecovers_tcbuffer_tcbuffer(temp1._inner, temp2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1988,7 +2164,8 @@ func EcoversTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err er
 
 // EdisjointCbufferTcbuffer wraps MEOS C function edisjoint_cbuffer_tcbuffer.
 func EdisjointCbufferTcbuffer(cb *Cbuffer, temp *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.edisjoint_cbuffer_tcbuffer(cb._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1998,7 +2175,8 @@ func EdisjointCbufferTcbuffer(cb *Cbuffer, temp *Temporal) (_r0 int, _err error)
 
 // EdisjointGeoTcbuffer wraps MEOS C function edisjoint_geo_tcbuffer.
 func EdisjointGeoTcbuffer(gs *Geom, temp *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.edisjoint_geo_tcbuffer(gs._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2008,7 +2186,8 @@ func EdisjointGeoTcbuffer(gs *Geom, temp *Temporal) (_r0 int, _err error) {
 
 // EdisjointTcbufferGeo wraps MEOS C function edisjoint_tcbuffer_geo.
 func EdisjointTcbufferGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.edisjoint_tcbuffer_geo(temp._inner, gs._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2018,7 +2197,8 @@ func EdisjointTcbufferGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 
 // EdisjointTcbufferCbuffer wraps MEOS C function edisjoint_tcbuffer_cbuffer.
 func EdisjointTcbufferCbuffer(temp *Temporal, cb *Cbuffer) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.edisjoint_tcbuffer_cbuffer(temp._inner, cb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2028,7 +2208,8 @@ func EdisjointTcbufferCbuffer(temp *Temporal, cb *Cbuffer) (_r0 int, _err error)
 
 // EdisjointTcbufferTcbuffer wraps MEOS C function edisjoint_tcbuffer_tcbuffer.
 func EdisjointTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.edisjoint_tcbuffer_tcbuffer(temp1._inner, temp2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2038,7 +2219,8 @@ func EdisjointTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err 
 
 // EdwithinCbufferTcbuffer wraps MEOS C function edwithin_cbuffer_tcbuffer.
 func EdwithinCbufferTcbuffer(cb *Cbuffer, temp *Temporal, dist float64) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.edwithin_cbuffer_tcbuffer(cb._inner, temp._inner, C.double(dist))
 	if _err = meosError(); _err != nil {
 		return
@@ -2048,7 +2230,8 @@ func EdwithinCbufferTcbuffer(cb *Cbuffer, temp *Temporal, dist float64) (_r0 int
 
 // EdwithinGeoTcbuffer wraps MEOS C function edwithin_geo_tcbuffer.
 func EdwithinGeoTcbuffer(gs *Geom, temp *Temporal, dist float64) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.edwithin_geo_tcbuffer(gs._inner, temp._inner, C.double(dist))
 	if _err = meosError(); _err != nil {
 		return
@@ -2058,7 +2241,8 @@ func EdwithinGeoTcbuffer(gs *Geom, temp *Temporal, dist float64) (_r0 int, _err 
 
 // EdwithinTcbufferGeo wraps MEOS C function edwithin_tcbuffer_geo.
 func EdwithinTcbufferGeo(temp *Temporal, gs *Geom, dist float64) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.edwithin_tcbuffer_geo(temp._inner, gs._inner, C.double(dist))
 	if _err = meosError(); _err != nil {
 		return
@@ -2068,7 +2252,8 @@ func EdwithinTcbufferGeo(temp *Temporal, gs *Geom, dist float64) (_r0 int, _err 
 
 // EdwithinTcbufferCbuffer wraps MEOS C function edwithin_tcbuffer_cbuffer.
 func EdwithinTcbufferCbuffer(temp *Temporal, cb *Cbuffer, dist float64) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.edwithin_tcbuffer_cbuffer(temp._inner, cb._inner, C.double(dist))
 	if _err = meosError(); _err != nil {
 		return
@@ -2078,7 +2263,8 @@ func EdwithinTcbufferCbuffer(temp *Temporal, cb *Cbuffer, dist float64) (_r0 int
 
 // EdwithinTcbufferTcbuffer wraps MEOS C function edwithin_tcbuffer_tcbuffer.
 func EdwithinTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal, dist float64) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.edwithin_tcbuffer_tcbuffer(temp1._inner, temp2._inner, C.double(dist))
 	if _err = meosError(); _err != nil {
 		return
@@ -2088,7 +2274,8 @@ func EdwithinTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal, dist float64) (_
 
 // EintersectsCbufferTcbuffer wraps MEOS C function eintersects_cbuffer_tcbuffer.
 func EintersectsCbufferTcbuffer(cb *Cbuffer, temp *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.eintersects_cbuffer_tcbuffer(cb._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2098,7 +2285,8 @@ func EintersectsCbufferTcbuffer(cb *Cbuffer, temp *Temporal) (_r0 int, _err erro
 
 // EintersectsGeoTcbuffer wraps MEOS C function eintersects_geo_tcbuffer.
 func EintersectsGeoTcbuffer(gs *Geom, temp *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.eintersects_geo_tcbuffer(gs._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2108,7 +2296,8 @@ func EintersectsGeoTcbuffer(gs *Geom, temp *Temporal) (_r0 int, _err error) {
 
 // EintersectsTcbufferGeo wraps MEOS C function eintersects_tcbuffer_geo.
 func EintersectsTcbufferGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.eintersects_tcbuffer_geo(temp._inner, gs._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2118,7 +2307,8 @@ func EintersectsTcbufferGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 
 // EintersectsTcbufferCbuffer wraps MEOS C function eintersects_tcbuffer_cbuffer.
 func EintersectsTcbufferCbuffer(temp *Temporal, cb *Cbuffer) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.eintersects_tcbuffer_cbuffer(temp._inner, cb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2128,7 +2318,8 @@ func EintersectsTcbufferCbuffer(temp *Temporal, cb *Cbuffer) (_r0 int, _err erro
 
 // EintersectsTcbufferTcbuffer wraps MEOS C function eintersects_tcbuffer_tcbuffer.
 func EintersectsTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.eintersects_tcbuffer_tcbuffer(temp1._inner, temp2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2138,7 +2329,8 @@ func EintersectsTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal) (_r0 int, _er
 
 // EtouchesCbufferTcbuffer wraps MEOS C function etouches_cbuffer_tcbuffer.
 func EtouchesCbufferTcbuffer(cb *Cbuffer, temp *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.etouches_cbuffer_tcbuffer(cb._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2148,7 +2340,8 @@ func EtouchesCbufferTcbuffer(cb *Cbuffer, temp *Temporal) (_r0 int, _err error) 
 
 // EtouchesGeoTcbuffer wraps MEOS C function etouches_geo_tcbuffer.
 func EtouchesGeoTcbuffer(gs *Geom, temp *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.etouches_geo_tcbuffer(gs._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2158,7 +2351,8 @@ func EtouchesGeoTcbuffer(gs *Geom, temp *Temporal) (_r0 int, _err error) {
 
 // EtouchesTcbufferGeo wraps MEOS C function etouches_tcbuffer_geo.
 func EtouchesTcbufferGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.etouches_tcbuffer_geo(temp._inner, gs._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2168,7 +2362,8 @@ func EtouchesTcbufferGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 
 // EtouchesTcbufferCbuffer wraps MEOS C function etouches_tcbuffer_cbuffer.
 func EtouchesTcbufferCbuffer(temp *Temporal, cb *Cbuffer) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.etouches_tcbuffer_cbuffer(temp._inner, cb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2178,7 +2373,8 @@ func EtouchesTcbufferCbuffer(temp *Temporal, cb *Cbuffer) (_r0 int, _err error) 
 
 // EtouchesTcbufferTcbuffer wraps MEOS C function etouches_tcbuffer_tcbuffer.
 func EtouchesTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.etouches_tcbuffer_tcbuffer(temp1._inner, temp2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2188,7 +2384,8 @@ func EtouchesTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err e
 
 // TcontainsCbufferTcbuffer wraps MEOS C function tcontains_cbuffer_tcbuffer.
 func TcontainsCbufferTcbuffer(cb *Cbuffer, temp *Temporal) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tcontains_cbuffer_tcbuffer(cb._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2198,7 +2395,8 @@ func TcontainsCbufferTcbuffer(cb *Cbuffer, temp *Temporal) (_r0 *Temporal, _err 
 
 // TcontainsGeoTcbuffer wraps MEOS C function tcontains_geo_tcbuffer.
 func TcontainsGeoTcbuffer(gs *Geom, temp *Temporal) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tcontains_geo_tcbuffer(gs._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2208,7 +2406,8 @@ func TcontainsGeoTcbuffer(gs *Geom, temp *Temporal) (_r0 *Temporal, _err error) 
 
 // TcontainsTcbufferGeo wraps MEOS C function tcontains_tcbuffer_geo.
 func TcontainsTcbufferGeo(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tcontains_tcbuffer_geo(temp._inner, gs._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2218,7 +2417,8 @@ func TcontainsTcbufferGeo(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) 
 
 // TcontainsTcbufferCbuffer wraps MEOS C function tcontains_tcbuffer_cbuffer.
 func TcontainsTcbufferCbuffer(temp *Temporal, cb *Cbuffer) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tcontains_tcbuffer_cbuffer(temp._inner, cb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2228,7 +2428,8 @@ func TcontainsTcbufferCbuffer(temp *Temporal, cb *Cbuffer) (_r0 *Temporal, _err 
 
 // TcontainsTcbufferTcbuffer wraps MEOS C function tcontains_tcbuffer_tcbuffer.
 func TcontainsTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tcontains_tcbuffer_tcbuffer(temp1._inner, temp2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2238,7 +2439,8 @@ func TcontainsTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal,
 
 // TcoversCbufferTcbuffer wraps MEOS C function tcovers_cbuffer_tcbuffer.
 func TcoversCbufferTcbuffer(cb *Cbuffer, temp *Temporal) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tcovers_cbuffer_tcbuffer(cb._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2248,7 +2450,8 @@ func TcoversCbufferTcbuffer(cb *Cbuffer, temp *Temporal) (_r0 *Temporal, _err er
 
 // TcoversGeoTcbuffer wraps MEOS C function tcovers_geo_tcbuffer.
 func TcoversGeoTcbuffer(gs *Geom, temp *Temporal) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tcovers_geo_tcbuffer(gs._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2258,7 +2461,8 @@ func TcoversGeoTcbuffer(gs *Geom, temp *Temporal) (_r0 *Temporal, _err error) {
 
 // TcoversTcbufferGeo wraps MEOS C function tcovers_tcbuffer_geo.
 func TcoversTcbufferGeo(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tcovers_tcbuffer_geo(temp._inner, gs._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2268,7 +2472,8 @@ func TcoversTcbufferGeo(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
 
 // TcoversTcbufferCbuffer wraps MEOS C function tcovers_tcbuffer_cbuffer.
 func TcoversTcbufferCbuffer(temp *Temporal, cb *Cbuffer) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tcovers_tcbuffer_cbuffer(temp._inner, cb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2278,7 +2483,8 @@ func TcoversTcbufferCbuffer(temp *Temporal, cb *Cbuffer) (_r0 *Temporal, _err er
 
 // TcoversTcbufferTcbuffer wraps MEOS C function tcovers_tcbuffer_tcbuffer.
 func TcoversTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tcovers_tcbuffer_tcbuffer(temp1._inner, temp2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2288,7 +2494,8 @@ func TcoversTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _
 
 // TdwithinCbufferTcbuffer wraps MEOS C function tdwithin_cbuffer_tcbuffer.
 func TdwithinCbufferTcbuffer(cb *Cbuffer, temp *Temporal, dist float64) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tdwithin_cbuffer_tcbuffer(cb._inner, temp._inner, C.double(dist))
 	if _err = meosError(); _err != nil {
 		return
@@ -2298,7 +2505,8 @@ func TdwithinCbufferTcbuffer(cb *Cbuffer, temp *Temporal, dist float64) (_r0 *Te
 
 // TdwithinGeoTcbuffer wraps MEOS C function tdwithin_geo_tcbuffer.
 func TdwithinGeoTcbuffer(gs *Geom, temp *Temporal, dist float64) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tdwithin_geo_tcbuffer(gs._inner, temp._inner, C.double(dist))
 	if _err = meosError(); _err != nil {
 		return
@@ -2308,7 +2516,8 @@ func TdwithinGeoTcbuffer(gs *Geom, temp *Temporal, dist float64) (_r0 *Temporal,
 
 // TdwithinTcbufferGeo wraps MEOS C function tdwithin_tcbuffer_geo.
 func TdwithinTcbufferGeo(temp *Temporal, gs *Geom, dist float64) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tdwithin_tcbuffer_geo(temp._inner, gs._inner, C.double(dist))
 	if _err = meosError(); _err != nil {
 		return
@@ -2318,7 +2527,8 @@ func TdwithinTcbufferGeo(temp *Temporal, gs *Geom, dist float64) (_r0 *Temporal,
 
 // TdwithinTcbufferCbuffer wraps MEOS C function tdwithin_tcbuffer_cbuffer.
 func TdwithinTcbufferCbuffer(temp *Temporal, cb *Cbuffer, dist float64) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tdwithin_tcbuffer_cbuffer(temp._inner, cb._inner, C.double(dist))
 	if _err = meosError(); _err != nil {
 		return
@@ -2328,7 +2538,8 @@ func TdwithinTcbufferCbuffer(temp *Temporal, cb *Cbuffer, dist float64) (_r0 *Te
 
 // TdwithinTcbufferTcbuffer wraps MEOS C function tdwithin_tcbuffer_tcbuffer.
 func TdwithinTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal, dist float64) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tdwithin_tcbuffer_tcbuffer(temp1._inner, temp2._inner, C.double(dist))
 	if _err = meosError(); _err != nil {
 		return
@@ -2338,7 +2549,8 @@ func TdwithinTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal, dist float64) (_
 
 // TdisjointCbufferTcbuffer wraps MEOS C function tdisjoint_cbuffer_tcbuffer.
 func TdisjointCbufferTcbuffer(cb *Cbuffer, temp *Temporal) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tdisjoint_cbuffer_tcbuffer(cb._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2348,7 +2560,8 @@ func TdisjointCbufferTcbuffer(cb *Cbuffer, temp *Temporal) (_r0 *Temporal, _err 
 
 // TdisjointGeoTcbuffer wraps MEOS C function tdisjoint_geo_tcbuffer.
 func TdisjointGeoTcbuffer(gs *Geom, temp *Temporal) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tdisjoint_geo_tcbuffer(gs._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2358,7 +2571,8 @@ func TdisjointGeoTcbuffer(gs *Geom, temp *Temporal) (_r0 *Temporal, _err error) 
 
 // TdisjointTcbufferGeo wraps MEOS C function tdisjoint_tcbuffer_geo.
 func TdisjointTcbufferGeo(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tdisjoint_tcbuffer_geo(temp._inner, gs._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2368,7 +2582,8 @@ func TdisjointTcbufferGeo(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) 
 
 // TdisjointTcbufferCbuffer wraps MEOS C function tdisjoint_tcbuffer_cbuffer.
 func TdisjointTcbufferCbuffer(temp *Temporal, cb *Cbuffer) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tdisjoint_tcbuffer_cbuffer(temp._inner, cb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2378,7 +2593,8 @@ func TdisjointTcbufferCbuffer(temp *Temporal, cb *Cbuffer) (_r0 *Temporal, _err 
 
 // TdisjointTcbufferTcbuffer wraps MEOS C function tdisjoint_tcbuffer_tcbuffer.
 func TdisjointTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tdisjoint_tcbuffer_tcbuffer(temp1._inner, temp2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2388,7 +2604,8 @@ func TdisjointTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal,
 
 // TintersectsCbufferTcbuffer wraps MEOS C function tintersects_cbuffer_tcbuffer.
 func TintersectsCbufferTcbuffer(cb *Cbuffer, temp *Temporal) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tintersects_cbuffer_tcbuffer(cb._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2398,7 +2615,8 @@ func TintersectsCbufferTcbuffer(cb *Cbuffer, temp *Temporal) (_r0 *Temporal, _er
 
 // TintersectsGeoTcbuffer wraps MEOS C function tintersects_geo_tcbuffer.
 func TintersectsGeoTcbuffer(gs *Geom, temp *Temporal) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tintersects_geo_tcbuffer(gs._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2408,7 +2626,8 @@ func TintersectsGeoTcbuffer(gs *Geom, temp *Temporal) (_r0 *Temporal, _err error
 
 // TintersectsTcbufferGeo wraps MEOS C function tintersects_tcbuffer_geo.
 func TintersectsTcbufferGeo(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tintersects_tcbuffer_geo(temp._inner, gs._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2418,7 +2637,8 @@ func TintersectsTcbufferGeo(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error
 
 // TintersectsTcbufferCbuffer wraps MEOS C function tintersects_tcbuffer_cbuffer.
 func TintersectsTcbufferCbuffer(temp *Temporal, cb *Cbuffer) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tintersects_tcbuffer_cbuffer(temp._inner, cb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2428,7 +2648,8 @@ func TintersectsTcbufferCbuffer(temp *Temporal, cb *Cbuffer) (_r0 *Temporal, _er
 
 // TintersectsTcbufferTcbuffer wraps MEOS C function tintersects_tcbuffer_tcbuffer.
 func TintersectsTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tintersects_tcbuffer_tcbuffer(temp1._inner, temp2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2438,7 +2659,8 @@ func TintersectsTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal) (_r0 *Tempora
 
 // TtouchesGeoTcbuffer wraps MEOS C function ttouches_geo_tcbuffer.
 func TtouchesGeoTcbuffer(gs *Geom, temp *Temporal) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ttouches_geo_tcbuffer(gs._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2448,7 +2670,8 @@ func TtouchesGeoTcbuffer(gs *Geom, temp *Temporal) (_r0 *Temporal, _err error) {
 
 // TtouchesTcbufferGeo wraps MEOS C function ttouches_tcbuffer_geo.
 func TtouchesTcbufferGeo(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ttouches_tcbuffer_geo(temp._inner, gs._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2458,7 +2681,8 @@ func TtouchesTcbufferGeo(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
 
 // TtouchesCbufferTcbuffer wraps MEOS C function ttouches_cbuffer_tcbuffer.
 func TtouchesCbufferTcbuffer(cb *Cbuffer, temp *Temporal) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ttouches_cbuffer_tcbuffer(cb._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2468,7 +2692,8 @@ func TtouchesCbufferTcbuffer(cb *Cbuffer, temp *Temporal) (_r0 *Temporal, _err e
 
 // TtouchesTcbufferCbuffer wraps MEOS C function ttouches_tcbuffer_cbuffer.
 func TtouchesTcbufferCbuffer(temp *Temporal, cb *Cbuffer) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ttouches_tcbuffer_cbuffer(temp._inner, cb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2478,7 +2703,8 @@ func TtouchesTcbufferCbuffer(temp *Temporal, cb *Cbuffer) (_r0 *Temporal, _err e
 
 // TtouchesTcbufferTcbuffer wraps MEOS C function ttouches_tcbuffer_tcbuffer.
 func TtouchesTcbufferTcbuffer(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ttouches_tcbuffer_tcbuffer(temp1._inner, temp2._inner)
 	if _err = meosError(); _err != nil {
 		return

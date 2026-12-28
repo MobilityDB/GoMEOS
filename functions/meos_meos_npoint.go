@@ -139,7 +139,8 @@ var _ = unsafe.Pointer(nil)
 
 // NpointAsEWKB wraps MEOS C function npoint_as_ewkb.
 func NpointAsEWKB(np *Npoint, variant uint8, size_out unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.npoint_as_ewkb(np._inner, C.uint8_t(variant), (*C.size_t)(unsafe.Pointer(size_out)))
 	if _err = meosError(); _err != nil {
 		return
@@ -154,7 +155,8 @@ func NpointAsEWKT(np *Npoint, maxdd int) (_r0 string, _err error) {
 		return
 	}
 	var _size C.size_t
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.npoint_as_ewkt(np._inner, C.int(_n_maxdd), &_size)
 	if _err = meosError(); _err != nil {
 		return
@@ -166,7 +168,8 @@ func NpointAsEWKT(np *Npoint, maxdd int) (_r0 string, _err error) {
 // NpointAsHexewkb wraps MEOS C function npoint_as_hexewkb.
 func NpointAsHexewkb(np *Npoint, variant uint8) (_r0 string, _err error) {
 	var _size C.size_t
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.npoint_as_hexewkb(np._inner, C.uint8_t(variant), &_size)
 	if _err = meosError(); _err != nil {
 		return
@@ -178,7 +181,8 @@ func NpointAsHexewkb(np *Npoint, variant uint8) (_r0 string, _err error) {
 // NpointAsHexwkb wraps MEOS C function npoint_as_hexwkb.
 func NpointAsHexwkb(np *Npoint, variant uint8) (_r0 string, _err error) {
 	var _size C.size_t
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.npoint_as_hexwkb(np._inner, C.uint8_t(variant), &_size)
 	if _err = meosError(); _err != nil {
 		return
@@ -194,7 +198,8 @@ func NpointAsText(np *Npoint, maxdd int) (_r0 string, _err error) {
 		return
 	}
 	var _size C.size_t
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.npoint_as_text(np._inner, C.int(_n_maxdd), &_size)
 	if _err = meosError(); _err != nil {
 		return
@@ -213,7 +218,8 @@ func NpointarrAsEWKT(nparr unsafe.Pointer, count int, maxdd int) (_r0 unsafe.Poi
 	if _n_maxdd, _err = Int32Of(maxdd, "NpointarrAsEWKT(maxdd)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.npointarr_as_ewkt((**C.Npoint)(unsafe.Pointer(nparr)), C.int(_n_count), C.int(_n_maxdd))
 	if _err = meosError(); _err != nil {
 		return
@@ -231,7 +237,8 @@ func NpointarrAsText(nparr unsafe.Pointer, count int, maxdd int) (_r0 unsafe.Poi
 	if _n_maxdd, _err = Int32Of(maxdd, "NpointarrAsText(maxdd)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.npointarr_as_text((**C.Npoint)(unsafe.Pointer(nparr)), C.int(_n_count), C.int(_n_maxdd))
 	if _err = meosError(); _err != nil {
 		return
@@ -241,7 +248,8 @@ func NpointarrAsText(nparr unsafe.Pointer, count int, maxdd int) (_r0 unsafe.Poi
 
 // NpointAsWKB wraps MEOS C function npoint_as_wkb.
 func NpointAsWKB(np *Npoint, variant uint8, size_out unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.npoint_as_wkb(np._inner, C.uint8_t(variant), (*C.size_t)(unsafe.Pointer(size_out)))
 	if _err = meosError(); _err != nil {
 		return
@@ -253,7 +261,8 @@ func NpointAsWKB(np *Npoint, variant uint8, size_out unsafe.Pointer) (_r0 unsafe
 func NpointFromHexwkb(hexwkb string) (_r0 *Npoint, _err error) {
 	_c_hexwkb := C.CString(hexwkb)
 	defer C.free(unsafe.Pointer(_c_hexwkb))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.npoint_from_hexwkb(_c_hexwkb)
 	if _err = meosError(); _err != nil {
 		return
@@ -263,7 +272,8 @@ func NpointFromHexwkb(hexwkb string) (_r0 *Npoint, _err error) {
 
 // NpointFromWKB wraps MEOS C function npoint_from_wkb.
 func NpointFromWKB(wkb unsafe.Pointer, size uint) (_r0 *Npoint, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.npoint_from_wkb((*C.uint8_t)(unsafe.Pointer(wkb)), C.size_t(size))
 	if _err = meosError(); _err != nil {
 		return
@@ -275,7 +285,8 @@ func NpointFromWKB(wkb unsafe.Pointer, size uint) (_r0 *Npoint, _err error) {
 func NpointIn(str string) (_r0 *Npoint, _err error) {
 	_c_str := C.CString(str)
 	defer C.free(unsafe.Pointer(_c_str))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.npoint_in(_c_str)
 	if _err = meosError(); _err != nil {
 		return
@@ -290,7 +301,8 @@ func NpointOut(np *Npoint, maxdd int) (_r0 string, _err error) {
 		return
 	}
 	var _size C.size_t
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.npoint_out(np._inner, C.int(_n_maxdd), &_size)
 	if _err = meosError(); _err != nil {
 		return
@@ -302,7 +314,8 @@ func NpointOut(np *Npoint, maxdd int) (_r0 string, _err error) {
 // NsegmentAsHexewkb wraps MEOS C function nsegment_as_hexewkb.
 func NsegmentAsHexewkb(ns *Nsegment, variant uint8) (_r0 string, _err error) {
 	var _size C.size_t
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.nsegment_as_hexewkb(ns._inner, C.uint8_t(variant), &_size)
 	if _err = meosError(); _err != nil {
 		return
@@ -314,7 +327,8 @@ func NsegmentAsHexewkb(ns *Nsegment, variant uint8) (_r0 string, _err error) {
 // NsegmentAsHexwkb wraps MEOS C function nsegment_as_hexwkb.
 func NsegmentAsHexwkb(ns *Nsegment, variant uint8) (_r0 string, _err error) {
 	var _size C.size_t
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.nsegment_as_hexwkb(ns._inner, C.uint8_t(variant), &_size)
 	if _err = meosError(); _err != nil {
 		return
@@ -325,7 +339,8 @@ func NsegmentAsHexwkb(ns *Nsegment, variant uint8) (_r0 string, _err error) {
 
 // NsegmentAsWKB wraps MEOS C function nsegment_as_wkb.
 func NsegmentAsWKB(ns *Nsegment, variant uint8, size_out unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.nsegment_as_wkb(ns._inner, C.uint8_t(variant), (*C.size_t)(unsafe.Pointer(size_out)))
 	if _err = meosError(); _err != nil {
 		return
@@ -337,7 +352,8 @@ func NsegmentAsWKB(ns *Nsegment, variant uint8, size_out unsafe.Pointer) (_r0 un
 func NsegmentFromHexwkb(hexwkb string) (_r0 *Nsegment, _err error) {
 	_c_hexwkb := C.CString(hexwkb)
 	defer C.free(unsafe.Pointer(_c_hexwkb))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.nsegment_from_hexwkb(_c_hexwkb)
 	if _err = meosError(); _err != nil {
 		return
@@ -347,7 +363,8 @@ func NsegmentFromHexwkb(hexwkb string) (_r0 *Nsegment, _err error) {
 
 // NsegmentFromWKB wraps MEOS C function nsegment_from_wkb.
 func NsegmentFromWKB(wkb unsafe.Pointer, size uint) (_r0 *Nsegment, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.nsegment_from_wkb((*C.uint8_t)(unsafe.Pointer(wkb)), C.size_t(size))
 	if _err = meosError(); _err != nil {
 		return
@@ -359,7 +376,8 @@ func NsegmentFromWKB(wkb unsafe.Pointer, size uint) (_r0 *Nsegment, _err error) 
 func NsegmentIn(str string) (_r0 *Nsegment, _err error) {
 	_c_str := C.CString(str)
 	defer C.free(unsafe.Pointer(_c_str))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.nsegment_in(_c_str)
 	if _err = meosError(); _err != nil {
 		return
@@ -374,7 +392,8 @@ func NsegmentOut(ns *Nsegment, maxdd int) (_r0 string, _err error) {
 		return
 	}
 	var _size C.size_t
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.nsegment_out(ns._inner, C.int(_n_maxdd), &_size)
 	if _err = meosError(); _err != nil {
 		return
@@ -385,7 +404,8 @@ func NsegmentOut(ns *Nsegment, maxdd int) (_r0 string, _err error) {
 
 // NsegmentAsEWKB wraps MEOS C function nsegment_as_ewkb.
 func NsegmentAsEWKB(ns *Nsegment, variant uint8, size_out unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.nsegment_as_ewkb(ns._inner, C.uint8_t(variant), (*C.size_t)(unsafe.Pointer(size_out)))
 	if _err = meosError(); _err != nil {
 		return
@@ -400,7 +420,8 @@ func NsegmentAsEWKT(ns *Nsegment, maxdd int) (_r0 string, _err error) {
 		return
 	}
 	var _size C.size_t
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.nsegment_as_ewkt(ns._inner, C.int(_n_maxdd), &_size)
 	if _err = meosError(); _err != nil {
 		return
@@ -416,7 +437,8 @@ func NsegmentAsText(ns *Nsegment, maxdd int) (_r0 string, _err error) {
 		return
 	}
 	var _size C.size_t
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.nsegment_as_text(ns._inner, C.int(_n_maxdd), &_size)
 	if _err = meosError(); _err != nil {
 		return
@@ -427,7 +449,8 @@ func NsegmentAsText(ns *Nsegment, maxdd int) (_r0 string, _err error) {
 
 // NpointCopy wraps MEOS C function npoint_copy.
 func NpointCopy(np *Npoint) (_r0 *Npoint, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.npoint_copy(np._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -437,7 +460,8 @@ func NpointCopy(np *Npoint) (_r0 *Npoint, _err error) {
 
 // NpointMake wraps MEOS C function npoint_make.
 func NpointMake(rid int64, pos float64) (_r0 *Npoint, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.npoint_make(C.int64_t(rid), C.double(pos))
 	if _err = meosError(); _err != nil {
 		return
@@ -447,7 +471,8 @@ func NpointMake(rid int64, pos float64) (_r0 *Npoint, _err error) {
 
 // NsegmentCopy wraps MEOS C function nsegment_copy.
 func NsegmentCopy(ns *Nsegment) (_r0 *Nsegment, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.nsegment_copy(ns._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -457,7 +482,8 @@ func NsegmentCopy(ns *Nsegment) (_r0 *Nsegment, _err error) {
 
 // NsegmentMake wraps MEOS C function nsegment_make.
 func NsegmentMake(rid int64, pos1 float64, pos2 float64) (_r0 *Nsegment, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.nsegment_make(C.int64_t(rid), C.double(pos1), C.double(pos2))
 	if _err = meosError(); _err != nil {
 		return
@@ -467,7 +493,8 @@ func NsegmentMake(rid int64, pos1 float64, pos2 float64) (_r0 *Nsegment, _err er
 
 // GeompointToNpoint wraps MEOS C function geompoint_to_npoint.
 func GeompointToNpoint(gs *Geom) (_r0 *Npoint, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.geompoint_to_npoint(gs._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -477,7 +504,8 @@ func GeompointToNpoint(gs *Geom) (_r0 *Npoint, _err error) {
 
 // GeompointToNpointTolerance wraps MEOS C function geompoint_to_npoint_tolerance.
 func GeompointToNpointTolerance(gs *Geom, tolerance float64) (_r0 *Npoint, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.geompoint_to_npoint_tolerance(gs._inner, C.double(tolerance))
 	if _err = meosError(); _err != nil {
 		return
@@ -487,7 +515,8 @@ func GeompointToNpointTolerance(gs *Geom, tolerance float64) (_r0 *Npoint, _err 
 
 // GeomToNsegment wraps MEOS C function geom_to_nsegment.
 func GeomToNsegment(gs *Geom) (_r0 *Nsegment, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.geom_to_nsegment(gs._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -497,7 +526,8 @@ func GeomToNsegment(gs *Geom) (_r0 *Nsegment, _err error) {
 
 // NpointToGeompoint wraps MEOS C function npoint_to_geompoint.
 func NpointToGeompoint(np *Npoint) (_r0 *Geom, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.npoint_to_geompoint(np._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -507,7 +537,8 @@ func NpointToGeompoint(np *Npoint) (_r0 *Geom, _err error) {
 
 // NpointToGeog wraps MEOS C function npoint_to_geog.
 func NpointToGeog(np *Npoint) (_r0 *Geom, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.npoint_to_geog(np._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -517,7 +548,8 @@ func NpointToGeog(np *Npoint) (_r0 *Geom, _err error) {
 
 // NpointToNsegment wraps MEOS C function npoint_to_nsegment.
 func NpointToNsegment(np *Npoint) (_r0 *Nsegment, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.npoint_to_nsegment(np._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -527,7 +559,8 @@ func NpointToNsegment(np *Npoint) (_r0 *Nsegment, _err error) {
 
 // NpointToSTBOX wraps MEOS C function npoint_to_stbox.
 func NpointToSTBOX(np *Npoint) (_r0 *STBox, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.npoint_to_stbox(np._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -537,7 +570,8 @@ func NpointToSTBOX(np *Npoint) (_r0 *STBox, _err error) {
 
 // NsegmentToGeom wraps MEOS C function nsegment_to_geom.
 func NsegmentToGeom(ns *Nsegment) (_r0 *Geom, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.nsegment_to_geom(ns._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -547,7 +581,8 @@ func NsegmentToGeom(ns *Nsegment) (_r0 *Geom, _err error) {
 
 // NsegmentToGeog wraps MEOS C function nsegment_to_geog.
 func NsegmentToGeog(ns *Nsegment) (_r0 *Geom, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.nsegment_to_geog(ns._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -557,7 +592,8 @@ func NsegmentToGeog(ns *Nsegment) (_r0 *Geom, _err error) {
 
 // NsegmentToSTBOX wraps MEOS C function nsegment_to_stbox.
 func NsegmentToSTBOX(ns *Nsegment) (_r0 *STBox, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.nsegment_to_stbox(ns._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -567,7 +603,8 @@ func NsegmentToSTBOX(ns *Nsegment) (_r0 *STBox, _err error) {
 
 // NpointHash wraps MEOS C function npoint_hash.
 func NpointHash(np *Npoint) (_r0 uint32, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.npoint_hash(np._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -577,7 +614,8 @@ func NpointHash(np *Npoint) (_r0 uint32, _err error) {
 
 // NpointHashExtended wraps MEOS C function npoint_hash_extended.
 func NpointHashExtended(np *Npoint, seed uint64) (_r0 uint64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.npoint_hash_extended(np._inner, C.uint64_t(seed))
 	if _err = meosError(); _err != nil {
 		return
@@ -587,7 +625,8 @@ func NpointHashExtended(np *Npoint, seed uint64) (_r0 uint64, _err error) {
 
 // NpointPosition wraps MEOS C function npoint_position.
 func NpointPosition(np *Npoint) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.npoint_position(np._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -597,7 +636,8 @@ func NpointPosition(np *Npoint) (_r0 float64, _err error) {
 
 // NpointRoute wraps MEOS C function npoint_route.
 func NpointRoute(np *Npoint) (_r0 int64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.npoint_route(np._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -607,7 +647,8 @@ func NpointRoute(np *Npoint) (_r0 int64, _err error) {
 
 // NsegmentEndPosition wraps MEOS C function nsegment_end_position.
 func NsegmentEndPosition(ns *Nsegment) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.nsegment_end_position(ns._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -617,7 +658,8 @@ func NsegmentEndPosition(ns *Nsegment) (_r0 float64, _err error) {
 
 // NsegmentRoute wraps MEOS C function nsegment_route.
 func NsegmentRoute(ns *Nsegment) (_r0 int64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.nsegment_route(ns._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -627,7 +669,8 @@ func NsegmentRoute(ns *Nsegment) (_r0 int64, _err error) {
 
 // NsegmentStartPosition wraps MEOS C function nsegment_start_position.
 func NsegmentStartPosition(ns *Nsegment) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.nsegment_start_position(ns._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -637,7 +680,8 @@ func NsegmentStartPosition(ns *Nsegment) (_r0 float64, _err error) {
 
 // RouteExists wraps MEOS C function route_exists.
 func RouteExists(rid int64) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.route_exists(C.int64_t(rid))
 	if _err = meosError(); _err != nil {
 		return
@@ -647,7 +691,8 @@ func RouteExists(rid int64) (_r0 bool, _err error) {
 
 // RouteGeom wraps MEOS C function route_geom.
 func RouteGeom(rid int64) (_r0 *Geom, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.route_geom(C.int64_t(rid))
 	if _err = meosError(); _err != nil {
 		return
@@ -657,7 +702,8 @@ func RouteGeom(rid int64) (_r0 *Geom, _err error) {
 
 // RouteLength wraps MEOS C function route_length.
 func RouteLength(rid int64) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.route_length(C.int64_t(rid))
 	if _err = meosError(); _err != nil {
 		return
@@ -671,7 +717,8 @@ func NpointRound(np *Npoint, maxdd int) (_r0 *Npoint, _err error) {
 	if _n_maxdd, _err = Int32Of(maxdd, "NpointRound(maxdd)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.npoint_round(np._inner, C.int(_n_maxdd))
 	if _err = meosError(); _err != nil {
 		return
@@ -685,7 +732,8 @@ func NsegmentRound(ns *Nsegment, maxdd int) (_r0 *Nsegment, _err error) {
 	if _n_maxdd, _err = Int32Of(maxdd, "NsegmentRound(maxdd)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.nsegment_round(ns._inner, C.int(_n_maxdd))
 	if _err = meosError(); _err != nil {
 		return
@@ -695,7 +743,8 @@ func NsegmentRound(ns *Nsegment, maxdd int) (_r0 *Nsegment, _err error) {
 
 // GetSRIDWays wraps MEOS C function get_srid_ways.
 func GetSRIDWays() (_r0 int32, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.get_srid_ways()
 	if _err = meosError(); _err != nil {
 		return
@@ -705,7 +754,8 @@ func GetSRIDWays() (_r0 int32, _err error) {
 
 // NpointSRID wraps MEOS C function npoint_srid.
 func NpointSRID(np *Npoint) (_r0 int32, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.npoint_srid(np._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -715,7 +765,8 @@ func NpointSRID(np *Npoint) (_r0 int32, _err error) {
 
 // NsegmentSRID wraps MEOS C function nsegment_srid.
 func NsegmentSRID(ns *Nsegment) (_r0 int32, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.nsegment_srid(ns._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -725,7 +776,8 @@ func NsegmentSRID(ns *Nsegment) (_r0 int32, _err error) {
 
 // NpointTimestamptzToSTBOX wraps MEOS C function npoint_timestamptz_to_stbox.
 func NpointTimestamptzToSTBOX(np *Npoint, t int64) (_r0 *STBox, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.npoint_timestamptz_to_stbox(np._inner, C.TimestampTz(t))
 	if _err = meosError(); _err != nil {
 		return
@@ -735,7 +787,8 @@ func NpointTimestamptzToSTBOX(np *Npoint, t int64) (_r0 *STBox, _err error) {
 
 // NpointTstzspanToSTBOX wraps MEOS C function npoint_tstzspan_to_stbox.
 func NpointTstzspanToSTBOX(np *Npoint, s *Span) (_r0 *STBox, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.npoint_tstzspan_to_stbox(np._inner, s._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -745,7 +798,8 @@ func NpointTstzspanToSTBOX(np *Npoint, s *Span) (_r0 *STBox, _err error) {
 
 // NpointCmp wraps MEOS C function npoint_cmp.
 func NpointCmp(np1 *Npoint, np2 *Npoint) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.npoint_cmp(np1._inner, np2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -755,7 +809,8 @@ func NpointCmp(np1 *Npoint, np2 *Npoint) (_r0 int, _err error) {
 
 // NpointEq wraps MEOS C function npoint_eq.
 func NpointEq(np1 *Npoint, np2 *Npoint) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.npoint_eq(np1._inner, np2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -765,7 +820,8 @@ func NpointEq(np1 *Npoint, np2 *Npoint) (_r0 bool, _err error) {
 
 // NpointGe wraps MEOS C function npoint_ge.
 func NpointGe(np1 *Npoint, np2 *Npoint) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.npoint_ge(np1._inner, np2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -775,7 +831,8 @@ func NpointGe(np1 *Npoint, np2 *Npoint) (_r0 bool, _err error) {
 
 // NpointGt wraps MEOS C function npoint_gt.
 func NpointGt(np1 *Npoint, np2 *Npoint) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.npoint_gt(np1._inner, np2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -785,7 +842,8 @@ func NpointGt(np1 *Npoint, np2 *Npoint) (_r0 bool, _err error) {
 
 // NpointLe wraps MEOS C function npoint_le.
 func NpointLe(np1 *Npoint, np2 *Npoint) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.npoint_le(np1._inner, np2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -795,7 +853,8 @@ func NpointLe(np1 *Npoint, np2 *Npoint) (_r0 bool, _err error) {
 
 // NpointLt wraps MEOS C function npoint_lt.
 func NpointLt(np1 *Npoint, np2 *Npoint) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.npoint_lt(np1._inner, np2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -805,7 +864,8 @@ func NpointLt(np1 *Npoint, np2 *Npoint) (_r0 bool, _err error) {
 
 // NpointNe wraps MEOS C function npoint_ne.
 func NpointNe(np1 *Npoint, np2 *Npoint) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.npoint_ne(np1._inner, np2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -815,7 +875,8 @@ func NpointNe(np1 *Npoint, np2 *Npoint) (_r0 bool, _err error) {
 
 // NsegmentCmp wraps MEOS C function nsegment_cmp.
 func NsegmentCmp(ns1 *Nsegment, ns2 *Nsegment) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.nsegment_cmp(ns1._inner, ns2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -825,7 +886,8 @@ func NsegmentCmp(ns1 *Nsegment, ns2 *Nsegment) (_r0 int, _err error) {
 
 // NsegmentEq wraps MEOS C function nsegment_eq.
 func NsegmentEq(ns1 *Nsegment, ns2 *Nsegment) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.nsegment_eq(ns1._inner, ns2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -835,7 +897,8 @@ func NsegmentEq(ns1 *Nsegment, ns2 *Nsegment) (_r0 bool, _err error) {
 
 // NsegmentGe wraps MEOS C function nsegment_ge.
 func NsegmentGe(ns1 *Nsegment, ns2 *Nsegment) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.nsegment_ge(ns1._inner, ns2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -845,7 +908,8 @@ func NsegmentGe(ns1 *Nsegment, ns2 *Nsegment) (_r0 bool, _err error) {
 
 // NsegmentGt wraps MEOS C function nsegment_gt.
 func NsegmentGt(ns1 *Nsegment, ns2 *Nsegment) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.nsegment_gt(ns1._inner, ns2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -855,7 +919,8 @@ func NsegmentGt(ns1 *Nsegment, ns2 *Nsegment) (_r0 bool, _err error) {
 
 // NsegmentHash wraps MEOS C function nsegment_hash.
 func NsegmentHash(ns *Nsegment) (_r0 uint32, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.nsegment_hash(ns._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -865,7 +930,8 @@ func NsegmentHash(ns *Nsegment) (_r0 uint32, _err error) {
 
 // NsegmentHashExtended wraps MEOS C function nsegment_hash_extended.
 func NsegmentHashExtended(ns *Nsegment, seed uint64) (_r0 uint64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.nsegment_hash_extended(ns._inner, C.uint64_t(seed))
 	if _err = meosError(); _err != nil {
 		return
@@ -875,7 +941,8 @@ func NsegmentHashExtended(ns *Nsegment, seed uint64) (_r0 uint64, _err error) {
 
 // NsegmentLe wraps MEOS C function nsegment_le.
 func NsegmentLe(ns1 *Nsegment, ns2 *Nsegment) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.nsegment_le(ns1._inner, ns2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -885,7 +952,8 @@ func NsegmentLe(ns1 *Nsegment, ns2 *Nsegment) (_r0 bool, _err error) {
 
 // NsegmentLt wraps MEOS C function nsegment_lt.
 func NsegmentLt(ns1 *Nsegment, ns2 *Nsegment) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.nsegment_lt(ns1._inner, ns2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -895,7 +963,8 @@ func NsegmentLt(ns1 *Nsegment, ns2 *Nsegment) (_r0 bool, _err error) {
 
 // NsegmentNe wraps MEOS C function nsegment_ne.
 func NsegmentNe(ns1 *Nsegment, ns2 *Nsegment) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.nsegment_ne(ns1._inner, ns2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -905,7 +974,8 @@ func NsegmentNe(ns1 *Nsegment, ns2 *Nsegment) (_r0 bool, _err error) {
 
 // NsegmentSortkey wraps MEOS C function nsegment_sortkey.
 func NsegmentSortkey(ns *Nsegment, size unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.nsegment_sortkey(ns._inner, (*C.size_t)(unsafe.Pointer(size)))
 	if _err = meosError(); _err != nil {
 		return
@@ -917,7 +987,8 @@ func NsegmentSortkey(ns *Nsegment, size unsafe.Pointer) (_r0 unsafe.Pointer, _er
 func NpointsetIn(str string) (_r0 *Set, _err error) {
 	_c_str := C.CString(str)
 	defer C.free(unsafe.Pointer(_c_str))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.npointset_in(_c_str)
 	if _err = meosError(); _err != nil {
 		return
@@ -931,7 +1002,8 @@ func NpointsetMake(values *Npoint, count int) (_r0 *Set, _err error) {
 	if _n_count, _err = Int32Of(count, "NpointsetMake(count)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.npointset_make(values._inner, C.int(_n_count))
 	if _err = meosError(); _err != nil {
 		return
@@ -941,7 +1013,8 @@ func NpointsetMake(values *Npoint, count int) (_r0 *Set, _err error) {
 
 // NpointToSet wraps MEOS C function npoint_to_set.
 func NpointToSet(np *Npoint) (_r0 *Set, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.npoint_to_set(np._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -951,7 +1024,8 @@ func NpointToSet(np *Npoint) (_r0 *Set, _err error) {
 
 // NpointsetEndValue wraps MEOS C function npointset_end_value.
 func NpointsetEndValue(s *Set) (_r0 *Npoint, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.npointset_end_value(s._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -961,7 +1035,8 @@ func NpointsetEndValue(s *Set) (_r0 *Npoint, _err error) {
 
 // NpointsetRoutes wraps MEOS C function npointset_routes.
 func NpointsetRoutes(s *Set) (_r0 *Set, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.npointset_routes(s._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -971,7 +1046,8 @@ func NpointsetRoutes(s *Set) (_r0 *Set, _err error) {
 
 // NpointsetStartValue wraps MEOS C function npointset_start_value.
 func NpointsetStartValue(s *Set) (_r0 *Npoint, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.npointset_start_value(s._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -986,7 +1062,8 @@ func NpointsetValueN(s *Set, n int) (_r0 bool, _r1 *Npoint, _err error) {
 		return
 	}
 	var _out_result *C.Npoint
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.npointset_value_n(s._inner, C.int(_n_n), &_out_result)
 	if _err = meosError(); _err != nil {
 		return
@@ -996,7 +1073,8 @@ func NpointsetValueN(s *Set, n int) (_r0 bool, _r1 *Npoint, _err error) {
 
 // NpointsetValues wraps MEOS C function npointset_values.
 func NpointsetValues(s *Set, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.npointset_values(s._inner, (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
@@ -1006,7 +1084,8 @@ func NpointsetValues(s *Set, count unsafe.Pointer) (_r0 unsafe.Pointer, _err err
 
 // ContainedNpointSet wraps MEOS C function contained_npoint_set.
 func ContainedNpointSet(np *Npoint, s *Set) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.contained_npoint_set(np._inner, s._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1016,7 +1095,8 @@ func ContainedNpointSet(np *Npoint, s *Set) (_r0 bool, _err error) {
 
 // ContainsSetNpoint wraps MEOS C function contains_set_npoint.
 func ContainsSetNpoint(s *Set, np *Npoint) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.contains_set_npoint(s._inner, np._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1026,7 +1106,8 @@ func ContainsSetNpoint(s *Set, np *Npoint) (_r0 bool, _err error) {
 
 // IntersectionNpointSet wraps MEOS C function intersection_npoint_set.
 func IntersectionNpointSet(np *Npoint, s *Set) (_r0 *Set, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.intersection_npoint_set(np._inner, s._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1036,7 +1117,8 @@ func IntersectionNpointSet(np *Npoint, s *Set) (_r0 *Set, _err error) {
 
 // IntersectionSetNpoint wraps MEOS C function intersection_set_npoint.
 func IntersectionSetNpoint(s *Set, np *Npoint) (_r0 *Set, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.intersection_set_npoint(s._inner, np._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1046,7 +1128,8 @@ func IntersectionSetNpoint(s *Set, np *Npoint) (_r0 *Set, _err error) {
 
 // MinusNpointSet wraps MEOS C function minus_npoint_set.
 func MinusNpointSet(np *Npoint, s *Set) (_r0 *Set, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.minus_npoint_set(np._inner, s._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1056,7 +1139,8 @@ func MinusNpointSet(np *Npoint, s *Set) (_r0 *Set, _err error) {
 
 // MinusSetNpoint wraps MEOS C function minus_set_npoint.
 func MinusSetNpoint(s *Set, np *Npoint) (_r0 *Set, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.minus_set_npoint(s._inner, np._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1066,7 +1150,8 @@ func MinusSetNpoint(s *Set, np *Npoint) (_r0 *Set, _err error) {
 
 // NpointUnionTransfn wraps MEOS C function npoint_union_transfn.
 func NpointUnionTransfn(state *Set, np *Npoint) (_r0 *Set, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.npoint_union_transfn(state.Inner(), np._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1076,7 +1161,8 @@ func NpointUnionTransfn(state *Set, np *Npoint) (_r0 *Set, _err error) {
 
 // UnionNpointSet wraps MEOS C function union_npoint_set.
 func UnionNpointSet(np *Npoint, s *Set) (_r0 *Set, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.gunion_npoint_set(np._inner, s._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1086,7 +1172,8 @@ func UnionNpointSet(np *Npoint, s *Set) (_r0 *Set, _err error) {
 
 // UnionSetNpoint wraps MEOS C function union_set_npoint.
 func UnionSetNpoint(s *Set, np *Npoint) (_r0 *Set, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.gunion_set_npoint(s._inner, np._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1096,7 +1183,8 @@ func UnionSetNpoint(s *Set, np *Npoint) (_r0 *Set, _err error) {
 
 // DistanceNpointsetNpointset wraps MEOS C function distance_npointset_npointset.
 func DistanceNpointsetNpointset(s1 *Set, s2 *Set) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.distance_npointset_npointset(s1._inner, s2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1108,7 +1196,8 @@ func DistanceNpointsetNpointset(s1 *Set, s2 *Set) (_r0 float64, _err error) {
 func TnpointIn(str string) (_r0 *Temporal, _err error) {
 	_c_str := C.CString(str)
 	defer C.free(unsafe.Pointer(_c_str))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tnpoint_in(_c_str)
 	if _err = meosError(); _err != nil {
 		return
@@ -1120,7 +1209,8 @@ func TnpointIn(str string) (_r0 *Temporal, _err error) {
 func TnpointFromMFJSON(mfjson string) (_r0 *Temporal, _err error) {
 	_c_mfjson := C.CString(mfjson)
 	defer C.free(unsafe.Pointer(_c_mfjson))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tnpoint_from_mfjson(_c_mfjson)
 	if _err = meosError(); _err != nil {
 		return
@@ -1130,7 +1220,8 @@ func TnpointFromMFJSON(mfjson string) (_r0 *Temporal, _err error) {
 
 // TnpointinstMake wraps MEOS C function tnpointinst_make.
 func TnpointinstMake(np *Npoint, t int64) (_r0 *TInstant, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tnpointinst_make(np._inner, C.TimestampTz(t))
 	if _err = meosError(); _err != nil {
 		return
@@ -1140,7 +1231,8 @@ func TnpointinstMake(np *Npoint, t int64) (_r0 *TInstant, _err error) {
 
 // TnpointFromBaseTemp wraps MEOS C function tnpoint_from_base_temp.
 func TnpointFromBaseTemp(np *Npoint, temp *Temporal) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tnpoint_from_base_temp(np._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1150,7 +1242,8 @@ func TnpointFromBaseTemp(np *Npoint, temp *Temporal) (_r0 *Temporal, _err error)
 
 // TnpointseqFromBaseTstzset wraps MEOS C function tnpointseq_from_base_tstzset.
 func TnpointseqFromBaseTstzset(np *Npoint, s *Set) (_r0 *TSequence, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tnpointseq_from_base_tstzset(np._inner, s._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1160,7 +1253,8 @@ func TnpointseqFromBaseTstzset(np *Npoint, s *Set) (_r0 *TSequence, _err error) 
 
 // TnpointseqFromBaseTstzspan wraps MEOS C function tnpointseq_from_base_tstzspan.
 func TnpointseqFromBaseTstzspan(np *Npoint, s *Span, interp InterpType) (_r0 *TSequence, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tnpointseq_from_base_tstzspan(np._inner, s._inner, C.interpType(interp))
 	if _err = meosError(); _err != nil {
 		return
@@ -1170,7 +1264,8 @@ func TnpointseqFromBaseTstzspan(np *Npoint, s *Span, interp InterpType) (_r0 *TS
 
 // TnpointseqsetFromBaseTstzspanset wraps MEOS C function tnpointseqset_from_base_tstzspanset.
 func TnpointseqsetFromBaseTstzspanset(np *Npoint, ss *SpanSet, interp InterpType) (_r0 *TSequenceSet, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tnpointseqset_from_base_tstzspanset(np._inner, ss._inner, C.interpType(interp))
 	if _err = meosError(); _err != nil {
 		return
@@ -1180,7 +1275,8 @@ func TnpointseqsetFromBaseTstzspanset(np *Npoint, ss *SpanSet, interp InterpType
 
 // TgeompointToTnpoint wraps MEOS C function tgeompoint_to_tnpoint.
 func TgeompointToTnpoint(temp *Temporal) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tgeompoint_to_tnpoint(temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1190,7 +1286,8 @@ func TgeompointToTnpoint(temp *Temporal) (_r0 *Temporal, _err error) {
 
 // TnpointToTgeompoint wraps MEOS C function tnpoint_to_tgeompoint.
 func TnpointToTgeompoint(temp *Temporal) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tnpoint_to_tgeompoint(temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1200,7 +1297,8 @@ func TnpointToTgeompoint(temp *Temporal) (_r0 *Temporal, _err error) {
 
 // TnpointToTgeogpoint wraps MEOS C function tnpoint_to_tgeogpoint.
 func TnpointToTgeogpoint(temp *Temporal) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tnpoint_to_tgeogpoint(temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1210,7 +1308,8 @@ func TnpointToTgeogpoint(temp *Temporal) (_r0 *Temporal, _err error) {
 
 // TnpointCumulativeLength wraps MEOS C function tnpoint_cumulative_length.
 func TnpointCumulativeLength(temp *Temporal) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tnpoint_cumulative_length(temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1220,7 +1319,8 @@ func TnpointCumulativeLength(temp *Temporal) (_r0 *Temporal, _err error) {
 
 // TnpointEndValue wraps MEOS C function tnpoint_end_value.
 func TnpointEndValue(temp *Temporal) (_r0 *Npoint, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tnpoint_end_value(temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1230,7 +1330,8 @@ func TnpointEndValue(temp *Temporal) (_r0 *Npoint, _err error) {
 
 // TnpointLength wraps MEOS C function tnpoint_length.
 func TnpointLength(temp *Temporal) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tnpoint_length(temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1240,7 +1341,8 @@ func TnpointLength(temp *Temporal) (_r0 float64, _err error) {
 
 // TnpointPositions wraps MEOS C function tnpoint_positions.
 func TnpointPositions(temp *Temporal, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tnpoint_positions(temp._inner, (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
@@ -1250,7 +1352,8 @@ func TnpointPositions(temp *Temporal, count unsafe.Pointer) (_r0 unsafe.Pointer,
 
 // TnpointRoute wraps MEOS C function tnpoint_route.
 func TnpointRoute(temp *Temporal) (_r0 int64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tnpoint_route(temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1260,7 +1363,8 @@ func TnpointRoute(temp *Temporal) (_r0 int64, _err error) {
 
 // TnpointRoutes wraps MEOS C function tnpoint_routes.
 func TnpointRoutes(temp *Temporal) (_r0 *Set, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tnpoint_routes(temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1270,7 +1374,8 @@ func TnpointRoutes(temp *Temporal) (_r0 *Set, _err error) {
 
 // TnpointSpeed wraps MEOS C function tnpoint_speed.
 func TnpointSpeed(temp *Temporal) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tnpoint_speed(temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1280,7 +1385,8 @@ func TnpointSpeed(temp *Temporal) (_r0 *Temporal, _err error) {
 
 // TnpointStartValue wraps MEOS C function tnpoint_start_value.
 func TnpointStartValue(temp *Temporal) (_r0 *Npoint, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tnpoint_start_value(temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1290,7 +1396,8 @@ func TnpointStartValue(temp *Temporal) (_r0 *Npoint, _err error) {
 
 // TnpointTrajectory wraps MEOS C function tnpoint_trajectory.
 func TnpointTrajectory(temp *Temporal) (_r0 *Geom, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tnpoint_trajectory(temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1300,7 +1407,8 @@ func TnpointTrajectory(temp *Temporal) (_r0 *Geom, _err error) {
 
 // TnpointValue wraps MEOS C function tnpoint_value.
 func TnpointValue(temp *Temporal) (_r0 *Npoint, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tnpoint_value(temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1311,7 +1419,8 @@ func TnpointValue(temp *Temporal) (_r0 *Npoint, _err error) {
 // TnpointValueAtTimestamptz wraps MEOS C function tnpoint_value_at_timestamptz.
 func TnpointValueAtTimestamptz(temp *Temporal, t int64, strict bool) (_r0 bool, _r1 *Npoint, _err error) {
 	var _out_value *C.Npoint
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tnpoint_value_at_timestamptz(temp._inner, C.TimestampTz(t), C.bool(strict), &_out_value)
 	if _err = meosError(); _err != nil {
 		return
@@ -1326,7 +1435,8 @@ func TnpointValueN(temp *Temporal, n int) (_r0 bool, _r1 *Npoint, _err error) {
 		return
 	}
 	var _out_result *C.Npoint
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tnpoint_value_n(temp._inner, C.int(_n_n), &_out_result)
 	if _err = meosError(); _err != nil {
 		return
@@ -1336,7 +1446,8 @@ func TnpointValueN(temp *Temporal, n int) (_r0 bool, _r1 *Npoint, _err error) {
 
 // TnpointValues wraps MEOS C function tnpoint_values.
 func TnpointValues(temp *Temporal, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tnpoint_values(temp._inner, (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
@@ -1346,7 +1457,8 @@ func TnpointValues(temp *Temporal, count unsafe.Pointer) (_r0 unsafe.Pointer, _e
 
 // TnpointUnnest wraps MEOS C function tnpoint_unnest.
 func TnpointUnnest(temp *Temporal, values unsafe.Pointer, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tnpoint_unnest(temp._inner, (***C.Npoint)(unsafe.Pointer(values)), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
@@ -1356,7 +1468,8 @@ func TnpointUnnest(temp *Temporal, values unsafe.Pointer, count unsafe.Pointer) 
 
 // TnpointTwcentroid wraps MEOS C function tnpoint_twcentroid.
 func TnpointTwcentroid(temp *Temporal) (_r0 *Geom, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tnpoint_twcentroid(temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1366,7 +1479,8 @@ func TnpointTwcentroid(temp *Temporal) (_r0 *Geom, _err error) {
 
 // TnpointAtGeom wraps MEOS C function tnpoint_at_geom.
 func TnpointAtGeom(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tnpoint_at_geom(temp._inner, gs._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1376,7 +1490,8 @@ func TnpointAtGeom(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
 
 // TnpointAtNpoint wraps MEOS C function tnpoint_at_npoint.
 func TnpointAtNpoint(temp *Temporal, np *Npoint) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tnpoint_at_npoint(temp._inner, np._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1386,7 +1501,8 @@ func TnpointAtNpoint(temp *Temporal, np *Npoint) (_r0 *Temporal, _err error) {
 
 // TnpointAtNpointset wraps MEOS C function tnpoint_at_npointset.
 func TnpointAtNpointset(temp *Temporal, s *Set) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tnpoint_at_npointset(temp._inner, s._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1396,7 +1512,8 @@ func TnpointAtNpointset(temp *Temporal, s *Set) (_r0 *Temporal, _err error) {
 
 // TnpointAtSTBOX wraps MEOS C function tnpoint_at_stbox.
 func TnpointAtSTBOX(temp *Temporal, bbox *STBox, border_inc bool) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tnpoint_at_stbox(temp._inner, bbox._inner, C.bool(border_inc))
 	if _err = meosError(); _err != nil {
 		return
@@ -1406,7 +1523,8 @@ func TnpointAtSTBOX(temp *Temporal, bbox *STBox, border_inc bool) (_r0 *Temporal
 
 // TnpointMinusGeom wraps MEOS C function tnpoint_minus_geom.
 func TnpointMinusGeom(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tnpoint_minus_geom(temp._inner, gs._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1416,7 +1534,8 @@ func TnpointMinusGeom(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
 
 // TnpointMinusNpoint wraps MEOS C function tnpoint_minus_npoint.
 func TnpointMinusNpoint(temp *Temporal, np *Npoint) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tnpoint_minus_npoint(temp._inner, np._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1426,7 +1545,8 @@ func TnpointMinusNpoint(temp *Temporal, np *Npoint) (_r0 *Temporal, _err error) 
 
 // TnpointMinusNpointset wraps MEOS C function tnpoint_minus_npointset.
 func TnpointMinusNpointset(temp *Temporal, s *Set) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tnpoint_minus_npointset(temp._inner, s._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1436,7 +1556,8 @@ func TnpointMinusNpointset(temp *Temporal, s *Set) (_r0 *Temporal, _err error) {
 
 // TnpointMinusSTBOX wraps MEOS C function tnpoint_minus_stbox.
 func TnpointMinusSTBOX(temp *Temporal, bbox *STBox, border_inc bool) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tnpoint_minus_stbox(temp._inner, bbox._inner, C.bool(border_inc))
 	if _err = meosError(); _err != nil {
 		return
@@ -1446,7 +1567,8 @@ func TnpointMinusSTBOX(temp *Temporal, bbox *STBox, border_inc bool) (_r0 *Tempo
 
 // TdistanceTnpointNpoint wraps MEOS C function tdistance_tnpoint_npoint.
 func TdistanceTnpointNpoint(temp *Temporal, np *Npoint) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tdistance_tnpoint_npoint(temp._inner, np._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1456,7 +1578,8 @@ func TdistanceTnpointNpoint(temp *Temporal, np *Npoint) (_r0 *Temporal, _err err
 
 // TdistanceTnpointGeo wraps MEOS C function tdistance_tnpoint_geo.
 func TdistanceTnpointGeo(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tdistance_tnpoint_geo(temp._inner, gs._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1466,7 +1589,8 @@ func TdistanceTnpointGeo(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
 
 // TdistanceTnpointTnpoint wraps MEOS C function tdistance_tnpoint_tnpoint.
 func TdistanceTnpointTnpoint(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tdistance_tnpoint_tnpoint(temp1._inner, temp2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1476,7 +1600,8 @@ func TdistanceTnpointTnpoint(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _
 
 // NadTnpointGeo wraps MEOS C function nad_tnpoint_geo.
 func NadTnpointGeo(temp *Temporal, gs *Geom) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.nad_tnpoint_geo(temp._inner, gs._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1486,7 +1611,8 @@ func NadTnpointGeo(temp *Temporal, gs *Geom) (_r0 float64, _err error) {
 
 // NadTnpointNpoint wraps MEOS C function nad_tnpoint_npoint.
 func NadTnpointNpoint(temp *Temporal, np *Npoint) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.nad_tnpoint_npoint(temp._inner, np._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1496,7 +1622,8 @@ func NadTnpointNpoint(temp *Temporal, np *Npoint) (_r0 float64, _err error) {
 
 // NadTnpointSTBOX wraps MEOS C function nad_tnpoint_stbox.
 func NadTnpointSTBOX(temp *Temporal, bbox *STBox) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.nad_tnpoint_stbox(temp._inner, bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1506,7 +1633,8 @@ func NadTnpointSTBOX(temp *Temporal, bbox *STBox) (_r0 float64, _err error) {
 
 // NadTnpointTnpoint wraps MEOS C function nad_tnpoint_tnpoint.
 func NadTnpointTnpoint(temp1 *Temporal, temp2 *Temporal) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.nad_tnpoint_tnpoint(temp1._inner, temp2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1516,7 +1644,8 @@ func NadTnpointTnpoint(temp1 *Temporal, temp2 *Temporal) (_r0 float64, _err erro
 
 // NaiTnpointGeo wraps MEOS C function nai_tnpoint_geo.
 func NaiTnpointGeo(temp *Temporal, gs *Geom) (_r0 *TInstant, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.nai_tnpoint_geo(temp._inner, gs._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1526,7 +1655,8 @@ func NaiTnpointGeo(temp *Temporal, gs *Geom) (_r0 *TInstant, _err error) {
 
 // NaiTnpointNpoint wraps MEOS C function nai_tnpoint_npoint.
 func NaiTnpointNpoint(temp *Temporal, np *Npoint) (_r0 *TInstant, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.nai_tnpoint_npoint(temp._inner, np._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1536,7 +1666,8 @@ func NaiTnpointNpoint(temp *Temporal, np *Npoint) (_r0 *TInstant, _err error) {
 
 // NaiTnpointTnpoint wraps MEOS C function nai_tnpoint_tnpoint.
 func NaiTnpointTnpoint(temp1 *Temporal, temp2 *Temporal) (_r0 *TInstant, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.nai_tnpoint_tnpoint(temp1._inner, temp2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1546,7 +1677,8 @@ func NaiTnpointTnpoint(temp1 *Temporal, temp2 *Temporal) (_r0 *TInstant, _err er
 
 // ShortestlineTnpointGeo wraps MEOS C function shortestline_tnpoint_geo.
 func ShortestlineTnpointGeo(temp *Temporal, gs *Geom) (_r0 *Geom, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.shortestline_tnpoint_geo(temp._inner, gs._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1556,7 +1688,8 @@ func ShortestlineTnpointGeo(temp *Temporal, gs *Geom) (_r0 *Geom, _err error) {
 
 // ShortestlineTnpointNpoint wraps MEOS C function shortestline_tnpoint_npoint.
 func ShortestlineTnpointNpoint(temp *Temporal, np *Npoint) (_r0 *Geom, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.shortestline_tnpoint_npoint(temp._inner, np._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1566,7 +1699,8 @@ func ShortestlineTnpointNpoint(temp *Temporal, np *Npoint) (_r0 *Geom, _err erro
 
 // ShortestlineTnpointTnpoint wraps MEOS C function shortestline_tnpoint_tnpoint.
 func ShortestlineTnpointTnpoint(temp1 *Temporal, temp2 *Temporal) (_r0 *Geom, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.shortestline_tnpoint_tnpoint(temp1._inner, temp2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1576,7 +1710,8 @@ func ShortestlineTnpointTnpoint(temp1 *Temporal, temp2 *Temporal) (_r0 *Geom, _e
 
 // TnpointTcentroidTransfn wraps MEOS C function tnpoint_tcentroid_transfn.
 func TnpointTcentroidTransfn(state *SkipList, temp *Temporal) (_r0 *SkipList, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tnpoint_tcentroid_transfn(state.Inner(), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
@@ -1586,7 +1721,8 @@ func TnpointTcentroidTransfn(state *SkipList, temp *Temporal) (_r0 *SkipList, _e
 
 // AlwaysEqNpointTnpoint wraps MEOS C function always_eq_npoint_tnpoint.
 func AlwaysEqNpointTnpoint(np *Npoint, temp *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.always_eq_npoint_tnpoint(np._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1596,7 +1732,8 @@ func AlwaysEqNpointTnpoint(np *Npoint, temp *Temporal) (_r0 int, _err error) {
 
 // AlwaysEqTnpointNpoint wraps MEOS C function always_eq_tnpoint_npoint.
 func AlwaysEqTnpointNpoint(temp *Temporal, np *Npoint) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.always_eq_tnpoint_npoint(temp._inner, np._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1606,7 +1743,8 @@ func AlwaysEqTnpointNpoint(temp *Temporal, np *Npoint) (_r0 int, _err error) {
 
 // AlwaysEqTnpointTnpoint wraps MEOS C function always_eq_tnpoint_tnpoint.
 func AlwaysEqTnpointTnpoint(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.always_eq_tnpoint_tnpoint(temp1._inner, temp2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1616,7 +1754,8 @@ func AlwaysEqTnpointTnpoint(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err err
 
 // AlwaysNeNpointTnpoint wraps MEOS C function always_ne_npoint_tnpoint.
 func AlwaysNeNpointTnpoint(np *Npoint, temp *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.always_ne_npoint_tnpoint(np._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1626,7 +1765,8 @@ func AlwaysNeNpointTnpoint(np *Npoint, temp *Temporal) (_r0 int, _err error) {
 
 // AlwaysNeTnpointNpoint wraps MEOS C function always_ne_tnpoint_npoint.
 func AlwaysNeTnpointNpoint(temp *Temporal, np *Npoint) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.always_ne_tnpoint_npoint(temp._inner, np._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1636,7 +1776,8 @@ func AlwaysNeTnpointNpoint(temp *Temporal, np *Npoint) (_r0 int, _err error) {
 
 // AlwaysNeTnpointTnpoint wraps MEOS C function always_ne_tnpoint_tnpoint.
 func AlwaysNeTnpointTnpoint(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.always_ne_tnpoint_tnpoint(temp1._inner, temp2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1646,7 +1787,8 @@ func AlwaysNeTnpointTnpoint(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err err
 
 // AlwaysOverlapsSTBOXTnpoint wraps MEOS C function always_overlaps_stbox_tnpoint.
 func AlwaysOverlapsSTBOXTnpoint(bbox *STBox, temp *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.always_overlaps_stbox_tnpoint(bbox._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1656,7 +1798,8 @@ func AlwaysOverlapsSTBOXTnpoint(bbox *STBox, temp *Temporal) (_r0 int, _err erro
 
 // AlwaysOverlapsTnpointSTBOX wraps MEOS C function always_overlaps_tnpoint_stbox.
 func AlwaysOverlapsTnpointSTBOX(temp *Temporal, bbox *STBox) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.always_overlaps_tnpoint_stbox(temp._inner, bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1666,7 +1809,8 @@ func AlwaysOverlapsTnpointSTBOX(temp *Temporal, bbox *STBox) (_r0 int, _err erro
 
 // AlwaysOverlapsTnpointTnpoint wraps MEOS C function always_overlaps_tnpoint_tnpoint.
 func AlwaysOverlapsTnpointTnpoint(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.always_overlaps_tnpoint_tnpoint(temp1._inner, temp2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1676,7 +1820,8 @@ func AlwaysOverlapsTnpointTnpoint(temp1 *Temporal, temp2 *Temporal) (_r0 int, _e
 
 // EverEqNpointTnpoint wraps MEOS C function ever_eq_npoint_tnpoint.
 func EverEqNpointTnpoint(np *Npoint, temp *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ever_eq_npoint_tnpoint(np._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1686,7 +1831,8 @@ func EverEqNpointTnpoint(np *Npoint, temp *Temporal) (_r0 int, _err error) {
 
 // EverEqTnpointNpoint wraps MEOS C function ever_eq_tnpoint_npoint.
 func EverEqTnpointNpoint(temp *Temporal, np *Npoint) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ever_eq_tnpoint_npoint(temp._inner, np._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1696,7 +1842,8 @@ func EverEqTnpointNpoint(temp *Temporal, np *Npoint) (_r0 int, _err error) {
 
 // EverEqTnpointTnpoint wraps MEOS C function ever_eq_tnpoint_tnpoint.
 func EverEqTnpointTnpoint(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ever_eq_tnpoint_tnpoint(temp1._inner, temp2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1706,7 +1853,8 @@ func EverEqTnpointTnpoint(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error
 
 // EverNeNpointTnpoint wraps MEOS C function ever_ne_npoint_tnpoint.
 func EverNeNpointTnpoint(np *Npoint, temp *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ever_ne_npoint_tnpoint(np._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1716,7 +1864,8 @@ func EverNeNpointTnpoint(np *Npoint, temp *Temporal) (_r0 int, _err error) {
 
 // EverNeTnpointNpoint wraps MEOS C function ever_ne_tnpoint_npoint.
 func EverNeTnpointNpoint(temp *Temporal, np *Npoint) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ever_ne_tnpoint_npoint(temp._inner, np._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1726,7 +1875,8 @@ func EverNeTnpointNpoint(temp *Temporal, np *Npoint) (_r0 int, _err error) {
 
 // EverNeTnpointTnpoint wraps MEOS C function ever_ne_tnpoint_tnpoint.
 func EverNeTnpointTnpoint(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ever_ne_tnpoint_tnpoint(temp1._inner, temp2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1736,7 +1886,8 @@ func EverNeTnpointTnpoint(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error
 
 // EverOverlapsSTBOXTnpoint wraps MEOS C function ever_overlaps_stbox_tnpoint.
 func EverOverlapsSTBOXTnpoint(bbox *STBox, temp *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ever_overlaps_stbox_tnpoint(bbox._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1746,7 +1897,8 @@ func EverOverlapsSTBOXTnpoint(bbox *STBox, temp *Temporal) (_r0 int, _err error)
 
 // EverOverlapsTnpointSTBOX wraps MEOS C function ever_overlaps_tnpoint_stbox.
 func EverOverlapsTnpointSTBOX(temp *Temporal, bbox *STBox) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ever_overlaps_tnpoint_stbox(temp._inner, bbox._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1756,7 +1908,8 @@ func EverOverlapsTnpointSTBOX(temp *Temporal, bbox *STBox) (_r0 int, _err error)
 
 // EverOverlapsTnpointTnpoint wraps MEOS C function ever_overlaps_tnpoint_tnpoint.
 func EverOverlapsTnpointTnpoint(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ever_overlaps_tnpoint_tnpoint(temp1._inner, temp2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1766,7 +1919,8 @@ func EverOverlapsTnpointTnpoint(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err
 
 // TeqTnpointNpoint wraps MEOS C function teq_tnpoint_npoint.
 func TeqTnpointNpoint(temp *Temporal, np *Npoint) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.teq_tnpoint_npoint(temp._inner, np._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1776,7 +1930,8 @@ func TeqTnpointNpoint(temp *Temporal, np *Npoint) (_r0 *Temporal, _err error) {
 
 // TneTnpointNpoint wraps MEOS C function tne_tnpoint_npoint.
 func TneTnpointNpoint(temp *Temporal, np *Npoint) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tne_tnpoint_npoint(temp._inner, np._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1786,7 +1941,8 @@ func TneTnpointNpoint(temp *Temporal, np *Npoint) (_r0 *Temporal, _err error) {
 
 // ContainedRidBigintTnpoint wraps MEOS C function contained_rid_bigint_tnpoint.
 func ContainedRidBigintTnpoint(rid int64, temp *Temporal) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.contained_rid_bigint_tnpoint(C.int64_t(rid), temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1796,7 +1952,8 @@ func ContainedRidBigintTnpoint(rid int64, temp *Temporal) (_r0 bool, _err error)
 
 // ContainedRidBigintsetTnpoint wraps MEOS C function contained_rid_bigintset_tnpoint.
 func ContainedRidBigintsetTnpoint(s *Set, temp *Temporal) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.contained_rid_bigintset_tnpoint(s._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1806,7 +1963,8 @@ func ContainedRidBigintsetTnpoint(s *Set, temp *Temporal) (_r0 bool, _err error)
 
 // ContainedRidNpointTnpoint wraps MEOS C function contained_rid_npoint_tnpoint.
 func ContainedRidNpointTnpoint(np *Npoint, temp *Temporal) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.contained_rid_npoint_tnpoint(np._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1816,7 +1974,8 @@ func ContainedRidNpointTnpoint(np *Npoint, temp *Temporal) (_r0 bool, _err error
 
 // ContainedRidTnpointBigintset wraps MEOS C function contained_rid_tnpoint_bigintset.
 func ContainedRidTnpointBigintset(temp *Temporal, s *Set) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.contained_rid_tnpoint_bigintset(temp._inner, s._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1826,7 +1985,8 @@ func ContainedRidTnpointBigintset(temp *Temporal, s *Set) (_r0 bool, _err error)
 
 // ContainedRidTnpointTnpoint wraps MEOS C function contained_rid_tnpoint_tnpoint.
 func ContainedRidTnpointTnpoint(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.contained_rid_tnpoint_tnpoint(temp1._inner, temp2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1836,7 +1996,8 @@ func ContainedRidTnpointTnpoint(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _er
 
 // ContainsRidBigintsetTnpoint wraps MEOS C function contains_rid_bigintset_tnpoint.
 func ContainsRidBigintsetTnpoint(s *Set, temp *Temporal) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.contains_rid_bigintset_tnpoint(s._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1846,7 +2007,8 @@ func ContainsRidBigintsetTnpoint(s *Set, temp *Temporal) (_r0 bool, _err error) 
 
 // ContainsRidTnpointBigint wraps MEOS C function contains_rid_tnpoint_bigint.
 func ContainsRidTnpointBigint(temp *Temporal, rid int64) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.contains_rid_tnpoint_bigint(temp._inner, C.int64_t(rid))
 	if _err = meosError(); _err != nil {
 		return
@@ -1856,7 +2018,8 @@ func ContainsRidTnpointBigint(temp *Temporal, rid int64) (_r0 bool, _err error) 
 
 // ContainsRidTnpointBigintset wraps MEOS C function contains_rid_tnpoint_bigintset.
 func ContainsRidTnpointBigintset(temp *Temporal, s *Set) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.contains_rid_tnpoint_bigintset(temp._inner, s._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1866,7 +2029,8 @@ func ContainsRidTnpointBigintset(temp *Temporal, s *Set) (_r0 bool, _err error) 
 
 // ContainsRidTnpointNpoint wraps MEOS C function contains_rid_tnpoint_npoint.
 func ContainsRidTnpointNpoint(temp *Temporal, np *Npoint) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.contains_rid_tnpoint_npoint(temp._inner, np._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1876,7 +2040,8 @@ func ContainsRidTnpointNpoint(temp *Temporal, np *Npoint) (_r0 bool, _err error)
 
 // ContainsRidTnpointTnpoint wraps MEOS C function contains_rid_tnpoint_tnpoint.
 func ContainsRidTnpointTnpoint(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.contains_rid_tnpoint_tnpoint(temp1._inner, temp2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1886,7 +2051,8 @@ func ContainsRidTnpointTnpoint(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err
 
 // OverlapsRidBigintsetTnpoint wraps MEOS C function overlaps_rid_bigintset_tnpoint.
 func OverlapsRidBigintsetTnpoint(s *Set, temp *Temporal) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.overlaps_rid_bigintset_tnpoint(s._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1896,7 +2062,8 @@ func OverlapsRidBigintsetTnpoint(s *Set, temp *Temporal) (_r0 bool, _err error) 
 
 // OverlapsRidTnpointBigintset wraps MEOS C function overlaps_rid_tnpoint_bigintset.
 func OverlapsRidTnpointBigintset(temp *Temporal, s *Set) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.overlaps_rid_tnpoint_bigintset(temp._inner, s._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1906,7 +2073,8 @@ func OverlapsRidTnpointBigintset(temp *Temporal, s *Set) (_r0 bool, _err error) 
 
 // OverlapsRidTnpointTnpoint wraps MEOS C function overlaps_rid_tnpoint_tnpoint.
 func OverlapsRidTnpointTnpoint(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.overlaps_rid_tnpoint_tnpoint(temp1._inner, temp2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1916,7 +2084,8 @@ func OverlapsRidTnpointTnpoint(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err
 
 // SameRidBigintTnpoint wraps MEOS C function same_rid_bigint_tnpoint.
 func SameRidBigintTnpoint(rid int64, temp *Temporal) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.same_rid_bigint_tnpoint(C.int64_t(rid), temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1926,7 +2095,8 @@ func SameRidBigintTnpoint(rid int64, temp *Temporal) (_r0 bool, _err error) {
 
 // SameRidBigintsetTnpoint wraps MEOS C function same_rid_bigintset_tnpoint.
 func SameRidBigintsetTnpoint(s *Set, temp *Temporal) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.same_rid_bigintset_tnpoint(s._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1936,7 +2106,8 @@ func SameRidBigintsetTnpoint(s *Set, temp *Temporal) (_r0 bool, _err error) {
 
 // SameRidNpointTnpoint wraps MEOS C function same_rid_npoint_tnpoint.
 func SameRidNpointTnpoint(np *Npoint, temp *Temporal) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.same_rid_npoint_tnpoint(np._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1946,7 +2117,8 @@ func SameRidNpointTnpoint(np *Npoint, temp *Temporal) (_r0 bool, _err error) {
 
 // SameRidTnpointBigint wraps MEOS C function same_rid_tnpoint_bigint.
 func SameRidTnpointBigint(temp *Temporal, rid int64) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.same_rid_tnpoint_bigint(temp._inner, C.int64_t(rid))
 	if _err = meosError(); _err != nil {
 		return
@@ -1956,7 +2128,8 @@ func SameRidTnpointBigint(temp *Temporal, rid int64) (_r0 bool, _err error) {
 
 // SameRidTnpointBigintset wraps MEOS C function same_rid_tnpoint_bigintset.
 func SameRidTnpointBigintset(temp *Temporal, s *Set) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.same_rid_tnpoint_bigintset(temp._inner, s._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1966,7 +2139,8 @@ func SameRidTnpointBigintset(temp *Temporal, s *Set) (_r0 bool, _err error) {
 
 // SameRidTnpointNpoint wraps MEOS C function same_rid_tnpoint_npoint.
 func SameRidTnpointNpoint(temp *Temporal, np *Npoint) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.same_rid_tnpoint_npoint(temp._inner, np._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1976,7 +2150,8 @@ func SameRidTnpointNpoint(temp *Temporal, np *Npoint) (_r0 bool, _err error) {
 
 // SameRidTnpointTnpoint wraps MEOS C function same_rid_tnpoint_tnpoint.
 func SameRidTnpointTnpoint(temp1 *Temporal, temp2 *Temporal) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.same_rid_tnpoint_tnpoint(temp1._inner, temp2._inner)
 	if _err = meosError(); _err != nil {
 		return

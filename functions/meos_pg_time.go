@@ -139,7 +139,8 @@ var _ = unsafe.Pointer(nil)
 
 // DateTimetzToTimestamptz wraps MEOS C function date_timetz_to_timestamptz.
 func DateTimetzToTimestamptz(date int32, timetz unsafe.Pointer) (_r0 int64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.date_timetz_to_timestamptz(C.DateADT(date), (*C.TimeTzADT)(unsafe.Pointer(timetz)))
 	if _err = meosError(); _err != nil {
 		return
@@ -149,7 +150,8 @@ func DateTimetzToTimestamptz(date int32, timetz unsafe.Pointer) (_r0 int64, _err
 
 // IntervalToTime wraps MEOS C function interval_to_time.
 func IntervalToTime(interv *Interval) (_r0 int64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.interval_to_time(interv._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -159,7 +161,8 @@ func IntervalToTime(interv *Interval) (_r0 int64, _err error) {
 
 // MinusTimeInterval wraps MEOS C function minus_time_interval.
 func MinusTimeInterval(time int64, interv *Interval) (_r0 int64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.minus_time_interval(C.TimeADT(time), interv._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -169,7 +172,8 @@ func MinusTimeInterval(time int64, interv *Interval) (_r0 int64, _err error) {
 
 // MinusTimeTime wraps MEOS C function minus_time_time.
 func MinusTimeTime(time1 int64, time2 int64) (_r0 *Interval, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.minus_time_time(C.TimeADT(time1), C.TimeADT(time2))
 	if _err = meosError(); _err != nil {
 		return
@@ -179,7 +183,8 @@ func MinusTimeTime(time1 int64, time2 int64) (_r0 *Interval, _err error) {
 
 // MinusTimetzInterval wraps MEOS C function minus_timetz_interval.
 func MinusTimetzInterval(timetz unsafe.Pointer, interv *Interval) (_r0 unsafe.Pointer, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.minus_timetz_interval((*C.TimeTzADT)(unsafe.Pointer(timetz)), interv._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -189,7 +194,8 @@ func MinusTimetzInterval(timetz unsafe.Pointer, interv *Interval) (_r0 unsafe.Po
 
 // PlusTimeInterval wraps MEOS C function plus_time_interval.
 func PlusTimeInterval(time int64, interv *Interval) (_r0 int64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.plus_time_interval(C.TimeADT(time), interv._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -199,7 +205,8 @@ func PlusTimeInterval(time int64, interv *Interval) (_r0 int64, _err error) {
 
 // PlusTimetzInterval wraps MEOS C function plus_timetz_interval.
 func PlusTimetzInterval(timetz unsafe.Pointer, interv *Interval) (_r0 unsafe.Pointer, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.plus_timetz_interval((*C.TimeTzADT)(unsafe.Pointer(timetz)), interv._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -209,7 +216,8 @@ func PlusTimetzInterval(timetz unsafe.Pointer, interv *Interval) (_r0 unsafe.Poi
 
 // TimeCmp wraps MEOS C function time_cmp.
 func TimeCmp(time1 int64, time2 int64) (_r0 int32, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.time_cmp(C.TimeADT(time1), C.TimeADT(time2))
 	if _err = meosError(); _err != nil {
 		return
@@ -219,7 +227,8 @@ func TimeCmp(time1 int64, time2 int64) (_r0 int32, _err error) {
 
 // TimeEq wraps MEOS C function time_eq.
 func TimeEq(time1 int64, time2 int64) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.time_eq(C.TimeADT(time1), C.TimeADT(time2))
 	if _err = meosError(); _err != nil {
 		return
@@ -231,7 +240,8 @@ func TimeEq(time1 int64, time2 int64) (_r0 bool, _err error) {
 func TimeExtract(time int64, units string) (_r0 unsafe.Pointer, _err error) {
 	_c_units := cText(units)
 	defer C.free(unsafe.Pointer(_c_units))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.time_extract(C.TimeADT(time), _c_units)
 	if _err = meosError(); _err != nil {
 		return
@@ -241,7 +251,8 @@ func TimeExtract(time int64, units string) (_r0 unsafe.Pointer, _err error) {
 
 // TimeFromParts wraps MEOS C function time_from_parts.
 func TimeFromParts(us int64) (_r0 int64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.time_from_parts(C.int64_t(us))
 	if _err = meosError(); _err != nil {
 		return
@@ -251,7 +262,8 @@ func TimeFromParts(us int64) (_r0 int64, _err error) {
 
 // TimeGe wraps MEOS C function time_ge.
 func TimeGe(time1 int64, time2 int64) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.time_ge(C.TimeADT(time1), C.TimeADT(time2))
 	if _err = meosError(); _err != nil {
 		return
@@ -261,7 +273,8 @@ func TimeGe(time1 int64, time2 int64) (_r0 bool, _err error) {
 
 // TimeGt wraps MEOS C function time_gt.
 func TimeGt(time1 int64, time2 int64) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.time_gt(C.TimeADT(time1), C.TimeADT(time2))
 	if _err = meosError(); _err != nil {
 		return
@@ -271,7 +284,8 @@ func TimeGt(time1 int64, time2 int64) (_r0 bool, _err error) {
 
 // TimeHash wraps MEOS C function time_hash.
 func TimeHash(time int64) (_r0 uint32, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.time_hash(C.TimeADT(time))
 	if _err = meosError(); _err != nil {
 		return
@@ -281,7 +295,8 @@ func TimeHash(time int64) (_r0 uint32, _err error) {
 
 // TimeHashExtended wraps MEOS C function time_hash_extended.
 func TimeHashExtended(time int64, seed int32) (_r0 uint64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.time_hash_extended(C.TimeADT(time), C.int32_t(seed))
 	if _err = meosError(); _err != nil {
 		return
@@ -291,7 +306,8 @@ func TimeHashExtended(time int64, seed int32) (_r0 uint64, _err error) {
 
 // TimeLarger wraps MEOS C function time_larger.
 func TimeLarger(time1 int64, time2 int64) (_r0 int64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.time_larger(C.TimeADT(time1), C.TimeADT(time2))
 	if _err = meosError(); _err != nil {
 		return
@@ -301,7 +317,8 @@ func TimeLarger(time1 int64, time2 int64) (_r0 int64, _err error) {
 
 // TimeLe wraps MEOS C function time_le.
 func TimeLe(time1 int64, time2 int64) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.time_le(C.TimeADT(time1), C.TimeADT(time2))
 	if _err = meosError(); _err != nil {
 		return
@@ -311,7 +328,8 @@ func TimeLe(time1 int64, time2 int64) (_r0 bool, _err error) {
 
 // TimeLt wraps MEOS C function time_lt.
 func TimeLt(time1 int64, time2 int64) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.time_lt(C.TimeADT(time1), C.TimeADT(time2))
 	if _err = meosError(); _err != nil {
 		return
@@ -329,7 +347,8 @@ func TimeMake(tm_hour int, tm_min int, sec float64) (_r0 int64, _err error) {
 	if _n_tm_min, _err = Int32Of(tm_min, "TimeMake(tm_min)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.time_make(C.int(_n_tm_hour), C.int(_n_tm_min), C.double(sec))
 	if _err = meosError(); _err != nil {
 		return
@@ -339,7 +358,8 @@ func TimeMake(tm_hour int, tm_min int, sec float64) (_r0 int64, _err error) {
 
 // TimeNe wraps MEOS C function time_ne.
 func TimeNe(time1 int64, time2 int64) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.time_ne(C.TimeADT(time1), C.TimeADT(time2))
 	if _err = meosError(); _err != nil {
 		return
@@ -349,7 +369,8 @@ func TimeNe(time1 int64, time2 int64) (_r0 bool, _err error) {
 
 // TimeOverlaps wraps MEOS C function time_overlaps.
 func TimeOverlaps(ts1 int64, te1 int64, ts2 int64, te2 int64) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.time_overlaps(C.TimeADT(ts1), C.TimeADT(te1), C.TimeADT(ts2), C.TimeADT(te2))
 	if _err = meosError(); _err != nil {
 		return
@@ -361,7 +382,8 @@ func TimeOverlaps(ts1 int64, te1 int64, ts2 int64, te2 int64) (_r0 bool, _err er
 func TimePart(time int64, units string) (_r0 float64, _err error) {
 	_c_units := cText(units)
 	defer C.free(unsafe.Pointer(_c_units))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.time_part(C.TimeADT(time), _c_units)
 	if _err = meosError(); _err != nil {
 		return
@@ -371,7 +393,8 @@ func TimePart(time int64, units string) (_r0 float64, _err error) {
 
 // TimeScale wraps MEOS C function time_scale.
 func TimeScale(date int64, typmod int32) (_r0 int64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.time_scale(C.TimeADT(date), C.int32_t(typmod))
 	if _err = meosError(); _err != nil {
 		return
@@ -381,7 +404,8 @@ func TimeScale(date int64, typmod int32) (_r0 int64, _err error) {
 
 // TimeSmaller wraps MEOS C function time_smaller.
 func TimeSmaller(time1 int64, time2 int64) (_r0 int64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.time_smaller(C.TimeADT(time1), C.TimeADT(time2))
 	if _err = meosError(); _err != nil {
 		return
@@ -391,7 +415,8 @@ func TimeSmaller(time1 int64, time2 int64) (_r0 int64, _err error) {
 
 // TimeToInterval wraps MEOS C function time_to_interval.
 func TimeToInterval(time int64) (_r0 *Interval, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.time_to_interval(C.TimeADT(time))
 	if _err = meosError(); _err != nil {
 		return
@@ -402,7 +427,8 @@ func TimeToInterval(time int64) (_r0 *Interval, _err error) {
 // TimeToParts wraps MEOS C function time_to_parts.
 func TimeToParts(time int64) (_r0 bool, _r1 int64, _err error) {
 	var _out_us C.int64_t
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.time_to_parts(C.TimeADT(time), &_out_us)
 	if _err = meosError(); _err != nil {
 		return
@@ -412,7 +438,8 @@ func TimeToParts(time int64) (_r0 bool, _r1 int64, _err error) {
 
 // TimeToTimetz wraps MEOS C function time_to_timetz.
 func TimeToTimetz(time int64) (_r0 unsafe.Pointer, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.time_to_timetz(C.TimeADT(time))
 	if _err = meosError(); _err != nil {
 		return
@@ -422,7 +449,8 @@ func TimeToTimetz(time int64) (_r0 unsafe.Pointer, _err error) {
 
 // TimestampToTime wraps MEOS C function timestamp_to_time.
 func TimestampToTime(ts int64) (_r0 int64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.timestamp_to_time(C.Timestamp(ts))
 	if _err = meosError(); _err != nil {
 		return
@@ -432,7 +460,8 @@ func TimestampToTime(ts int64) (_r0 int64, _err error) {
 
 // TimestamptzToTime wraps MEOS C function timestamptz_to_time.
 func TimestamptzToTime(tztz int64) (_r0 int64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.timestamptz_to_time(C.TimestampTz(tztz))
 	if _err = meosError(); _err != nil {
 		return
@@ -442,7 +471,8 @@ func TimestamptzToTime(tztz int64) (_r0 int64, _err error) {
 
 // TimestamptzToTimetz wraps MEOS C function timestamptz_to_timetz.
 func TimestamptzToTimetz(tztz int64) (_r0 unsafe.Pointer, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.timestamptz_to_timetz(C.TimestampTz(tztz))
 	if _err = meosError(); _err != nil {
 		return
@@ -452,7 +482,8 @@ func TimestamptzToTimetz(tztz int64) (_r0 unsafe.Pointer, _err error) {
 
 // TimetzAtLocal wraps MEOS C function timetz_at_local.
 func TimetzAtLocal(timetz unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.timetz_at_local((*C.TimeTzADT)(unsafe.Pointer(timetz)))
 	if _err = meosError(); _err != nil {
 		return
@@ -462,7 +493,8 @@ func TimetzAtLocal(timetz unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 
 // TimetzCmp wraps MEOS C function timetz_cmp.
 func TimetzCmp(timetz1 unsafe.Pointer, timetz2 unsafe.Pointer) (_r0 int32, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.timetz_cmp((*C.TimeTzADT)(unsafe.Pointer(timetz1)), (*C.TimeTzADT)(unsafe.Pointer(timetz2)))
 	if _err = meosError(); _err != nil {
 		return
@@ -472,7 +504,8 @@ func TimetzCmp(timetz1 unsafe.Pointer, timetz2 unsafe.Pointer) (_r0 int32, _err 
 
 // TimetzEq wraps MEOS C function timetz_eq.
 func TimetzEq(timetz1 unsafe.Pointer, timetz2 unsafe.Pointer) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.timetz_eq((*C.TimeTzADT)(unsafe.Pointer(timetz1)), (*C.TimeTzADT)(unsafe.Pointer(timetz2)))
 	if _err = meosError(); _err != nil {
 		return
@@ -484,7 +517,8 @@ func TimetzEq(timetz1 unsafe.Pointer, timetz2 unsafe.Pointer) (_r0 bool, _err er
 func TimetzExtract(timetz unsafe.Pointer, units string) (_r0 unsafe.Pointer, _err error) {
 	_c_units := cText(units)
 	defer C.free(unsafe.Pointer(_c_units))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.timetz_extract((*C.TimeTzADT)(unsafe.Pointer(timetz)), _c_units)
 	if _err = meosError(); _err != nil {
 		return
@@ -494,7 +528,8 @@ func TimetzExtract(timetz unsafe.Pointer, units string) (_r0 unsafe.Pointer, _er
 
 // TimetzGe wraps MEOS C function timetz_ge.
 func TimetzGe(timetz1 unsafe.Pointer, timetz2 unsafe.Pointer) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.timetz_ge((*C.TimeTzADT)(unsafe.Pointer(timetz1)), (*C.TimeTzADT)(unsafe.Pointer(timetz2)))
 	if _err = meosError(); _err != nil {
 		return
@@ -504,7 +539,8 @@ func TimetzGe(timetz1 unsafe.Pointer, timetz2 unsafe.Pointer) (_r0 bool, _err er
 
 // TimetzGt wraps MEOS C function timetz_gt.
 func TimetzGt(timetz1 unsafe.Pointer, timetz2 unsafe.Pointer) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.timetz_gt((*C.TimeTzADT)(unsafe.Pointer(timetz1)), (*C.TimeTzADT)(unsafe.Pointer(timetz2)))
 	if _err = meosError(); _err != nil {
 		return
@@ -514,7 +550,8 @@ func TimetzGt(timetz1 unsafe.Pointer, timetz2 unsafe.Pointer) (_r0 bool, _err er
 
 // TimetzHash wraps MEOS C function timetz_hash.
 func TimetzHash(timetz unsafe.Pointer) (_r0 uint32, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.timetz_hash((*C.TimeTzADT)(unsafe.Pointer(timetz)))
 	if _err = meosError(); _err != nil {
 		return
@@ -524,7 +561,8 @@ func TimetzHash(timetz unsafe.Pointer) (_r0 uint32, _err error) {
 
 // TimetzHashExtended wraps MEOS C function timetz_hash_extended.
 func TimetzHashExtended(timetz unsafe.Pointer, seed int64) (_r0 uint64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.timetz_hash_extended((*C.TimeTzADT)(unsafe.Pointer(timetz)), C.int64_t(seed))
 	if _err = meosError(); _err != nil {
 		return
@@ -536,7 +574,8 @@ func TimetzHashExtended(timetz unsafe.Pointer, seed int64) (_r0 uint64, _err err
 func TimetzIn(str string, typmod int32) (_r0 unsafe.Pointer, _err error) {
 	_c_str := C.CString(str)
 	defer C.free(unsafe.Pointer(_c_str))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.timetz_in(_c_str, C.int32_t(typmod))
 	if _err = meosError(); _err != nil {
 		return
@@ -546,7 +585,8 @@ func TimetzIn(str string, typmod int32) (_r0 unsafe.Pointer, _err error) {
 
 // TimetzIzone wraps MEOS C function timetz_izone.
 func TimetzIzone(timetz unsafe.Pointer, zone *Interval) (_r0 unsafe.Pointer, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.timetz_izone((*C.TimeTzADT)(unsafe.Pointer(timetz)), zone._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -556,7 +596,8 @@ func TimetzIzone(timetz unsafe.Pointer, zone *Interval) (_r0 unsafe.Pointer, _er
 
 // TimetzLarger wraps MEOS C function timetz_larger.
 func TimetzLarger(timetz1 unsafe.Pointer, timetz2 unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.timetz_larger((*C.TimeTzADT)(unsafe.Pointer(timetz1)), (*C.TimeTzADT)(unsafe.Pointer(timetz2)))
 	if _err = meosError(); _err != nil {
 		return
@@ -566,7 +607,8 @@ func TimetzLarger(timetz1 unsafe.Pointer, timetz2 unsafe.Pointer) (_r0 unsafe.Po
 
 // TimetzLe wraps MEOS C function timetz_le.
 func TimetzLe(timetz1 unsafe.Pointer, timetz2 unsafe.Pointer) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.timetz_le((*C.TimeTzADT)(unsafe.Pointer(timetz1)), (*C.TimeTzADT)(unsafe.Pointer(timetz2)))
 	if _err = meosError(); _err != nil {
 		return
@@ -576,7 +618,8 @@ func TimetzLe(timetz1 unsafe.Pointer, timetz2 unsafe.Pointer) (_r0 bool, _err er
 
 // TimetzLt wraps MEOS C function timetz_lt.
 func TimetzLt(timetz1 unsafe.Pointer, timetz2 unsafe.Pointer) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.timetz_lt((*C.TimeTzADT)(unsafe.Pointer(timetz1)), (*C.TimeTzADT)(unsafe.Pointer(timetz2)))
 	if _err = meosError(); _err != nil {
 		return
@@ -586,7 +629,8 @@ func TimetzLt(timetz1 unsafe.Pointer, timetz2 unsafe.Pointer) (_r0 bool, _err er
 
 // TimetzNe wraps MEOS C function timetz_ne.
 func TimetzNe(timetz1 unsafe.Pointer, timetz2 unsafe.Pointer) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.timetz_ne((*C.TimeTzADT)(unsafe.Pointer(timetz1)), (*C.TimeTzADT)(unsafe.Pointer(timetz2)))
 	if _err = meosError(); _err != nil {
 		return
@@ -596,7 +640,8 @@ func TimetzNe(timetz1 unsafe.Pointer, timetz2 unsafe.Pointer) (_r0 bool, _err er
 
 // TimetzCopy wraps MEOS C function timetz_copy.
 func TimetzCopy(timetz unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.timetz_copy((*C.TimeTzADT)(unsafe.Pointer(timetz)))
 	if _err = meosError(); _err != nil {
 		return
@@ -606,7 +651,8 @@ func TimetzCopy(timetz unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 
 // TimetzFromParts wraps MEOS C function timetz_from_parts.
 func TimetzFromParts(us int64, offset int32) (_r0 unsafe.Pointer, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.timetz_from_parts(C.int64_t(us), C.int32_t(offset))
 	if _err = meosError(); _err != nil {
 		return
@@ -617,7 +663,8 @@ func TimetzFromParts(us int64, offset int32) (_r0 unsafe.Pointer, _err error) {
 // TimetzOut wraps MEOS C function timetz_out.
 func TimetzOut(timetz unsafe.Pointer) (_r0 string, _err error) {
 	var _size C.size_t
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.timetz_out((*C.TimeTzADT)(unsafe.Pointer(timetz)), &_size)
 	if _err = meosError(); _err != nil {
 		return
@@ -628,7 +675,8 @@ func TimetzOut(timetz unsafe.Pointer) (_r0 string, _err error) {
 
 // TimetzOverlaps wraps MEOS C function timetz_overlaps.
 func TimetzOverlaps(ts1 unsafe.Pointer, te1 unsafe.Pointer, ts2 unsafe.Pointer, te2 unsafe.Pointer) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.timetz_overlaps((*C.TimeTzADT)(unsafe.Pointer(ts1)), (*C.TimeTzADT)(unsafe.Pointer(te1)), (*C.TimeTzADT)(unsafe.Pointer(ts2)), (*C.TimeTzADT)(unsafe.Pointer(te2)))
 	if _err = meosError(); _err != nil {
 		return
@@ -640,7 +688,8 @@ func TimetzOverlaps(ts1 unsafe.Pointer, te1 unsafe.Pointer, ts2 unsafe.Pointer, 
 func TimetzPart(timetz unsafe.Pointer, units string) (_r0 float64, _err error) {
 	_c_units := cText(units)
 	defer C.free(unsafe.Pointer(_c_units))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.timetz_part((*C.TimeTzADT)(unsafe.Pointer(timetz)), _c_units)
 	if _err = meosError(); _err != nil {
 		return
@@ -650,7 +699,8 @@ func TimetzPart(timetz unsafe.Pointer, units string) (_r0 float64, _err error) {
 
 // TimetzScale wraps MEOS C function timetz_scale.
 func TimetzScale(timetz unsafe.Pointer, typmod int32) (_r0 unsafe.Pointer, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.timetz_scale((*C.TimeTzADT)(unsafe.Pointer(timetz)), C.int32_t(typmod))
 	if _err = meosError(); _err != nil {
 		return
@@ -660,7 +710,8 @@ func TimetzScale(timetz unsafe.Pointer, typmod int32) (_r0 unsafe.Pointer, _err 
 
 // TimetzSmaller wraps MEOS C function timetz_smaller.
 func TimetzSmaller(timetz1 unsafe.Pointer, timetz2 unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.timetz_smaller((*C.TimeTzADT)(unsafe.Pointer(timetz1)), (*C.TimeTzADT)(unsafe.Pointer(timetz2)))
 	if _err = meosError(); _err != nil {
 		return
@@ -672,7 +723,8 @@ func TimetzSmaller(timetz1 unsafe.Pointer, timetz2 unsafe.Pointer) (_r0 unsafe.P
 func TimetzToParts(timetz unsafe.Pointer) (_r0 bool, _r1 int64, _r2 int32, _err error) {
 	var _out_us C.int64_t
 	var _out_offset C.int32_t
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.timetz_to_parts((*C.TimeTzADT)(unsafe.Pointer(timetz)), &_out_us, &_out_offset)
 	if _err = meosError(); _err != nil {
 		return
@@ -682,7 +734,8 @@ func TimetzToParts(timetz unsafe.Pointer) (_r0 bool, _r1 int64, _r2 int32, _err 
 
 // TimetzToTime wraps MEOS C function timetz_to_time.
 func TimetzToTime(timetz unsafe.Pointer) (_r0 int64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.timetz_to_time((*C.TimeTzADT)(unsafe.Pointer(timetz)))
 	if _err = meosError(); _err != nil {
 		return
@@ -694,7 +747,8 @@ func TimetzToTime(timetz unsafe.Pointer) (_r0 int64, _err error) {
 func TimetzZone(timetz unsafe.Pointer, zone string) (_r0 unsafe.Pointer, _err error) {
 	_c_zone := cText(zone)
 	defer C.free(unsafe.Pointer(_c_zone))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.timetz_zone((*C.TimeTzADT)(unsafe.Pointer(timetz)), _c_zone)
 	if _err = meosError(); _err != nil {
 		return

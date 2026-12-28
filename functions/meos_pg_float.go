@@ -139,7 +139,8 @@ var _ = unsafe.Pointer(nil)
 
 // AddFloat4Float4 wraps MEOS C function add_float4_float4.
 func AddFloat4Float4(num1 float32, num2 float32) (_r0 float32, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.add_float4_float4(C.float(num1), C.float(num2))
 	if _err = meosError(); _err != nil {
 		return
@@ -149,7 +150,8 @@ func AddFloat4Float4(num1 float32, num2 float32) (_r0 float32, _err error) {
 
 // AddFloat4Float8 wraps MEOS C function add_float4_float8.
 func AddFloat4Float8(num1 float32, num2 float64) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.add_float4_float8(C.float(num1), C.double(num2))
 	if _err = meosError(); _err != nil {
 		return
@@ -159,7 +161,8 @@ func AddFloat4Float8(num1 float32, num2 float64) (_r0 float64, _err error) {
 
 // AddFloat8Float4 wraps MEOS C function add_float8_float4.
 func AddFloat8Float4(num1 float64, num2 float32) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.add_float8_float4(C.double(num1), C.float(num2))
 	if _err = meosError(); _err != nil {
 		return
@@ -169,7 +172,8 @@ func AddFloat8Float4(num1 float64, num2 float32) (_r0 float64, _err error) {
 
 // AddFloat8Float8 wraps MEOS C function add_float8_float8.
 func AddFloat8Float8(num1 float64, num2 float64) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.add_float8_float8(C.double(num1), C.double(num2))
 	if _err = meosError(); _err != nil {
 		return
@@ -179,7 +183,8 @@ func AddFloat8Float8(num1 float64, num2 float64) (_r0 float64, _err error) {
 
 // DivFloat4Float4 wraps MEOS C function div_float4_float4.
 func DivFloat4Float4(num1 float32, num2 float32) (_r0 float32, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.div_float4_float4(C.float(num1), C.float(num2))
 	if _err = meosError(); _err != nil {
 		return
@@ -189,7 +194,8 @@ func DivFloat4Float4(num1 float32, num2 float32) (_r0 float32, _err error) {
 
 // DivFloat4Float8 wraps MEOS C function div_float4_float8.
 func DivFloat4Float8(num1 float32, num2 float64) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.div_float4_float8(C.float(num1), C.double(num2))
 	if _err = meosError(); _err != nil {
 		return
@@ -199,7 +205,8 @@ func DivFloat4Float8(num1 float32, num2 float64) (_r0 float64, _err error) {
 
 // DivFloat8Float4 wraps MEOS C function div_float8_float4.
 func DivFloat8Float4(num1 float64, num2 float32) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.div_float8_float4(C.double(num1), C.float(num2))
 	if _err = meosError(); _err != nil {
 		return
@@ -209,7 +216,8 @@ func DivFloat8Float4(num1 float64, num2 float32) (_r0 float64, _err error) {
 
 // DivFloat8Float8 wraps MEOS C function div_float8_float8.
 func DivFloat8Float8(num1 float64, num2 float64) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.div_float8_float8(C.double(num1), C.double(num2))
 	if _err = meosError(); _err != nil {
 		return
@@ -219,7 +227,8 @@ func DivFloat8Float8(num1 float64, num2 float64) (_r0 float64, _err error) {
 
 // EqFloat4Float4 wraps MEOS C function eq_float4_float4.
 func EqFloat4Float4(num1 float32, num2 float32) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.eq_float4_float4(C.float(num1), C.float(num2))
 	if _err = meosError(); _err != nil {
 		return
@@ -229,7 +238,8 @@ func EqFloat4Float4(num1 float32, num2 float32) (_r0 bool, _err error) {
 
 // EqFloat4Float8 wraps MEOS C function eq_float4_float8.
 func EqFloat4Float8(num1 float32, num2 float64) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.eq_float4_float8(C.float(num1), C.double(num2))
 	if _err = meosError(); _err != nil {
 		return
@@ -239,7 +249,8 @@ func EqFloat4Float8(num1 float32, num2 float64) (_r0 bool, _err error) {
 
 // EqFloat8Float4 wraps MEOS C function eq_float8_float4.
 func EqFloat8Float4(num1 float64, num2 float32) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.eq_float8_float4(C.double(num1), C.float(num2))
 	if _err = meosError(); _err != nil {
 		return
@@ -249,7 +260,8 @@ func EqFloat8Float4(num1 float64, num2 float32) (_r0 bool, _err error) {
 
 // EqFloat8Float8 wraps MEOS C function eq_float8_float8.
 func EqFloat8Float8(num1 float64, num2 float64) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.eq_float8_float8(C.double(num1), C.double(num2))
 	if _err = meosError(); _err != nil {
 		return
@@ -259,7 +271,8 @@ func EqFloat8Float8(num1 float64, num2 float64) (_r0 bool, _err error) {
 
 // Float4Abs wraps MEOS C function float4_abs.
 func Float4Abs(num float32) (_r0 float32, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float4_abs(C.float(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -269,7 +282,8 @@ func Float4Abs(num float32) (_r0 float32, _err error) {
 
 // Float4Cmp wraps MEOS C function float4_cmp.
 func Float4Cmp(num1 float32, num2 float32) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float4_cmp(C.float(num1), C.float(num2))
 	if _err = meosError(); _err != nil {
 		return
@@ -279,7 +293,8 @@ func Float4Cmp(num1 float32, num2 float32) (_r0 int, _err error) {
 
 // Float4Hash wraps MEOS C function float4_hash.
 func Float4Hash(num float32) (_r0 uint32, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float4_hash(C.float(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -289,7 +304,8 @@ func Float4Hash(num float32) (_r0 uint32, _err error) {
 
 // Float4HashExtended wraps MEOS C function float4_hash_extended.
 func Float4HashExtended(num float32, seed uint64) (_r0 uint64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float4_hash_extended(C.float(num), C.uint64_t(seed))
 	if _err = meosError(); _err != nil {
 		return
@@ -301,7 +317,8 @@ func Float4HashExtended(num float32, seed uint64) (_r0 uint64, _err error) {
 func Float4In(num string) (_r0 float32, _err error) {
 	_c_num := C.CString(num)
 	defer C.free(unsafe.Pointer(_c_num))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float4_in(_c_num)
 	if _err = meosError(); _err != nil {
 		return
@@ -311,7 +328,8 @@ func Float4In(num string) (_r0 float32, _err error) {
 
 // Float4Larger wraps MEOS C function float4_larger.
 func Float4Larger(num1 float32, num2 float32) (_r0 float32, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float4_larger(C.float(num1), C.float(num2))
 	if _err = meosError(); _err != nil {
 		return
@@ -321,7 +339,8 @@ func Float4Larger(num1 float32, num2 float32) (_r0 float32, _err error) {
 
 // Float4Out wraps MEOS C function float4_out.
 func Float4Out(num float32) (_r0 string, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float4_out(C.float(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -332,7 +351,8 @@ func Float4Out(num float32) (_r0 string, _err error) {
 
 // Float4Smaller wraps MEOS C function float4_smaller.
 func Float4Smaller(num1 float32, num2 float32) (_r0 float32, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float4_smaller(C.float(num1), C.float(num2))
 	if _err = meosError(); _err != nil {
 		return
@@ -342,7 +362,8 @@ func Float4Smaller(num1 float32, num2 float32) (_r0 float32, _err error) {
 
 // Float4ToFloat8 wraps MEOS C function float4_to_float8.
 func Float4ToFloat8(num float32) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float4_to_float8(C.float(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -352,7 +373,8 @@ func Float4ToFloat8(num float32) (_r0 float64, _err error) {
 
 // Float4ToInt16 wraps MEOS C function float4_to_int16.
 func Float4ToInt16(num float32) (_r0 int16, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float4_to_int16(C.float(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -362,7 +384,8 @@ func Float4ToInt16(num float32) (_r0 int16, _err error) {
 
 // Float4ToInt32 wraps MEOS C function float4_to_int32.
 func Float4ToInt32(num float32) (_r0 int32, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float4_to_int32(C.float(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -372,7 +395,8 @@ func Float4ToInt32(num float32) (_r0 int32, _err error) {
 
 // Float4Um wraps MEOS C function float4_um.
 func Float4Um(num float32) (_r0 float32, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float4_um(C.float(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -382,7 +406,8 @@ func Float4Um(num float32) (_r0 float32, _err error) {
 
 // Float4Up wraps MEOS C function float4_up.
 func Float4Up(num float32) (_r0 float32, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float4_up(C.float(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -392,7 +417,8 @@ func Float4Up(num float32) (_r0 float32, _err error) {
 
 // Float8Abs wraps MEOS C function float8_abs.
 func Float8Abs(num float64) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float8_abs(C.double(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -402,7 +428,8 @@ func Float8Abs(num float64) (_r0 float64, _err error) {
 
 // Float8Acos wraps MEOS C function float8_acos.
 func Float8Acos(num float64) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float8_acos(C.double(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -412,7 +439,8 @@ func Float8Acos(num float64) (_r0 float64, _err error) {
 
 // Float8Acosd wraps MEOS C function float8_acosd.
 func Float8Acosd(num float64) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float8_acosd(C.double(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -422,7 +450,8 @@ func Float8Acosd(num float64) (_r0 float64, _err error) {
 
 // Float8Acosh wraps MEOS C function float8_acosh.
 func Float8Acosh(num float64) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float8_acosh(C.double(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -432,7 +461,8 @@ func Float8Acosh(num float64) (_r0 float64, _err error) {
 
 // Float8Asin wraps MEOS C function float8_asin.
 func Float8Asin(num float64) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float8_asin(C.double(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -442,7 +472,8 @@ func Float8Asin(num float64) (_r0 float64, _err error) {
 
 // Float8Asind wraps MEOS C function float8_asind.
 func Float8Asind(num float64) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float8_asind(C.double(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -452,7 +483,8 @@ func Float8Asind(num float64) (_r0 float64, _err error) {
 
 // Float8Asinh wraps MEOS C function float8_asinh.
 func Float8Asinh(num float64) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float8_asinh(C.double(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -462,7 +494,8 @@ func Float8Asinh(num float64) (_r0 float64, _err error) {
 
 // Float8Atan wraps MEOS C function float8_atan.
 func Float8Atan(num float64) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float8_atan(C.double(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -472,7 +505,8 @@ func Float8Atan(num float64) (_r0 float64, _err error) {
 
 // Float8Atan2 wraps MEOS C function float8_atan2.
 func Float8Atan2(num1 float64, num2 float64) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float8_atan2(C.double(num1), C.double(num2))
 	if _err = meosError(); _err != nil {
 		return
@@ -482,7 +516,8 @@ func Float8Atan2(num1 float64, num2 float64) (_r0 float64, _err error) {
 
 // Float8Atan2d wraps MEOS C function float8_atan2d.
 func Float8Atan2d(num1 float64, num2 float64) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float8_atan2d(C.double(num1), C.double(num2))
 	if _err = meosError(); _err != nil {
 		return
@@ -492,7 +527,8 @@ func Float8Atan2d(num1 float64, num2 float64) (_r0 float64, _err error) {
 
 // Float8Atand wraps MEOS C function float8_atand.
 func Float8Atand(num float64) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float8_atand(C.double(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -502,7 +538,8 @@ func Float8Atand(num float64) (_r0 float64, _err error) {
 
 // Float8Atanh wraps MEOS C function float8_atanh.
 func Float8Atanh(num float64) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float8_atanh(C.double(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -512,7 +549,8 @@ func Float8Atanh(num float64) (_r0 float64, _err error) {
 
 // Float8Cbrt wraps MEOS C function float8_cbrt.
 func Float8Cbrt(num float64) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float8_cbrt(C.double(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -522,7 +560,8 @@ func Float8Cbrt(num float64) (_r0 float64, _err error) {
 
 // Float8Ceil wraps MEOS C function float8_ceil.
 func Float8Ceil(num float64) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float8_ceil(C.double(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -532,7 +571,8 @@ func Float8Ceil(num float64) (_r0 float64, _err error) {
 
 // Float8Cmp wraps MEOS C function float8_cmp.
 func Float8Cmp(num1 float64, num2 float64) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float8_cmp(C.double(num1), C.double(num2))
 	if _err = meosError(); _err != nil {
 		return
@@ -542,7 +582,8 @@ func Float8Cmp(num1 float64, num2 float64) (_r0 int, _err error) {
 
 // Float8Cos wraps MEOS C function float8_cos.
 func Float8Cos(num float64) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float8_cos(C.double(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -552,7 +593,8 @@ func Float8Cos(num float64) (_r0 float64, _err error) {
 
 // Float8Cosd wraps MEOS C function float8_cosd.
 func Float8Cosd(num float64) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float8_cosd(C.double(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -562,7 +604,8 @@ func Float8Cosd(num float64) (_r0 float64, _err error) {
 
 // Float8Cosh wraps MEOS C function float8_cosh.
 func Float8Cosh(num float64) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float8_cosh(C.double(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -572,7 +615,8 @@ func Float8Cosh(num float64) (_r0 float64, _err error) {
 
 // Float8Cot wraps MEOS C function float8_cot.
 func Float8Cot(num float64) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float8_cot(C.double(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -582,7 +626,8 @@ func Float8Cot(num float64) (_r0 float64, _err error) {
 
 // Float8Cotd wraps MEOS C function float8_cotd.
 func Float8Cotd(num float64) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float8_cotd(C.double(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -592,7 +637,8 @@ func Float8Cotd(num float64) (_r0 float64, _err error) {
 
 // Float8Degrees wraps MEOS C function float8_degrees.
 func Float8Degrees(num float64) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float8_degrees(C.double(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -602,7 +648,8 @@ func Float8Degrees(num float64) (_r0 float64, _err error) {
 
 // Float8Exp wraps MEOS C function float8_exp.
 func Float8Exp(num float64) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float8_exp(C.double(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -612,7 +659,8 @@ func Float8Exp(num float64) (_r0 float64, _err error) {
 
 // Float8Floor wraps MEOS C function float8_floor.
 func Float8Floor(num float64) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float8_floor(C.double(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -622,7 +670,8 @@ func Float8Floor(num float64) (_r0 float64, _err error) {
 
 // Float8Gamma wraps MEOS C function float8_gamma.
 func Float8Gamma(num float64) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float8_gamma(C.double(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -632,7 +681,8 @@ func Float8Gamma(num float64) (_r0 float64, _err error) {
 
 // Float8Hash wraps MEOS C function float8_hash.
 func Float8Hash(num float64) (_r0 uint32, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float8_hash(C.double(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -642,7 +692,8 @@ func Float8Hash(num float64) (_r0 uint32, _err error) {
 
 // Float8HashExtended wraps MEOS C function float8_hash_extended.
 func Float8HashExtended(num float64, seed uint64) (_r0 uint64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float8_hash_extended(C.double(num), C.uint64_t(seed))
 	if _err = meosError(); _err != nil {
 		return
@@ -654,7 +705,8 @@ func Float8HashExtended(num float64, seed uint64) (_r0 uint64, _err error) {
 func Float8In(str string) (_r0 float64, _err error) {
 	_c_str := C.CString(str)
 	defer C.free(unsafe.Pointer(_c_str))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float8_in(_c_str)
 	if _err = meosError(); _err != nil {
 		return
@@ -664,7 +716,8 @@ func Float8In(str string) (_r0 float64, _err error) {
 
 // Float8Larger wraps MEOS C function float8_larger.
 func Float8Larger(num1 float64, num2 float64) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float8_larger(C.double(num1), C.double(num2))
 	if _err = meosError(); _err != nil {
 		return
@@ -674,7 +727,8 @@ func Float8Larger(num1 float64, num2 float64) (_r0 float64, _err error) {
 
 // Float8Lgamma wraps MEOS C function float8_lgamma.
 func Float8Lgamma(num float64) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float8_lgamma(C.double(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -684,7 +738,8 @@ func Float8Lgamma(num float64) (_r0 float64, _err error) {
 
 // Float8Ln wraps MEOS C function float8_ln.
 func Float8Ln(num float64) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float8_ln(C.double(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -694,7 +749,8 @@ func Float8Ln(num float64) (_r0 float64, _err error) {
 
 // Float8Log10 wraps MEOS C function float8_log10.
 func Float8Log10(num float64) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float8_log10(C.double(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -704,7 +760,8 @@ func Float8Log10(num float64) (_r0 float64, _err error) {
 
 // Float8Pi wraps MEOS C function float8_pi.
 func Float8Pi() (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float8_pi()
 	if _err = meosError(); _err != nil {
 		return
@@ -714,7 +771,8 @@ func Float8Pi() (_r0 float64, _err error) {
 
 // Float8Pow wraps MEOS C function float8_pow.
 func Float8Pow(num1 float64, num2 float64) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float8_pow(C.double(num1), C.double(num2))
 	if _err = meosError(); _err != nil {
 		return
@@ -724,7 +782,8 @@ func Float8Pow(num1 float64, num2 float64) (_r0 float64, _err error) {
 
 // Float8Radians wraps MEOS C function float8_radians.
 func Float8Radians(num float64) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float8_radians(C.double(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -734,7 +793,8 @@ func Float8Radians(num float64) (_r0 float64, _err error) {
 
 // Float8Rint wraps MEOS C function float8_rint.
 func Float8Rint(num float64) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float8_rint(C.double(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -748,7 +808,8 @@ func Float8Round(num float64, maxdd int) (_r0 float64, _err error) {
 	if _n_maxdd, _err = Int32Of(maxdd, "Float8Round(maxdd)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float8_round(C.double(num), C.int(_n_maxdd))
 	if _err = meosError(); _err != nil {
 		return
@@ -758,7 +819,8 @@ func Float8Round(num float64, maxdd int) (_r0 float64, _err error) {
 
 // Float8Sign wraps MEOS C function float8_sign.
 func Float8Sign(num float64) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float8_sign(C.double(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -768,7 +830,8 @@ func Float8Sign(num float64) (_r0 float64, _err error) {
 
 // Float8Sin wraps MEOS C function float8_sin.
 func Float8Sin(num float64) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float8_sin(C.double(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -778,7 +841,8 @@ func Float8Sin(num float64) (_r0 float64, _err error) {
 
 // Float8Sind wraps MEOS C function float8_sind.
 func Float8Sind(num float64) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float8_sind(C.double(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -788,7 +852,8 @@ func Float8Sind(num float64) (_r0 float64, _err error) {
 
 // Float8Sinh wraps MEOS C function float8_sinh.
 func Float8Sinh(num float64) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float8_sinh(C.double(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -798,7 +863,8 @@ func Float8Sinh(num float64) (_r0 float64, _err error) {
 
 // Float8Smaller wraps MEOS C function float8_smaller.
 func Float8Smaller(num1 float64, num2 float64) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float8_smaller(C.double(num1), C.double(num2))
 	if _err = meosError(); _err != nil {
 		return
@@ -808,7 +874,8 @@ func Float8Smaller(num1 float64, num2 float64) (_r0 float64, _err error) {
 
 // Float8Sqrt wraps MEOS C function float8_sqrt.
 func Float8Sqrt(num float64) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float8_sqrt(C.double(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -818,7 +885,8 @@ func Float8Sqrt(num float64) (_r0 float64, _err error) {
 
 // Float8Tan wraps MEOS C function float8_tan.
 func Float8Tan(num float64) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float8_tan(C.double(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -828,7 +896,8 @@ func Float8Tan(num float64) (_r0 float64, _err error) {
 
 // Float8Tand wraps MEOS C function float8_tand.
 func Float8Tand(num float64) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float8_tand(C.double(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -838,7 +907,8 @@ func Float8Tand(num float64) (_r0 float64, _err error) {
 
 // Float8Tanh wraps MEOS C function float8_tanh.
 func Float8Tanh(num float64) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float8_tanh(C.double(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -848,7 +918,8 @@ func Float8Tanh(num float64) (_r0 float64, _err error) {
 
 // Float8ToFloat4 wraps MEOS C function float8_to_float4.
 func Float8ToFloat4(num float64) (_r0 float32, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float8_to_float4(C.double(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -858,7 +929,8 @@ func Float8ToFloat4(num float64) (_r0 float32, _err error) {
 
 // Float8ToInt16 wraps MEOS C function float8_to_int16.
 func Float8ToInt16(num float64) (_r0 int16, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float8_to_int16(C.double(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -868,7 +940,8 @@ func Float8ToInt16(num float64) (_r0 int16, _err error) {
 
 // Float8ToInt32 wraps MEOS C function float8_to_int32.
 func Float8ToInt32(num float64) (_r0 int32, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float8_to_int32(C.double(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -878,7 +951,8 @@ func Float8ToInt32(num float64) (_r0 int32, _err error) {
 
 // Float8Trunc wraps MEOS C function float8_trunc.
 func Float8Trunc(num float64) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float8_trunc(C.double(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -888,7 +962,8 @@ func Float8Trunc(num float64) (_r0 float64, _err error) {
 
 // Float8Um wraps MEOS C function float8_um.
 func Float8Um(num float64) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float8_um(C.double(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -898,7 +973,8 @@ func Float8Um(num float64) (_r0 float64, _err error) {
 
 // Float8Up wraps MEOS C function float8_up.
 func Float8Up(num float64) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float8_up(C.double(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -908,7 +984,8 @@ func Float8Up(num float64) (_r0 float64, _err error) {
 
 // Float8WidthBucket wraps MEOS C function float8_width_bucket.
 func Float8WidthBucket(num float64, bound1 float64, bound2 float64, count int32) (_r0 int32, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.float8_width_bucket(C.double(num), C.double(bound1), C.double(bound2), C.int32_t(count))
 	if _err = meosError(); _err != nil {
 		return
@@ -918,7 +995,8 @@ func Float8WidthBucket(num float64, bound1 float64, bound2 float64, count int32)
 
 // GeFloat4Float4 wraps MEOS C function ge_float4_float4.
 func GeFloat4Float4(num1 float32, num2 float32) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ge_float4_float4(C.float(num1), C.float(num2))
 	if _err = meosError(); _err != nil {
 		return
@@ -928,7 +1006,8 @@ func GeFloat4Float4(num1 float32, num2 float32) (_r0 bool, _err error) {
 
 // GeFloat4Float8 wraps MEOS C function ge_float4_float8.
 func GeFloat4Float8(num1 float32, num2 float64) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ge_float4_float8(C.float(num1), C.double(num2))
 	if _err = meosError(); _err != nil {
 		return
@@ -938,7 +1017,8 @@ func GeFloat4Float8(num1 float32, num2 float64) (_r0 bool, _err error) {
 
 // GeFloat8Float4 wraps MEOS C function ge_float8_float4.
 func GeFloat8Float4(num1 float64, num2 float32) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ge_float8_float4(C.double(num1), C.float(num2))
 	if _err = meosError(); _err != nil {
 		return
@@ -948,7 +1028,8 @@ func GeFloat8Float4(num1 float64, num2 float32) (_r0 bool, _err error) {
 
 // GeFloat8Float8 wraps MEOS C function ge_float8_float8.
 func GeFloat8Float8(num1 float64, num2 float64) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ge_float8_float8(C.double(num1), C.double(num2))
 	if _err = meosError(); _err != nil {
 		return
@@ -958,7 +1039,8 @@ func GeFloat8Float8(num1 float64, num2 float64) (_r0 bool, _err error) {
 
 // GtFloat4Float4 wraps MEOS C function gt_float4_float4.
 func GtFloat4Float4(num1 float32, num2 float32) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.gt_float4_float4(C.float(num1), C.float(num2))
 	if _err = meosError(); _err != nil {
 		return
@@ -968,7 +1050,8 @@ func GtFloat4Float4(num1 float32, num2 float32) (_r0 bool, _err error) {
 
 // GtFloat4Float8 wraps MEOS C function gt_float4_float8.
 func GtFloat4Float8(num1 float32, num2 float64) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.gt_float4_float8(C.float(num1), C.double(num2))
 	if _err = meosError(); _err != nil {
 		return
@@ -978,7 +1061,8 @@ func GtFloat4Float8(num1 float32, num2 float64) (_r0 bool, _err error) {
 
 // GtFloat8Float4 wraps MEOS C function gt_float8_float4.
 func GtFloat8Float4(num1 float64, num2 float32) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.gt_float8_float4(C.double(num1), C.float(num2))
 	if _err = meosError(); _err != nil {
 		return
@@ -988,7 +1072,8 @@ func GtFloat8Float4(num1 float64, num2 float32) (_r0 bool, _err error) {
 
 // GtFloat8Float8 wraps MEOS C function gt_float8_float8.
 func GtFloat8Float8(num1 float64, num2 float64) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.gt_float8_float8(C.double(num1), C.double(num2))
 	if _err = meosError(); _err != nil {
 		return
@@ -998,7 +1083,8 @@ func GtFloat8Float8(num1 float64, num2 float64) (_r0 bool, _err error) {
 
 // Int16ToFloat4 wraps MEOS C function int16_to_float4.
 func Int16ToFloat4(num int16) (_r0 float32, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.int16_to_float4(C.int16_t(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -1008,7 +1094,8 @@ func Int16ToFloat4(num int16) (_r0 float32, _err error) {
 
 // Int16ToFloat8 wraps MEOS C function int16_to_float8.
 func Int16ToFloat8(num int16) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.int16_to_float8(C.int16_t(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -1018,7 +1105,8 @@ func Int16ToFloat8(num int16) (_r0 float64, _err error) {
 
 // Int32ToFloat4 wraps MEOS C function int32_to_float4.
 func Int32ToFloat4(num int32) (_r0 float32, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.int32_to_float4(C.int32_t(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -1028,7 +1116,8 @@ func Int32ToFloat4(num int32) (_r0 float32, _err error) {
 
 // Int32ToFloat8 wraps MEOS C function int32_to_float8.
 func Int32ToFloat8(num int32) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.int32_to_float8(C.int32_t(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -1038,7 +1127,8 @@ func Int32ToFloat8(num int32) (_r0 float64, _err error) {
 
 // LeFloat4Float4 wraps MEOS C function le_float4_float4.
 func LeFloat4Float4(num1 float32, num2 float32) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.le_float4_float4(C.float(num1), C.float(num2))
 	if _err = meosError(); _err != nil {
 		return
@@ -1048,7 +1138,8 @@ func LeFloat4Float4(num1 float32, num2 float32) (_r0 bool, _err error) {
 
 // LeFloat4Float8 wraps MEOS C function le_float4_float8.
 func LeFloat4Float8(num1 float32, num2 float64) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.le_float4_float8(C.float(num1), C.double(num2))
 	if _err = meosError(); _err != nil {
 		return
@@ -1058,7 +1149,8 @@ func LeFloat4Float8(num1 float32, num2 float64) (_r0 bool, _err error) {
 
 // LeFloat8Float4 wraps MEOS C function le_float8_float4.
 func LeFloat8Float4(num1 float64, num2 float32) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.le_float8_float4(C.double(num1), C.float(num2))
 	if _err = meosError(); _err != nil {
 		return
@@ -1068,7 +1160,8 @@ func LeFloat8Float4(num1 float64, num2 float32) (_r0 bool, _err error) {
 
 // LeFloat8Float8 wraps MEOS C function le_float8_float8.
 func LeFloat8Float8(num1 float64, num2 float64) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.le_float8_float8(C.double(num1), C.double(num2))
 	if _err = meosError(); _err != nil {
 		return
@@ -1078,7 +1171,8 @@ func LeFloat8Float8(num1 float64, num2 float64) (_r0 bool, _err error) {
 
 // LtFloat4Float4 wraps MEOS C function lt_float4_float4.
 func LtFloat4Float4(num1 float32, num2 float32) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.lt_float4_float4(C.float(num1), C.float(num2))
 	if _err = meosError(); _err != nil {
 		return
@@ -1088,7 +1182,8 @@ func LtFloat4Float4(num1 float32, num2 float32) (_r0 bool, _err error) {
 
 // LtFloat4Float8 wraps MEOS C function lt_float4_float8.
 func LtFloat4Float8(num1 float32, num2 float64) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.lt_float4_float8(C.float(num1), C.double(num2))
 	if _err = meosError(); _err != nil {
 		return
@@ -1098,7 +1193,8 @@ func LtFloat4Float8(num1 float32, num2 float64) (_r0 bool, _err error) {
 
 // LtFloat8Float4 wraps MEOS C function lt_float8_float4.
 func LtFloat8Float4(num1 float64, num2 float32) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.lt_float8_float4(C.double(num1), C.float(num2))
 	if _err = meosError(); _err != nil {
 		return
@@ -1108,7 +1204,8 @@ func LtFloat8Float4(num1 float64, num2 float32) (_r0 bool, _err error) {
 
 // LtFloat8Float8 wraps MEOS C function lt_float8_float8.
 func LtFloat8Float8(num1 float64, num2 float64) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.lt_float8_float8(C.double(num1), C.double(num2))
 	if _err = meosError(); _err != nil {
 		return
@@ -1118,7 +1215,8 @@ func LtFloat8Float8(num1 float64, num2 float64) (_r0 bool, _err error) {
 
 // MinusFloat4Float4 wraps MEOS C function minus_float4_float4.
 func MinusFloat4Float4(num1 float32, num2 float32) (_r0 float32, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.minus_float4_float4(C.float(num1), C.float(num2))
 	if _err = meosError(); _err != nil {
 		return
@@ -1128,7 +1226,8 @@ func MinusFloat4Float4(num1 float32, num2 float32) (_r0 float32, _err error) {
 
 // MinusFloat4Float8 wraps MEOS C function minus_float4_float8.
 func MinusFloat4Float8(num1 float32, num2 float64) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.minus_float4_float8(C.float(num1), C.double(num2))
 	if _err = meosError(); _err != nil {
 		return
@@ -1138,7 +1237,8 @@ func MinusFloat4Float8(num1 float32, num2 float64) (_r0 float64, _err error) {
 
 // MinusFloat8Float4 wraps MEOS C function minus_float8_float4.
 func MinusFloat8Float4(num1 float64, num2 float32) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.minus_float8_float4(C.double(num1), C.float(num2))
 	if _err = meosError(); _err != nil {
 		return
@@ -1148,7 +1248,8 @@ func MinusFloat8Float4(num1 float64, num2 float32) (_r0 float64, _err error) {
 
 // MinusFloat8Float8 wraps MEOS C function minus_float8_float8.
 func MinusFloat8Float8(num1 float64, num2 float64) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.minus_float8_float8(C.double(num1), C.double(num2))
 	if _err = meosError(); _err != nil {
 		return
@@ -1158,7 +1259,8 @@ func MinusFloat8Float8(num1 float64, num2 float64) (_r0 float64, _err error) {
 
 // MulFloat4Float4 wraps MEOS C function mul_float4_float4.
 func MulFloat4Float4(num1 float32, num2 float32) (_r0 float32, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.mul_float4_float4(C.float(num1), C.float(num2))
 	if _err = meosError(); _err != nil {
 		return
@@ -1168,7 +1270,8 @@ func MulFloat4Float4(num1 float32, num2 float32) (_r0 float32, _err error) {
 
 // MulFloat4Float8 wraps MEOS C function mul_float4_float8.
 func MulFloat4Float8(num1 float32, num2 float64) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.mul_float4_float8(C.float(num1), C.double(num2))
 	if _err = meosError(); _err != nil {
 		return
@@ -1178,7 +1281,8 @@ func MulFloat4Float8(num1 float32, num2 float64) (_r0 float64, _err error) {
 
 // MulFloat8Float4 wraps MEOS C function mul_float8_float4.
 func MulFloat8Float4(num1 float64, num2 float32) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.mul_float8_float4(C.double(num1), C.float(num2))
 	if _err = meosError(); _err != nil {
 		return
@@ -1188,7 +1292,8 @@ func MulFloat8Float4(num1 float64, num2 float32) (_r0 float64, _err error) {
 
 // MulFloat8Float8 wraps MEOS C function mul_float8_float8.
 func MulFloat8Float8(num1 float64, num2 float64) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.mul_float8_float8(C.double(num1), C.double(num2))
 	if _err = meosError(); _err != nil {
 		return
@@ -1198,7 +1303,8 @@ func MulFloat8Float8(num1 float64, num2 float64) (_r0 float64, _err error) {
 
 // NeFloat4Float4 wraps MEOS C function ne_float4_float4.
 func NeFloat4Float4(num1 float32, num2 float32) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ne_float4_float4(C.float(num1), C.float(num2))
 	if _err = meosError(); _err != nil {
 		return
@@ -1208,7 +1314,8 @@ func NeFloat4Float4(num1 float32, num2 float32) (_r0 bool, _err error) {
 
 // NeFloat4Float8 wraps MEOS C function ne_float4_float8.
 func NeFloat4Float8(num1 float32, num2 float64) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ne_float4_float8(C.float(num1), C.double(num2))
 	if _err = meosError(); _err != nil {
 		return
@@ -1218,7 +1325,8 @@ func NeFloat4Float8(num1 float32, num2 float64) (_r0 bool, _err error) {
 
 // NeFloat8Float4 wraps MEOS C function ne_float8_float4.
 func NeFloat8Float4(num1 float64, num2 float32) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ne_float8_float4(C.double(num1), C.float(num2))
 	if _err = meosError(); _err != nil {
 		return
@@ -1228,7 +1336,8 @@ func NeFloat8Float4(num1 float64, num2 float32) (_r0 bool, _err error) {
 
 // NeFloat8Float8 wraps MEOS C function ne_float8_float8.
 func NeFloat8Float8(num1 float64, num2 float64) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ne_float8_float8(C.double(num1), C.double(num2))
 	if _err = meosError(); _err != nil {
 		return
