@@ -139,7 +139,8 @@ var _ = unsafe.Pointer(nil)
 
 // CharHash wraps MEOS C function char_hash.
 func CharHash(c byte) (_r0 uint32, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.char_hash(C.char(c))
 	if _err = meosError(); _err != nil {
 		return
@@ -149,7 +150,8 @@ func CharHash(c byte) (_r0 uint32, _err error) {
 
 // CharHashExtended wraps MEOS C function char_hash_extended.
 func CharHashExtended(c byte, seed uint64) (_r0 uint64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.char_hash_extended(C.char(c), C.uint64_t(seed))
 	if _err = meosError(); _err != nil {
 		return
@@ -159,7 +161,8 @@ func CharHashExtended(c byte, seed uint64) (_r0 uint64, _err error) {
 
 // IcuUnicodeVersion wraps MEOS C function icu_unicode_version.
 func IcuUnicodeVersion() (_r0 string, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.icu_unicode_version()
 	if _err = meosError(); _err != nil {
 		return
@@ -169,7 +172,8 @@ func IcuUnicodeVersion() (_r0 string, _err error) {
 
 // Int32ToBin wraps MEOS C function int32_to_bin.
 func Int32ToBin(num int32) (_r0 string, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.int32_to_bin(C.int32_t(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -179,7 +183,8 @@ func Int32ToBin(num int32) (_r0 string, _err error) {
 
 // Int32ToHex wraps MEOS C function int32_to_hex.
 func Int32ToHex(num int32) (_r0 string, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.int32_to_hex(C.int32_t(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -189,7 +194,8 @@ func Int32ToHex(num int32) (_r0 string, _err error) {
 
 // Int32ToOct wraps MEOS C function int32_to_oct.
 func Int32ToOct(num int32) (_r0 string, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.int32_to_oct(C.int32_t(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -199,7 +205,8 @@ func Int32ToOct(num int32) (_r0 string, _err error) {
 
 // Int64ToBin wraps MEOS C function int64_to_bin.
 func Int64ToBin(num int64) (_r0 string, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.int64_to_bin(C.int64_t(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -209,7 +216,8 @@ func Int64ToBin(num int64) (_r0 string, _err error) {
 
 // Int64ToHex wraps MEOS C function int64_to_hex.
 func Int64ToHex(num int64) (_r0 string, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.int64_to_hex(C.int64_t(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -219,7 +227,8 @@ func Int64ToHex(num int64) (_r0 string, _err error) {
 
 // Int64ToOct wraps MEOS C function int64_to_oct.
 func Int64ToOct(num int64) (_r0 string, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.int64_to_oct(C.int64_t(num))
 	if _err = meosError(); _err != nil {
 		return
@@ -233,7 +242,8 @@ func TextCat(txt1 string, txt2 string) (_r0 string, _err error) {
 	defer C.free(unsafe.Pointer(_c_txt1))
 	_c_txt2 := cText(txt2)
 	defer C.free(unsafe.Pointer(_c_txt2))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.text_cat(_c_txt1, _c_txt2)
 	if _err = meosError(); _err != nil {
 		return
@@ -247,7 +257,8 @@ func TextConcat(textarr unsafe.Pointer, count int) (_r0 string, _err error) {
 	if _n_count, _err = Int32Of(count, "TextConcat(count)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.text_concat((**C.text)(unsafe.Pointer(textarr)), C.int(_n_count))
 	if _err = meosError(); _err != nil {
 		return
@@ -263,7 +274,8 @@ func TextConcatWs(textarr unsafe.Pointer, count int, sep string) (_r0 string, _e
 	}
 	_c_sep := cText(sep)
 	defer C.free(unsafe.Pointer(_c_sep))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.text_concat_ws((**C.text)(unsafe.Pointer(textarr)), C.int(_n_count), _c_sep)
 	if _err = meosError(); _err != nil {
 		return
@@ -277,7 +289,8 @@ func TextEq(txt1 string, txt2 string) (_r0 bool, _err error) {
 	defer C.free(unsafe.Pointer(_c_txt1))
 	_c_txt2 := cText(txt2)
 	defer C.free(unsafe.Pointer(_c_txt2))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.text_eq(_c_txt1, _c_txt2)
 	if _err = meosError(); _err != nil {
 		return
@@ -291,7 +304,8 @@ func TextGe(txt1 string, txt2 string) (_r0 bool, _err error) {
 	defer C.free(unsafe.Pointer(_c_txt1))
 	_c_txt2 := cText(txt2)
 	defer C.free(unsafe.Pointer(_c_txt2))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.text_ge(_c_txt1, _c_txt2)
 	if _err = meosError(); _err != nil {
 		return
@@ -305,7 +319,8 @@ func TextGt(txt1 string, txt2 string) (_r0 bool, _err error) {
 	defer C.free(unsafe.Pointer(_c_txt1))
 	_c_txt2 := cText(txt2)
 	defer C.free(unsafe.Pointer(_c_txt2))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.text_gt(_c_txt1, _c_txt2)
 	if _err = meosError(); _err != nil {
 		return
@@ -317,7 +332,8 @@ func TextGt(txt1 string, txt2 string) (_r0 bool, _err error) {
 func TextHash(txt string, collid uint32) (_r0 uint32, _err error) {
 	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.text_hash(_c_txt, C.Oid(collid))
 	if _err = meosError(); _err != nil {
 		return
@@ -329,7 +345,8 @@ func TextHash(txt string, collid uint32) (_r0 uint32, _err error) {
 func TextHashExtended(txt string, seed uint64, collid uint32) (_r0 uint64, _err error) {
 	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.text_hash_extended(_c_txt, C.uint64_t(seed), C.Oid(collid))
 	if _err = meosError(); _err != nil {
 		return
@@ -343,7 +360,8 @@ func TextLarger(txt1 string, txt2 string) (_r0 string, _err error) {
 	defer C.free(unsafe.Pointer(_c_txt1))
 	_c_txt2 := cText(txt2)
 	defer C.free(unsafe.Pointer(_c_txt2))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.text_larger(_c_txt1, _c_txt2)
 	if _err = meosError(); _err != nil {
 		return
@@ -357,7 +375,8 @@ func TextLe(txt1 string, txt2 string) (_r0 bool, _err error) {
 	defer C.free(unsafe.Pointer(_c_txt1))
 	_c_txt2 := cText(txt2)
 	defer C.free(unsafe.Pointer(_c_txt2))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.text_le(_c_txt1, _c_txt2)
 	if _err = meosError(); _err != nil {
 		return
@@ -373,7 +392,8 @@ func TextLeft(txt string, n int) (_r0 string, _err error) {
 	if _n_n, _err = Int32Of(n, "TextLeft(n)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.text_left(_c_txt, C.int(_n_n))
 	if _err = meosError(); _err != nil {
 		return
@@ -385,7 +405,8 @@ func TextLeft(txt string, n int) (_r0 string, _err error) {
 func TextLen(txt string) (_r0 int32, _err error) {
 	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.text_len(_c_txt)
 	if _err = meosError(); _err != nil {
 		return
@@ -399,7 +420,8 @@ func TextLt(txt1 string, txt2 string) (_r0 bool, _err error) {
 	defer C.free(unsafe.Pointer(_c_txt1))
 	_c_txt2 := cText(txt2)
 	defer C.free(unsafe.Pointer(_c_txt2))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.text_lt(_c_txt1, _c_txt2)
 	if _err = meosError(); _err != nil {
 		return
@@ -413,7 +435,8 @@ func TextNe(txt1 string, txt2 string) (_r0 bool, _err error) {
 	defer C.free(unsafe.Pointer(_c_txt1))
 	_c_txt2 := cText(txt2)
 	defer C.free(unsafe.Pointer(_c_txt2))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.text_ne(_c_txt1, _c_txt2)
 	if _err = meosError(); _err != nil {
 		return
@@ -425,7 +448,8 @@ func TextNe(txt1 string, txt2 string) (_r0 bool, _err error) {
 func TextOctetlen(txt string) (_r0 int32, _err error) {
 	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.text_octetlen(_c_txt)
 	if _err = meosError(); _err != nil {
 		return
@@ -447,7 +471,8 @@ func TextOverlay(txt1 string, txt2 string, from int, count int) (_r0 string, _er
 	if _n_count, _err = Int32Of(count, "TextOverlay(count)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.text_overlay(_c_txt1, _c_txt2, C.int(_n_from), C.int(_n_count))
 	if _err = meosError(); _err != nil {
 		return
@@ -465,7 +490,8 @@ func TextOverlayNoLen(txt1 string, txt2 string, from int) (_r0 string, _err erro
 	if _n_from, _err = Int32Of(from, "TextOverlayNoLen(from)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.text_overlay_no_len(_c_txt1, _c_txt2, C.int(_n_from))
 	if _err = meosError(); _err != nil {
 		return
@@ -479,7 +505,8 @@ func TextPatternGe(txt1 string, txt2 string) (_r0 bool, _err error) {
 	defer C.free(unsafe.Pointer(_c_txt1))
 	_c_txt2 := cText(txt2)
 	defer C.free(unsafe.Pointer(_c_txt2))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.text_pattern_ge(_c_txt1, _c_txt2)
 	if _err = meosError(); _err != nil {
 		return
@@ -493,7 +520,8 @@ func TextPatternGt(txt1 string, txt2 string) (_r0 bool, _err error) {
 	defer C.free(unsafe.Pointer(_c_txt1))
 	_c_txt2 := cText(txt2)
 	defer C.free(unsafe.Pointer(_c_txt2))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.text_pattern_gt(_c_txt1, _c_txt2)
 	if _err = meosError(); _err != nil {
 		return
@@ -507,7 +535,8 @@ func TextPatternLe(txt1 string, txt2 string) (_r0 bool, _err error) {
 	defer C.free(unsafe.Pointer(_c_txt1))
 	_c_txt2 := cText(txt2)
 	defer C.free(unsafe.Pointer(_c_txt2))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.text_pattern_le(_c_txt1, _c_txt2)
 	if _err = meosError(); _err != nil {
 		return
@@ -521,7 +550,8 @@ func TextPatternLt(txt1 string, txt2 string) (_r0 bool, _err error) {
 	defer C.free(unsafe.Pointer(_c_txt1))
 	_c_txt2 := cText(txt2)
 	defer C.free(unsafe.Pointer(_c_txt2))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.text_pattern_lt(_c_txt1, _c_txt2)
 	if _err = meosError(); _err != nil {
 		return
@@ -535,7 +565,8 @@ func TextPos(txt string, search string) (_r0 int32, _err error) {
 	defer C.free(unsafe.Pointer(_c_txt))
 	_c_search := cText(search)
 	defer C.free(unsafe.Pointer(_c_search))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.text_pos(_c_txt, _c_search)
 	if _err = meosError(); _err != nil {
 		return
@@ -551,7 +582,8 @@ func TextReplace(txt string, from string, to string) (_r0 string, _err error) {
 	defer C.free(unsafe.Pointer(_c_from))
 	_c_to := cText(to)
 	defer C.free(unsafe.Pointer(_c_to))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.text_replace(_c_txt, _c_from, _c_to)
 	if _err = meosError(); _err != nil {
 		return
@@ -563,7 +595,8 @@ func TextReplace(txt string, from string, to string) (_r0 string, _err error) {
 func TextReverse(txt string) (_r0 string, _err error) {
 	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.text_reverse(_c_txt)
 	if _err = meosError(); _err != nil {
 		return
@@ -579,7 +612,8 @@ func TextRight(txt string, n int) (_r0 string, _err error) {
 	if _n_n, _err = Int32Of(n, "TextRight(n)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.text_right(_c_txt, C.int(_n_n))
 	if _err = meosError(); _err != nil {
 		return
@@ -593,7 +627,8 @@ func TextSmaller(txt1 string, txt2 string) (_r0 string, _err error) {
 	defer C.free(unsafe.Pointer(_c_txt1))
 	_c_txt2 := cText(txt2)
 	defer C.free(unsafe.Pointer(_c_txt2))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.text_smaller(_c_txt1, _c_txt2)
 	if _err = meosError(); _err != nil {
 		return
@@ -611,7 +646,8 @@ func TextSplitPart(txt string, sep string, fldnum int) (_r0 string, _err error) 
 	if _n_fldnum, _err = Int32Of(fldnum, "TextSplitPart(fldnum)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.text_split_part(_c_txt, _c_sep, C.int(_n_fldnum))
 	if _err = meosError(); _err != nil {
 		return
@@ -625,7 +661,8 @@ func TextStartsWith(txt1 string, txt2 string) (_r0 bool, _err error) {
 	defer C.free(unsafe.Pointer(_c_txt1))
 	_c_txt2 := cText(txt2)
 	defer C.free(unsafe.Pointer(_c_txt2))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.text_starts_with(_c_txt1, _c_txt2)
 	if _err = meosError(); _err != nil {
 		return
@@ -637,7 +674,8 @@ func TextStartsWith(txt1 string, txt2 string) (_r0 bool, _err error) {
 func TextSubstr(txt string, start int32, length int32) (_r0 string, _err error) {
 	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.text_substr(_c_txt, C.int32_t(start), C.int32_t(length))
 	if _err = meosError(); _err != nil {
 		return
@@ -649,7 +687,8 @@ func TextSubstr(txt string, start int32, length int32) (_r0 string, _err error) 
 func TextSubstrNoLen(txt string, start int32) (_r0 string, _err error) {
 	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.text_substr_no_len(_c_txt, C.int32_t(start))
 	if _err = meosError(); _err != nil {
 		return
@@ -661,7 +700,8 @@ func TextSubstrNoLen(txt string, start int32) (_r0 string, _err error) {
 func UnicodeAssigned(txt string) (_r0 bool, _err error) {
 	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.unicode_assigned(_c_txt)
 	if _err = meosError(); _err != nil {
 		return
@@ -675,7 +715,8 @@ func UnicodeIsNormalized(txt string, fmt string) (_r0 bool, _err error) {
 	defer C.free(unsafe.Pointer(_c_txt))
 	_c_fmt := cText(fmt)
 	defer C.free(unsafe.Pointer(_c_fmt))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.unicode_is_normalized(_c_txt, _c_fmt)
 	if _err = meosError(); _err != nil {
 		return
@@ -689,7 +730,8 @@ func UnicodeNormalizeFunc(txt string, fmt string) (_r0 string, _err error) {
 	defer C.free(unsafe.Pointer(_c_txt))
 	_c_fmt := cText(fmt)
 	defer C.free(unsafe.Pointer(_c_fmt))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.unicode_normalize_func(_c_txt, _c_fmt)
 	if _err = meosError(); _err != nil {
 		return
@@ -699,7 +741,8 @@ func UnicodeNormalizeFunc(txt string, fmt string) (_r0 string, _err error) {
 
 // UnicodeVersion wraps MEOS C function unicode_version.
 func UnicodeVersion() (_r0 string, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.unicode_version()
 	if _err = meosError(); _err != nil {
 		return
@@ -711,7 +754,8 @@ func UnicodeVersion() (_r0 string, _err error) {
 func Unistr(txt string) (_r0 string, _err error) {
 	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.unistr(_c_txt)
 	if _err = meosError(); _err != nil {
 		return

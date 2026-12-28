@@ -82,6 +82,7 @@ import "C"
 
 import (
 	"fmt"
+	"runtime"
 	"unsafe"
 )
 
@@ -665,14 +666,32 @@ func newMeosException(code int) error {
 //
 // Install meos_initialize_noexit_error_handler (wrapped as
 // MeosInitializeNoexitErrorHandler) once per process before calling anything
-// else, on every thread that calls MEOS: the default handler ends the
-// process, and meos_initialize resets the handler per thread.
+// else: the default handler ends the process. One handler serves every thread,
+// and meos_initialize keeps it.
+//
+// The state is of the operating-system thread, so the caller holds its thread,
+// as beginCall does.
 func meosError() error {
 	if code := int(C.meos_errno()); code != 0 {
 		C.meos_errno_reset()
 		return newMeosException(code)
 	}
 	return nil
+}
+
+// beginCall holds the goroutine on its operating-system thread and clears the
+// error state of that thread: MEOS keeps the state per thread, and Go may move
+// a goroutine to another thread between two cgo calls, where meosError would
+// read the state of another call. endCall releases the thread.
+func beginCall() {
+	runtime.LockOSThread()
+	C.meos_errno_reset()
+}
+
+// endCall releases the thread beginCall holds. The two nest, so a goroutine its
+// caller holds on a thread stays there.
+func endCall() {
+	runtime.UnlockOSThread()
 }
 
 // TakeIntArray copies the n elements of C type int of the array a MEOS

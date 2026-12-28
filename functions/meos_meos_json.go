@@ -141,7 +141,8 @@ var _ = unsafe.Pointer(nil)
 func JSONIn(str string) (_r0 string, _err error) {
 	_c_str := C.CString(str)
 	defer C.free(unsafe.Pointer(_c_str))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.json_in(_c_str)
 	if _err = meosError(); _err != nil {
 		return
@@ -154,7 +155,8 @@ func JSONOut(js string) (_r0 string, _err error) {
 	_c_js := cText(js)
 	defer C.free(unsafe.Pointer(_c_js))
 	var _size C.size_t
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.json_out(_c_js, &_size)
 	if _err = meosError(); _err != nil {
 		return
@@ -167,7 +169,8 @@ func JSONOut(js string) (_r0 string, _err error) {
 func JsonbFromText(txt string, unique_keys bool) (_r0 *Jsonb, _err error) {
 	_c_txt := cText(txt)
 	defer C.free(unsafe.Pointer(_c_txt))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonb_from_text(_c_txt, C.bool(unique_keys))
 	if _err = meosError(); _err != nil {
 		return
@@ -179,7 +182,8 @@ func JsonbFromText(txt string, unique_keys bool) (_r0 *Jsonb, _err error) {
 func JsonbIn(str string) (_r0 *Jsonb, _err error) {
 	_c_str := C.CString(str)
 	defer C.free(unsafe.Pointer(_c_str))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonb_in(_c_str)
 	if _err = meosError(); _err != nil {
 		return
@@ -190,7 +194,8 @@ func JsonbIn(str string) (_r0 *Jsonb, _err error) {
 // JsonbOut wraps MEOS C function jsonb_out.
 func JsonbOut(jb *Jsonb) (_r0 string, _err error) {
 	var _size C.size_t
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonb_out(jb._inner, &_size)
 	if _err = meosError(); _err != nil {
 		return
@@ -205,7 +210,8 @@ func JSONMake(keys_vals unsafe.Pointer, count int) (_r0 string, _err error) {
 	if _n_count, _err = Int32Of(count, "JSONMake(count)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.json_make((**C.text)(unsafe.Pointer(keys_vals)), C.int(_n_count))
 	if _err = meosError(); _err != nil {
 		return
@@ -219,7 +225,8 @@ func JSONMakeTwoArg(keys unsafe.Pointer, values unsafe.Pointer, count int) (_r0 
 	if _n_count, _err = Int32Of(count, "JSONMakeTwoArg(count)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.json_make_two_arg((**C.text)(unsafe.Pointer(keys)), (**C.text)(unsafe.Pointer(values)), C.int(_n_count))
 	if _err = meosError(); _err != nil {
 		return
@@ -229,7 +236,8 @@ func JSONMakeTwoArg(keys unsafe.Pointer, values unsafe.Pointer, count int) (_r0 
 
 // JsonbCopy wraps MEOS C function jsonb_copy.
 func JsonbCopy(jb *Jsonb) (_r0 *Jsonb, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonb_copy(jb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -243,7 +251,8 @@ func JsonbMake(keys_vals unsafe.Pointer, count int) (_r0 *Jsonb, _err error) {
 	if _n_count, _err = Int32Of(count, "JsonbMake(count)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonb_make((**C.text)(unsafe.Pointer(keys_vals)), C.int(_n_count))
 	if _err = meosError(); _err != nil {
 		return
@@ -257,7 +266,8 @@ func JsonbMakeTwoArg(keys unsafe.Pointer, values unsafe.Pointer, count int) (_r0
 	if _n_count, _err = Int32Of(count, "JsonbMakeTwoArg(count)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonb_make_two_arg((**C.text)(unsafe.Pointer(keys)), (**C.text)(unsafe.Pointer(values)), C.int(_n_count))
 	if _err = meosError(); _err != nil {
 		return
@@ -267,7 +277,8 @@ func JsonbMakeTwoArg(keys unsafe.Pointer, values unsafe.Pointer, count int) (_r0
 
 // JsonbToBool wraps MEOS C function jsonb_to_bool.
 func JsonbToBool(jb *Jsonb) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonb_to_bool(jb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -278,7 +289,8 @@ func JsonbToBool(jb *Jsonb) (_r0 bool, _err error) {
 // JsonbToCstring wraps MEOS C function jsonb_to_cstring.
 func JsonbToCstring(jb *Jsonb) (_r0 string, _err error) {
 	var _size C.size_t
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonb_to_cstring(jb._inner, &_size)
 	if _err = meosError(); _err != nil {
 		return
@@ -289,7 +301,8 @@ func JsonbToCstring(jb *Jsonb) (_r0 string, _err error) {
 
 // JsonbToFloat4 wraps MEOS C function jsonb_to_float4.
 func JsonbToFloat4(jb *Jsonb) (_r0 float32, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonb_to_float4(jb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -299,7 +312,8 @@ func JsonbToFloat4(jb *Jsonb) (_r0 float32, _err error) {
 
 // JsonbToFloat8 wraps MEOS C function jsonb_to_float8.
 func JsonbToFloat8(jb *Jsonb) (_r0 float64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonb_to_float8(jb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -309,7 +323,8 @@ func JsonbToFloat8(jb *Jsonb) (_r0 float64, _err error) {
 
 // JsonbToInt16 wraps MEOS C function jsonb_to_int16.
 func JsonbToInt16(jb *Jsonb) (_r0 int16, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonb_to_int16(jb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -319,7 +334,8 @@ func JsonbToInt16(jb *Jsonb) (_r0 int16, _err error) {
 
 // JsonbToInt32 wraps MEOS C function jsonb_to_int32.
 func JsonbToInt32(jb *Jsonb) (_r0 int32, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonb_to_int32(jb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -329,7 +345,8 @@ func JsonbToInt32(jb *Jsonb) (_r0 int32, _err error) {
 
 // JsonbToInt64 wraps MEOS C function jsonb_to_int64.
 func JsonbToInt64(jb *Jsonb) (_r0 int64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonb_to_int64(jb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -339,7 +356,8 @@ func JsonbToInt64(jb *Jsonb) (_r0 int64, _err error) {
 
 // JsonbToNumeric wraps MEOS C function jsonb_to_numeric.
 func JsonbToNumeric(jb *Jsonb) (_r0 unsafe.Pointer, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonb_to_numeric(jb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -349,7 +367,8 @@ func JsonbToNumeric(jb *Jsonb) (_r0 unsafe.Pointer, _err error) {
 
 // JsonbToText wraps MEOS C function jsonb_to_text.
 func JsonbToText(jb *Jsonb) (_r0 string, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonb_to_text(jb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -365,7 +384,8 @@ func JSONArrayElement(js string, element int) (_r0 string, _err error) {
 	if _n_element, _err = Int32Of(element, "JSONArrayElement(element)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.json_array_element(_c_js, C.int(_n_element))
 	if _err = meosError(); _err != nil {
 		return
@@ -381,7 +401,8 @@ func JSONArrayElementText(js string, element int) (_r0 string, _err error) {
 	if _n_element, _err = Int32Of(element, "JSONArrayElementText(element)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.json_array_element_text(_c_js, C.int(_n_element))
 	if _err = meosError(); _err != nil {
 		return
@@ -393,7 +414,8 @@ func JSONArrayElementText(js string, element int) (_r0 string, _err error) {
 func JSONArrayElements(js string, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	_c_js := cText(js)
 	defer C.free(unsafe.Pointer(_c_js))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.json_array_elements(_c_js, (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
@@ -405,7 +427,8 @@ func JSONArrayElements(js string, count unsafe.Pointer) (_r0 unsafe.Pointer, _er
 func JSONArrayElementsText(js string, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	_c_js := cText(js)
 	defer C.free(unsafe.Pointer(_c_js))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.json_array_elements_text(_c_js, (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
@@ -417,7 +440,8 @@ func JSONArrayElementsText(js string, count unsafe.Pointer) (_r0 unsafe.Pointer,
 func JSONArrayLength(js string) (_r0 int, _err error) {
 	_c_js := cText(js)
 	defer C.free(unsafe.Pointer(_c_js))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.json_array_length(_c_js)
 	if _err = meosError(); _err != nil {
 		return
@@ -429,7 +453,8 @@ func JSONArrayLength(js string) (_r0 int, _err error) {
 func JSONEach(js string, values unsafe.Pointer, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	_c_js := cText(js)
 	defer C.free(unsafe.Pointer(_c_js))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.json_each(_c_js, (***C.text)(unsafe.Pointer(values)), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
@@ -441,7 +466,8 @@ func JSONEach(js string, values unsafe.Pointer, count unsafe.Pointer) (_r0 unsaf
 func JSONEachText(js string, values unsafe.Pointer, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	_c_js := cText(js)
 	defer C.free(unsafe.Pointer(_c_js))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.json_each_text(_c_js, (***C.text)(unsafe.Pointer(values)), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
@@ -457,7 +483,8 @@ func JSONExtractPath(js string, path_elems unsafe.Pointer, path_len int) (_r0 st
 	if _n_path_len, _err = Int32Of(path_len, "JSONExtractPath(path_len)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.json_extract_path(_c_js, (**C.text)(unsafe.Pointer(path_elems)), C.int(_n_path_len))
 	if _err = meosError(); _err != nil {
 		return
@@ -473,7 +500,8 @@ func JSONExtractPathText(js string, path_elems unsafe.Pointer, path_len int) (_r
 	if _n_path_len, _err = Int32Of(path_len, "JSONExtractPathText(path_len)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.json_extract_path_text(_c_js, (**C.text)(unsafe.Pointer(path_elems)), C.int(_n_path_len))
 	if _err = meosError(); _err != nil {
 		return
@@ -487,7 +515,8 @@ func JSONObjectField(js string, key string) (_r0 string, _err error) {
 	defer C.free(unsafe.Pointer(_c_js))
 	_c_key := cText(key)
 	defer C.free(unsafe.Pointer(_c_key))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.json_object_field(_c_js, _c_key)
 	if _err = meosError(); _err != nil {
 		return
@@ -501,7 +530,8 @@ func JSONObjectFieldText(js string, key string) (_r0 string, _err error) {
 	defer C.free(unsafe.Pointer(_c_js))
 	_c_key := cText(key)
 	defer C.free(unsafe.Pointer(_c_key))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.json_object_field_text(_c_js, _c_key)
 	if _err = meosError(); _err != nil {
 		return
@@ -513,7 +543,8 @@ func JSONObjectFieldText(js string, key string) (_r0 string, _err error) {
 func JSONObjectKeys(js string, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	_c_js := cText(js)
 	defer C.free(unsafe.Pointer(_c_js))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.json_object_keys(_c_js, (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
@@ -525,7 +556,8 @@ func JSONObjectKeys(js string, count unsafe.Pointer) (_r0 unsafe.Pointer, _err e
 func JSONTypeof(js string) (_r0 string, _err error) {
 	_c_js := cText(js)
 	defer C.free(unsafe.Pointer(_c_js))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.json_typeof(_c_js)
 	if _err = meosError(); _err != nil {
 		return
@@ -535,7 +567,8 @@ func JSONTypeof(js string) (_r0 string, _err error) {
 
 // ContainedJsonbJsonb wraps MEOS C function contained_jsonb_jsonb.
 func ContainedJsonbJsonb(jb1 *Jsonb, jb2 *Jsonb) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.contained_jsonb_jsonb(jb1._inner, jb2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -545,7 +578,8 @@ func ContainedJsonbJsonb(jb1 *Jsonb, jb2 *Jsonb) (_r0 bool, _err error) {
 
 // ContainsJsonbJsonb wraps MEOS C function contains_jsonb_jsonb.
 func ContainsJsonbJsonb(jb1 *Jsonb, jb2 *Jsonb) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.contains_jsonb_jsonb(jb1._inner, jb2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -559,7 +593,8 @@ func JsonbArrayElement(jb *Jsonb, element int) (_r0 *Jsonb, _err error) {
 	if _n_element, _err = Int32Of(element, "JsonbArrayElement(element)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonb_array_element(jb._inner, C.int(_n_element))
 	if _err = meosError(); _err != nil {
 		return
@@ -573,7 +608,8 @@ func JsonbArrayElementText(jb *Jsonb, element int) (_r0 string, _err error) {
 	if _n_element, _err = Int32Of(element, "JsonbArrayElementText(element)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonb_array_element_text(jb._inner, C.int(_n_element))
 	if _err = meosError(); _err != nil {
 		return
@@ -583,7 +619,8 @@ func JsonbArrayElementText(jb *Jsonb, element int) (_r0 string, _err error) {
 
 // JsonbArrayElements wraps MEOS C function jsonb_array_elements.
 func JsonbArrayElements(jb *Jsonb, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonb_array_elements(jb._inner, (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
@@ -593,7 +630,8 @@ func JsonbArrayElements(jb *Jsonb, count unsafe.Pointer) (_r0 unsafe.Pointer, _e
 
 // JsonbArrayElementsText wraps MEOS C function jsonb_array_elements_text.
 func JsonbArrayElementsText(jb *Jsonb, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonb_array_elements_text(jb._inner, (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
@@ -603,7 +641,8 @@ func JsonbArrayElementsText(jb *Jsonb, count unsafe.Pointer) (_r0 unsafe.Pointer
 
 // JsonbArrayLength wraps MEOS C function jsonb_array_length.
 func JsonbArrayLength(jb *Jsonb) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonb_array_length(jb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -613,7 +652,8 @@ func JsonbArrayLength(jb *Jsonb) (_r0 int, _err error) {
 
 // JsonbEach wraps MEOS C function jsonb_each.
 func JsonbEach(jb *Jsonb, values unsafe.Pointer, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonb_each(jb._inner, (***C.Jsonb)(unsafe.Pointer(values)), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
@@ -623,7 +663,8 @@ func JsonbEach(jb *Jsonb, values unsafe.Pointer, count unsafe.Pointer) (_r0 unsa
 
 // JsonbEachText wraps MEOS C function jsonb_each_text.
 func JsonbEachText(jb *Jsonb, values unsafe.Pointer, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonb_each_text(jb._inner, (***C.text)(unsafe.Pointer(values)), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
@@ -635,7 +676,8 @@ func JsonbEachText(jb *Jsonb, values unsafe.Pointer, count unsafe.Pointer) (_r0 
 func JsonbExists(jb *Jsonb, key string) (_r0 bool, _err error) {
 	_c_key := cText(key)
 	defer C.free(unsafe.Pointer(_c_key))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonb_exists(jb._inner, _c_key)
 	if _err = meosError(); _err != nil {
 		return
@@ -649,7 +691,8 @@ func JsonbExistsArray(jb *Jsonb, keys_elems unsafe.Pointer, keys_len int, any bo
 	if _n_keys_len, _err = Int32Of(keys_len, "JsonbExistsArray(keys_len)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonb_exists_array(jb._inner, (**C.text)(unsafe.Pointer(keys_elems)), C.int(_n_keys_len), C.bool(any))
 	if _err = meosError(); _err != nil {
 		return
@@ -663,7 +706,8 @@ func JsonbExtractPath(jb *Jsonb, path_elems unsafe.Pointer, path_len int) (_r0 *
 	if _n_path_len, _err = Int32Of(path_len, "JsonbExtractPath(path_len)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonb_extract_path(jb._inner, (**C.text)(unsafe.Pointer(path_elems)), C.int(_n_path_len))
 	if _err = meosError(); _err != nil {
 		return
@@ -677,7 +721,8 @@ func JsonbExtractPathText(jb *Jsonb, path_elems unsafe.Pointer, path_len int) (_
 	if _n_path_len, _err = Int32Of(path_len, "JsonbExtractPathText(path_len)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonb_extract_path_text(jb._inner, (**C.text)(unsafe.Pointer(path_elems)), C.int(_n_path_len))
 	if _err = meosError(); _err != nil {
 		return
@@ -687,7 +732,8 @@ func JsonbExtractPathText(jb *Jsonb, path_elems unsafe.Pointer, path_len int) (_
 
 // JsonbHash wraps MEOS C function jsonb_hash.
 func JsonbHash(jb *Jsonb) (_r0 uint32, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonb_hash(jb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -697,7 +743,8 @@ func JsonbHash(jb *Jsonb) (_r0 uint32, _err error) {
 
 // JsonbHashExtended wraps MEOS C function jsonb_hash_extended.
 func JsonbHashExtended(jb *Jsonb, seed uint64) (_r0 uint64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonb_hash_extended(jb._inner, C.uint64_t(seed))
 	if _err = meosError(); _err != nil {
 		return
@@ -707,7 +754,8 @@ func JsonbHashExtended(jb *Jsonb, seed uint64) (_r0 uint64, _err error) {
 
 // JsonbMemSize wraps MEOS C function jsonb_mem_size.
 func JsonbMemSize(jb *Jsonb) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonb_mem_size(jb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -719,7 +767,8 @@ func JsonbMemSize(jb *Jsonb) (_r0 int, _err error) {
 func JsonbObjectField(jb *Jsonb, key string) (_r0 *Jsonb, _err error) {
 	_c_key := cText(key)
 	defer C.free(unsafe.Pointer(_c_key))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonb_object_field(jb._inner, _c_key)
 	if _err = meosError(); _err != nil {
 		return
@@ -731,7 +780,8 @@ func JsonbObjectField(jb *Jsonb, key string) (_r0 *Jsonb, _err error) {
 func JsonbObjectFieldText(jb *Jsonb, key string) (_r0 string, _err error) {
 	_c_key := cText(key)
 	defer C.free(unsafe.Pointer(_c_key))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonb_object_field_text(jb._inner, _c_key)
 	if _err = meosError(); _err != nil {
 		return
@@ -741,7 +791,8 @@ func JsonbObjectFieldText(jb *Jsonb, key string) (_r0 string, _err error) {
 
 // JsonbObjectKeys wraps MEOS C function jsonb_object_keys.
 func JsonbObjectKeys(jb *Jsonb, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonb_object_keys(jb._inner, (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
@@ -753,7 +804,8 @@ func JsonbObjectKeys(jb *Jsonb, count unsafe.Pointer) (_r0 unsafe.Pointer, _err 
 func JSONStripNulls(js string, strip_in_arrays bool) (_r0 string, _err error) {
 	_c_js := cText(js)
 	defer C.free(unsafe.Pointer(_c_js))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.json_strip_nulls(_c_js, C.bool(strip_in_arrays))
 	if _err = meosError(); _err != nil {
 		return
@@ -763,7 +815,8 @@ func JSONStripNulls(js string, strip_in_arrays bool) (_r0 string, _err error) {
 
 // JsonbConcat wraps MEOS C function jsonb_concat.
 func JsonbConcat(jb1 *Jsonb, jb2 *Jsonb) (_r0 *Jsonb, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonb_concat(jb1._inner, jb2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -775,7 +828,8 @@ func JsonbConcat(jb1 *Jsonb, jb2 *Jsonb) (_r0 *Jsonb, _err error) {
 func JsonbDelete(jb *Jsonb, key string) (_r0 *Jsonb, _err error) {
 	_c_key := cText(key)
 	defer C.free(unsafe.Pointer(_c_key))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonb_delete(jb._inner, _c_key)
 	if _err = meosError(); _err != nil {
 		return
@@ -789,7 +843,8 @@ func JsonbDeleteArray(jb *Jsonb, keys_elems unsafe.Pointer, keys_len int) (_r0 *
 	if _n_keys_len, _err = Int32Of(keys_len, "JsonbDeleteArray(keys_len)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonb_delete_array(jb._inner, (**C.text)(unsafe.Pointer(keys_elems)), C.int(_n_keys_len))
 	if _err = meosError(); _err != nil {
 		return
@@ -803,7 +858,8 @@ func JsonbDeleteIndex(jb *Jsonb, idx int) (_r0 *Jsonb, _err error) {
 	if _n_idx, _err = Int32Of(idx, "JsonbDeleteIndex(idx)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonb_delete_index(jb._inner, C.int(_n_idx))
 	if _err = meosError(); _err != nil {
 		return
@@ -817,7 +873,8 @@ func JsonbDeletePath(jb *Jsonb, path_elems unsafe.Pointer, path_len int) (_r0 *J
 	if _n_path_len, _err = Int32Of(path_len, "JsonbDeletePath(path_len)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonb_delete_path(jb._inner, (**C.text)(unsafe.Pointer(path_elems)), C.int(_n_path_len))
 	if _err = meosError(); _err != nil {
 		return
@@ -831,7 +888,8 @@ func JsonbInsert(jb *Jsonb, path_elems unsafe.Pointer, path_len int, newjb *Json
 	if _n_path_len, _err = Int32Of(path_len, "JsonbInsert(path_len)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonb_insert(jb._inner, (**C.text)(unsafe.Pointer(path_elems)), C.int(_n_path_len), newjb._inner, C.bool(after))
 	if _err = meosError(); _err != nil {
 		return
@@ -841,7 +899,8 @@ func JsonbInsert(jb *Jsonb, path_elems unsafe.Pointer, path_len int, newjb *Json
 
 // JsonbPretty wraps MEOS C function jsonb_pretty.
 func JsonbPretty(jb *Jsonb) (_r0 string, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonb_pretty(jb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -855,7 +914,8 @@ func JsonbSet(jb *Jsonb, path_elems unsafe.Pointer, path_len int, newjb *Jsonb, 
 	if _n_path_len, _err = Int32Of(path_len, "JsonbSet(path_len)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonb_set(jb._inner, (**C.text)(unsafe.Pointer(path_elems)), C.int(_n_path_len), newjb._inner, C.bool(create))
 	if _err = meosError(); _err != nil {
 		return
@@ -871,7 +931,8 @@ func JsonbSetLax(jb *Jsonb, path_elems unsafe.Pointer, path_len int, newjb *Json
 	}
 	_c_handle_null := cText(handle_null)
 	defer C.free(unsafe.Pointer(_c_handle_null))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonb_set_lax(jb._inner, (**C.text)(unsafe.Pointer(path_elems)), C.int(_n_path_len), newjb.Inner(), C.bool(create), _c_handle_null)
 	if _err = meosError(); _err != nil {
 		return
@@ -881,7 +942,8 @@ func JsonbSetLax(jb *Jsonb, path_elems unsafe.Pointer, path_len int, newjb *Json
 
 // JsonbStripNulls wraps MEOS C function jsonb_strip_nulls.
 func JsonbStripNulls(jb *Jsonb, strip_in_arrays bool) (_r0 *Jsonb, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonb_strip_nulls(jb._inner, C.bool(strip_in_arrays))
 	if _err = meosError(); _err != nil {
 		return
@@ -891,7 +953,8 @@ func JsonbStripNulls(jb *Jsonb, strip_in_arrays bool) (_r0 *Jsonb, _err error) {
 
 // JsonbCmp wraps MEOS C function jsonb_cmp.
 func JsonbCmp(jb1 *Jsonb, jb2 *Jsonb) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonb_cmp(jb1._inner, jb2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -901,7 +964,8 @@ func JsonbCmp(jb1 *Jsonb, jb2 *Jsonb) (_r0 int, _err error) {
 
 // JsonbEq wraps MEOS C function jsonb_eq.
 func JsonbEq(jb1 *Jsonb, jb2 *Jsonb) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonb_eq(jb1._inner, jb2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -911,7 +975,8 @@ func JsonbEq(jb1 *Jsonb, jb2 *Jsonb) (_r0 bool, _err error) {
 
 // JsonbGe wraps MEOS C function jsonb_ge.
 func JsonbGe(jb1 *Jsonb, jb2 *Jsonb) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonb_ge(jb1._inner, jb2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -921,7 +986,8 @@ func JsonbGe(jb1 *Jsonb, jb2 *Jsonb) (_r0 bool, _err error) {
 
 // JsonbGt wraps MEOS C function jsonb_gt.
 func JsonbGt(jb1 *Jsonb, jb2 *Jsonb) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonb_gt(jb1._inner, jb2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -931,7 +997,8 @@ func JsonbGt(jb1 *Jsonb, jb2 *Jsonb) (_r0 bool, _err error) {
 
 // JsonbLe wraps MEOS C function jsonb_le.
 func JsonbLe(jb1 *Jsonb, jb2 *Jsonb) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonb_le(jb1._inner, jb2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -941,7 +1008,8 @@ func JsonbLe(jb1 *Jsonb, jb2 *Jsonb) (_r0 bool, _err error) {
 
 // JsonbLt wraps MEOS C function jsonb_lt.
 func JsonbLt(jb1 *Jsonb, jb2 *Jsonb) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonb_lt(jb1._inner, jb2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -951,7 +1019,8 @@ func JsonbLt(jb1 *Jsonb, jb2 *Jsonb) (_r0 bool, _err error) {
 
 // JsonbNe wraps MEOS C function jsonb_ne.
 func JsonbNe(jb1 *Jsonb, jb2 *Jsonb) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonb_ne(jb1._inner, jb2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -961,7 +1030,8 @@ func JsonbNe(jb1 *Jsonb, jb2 *Jsonb) (_r0 bool, _err error) {
 
 // JsonbPathExists wraps MEOS C function jsonb_path_exists.
 func JsonbPathExists(jb *Jsonb, jp *JsonPath, vars *Jsonb, silent bool, tz bool) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonb_path_exists(jb._inner, jp._inner, vars._inner, C.bool(silent), C.bool(tz))
 	if _err = meosError(); _err != nil {
 		return
@@ -971,7 +1041,8 @@ func JsonbPathExists(jb *Jsonb, jp *JsonPath, vars *Jsonb, silent bool, tz bool)
 
 // JsonbPathMatch wraps MEOS C function jsonb_path_match.
 func JsonbPathMatch(jb *Jsonb, jp *JsonPath, vars *Jsonb, silent bool, tz bool) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonb_path_match(jb._inner, jp._inner, vars._inner, C.bool(silent), C.bool(tz))
 	if _err = meosError(); _err != nil {
 		return
@@ -981,7 +1052,8 @@ func JsonbPathMatch(jb *Jsonb, jp *JsonPath, vars *Jsonb, silent bool, tz bool) 
 
 // JsonbPathQueryAll wraps MEOS C function jsonb_path_query_all.
 func JsonbPathQueryAll(jb *Jsonb, jp *JsonPath, vars *Jsonb, silent bool, tz bool, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonb_path_query_all(jb._inner, jp._inner, vars._inner, C.bool(silent), C.bool(tz), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
@@ -991,7 +1063,8 @@ func JsonbPathQueryAll(jb *Jsonb, jp *JsonPath, vars *Jsonb, silent bool, tz boo
 
 // JsonbPathQueryArray wraps MEOS C function jsonb_path_query_array.
 func JsonbPathQueryArray(jb *Jsonb, jp *JsonPath, vars *Jsonb, silent bool, tz bool) (_r0 *Jsonb, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonb_path_query_array(jb._inner, jp._inner, vars._inner, C.bool(silent), C.bool(tz))
 	if _err = meosError(); _err != nil {
 		return
@@ -1001,7 +1074,8 @@ func JsonbPathQueryArray(jb *Jsonb, jp *JsonPath, vars *Jsonb, silent bool, tz b
 
 // JsonbPathQueryFirst wraps MEOS C function jsonb_path_query_first.
 func JsonbPathQueryFirst(jb *Jsonb, jp *JsonPath, vars *Jsonb, silent bool, tz bool) (_r0 *Jsonb, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonb_path_query_first(jb._inner, jp._inner, vars._inner, C.bool(silent), C.bool(tz))
 	if _err = meosError(); _err != nil {
 		return
@@ -1013,7 +1087,8 @@ func JsonbPathQueryFirst(jb *Jsonb, jp *JsonPath, vars *Jsonb, silent bool, tz b
 func JsonpathIn(str string) (_r0 *JsonPath, _err error) {
 	_c_str := C.CString(str)
 	defer C.free(unsafe.Pointer(_c_str))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonpath_in(_c_str)
 	if _err = meosError(); _err != nil {
 		return
@@ -1023,7 +1098,8 @@ func JsonpathIn(str string) (_r0 *JsonPath, _err error) {
 
 // JsonpathCopy wraps MEOS C function jsonpath_copy.
 func JsonpathCopy(jp *JsonPath) (_r0 *JsonPath, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonpath_copy(jp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1033,7 +1109,8 @@ func JsonpathCopy(jp *JsonPath) (_r0 *JsonPath, _err error) {
 
 // JsonpathMemSize wraps MEOS C function jsonpath_mem_size.
 func JsonpathMemSize(jp *JsonPath) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonpath_mem_size(jp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1044,7 +1121,8 @@ func JsonpathMemSize(jp *JsonPath) (_r0 int, _err error) {
 // JsonpathOut wraps MEOS C function jsonpath_out.
 func JsonpathOut(jp *JsonPath) (_r0 string, _err error) {
 	var _size C.size_t
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonpath_out(jp._inner, &_size)
 	if _err = meosError(); _err != nil {
 		return
@@ -1057,7 +1135,8 @@ func JsonpathOut(jp *JsonPath) (_r0 string, _err error) {
 func JsonbsetIn(str string) (_r0 *Set, _err error) {
 	_c_str := C.CString(str)
 	defer C.free(unsafe.Pointer(_c_str))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonbset_in(_c_str)
 	if _err = meosError(); _err != nil {
 		return
@@ -1071,7 +1150,8 @@ func JsonbsetMake(values unsafe.Pointer, count int) (_r0 *Set, _err error) {
 	if _n_count, _err = Int32Of(count, "JsonbsetMake(count)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonbset_make((**C.Jsonb)(unsafe.Pointer(values)), C.int(_n_count))
 	if _err = meosError(); _err != nil {
 		return
@@ -1081,7 +1161,8 @@ func JsonbsetMake(values unsafe.Pointer, count int) (_r0 *Set, _err error) {
 
 // JsonbToSet wraps MEOS C function jsonb_to_set.
 func JsonbToSet(jb *Jsonb) (_r0 *Set, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonb_to_set(jb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1091,7 +1172,8 @@ func JsonbToSet(jb *Jsonb) (_r0 *Set, _err error) {
 
 // JsonbsetToTextset wraps MEOS C function jsonbset_to_textset.
 func JsonbsetToTextset(s *Set) (_r0 *Set, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonbset_to_textset(s._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1101,7 +1183,8 @@ func JsonbsetToTextset(s *Set) (_r0 *Set, _err error) {
 
 // TextsetToJsonbset wraps MEOS C function textset_to_jsonbset.
 func TextsetToJsonbset(s *Set) (_r0 *Set, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.textset_to_jsonbset(s._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1111,7 +1194,8 @@ func TextsetToJsonbset(s *Set) (_r0 *Set, _err error) {
 
 // JsonbsetEndValue wraps MEOS C function jsonbset_end_value.
 func JsonbsetEndValue(s *Set) (_r0 *Jsonb, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonbset_end_value(s._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1121,7 +1205,8 @@ func JsonbsetEndValue(s *Set) (_r0 *Jsonb, _err error) {
 
 // JsonbsetStartValue wraps MEOS C function jsonbset_start_value.
 func JsonbsetStartValue(s *Set) (_r0 *Jsonb, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonbset_start_value(s._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1136,7 +1221,8 @@ func JsonbsetValueN(s *Set, n int) (_r0 bool, _r1 *Jsonb, _err error) {
 		return
 	}
 	var _out_result *C.Jsonb
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonbset_value_n(s._inner, C.int(_n_n), &_out_result)
 	if _err = meosError(); _err != nil {
 		return
@@ -1146,7 +1232,8 @@ func JsonbsetValueN(s *Set, n int) (_r0 bool, _r1 *Jsonb, _err error) {
 
 // JsonbsetValues wraps MEOS C function jsonbset_values.
 func JsonbsetValues(s *Set, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonbset_values(s._inner, (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
@@ -1156,7 +1243,8 @@ func JsonbsetValues(s *Set, count unsafe.Pointer) (_r0 unsafe.Pointer, _err erro
 
 // ConcatJsonbJsonbset wraps MEOS C function concat_jsonb_jsonbset.
 func ConcatJsonbJsonbset(jb *Jsonb, s *Set) (_r0 *Set, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.concat_jsonb_jsonbset(jb._inner, s._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1166,7 +1254,8 @@ func ConcatJsonbJsonbset(jb *Jsonb, s *Set) (_r0 *Set, _err error) {
 
 // ConcatJsonbsetJsonb wraps MEOS C function concat_jsonbset_jsonb.
 func ConcatJsonbsetJsonb(s *Set, jb *Jsonb) (_r0 *Set, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.concat_jsonbset_jsonb(s._inner, jb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1176,7 +1265,8 @@ func ConcatJsonbsetJsonb(s *Set, jb *Jsonb) (_r0 *Set, _err error) {
 
 // JsonbsetArrayLength wraps MEOS C function jsonbset_array_length.
 func JsonbsetArrayLength(set *Set) (_r0 *Set, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonbset_array_length(set._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1188,7 +1278,8 @@ func JsonbsetArrayLength(set *Set) (_r0 *Set, _err error) {
 func JsonbsetObjectField(set *Set, key string, null_handle NullHandleType) (_r0 *Set, _err error) {
 	_c_key := cText(key)
 	defer C.free(unsafe.Pointer(_c_key))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonbset_object_field(set._inner, _c_key, C.nullHandleType(null_handle))
 	if _err = meosError(); _err != nil {
 		return
@@ -1200,7 +1291,8 @@ func JsonbsetObjectField(set *Set, key string, null_handle NullHandleType) (_r0 
 func JsonbsetObjectFieldText(set *Set, key string, null_handle NullHandleType) (_r0 *Set, _err error) {
 	_c_key := cText(key)
 	defer C.free(unsafe.Pointer(_c_key))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonbset_object_field_text(set._inner, _c_key, C.nullHandleType(null_handle))
 	if _err = meosError(); _err != nil {
 		return
@@ -1214,7 +1306,8 @@ func JsonbsetArrayElement(set *Set, idx int, null_handle NullHandleType) (_r0 *S
 	if _n_idx, _err = Int32Of(idx, "JsonbsetArrayElement(idx)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonbset_array_element(set._inner, C.int(_n_idx), C.nullHandleType(null_handle))
 	if _err = meosError(); _err != nil {
 		return
@@ -1228,7 +1321,8 @@ func JsonbsetArrayElementText(set *Set, idx int, null_handle NullHandleType) (_r
 	if _n_idx, _err = Int32Of(idx, "JsonbsetArrayElementText(idx)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonbset_array_element_text(set._inner, C.int(_n_idx), C.nullHandleType(null_handle))
 	if _err = meosError(); _err != nil {
 		return
@@ -1242,7 +1336,8 @@ func JsonbsetDeleteIndex(set *Set, idx int) (_r0 *Set, _err error) {
 	if _n_idx, _err = Int32Of(idx, "JsonbsetDeleteIndex(idx)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonbset_delete_index(set._inner, C.int(_n_idx))
 	if _err = meosError(); _err != nil {
 		return
@@ -1254,7 +1349,8 @@ func JsonbsetDeleteIndex(set *Set, idx int) (_r0 *Set, _err error) {
 func JsonbsetDelete(set *Set, key string) (_r0 *Set, _err error) {
 	_c_key := cText(key)
 	defer C.free(unsafe.Pointer(_c_key))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonbset_delete(set._inner, _c_key)
 	if _err = meosError(); _err != nil {
 		return
@@ -1268,7 +1364,8 @@ func JsonbsetDeleteArray(set *Set, keys unsafe.Pointer, count int) (_r0 *Set, _e
 	if _n_count, _err = Int32Of(count, "JsonbsetDeleteArray(count)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonbset_delete_array(set._inner, (**C.text)(unsafe.Pointer(keys)), C.int(_n_count))
 	if _err = meosError(); _err != nil {
 		return
@@ -1280,7 +1377,8 @@ func JsonbsetDeleteArray(set *Set, keys unsafe.Pointer, count int) (_r0 *Set, _e
 func JsonbsetExists(set *Set, key string, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	_c_key := cText(key)
 	defer C.free(unsafe.Pointer(_c_key))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonbset_exists(set._inner, _c_key, (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
@@ -1294,7 +1392,8 @@ func JsonbsetExistsArray(set *Set, keys unsafe.Pointer, count int, any bool, res
 	if _n_count, _err = Int32Of(count, "JsonbsetExistsArray(count)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonbset_exists_array(set._inner, (**C.text)(unsafe.Pointer(keys)), C.int(_n_count), C.bool(any), (*C.int)(unsafe.Pointer(rescount)))
 	if _err = meosError(); _err != nil {
 		return
@@ -1308,7 +1407,8 @@ func JsonbsetSet(set *Set, keys unsafe.Pointer, count int, newjb *Jsonb, create 
 	if _n_count, _err = Int32Of(count, "JsonbsetSet(count)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonbset_set(set._inner, (**C.text)(unsafe.Pointer(keys)), C.int(_n_count), newjb._inner, C.bool(create))
 	if _err = meosError(); _err != nil {
 		return
@@ -1324,7 +1424,8 @@ func JsonbsetSetLax(set *Set, keys unsafe.Pointer, count int, newjb *Jsonb, crea
 	}
 	_c_null_handle := cText(null_handle)
 	defer C.free(unsafe.Pointer(_c_null_handle))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonbset_set_lax(set._inner, (**C.text)(unsafe.Pointer(keys)), C.int(_n_count), newjb.Inner(), C.bool(create), _c_null_handle)
 	if _err = meosError(); _err != nil {
 		return
@@ -1336,7 +1437,8 @@ func JsonbsetSetLax(set *Set, keys unsafe.Pointer, count int, newjb *Jsonb, crea
 func JsonbsetToAlphanumset(set *Set, key string, settype MeosType, null_handle NullHandleType) (_r0 *Set, _err error) {
 	_c_key := C.CString(key)
 	defer C.free(unsafe.Pointer(_c_key))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonbset_to_alphanumset(set._inner, _c_key, C.MeosType(settype), C.nullHandleType(null_handle))
 	if _err = meosError(); _err != nil {
 		return
@@ -1348,7 +1450,8 @@ func JsonbsetToAlphanumset(set *Set, key string, settype MeosType, null_handle N
 func JsonbsetToIntset(set *Set, key string, null_handle NullHandleType) (_r0 *Set, _err error) {
 	_c_key := C.CString(key)
 	defer C.free(unsafe.Pointer(_c_key))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonbset_to_intset(set._inner, _c_key, C.nullHandleType(null_handle))
 	if _err = meosError(); _err != nil {
 		return
@@ -1360,7 +1463,8 @@ func JsonbsetToIntset(set *Set, key string, null_handle NullHandleType) (_r0 *Se
 func JsonbsetToBigintset(set *Set, key string, null_handle NullHandleType) (_r0 *Set, _err error) {
 	_c_key := C.CString(key)
 	defer C.free(unsafe.Pointer(_c_key))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonbset_to_bigintset(set._inner, _c_key, C.nullHandleType(null_handle))
 	if _err = meosError(); _err != nil {
 		return
@@ -1372,7 +1476,8 @@ func JsonbsetToBigintset(set *Set, key string, null_handle NullHandleType) (_r0 
 func JsonbsetToFloatset(set *Set, key string, null_handle NullHandleType) (_r0 *Set, _err error) {
 	_c_key := C.CString(key)
 	defer C.free(unsafe.Pointer(_c_key))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonbset_to_floatset(set._inner, _c_key, C.nullHandleType(null_handle))
 	if _err = meosError(); _err != nil {
 		return
@@ -1384,7 +1489,8 @@ func JsonbsetToFloatset(set *Set, key string, null_handle NullHandleType) (_r0 *
 func JsonbsetToTextsetKey(set *Set, key string, null_handle NullHandleType) (_r0 *Set, _err error) {
 	_c_key := C.CString(key)
 	defer C.free(unsafe.Pointer(_c_key))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonbset_to_textset_key(set._inner, _c_key, C.nullHandleType(null_handle))
 	if _err = meosError(); _err != nil {
 		return
@@ -1394,7 +1500,8 @@ func JsonbsetToTextsetKey(set *Set, key string, null_handle NullHandleType) (_r0
 
 // JsonbsetStripNulls wraps MEOS C function jsonbset_strip_nulls.
 func JsonbsetStripNulls(set *Set, strip_in_arrays bool) (_r0 *Set, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonbset_strip_nulls(set._inner, C.bool(strip_in_arrays))
 	if _err = meosError(); _err != nil {
 		return
@@ -1404,7 +1511,8 @@ func JsonbsetStripNulls(set *Set, strip_in_arrays bool) (_r0 *Set, _err error) {
 
 // JsonbsetPretty wraps MEOS C function jsonbset_pretty.
 func JsonbsetPretty(set *Set) (_r0 *Set, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonbset_pretty(set._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1418,7 +1526,8 @@ func JsonbsetDeletePath(set *Set, path_elems unsafe.Pointer, path_len int) (_r0 
 	if _n_path_len, _err = Int32Of(path_len, "JsonbsetDeletePath(path_len)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonbset_delete_path(set._inner, (**C.text)(unsafe.Pointer(path_elems)), C.int(_n_path_len))
 	if _err = meosError(); _err != nil {
 		return
@@ -1432,7 +1541,8 @@ func JsonbsetExtractPath(set *Set, path_elems unsafe.Pointer, path_len int, null
 	if _n_path_len, _err = Int32Of(path_len, "JsonbsetExtractPath(path_len)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonbset_extract_path(set._inner, (**C.text)(unsafe.Pointer(path_elems)), C.int(_n_path_len), C.nullHandleType(null_handle))
 	if _err = meosError(); _err != nil {
 		return
@@ -1446,7 +1556,8 @@ func JsonbsetExtractPathText(set *Set, path_elems unsafe.Pointer, path_len int, 
 	if _n_path_len, _err = Int32Of(path_len, "JsonbsetExtractPathText(path_len)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonbset_extract_path_text(set._inner, (**C.text)(unsafe.Pointer(path_elems)), C.int(_n_path_len), C.nullHandleType(null_handle))
 	if _err = meosError(); _err != nil {
 		return
@@ -1460,7 +1571,8 @@ func JsonbsetInsert(set *Set, path_elems unsafe.Pointer, path_len int, newjb *Js
 	if _n_path_len, _err = Int32Of(path_len, "JsonbsetInsert(path_len)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonbset_insert(set._inner, (**C.text)(unsafe.Pointer(path_elems)), C.int(_n_path_len), newjb._inner, C.bool(after))
 	if _err = meosError(); _err != nil {
 		return
@@ -1470,7 +1582,8 @@ func JsonbsetInsert(set *Set, path_elems unsafe.Pointer, path_len int, newjb *Js
 
 // JsonbsetPathExists wraps MEOS C function jsonbset_path_exists.
 func JsonbsetPathExists(set *Set, jp *JsonPath, vars *Jsonb, silent bool, tz bool, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonbset_path_exists(set._inner, jp._inner, vars._inner, C.bool(silent), C.bool(tz), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
@@ -1480,7 +1593,8 @@ func JsonbsetPathExists(set *Set, jp *JsonPath, vars *Jsonb, silent bool, tz boo
 
 // JsonbsetPathMatch wraps MEOS C function jsonbset_path_match.
 func JsonbsetPathMatch(set *Set, jp *JsonPath, vars *Jsonb, silent bool, tz bool, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonbset_path_match(set._inner, jp._inner, vars._inner, C.bool(silent), C.bool(tz), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
@@ -1490,7 +1604,8 @@ func JsonbsetPathMatch(set *Set, jp *JsonPath, vars *Jsonb, silent bool, tz bool
 
 // JsonbsetPathQueryArray wraps MEOS C function jsonbset_path_query_array.
 func JsonbsetPathQueryArray(set *Set, jp *JsonPath, vars *Jsonb, silent bool, tz bool) (_r0 *Set, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonbset_path_query_array(set._inner, jp._inner, vars._inner, C.bool(silent), C.bool(tz))
 	if _err = meosError(); _err != nil {
 		return
@@ -1500,7 +1615,8 @@ func JsonbsetPathQueryArray(set *Set, jp *JsonPath, vars *Jsonb, silent bool, tz
 
 // JsonbsetPathQueryFirst wraps MEOS C function jsonbset_path_query_first.
 func JsonbsetPathQueryFirst(set *Set, jp *JsonPath, vars *Jsonb, silent bool, tz bool) (_r0 *Set, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonbset_path_query_first(set._inner, jp._inner, vars._inner, C.bool(silent), C.bool(tz))
 	if _err = meosError(); _err != nil {
 		return
@@ -1514,7 +1630,8 @@ func JsonbsetArrayElementCommon(set *Set, idx int, astext bool, null_handle Null
 	if _n_idx, _err = Int32Of(idx, "JsonbsetArrayElementCommon(idx)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonbset_array_element_common(set._inner, C.int(_n_idx), C.bool(astext), C.nullHandleType(null_handle))
 	if _err = meosError(); _err != nil {
 		return
@@ -1528,7 +1645,8 @@ func JsonbsetExtractPathCommon(set *Set, path_elems unsafe.Pointer, path_len int
 	if _n_path_len, _err = Int32Of(path_len, "JsonbsetExtractPathCommon(path_len)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonbset_extract_path_common(set._inner, (**C.text)(unsafe.Pointer(path_elems)), C.int(_n_path_len), C.bool(astext), C.nullHandleType(null_handle))
 	if _err = meosError(); _err != nil {
 		return
@@ -1540,7 +1658,8 @@ func JsonbsetExtractPathCommon(set *Set, path_elems unsafe.Pointer, path_len int
 func JsonbsetObjectFieldCommon(set *Set, key string, astext bool, null_handle NullHandleType) (_r0 *Set, _err error) {
 	_c_key := cText(key)
 	defer C.free(unsafe.Pointer(_c_key))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonbset_object_field_common(set._inner, _c_key, C.bool(astext), C.nullHandleType(null_handle))
 	if _err = meosError(); _err != nil {
 		return
@@ -1550,7 +1669,8 @@ func JsonbsetObjectFieldCommon(set *Set, key string, astext bool, null_handle Nu
 
 // JsonbsetPathExistsIntl wraps MEOS C function jsonbset_path_exists_intl.
 func JsonbsetPathExistsIntl(set *Set, jp *JsonPath, vars *Jsonb, silent bool, tz bool, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonbset_path_exists_intl(set._inner, jp._inner, vars._inner, C.bool(silent), C.bool(tz), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
@@ -1560,7 +1680,8 @@ func JsonbsetPathExistsIntl(set *Set, jp *JsonPath, vars *Jsonb, silent bool, tz
 
 // JsonbsetPathMatchIntl wraps MEOS C function jsonbset_path_match_intl.
 func JsonbsetPathMatchIntl(set *Set, jp *JsonPath, vars *Jsonb, silent bool, tz bool, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonbset_path_match_intl(set._inner, jp._inner, vars._inner, C.bool(silent), C.bool(tz), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
@@ -1576,7 +1697,8 @@ func JsonbsetSetIntl(set *Set, keys unsafe.Pointer, count int, newjb *Jsonb, cre
 	}
 	_c_null_handle := cText(null_handle)
 	defer C.free(unsafe.Pointer(_c_null_handle))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonbset_set_intl(set._inner, (**C.text)(unsafe.Pointer(keys)), C.int(_n_count), newjb._inner, C.bool(create), _c_null_handle, C.bool(lax))
 	if _err = meosError(); _err != nil {
 		return
@@ -1586,7 +1708,8 @@ func JsonbsetSetIntl(set *Set, keys unsafe.Pointer, count int, newjb *Jsonb, cre
 
 // ContainedJsonbSet wraps MEOS C function contained_jsonb_set.
 func ContainedJsonbSet(jb *Jsonb, s *Set) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.contained_jsonb_set(jb._inner, s._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1596,7 +1719,8 @@ func ContainedJsonbSet(jb *Jsonb, s *Set) (_r0 bool, _err error) {
 
 // ContainsSetJsonb wraps MEOS C function contains_set_jsonb.
 func ContainsSetJsonb(s *Set, jb *Jsonb) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.contains_set_jsonb(s._inner, jb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1606,7 +1730,8 @@ func ContainsSetJsonb(s *Set, jb *Jsonb) (_r0 bool, _err error) {
 
 // IntersectionJsonbSet wraps MEOS C function intersection_jsonb_set.
 func IntersectionJsonbSet(jb *Jsonb, s *Set) (_r0 *Set, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.intersection_jsonb_set(jb._inner, s._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1616,7 +1741,8 @@ func IntersectionJsonbSet(jb *Jsonb, s *Set) (_r0 *Set, _err error) {
 
 // IntersectionSetJsonb wraps MEOS C function intersection_set_jsonb.
 func IntersectionSetJsonb(s *Set, jb *Jsonb) (_r0 *Set, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.intersection_set_jsonb(s._inner, jb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1626,7 +1752,8 @@ func IntersectionSetJsonb(s *Set, jb *Jsonb) (_r0 *Set, _err error) {
 
 // JsonbUnionTransfn wraps MEOS C function jsonb_union_transfn.
 func JsonbUnionTransfn(state *Set, jb *Jsonb) (_r0 *Set, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.jsonb_union_transfn(state.Inner(), jb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1636,7 +1763,8 @@ func JsonbUnionTransfn(state *Set, jb *Jsonb) (_r0 *Set, _err error) {
 
 // MinusJsonbSet wraps MEOS C function minus_jsonb_set.
 func MinusJsonbSet(jb *Jsonb, s *Set) (_r0 *Set, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.minus_jsonb_set(jb._inner, s._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1646,7 +1774,8 @@ func MinusJsonbSet(jb *Jsonb, s *Set) (_r0 *Set, _err error) {
 
 // MinusSetJsonb wraps MEOS C function minus_set_jsonb.
 func MinusSetJsonb(s *Set, jb *Jsonb) (_r0 *Set, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.minus_set_jsonb(s._inner, jb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1656,7 +1785,8 @@ func MinusSetJsonb(s *Set, jb *Jsonb) (_r0 *Set, _err error) {
 
 // UnionJsonbSet wraps MEOS C function union_jsonb_set.
 func UnionJsonbSet(jb *Jsonb, s *Set) (_r0 *Set, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.gunion_jsonb_set(jb._inner, s._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1666,7 +1796,8 @@ func UnionJsonbSet(jb *Jsonb, s *Set) (_r0 *Set, _err error) {
 
 // UnionSetJsonb wraps MEOS C function union_set_jsonb.
 func UnionSetJsonb(s *Set, jb *Jsonb) (_r0 *Set, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.gunion_set_jsonb(s._inner, jb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1678,7 +1809,8 @@ func UnionSetJsonb(s *Set, jb *Jsonb) (_r0 *Set, _err error) {
 func TjsonbFromMFJSON(str string) (_r0 *Temporal, _err error) {
 	_c_str := C.CString(str)
 	defer C.free(unsafe.Pointer(_c_str))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonb_from_mfjson(_c_str)
 	if _err = meosError(); _err != nil {
 		return
@@ -1690,7 +1822,8 @@ func TjsonbFromMFJSON(str string) (_r0 *Temporal, _err error) {
 func TjsonbIn(str string) (_r0 *Temporal, _err error) {
 	_c_str := C.CString(str)
 	defer C.free(unsafe.Pointer(_c_str))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonb_in(_c_str)
 	if _err = meosError(); _err != nil {
 		return
@@ -1702,7 +1835,8 @@ func TjsonbIn(str string) (_r0 *Temporal, _err error) {
 func TjsonbinstIn(str string) (_r0 *TInstant, _err error) {
 	_c_str := C.CString(str)
 	defer C.free(unsafe.Pointer(_c_str))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonbinst_in(_c_str)
 	if _err = meosError(); _err != nil {
 		return
@@ -1714,7 +1848,8 @@ func TjsonbinstIn(str string) (_r0 *TInstant, _err error) {
 func TjsonbseqIn(str string, interp InterpType) (_r0 *TSequence, _err error) {
 	_c_str := C.CString(str)
 	defer C.free(unsafe.Pointer(_c_str))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonbseq_in(_c_str, C.interpType(interp))
 	if _err = meosError(); _err != nil {
 		return
@@ -1726,7 +1861,8 @@ func TjsonbseqIn(str string, interp InterpType) (_r0 *TSequence, _err error) {
 func TjsonbseqsetIn(str string) (_r0 *TSequenceSet, _err error) {
 	_c_str := C.CString(str)
 	defer C.free(unsafe.Pointer(_c_str))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonbseqset_in(_c_str)
 	if _err = meosError(); _err != nil {
 		return
@@ -1736,7 +1872,8 @@ func TjsonbseqsetIn(str string) (_r0 *TSequenceSet, _err error) {
 
 // TjsonbFromBaseTemp wraps MEOS C function tjsonb_from_base_temp.
 func TjsonbFromBaseTemp(jsonb *Jsonb, temp *Temporal) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonb_from_base_temp(jsonb._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1746,7 +1883,8 @@ func TjsonbFromBaseTemp(jsonb *Jsonb, temp *Temporal) (_r0 *Temporal, _err error
 
 // TjsonbinstMake wraps MEOS C function tjsonbinst_make.
 func TjsonbinstMake(jsonb *Jsonb, t int64) (_r0 *TInstant, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonbinst_make(jsonb._inner, C.TimestampTz(t))
 	if _err = meosError(); _err != nil {
 		return
@@ -1756,7 +1894,8 @@ func TjsonbinstMake(jsonb *Jsonb, t int64) (_r0 *TInstant, _err error) {
 
 // TjsonbseqFromBaseTstzset wraps MEOS C function tjsonbseq_from_base_tstzset.
 func TjsonbseqFromBaseTstzset(jsonb *Jsonb, s *Set) (_r0 *TSequence, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonbseq_from_base_tstzset(jsonb._inner, s._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1766,7 +1905,8 @@ func TjsonbseqFromBaseTstzset(jsonb *Jsonb, s *Set) (_r0 *TSequence, _err error)
 
 // TjsonbseqFromBaseTstzspan wraps MEOS C function tjsonbseq_from_base_tstzspan.
 func TjsonbseqFromBaseTstzspan(jsonb *Jsonb, sp *Span) (_r0 *TSequence, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonbseq_from_base_tstzspan(jsonb._inner, sp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1776,7 +1916,8 @@ func TjsonbseqFromBaseTstzspan(jsonb *Jsonb, sp *Span) (_r0 *TSequence, _err err
 
 // TjsonbseqsetFromBaseTstzspanset wraps MEOS C function tjsonbseqset_from_base_tstzspanset.
 func TjsonbseqsetFromBaseTstzspanset(jsonb *Jsonb, ss *SpanSet) (_r0 *TSequenceSet, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonbseqset_from_base_tstzspanset(jsonb._inner, ss._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1786,7 +1927,8 @@ func TjsonbseqsetFromBaseTstzspanset(jsonb *Jsonb, ss *SpanSet) (_r0 *TSequenceS
 
 // TjsonbToTtext wraps MEOS C function tjsonb_to_ttext.
 func TjsonbToTtext(temp *Temporal) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonb_to_ttext(temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1796,7 +1938,8 @@ func TjsonbToTtext(temp *Temporal) (_r0 *Temporal, _err error) {
 
 // TtextToTjsonb wraps MEOS C function ttext_to_tjsonb.
 func TtextToTjsonb(temp *Temporal) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ttext_to_tjsonb(temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1806,7 +1949,8 @@ func TtextToTjsonb(temp *Temporal) (_r0 *Temporal, _err error) {
 
 // TjsonbEndValue wraps MEOS C function tjsonb_end_value.
 func TjsonbEndValue(temp *Temporal) (_r0 *Jsonb, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonb_end_value(temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1816,7 +1960,8 @@ func TjsonbEndValue(temp *Temporal) (_r0 *Jsonb, _err error) {
 
 // TjsonbStartValue wraps MEOS C function tjsonb_start_value.
 func TjsonbStartValue(temp *Temporal) (_r0 *Jsonb, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonb_start_value(temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1826,7 +1971,8 @@ func TjsonbStartValue(temp *Temporal) (_r0 *Jsonb, _err error) {
 
 // TjsonbValue wraps MEOS C function tjsonb_value.
 func TjsonbValue(temp *Temporal) (_r0 *Jsonb, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonb_value(temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1837,7 +1983,8 @@ func TjsonbValue(temp *Temporal) (_r0 *Jsonb, _err error) {
 // TjsonbValueAtTimestamptz wraps MEOS C function tjsonb_value_at_timestamptz.
 func TjsonbValueAtTimestamptz(temp *Temporal, t int64, strict bool) (_r0 bool, _r1 *Jsonb, _err error) {
 	var _out_value *C.Jsonb
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonb_value_at_timestamptz(temp._inner, C.TimestampTz(t), C.bool(strict), &_out_value)
 	if _err = meosError(); _err != nil {
 		return
@@ -1852,7 +1999,8 @@ func TjsonbValueN(temp *Temporal, n int) (_r0 bool, _r1 *Jsonb, _err error) {
 		return
 	}
 	var _out_result *C.Jsonb
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonb_value_n(temp._inner, C.int(_n_n), &_out_result)
 	if _err = meosError(); _err != nil {
 		return
@@ -1862,7 +2010,8 @@ func TjsonbValueN(temp *Temporal, n int) (_r0 bool, _r1 *Jsonb, _err error) {
 
 // TjsonbValues wraps MEOS C function tjsonb_values.
 func TjsonbValues(temp *Temporal, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonb_values(temp._inner, (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
@@ -1872,7 +2021,8 @@ func TjsonbValues(temp *Temporal, count unsafe.Pointer) (_r0 unsafe.Pointer, _er
 
 // TjsonbUnnest wraps MEOS C function tjsonb_unnest.
 func TjsonbUnnest(temp *Temporal, values unsafe.Pointer, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonb_unnest(temp._inner, (***C.Jsonb)(unsafe.Pointer(values)), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
@@ -1882,7 +2032,8 @@ func TjsonbUnnest(temp *Temporal, values unsafe.Pointer, count unsafe.Pointer) (
 
 // ConcatJsonbTjsonb wraps MEOS C function concat_jsonb_tjsonb.
 func ConcatJsonbTjsonb(jb *Jsonb, temp *Temporal) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.concat_jsonb_tjsonb(jb._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1892,7 +2043,8 @@ func ConcatJsonbTjsonb(jb *Jsonb, temp *Temporal) (_r0 *Temporal, _err error) {
 
 // ConcatTjsonbJsonb wraps MEOS C function concat_tjsonb_jsonb.
 func ConcatTjsonbJsonb(temp *Temporal, jb *Jsonb) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.concat_tjsonb_jsonb(temp._inner, jb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1902,7 +2054,8 @@ func ConcatTjsonbJsonb(temp *Temporal, jb *Jsonb) (_r0 *Temporal, _err error) {
 
 // ConcatTjsonbTjsonb wraps MEOS C function concat_tjsonb_tjsonb.
 func ConcatTjsonbTjsonb(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.concat_tjsonb_tjsonb(temp1._inner, temp2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1912,7 +2065,8 @@ func ConcatTjsonbTjsonb(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _err e
 
 // ContainedJsonbTjsonb wraps MEOS C function contained_jsonb_tjsonb.
 func ContainedJsonbTjsonb(jb *Jsonb, temp *Temporal) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.contained_jsonb_tjsonb(jb._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1922,7 +2076,8 @@ func ContainedJsonbTjsonb(jb *Jsonb, temp *Temporal) (_r0 *Temporal, _err error)
 
 // ContainedTjsonbJsonb wraps MEOS C function contained_tjsonb_jsonb.
 func ContainedTjsonbJsonb(temp *Temporal, jb *Jsonb) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.contained_tjsonb_jsonb(temp._inner, jb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1932,7 +2087,8 @@ func ContainedTjsonbJsonb(temp *Temporal, jb *Jsonb) (_r0 *Temporal, _err error)
 
 // ContainedTjsonbTjsonb wraps MEOS C function contained_tjsonb_tjsonb.
 func ContainedTjsonbTjsonb(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.contained_tjsonb_tjsonb(temp1._inner, temp2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1942,7 +2098,8 @@ func ContainedTjsonbTjsonb(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _er
 
 // ContainsJsonbTjsonb wraps MEOS C function contains_jsonb_tjsonb.
 func ContainsJsonbTjsonb(jb *Jsonb, temp *Temporal) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.contains_jsonb_tjsonb(jb._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1952,7 +2109,8 @@ func ContainsJsonbTjsonb(jb *Jsonb, temp *Temporal) (_r0 *Temporal, _err error) 
 
 // ContainsTjsonbJsonb wraps MEOS C function contains_tjsonb_jsonb.
 func ContainsTjsonbJsonb(temp *Temporal, jb *Jsonb) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.contains_tjsonb_jsonb(temp._inner, jb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1962,7 +2120,8 @@ func ContainsTjsonbJsonb(temp *Temporal, jb *Jsonb) (_r0 *Temporal, _err error) 
 
 // ContainsTjsonbTjsonb wraps MEOS C function contains_tjsonb_tjsonb.
 func ContainsTjsonbTjsonb(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.contains_tjsonb_tjsonb(temp1._inner, temp2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -1972,7 +2131,8 @@ func ContainsTjsonbTjsonb(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _err
 
 // NullhandletypeName wraps MEOS C function nullhandletype_name.
 func NullhandletypeName(handletype NullHandleType) (_r0 string, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.nullhandletype_name(C.nullHandleType(handletype))
 	if _err = meosError(); _err != nil {
 		return
@@ -1984,7 +2144,8 @@ func NullhandletypeName(handletype NullHandleType) (_r0 string, _err error) {
 func NullhandletypeFromString(str string) (_r0 NullHandleType, _err error) {
 	_c_str := C.CString(str)
 	defer C.free(unsafe.Pointer(_c_str))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.nullhandletype_from_string(_c_str)
 	if _err = meosError(); _err != nil {
 		return
@@ -1998,7 +2159,8 @@ func TjsonArrayElement(temp *Temporal, idx int, null_handle NullHandleType) (_r0
 	if _n_idx, _err = Int32Of(idx, "TjsonArrayElement(idx)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjson_array_element(temp._inner, C.int(_n_idx), C.nullHandleType(null_handle))
 	if _err = meosError(); _err != nil {
 		return
@@ -2008,7 +2170,8 @@ func TjsonArrayElement(temp *Temporal, idx int, null_handle NullHandleType) (_r0
 
 // TjsonArrayLength wraps MEOS C function tjson_array_length.
 func TjsonArrayLength(temp *Temporal) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjson_array_length(temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2022,7 +2185,8 @@ func TjsonExtractPath(temp *Temporal, path_elems unsafe.Pointer, path_len int, n
 	if _n_path_len, _err = Int32Of(path_len, "TjsonExtractPath(path_len)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjson_extract_path(temp._inner, (**C.text)(unsafe.Pointer(path_elems)), C.int(_n_path_len), C.nullHandleType(null_handle))
 	if _err = meosError(); _err != nil {
 		return
@@ -2034,7 +2198,8 @@ func TjsonExtractPath(temp *Temporal, path_elems unsafe.Pointer, path_len int, n
 func TjsonObjectField(temp *Temporal, key string, null_handle NullHandleType) (_r0 *Temporal, _err error) {
 	_c_key := cText(key)
 	defer C.free(unsafe.Pointer(_c_key))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjson_object_field(temp._inner, _c_key, C.nullHandleType(null_handle))
 	if _err = meosError(); _err != nil {
 		return
@@ -2044,7 +2209,8 @@ func TjsonObjectField(temp *Temporal, key string, null_handle NullHandleType) (_
 
 // TjsonStripNulls wraps MEOS C function tjson_strip_nulls.
 func TjsonStripNulls(temp *Temporal, strip_in_arrays bool) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjson_strip_nulls(temp._inner, C.bool(strip_in_arrays))
 	if _err = meosError(); _err != nil {
 		return
@@ -2058,7 +2224,8 @@ func TjsonbArrayElement(temp *Temporal, idx int, null_handle NullHandleType) (_r
 	if _n_idx, _err = Int32Of(idx, "TjsonbArrayElement(idx)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonb_array_element(temp._inner, C.int(_n_idx), C.nullHandleType(null_handle))
 	if _err = meosError(); _err != nil {
 		return
@@ -2072,7 +2239,8 @@ func TjsonbArrayElementText(temp *Temporal, idx int, null_handle NullHandleType)
 	if _n_idx, _err = Int32Of(idx, "TjsonbArrayElementText(idx)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonb_array_element_text(temp._inner, C.int(_n_idx), C.nullHandleType(null_handle))
 	if _err = meosError(); _err != nil {
 		return
@@ -2082,7 +2250,8 @@ func TjsonbArrayElementText(temp *Temporal, idx int, null_handle NullHandleType)
 
 // TjsonbArrayLength wraps MEOS C function tjsonb_array_length.
 func TjsonbArrayLength(temp *Temporal) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonb_array_length(temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2094,7 +2263,8 @@ func TjsonbArrayLength(temp *Temporal) (_r0 *Temporal, _err error) {
 func TjsonbDelete(temp *Temporal, key string) (_r0 *Temporal, _err error) {
 	_c_key := cText(key)
 	defer C.free(unsafe.Pointer(_c_key))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonb_delete(temp._inner, _c_key)
 	if _err = meosError(); _err != nil {
 		return
@@ -2108,7 +2278,8 @@ func TjsonbDeleteArray(temp *Temporal, keys unsafe.Pointer, count int) (_r0 *Tem
 	if _n_count, _err = Int32Of(count, "TjsonbDeleteArray(count)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonb_delete_array(temp._inner, (**C.text)(unsafe.Pointer(keys)), C.int(_n_count))
 	if _err = meosError(); _err != nil {
 		return
@@ -2122,7 +2293,8 @@ func TjsonbDeleteIndex(temp *Temporal, idx int) (_r0 *Temporal, _err error) {
 	if _n_idx, _err = Int32Of(idx, "TjsonbDeleteIndex(idx)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonb_delete_index(temp._inner, C.int(_n_idx))
 	if _err = meosError(); _err != nil {
 		return
@@ -2136,7 +2308,8 @@ func TjsonbDeletePath(temp *Temporal, path_elems unsafe.Pointer, path_len int) (
 	if _n_path_len, _err = Int32Of(path_len, "TjsonbDeletePath(path_len)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonb_delete_path(temp._inner, (**C.text)(unsafe.Pointer(path_elems)), C.int(_n_path_len))
 	if _err = meosError(); _err != nil {
 		return
@@ -2148,7 +2321,8 @@ func TjsonbDeletePath(temp *Temporal, path_elems unsafe.Pointer, path_len int) (
 func TjsonbExists(temp *Temporal, key string) (_r0 *Temporal, _err error) {
 	_c_key := cText(key)
 	defer C.free(unsafe.Pointer(_c_key))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonb_exists(temp._inner, _c_key)
 	if _err = meosError(); _err != nil {
 		return
@@ -2162,7 +2336,8 @@ func TjsonbExistsAll(temp *Temporal, keys unsafe.Pointer, count int) (_r0 *Tempo
 	if _n_count, _err = Int32Of(count, "TjsonbExistsAll(count)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonb_exists_all(temp._inner, (**C.text)(unsafe.Pointer(keys)), C.int(_n_count))
 	if _err = meosError(); _err != nil {
 		return
@@ -2176,7 +2351,8 @@ func TjsonbExistsAny(temp *Temporal, keys unsafe.Pointer, count int) (_r0 *Tempo
 	if _n_count, _err = Int32Of(count, "TjsonbExistsAny(count)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonb_exists_any(temp._inner, (**C.text)(unsafe.Pointer(keys)), C.int(_n_count))
 	if _err = meosError(); _err != nil {
 		return
@@ -2190,7 +2366,8 @@ func TjsonbExistsArray(temp *Temporal, keys unsafe.Pointer, count int, any bool)
 	if _n_count, _err = Int32Of(count, "TjsonbExistsArray(count)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonb_exists_array(temp._inner, (**C.text)(unsafe.Pointer(keys)), C.int(_n_count), C.bool(any))
 	if _err = meosError(); _err != nil {
 		return
@@ -2204,7 +2381,8 @@ func TjsonbExtractPath(temp *Temporal, path_elems unsafe.Pointer, path_len int, 
 	if _n_path_len, _err = Int32Of(path_len, "TjsonbExtractPath(path_len)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonb_extract_path(temp._inner, (**C.text)(unsafe.Pointer(path_elems)), C.int(_n_path_len), C.nullHandleType(null_handle))
 	if _err = meosError(); _err != nil {
 		return
@@ -2218,7 +2396,8 @@ func TjsonbExtractPathText(temp *Temporal, path_elems unsafe.Pointer, path_len i
 	if _n_path_len, _err = Int32Of(path_len, "TjsonbExtractPathText(path_len)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonb_extract_path_text(temp._inner, (**C.text)(unsafe.Pointer(path_elems)), C.int(_n_path_len), C.nullHandleType(null_handle))
 	if _err = meosError(); _err != nil {
 		return
@@ -2232,7 +2411,8 @@ func TjsonbInsert(temp *Temporal, keys unsafe.Pointer, count int, newjb *Jsonb, 
 	if _n_count, _err = Int32Of(count, "TjsonbInsert(count)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonb_insert(temp._inner, (**C.text)(unsafe.Pointer(keys)), C.int(_n_count), newjb._inner, C.bool(after))
 	if _err = meosError(); _err != nil {
 		return
@@ -2244,7 +2424,8 @@ func TjsonbInsert(temp *Temporal, keys unsafe.Pointer, count int, newjb *Jsonb, 
 func TjsonbObjectField(temp *Temporal, key string, null_handle NullHandleType) (_r0 *Temporal, _err error) {
 	_c_key := cText(key)
 	defer C.free(unsafe.Pointer(_c_key))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonb_object_field(temp._inner, _c_key, C.nullHandleType(null_handle))
 	if _err = meosError(); _err != nil {
 		return
@@ -2256,7 +2437,8 @@ func TjsonbObjectField(temp *Temporal, key string, null_handle NullHandleType) (
 func TjsonbObjectFieldText(temp *Temporal, key string, null_handle NullHandleType) (_r0 *Temporal, _err error) {
 	_c_key := cText(key)
 	defer C.free(unsafe.Pointer(_c_key))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonb_object_field_text(temp._inner, _c_key, C.nullHandleType(null_handle))
 	if _err = meosError(); _err != nil {
 		return
@@ -2266,7 +2448,8 @@ func TjsonbObjectFieldText(temp *Temporal, key string, null_handle NullHandleTyp
 
 // TjsonbPathExists wraps MEOS C function tjsonb_path_exists.
 func TjsonbPathExists(temp *Temporal, jp *JsonPath, vars *Jsonb, silent bool, tz bool) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonb_path_exists(temp._inner, jp._inner, vars._inner, C.bool(silent), C.bool(tz))
 	if _err = meosError(); _err != nil {
 		return
@@ -2276,7 +2459,8 @@ func TjsonbPathExists(temp *Temporal, jp *JsonPath, vars *Jsonb, silent bool, tz
 
 // TjsonbPathMatch wraps MEOS C function tjsonb_path_match.
 func TjsonbPathMatch(temp *Temporal, jp *JsonPath, vars *Jsonb, silent bool, tz bool) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonb_path_match(temp._inner, jp._inner, vars._inner, C.bool(silent), C.bool(tz))
 	if _err = meosError(); _err != nil {
 		return
@@ -2286,7 +2470,8 @@ func TjsonbPathMatch(temp *Temporal, jp *JsonPath, vars *Jsonb, silent bool, tz 
 
 // TjsonbPathQueryArray wraps MEOS C function tjsonb_path_query_array.
 func TjsonbPathQueryArray(temp *Temporal, jp *JsonPath, vars *Jsonb, silent bool, tz bool) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonb_path_query_array(temp._inner, jp._inner, vars._inner, C.bool(silent), C.bool(tz))
 	if _err = meosError(); _err != nil {
 		return
@@ -2296,7 +2481,8 @@ func TjsonbPathQueryArray(temp *Temporal, jp *JsonPath, vars *Jsonb, silent bool
 
 // TjsonbPathQueryFirst wraps MEOS C function tjsonb_path_query_first.
 func TjsonbPathQueryFirst(temp *Temporal, jp *JsonPath, vars *Jsonb, silent bool, tz bool) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonb_path_query_first(temp._inner, jp._inner, vars._inner, C.bool(silent), C.bool(tz))
 	if _err = meosError(); _err != nil {
 		return
@@ -2306,7 +2492,8 @@ func TjsonbPathQueryFirst(temp *Temporal, jp *JsonPath, vars *Jsonb, silent bool
 
 // TjsonbPretty wraps MEOS C function tjsonb_pretty.
 func TjsonbPretty(temp *Temporal) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonb_pretty(temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2320,7 +2507,8 @@ func TjsonbSet(temp *Temporal, keys unsafe.Pointer, count int, newjb *Jsonb, cre
 	if _n_count, _err = Int32Of(count, "TjsonbSet(count)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonb_set(temp._inner, (**C.text)(unsafe.Pointer(keys)), C.int(_n_count), newjb._inner, C.bool(create))
 	if _err = meosError(); _err != nil {
 		return
@@ -2336,7 +2524,8 @@ func TjsonbSetLax(temp *Temporal, keys unsafe.Pointer, count int, newjb *Jsonb, 
 	}
 	_c_null_handle := cText(null_handle)
 	defer C.free(unsafe.Pointer(_c_null_handle))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonb_set_lax(temp._inner, (**C.text)(unsafe.Pointer(keys)), C.int(_n_count), newjb.Inner(), C.bool(create), _c_null_handle)
 	if _err = meosError(); _err != nil {
 		return
@@ -2346,7 +2535,8 @@ func TjsonbSetLax(temp *Temporal, keys unsafe.Pointer, count int, newjb *Jsonb, 
 
 // TjsonbStripNulls wraps MEOS C function tjsonb_strip_nulls.
 func TjsonbStripNulls(temp *Temporal, strip_in_arrays bool) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonb_strip_nulls(temp._inner, C.bool(strip_in_arrays))
 	if _err = meosError(); _err != nil {
 		return
@@ -2358,7 +2548,8 @@ func TjsonbStripNulls(temp *Temporal, strip_in_arrays bool) (_r0 *Temporal, _err
 func TjsonbToTbigint(temp *Temporal, key string, null_handle NullHandleType) (_r0 *Temporal, _err error) {
 	_c_key := C.CString(key)
 	defer C.free(unsafe.Pointer(_c_key))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonb_to_tbigint(temp._inner, _c_key, C.nullHandleType(null_handle))
 	if _err = meosError(); _err != nil {
 		return
@@ -2370,7 +2561,8 @@ func TjsonbToTbigint(temp *Temporal, key string, null_handle NullHandleType) (_r
 func TjsonbToTbool(temp *Temporal, key string, null_handle NullHandleType) (_r0 *Temporal, _err error) {
 	_c_key := C.CString(key)
 	defer C.free(unsafe.Pointer(_c_key))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonb_to_tbool(temp._inner, _c_key, C.nullHandleType(null_handle))
 	if _err = meosError(); _err != nil {
 		return
@@ -2382,7 +2574,8 @@ func TjsonbToTbool(temp *Temporal, key string, null_handle NullHandleType) (_r0 
 func TjsonbToTfloat(temp *Temporal, key string, interp InterpType, null_handle NullHandleType) (_r0 *Temporal, _err error) {
 	_c_key := C.CString(key)
 	defer C.free(unsafe.Pointer(_c_key))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonb_to_tfloat(temp._inner, _c_key, C.interpType(interp), C.nullHandleType(null_handle))
 	if _err = meosError(); _err != nil {
 		return
@@ -2394,7 +2587,8 @@ func TjsonbToTfloat(temp *Temporal, key string, interp InterpType, null_handle N
 func TjsonbToTgeogpoint(temp *Temporal, key string, interp InterpType, null_handle NullHandleType) (_r0 *Temporal, _err error) {
 	_c_key := C.CString(key)
 	defer C.free(unsafe.Pointer(_c_key))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonb_to_tgeogpoint(temp._inner, _c_key, C.interpType(interp), C.nullHandleType(null_handle))
 	if _err = meosError(); _err != nil {
 		return
@@ -2406,7 +2600,8 @@ func TjsonbToTgeogpoint(temp *Temporal, key string, interp InterpType, null_hand
 func TjsonbToTgeography(temp *Temporal, key string, null_handle NullHandleType) (_r0 *Temporal, _err error) {
 	_c_key := C.CString(key)
 	defer C.free(unsafe.Pointer(_c_key))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonb_to_tgeography(temp._inner, _c_key, C.nullHandleType(null_handle))
 	if _err = meosError(); _err != nil {
 		return
@@ -2418,7 +2613,8 @@ func TjsonbToTgeography(temp *Temporal, key string, null_handle NullHandleType) 
 func TjsonbToTgeometry(temp *Temporal, key string, null_handle NullHandleType) (_r0 *Temporal, _err error) {
 	_c_key := C.CString(key)
 	defer C.free(unsafe.Pointer(_c_key))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonb_to_tgeometry(temp._inner, _c_key, C.nullHandleType(null_handle))
 	if _err = meosError(); _err != nil {
 		return
@@ -2430,7 +2626,8 @@ func TjsonbToTgeometry(temp *Temporal, key string, null_handle NullHandleType) (
 func TjsonbToTgeompoint(temp *Temporal, key string, interp InterpType, null_handle NullHandleType) (_r0 *Temporal, _err error) {
 	_c_key := C.CString(key)
 	defer C.free(unsafe.Pointer(_c_key))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonb_to_tgeompoint(temp._inner, _c_key, C.interpType(interp), C.nullHandleType(null_handle))
 	if _err = meosError(); _err != nil {
 		return
@@ -2442,7 +2639,8 @@ func TjsonbToTgeompoint(temp *Temporal, key string, interp InterpType, null_hand
 func TjsonbToTint(temp *Temporal, key string, null_handle NullHandleType) (_r0 *Temporal, _err error) {
 	_c_key := C.CString(key)
 	defer C.free(unsafe.Pointer(_c_key))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonb_to_tint(temp._inner, _c_key, C.nullHandleType(null_handle))
 	if _err = meosError(); _err != nil {
 		return
@@ -2454,7 +2652,8 @@ func TjsonbToTint(temp *Temporal, key string, null_handle NullHandleType) (_r0 *
 func TjsonbToTtextKey(temp *Temporal, key string, null_handle NullHandleType) (_r0 *Temporal, _err error) {
 	_c_key := C.CString(key)
 	defer C.free(unsafe.Pointer(_c_key))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonb_to_ttext_key(temp._inner, _c_key, C.nullHandleType(null_handle))
 	if _err = meosError(); _err != nil {
 		return
@@ -2466,7 +2665,8 @@ func TjsonbToTtextKey(temp *Temporal, key string, null_handle NullHandleType) (_
 func TjsonObjectFieldCommon(temp *Temporal, key string, astext bool, null_handle NullHandleType) (_r0 *Temporal, _err error) {
 	_c_key := cText(key)
 	defer C.free(unsafe.Pointer(_c_key))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjson_object_field_common(temp._inner, _c_key, C.bool(astext), C.nullHandleType(null_handle))
 	if _err = meosError(); _err != nil {
 		return
@@ -2480,7 +2680,8 @@ func TjsonbArrayElementCommon(temp *Temporal, idx int, astext bool, null_handle 
 	if _n_idx, _err = Int32Of(idx, "TjsonbArrayElementCommon(idx)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonb_array_element_common(temp._inner, C.int(_n_idx), C.bool(astext), C.nullHandleType(null_handle))
 	if _err = meosError(); _err != nil {
 		return
@@ -2494,7 +2695,8 @@ func TjsonbExtractPathCommon(temp *Temporal, path_elems unsafe.Pointer, path_len
 	if _n_path_len, _err = Int32Of(path_len, "TjsonbExtractPathCommon(path_len)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonb_extract_path_common(temp._inner, (**C.text)(unsafe.Pointer(path_elems)), C.int(_n_path_len), C.bool(astext), C.nullHandleType(null_handle))
 	if _err = meosError(); _err != nil {
 		return
@@ -2506,7 +2708,8 @@ func TjsonbExtractPathCommon(temp *Temporal, path_elems unsafe.Pointer, path_len
 func TjsonbObjectFieldCommon(temp *Temporal, key string, astext bool, null_handle NullHandleType) (_r0 *Temporal, _err error) {
 	_c_key := cText(key)
 	defer C.free(unsafe.Pointer(_c_key))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonb_object_field_common(temp._inner, _c_key, C.bool(astext), C.nullHandleType(null_handle))
 	if _err = meosError(); _err != nil {
 		return
@@ -2516,7 +2719,8 @@ func TjsonbObjectFieldCommon(temp *Temporal, key string, astext bool, null_handl
 
 // TjsonbPathExistsIntl wraps MEOS C function tjsonb_path_exists_intl.
 func TjsonbPathExistsIntl(temp *Temporal, jp *JsonPath, vars *Jsonb, silent bool, tz bool) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonb_path_exists_intl(temp._inner, jp._inner, vars._inner, C.bool(silent), C.bool(tz))
 	if _err = meosError(); _err != nil {
 		return
@@ -2526,7 +2730,8 @@ func TjsonbPathExistsIntl(temp *Temporal, jp *JsonPath, vars *Jsonb, silent bool
 
 // TjsonbPathMatchIntl wraps MEOS C function tjsonb_path_match_intl.
 func TjsonbPathMatchIntl(temp *Temporal, jp *JsonPath, vars *Jsonb, silent bool, tz bool) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonb_path_match_intl(temp._inner, jp._inner, vars._inner, C.bool(silent), C.bool(tz))
 	if _err = meosError(); _err != nil {
 		return
@@ -2542,7 +2747,8 @@ func TjsonbSetIntl(temp *Temporal, keys unsafe.Pointer, count int, newjb *Jsonb,
 	}
 	_c_null_handle := cText(null_handle)
 	defer C.free(unsafe.Pointer(_c_null_handle))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonb_set_intl(temp._inner, (**C.text)(unsafe.Pointer(keys)), C.int(_n_count), newjb._inner, C.bool(create), _c_null_handle, C.bool(lax))
 	if _err = meosError(); _err != nil {
 		return
@@ -2552,7 +2758,8 @@ func TjsonbSetIntl(temp *Temporal, keys unsafe.Pointer, count int, newjb *Jsonb,
 
 // TjsonbAtValue wraps MEOS C function tjsonb_at_value.
 func TjsonbAtValue(temp *Temporal, jsb *Jsonb) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonb_at_value(temp._inner, jsb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2562,7 +2769,8 @@ func TjsonbAtValue(temp *Temporal, jsb *Jsonb) (_r0 *Temporal, _err error) {
 
 // TjsonbMinusValue wraps MEOS C function tjsonb_minus_value.
 func TjsonbMinusValue(temp *Temporal, jsb *Jsonb) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tjsonb_minus_value(temp._inner, jsb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2572,7 +2780,8 @@ func TjsonbMinusValue(temp *Temporal, jsb *Jsonb) (_r0 *Temporal, _err error) {
 
 // AlwaysEqJsonbTjsonb wraps MEOS C function always_eq_jsonb_tjsonb.
 func AlwaysEqJsonbTjsonb(jb *Jsonb, temp *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.always_eq_jsonb_tjsonb(jb._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2582,7 +2791,8 @@ func AlwaysEqJsonbTjsonb(jb *Jsonb, temp *Temporal) (_r0 int, _err error) {
 
 // AlwaysEqTjsonbJsonb wraps MEOS C function always_eq_tjsonb_jsonb.
 func AlwaysEqTjsonbJsonb(temp *Temporal, jb *Jsonb) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.always_eq_tjsonb_jsonb(temp._inner, jb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2592,7 +2802,8 @@ func AlwaysEqTjsonbJsonb(temp *Temporal, jb *Jsonb) (_r0 int, _err error) {
 
 // AlwaysEqTjsonbTjsonb wraps MEOS C function always_eq_tjsonb_tjsonb.
 func AlwaysEqTjsonbTjsonb(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.always_eq_tjsonb_tjsonb(temp1._inner, temp2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2602,7 +2813,8 @@ func AlwaysEqTjsonbTjsonb(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error
 
 // AlwaysNeJsonbTjsonb wraps MEOS C function always_ne_jsonb_tjsonb.
 func AlwaysNeJsonbTjsonb(jb *Jsonb, temp *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.always_ne_jsonb_tjsonb(jb._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2612,7 +2824,8 @@ func AlwaysNeJsonbTjsonb(jb *Jsonb, temp *Temporal) (_r0 int, _err error) {
 
 // AlwaysNeTjsonbJsonb wraps MEOS C function always_ne_tjsonb_jsonb.
 func AlwaysNeTjsonbJsonb(temp *Temporal, jb *Jsonb) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.always_ne_tjsonb_jsonb(temp._inner, jb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2622,7 +2835,8 @@ func AlwaysNeTjsonbJsonb(temp *Temporal, jb *Jsonb) (_r0 int, _err error) {
 
 // AlwaysNeTjsonbTjsonb wraps MEOS C function always_ne_tjsonb_tjsonb.
 func AlwaysNeTjsonbTjsonb(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.always_ne_tjsonb_tjsonb(temp1._inner, temp2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2632,7 +2846,8 @@ func AlwaysNeTjsonbTjsonb(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error
 
 // EverEqJsonbTjsonb wraps MEOS C function ever_eq_jsonb_tjsonb.
 func EverEqJsonbTjsonb(jb *Jsonb, temp *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ever_eq_jsonb_tjsonb(jb._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2642,7 +2857,8 @@ func EverEqJsonbTjsonb(jb *Jsonb, temp *Temporal) (_r0 int, _err error) {
 
 // EverEqTjsonbJsonb wraps MEOS C function ever_eq_tjsonb_jsonb.
 func EverEqTjsonbJsonb(temp *Temporal, jb *Jsonb) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ever_eq_tjsonb_jsonb(temp._inner, jb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2652,7 +2868,8 @@ func EverEqTjsonbJsonb(temp *Temporal, jb *Jsonb) (_r0 int, _err error) {
 
 // EverEqTjsonbTjsonb wraps MEOS C function ever_eq_tjsonb_tjsonb.
 func EverEqTjsonbTjsonb(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ever_eq_tjsonb_tjsonb(temp1._inner, temp2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2662,7 +2879,8 @@ func EverEqTjsonbTjsonb(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) 
 
 // EverNeJsonbTjsonb wraps MEOS C function ever_ne_jsonb_tjsonb.
 func EverNeJsonbTjsonb(jb *Jsonb, temp *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ever_ne_jsonb_tjsonb(jb._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2672,7 +2890,8 @@ func EverNeJsonbTjsonb(jb *Jsonb, temp *Temporal) (_r0 int, _err error) {
 
 // EverNeTjsonbJsonb wraps MEOS C function ever_ne_tjsonb_jsonb.
 func EverNeTjsonbJsonb(temp *Temporal, jb *Jsonb) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ever_ne_tjsonb_jsonb(temp._inner, jb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2682,7 +2901,8 @@ func EverNeTjsonbJsonb(temp *Temporal, jb *Jsonb) (_r0 int, _err error) {
 
 // EverNeTjsonbTjsonb wraps MEOS C function ever_ne_tjsonb_tjsonb.
 func EverNeTjsonbTjsonb(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ever_ne_tjsonb_tjsonb(temp1._inner, temp2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2692,7 +2912,8 @@ func EverNeTjsonbTjsonb(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) 
 
 // TeqJsonbTjsonb wraps MEOS C function teq_jsonb_tjsonb.
 func TeqJsonbTjsonb(jb *Jsonb, temp *Temporal) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.teq_jsonb_tjsonb(jb._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2702,7 +2923,8 @@ func TeqJsonbTjsonb(jb *Jsonb, temp *Temporal) (_r0 *Temporal, _err error) {
 
 // TeqTjsonbJsonb wraps MEOS C function teq_tjsonb_jsonb.
 func TeqTjsonbJsonb(temp *Temporal, jb *Jsonb) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.teq_tjsonb_jsonb(temp._inner, jb._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2712,7 +2934,8 @@ func TeqTjsonbJsonb(temp *Temporal, jb *Jsonb) (_r0 *Temporal, _err error) {
 
 // TneJsonbTjsonb wraps MEOS C function tne_jsonb_tjsonb.
 func TneJsonbTjsonb(jb *Jsonb, temp *Temporal) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tne_jsonb_tjsonb(jb._inner, temp._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -2722,7 +2945,8 @@ func TneJsonbTjsonb(jb *Jsonb, temp *Temporal) (_r0 *Temporal, _err error) {
 
 // TneTjsonbJsonb wraps MEOS C function tne_tjsonb_jsonb.
 func TneTjsonbJsonb(temp *Temporal, jb *Jsonb) (_r0 *Temporal, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.tne_tjsonb_jsonb(temp._inner, jb._inner)
 	if _err = meosError(); _err != nil {
 		return

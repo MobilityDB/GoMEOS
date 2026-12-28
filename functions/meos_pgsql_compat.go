@@ -139,7 +139,8 @@ var _ = unsafe.Pointer(nil)
 
 // MeosPcPointEnsureFinite wraps MEOS C function meos_pc_point_ensure_finite.
 func MeosPcPointEnsureFinite(pcpt unsafe.Pointer) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.meos_pc_point_ensure_finite((*C.PCPOINT)(unsafe.Pointer(pcpt)))
 	if _err = meosError(); _err != nil {
 		return
@@ -149,7 +150,8 @@ func MeosPcPointEnsureFinite(pcpt unsafe.Pointer) (_r0 bool, _err error) {
 
 // MeosPcPointSerialize wraps MEOS C function meos_pc_point_serialize.
 func MeosPcPointSerialize(pcpt unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.meos_pc_point_serialize((*C.PCPOINT)(unsafe.Pointer(pcpt)))
 	if _err = meosError(); _err != nil {
 		return
@@ -159,7 +161,8 @@ func MeosPcPointSerialize(pcpt unsafe.Pointer) (_r0 unsafe.Pointer, _err error) 
 
 // MeosPcPointDeserialize wraps MEOS C function meos_pc_point_deserialize.
 func MeosPcPointDeserialize(serpt unsafe.Pointer, schema *PCSchema) (_r0 unsafe.Pointer, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.meos_pc_point_deserialize((*C.SERIALIZED_POINT)(unsafe.Pointer(serpt)), schema._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -169,7 +172,8 @@ func MeosPcPointDeserialize(serpt unsafe.Pointer, schema *PCSchema) (_r0 unsafe.
 
 // MeosPcPatchSerializedSize wraps MEOS C function meos_pc_patch_serialized_size.
 func MeosPcPatchSerializedSize(patch unsafe.Pointer) (_r0 uint, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.meos_pc_patch_serialized_size((*C.PCPATCH)(unsafe.Pointer(patch)))
 	if _err = meosError(); _err != nil {
 		return
@@ -179,7 +183,8 @@ func MeosPcPatchSerializedSize(patch unsafe.Pointer) (_r0 uint, _err error) {
 
 // MeosPcPatchSerialize wraps MEOS C function meos_pc_patch_serialize.
 func MeosPcPatchSerialize(patch_in unsafe.Pointer, userdata unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.meos_pc_patch_serialize((*C.PCPATCH)(unsafe.Pointer(patch_in)), unsafe.Pointer(userdata))
 	if _err = meosError(); _err != nil {
 		return
@@ -189,7 +194,8 @@ func MeosPcPatchSerialize(patch_in unsafe.Pointer, userdata unsafe.Pointer) (_r0
 
 // MeosPcPatchSerializeToUncompressed wraps MEOS C function meos_pc_patch_serialize_to_uncompressed.
 func MeosPcPatchSerializeToUncompressed(patch_in unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.meos_pc_patch_serialize_to_uncompressed((*C.PCPATCH)(unsafe.Pointer(patch_in)))
 	if _err = meosError(); _err != nil {
 		return
@@ -199,7 +205,8 @@ func MeosPcPatchSerializeToUncompressed(patch_in unsafe.Pointer) (_r0 unsafe.Poi
 
 // MeosPcPatchDeserialize wraps MEOS C function meos_pc_patch_deserialize.
 func MeosPcPatchDeserialize(serpatch unsafe.Pointer, schema *PCSchema) (_r0 unsafe.Pointer, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.meos_pc_patch_deserialize((*C.SERIALIZED_PATCH)(unsafe.Pointer(serpatch)), schema._inner)
 	if _err = meosError(); _err != nil {
 		return

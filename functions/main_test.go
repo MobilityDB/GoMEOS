@@ -41,6 +41,12 @@ func TestMain(m *testing.M) {
 	if err := functions.MeosInitializeTimezone("UTC"); err != nil {
 		panic(err)
 	}
+	// MEOS's default error handler ends the process, so a test that reads a MEOS
+	// error back needs the handler that records the error and returns, as
+	// #meosError of cgo.go asks of every process.
+	if err := functions.MeosInitializeNoexitErrorHandler(); err != nil {
+		panic(err)
+	}
 	code := m.Run()
 	_ = functions.MeosFinalize()
 	os.Exit(code)

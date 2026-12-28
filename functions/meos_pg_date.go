@@ -139,7 +139,8 @@ var _ = unsafe.Pointer(nil)
 
 // AddDateInt wraps MEOS C function add_date_int.
 func AddDateInt(date int32, days int32) (_r0 int32, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.add_date_int(C.DateADT(date), C.int32_t(days))
 	if _err = meosError(); _err != nil {
 		return
@@ -149,7 +150,8 @@ func AddDateInt(date int32, days int32) (_r0 int32, _err error) {
 
 // AddDateInterval wraps MEOS C function add_date_interval.
 func AddDateInterval(date int32, interv *Interval) (_r0 int32, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.add_date_interval(C.DateADT(date), interv._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -159,7 +161,8 @@ func AddDateInterval(date int32, interv *Interval) (_r0 int32, _err error) {
 
 // CmpDateTimestamp wraps MEOS C function cmp_date_timestamp.
 func CmpDateTimestamp(date int32, ts int64) (_r0 int32, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.cmp_date_timestamp(C.DateADT(date), C.Timestamp(ts))
 	if _err = meosError(); _err != nil {
 		return
@@ -169,7 +172,8 @@ func CmpDateTimestamp(date int32, ts int64) (_r0 int32, _err error) {
 
 // CmpDateDate wraps MEOS C function cmp_date_date.
 func CmpDateDate(date1 int32, date2 int32) (_r0 int, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.cmp_date_date(C.DateADT(date1), C.DateADT(date2))
 	if _err = meosError(); _err != nil {
 		return
@@ -179,7 +183,8 @@ func CmpDateDate(date1 int32, date2 int32) (_r0 int, _err error) {
 
 // CmpDateTimestamptz wraps MEOS C function cmp_date_timestamptz.
 func CmpDateTimestamptz(date int32, tstz int64) (_r0 int32, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.cmp_date_timestamptz(C.DateADT(date), C.TimestampTz(tstz))
 	if _err = meosError(); _err != nil {
 		return
@@ -189,7 +194,8 @@ func CmpDateTimestamptz(date int32, tstz int64) (_r0 int32, _err error) {
 
 // CmpTimestampDate wraps MEOS C function cmp_timestamp_date.
 func CmpTimestampDate(ts int64, date int32) (_r0 int32, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.cmp_timestamp_date(C.Timestamp(ts), C.DateADT(date))
 	if _err = meosError(); _err != nil {
 		return
@@ -199,7 +205,8 @@ func CmpTimestampDate(ts int64, date int32) (_r0 int32, _err error) {
 
 // CmpTimestamptzDate wraps MEOS C function cmp_timestamptz_date.
 func CmpTimestamptzDate(tstz int64, date int32) (_r0 int32, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.cmp_timestamptz_date(C.TimestampTz(tstz), C.DateADT(date))
 	if _err = meosError(); _err != nil {
 		return
@@ -211,7 +218,8 @@ func CmpTimestamptzDate(tstz int64, date int32) (_r0 int32, _err error) {
 func DateExtract(date int32, units string) (_r0 unsafe.Pointer, _err error) {
 	_c_units := cText(units)
 	defer C.free(unsafe.Pointer(_c_units))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.date_extract(C.DateADT(date), _c_units)
 	if _err = meosError(); _err != nil {
 		return
@@ -221,7 +229,8 @@ func DateExtract(date int32, units string) (_r0 unsafe.Pointer, _err error) {
 
 // DateHash wraps MEOS C function date_hash.
 func DateHash(date int32) (_r0 uint32, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.date_hash(C.DateADT(date))
 	if _err = meosError(); _err != nil {
 		return
@@ -231,7 +240,8 @@ func DateHash(date int32) (_r0 uint32, _err error) {
 
 // DateHashExtended wraps MEOS C function date_hash_extended.
 func DateHashExtended(date int32, seed int64) (_r0 uint64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.date_hash_extended(C.DateADT(date), C.int64_t(seed))
 	if _err = meosError(); _err != nil {
 		return
@@ -241,7 +251,8 @@ func DateHashExtended(date int32, seed int64) (_r0 uint64, _err error) {
 
 // DateIsFinite wraps MEOS C function date_is_finite.
 func DateIsFinite(date int32) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.date_is_finite(C.DateADT(date))
 	if _err = meosError(); _err != nil {
 		return
@@ -251,7 +262,8 @@ func DateIsFinite(date int32) (_r0 bool, _err error) {
 
 // DateLarger wraps MEOS C function date_larger.
 func DateLarger(date1 int32, date2 int32) (_r0 int32, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.date_larger(C.DateADT(date1), C.DateADT(date2))
 	if _err = meosError(); _err != nil {
 		return
@@ -273,7 +285,8 @@ func DateMake(year int, mon int, mday int) (_r0 int32, _err error) {
 	if _n_mday, _err = Int32Of(mday, "DateMake(mday)"); _err != nil {
 		return
 	}
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.date_make(C.int(_n_year), C.int(_n_mon), C.int(_n_mday))
 	if _err = meosError(); _err != nil {
 		return
@@ -283,7 +296,8 @@ func DateMake(year int, mon int, mday int) (_r0 int32, _err error) {
 
 // DateSmaller wraps MEOS C function date_smaller.
 func DateSmaller(date1 int32, date2 int32) (_r0 int32, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.date_smaller(C.DateADT(date1), C.DateADT(date2))
 	if _err = meosError(); _err != nil {
 		return
@@ -293,7 +307,8 @@ func DateSmaller(date1 int32, date2 int32) (_r0 int32, _err error) {
 
 // DateTimeToTimestamp wraps MEOS C function date_time_to_timestamp.
 func DateTimeToTimestamp(date int32, time int64) (_r0 int64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.date_time_to_timestamp(C.DateADT(date), C.TimeADT(time))
 	if _err = meosError(); _err != nil {
 		return
@@ -303,7 +318,8 @@ func DateTimeToTimestamp(date int32, time int64) (_r0 int64, _err error) {
 
 // DateToTimestamp wraps MEOS C function date_to_timestamp.
 func DateToTimestamp(date int32) (_r0 int64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.date_to_timestamp(C.DateADT(date))
 	if _err = meosError(); _err != nil {
 		return
@@ -313,7 +329,8 @@ func DateToTimestamp(date int32) (_r0 int64, _err error) {
 
 // DateToTimestamptz wraps MEOS C function date_to_timestamptz.
 func DateToTimestamptz(date int32) (_r0 int64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.date_to_timestamptz(C.DateADT(date))
 	if _err = meosError(); _err != nil {
 		return
@@ -323,7 +340,8 @@ func DateToTimestamptz(date int32) (_r0 int64, _err error) {
 
 // EqDateDate wraps MEOS C function eq_date_date.
 func EqDateDate(date1 int32, date2 int32) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.eq_date_date(C.DateADT(date1), C.DateADT(date2))
 	if _err = meosError(); _err != nil {
 		return
@@ -333,7 +351,8 @@ func EqDateDate(date1 int32, date2 int32) (_r0 bool, _err error) {
 
 // EqDateTimestamp wraps MEOS C function eq_date_timestamp.
 func EqDateTimestamp(date int32, ts int64) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.eq_date_timestamp(C.DateADT(date), C.Timestamp(ts))
 	if _err = meosError(); _err != nil {
 		return
@@ -343,7 +362,8 @@ func EqDateTimestamp(date int32, ts int64) (_r0 bool, _err error) {
 
 // EqDateTimestamptz wraps MEOS C function eq_date_timestamptz.
 func EqDateTimestamptz(date int32, tstz int64) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.eq_date_timestamptz(C.DateADT(date), C.TimestampTz(tstz))
 	if _err = meosError(); _err != nil {
 		return
@@ -353,7 +373,8 @@ func EqDateTimestamptz(date int32, tstz int64) (_r0 bool, _err error) {
 
 // EqTimestampDate wraps MEOS C function eq_timestamp_date.
 func EqTimestampDate(ts int64, date int32) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.eq_timestamp_date(C.Timestamp(ts), C.DateADT(date))
 	if _err = meosError(); _err != nil {
 		return
@@ -363,7 +384,8 @@ func EqTimestampDate(ts int64, date int32) (_r0 bool, _err error) {
 
 // EqTimestamptzDate wraps MEOS C function eq_timestamptz_date.
 func EqTimestamptzDate(tstz int64, date int32) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.eq_timestamptz_date(C.TimestampTz(tstz), C.DateADT(date))
 	if _err = meosError(); _err != nil {
 		return
@@ -373,7 +395,8 @@ func EqTimestamptzDate(tstz int64, date int32) (_r0 bool, _err error) {
 
 // GeDateDate wraps MEOS C function ge_date_date.
 func GeDateDate(date1 int32, date2 int32) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ge_date_date(C.DateADT(date1), C.DateADT(date2))
 	if _err = meosError(); _err != nil {
 		return
@@ -383,7 +406,8 @@ func GeDateDate(date1 int32, date2 int32) (_r0 bool, _err error) {
 
 // GeDateTimestamp wraps MEOS C function ge_date_timestamp.
 func GeDateTimestamp(date int32, ts int64) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ge_date_timestamp(C.DateADT(date), C.Timestamp(ts))
 	if _err = meosError(); _err != nil {
 		return
@@ -393,7 +417,8 @@ func GeDateTimestamp(date int32, ts int64) (_r0 bool, _err error) {
 
 // GeDateTimestamptz wraps MEOS C function ge_date_timestamptz.
 func GeDateTimestamptz(date int32, tstz int64) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ge_date_timestamptz(C.DateADT(date), C.TimestampTz(tstz))
 	if _err = meosError(); _err != nil {
 		return
@@ -403,7 +428,8 @@ func GeDateTimestamptz(date int32, tstz int64) (_r0 bool, _err error) {
 
 // GeTimestampDate wraps MEOS C function ge_timestamp_date.
 func GeTimestampDate(ts int64, date int32) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ge_timestamp_date(C.Timestamp(ts), C.DateADT(date))
 	if _err = meosError(); _err != nil {
 		return
@@ -413,7 +439,8 @@ func GeTimestampDate(ts int64, date int32) (_r0 bool, _err error) {
 
 // GeTimestamptzDate wraps MEOS C function ge_timestamptz_date.
 func GeTimestamptzDate(tstz int64, date int32) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ge_timestamptz_date(C.TimestampTz(tstz), C.DateADT(date))
 	if _err = meosError(); _err != nil {
 		return
@@ -423,7 +450,8 @@ func GeTimestamptzDate(tstz int64, date int32) (_r0 bool, _err error) {
 
 // GtDateDate wraps MEOS C function gt_date_date.
 func GtDateDate(date1 int32, date2 int32) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.gt_date_date(C.DateADT(date1), C.DateADT(date2))
 	if _err = meosError(); _err != nil {
 		return
@@ -433,7 +461,8 @@ func GtDateDate(date1 int32, date2 int32) (_r0 bool, _err error) {
 
 // GtDateTimestamp wraps MEOS C function gt_date_timestamp.
 func GtDateTimestamp(date int32, ts int64) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.gt_date_timestamp(C.DateADT(date), C.Timestamp(ts))
 	if _err = meosError(); _err != nil {
 		return
@@ -443,7 +472,8 @@ func GtDateTimestamp(date int32, ts int64) (_r0 bool, _err error) {
 
 // GtDateTimestamptz wraps MEOS C function gt_date_timestamptz.
 func GtDateTimestamptz(date int32, tstz int64) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.gt_date_timestamptz(C.DateADT(date), C.TimestampTz(tstz))
 	if _err = meosError(); _err != nil {
 		return
@@ -453,7 +483,8 @@ func GtDateTimestamptz(date int32, tstz int64) (_r0 bool, _err error) {
 
 // GtTimestampDate wraps MEOS C function gt_timestamp_date.
 func GtTimestampDate(ts int64, date int32) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.gt_timestamp_date(C.Timestamp(ts), C.DateADT(date))
 	if _err = meosError(); _err != nil {
 		return
@@ -463,7 +494,8 @@ func GtTimestampDate(ts int64, date int32) (_r0 bool, _err error) {
 
 // GtTimestamptzDate wraps MEOS C function gt_timestamptz_date.
 func GtTimestamptzDate(tstz int64, date int32) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.gt_timestamptz_date(C.TimestampTz(tstz), C.DateADT(date))
 	if _err = meosError(); _err != nil {
 		return
@@ -473,7 +505,8 @@ func GtTimestamptzDate(tstz int64, date int32) (_r0 bool, _err error) {
 
 // LeDateDate wraps MEOS C function le_date_date.
 func LeDateDate(date1 int32, date2 int32) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.le_date_date(C.DateADT(date1), C.DateADT(date2))
 	if _err = meosError(); _err != nil {
 		return
@@ -483,7 +516,8 @@ func LeDateDate(date1 int32, date2 int32) (_r0 bool, _err error) {
 
 // LeDateTimestamp wraps MEOS C function le_date_timestamp.
 func LeDateTimestamp(date int32, ts int64) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.le_date_timestamp(C.DateADT(date), C.Timestamp(ts))
 	if _err = meosError(); _err != nil {
 		return
@@ -493,7 +527,8 @@ func LeDateTimestamp(date int32, ts int64) (_r0 bool, _err error) {
 
 // LeDateTimestamptz wraps MEOS C function le_date_timestamptz.
 func LeDateTimestamptz(date int32, tstz int64) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.le_date_timestamptz(C.DateADT(date), C.TimestampTz(tstz))
 	if _err = meosError(); _err != nil {
 		return
@@ -503,7 +538,8 @@ func LeDateTimestamptz(date int32, tstz int64) (_r0 bool, _err error) {
 
 // LeTimestampDate wraps MEOS C function le_timestamp_date.
 func LeTimestampDate(ts int64, date int32) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.le_timestamp_date(C.Timestamp(ts), C.DateADT(date))
 	if _err = meosError(); _err != nil {
 		return
@@ -513,7 +549,8 @@ func LeTimestampDate(ts int64, date int32) (_r0 bool, _err error) {
 
 // LeTimestamptzDate wraps MEOS C function le_timestamptz_date.
 func LeTimestamptzDate(tstz int64, date int32) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.le_timestamptz_date(C.TimestampTz(tstz), C.DateADT(date))
 	if _err = meosError(); _err != nil {
 		return
@@ -523,7 +560,8 @@ func LeTimestamptzDate(tstz int64, date int32) (_r0 bool, _err error) {
 
 // LtDateDate wraps MEOS C function lt_date_date.
 func LtDateDate(date1 int32, date2 int32) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.lt_date_date(C.DateADT(date1), C.DateADT(date2))
 	if _err = meosError(); _err != nil {
 		return
@@ -533,7 +571,8 @@ func LtDateDate(date1 int32, date2 int32) (_r0 bool, _err error) {
 
 // LtDateTimestamp wraps MEOS C function lt_date_timestamp.
 func LtDateTimestamp(date int32, ts int64) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.lt_date_timestamp(C.DateADT(date), C.Timestamp(ts))
 	if _err = meosError(); _err != nil {
 		return
@@ -543,7 +582,8 @@ func LtDateTimestamp(date int32, ts int64) (_r0 bool, _err error) {
 
 // LtDateTimestamptz wraps MEOS C function lt_date_timestamptz.
 func LtDateTimestamptz(date int32, tstz int64) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.lt_date_timestamptz(C.DateADT(date), C.TimestampTz(tstz))
 	if _err = meosError(); _err != nil {
 		return
@@ -553,7 +593,8 @@ func LtDateTimestamptz(date int32, tstz int64) (_r0 bool, _err error) {
 
 // LtTimestampDate wraps MEOS C function lt_timestamp_date.
 func LtTimestampDate(ts int64, date int32) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.lt_timestamp_date(C.Timestamp(ts), C.DateADT(date))
 	if _err = meosError(); _err != nil {
 		return
@@ -563,7 +604,8 @@ func LtTimestampDate(ts int64, date int32) (_r0 bool, _err error) {
 
 // LtTimestamptzDate wraps MEOS C function lt_timestamptz_date.
 func LtTimestamptzDate(tstz int64, date int32) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.lt_timestamptz_date(C.TimestampTz(tstz), C.DateADT(date))
 	if _err = meosError(); _err != nil {
 		return
@@ -573,7 +615,8 @@ func LtTimestamptzDate(tstz int64, date int32) (_r0 bool, _err error) {
 
 // MinusDateDate wraps MEOS C function minus_date_date.
 func MinusDateDate(date1 int32, date2 int32) (_r0 int32, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.minus_date_date(C.DateADT(date1), C.DateADT(date2))
 	if _err = meosError(); _err != nil {
 		return
@@ -583,7 +626,8 @@ func MinusDateDate(date1 int32, date2 int32) (_r0 int32, _err error) {
 
 // MinusDateInt wraps MEOS C function minus_date_int.
 func MinusDateInt(date int32, days int32) (_r0 int32, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.minus_date_int(C.DateADT(date), C.int32_t(days))
 	if _err = meosError(); _err != nil {
 		return
@@ -593,7 +637,8 @@ func MinusDateInt(date int32, days int32) (_r0 int32, _err error) {
 
 // MinusDateInterval wraps MEOS C function minus_date_interval.
 func MinusDateInterval(date int32, span *Interval) (_r0 int32, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.minus_date_interval(C.DateADT(date), span._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -603,7 +648,8 @@ func MinusDateInterval(date int32, span *Interval) (_r0 int32, _err error) {
 
 // NeDateDate wraps MEOS C function ne_date_date.
 func NeDateDate(date1 int32, date2 int32) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ne_date_date(C.DateADT(date1), C.DateADT(date2))
 	if _err = meosError(); _err != nil {
 		return
@@ -613,7 +659,8 @@ func NeDateDate(date1 int32, date2 int32) (_r0 bool, _err error) {
 
 // NeDateTimestamp wraps MEOS C function ne_date_timestamp.
 func NeDateTimestamp(date int32, ts int64) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ne_date_timestamp(C.DateADT(date), C.Timestamp(ts))
 	if _err = meosError(); _err != nil {
 		return
@@ -623,7 +670,8 @@ func NeDateTimestamp(date int32, ts int64) (_r0 bool, _err error) {
 
 // NeDateTimestamptz wraps MEOS C function ne_date_timestamptz.
 func NeDateTimestamptz(date int32, tstz int64) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ne_date_timestamptz(C.DateADT(date), C.TimestampTz(tstz))
 	if _err = meosError(); _err != nil {
 		return
@@ -633,7 +681,8 @@ func NeDateTimestamptz(date int32, tstz int64) (_r0 bool, _err error) {
 
 // NeTimestampDate wraps MEOS C function ne_timestamp_date.
 func NeTimestampDate(ts int64, date int32) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ne_timestamp_date(C.Timestamp(ts), C.DateADT(date))
 	if _err = meosError(); _err != nil {
 		return
@@ -643,7 +692,8 @@ func NeTimestampDate(ts int64, date int32) (_r0 bool, _err error) {
 
 // NeTimestamptzDate wraps MEOS C function ne_timestamptz_date.
 func NeTimestamptzDate(tstz int64, date int32) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.ne_timestamptz_date(C.TimestampTz(tstz), C.DateADT(date))
 	if _err = meosError(); _err != nil {
 		return
@@ -653,7 +703,8 @@ func NeTimestamptzDate(tstz int64, date int32) (_r0 bool, _err error) {
 
 // TimestampToDate wraps MEOS C function timestamp_to_date.
 func TimestampToDate(ts int64) (_r0 int32, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.timestamp_to_date(C.Timestamp(ts))
 	if _err = meosError(); _err != nil {
 		return
@@ -663,7 +714,8 @@ func TimestampToDate(ts int64) (_r0 int32, _err error) {
 
 // TimestamptzToDate wraps MEOS C function timestamptz_to_date.
 func TimestamptzToDate(tstz int64) (_r0 int32, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.timestamptz_to_date(C.TimestampTz(tstz))
 	if _err = meosError(); _err != nil {
 		return

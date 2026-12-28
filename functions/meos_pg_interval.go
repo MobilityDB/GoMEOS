@@ -139,7 +139,8 @@ var _ = unsafe.Pointer(nil)
 
 // AddIntervalInterval wraps MEOS C function add_interval_interval.
 func AddIntervalInterval(interv1 *Interval, interv2 *Interval) (_r0 *Interval, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.add_interval_interval(interv1._inner, interv2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -149,7 +150,8 @@ func AddIntervalInterval(interv1 *Interval, interv2 *Interval) (_r0 *Interval, _
 
 // DivIntervalFloat8 wraps MEOS C function div_interval_float8.
 func DivIntervalFloat8(interv *Interval, factor float64) (_r0 *Interval, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.div_interval_float8(interv._inner, C.double(factor))
 	if _err = meosError(); _err != nil {
 		return
@@ -159,7 +161,8 @@ func DivIntervalFloat8(interv *Interval, factor float64) (_r0 *Interval, _err er
 
 // IntervalCopy wraps MEOS C function interval_copy.
 func IntervalCopy(interv *Interval) (_r0 *Interval, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.interval_copy(interv._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -169,7 +172,8 @@ func IntervalCopy(interv *Interval) (_r0 *Interval, _err error) {
 
 // IntervalEq wraps MEOS C function interval_eq.
 func IntervalEq(interv1 *Interval, interv2 *Interval) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.interval_eq(interv1._inner, interv2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -181,7 +185,8 @@ func IntervalEq(interv1 *Interval, interv2 *Interval) (_r0 bool, _err error) {
 func IntervalExtract(interv *Interval, units string) (_r0 unsafe.Pointer, _err error) {
 	_c_units := cText(units)
 	defer C.free(unsafe.Pointer(_c_units))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.interval_extract(interv._inner, _c_units)
 	if _err = meosError(); _err != nil {
 		return
@@ -191,7 +196,8 @@ func IntervalExtract(interv *Interval, units string) (_r0 unsafe.Pointer, _err e
 
 // IntervalGe wraps MEOS C function interval_ge.
 func IntervalGe(interv1 *Interval, interv2 *Interval) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.interval_ge(interv1._inner, interv2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -201,7 +207,8 @@ func IntervalGe(interv1 *Interval, interv2 *Interval) (_r0 bool, _err error) {
 
 // IntervalGt wraps MEOS C function interval_gt.
 func IntervalGt(interv1 *Interval, interv2 *Interval) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.interval_gt(interv1._inner, interv2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -211,7 +218,8 @@ func IntervalGt(interv1 *Interval, interv2 *Interval) (_r0 bool, _err error) {
 
 // IntervalHash wraps MEOS C function interval_hash.
 func IntervalHash(interv *Interval) (_r0 uint32, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.interval_hash(interv._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -221,7 +229,8 @@ func IntervalHash(interv *Interval) (_r0 uint32, _err error) {
 
 // IntervalHashExtended wraps MEOS C function interval_hash_extended.
 func IntervalHashExtended(interv *Interval, seed uint64) (_r0 uint64, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.interval_hash_extended(interv._inner, C.uint64_t(seed))
 	if _err = meosError(); _err != nil {
 		return
@@ -231,7 +240,8 @@ func IntervalHashExtended(interv *Interval, seed uint64) (_r0 uint64, _err error
 
 // IntervalIsFinite wraps MEOS C function interval_is_finite.
 func IntervalIsFinite(interv *Interval) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.interval_is_finite(interv._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -241,7 +251,8 @@ func IntervalIsFinite(interv *Interval) (_r0 bool, _err error) {
 
 // IntervalJustifyDays wraps MEOS C function interval_justify_days.
 func IntervalJustifyDays(interv *Interval) (_r0 *Interval, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.interval_justify_days(interv._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -251,7 +262,8 @@ func IntervalJustifyDays(interv *Interval) (_r0 *Interval, _err error) {
 
 // IntervalJustifyHours wraps MEOS C function interval_justify_hours.
 func IntervalJustifyHours(interv *Interval) (_r0 *Interval, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.interval_justify_hours(interv._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -261,7 +273,8 @@ func IntervalJustifyHours(interv *Interval) (_r0 *Interval, _err error) {
 
 // IntervalJustifyInterval wraps MEOS C function interval_justify_interval.
 func IntervalJustifyInterval(interv *Interval) (_r0 *Interval, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.interval_justify_interval(interv._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -271,7 +284,8 @@ func IntervalJustifyInterval(interv *Interval) (_r0 *Interval, _err error) {
 
 // IntervalLarger wraps MEOS C function interval_larger.
 func IntervalLarger(interv1 *Interval, interv2 *Interval) (_r0 *Interval, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.interval_larger(interv1._inner, interv2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -281,7 +295,8 @@ func IntervalLarger(interv1 *Interval, interv2 *Interval) (_r0 *Interval, _err e
 
 // IntervalLe wraps MEOS C function interval_le.
 func IntervalLe(interv1 *Interval, interv2 *Interval) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.interval_le(interv1._inner, interv2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -291,7 +306,8 @@ func IntervalLe(interv1 *Interval, interv2 *Interval) (_r0 bool, _err error) {
 
 // IntervalLt wraps MEOS C function interval_lt.
 func IntervalLt(interv1 *Interval, interv2 *Interval) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.interval_lt(interv1._inner, interv2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -301,7 +317,8 @@ func IntervalLt(interv1 *Interval, interv2 *Interval) (_r0 bool, _err error) {
 
 // IntervalMake wraps MEOS C function interval_make.
 func IntervalMake(years int32, months int32, weeks int32, days int32, hours int32, mins int32, secs float64) (_r0 *Interval, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.interval_make(C.int32_t(years), C.int32_t(months), C.int32_t(weeks), C.int32_t(days), C.int32_t(hours), C.int32_t(mins), C.double(secs))
 	if _err = meosError(); _err != nil {
 		return
@@ -311,7 +328,8 @@ func IntervalMake(years int32, months int32, weeks int32, days int32, hours int3
 
 // IntervalNe wraps MEOS C function interval_ne.
 func IntervalNe(interv1 *Interval, interv2 *Interval) (_r0 bool, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.interval_ne(interv1._inner, interv2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -321,7 +339,8 @@ func IntervalNe(interv1 *Interval, interv2 *Interval) (_r0 bool, _err error) {
 
 // IntervalNegate wraps MEOS C function interval_negate.
 func IntervalNegate(interv *Interval) (_r0 *Interval, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.interval_negate(interv._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -333,7 +352,8 @@ func IntervalNegate(interv *Interval) (_r0 *Interval, _err error) {
 func IntervalPart(interv *Interval, units string) (_r0 float64, _err error) {
 	_c_units := cText(units)
 	defer C.free(unsafe.Pointer(_c_units))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.interval_part(interv._inner, _c_units)
 	if _err = meosError(); _err != nil {
 		return
@@ -343,7 +363,8 @@ func IntervalPart(interv *Interval, units string) (_r0 float64, _err error) {
 
 // IntervalScale wraps MEOS C function interval_scale.
 func IntervalScale(interv *Interval, typmod int32) (_r0 *Interval, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.interval_scale(interv._inner, C.int32_t(typmod))
 	if _err = meosError(); _err != nil {
 		return
@@ -353,7 +374,8 @@ func IntervalScale(interv *Interval, typmod int32) (_r0 *Interval, _err error) {
 
 // IntervalSmaller wraps MEOS C function interval_smaller.
 func IntervalSmaller(interv1 *Interval, interv2 *Interval) (_r0 *Interval, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.interval_smaller(interv1._inner, interv2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -365,7 +387,8 @@ func IntervalSmaller(interv1 *Interval, interv2 *Interval) (_r0 *Interval, _err 
 func IntervalTrunc(interv *Interval, units string) (_r0 *Interval, _err error) {
 	_c_units := cText(units)
 	defer C.free(unsafe.Pointer(_c_units))
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.interval_trunc(interv._inner, _c_units)
 	if _err = meosError(); _err != nil {
 		return
@@ -375,7 +398,8 @@ func IntervalTrunc(interv *Interval, units string) (_r0 *Interval, _err error) {
 
 // MinusIntervalInterval wraps MEOS C function minus_interval_interval.
 func MinusIntervalInterval(interv1 *Interval, interv2 *Interval) (_r0 *Interval, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.minus_interval_interval(interv1._inner, interv2._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -385,7 +409,8 @@ func MinusIntervalInterval(interv1 *Interval, interv2 *Interval) (_r0 *Interval,
 
 // MulFloat8Interval wraps MEOS C function mul_float8_interval.
 func MulFloat8Interval(factor float64, interv *Interval) (_r0 *Interval, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.mul_float8_interval(C.double(factor), interv._inner)
 	if _err = meosError(); _err != nil {
 		return
@@ -395,7 +420,8 @@ func MulFloat8Interval(factor float64, interv *Interval) (_r0 *Interval, _err er
 
 // MulIntervalFloat8 wraps MEOS C function mul_interval_float8.
 func MulIntervalFloat8(interv *Interval, factor float64) (_r0 *Interval, _err error) {
-	C.meos_errno_reset()
+	beginCall()
+	defer endCall()
 	_cret := C.mul_interval_float8(interv._inner, C.double(factor))
 	if _err = meosError(); _err != nil {
 		return
