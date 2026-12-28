@@ -2,7 +2,7 @@ name: portable-aliases parity
 
 # Gates the portable bare-name dialect (RFC #920; MEOS-API cross-repo
 # handoff PR #9): GoMEOS's exposed CGO symbol set — the hand-written root
-# package plus the IDL-driven generated surface (tools/_preview, emitted
+# package plus the IDL-driven generated surface (functions/, emitted
 # by tools/codegen.py from tools/meos-idl.json, the MEOS-API parser's
 # JSON output) — must remain a superset of portableAliases.bareNames:
 # 29/29, 0 unbacked, and every one of the six in-scope user-facing type

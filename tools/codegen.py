@@ -25,17 +25,11 @@
 
 Drives idiomatic Go wrapper generation from meos-idl.json (produced by the
 MEOS-API parser).  Output is one Go source file per MEOS public header,
-emitted to ``generated/`` and consumed by the hand-written ergonomic surface
-in the package root.
+written to ``functions/`` and called by the object layer tools/objectgen.py
+writes to ``types/``.  A function of a shape the generator does not handle is
+a ``// TODO`` line naming the function and the shape.
 
-The generator is intentionally minimal in its first iteration: it covers the
-scalar-in / opaque-pointer-out signatures (the bulk of the API) and leaves
-edge-case shapes (multiple return values, output parameters, array
-arguments, generic-method dispatch) for follow-up commits.  Functions whose
-shape is not yet handled emit a ``// TODO`` placeholder so the diff against
-the hand-written surface stays auditable.
-
-Run from the repo root:
+Run from the repo root, as objectgen.py does before it writes ``types/``:
 
     python3 tools/codegen.py
 """
@@ -49,7 +43,10 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-from license_banner import render
+from license_banner import generated
+
+# What opens each file of functions/
+_OPENING = generated("tools/codegen.py")
 
 
 def _family_enabled(entry: dict) -> bool:
@@ -1900,28 +1897,28 @@ def generate(idl_path: Path, out_dir: Path) -> dict:
     for stale in out_dir.glob("meos_*.go"):
         stale.unlink()
     for out_file, body in pending.items():
-        out_file.write_text(render("go") + body)
+        out_file.write_text(_OPENING + body)
 
     # The single cgo preamble file with all #includes lives next to the
     # generated wrappers; Go's cgo machinery merges directives across files.
     # with the copy helpers of the array returns (#array_takers)
     (out_dir / "cgo.go").write_text(
-        render("go") + _CGO_FILE.replace("@INCLUDES@", include_block).replace("@ERRORS@", meos_errors(idl)) + array_takers(idl)
+        _OPENING + _CGO_FILE.replace("@INCLUDES@", include_block).replace("@ERRORS@", meos_errors(idl)) + array_takers(idl)
         + array_makers(idl))
 
     # The casts of the time types of Go through the wrappers of the MEOS
     # conversions, copied verbatim beside them (as PyMEOS-CFFI copies
     # builder/templates/functions.py ahead of its generated wrappers).
     (out_dir / "casts.go").write_text(
-        render("go") + (Path(__file__).parent / "templates" / "casts.go.tmpl").read_text())
+        _OPENING + (Path(__file__).parent / "templates" / "casts.go.tmpl").read_text())
 
     # The version of GoMEOS under its own name, beside the generated MeosVersion
-    (out_dir / "version.go").write_text(render("go") + binding_version())
+    (out_dir / "version.go").write_text(_OPENING + binding_version())
 
     # The type layer (opaque handle structs + enums) the wrappers depend on,
     # restricted to the types the emitted wrappers actually reference.
     (out_dir / "types.go").write_text(
-        render("go") + emit_types(idl, "\n".join(corpus_parts), include_block))
+        _OPENING + emit_types(idl, "\n".join(corpus_parts), include_block))
     return stats
 
 

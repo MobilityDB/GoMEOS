@@ -23,7 +23,7 @@ This gate consumes only JSON-derived artifacts:
 
 - **The contract** is MEOS-API's `meta/portable-aliases.json` (JSON),
   vendored byte-identical.
-- **The binding surface** it measures is `tools/_preview/*.go`, which
+- **The binding surface** it measures is `functions/*.go`, which
   `tools/codegen.py` generates from `tools/meos-idl.json` — the output
   of the MEOS-API parser. This is the exact GoMEOS analogue of MEOS.NET
   gating its generated P/Invoke file and PyMEOS/JMEOS gating their
@@ -46,7 +46,7 @@ type-qualified or per-binding form.
 
 A bare name is **backed** when the exposed CGO symbol set (every
 `C.<symbol>(` in the hand-written root `*.go` and the IDL-driven
-`tools/_preview/*.go`) contains a MEOS function whose name `== bareName`
+`functions/*.go`) contains a MEOS function whose name `== bareName`
 or `startswith(bareName + "_")`, with one verified, *non-guessed*
 fallback from the contract: `nearestApproachDistance` (`|=|`) ← the
 `nad_*` family (`explicitBacking`).
