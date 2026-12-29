@@ -92,11 +92,11 @@ func ExampleSpanStatsMake() {
 		spans = append(spans, &s.Span)
 	}
 	stats, _ := types.SpanStatsMake(spans, 10)
-	fmt.Println(types.SpanStatsLengths(stats))
-	bytes, _ := types.SpanStatsSerialize(stats)
+	fmt.Println(stats.Lengths())
+	bytes, _ := stats.Serialize()
 	read, _ := types.SpanStatsDeserialize(bytes)
-	fmt.Println(types.SpanStatsLengths(read))
-	fmt.Println(types.SpanStatsFree(read), types.SpanStatsFree(stats))
+	fmt.Println(read.Lengths())
+	fmt.Println(read.Free(), stats.Free())
 	// Output:
 	// [1 2 4] <nil>
 	// [1 2 4] <nil>
