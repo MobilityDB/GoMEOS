@@ -153,12 +153,12 @@ func TPointFromBaseTstzspanset(gs *Geo, ss *SpanSet, interp string) (*Temporal, 
 }
 
 // AsMVTGeom is MEOS tpoint_as_mvtgeom.
-func (x *TPoint) AsMVTGeom(bounds *STBox, extent int32, buffer int32, clip_geom bool) (GeomTimes, bool, error) {
+func (x *TPoint) AsMVTGeom(bounds *STBox, extent int32, buffer int32, clip_geom bool, syncdist bool) (GeomTimes, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(bounds)
 	var _o_timesarr unsafe.Pointer
 	var _count int32
-	_r0, _err := functions.TpointAsMvtgeom(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bounds.Pointer()), extent, buffer, clip_geom, unsafe.Pointer(&_o_timesarr), unsafe.Pointer(&_count))
+	_r0, _err := functions.TpointAsMvtgeom(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bounds.Pointer()), extent, buffer, clip_geom, syncdist, unsafe.Pointer(&_o_timesarr), unsafe.Pointer(&_count))
 	if _err != nil {
 		return GeomTimes{}, false, _err
 	}

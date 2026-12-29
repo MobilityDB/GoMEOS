@@ -125,7 +125,7 @@ func ExamplePose_Quaternion() {
 func ExampleTPoint_AsMVTGeom() {
 	t, _ := types.TGeomPointFromText("[Point(1 1)@2000-01-01, Point(2 2)@2000-01-02, Point(3 3)@2000-01-03]")
 	bounds, _ := types.STBoxFromText("STBOX XT(((0,0),(10,10)),[2000-01-01, 2000-01-04])")
-	row, ok, err := t.AsMVTGeom(bounds, 4096, 0, true)
+	row, ok, err := t.AsMVTGeom(bounds, 4096, 0, true, true)
 	fmt.Println(text(row.Geom.AsText(0)), row.Times, ok, err)
 	// Output:
 	// LINESTRING(410 3686,1229 2867) [946684800 946857600] true <nil>

@@ -3682,10 +3682,10 @@ func TgeompointToTgeometry(temp *Temporal) (_r0 *Temporal, _err error) {
 }
 
 // TpointAsMvtgeom wraps MEOS C function tpoint_as_mvtgeom.
-func TpointAsMvtgeom(temp *Temporal, bounds *STBox, extent int32, buffer int32, clip_geom bool, timesarr unsafe.Pointer, count unsafe.Pointer) (_r0 *Geom, _err error) {
+func TpointAsMvtgeom(temp *Temporal, bounds *STBox, extent int32, buffer int32, clip_geom bool, syncdist bool, timesarr unsafe.Pointer, count unsafe.Pointer) (_r0 *Geom, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.tpoint_as_mvtgeom(temp._inner, bounds._inner, C.int32_t(extent), C.int32_t(buffer), C.bool(clip_geom), (**C.int64_t)(unsafe.Pointer(timesarr)), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.tpoint_as_mvtgeom(temp._inner, bounds._inner, C.int32_t(extent), C.int32_t(buffer), C.bool(clip_geom), C.bool(syncdist), (**C.int64_t)(unsafe.Pointer(timesarr)), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
