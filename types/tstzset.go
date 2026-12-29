@@ -168,10 +168,10 @@ func (x *TsTzSet) ShiftScale(shift *functions.Interval, duration *functions.Inte
 }
 
 // Tprecision is MEOS tstzset_tprecision.
-func (x *TsTzSet) Tprecision(duration *functions.Interval, torigin int64) (*Set, error) {
+func (x *TsTzSet) Tprecision(duration *functions.Interval, torigin int64, zone string) (*Set, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(duration)
-	_r0, _err := functions.TstzsetTprecision(functions.SetFromPointer(x.Pointer()), duration, torigin)
+	_r0, _err := functions.TstzsetTprecision(functions.SetFromPointer(x.Pointer()), duration, torigin, zone)
 	if _err != nil {
 		return nil, _err
 	}

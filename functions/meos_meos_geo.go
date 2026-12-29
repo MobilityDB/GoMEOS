@@ -4595,10 +4595,12 @@ func TgeoSpaceBoxes(temp *Temporal, xsize float64, ysize float64, zsize float64,
 }
 
 // TgeoTimeBoxes wraps MEOS C function tgeo_time_boxes.
-func TgeoTimeBoxes(temp *Temporal, duration *Interval, torigin int64, bitmatrix bool, border_inc bool, count unsafe.Pointer) (_r0 *STBox, _err error) {
+func TgeoTimeBoxes(temp *Temporal, duration *Interval, torigin int64, bitmatrix bool, border_inc bool, zone string, count unsafe.Pointer) (_r0 *STBox, _err error) {
+	_c_zone := cText(zone)
+	defer C.free(unsafe.Pointer(_c_zone))
 	beginCall()
 	defer endCall()
-	_cret := C.tgeo_time_boxes(temp._inner, duration._inner, C.TimestampTz(torigin), C.bool(bitmatrix), C.bool(border_inc), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.tgeo_time_boxes(temp._inner, duration._inner, C.TimestampTz(torigin), C.bool(bitmatrix), C.bool(border_inc), _c_zone, (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -4606,10 +4608,12 @@ func TgeoTimeBoxes(temp *Temporal, duration *Interval, torigin int64, bitmatrix 
 }
 
 // TgeoSpaceTimeBoxes wraps MEOS C function tgeo_space_time_boxes.
-func TgeoSpaceTimeBoxes(temp *Temporal, xsize float64, ysize float64, zsize float64, duration *Interval, sorigin *Geom, torigin int64, bitmatrix bool, border_inc bool, count unsafe.Pointer) (_r0 *STBox, _err error) {
+func TgeoSpaceTimeBoxes(temp *Temporal, xsize float64, ysize float64, zsize float64, duration *Interval, sorigin *Geom, torigin int64, bitmatrix bool, border_inc bool, zone string, count unsafe.Pointer) (_r0 *STBox, _err error) {
+	_c_zone := cText(zone)
+	defer C.free(unsafe.Pointer(_c_zone))
 	beginCall()
 	defer endCall()
-	_cret := C.tgeo_space_time_boxes(temp._inner, C.double(xsize), C.double(ysize), C.double(zsize), duration._inner, sorigin._inner, C.TimestampTz(torigin), C.bool(bitmatrix), C.bool(border_inc), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.tgeo_space_time_boxes(temp._inner, C.double(xsize), C.double(ysize), C.double(zsize), duration._inner, sorigin._inner, C.TimestampTz(torigin), C.bool(bitmatrix), C.bool(border_inc), _c_zone, (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -6600,10 +6604,12 @@ func STBOXGetSpaceTile(point *Geom, xsize float64, ysize float64, zsize float64,
 }
 
 // STBOXGetSpaceTimeTile wraps MEOS C function stbox_get_space_time_tile.
-func STBOXGetSpaceTimeTile(point *Geom, t int64, xsize float64, ysize float64, zsize float64, duration *Interval, sorigin *Geom, torigin int64) (_r0 *STBox, _err error) {
+func STBOXGetSpaceTimeTile(point *Geom, t int64, xsize float64, ysize float64, zsize float64, duration *Interval, sorigin *Geom, torigin int64, zone string) (_r0 *STBox, _err error) {
+	_c_zone := cText(zone)
+	defer C.free(unsafe.Pointer(_c_zone))
 	beginCall()
 	defer endCall()
-	_cret := C.stbox_get_space_time_tile(point._inner, C.TimestampTz(t), C.double(xsize), C.double(ysize), C.double(zsize), duration._inner, sorigin._inner, C.TimestampTz(torigin))
+	_cret := C.stbox_get_space_time_tile(point._inner, C.TimestampTz(t), C.double(xsize), C.double(ysize), C.double(zsize), duration._inner, sorigin._inner, C.TimestampTz(torigin), _c_zone)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -6611,10 +6617,12 @@ func STBOXGetSpaceTimeTile(point *Geom, t int64, xsize float64, ysize float64, z
 }
 
 // STBOXGetTimeTile wraps MEOS C function stbox_get_time_tile.
-func STBOXGetTimeTile(t int64, duration *Interval, torigin int64) (_r0 *STBox, _err error) {
+func STBOXGetTimeTile(t int64, duration *Interval, torigin int64, zone string) (_r0 *STBox, _err error) {
+	_c_zone := cText(zone)
+	defer C.free(unsafe.Pointer(_c_zone))
 	beginCall()
 	defer endCall()
-	_cret := C.stbox_get_time_tile(C.TimestampTz(t), duration._inner, C.TimestampTz(torigin))
+	_cret := C.stbox_get_time_tile(C.TimestampTz(t), duration._inner, C.TimestampTz(torigin), _c_zone)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -6633,10 +6641,12 @@ func STBOXSpaceTiles(bounds *STBox, xsize float64, ysize float64, zsize float64,
 }
 
 // STBOXSpaceTimeTiles wraps MEOS C function stbox_space_time_tiles.
-func STBOXSpaceTimeTiles(bounds *STBox, xsize float64, ysize float64, zsize float64, duration *Interval, sorigin *Geom, torigin int64, border_inc bool, count unsafe.Pointer) (_r0 *STBox, _err error) {
+func STBOXSpaceTimeTiles(bounds *STBox, xsize float64, ysize float64, zsize float64, duration *Interval, sorigin *Geom, torigin int64, border_inc bool, zone string, count unsafe.Pointer) (_r0 *STBox, _err error) {
+	_c_zone := cText(zone)
+	defer C.free(unsafe.Pointer(_c_zone))
 	beginCall()
 	defer endCall()
-	_cret := C.stbox_space_time_tiles(bounds._inner, C.double(xsize), C.double(ysize), C.double(zsize), duration._inner, sorigin._inner, C.TimestampTz(torigin), C.bool(border_inc), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.stbox_space_time_tiles(bounds._inner, C.double(xsize), C.double(ysize), C.double(zsize), duration._inner, sorigin._inner, C.TimestampTz(torigin), C.bool(border_inc), _c_zone, (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -6644,10 +6654,12 @@ func STBOXSpaceTimeTiles(bounds *STBox, xsize float64, ysize float64, zsize floa
 }
 
 // STBOXTimeTiles wraps MEOS C function stbox_time_tiles.
-func STBOXTimeTiles(bounds *STBox, duration *Interval, torigin int64, border_inc bool, count unsafe.Pointer) (_r0 *STBox, _err error) {
+func STBOXTimeTiles(bounds *STBox, duration *Interval, torigin int64, border_inc bool, zone string, count unsafe.Pointer) (_r0 *STBox, _err error) {
+	_c_zone := cText(zone)
+	defer C.free(unsafe.Pointer(_c_zone))
 	beginCall()
 	defer endCall()
-	_cret := C.stbox_time_tiles(bounds._inner, duration._inner, C.TimestampTz(torigin), C.bool(border_inc), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.stbox_time_tiles(bounds._inner, duration._inner, C.TimestampTz(torigin), C.bool(border_inc), _c_zone, (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -6666,10 +6678,12 @@ func TgeoSpaceSplit(temp *Temporal, xsize float64, ysize float64, zsize float64,
 }
 
 // TgeoSpaceTimeSplit wraps MEOS C function tgeo_space_time_split.
-func TgeoSpaceTimeSplit(temp *Temporal, xsize float64, ysize float64, zsize float64, duration *Interval, sorigin *Geom, torigin int64, bitmatrix bool, border_inc bool, space_bins unsafe.Pointer, time_bins unsafe.Pointer, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
+func TgeoSpaceTimeSplit(temp *Temporal, xsize float64, ysize float64, zsize float64, duration *Interval, sorigin *Geom, torigin int64, bitmatrix bool, border_inc bool, zone string, space_bins unsafe.Pointer, time_bins unsafe.Pointer, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
+	_c_zone := cText(zone)
+	defer C.free(unsafe.Pointer(_c_zone))
 	beginCall()
 	defer endCall()
-	_cret := C.tgeo_space_time_split(temp._inner, C.double(xsize), C.double(ysize), C.double(zsize), duration._inner, sorigin._inner, C.TimestampTz(torigin), C.bool(bitmatrix), C.bool(border_inc), (***C.GSERIALIZED)(unsafe.Pointer(space_bins)), (**C.TimestampTz)(unsafe.Pointer(time_bins)), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.tgeo_space_time_split(temp._inner, C.double(xsize), C.double(ysize), C.double(zsize), duration._inner, sorigin._inner, C.TimestampTz(torigin), C.bool(bitmatrix), C.bool(border_inc), _c_zone, (***C.GSERIALIZED)(unsafe.Pointer(space_bins)), (**C.TimestampTz)(unsafe.Pointer(time_bins)), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}

@@ -224,14 +224,14 @@ func (x *TGeomPoint) SpaceSplit(xsize float64, ysize float64, zsize float64, sor
 }
 
 // SpaceTimeSplit is MEOS tgeo_space_time_split.
-func (x *TGeomPoint) SpaceTimeSplit(xsize float64, ysize float64, zsize float64, duration *functions.Interval, sorigin *Geo, torigin int64, bitmatrix bool, border_inc bool) ([]PointTimeTPoint, error) {
+func (x *TGeomPoint) SpaceTimeSplit(xsize float64, ysize float64, zsize float64, duration *functions.Interval, sorigin *Geo, torigin int64, bitmatrix bool, border_inc bool, zone string) ([]PointTimeTPoint, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(duration)
 	defer runtime.KeepAlive(sorigin)
 	var _o_space_bins unsafe.Pointer
 	var _o_time_bins unsafe.Pointer
 	var _count int32
-	_r0, _err := functions.TgeoSpaceTimeSplit(functions.TemporalFromPointer(x.Pointer()), xsize, ysize, zsize, duration, functions.GeomFromPointer(sorigin.Pointer()), torigin, bitmatrix, border_inc, unsafe.Pointer(&_o_space_bins), unsafe.Pointer(&_o_time_bins), unsafe.Pointer(&_count))
+	_r0, _err := functions.TgeoSpaceTimeSplit(functions.TemporalFromPointer(x.Pointer()), xsize, ysize, zsize, duration, functions.GeomFromPointer(sorigin.Pointer()), torigin, bitmatrix, border_inc, zone, unsafe.Pointer(&_o_space_bins), unsafe.Pointer(&_o_time_bins), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
@@ -246,12 +246,12 @@ func (x *TGeomPoint) SpaceTimeSplit(xsize float64, ysize float64, zsize float64,
 }
 
 // TimeSplit is MEOS temporal_time_split.
-func (x *TGeomPoint) TimeSplit(duration *functions.Interval, torigin int64, border_inc bool) ([]TimeTGeomPoint, error) {
+func (x *TGeomPoint) TimeSplit(duration *functions.Interval, torigin int64, border_inc bool, zone string) ([]TimeTGeomPoint, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(duration)
 	var _o_bins unsafe.Pointer
 	var _count int32
-	_r0, _err := functions.TemporalTimeSplit(functions.TemporalFromPointer(x.Pointer()), duration, torigin, border_inc, unsafe.Pointer(&_o_bins), unsafe.Pointer(&_count))
+	_r0, _err := functions.TemporalTimeSplit(functions.TemporalFromPointer(x.Pointer()), duration, torigin, border_inc, zone, unsafe.Pointer(&_o_bins), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}

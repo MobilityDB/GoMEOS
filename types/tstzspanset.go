@@ -191,10 +191,10 @@ func (x *TsTzSpanSet) ShiftScale(shift *functions.Interval, duration *functions.
 }
 
 // Tprecision is MEOS tstzspanset_tprecision.
-func (x *TsTzSpanSet) Tprecision(duration *functions.Interval, torigin int64) (*SpanSet, error) {
+func (x *TsTzSpanSet) Tprecision(duration *functions.Interval, torigin int64, zone string) (*SpanSet, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(duration)
-	_r0, _err := functions.TstzspansetTprecision(functions.SpanSetFromPointer(x.Pointer()), duration, torigin)
+	_r0, _err := functions.TstzspansetTprecision(functions.SpanSetFromPointer(x.Pointer()), duration, torigin, zone)
 	if _err != nil {
 		return nil, _err
 	}
@@ -202,11 +202,11 @@ func (x *TsTzSpanSet) Tprecision(duration *functions.Interval, torigin int64) (*
 }
 
 // Bins is MEOS tstzspanset_bins.
-func (x *TsTzSpanSet) Bins(duration *functions.Interval, torigin int64, border_inc bool) ([]*Span, error) {
+func (x *TsTzSpanSet) Bins(duration *functions.Interval, torigin int64, border_inc bool, zone string) ([]*Span, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(duration)
 	var _count int32
-	_r0, _err := functions.TstzspansetBins(functions.SpanSetFromPointer(x.Pointer()), duration, torigin, border_inc, unsafe.Pointer(&_count))
+	_r0, _err := functions.TstzspansetBins(functions.SpanSetFromPointer(x.Pointer()), duration, torigin, border_inc, zone, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}

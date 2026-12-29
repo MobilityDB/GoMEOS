@@ -6295,10 +6295,12 @@ func SpansetBins(ss *SpanSet, vsize uintptr, vorigin uintptr, border_inc bool, c
 }
 
 // TemporalTimeBinsIntl wraps MEOS C function temporal_time_bins_intl.
-func TemporalTimeBinsIntl(temp *Temporal, duration *Interval, torigin int64, border_inc bool, count unsafe.Pointer) (_r0 *Span, _err error) {
+func TemporalTimeBinsIntl(temp *Temporal, duration *Interval, torigin int64, border_inc bool, zone string, count unsafe.Pointer) (_r0 *Span, _err error) {
+	_c_zone := cText(zone)
+	defer C.free(unsafe.Pointer(_c_zone))
 	beginCall()
 	defer endCall()
-	_cret := C.temporal_time_bins_intl(temp._inner, duration._inner, C.TimestampTz(torigin), C.bool(border_inc), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.temporal_time_bins_intl(temp._inner, duration._inner, C.TimestampTz(torigin), C.bool(border_inc), _c_zone, (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -6317,10 +6319,15 @@ func TnumberValueBins(temp *Temporal, vsize uintptr, vorigin uintptr, border_inc
 }
 
 // TnumberValueTimeBoxes wraps MEOS C function tnumber_value_time_boxes.
-func TnumberValueTimeBoxes(temp *Temporal, vsize uintptr, duration *Interval, vorigin uintptr, torigin int64, border_inc bool, count unsafe.Pointer) (_r0 *TBox, _err error) {
+func TnumberValueTimeBoxes(temp *Temporal, vsize uintptr, duration *Interval, vorigin uintptr, torigin int64, border_inc bool, zone *string, count unsafe.Pointer) (_r0 *TBox, _err error) {
+	var _c_zone *C.text
+	if zone != nil {
+		_c_zone = cText(*zone)
+		defer C.free(unsafe.Pointer(_c_zone))
+	}
 	beginCall()
 	defer endCall()
-	_cret := C.tnumber_value_time_boxes(temp._inner, C.Datum(vsize), duration.Inner(), C.Datum(vorigin), C.TimestampTz(torigin), C.bool(border_inc), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.tnumber_value_time_boxes(temp._inner, C.Datum(vsize), duration.Inner(), C.Datum(vorigin), C.TimestampTz(torigin), C.bool(border_inc), _c_zone, (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -6339,10 +6346,15 @@ func TnumberValueSplit(temp *Temporal, vsize uintptr, vorigin uintptr, border_in
 }
 
 // TBOXValueTimeTile wraps MEOS C function tbox_value_time_tile.
-func TBOXValueTimeTile(value uintptr, t int64, vsize uintptr, duration *Interval, vorigin uintptr, torigin int64, basetype MeosType, spantype MeosType) (_r0 *TBox, _err error) {
+func TBOXValueTimeTile(value uintptr, t int64, vsize uintptr, duration *Interval, vorigin uintptr, torigin int64, basetype MeosType, spantype MeosType, zone *string) (_r0 *TBox, _err error) {
+	var _c_zone *C.text
+	if zone != nil {
+		_c_zone = cText(*zone)
+		defer C.free(unsafe.Pointer(_c_zone))
+	}
 	beginCall()
 	defer endCall()
-	_cret := C.tbox_value_time_tile(C.Datum(value), C.TimestampTz(t), C.Datum(vsize), duration._inner, C.Datum(vorigin), C.TimestampTz(torigin), C.MeosType(basetype), C.MeosType(spantype))
+	_cret := C.tbox_value_time_tile(C.Datum(value), C.TimestampTz(t), C.Datum(vsize), duration._inner, C.Datum(vorigin), C.TimestampTz(torigin), C.MeosType(basetype), C.MeosType(spantype), _c_zone)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -6350,10 +6362,15 @@ func TBOXValueTimeTile(value uintptr, t int64, vsize uintptr, duration *Interval
 }
 
 // TBOXValueTimeTiles wraps MEOS C function tbox_value_time_tiles.
-func TBOXValueTimeTiles(bbox *TBox, vsize uintptr, duration *Interval, vorigin uintptr, torigin int64, border_inc bool, count unsafe.Pointer) (_r0 *TBox, _err error) {
+func TBOXValueTimeTiles(bbox *TBox, vsize uintptr, duration *Interval, vorigin uintptr, torigin int64, border_inc bool, zone *string, count unsafe.Pointer) (_r0 *TBox, _err error) {
+	var _c_zone *C.text
+	if zone != nil {
+		_c_zone = cText(*zone)
+		defer C.free(unsafe.Pointer(_c_zone))
+	}
 	beginCall()
 	defer endCall()
-	_cret := C.tbox_value_time_tiles(bbox._inner, C.Datum(vsize), duration.Inner(), C.Datum(vorigin), C.TimestampTz(torigin), C.bool(border_inc), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.tbox_value_time_tiles(bbox._inner, C.Datum(vsize), duration.Inner(), C.Datum(vorigin), C.TimestampTz(torigin), C.bool(border_inc), _c_zone, (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -6361,10 +6378,12 @@ func TBOXValueTimeTiles(bbox *TBox, vsize uintptr, duration *Interval, vorigin u
 }
 
 // TnumberValueTimeSplit wraps MEOS C function tnumber_value_time_split.
-func TnumberValueTimeSplit(temp *Temporal, vsize uintptr, duration *Interval, vorigin uintptr, torigin int64, border_inc bool, value_bins unsafe.Pointer, time_bins unsafe.Pointer, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
+func TnumberValueTimeSplit(temp *Temporal, vsize uintptr, duration *Interval, vorigin uintptr, torigin int64, border_inc bool, zone string, value_bins unsafe.Pointer, time_bins unsafe.Pointer, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
+	_c_zone := cText(zone)
+	defer C.free(unsafe.Pointer(_c_zone))
 	beginCall()
 	defer endCall()
-	_cret := C.tnumber_value_time_split(temp._inner, C.Datum(vsize), duration._inner, C.Datum(vorigin), C.TimestampTz(torigin), C.bool(border_inc), (**C.Datum)(unsafe.Pointer(value_bins)), (**C.TimestampTz)(unsafe.Pointer(time_bins)), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.tnumber_value_time_split(temp._inner, C.Datum(vsize), duration._inner, C.Datum(vorigin), C.TimestampTz(torigin), C.bool(border_inc), _c_zone, (**C.Datum)(unsafe.Pointer(value_bins)), (**C.TimestampTz)(unsafe.Pointer(time_bins)), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}

@@ -259,11 +259,11 @@ func (x *TInt) MinusValue(i int32) (*Temporal, error) {
 }
 
 // TimeBoxes is MEOS tint_time_boxes.
-func (x *TInt) TimeBoxes(duration *functions.Interval, torigin int64, border_inc bool) ([]*TBox, error) {
+func (x *TInt) TimeBoxes(duration *functions.Interval, torigin int64, border_inc bool, zone string) ([]*TBox, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(duration)
 	var _count int32
-	_r0, _err := functions.TintTimeBoxes(functions.TemporalFromPointer(x.Pointer()), duration, torigin, border_inc, unsafe.Pointer(&_count))
+	_r0, _err := functions.TintTimeBoxes(functions.TemporalFromPointer(x.Pointer()), duration, torigin, border_inc, zone, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
@@ -326,11 +326,11 @@ func (x *TInt) ValueSplit(vsize int32, vorigin int32, border_inc bool) ([]Number
 }
 
 // ValueTimeBoxes is MEOS tint_value_time_boxes.
-func (x *TInt) ValueTimeBoxes(vsize int32, duration *functions.Interval, vorigin int32, torigin int64, border_inc bool) ([]*TBox, error) {
+func (x *TInt) ValueTimeBoxes(vsize int32, duration *functions.Interval, vorigin int32, torigin int64, border_inc bool, zone string) ([]*TBox, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(duration)
 	var _count int32
-	_r0, _err := functions.TintValueTimeBoxes(functions.TemporalFromPointer(x.Pointer()), vsize, duration, vorigin, torigin, border_inc, unsafe.Pointer(&_count))
+	_r0, _err := functions.TintValueTimeBoxes(functions.TemporalFromPointer(x.Pointer()), vsize, duration, vorigin, torigin, border_inc, zone, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
@@ -343,13 +343,13 @@ func (x *TInt) ValueTimeBoxes(vsize int32, duration *functions.Interval, vorigin
 }
 
 // ValueTimeSplit is MEOS tint_value_time_split.
-func (x *TInt) ValueTimeSplit(vsize int32, duration *functions.Interval, vorigin int32, torigin int64, border_inc bool) ([]NumberTimeTInt, error) {
+func (x *TInt) ValueTimeSplit(vsize int32, duration *functions.Interval, vorigin int32, torigin int64, border_inc bool, zone string) ([]NumberTimeTInt, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(duration)
 	var _o_value_bins unsafe.Pointer
 	var _o_time_bins unsafe.Pointer
 	var _count int32
-	_r0, _err := functions.TintValueTimeSplit(functions.TemporalFromPointer(x.Pointer()), vsize, duration, vorigin, torigin, border_inc, unsafe.Pointer(&_o_value_bins), unsafe.Pointer(&_o_time_bins), unsafe.Pointer(&_count))
+	_r0, _err := functions.TintValueTimeSplit(functions.TemporalFromPointer(x.Pointer()), vsize, duration, vorigin, torigin, border_inc, zone, unsafe.Pointer(&_o_value_bins), unsafe.Pointer(&_o_time_bins), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
@@ -364,12 +364,12 @@ func (x *TInt) ValueTimeSplit(vsize int32, duration *functions.Interval, vorigin
 }
 
 // TimeSplit is MEOS temporal_time_split.
-func (x *TInt) TimeSplit(duration *functions.Interval, torigin int64, border_inc bool) ([]TimeTInt, error) {
+func (x *TInt) TimeSplit(duration *functions.Interval, torigin int64, border_inc bool, zone string) ([]TimeTInt, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(duration)
 	var _o_bins unsafe.Pointer
 	var _count int32
-	_r0, _err := functions.TemporalTimeSplit(functions.TemporalFromPointer(x.Pointer()), duration, torigin, border_inc, unsafe.Pointer(&_o_bins), unsafe.Pointer(&_count))
+	_r0, _err := functions.TemporalTimeSplit(functions.TemporalFromPointer(x.Pointer()), duration, torigin, border_inc, zone, unsafe.Pointer(&_o_bins), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}

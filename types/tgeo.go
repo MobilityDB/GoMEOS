@@ -467,11 +467,11 @@ func (x *TGeo) SpaceBoxes(xsize float64, ysize float64, zsize float64, sorigin *
 }
 
 // TimeBoxes is MEOS tgeo_time_boxes.
-func (x *TGeo) TimeBoxes(duration *functions.Interval, torigin int64, bitmatrix bool, border_inc bool) ([]*STBox, error) {
+func (x *TGeo) TimeBoxes(duration *functions.Interval, torigin int64, bitmatrix bool, border_inc bool, zone string) ([]*STBox, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(duration)
 	var _count int32
-	_r0, _err := functions.TgeoTimeBoxes(functions.TemporalFromPointer(x.Pointer()), duration, torigin, bitmatrix, border_inc, unsafe.Pointer(&_count))
+	_r0, _err := functions.TgeoTimeBoxes(functions.TemporalFromPointer(x.Pointer()), duration, torigin, bitmatrix, border_inc, zone, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
@@ -484,12 +484,12 @@ func (x *TGeo) TimeBoxes(duration *functions.Interval, torigin int64, bitmatrix 
 }
 
 // SpaceTimeBoxes is MEOS tgeo_space_time_boxes.
-func (x *TGeo) SpaceTimeBoxes(xsize float64, ysize float64, zsize float64, duration *functions.Interval, sorigin *Geo, torigin int64, bitmatrix bool, border_inc bool) ([]*STBox, error) {
+func (x *TGeo) SpaceTimeBoxes(xsize float64, ysize float64, zsize float64, duration *functions.Interval, sorigin *Geo, torigin int64, bitmatrix bool, border_inc bool, zone string) ([]*STBox, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(duration)
 	defer runtime.KeepAlive(sorigin)
 	var _count int32
-	_r0, _err := functions.TgeoSpaceTimeBoxes(functions.TemporalFromPointer(x.Pointer()), xsize, ysize, zsize, duration, functions.GeomFromPointer(sorigin.Pointer()), torigin, bitmatrix, border_inc, unsafe.Pointer(&_count))
+	_r0, _err := functions.TgeoSpaceTimeBoxes(functions.TemporalFromPointer(x.Pointer()), xsize, ysize, zsize, duration, functions.GeomFromPointer(sorigin.Pointer()), torigin, bitmatrix, border_inc, zone, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}

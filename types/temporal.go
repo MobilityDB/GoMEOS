@@ -1182,10 +1182,10 @@ func (x *Temporal) MinTimeDeltaSimplify(mint *functions.Interval) (*Temporal, er
 }
 
 // Tprecision is MEOS temporal_tprecision.
-func (x *Temporal) Tprecision(duration *functions.Interval, torigin int64) (*Temporal, error) {
+func (x *Temporal) Tprecision(duration *functions.Interval, torigin int64, zone string) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(duration)
-	_r0, _err := functions.TemporalTprecision(functions.TemporalFromPointer(x.Pointer()), duration, torigin)
+	_r0, _err := functions.TemporalTprecision(functions.TemporalFromPointer(x.Pointer()), duration, torigin, zone)
 	if _err != nil {
 		return nil, _err
 	}
@@ -1193,14 +1193,14 @@ func (x *Temporal) Tprecision(duration *functions.Interval, torigin int64) (*Tem
 }
 
 // Tsample is MEOS temporal_tsample.
-func (x *Temporal) Tsample(duration *functions.Interval, torigin int64, interp string) (*Temporal, error) {
+func (x *Temporal) Tsample(duration *functions.Interval, torigin int64, interp string, zone string) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(duration)
 	_e_interp, _err := functions.InterptypeFromString(interp)
 	if _err != nil {
 		return nil, _err
 	}
-	_r0, _err := functions.TemporalTsample(functions.TemporalFromPointer(x.Pointer()), duration, torigin, _e_interp)
+	_r0, _err := functions.TemporalTsample(functions.TemporalFromPointer(x.Pointer()), duration, torigin, _e_interp, zone)
 	if _err != nil {
 		return nil, _err
 	}
@@ -1338,11 +1338,11 @@ func (x *Temporal) ReachabilityFilter(maxspeed float64) (*Temporal, error) {
 }
 
 // TimeBins is MEOS temporal_time_bins.
-func (x *Temporal) TimeBins(duration *functions.Interval, torigin int64, border_inc bool) ([]*Span, error) {
+func (x *Temporal) TimeBins(duration *functions.Interval, torigin int64, border_inc bool, zone string) ([]*Span, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(duration)
 	var _count int32
-	_r0, _err := functions.TemporalTimeBins(functions.TemporalFromPointer(x.Pointer()), duration, torigin, border_inc, unsafe.Pointer(&_count))
+	_r0, _err := functions.TemporalTimeBins(functions.TemporalFromPointer(x.Pointer()), duration, torigin, border_inc, zone, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}

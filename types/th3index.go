@@ -435,12 +435,12 @@ func (x *TH3Index) EdgeLength() (*Temporal, error) {
 }
 
 // TimeSplit is MEOS temporal_time_split.
-func (x *TH3Index) TimeSplit(duration *functions.Interval, torigin int64, border_inc bool) ([]TimeTH3Index, error) {
+func (x *TH3Index) TimeSplit(duration *functions.Interval, torigin int64, border_inc bool, zone string) ([]TimeTH3Index, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(duration)
 	var _o_bins unsafe.Pointer
 	var _count int32
-	_r0, _err := functions.TemporalTimeSplit(functions.TemporalFromPointer(x.Pointer()), duration, torigin, border_inc, unsafe.Pointer(&_o_bins), unsafe.Pointer(&_count))
+	_r0, _err := functions.TemporalTimeSplit(functions.TemporalFromPointer(x.Pointer()), duration, torigin, border_inc, zone, unsafe.Pointer(&_o_bins), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}

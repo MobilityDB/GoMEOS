@@ -255,6 +255,80 @@ func (x *Span) Sortkey() ([]byte, error) {
 	return functions.TakeBytes(_r0, _size), nil
 }
 
+// SpanStatsBounds is MEOS span_stats_bounds.
+func SpanStatsBounds(stats unsafe.Pointer) ([]*Span, error) {
+	var _count int32
+	_r0, _err := functions.SpanStatsBounds(stats, unsafe.Pointer(&_count))
+	if _err != nil {
+		return nil, _err
+	}
+	_elems := functions.TakeSpanArray(_r0.Pointer(), _count)
+	_out := make([]*Span, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = SpanFromPointer(_e)
+	}
+	return _out, nil
+}
+
+// SpanStatsDeserialize is MEOS span_stats_deserialize.
+func SpanStatsDeserialize(bytes []byte) (unsafe.Pointer, error) {
+	var _p_bytes unsafe.Pointer
+	if len(bytes) > 0 {
+		_p_bytes = unsafe.Pointer(&bytes[0])
+	}
+	_r0, _err := functions.SpanStatsDeserialize(_p_bytes, uint(len(bytes)))
+	if _err != nil {
+		return nil, _err
+	}
+	return _r0, nil
+}
+
+// SpanStatsFree is MEOS span_stats_free.
+func SpanStatsFree(stats unsafe.Pointer) error {
+	return functions.SpanStatsFree(stats)
+}
+
+// SpanStatsLengths is MEOS span_stats_lengths.
+func SpanStatsLengths(stats unsafe.Pointer) ([]float64, error) {
+	var _count int32
+	_r0, _err := functions.SpanStatsLengths(stats, unsafe.Pointer(&_count))
+	if _err != nil {
+		return nil, _err
+	}
+	_elems := functions.TakeDoubleArray(_r0, _count)
+	return _elems, nil
+}
+
+// SpanStatsMake is MEOS span_stats_make.
+func SpanStatsMake(spans []*Span, nbins int) (unsafe.Pointer, error) {
+	defer runtime.KeepAlive(spans)
+	_ptrs_spans := make([]unsafe.Pointer, len(spans))
+	for _i, _v := range spans {
+		_ptrs_spans[_i] = _v.Pointer()
+	}
+	_p_spans, _free_spans := functions.MakeSpanArray(_ptrs_spans)
+	defer _free_spans()
+	_n_count, _err := functions.Int32Of(len(spans), "len(spans) of SpanStatsMake")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.SpanStatsMake(functions.SpanFromPointer(_p_spans), int(_n_count), nbins)
+	if _err != nil {
+		return nil, _err
+	}
+	return _r0, nil
+}
+
+// SpanStatsSerialize is MEOS span_stats_serialize.
+func SpanStatsSerialize(stats unsafe.Pointer) ([]byte, error) {
+	var _size uint64
+	_r0, _err := functions.SpanStatsSerialize(stats, unsafe.Pointer(&_size))
+	if _err != nil {
+		return nil, _err
+	}
+	return functions.TakeBytes(_r0, _size), nil
+}
+
 // ToTbox is MEOS span_to_tbox.
 func (x *Span) ToTbox() (*TBox, error) {
 	defer runtime.KeepAlive(x)

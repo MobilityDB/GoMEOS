@@ -526,12 +526,12 @@ func (x *TPose) MinusStbox(bbox *STBox, border_inc bool) (*Temporal, error) {
 }
 
 // TimeSplit is MEOS temporal_time_split.
-func (x *TPose) TimeSplit(duration *functions.Interval, torigin int64, border_inc bool) ([]TimeTPose, error) {
+func (x *TPose) TimeSplit(duration *functions.Interval, torigin int64, border_inc bool, zone string) ([]TimeTPose, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(duration)
 	var _o_bins unsafe.Pointer
 	var _count int32
-	_r0, _err := functions.TemporalTimeSplit(functions.TemporalFromPointer(x.Pointer()), duration, torigin, border_inc, unsafe.Pointer(&_o_bins), unsafe.Pointer(&_count))
+	_r0, _err := functions.TemporalTimeSplit(functions.TemporalFromPointer(x.Pointer()), duration, torigin, border_inc, zone, unsafe.Pointer(&_o_bins), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}

@@ -359,11 +359,11 @@ func (x *TFloat) Tan() (*Temporal, error) {
 }
 
 // TimeBoxes is MEOS tfloat_time_boxes.
-func (x *TFloat) TimeBoxes(duration *functions.Interval, torigin int64, border_inc bool) ([]*TBox, error) {
+func (x *TFloat) TimeBoxes(duration *functions.Interval, torigin int64, border_inc bool, zone string) ([]*TBox, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(duration)
 	var _count int32
-	_r0, _err := functions.TfloatTimeBoxes(functions.TemporalFromPointer(x.Pointer()), duration, torigin, border_inc, unsafe.Pointer(&_count))
+	_r0, _err := functions.TfloatTimeBoxes(functions.TemporalFromPointer(x.Pointer()), duration, torigin, border_inc, zone, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
@@ -426,11 +426,11 @@ func (x *TFloat) ValueSplit(vsize float64, vorigin float64, border_inc bool) ([]
 }
 
 // ValueTimeBoxes is MEOS tfloat_value_time_boxes.
-func (x *TFloat) ValueTimeBoxes(vsize float64, duration *functions.Interval, vorigin float64, torigin int64, border_inc bool) ([]*TBox, error) {
+func (x *TFloat) ValueTimeBoxes(vsize float64, duration *functions.Interval, vorigin float64, torigin int64, border_inc bool, zone string) ([]*TBox, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(duration)
 	var _count int32
-	_r0, _err := functions.TfloatValueTimeBoxes(functions.TemporalFromPointer(x.Pointer()), vsize, duration, vorigin, torigin, border_inc, unsafe.Pointer(&_count))
+	_r0, _err := functions.TfloatValueTimeBoxes(functions.TemporalFromPointer(x.Pointer()), vsize, duration, vorigin, torigin, border_inc, zone, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
@@ -443,13 +443,13 @@ func (x *TFloat) ValueTimeBoxes(vsize float64, duration *functions.Interval, vor
 }
 
 // ValueTimeSplit is MEOS tfloat_value_time_split.
-func (x *TFloat) ValueTimeSplit(vsize float64, duration *functions.Interval, vorigin float64, torigin int64, border_inc bool) ([]NumberTimeTFloat, error) {
+func (x *TFloat) ValueTimeSplit(vsize float64, duration *functions.Interval, vorigin float64, torigin int64, border_inc bool, zone string) ([]NumberTimeTFloat, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(duration)
 	var _o_value_bins unsafe.Pointer
 	var _o_time_bins unsafe.Pointer
 	var _count int32
-	_r0, _err := functions.TfloatValueTimeSplit(functions.TemporalFromPointer(x.Pointer()), vsize, duration, vorigin, torigin, border_inc, unsafe.Pointer(&_o_value_bins), unsafe.Pointer(&_o_time_bins), unsafe.Pointer(&_count))
+	_r0, _err := functions.TfloatValueTimeSplit(functions.TemporalFromPointer(x.Pointer()), vsize, duration, vorigin, torigin, border_inc, zone, unsafe.Pointer(&_o_value_bins), unsafe.Pointer(&_o_time_bins), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
@@ -475,12 +475,12 @@ func (x *TFloat) AsCoverageJSON(traj *Temporal) (string, error) {
 }
 
 // TimeSplit is MEOS temporal_time_split.
-func (x *TFloat) TimeSplit(duration *functions.Interval, torigin int64, border_inc bool) ([]TimeTFloat, error) {
+func (x *TFloat) TimeSplit(duration *functions.Interval, torigin int64, border_inc bool, zone string) ([]TimeTFloat, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(duration)
 	var _o_bins unsafe.Pointer
 	var _count int32
-	_r0, _err := functions.TemporalTimeSplit(functions.TemporalFromPointer(x.Pointer()), duration, torigin, border_inc, unsafe.Pointer(&_o_bins), unsafe.Pointer(&_count))
+	_r0, _err := functions.TemporalTimeSplit(functions.TemporalFromPointer(x.Pointer()), duration, torigin, border_inc, zone, unsafe.Pointer(&_o_bins), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
