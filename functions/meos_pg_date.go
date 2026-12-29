@@ -149,14 +149,14 @@ func AddDateInt(date int32, days int32) (_r0 int32, _err error) {
 }
 
 // AddDateInterval wraps MEOS C function add_date_interval.
-func AddDateInterval(date int32, interv *Interval) (_r0 int32, _err error) {
+func AddDateInterval(date int32, interv *Interval) (_r0 int64, _err error) {
 	beginCall()
 	defer endCall()
 	_cret := C.add_date_interval(C.DateADT(date), interv._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return int32(_cret), nil
+	return int64(_cret), nil
 }
 
 // CmpDateTimestamp wraps MEOS C function cmp_date_timestamp.
@@ -636,14 +636,14 @@ func MinusDateInt(date int32, days int32) (_r0 int32, _err error) {
 }
 
 // MinusDateInterval wraps MEOS C function minus_date_interval.
-func MinusDateInterval(date int32, span *Interval) (_r0 int32, _err error) {
+func MinusDateInterval(date int32, span *Interval) (_r0 int64, _err error) {
 	beginCall()
 	defer endCall()
 	_cret := C.minus_date_interval(C.DateADT(date), span._inner)
 	if _err = meosError(); _err != nil {
 		return
 	}
-	return int32(_cret), nil
+	return int64(_cret), nil
 }
 
 // NeDateDate wraps MEOS C function ne_date_date.
