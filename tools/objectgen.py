@@ -473,6 +473,19 @@ class Generator:
 
     # -- emission ---------------------------------------------------------
 
+    def built_of_another(self, cls: str, f: dict) -> bool:
+        """Whether SQL states the first argument of a constructor as a type of another
+        class, as #builtOfAnother of MEOS.js codegen/ObjectGenerator.ts reads it. The C
+        type cannot tell: tcbuffer_make, SQL tcbuffer(tgeompoint, tfloat), takes a
+        `Temporal *`, as a value of TCBuffer is held, so it is TCBufferMake(tpoint,
+        tfloat). A constructor with no SQL signature (temporal_copy) copies the value it
+        is called on, which stays its receiver."""
+        firsts = [self.sql_class.get((s.get("args") or [""])[0])
+                  for s in f.get("sqlSignatures") or []]
+        return bool(firsts) and all(
+            c is not None and c != cls and c not in self.m.ancestors(cls)
+            and cls not in self.m.ancestors(c) for c in firsts)
+
     def method_for(self, cls: str, entry: dict, receiver: str | None = None) -> str | None:
         """The Go method or class function of the catalog function `entry` names,
         as #method of MEOS.js codegen/ObjectGenerator.ts builds one for a method or
@@ -505,7 +518,8 @@ class Generator:
         if len(params) > at and (self.class_of_handle(params[at][1]) in family
                                  or self.class_of_pointer(params[at][1],
                                                           c_of.get(params[at][0])) in family
-                                 or self.value_of.get(params[at][1]) == cls):
+                                 or self.value_of.get(params[at][1]) == cls) \
+                and not (entry.get("role") == "constructor" and self.built_of_another(cls, f)):
             recv, recv_at = params.pop(at), at
 
         # A byte buffer travels as a []byte, as MEOS.NET's method_for reads the

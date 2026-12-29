@@ -236,11 +236,11 @@ func TPoseFromBaseTemp(pose *Pose, temp *Temporal) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// Make is MEOS tpose_make.
-func (x *TPose) Make(ttheta *Temporal) (*Temporal, error) {
-	defer runtime.KeepAlive(x)
+// TPoseMake is MEOS tpose_make.
+func TPoseMake(tpoint *Temporal, ttheta *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(tpoint)
 	defer runtime.KeepAlive(ttheta)
-	_r0, _err := functions.TposeMake(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(ttheta.Pointer()))
+	_r0, _err := functions.TposeMake(functions.TemporalFromPointer(tpoint.Pointer()), functions.TemporalFromPointer(ttheta.Pointer()))
 	if _err != nil {
 		return nil, _err
 	}
