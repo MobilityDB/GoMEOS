@@ -1534,17 +1534,6 @@ func GeoEdgeCtxFree(ctx unsafe.Pointer) (_err error) {
 	return nil
 }
 
-// GeoCovers2d wraps MEOS C function geo_covers2d.
-func GeoCovers2d(gs1 *Geom, gs2 *Geom) (_r0 bool, _err error) {
-	beginCall()
-	defer endCall()
-	_cret := C.geo_covers2d(gs1._inner, gs2._inner)
-	if _err = meosError(); _err != nil {
-		return
-	}
-	return bool(_cret), nil
-}
-
 // TpointLinearInterGeom wraps MEOS C function tpoint_linear_inter_geom.
 func TpointLinearInterGeom(temp *Temporal, gs *Geom, clip bool) (_r0 *Temporal, _err error) {
 	beginCall()
