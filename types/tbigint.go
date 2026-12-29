@@ -259,11 +259,11 @@ func (x *TBigInt) MinusValue(i int64) (*Temporal, error) {
 }
 
 // TimeBoxes is MEOS tbigint_time_boxes.
-func (x *TBigInt) TimeBoxes(duration *functions.Interval, torigin int64, border_inc bool) ([]*TBox, error) {
+func (x *TBigInt) TimeBoxes(duration *functions.Interval, torigin int64, border_inc bool, zone string) ([]*TBox, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(duration)
 	var _count int32
-	_r0, _err := functions.TbigintTimeBoxes(functions.TemporalFromPointer(x.Pointer()), duration, torigin, border_inc, unsafe.Pointer(&_count))
+	_r0, _err := functions.TbigintTimeBoxes(functions.TemporalFromPointer(x.Pointer()), duration, torigin, border_inc, zone, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
@@ -326,11 +326,11 @@ func (x *TBigInt) ValueSplit(vsize int64, vorigin int64, border_inc bool) ([]Num
 }
 
 // ValueTimeBoxes is MEOS tbigint_value_time_boxes.
-func (x *TBigInt) ValueTimeBoxes(vsize int64, duration *functions.Interval, vorigin int64, torigin int64, border_inc bool) ([]*TBox, error) {
+func (x *TBigInt) ValueTimeBoxes(vsize int64, duration *functions.Interval, vorigin int64, torigin int64, border_inc bool, zone string) ([]*TBox, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(duration)
 	var _count int32
-	_r0, _err := functions.TbigintValueTimeBoxes(functions.TemporalFromPointer(x.Pointer()), vsize, duration, vorigin, torigin, border_inc, unsafe.Pointer(&_count))
+	_r0, _err := functions.TbigintValueTimeBoxes(functions.TemporalFromPointer(x.Pointer()), vsize, duration, vorigin, torigin, border_inc, zone, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
@@ -343,13 +343,13 @@ func (x *TBigInt) ValueTimeBoxes(vsize int64, duration *functions.Interval, vori
 }
 
 // ValueTimeSplit is MEOS tbigint_value_time_split.
-func (x *TBigInt) ValueTimeSplit(vsize int64, duration *functions.Interval, vorigin int64, torigin int64, border_inc bool) ([]NumberTimeTBigInt, error) {
+func (x *TBigInt) ValueTimeSplit(vsize int64, duration *functions.Interval, vorigin int64, torigin int64, border_inc bool, zone string) ([]NumberTimeTBigInt, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(duration)
 	var _o_value_bins unsafe.Pointer
 	var _o_time_bins unsafe.Pointer
 	var _count int32
-	_r0, _err := functions.TbigintValueTimeSplit(functions.TemporalFromPointer(x.Pointer()), vsize, duration, vorigin, torigin, border_inc, unsafe.Pointer(&_o_value_bins), unsafe.Pointer(&_o_time_bins), unsafe.Pointer(&_count))
+	_r0, _err := functions.TbigintValueTimeSplit(functions.TemporalFromPointer(x.Pointer()), vsize, duration, vorigin, torigin, border_inc, zone, unsafe.Pointer(&_o_value_bins), unsafe.Pointer(&_o_time_bins), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
@@ -394,12 +394,12 @@ func (x *TBigInt) ToTs2cell() (*Temporal, error) {
 }
 
 // TimeSplit is MEOS temporal_time_split.
-func (x *TBigInt) TimeSplit(duration *functions.Interval, torigin int64, border_inc bool) ([]TimeTBigInt, error) {
+func (x *TBigInt) TimeSplit(duration *functions.Interval, torigin int64, border_inc bool, zone string) ([]TimeTBigInt, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(duration)
 	var _o_bins unsafe.Pointer
 	var _count int32
-	_r0, _err := functions.TemporalTimeSplit(functions.TemporalFromPointer(x.Pointer()), duration, torigin, border_inc, unsafe.Pointer(&_o_bins), unsafe.Pointer(&_count))
+	_r0, _err := functions.TemporalTimeSplit(functions.TemporalFromPointer(x.Pointer()), duration, torigin, border_inc, zone, unsafe.Pointer(&_o_bins), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}

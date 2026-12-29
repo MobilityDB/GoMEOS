@@ -506,8 +506,12 @@ class Generator:
 
         # A first parameter that is this class (or an ancestor of it) makes the
         # function a METHOD ON the value; anything else is a plain function of the
-        # class, which is how Go spells a static.
+        # class, which is how Go spells a static. An array of values of the class
+        # (`spans` of span_stats_make, which the shape lists in `inputArrays`) is
+        # no value of it, so its function is a plain one taking the slice.
         family = {cls, *self.m.ancestors(cls)}
+        arrays = {codegen._go_param_name(a["param"])
+                  for a in (f.get("shape") or {}).get("inputArrays") or []}
         params = list(sig.params)
         # The catalog C type of each slot, by the Go name the flat layer gives it,
         # which #class_of_pointer reads for a slot the flat layer leaves bare
@@ -515,7 +519,7 @@ class Generator:
         ret_c = c_type(f.get("returnType"))
         recv, recv_at = None, 0
         at = 1 if receiver == "right" else 0
-        if len(params) > at and (self.class_of_handle(params[at][1]) in family
+        if len(params) > at and params[at][0] not in arrays and (self.class_of_handle(params[at][1]) in family
                                  or self.class_of_pointer(params[at][1],
                                                           c_of.get(params[at][0])) in family
                                  or self.value_of.get(params[at][1]) == cls) \
@@ -797,7 +801,11 @@ class Generator:
         def go_value(n: str) -> str:
             i = c_names.index(n)
             return "x" if recv is not None and i == recv_at else ident(codegen._go_param_name(n))
-        taken = [go_value(n) for n in self.taken_params(f)]
+        # A structure no class wraps (`SpanStats *`) is a bare pointer the caller
+        # holds, with no handle to give up.
+        bare = {ident(n) for n, t in params if t == "unsafe.Pointer"
+                and self.class_of_pointer(t, c_of.get(n)) is None}
+        taken = [v for v in map(go_value, self.taken_params(f)) if v not in bare]
         kept = [go_value(n) for n in self.borrowed_params(f)]
         give_up = f"\tgiveUp({', '.join(taken)})" if taken else None
 

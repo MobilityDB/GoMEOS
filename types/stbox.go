@@ -702,11 +702,11 @@ func STBoxGetSpaceTile(point *Geo, xsize float64, ysize float64, zsize float64, 
 }
 
 // STBoxGetSpaceTimeTile is MEOS stbox_get_space_time_tile.
-func STBoxGetSpaceTimeTile(point *Geo, t int64, xsize float64, ysize float64, zsize float64, duration *functions.Interval, sorigin *Geo, torigin int64) (*STBox, error) {
+func STBoxGetSpaceTimeTile(point *Geo, t int64, xsize float64, ysize float64, zsize float64, duration *functions.Interval, sorigin *Geo, torigin int64, zone string) (*STBox, error) {
 	defer runtime.KeepAlive(point)
 	defer runtime.KeepAlive(duration)
 	defer runtime.KeepAlive(sorigin)
-	_r0, _err := functions.STBOXGetSpaceTimeTile(functions.GeomFromPointer(point.Pointer()), t, xsize, ysize, zsize, duration, functions.GeomFromPointer(sorigin.Pointer()), torigin)
+	_r0, _err := functions.STBOXGetSpaceTimeTile(functions.GeomFromPointer(point.Pointer()), t, xsize, ysize, zsize, duration, functions.GeomFromPointer(sorigin.Pointer()), torigin, zone)
 	if _err != nil {
 		return nil, _err
 	}
@@ -714,9 +714,9 @@ func STBoxGetSpaceTimeTile(point *Geo, t int64, xsize float64, ysize float64, zs
 }
 
 // STBoxGetTimeTile is MEOS stbox_get_time_tile.
-func STBoxGetTimeTile(t int64, duration *functions.Interval, torigin int64) (*STBox, error) {
+func STBoxGetTimeTile(t int64, duration *functions.Interval, torigin int64, zone string) (*STBox, error) {
 	defer runtime.KeepAlive(duration)
-	_r0, _err := functions.STBOXGetTimeTile(t, duration, torigin)
+	_r0, _err := functions.STBOXGetTimeTile(t, duration, torigin, zone)
 	if _err != nil {
 		return nil, _err
 	}
@@ -741,12 +741,12 @@ func (x *STBox) SpaceTiles(xsize float64, ysize float64, zsize float64, sorigin 
 }
 
 // SpaceTimeTiles is MEOS stbox_space_time_tiles.
-func (x *STBox) SpaceTimeTiles(xsize float64, ysize float64, zsize float64, duration *functions.Interval, sorigin *Geo, torigin int64, border_inc bool) ([]IndexSTBox, error) {
+func (x *STBox) SpaceTimeTiles(xsize float64, ysize float64, zsize float64, duration *functions.Interval, sorigin *Geo, torigin int64, border_inc bool, zone string) ([]IndexSTBox, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(duration)
 	defer runtime.KeepAlive(sorigin)
 	var _count int32
-	_r0, _err := functions.STBOXSpaceTimeTiles(functions.STBoxFromPointer(x.Pointer()), xsize, ysize, zsize, duration, functions.GeomFromPointer(sorigin.Pointer()), torigin, border_inc, unsafe.Pointer(&_count))
+	_r0, _err := functions.STBOXSpaceTimeTiles(functions.STBoxFromPointer(x.Pointer()), xsize, ysize, zsize, duration, functions.GeomFromPointer(sorigin.Pointer()), torigin, border_inc, zone, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
@@ -759,11 +759,11 @@ func (x *STBox) SpaceTimeTiles(xsize float64, ysize float64, zsize float64, dura
 }
 
 // TimeTiles is MEOS stbox_time_tiles.
-func (x *STBox) TimeTiles(duration *functions.Interval, torigin int64, border_inc bool) ([]IndexSTBox, error) {
+func (x *STBox) TimeTiles(duration *functions.Interval, torigin int64, border_inc bool, zone string) ([]IndexSTBox, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(duration)
 	var _count int32
-	_r0, _err := functions.STBOXTimeTiles(functions.STBoxFromPointer(x.Pointer()), duration, torigin, border_inc, unsafe.Pointer(&_count))
+	_r0, _err := functions.STBOXTimeTiles(functions.STBoxFromPointer(x.Pointer()), duration, torigin, border_inc, zone, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}

@@ -71,7 +71,7 @@ func ExampleTGeometry_Unnest() {
 func ExampleTFloat_TimeSplit() {
 	t, _ := types.TFloatFromText("[1@2000-01-01, 2@2000-01-02, 3@2000-01-03]")
 	day, _ := functions.IntervalIn("1 day", -1)
-	rows, err := t.TimeSplit(day, 0, true)
+	rows, err := t.TimeSplit(day, 0, true, "UTC")
 	for _, r := range rows {
 		fmt.Println(r.Time, text(r.Temp.AsText(15)))
 	}
@@ -81,6 +81,26 @@ func ExampleTFloat_TimeSplit() {
 	// 86400000000 [2@2000-01-02 00:00:00+00, 3@2000-01-03 00:00:00+00)
 	// 172800000000 [3@2000-01-03 00:00:00+00]
 	// <nil>
+}
+
+// The statistics of three spans of 1, 2 and 4: the histogram of their lengths, in
+// order, also once read back from their bytes.
+func ExampleSpanStatsMake() {
+	var spans []*types.Span
+	for _, text := range []string{"[1, 2)", "[5, 9)", "[2, 4)"} {
+		s, _ := types.FloatSpanFromText(text)
+		spans = append(spans, &s.Span)
+	}
+	stats, _ := types.SpanStatsMake(spans, 10)
+	fmt.Println(types.SpanStatsLengths(stats))
+	bytes, _ := types.SpanStatsSerialize(stats)
+	read, _ := types.SpanStatsDeserialize(bytes)
+	fmt.Println(types.SpanStatsLengths(read))
+	fmt.Println(types.SpanStatsFree(read), types.SpanStatsFree(stats))
+	// Output:
+	// [1 2 4] <nil>
+	// [1 2 4] <nil>
+	// <nil> <nil>
 }
 
 func ExampleJsonb_Each() {

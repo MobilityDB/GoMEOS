@@ -354,11 +354,11 @@ func (x *TRGeometry) SpaceBoxes(xsize float64, ysize float64, zsize float64, sor
 }
 
 // TimeBoxes is MEOS trgeometry_time_boxes.
-func (x *TRGeometry) TimeBoxes(duration *functions.Interval, torigin int64, bitmatrix bool, border_inc bool) ([]*STBox, error) {
+func (x *TRGeometry) TimeBoxes(duration *functions.Interval, torigin int64, bitmatrix bool, border_inc bool, zone string) ([]*STBox, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(duration)
 	var _count int32
-	_r0, _err := functions.TrgeometryTimeBoxes(functions.TemporalFromPointer(x.Pointer()), duration, torigin, bitmatrix, border_inc, unsafe.Pointer(&_count))
+	_r0, _err := functions.TrgeometryTimeBoxes(functions.TemporalFromPointer(x.Pointer()), duration, torigin, bitmatrix, border_inc, zone, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
@@ -371,12 +371,12 @@ func (x *TRGeometry) TimeBoxes(duration *functions.Interval, torigin int64, bitm
 }
 
 // SpaceTimeBoxes is MEOS trgeometry_space_time_boxes.
-func (x *TRGeometry) SpaceTimeBoxes(xsize float64, ysize float64, zsize float64, duration *functions.Interval, sorigin *Geo, torigin int64, bitmatrix bool, border_inc bool) ([]*STBox, error) {
+func (x *TRGeometry) SpaceTimeBoxes(xsize float64, ysize float64, zsize float64, duration *functions.Interval, sorigin *Geo, torigin int64, bitmatrix bool, border_inc bool, zone string) ([]*STBox, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(duration)
 	defer runtime.KeepAlive(sorigin)
 	var _count int32
-	_r0, _err := functions.TrgeometrySpaceTimeBoxes(functions.TemporalFromPointer(x.Pointer()), xsize, ysize, zsize, duration, functions.GeomFromPointer(sorigin.Pointer()), torigin, bitmatrix, border_inc, unsafe.Pointer(&_count))
+	_r0, _err := functions.TrgeometrySpaceTimeBoxes(functions.TemporalFromPointer(x.Pointer()), xsize, ysize, zsize, duration, functions.GeomFromPointer(sorigin.Pointer()), torigin, bitmatrix, border_inc, zone, unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
@@ -714,12 +714,12 @@ func TRGeometryFromGeometryTpose(gs *Geo, temp *Temporal) (*Temporal, error) {
 }
 
 // TimeSplit is MEOS temporal_time_split.
-func (x *TRGeometry) TimeSplit(duration *functions.Interval, torigin int64, border_inc bool) ([]TimeTRGeometry, error) {
+func (x *TRGeometry) TimeSplit(duration *functions.Interval, torigin int64, border_inc bool, zone string) ([]TimeTRGeometry, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(duration)
 	var _o_bins unsafe.Pointer
 	var _count int32
-	_r0, _err := functions.TemporalTimeSplit(functions.TemporalFromPointer(x.Pointer()), duration, torigin, border_inc, unsafe.Pointer(&_o_bins), unsafe.Pointer(&_count))
+	_r0, _err := functions.TemporalTimeSplit(functions.TemporalFromPointer(x.Pointer()), duration, torigin, border_inc, zone, unsafe.Pointer(&_o_bins), unsafe.Pointer(&_count))
 	if _err != nil {
 		return nil, _err
 	}
