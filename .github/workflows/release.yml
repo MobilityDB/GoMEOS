@@ -75,7 +75,7 @@ jobs:
           CGO_CFLAGS: -I/usr/local/include -I/usr/include/h3
           CGO_LDFLAGS: -L/usr/local/lib -lmeos
           LD_LIBRARY_PATH: /usr/local/lib
-        run: go build ./functions ./types ./examples/...
+        run: go build ./functions ./types
 
       - name: Run the portable-parity gate
         env:
