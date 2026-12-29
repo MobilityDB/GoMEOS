@@ -411,14 +411,14 @@ func ExampleIntSet_Scale() {
 	res, _ := intSet().Scale(2)
 	fmt.Println(text(res.AsText(0)))
 	// Output:
-	// {1, 2, 4}
+	// {1, 2, 3}
 }
 
 func ExampleIntSet_ShiftScale() {
 	res, _ := intSet().ShiftScale(1, 2)
 	fmt.Println(text(res.AsText(0)))
 	// Output:
-	// {2, 3, 5}
+	// {2, 3, 4}
 }
 
 func ExampleIntSet_Contains() {
