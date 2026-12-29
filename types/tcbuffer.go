@@ -72,11 +72,11 @@ func TCBufferFromMFJSON(mfjson string) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
-// Make is MEOS tcbuffer_make.
-func (x *TCBuffer) Make(tfloat *Temporal) (*Temporal, error) {
-	defer runtime.KeepAlive(x)
+// TCBufferMake is MEOS tcbuffer_make.
+func TCBufferMake(tpoint *Temporal, tfloat *Temporal) (*Temporal, error) {
+	defer runtime.KeepAlive(tpoint)
 	defer runtime.KeepAlive(tfloat)
-	_r0, _err := functions.TcbufferMake(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(tfloat.Pointer()))
+	_r0, _err := functions.TcbufferMake(functions.TemporalFromPointer(tpoint.Pointer()), functions.TemporalFromPointer(tfloat.Pointer()))
 	if _err != nil {
 		return nil, _err
 	}
