@@ -1556,6 +1556,17 @@ func TpointLinearInterGeom(temp *Temporal, gs *Geom, clip bool) (_r0 *Temporal, 
 	return &Temporal{_inner: _cret}, nil
 }
 
+// TpointLinearUnionBoundary wraps MEOS C function tpoint_linear_union_boundary.
+func TpointLinearUnionBoundary(temp *Temporal, gs *Geom, flat *Geom) (_r0 *Temporal, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.tpoint_linear_union_boundary(temp._inner, gs._inner, flat._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Temporal{_inner: _cret}, nil
+}
+
 // TpointLinearInterGeomCtx wraps MEOS C function tpoint_linear_inter_geom_ctx.
 func TpointLinearInterGeomCtx(temp *Temporal, ctx unsafe.Pointer, clip bool) (_r0 *Temporal, _err error) {
 	beginCall()
