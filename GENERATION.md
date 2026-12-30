@@ -64,7 +64,9 @@ This document states the rule every MobilityDB binding follows, as MobilityDB's
    its name (`geom_minimum_bounding_radius` writes `radius`, `index_result_id` reads `result`),
    save the length of an array or byte buffer the call answers, which sizes it, and the arrays the
    shape lists in `outputArrays`. A method answers those results after its own, so
-   `Geometry.MinimumBoundingRadius()` answers the circle's centre and radius; a `bool` function
+   `Geometry.MinimumBoundingRadius()` answers the circle's centre and radius, and each array MEOS
+   fills beside the one it answers is a slice after it (#filled_array), so `TPoint.Coords()` answers
+   the x, the y and the z coordinates and the timestamps; a `bool` function
    answers its values and whether there are any, so `RTreeNNCursor.Next()` answers an id, a
    distance and `ok`, as `PCPoint.GetX()` answers one value and `ok`.
    `python3 tools/objectgen.py --report` names each function the object model assigns a class and

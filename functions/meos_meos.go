@@ -1378,9 +1378,12 @@ func SptreeNnCursorOpenSTBOX(sptree unsafe.Pointer, query *STBox) (_r0 unsafe.Po
 }
 
 // MeosInitializeTimezone wraps MEOS C function meos_initialize_timezone.
-func MeosInitializeTimezone(name string) (_err error) {
-	_c_name := C.CString(name)
-	defer C.free(unsafe.Pointer(_c_name))
+func MeosInitializeTimezone(name *string) (_err error) {
+	var _c_name *C.char
+	if name != nil {
+		_c_name = C.CString(*name)
+		defer C.free(unsafe.Pointer(_c_name))
+	}
 	beginCall()
 	defer endCall()
 	C.meos_initialize_timezone(_c_name)

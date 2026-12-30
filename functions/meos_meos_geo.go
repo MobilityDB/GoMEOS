@@ -6609,6 +6609,165 @@ func TspatialExtentTransfn(state *STBox, temp *Temporal) (_r0 *STBox, _err error
 	return &STBox{_inner: _cret}, nil
 }
 
+// GeoStatsDeserialize wraps MEOS C function geo_stats_deserialize.
+func GeoStatsDeserialize(bytes unsafe.Pointer, size uint) (_r0 unsafe.Pointer, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.geo_stats_deserialize((*C.uint8_t)(unsafe.Pointer(bytes)), C.size_t(size))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return unsafe.Pointer(_cret), nil
+}
+
+// GeoStatsFree wraps MEOS C function geo_stats_free.
+func GeoStatsFree(stats unsafe.Pointer) (_err error) {
+	beginCall()
+	defer endCall()
+	C.geo_stats_free((*C.struct_NDStats)(unsafe.Pointer(stats)))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return nil
+}
+
+// GeoStatsJoinsel wraps MEOS C function geo_stats_joinsel.
+func GeoStatsJoinsel(stats1 unsafe.Pointer, oper MeosOper, stats2 unsafe.Pointer) (_r0 float64, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.geo_stats_joinsel((*C.struct_NDStats)(unsafe.Pointer(stats1)), C.MeosOper(oper), (*C.struct_NDStats)(unsafe.Pointer(stats2)))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return float64(_cret), nil
+}
+
+// GeoStatsMake wraps MEOS C function geo_stats_make.
+func GeoStatsMake(geoarr unsafe.Pointer, count int, nbins int) (_r0 unsafe.Pointer, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "GeoStatsMake(count)"); _err != nil {
+		return
+	}
+	var _n_nbins int32
+	if _n_nbins, _err = Int32Of(nbins, "GeoStatsMake(nbins)"); _err != nil {
+		return
+	}
+	beginCall()
+	defer endCall()
+	_cret := C.geo_stats_make((**C.GSERIALIZED)(unsafe.Pointer(geoarr)), C.int(_n_count), C.int(_n_nbins))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return unsafe.Pointer(_cret), nil
+}
+
+// GeoStatsSel wraps MEOS C function geo_stats_sel.
+func GeoStatsSel(stats unsafe.Pointer, oper MeosOper, bbox *STBox) (_r0 float64, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.geo_stats_sel((*C.struct_NDStats)(unsafe.Pointer(stats)), C.MeosOper(oper), bbox._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return float64(_cret), nil
+}
+
+// GeoStatsSerialize wraps MEOS C function geo_stats_serialize.
+func GeoStatsSerialize(stats unsafe.Pointer, size_out unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.geo_stats_serialize((*C.struct_NDStats)(unsafe.Pointer(stats)), (*C.size_t)(unsafe.Pointer(size_out)))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return unsafe.Pointer(_cret), nil
+}
+
+// TspatialStatsDeserialize wraps MEOS C function tspatial_stats_deserialize.
+func TspatialStatsDeserialize(bytes unsafe.Pointer, size uint) (_r0 unsafe.Pointer, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.tspatial_stats_deserialize((*C.uint8_t)(unsafe.Pointer(bytes)), C.size_t(size))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return unsafe.Pointer(_cret), nil
+}
+
+// TspatialStatsFree wraps MEOS C function tspatial_stats_free.
+func TspatialStatsFree(stats unsafe.Pointer) (_err error) {
+	beginCall()
+	defer endCall()
+	C.tspatial_stats_free((*C.struct_NDStats)(unsafe.Pointer(stats)))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return nil
+}
+
+// TspatialStatsHistogram wraps MEOS C function tspatial_stats_histogram.
+func TspatialStatsHistogram(stats unsafe.Pointer, values unsafe.Pointer, count unsafe.Pointer) (_r0 *STBox, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.tspatial_stats_histogram((*C.struct_NDStats)(unsafe.Pointer(stats)), (**C.double)(unsafe.Pointer(values)), (*C.int)(unsafe.Pointer(count)))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &STBox{_inner: _cret}, nil
+}
+
+// TspatialStatsJoinsel wraps MEOS C function tspatial_stats_joinsel.
+func TspatialStatsJoinsel(space1 unsafe.Pointer, time1 unsafe.Pointer, oper MeosOper, space2 unsafe.Pointer, time2 unsafe.Pointer) (_r0 float64, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.tspatial_stats_joinsel((*C.struct_NDStats)(unsafe.Pointer(space1)), (*C.struct_TemporalStats)(unsafe.Pointer(time1)), C.MeosOper(oper), (*C.struct_NDStats)(unsafe.Pointer(space2)), (*C.struct_TemporalStats)(unsafe.Pointer(time2)))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return float64(_cret), nil
+}
+
+// TspatialStatsMake wraps MEOS C function tspatial_stats_make.
+func TspatialStatsMake(temparr unsafe.Pointer, count int, nbins int) (_r0 unsafe.Pointer, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "TspatialStatsMake(count)"); _err != nil {
+		return
+	}
+	var _n_nbins int32
+	if _n_nbins, _err = Int32Of(nbins, "TspatialStatsMake(nbins)"); _err != nil {
+		return
+	}
+	beginCall()
+	defer endCall()
+	_cret := C.tspatial_stats_make((**C.Temporal)(unsafe.Pointer(temparr)), C.int(_n_count), C.int(_n_nbins))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return unsafe.Pointer(_cret), nil
+}
+
+// TspatialStatsSel wraps MEOS C function tspatial_stats_sel.
+func TspatialStatsSel(space unsafe.Pointer, time unsafe.Pointer, oper MeosOper, bbox *STBox) (_r0 float64, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.tspatial_stats_sel((*C.struct_NDStats)(unsafe.Pointer(space)), (*C.struct_TemporalStats)(unsafe.Pointer(time)), C.MeosOper(oper), bbox._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return float64(_cret), nil
+}
+
+// TspatialStatsSerialize wraps MEOS C function tspatial_stats_serialize.
+func TspatialStatsSerialize(stats unsafe.Pointer, size_out unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.tspatial_stats_serialize((*C.struct_NDStats)(unsafe.Pointer(stats)), (*C.size_t)(unsafe.Pointer(size_out)))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return unsafe.Pointer(_cret), nil
+}
+
 // STBOXGetSpaceTile wraps MEOS C function stbox_get_space_tile.
 func STBOXGetSpaceTile(point *Geom, xsize float64, ysize float64, zsize float64, sorigin *Geom) (_r0 *STBox, _err error) {
 	beginCall()

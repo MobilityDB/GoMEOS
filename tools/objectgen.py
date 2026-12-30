@@ -616,15 +616,17 @@ class Generator:
                 array_take = (taker[0], taker[1], mapped,
                               "_r0" if sig.returns[0] == "unsafe.Pointer" else "_r0.Pointer()")
         prelude = []
-        # The rows of a function whose catalog signatures state their columns
-        # (#rows_body): the arrays MEOS fills are read here rather than handed in,
-        # each through a slot of its own, with the count MEOS writes for all of them.
+        # The arrays MEOS fills are read here rather than handed in, each through a
+        # slot of its own, with the count MEOS writes for all of them: they are
+        # columns of the rows of a function whose catalog signatures state them
+        # (#rows_body), and otherwise results after the array the call answers.
         rows = self.has_rows(f)
         row_slots, row_count = {}, None
-        if rows:
-            array_count = array_take = None
+        if rows or array_take is not None:
             for a in shape.get("outputArrays") or []:
                 row_slots[codegen._go_param_name(a["param"])] = a["param"]
+        if rows:
+            array_count = array_take = None
             length = ((shape.get("arrayReturn") or {}).get("lengthFrom")
                       or next((a.get("lengthFrom") for a in shape.get("outputArrays") or []
                                if a.get("lengthFrom")), None) or {})
@@ -839,15 +841,30 @@ class Generator:
         elif array_take is not None:
             taker, taken, (gotype, expr), array = array_take
             rets = [f"[]{gotype}"]
+            lines = [f"\t_elems := functions.{taker}({array}, _count)"]
+            outs = ["_elems"]
+            if expr != "_e" or gotype != taken:
+                lines.append(f"\t_out := make([]{gotype}, len(_elems))\n"
+                             f"\tfor _i, _e := range _elems {{\n\t\t_out[_i] = {expr}\n\t}}")
+                outs = ["_out"]
+            # The arrays MEOS fills beside the one it answers follow it
+            c_params = {p["name"]: p for p in f.get("params") or []}
+            for go_name, c_name in row_slots.items():
+                got = self.filled_array(cls, oo, c_params[c_name], go_name)
+                if got is None:
+                    return None
+                lines.append(got[0])
+                at = f"_a_{go_name}"
+                if got[2] != "_e":
+                    lines.append(f"\t_l_{go_name} := make([]{got[1]}, len({at}))\n"
+                                 f"\tfor _i, _e := range {at} {{\n\t\t_l_{go_name}[_i] = {got[2]}\n\t}}")
+                    at = f"_l_{go_name}"
+                rets.append(f"[]{got[1]}")
+                outs.append(at)
             body.append(f"\t_r0, _err := {call}")
-            body.append("\tif _err != nil {\n\t\treturn nil, _err\n\t}")
-            body.append(f"\t_elems := functions.{taker}({array}, _count)")
-            if expr == "_e" and gotype == taken:
-                body.append("\treturn _elems, nil")
-            else:
-                body.append(f"\t_out := make([]{gotype}, len(_elems))")
-                body.append(f"\tfor _i, _e := range _elems {{\n\t\t_out[_i] = {expr}\n\t}}")
-                body.append("\treturn _out, nil")
+            body.append(f"\tif _err != nil {{\n\t\treturn {'nil, ' * len(rets)}_err\n\t}}")
+            body += lines
+            body.append(f"\treturn {', '.join(outs)}, nil")
         elif answers_bytes:
             rets = ["[]byte"]
             body.append(f"\t_r0, _err := {call}")
@@ -1119,6 +1136,26 @@ class Generator:
         read = f"*(*{width})({where})"
         return scalar.go_type, read if scalar.go_type == width else f"{scalar.go_type}({read})"
 
+    def filled_array(self, cls: str, oo: str, param: dict, go_name: str) -> tuple[str, str, str] | None:
+        """(line reading it, Go type, expression) of the elements of an array MEOS
+        fills through the slot `_o_<go_name>` of the out-parameter `param`, read into
+        `_a_<go_name>`, each element at `_e` (#row_element)."""
+        ptype, c_name = param.get("canonical") or "", param.get("name")
+        elem = ptype.replace("const ", "").strip()
+        if not elem.endswith("**"):
+            self.deferred[cls].append(f"{oo}: out-parameter {c_name} is {ptype}")
+            return None
+        # `TYPE **bins` points at the slot of an array of TYPE: `int64_t **values`
+        # at one of int64_t, `Jsonb ***values` at one of Jsonb *.
+        elem = elem[:-2].strip()
+        got = self.row_element(elem, "_e")
+        if got is None or got[2] is None and got[1] == "_e" and got[0] not in self.scalars:
+            self.deferred[cls].append(f"{oo}: out-parameter {c_name} is an array of {elem}")
+            return None
+        base, stars = codegen._strip_qualifiers(elem)
+        taker = codegen.ARRAY_TAKERS["*" if stars == 1 else base][0]
+        return f"\t_a_{go_name} := functions.{taker}(_o_{go_name}, _count)", got[0], got[1]
+
     def rows_body(self, cls: str, entry: dict, f: dict, sig, call: str, receiver: int,
                   slots: dict, count: str | None) -> tuple[list[str], list[str]] | None:
         """(results, body) of a member answering the rows of a function, as the
@@ -1193,22 +1230,11 @@ class Generator:
             pieces["return"] = ("_res", mapped[0], mapped[1], False)
             struct_return = False
         for go_name, c_name in slots.items():
-            ptype = (params.get(c_name) or {}).get("canonical") or ""
-            elem = ptype.replace("const ", "").strip()
-            if not elem.endswith("**"):
-                self.deferred[cls].append(f"{oo}: out-parameter {c_name} is {ptype}")
+            got = self.filled_array(cls, oo, params.get(c_name) or {}, go_name)
+            if got is None:
                 return None
-            # `TYPE **bins` points at the slot of an array of TYPE: `int64_t **values`
-            # at one of int64_t, `Jsonb ***values` at one of Jsonb *.
-            elem = elem[:-2].strip()
-            got = self.row_element(elem, "_e")
-            if got is None or got[2] is None and got[1] == "_e" and got[0] not in self.scalars:
-                self.deferred[cls].append(f"{oo}: out-parameter {c_name} is an array of {elem}")
-                return None
-            base, stars = codegen._strip_qualifiers(elem)
-            taker = codegen.ARRAY_TAKERS["*" if stars == 1 else base][0]
-            lines.append(f"\t_a_{go_name} := functions.{taker}(_o_{go_name}, _count)")
-            pieces[c_name] = (f"_a_{go_name}", got[0], got[1], True)
+            lines.append(got[0])
+            pieces[c_name] = (f"_a_{go_name}", got[1], got[2], True)
 
         fields, exprs = [], []
         group = (shape.get("arrayReturn") or {}).get("groupSize")
