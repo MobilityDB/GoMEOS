@@ -55,7 +55,7 @@ This document states the rule every MobilityDB binding follows, as MobilityDB's
    and the object layer converts each element of an array of `text *` through the two helpers
    of `functions/cgo.go` that do the same (#held_element): `functions.MakeTexts` for an array it
    takes, freed after the call, and `functions.TakeText` for an array MEOS answers, which frees
-   each text, so `TText.Values()` answers `[]string` and `Jsonb.DeleteArray(keys)` takes one.
+   each text, so `TText.Values()` answers `[]string` and `TextSetMake(values)` takes one. An array MEOS reads a NULL element of (`nullableElements`) is a `[]*string`, whose nil element is the NULL: `Jsonb.DeleteArray(keys)`.
    An array of values of a class is a slice of the class, whose pointers `functions.Pointers`
    gathers: a nil element is a NULL, refused with the error MobilityDB raises for one, `null array
    element not allowed in this context`. The function of an aggregate skips a nil value, as an

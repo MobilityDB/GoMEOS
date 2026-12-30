@@ -554,6 +554,8 @@ class Generator:
             if held and (a.get("lengthFrom") or {}).get("kind") == "param":
                 class_inputs[codegen._go_param_name(a["param"])] = (
                     codegen._go_param_name(a["lengthFrom"]["name"]), held)
+        null_elements = {codegen._go_param_name(p["name"])
+                         for p in f["params"] if p.get("nullableElements")}
         length_of = {length: arr for arr, length in byte_inputs.items()}
         length_of.update({length: arr for arr, (length, _) in class_inputs.items()})
         # An array of scalars or of structures the shape lists in `inputArrays` is
@@ -667,13 +669,17 @@ class Generator:
             if pname in class_inputs and class_inputs[pname][1] == "Text":
                 # An array of texts is a []string, as a `text *` alone is a string:
                 # each is made a text (functions.MakeTexts) and freed after the call.
+                # An array whose elements the catalog states may be NULL (`nullableElements`)
+                # is a []*string, as a string MEOS accepts as NULL is a *string.
                 local, ptrs = f"_p_{pname}", f"_ptrs_{pname}"
-                prelude.append(f"\t{ptrs}, _free_{pname} := functions.MakeTexts({ident(pname)})\n"
+                made, elem = (("MakeNullableTexts", "*string") if pname in null_elements
+                              else ("MakeTexts", "string"))
+                prelude.append(f"\t{ptrs}, _free_{pname} := functions.{made}({ident(pname)})\n"
                                f"\tdefer _free_{pname}()\n"
                                f"\tvar {local} unsafe.Pointer\n"
                                f"\tif len({ptrs}) > 0 {{\n"
                                f"\t\t{local} = unsafe.Pointer(&{ptrs}[0])\n\t}}")
-                decl.append(f"{ident(pname)} []string")
+                decl.append(f"{ident(pname)} []{elem}")
                 args.append(local)
                 continue
             if pname in class_inputs:

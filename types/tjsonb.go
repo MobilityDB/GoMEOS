@@ -232,9 +232,10 @@ func (x *TJsonb) Delete(key string) (*Temporal, error) {
 }
 
 // DeleteArray is MEOS tjsonb_delete_array.
-func (x *TJsonb) DeleteArray(keys []string) (*Temporal, error) {
+func (x *TJsonb) DeleteArray(keys []*string) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
-	_ptrs_keys, _free_keys := functions.MakeTexts(keys)
+	defer runtime.KeepAlive(keys)
+	_ptrs_keys, _free_keys := functions.MakeNullableTexts(keys)
 	defer _free_keys()
 	var _p_keys unsafe.Pointer
 	if len(_ptrs_keys) > 0 {
@@ -262,9 +263,10 @@ func (x *TJsonb) DeleteIndex(idx int) (*Temporal, error) {
 }
 
 // DeletePath is MEOS tjsonb_delete_path.
-func (x *TJsonb) DeletePath(path_elems []string) (*Temporal, error) {
+func (x *TJsonb) DeletePath(path_elems []*string) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
-	_ptrs_path_elems, _free_path_elems := functions.MakeTexts(path_elems)
+	defer runtime.KeepAlive(path_elems)
+	_ptrs_path_elems, _free_path_elems := functions.MakeNullableTexts(path_elems)
 	defer _free_path_elems()
 	var _p_path_elems unsafe.Pointer
 	if len(_ptrs_path_elems) > 0 {
@@ -292,9 +294,10 @@ func (x *TJsonb) Exists(key string) (*Temporal, error) {
 }
 
 // ExistsAll is MEOS tjsonb_exists_all.
-func (x *TJsonb) ExistsAll(keys []string) (*Temporal, error) {
+func (x *TJsonb) ExistsAll(keys []*string) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
-	_ptrs_keys, _free_keys := functions.MakeTexts(keys)
+	defer runtime.KeepAlive(keys)
+	_ptrs_keys, _free_keys := functions.MakeNullableTexts(keys)
 	defer _free_keys()
 	var _p_keys unsafe.Pointer
 	if len(_ptrs_keys) > 0 {
@@ -312,9 +315,10 @@ func (x *TJsonb) ExistsAll(keys []string) (*Temporal, error) {
 }
 
 // ExistsAny is MEOS tjsonb_exists_any.
-func (x *TJsonb) ExistsAny(keys []string) (*Temporal, error) {
+func (x *TJsonb) ExistsAny(keys []*string) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
-	_ptrs_keys, _free_keys := functions.MakeTexts(keys)
+	defer runtime.KeepAlive(keys)
+	_ptrs_keys, _free_keys := functions.MakeNullableTexts(keys)
 	defer _free_keys()
 	var _p_keys unsafe.Pointer
 	if len(_ptrs_keys) > 0 {
@@ -332,9 +336,10 @@ func (x *TJsonb) ExistsAny(keys []string) (*Temporal, error) {
 }
 
 // ExistsArray is MEOS tjsonb_exists_array.
-func (x *TJsonb) ExistsArray(keys []string, any bool) (*Temporal, error) {
+func (x *TJsonb) ExistsArray(keys []*string, any bool) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
-	_ptrs_keys, _free_keys := functions.MakeTexts(keys)
+	defer runtime.KeepAlive(keys)
+	_ptrs_keys, _free_keys := functions.MakeNullableTexts(keys)
 	defer _free_keys()
 	var _p_keys unsafe.Pointer
 	if len(_ptrs_keys) > 0 {
@@ -352,9 +357,10 @@ func (x *TJsonb) ExistsArray(keys []string, any bool) (*Temporal, error) {
 }
 
 // ExtractPath is MEOS tjsonb_extract_path.
-func (x *TJsonb) ExtractPath(path_elems []string, null_handle string) (*Temporal, error) {
+func (x *TJsonb) ExtractPath(path_elems []*string, null_handle string) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
-	_ptrs_path_elems, _free_path_elems := functions.MakeTexts(path_elems)
+	defer runtime.KeepAlive(path_elems)
+	_ptrs_path_elems, _free_path_elems := functions.MakeNullableTexts(path_elems)
 	defer _free_path_elems()
 	var _p_path_elems unsafe.Pointer
 	if len(_ptrs_path_elems) > 0 {
@@ -376,9 +382,10 @@ func (x *TJsonb) ExtractPath(path_elems []string, null_handle string) (*Temporal
 }
 
 // ExtractPathText is MEOS tjsonb_extract_path_text.
-func (x *TJsonb) ExtractPathText(path_elems []string, null_handle string) (*Temporal, error) {
+func (x *TJsonb) ExtractPathText(path_elems []*string, null_handle string) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
-	_ptrs_path_elems, _free_path_elems := functions.MakeTexts(path_elems)
+	defer runtime.KeepAlive(path_elems)
+	_ptrs_path_elems, _free_path_elems := functions.MakeNullableTexts(path_elems)
 	defer _free_path_elems()
 	var _p_path_elems unsafe.Pointer
 	if len(_ptrs_path_elems) > 0 {
@@ -507,10 +514,11 @@ func (x *TJsonb) Pretty() (*Temporal, error) {
 }
 
 // Set is MEOS tjsonb_set.
-func (x *TJsonb) Set(keys []string, newjb *Jsonb, create bool) (*Temporal, error) {
+func (x *TJsonb) Set(keys []*string, newjb *Jsonb, create bool) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(keys)
 	defer runtime.KeepAlive(newjb)
-	_ptrs_keys, _free_keys := functions.MakeTexts(keys)
+	_ptrs_keys, _free_keys := functions.MakeNullableTexts(keys)
 	defer _free_keys()
 	var _p_keys unsafe.Pointer
 	if len(_ptrs_keys) > 0 {
@@ -528,10 +536,11 @@ func (x *TJsonb) Set(keys []string, newjb *Jsonb, create bool) (*Temporal, error
 }
 
 // SetLax is MEOS tjsonb_set_lax.
-func (x *TJsonb) SetLax(keys []string, newjb *Jsonb, create bool, null_handle string) (*Temporal, error) {
+func (x *TJsonb) SetLax(keys []*string, newjb *Jsonb, create bool, null_handle string) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(keys)
 	defer runtime.KeepAlive(newjb)
-	_ptrs_keys, _free_keys := functions.MakeTexts(keys)
+	_ptrs_keys, _free_keys := functions.MakeNullableTexts(keys)
 	defer _free_keys()
 	var _p_keys unsafe.Pointer
 	if len(_ptrs_keys) > 0 {
