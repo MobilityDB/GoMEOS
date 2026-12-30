@@ -341,6 +341,9 @@ func TGeomPointTCount(values []*TGeomPoint) (*Temporal, error) {
 	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
 		_s, _err := functions.TemporalTcountTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
 		if _err != nil {
 			return nil, _err
@@ -360,6 +363,9 @@ func TGeomPointWCount(values []*TGeomPoint, interv *functions.Interval) (*Tempor
 	defer runtime.KeepAlive(interv)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
 		_s, _err := functions.TemporalWcountTransfn(_state, functions.TemporalFromPointer(_v.Pointer()), interv)
 		if _err != nil {
 			return nil, _err
@@ -378,6 +384,9 @@ func TGeomPointTCentroid(values []*TGeomPoint) (*Temporal, error) {
 	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
 		_s, _err := functions.TpointTcentroidTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
 		if _err != nil {
 			return nil, _err
@@ -396,6 +405,9 @@ func TGeomPointMergeAgg(values []*TGeomPoint) (*Temporal, error) {
 	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
 		_s, _err := functions.TemporalMergeTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
 		if _err != nil {
 			return nil, _err
@@ -419,6 +431,9 @@ func TGeomPointAppendInstantAgg(values []*TGeomPoint, interp string, maxdist flo
 		return nil, _err
 	}
 	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
 		_s, _err := functions.TemporalAppTinstTransfn(_state, functions.TInstantFromPointer(_v.Pointer()), _e_interp, maxdist, maxt)
 		if _err != nil {
 			return nil, _err
@@ -437,6 +452,9 @@ func TGeomPointAppendSequenceAgg(values []*TGeomPoint) (*Temporal, error) {
 	defer runtime.KeepAlive(values)
 	_state := &functions.Temporal{}
 	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
 		_s, _err := functions.TemporalAppTseqTransfn(_state, functions.TSequenceFromPointer(_v.Pointer()))
 		if _err != nil {
 			return nil, _err
@@ -455,6 +473,9 @@ func TGeomPointReachabilityFilterAgg(values []*TGeomPoint, maxspeed float64) (*T
 	defer runtime.KeepAlive(values)
 	var _state unsafe.Pointer
 	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
 		_s, _err := functions.TemporalReachabilityFilterTransfn(_state, functions.TInstantFromPointer(_v.Pointer()), maxspeed)
 		if _err != nil {
 			return nil, _err

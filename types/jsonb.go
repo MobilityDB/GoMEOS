@@ -1074,6 +1074,9 @@ func JsonbSetUnionAgg(values []*Jsonb) (*Set, error) {
 	defer runtime.KeepAlive(values)
 	_state := &functions.Set{}
 	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
 		_s, _err := functions.JsonbUnionTransfn(_state, functions.JsonbFromPointer(_v.Pointer()))
 		if _err != nil {
 			return nil, _err

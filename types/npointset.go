@@ -66,9 +66,9 @@ func NPointSetFromText(str string) (*NPointSet, error) {
 // NPointSetMake is MEOS npointset_make.
 func NPointSetMake(values []*NPoint) (*Set, error) {
 	defer runtime.KeepAlive(values)
-	_ptrs_values := make([]unsafe.Pointer, len(values))
-	for _i, _v := range values {
-		_ptrs_values[_i] = _v.Pointer()
+	_ptrs_values, _err := functions.Pointers(values)
+	if _err != nil {
+		return nil, _err
 	}
 	_p_values, _free_values := functions.MakeNpointArray(_ptrs_values)
 	defer _free_values()

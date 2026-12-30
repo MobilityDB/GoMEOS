@@ -545,7 +545,8 @@ class Generator:
         # An array of values of a class the shape lists in `inputArrays` is taken as
         # a slice of the class, as a byte array is taken as a []byte: the pointer of
         # each value is gathered into an array of pointers, which the C parameter
-        # receives, and the parameter its length comes from is filled with len()
+        # receives, and the parameter its length comes from is filled with len(). A nil
+        # value is a NULL element, which MobilityDB refuses (functions.Pointers)
         class_inputs = {}
         for a in shape.get("inputArrays") or []:
             element = c_type(a.get("element"))
@@ -677,9 +678,8 @@ class Generator:
                 continue
             if pname in class_inputs:
                 local, ptrs, held = f"_p_{pname}", f"_ptrs_{pname}", class_inputs[pname][1]
-                prelude.append(f"\t{ptrs} := make([]unsafe.Pointer, len({ident(pname)}))\n"
-                               f"\tfor _i, _v := range {ident(pname)} {{\n"
-                               f"\t\t{ptrs}[_i] = _v.Pointer()\n\t}}\n"
+                prelude.append(f"\t{ptrs}, _err := functions.Pointers({ident(pname)})\n"
+                               f"\tif _err != nil {{\n\t\t@FAILED@\n\t}}\n"
                                f"\tvar {local} unsafe.Pointer\n"
                                f"\tif len({ptrs}) > 0 {{\n"
                                f"\t\t{local} = unsafe.Pointer(&{ptrs}[0])\n\t}}")
@@ -713,9 +713,8 @@ class Generator:
                 local, given = f"_p_{pname}", ident(pname)
                 if kind == "struct":
                     given = f"_ptrs_{pname}"
-                    prelude.append(f"\t{given} := make([]unsafe.Pointer, len({ident(pname)}))\n"
-                                   f"\tfor _i, _v := range {ident(pname)} {{\n"
-                                   f"\t\t{given}[_i] = _v.Pointer()\n\t}}")
+                    prelude.append(f"\t{given}, _err := functions.Pointers({ident(pname)})\n"
+                                   f"\tif _err != nil {{\n\t\t@FAILED@\n\t}}")
                 prelude.append(f"\t{local}, _free_{pname} := functions.{maker}({given})\n"
                                f"\tdefer _free_{pname}()")
                 decl.append(f"{ident(pname)} []{'*' + held if held else elem}")
@@ -1462,7 +1461,8 @@ class Generator:
 
         A handle releases its value once the collector finds the handle
         unreachable (#own), and a handle is unreachable as soon as its last use
-        is past: once a method has read `x.Pointer()`, the collector may run the
+        is past: once a method has read `x.Pointer()`, itself or for each element
+        of a slice through functions.Pointers, the collector may run the
         finalizer of x while MEOS still reads the value. So the receiver and every
         parameter holding a handle -- a pointer, a slice of them, or an `any` an
         operator dispatches on -- is kept alive by a deferred runtime.KeepAlive,
@@ -1470,7 +1470,7 @@ class Generator:
         call still uses."""
         lines = code.split("\n")
         at = next((i for i, l in enumerate(lines) if l.startswith("func ")), None)
-        if at is None or ".Pointer()" not in code:
+        if at is None or not (".Pointer()" in code or "functions.Pointers(" in code):
             return code
         m = self._HEAD.match(lines[at])
         if m is None:
@@ -2069,6 +2069,8 @@ class Generator:
                   f"\tif _err != nil {{\n\t\treturn {zero(gotype)}, _err\n\t}}"
                   for local, reader, arg in enum_reads],
                 "\tfor _, _v := range values {",
+                # A nil value is a NULL row, which an aggregate of MobilityDB skips
+                *(["\t\tif _v == nil {\n\t\t\tcontinue\n\t\t}"] if item[0].startswith("*") else []),
                 f"\t\t_s, _err := functions.{tsig.go_name}({', '.join(args)})",
                 f"\t\tif _err != nil {{\n\t\t\treturn {zero(gotype)}, _err\n\t\t}}",
                 "\t\t_state = _s",

@@ -103,9 +103,9 @@ func (x *SpanStats) Lengths() ([]float64, error) {
 // SpanStatsMake is MEOS span_stats_make.
 func SpanStatsMake(spans []*Span, nbins int) (*SpanStats, error) {
 	defer runtime.KeepAlive(spans)
-	_ptrs_spans := make([]unsafe.Pointer, len(spans))
-	for _i, _v := range spans {
-		_ptrs_spans[_i] = _v.Pointer()
+	_ptrs_spans, _err := functions.Pointers(spans)
+	if _err != nil {
+		return nil, _err
 	}
 	_p_spans, _free_spans := functions.MakeSpanArray(_ptrs_spans)
 	defer _free_spans()

@@ -1138,6 +1138,9 @@ func TJsonbTCount(values []*TJsonb) (*Temporal, error) {
 	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
 		_s, _err := functions.TemporalTcountTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
 		if _err != nil {
 			return nil, _err
@@ -1157,6 +1160,9 @@ func TJsonbWCount(values []*TJsonb, interv *functions.Interval) (*Temporal, erro
 	defer runtime.KeepAlive(interv)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
 		_s, _err := functions.TemporalWcountTransfn(_state, functions.TemporalFromPointer(_v.Pointer()), interv)
 		if _err != nil {
 			return nil, _err
@@ -1175,6 +1181,9 @@ func TJsonbMergeAgg(values []*TJsonb) (*Temporal, error) {
 	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
 		_s, _err := functions.TemporalMergeTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
 		if _err != nil {
 			return nil, _err
@@ -1198,6 +1207,9 @@ func TJsonbAppendInstantAgg(values []*TJsonb, interp string, maxdist float64, ma
 		return nil, _err
 	}
 	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
 		_s, _err := functions.TemporalAppTinstTransfn(_state, functions.TInstantFromPointer(_v.Pointer()), _e_interp, maxdist, maxt)
 		if _err != nil {
 			return nil, _err
@@ -1216,6 +1228,9 @@ func TJsonbAppendSequenceAgg(values []*TJsonb) (*Temporal, error) {
 	defer runtime.KeepAlive(values)
 	_state := &functions.Temporal{}
 	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
 		_s, _err := functions.TemporalAppTseqTransfn(_state, functions.TSequenceFromPointer(_v.Pointer()))
 		if _err != nil {
 			return nil, _err

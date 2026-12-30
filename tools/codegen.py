@@ -1755,6 +1755,24 @@ func MakeTexts(strs []string) ([]unsafe.Pointer, func()) {
 	}
 }
 
+// Pointers gathers the pointer of each element, an array of values a MEOS function
+// takes, as #MakeTexts makes the texts of an array of strings. A nil element is a
+// NULL, which MobilityDB refuses in an array, with the error it raises.
+func Pointers[T interface {
+	comparable
+	Pointer() unsafe.Pointer
+}](elems []T) ([]unsafe.Pointer, error) {
+	var null T
+	out := make([]unsafe.Pointer, len(elems))
+	for i, e := range elems {
+		if e == null {
+			return nil, fmt.Errorf("null array element not allowed in this context")
+		}
+		out[i] = e.Pointer()
+	}
+	return out, nil
+}
+
 // InStep answers an error when an array holds m elements and the one MEOS reads it
 // in step with, off the one count the call states, holds n: MEOS reads the shorter
 // one past its end. The names are those of the two arrays.

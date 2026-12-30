@@ -70,10 +70,18 @@ func Example_rasterAggregates() {
 	umax, _, _ := ustats.Max()
 	fmt.Println(ucount, usum, umin, umax, err)
 
+	// A nil value is a NULL row, which an aggregate skips.
+	tiles := aggregateTiles()
+	skipped, err := types.RasterSummaryStatsAgg([]*types.Raster{nil, tiles[0], nil, tiles[1]}, 1, true)
+	scount, _ := skipped.Count()
+	ssum, _, _ := skipped.Sum()
+	fmt.Println(scount, ssum, err)
+
 	none, err := types.RasterSummaryStatsAgg(nil, 1, true)
 	fmt.Println(none == nil, err)
 	// Output:
 	// 8 16 2 1 1 3 <nil>
 	// 7 14 1 3 <nil>
+	// 8 16 <nil>
 	// true <nil>
 }

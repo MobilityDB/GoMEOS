@@ -1316,6 +1316,9 @@ func TFloatTCount(values []*TFloat) (*Temporal, error) {
 	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
 		_s, _err := functions.TemporalTcountTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
 		if _err != nil {
 			return nil, _err
@@ -1334,6 +1337,9 @@ func TFloatTMinAgg(values []*TFloat) (*Temporal, error) {
 	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
 		_s, _err := functions.TfloatTminTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
 		if _err != nil {
 			return nil, _err
@@ -1352,6 +1358,9 @@ func TFloatTMaxAgg(values []*TFloat) (*Temporal, error) {
 	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
 		_s, _err := functions.TfloatTmaxTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
 		if _err != nil {
 			return nil, _err
@@ -1370,6 +1379,9 @@ func TFloatTSum(values []*TFloat) (*Temporal, error) {
 	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
 		_s, _err := functions.TfloatTsumTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
 		if _err != nil {
 			return nil, _err
@@ -1388,6 +1400,9 @@ func TFloatTAvg(values []*TFloat) (*Temporal, error) {
 	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
 		_s, _err := functions.TnumberTavgTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
 		if _err != nil {
 			return nil, _err
@@ -1406,6 +1421,9 @@ func TFloatMergeAgg(values []*TFloat) (*Temporal, error) {
 	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
 		_s, _err := functions.TemporalMergeTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
 		if _err != nil {
 			return nil, _err
@@ -1429,6 +1447,9 @@ func TFloatAppendInstantAgg(values []*TFloat, interp string, maxdist float64, ma
 		return nil, _err
 	}
 	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
 		_s, _err := functions.TemporalAppTinstTransfn(_state, functions.TInstantFromPointer(_v.Pointer()), _e_interp, maxdist, maxt)
 		if _err != nil {
 			return nil, _err
@@ -1447,6 +1468,9 @@ func TFloatAppendSequenceAgg(values []*TFloat) (*Temporal, error) {
 	defer runtime.KeepAlive(values)
 	_state := &functions.Temporal{}
 	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
 		_s, _err := functions.TemporalAppTseqTransfn(_state, functions.TSequenceFromPointer(_v.Pointer()))
 		if _err != nil {
 			return nil, _err
@@ -1466,6 +1490,9 @@ func TFloatWMin(values []*TFloat, interv *functions.Interval) (*Temporal, error)
 	defer runtime.KeepAlive(interv)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
 		_s, _err := functions.TfloatWminTransfn(_state, functions.TemporalFromPointer(_v.Pointer()), interv)
 		if _err != nil {
 			return nil, _err
@@ -1485,6 +1512,9 @@ func TFloatWMax(values []*TFloat, interv *functions.Interval) (*Temporal, error)
 	defer runtime.KeepAlive(interv)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
 		_s, _err := functions.TfloatWmaxTransfn(_state, functions.TemporalFromPointer(_v.Pointer()), interv)
 		if _err != nil {
 			return nil, _err
@@ -1504,6 +1534,9 @@ func TFloatWSum(values []*TFloat, interv *functions.Interval) (*Temporal, error)
 	defer runtime.KeepAlive(interv)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
 		_s, _err := functions.TfloatWsumTransfn(_state, functions.TemporalFromPointer(_v.Pointer()), interv)
 		if _err != nil {
 			return nil, _err
@@ -1523,6 +1556,9 @@ func TFloatWCount(values []*TFloat, interv *functions.Interval) (*Temporal, erro
 	defer runtime.KeepAlive(interv)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
 		_s, _err := functions.TemporalWcountTransfn(_state, functions.TemporalFromPointer(_v.Pointer()), interv)
 		if _err != nil {
 			return nil, _err
@@ -1542,6 +1578,9 @@ func TFloatWAvgAgg(values []*TFloat, interv *functions.Interval) (*Temporal, err
 	defer runtime.KeepAlive(interv)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
 		_s, _err := functions.TnumberWavgTransfn(_state, functions.TemporalFromPointer(_v.Pointer()), interv)
 		if _err != nil {
 			return nil, _err
@@ -1560,6 +1599,9 @@ func TFloatReachabilityFilterAgg(values []*TFloat, maxspeed float64) (*Temporal,
 	defer runtime.KeepAlive(values)
 	var _state unsafe.Pointer
 	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
 		_s, _err := functions.TemporalReachabilityFilterTransfn(_state, functions.TInstantFromPointer(_v.Pointer()), maxspeed)
 		if _err != nil {
 			return nil, _err

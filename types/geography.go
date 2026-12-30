@@ -105,9 +105,9 @@ func (x *Geography) ToGeom() (*Geo, error) {
 // GeographyArrayUnion is MEOS geog_array_union.
 func GeographyArrayUnion(gsarr []*Geo) (*Geo, error) {
 	defer runtime.KeepAlive(gsarr)
-	_ptrs_gsarr := make([]unsafe.Pointer, len(gsarr))
-	for _i, _v := range gsarr {
-		_ptrs_gsarr[_i] = _v.Pointer()
+	_ptrs_gsarr, _err := functions.Pointers(gsarr)
+	if _err != nil {
+		return nil, _err
 	}
 	var _p_gsarr unsafe.Pointer
 	if len(_ptrs_gsarr) > 0 {
