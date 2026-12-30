@@ -9593,6 +9593,17 @@ func SpanStatsFree(stats unsafe.Pointer) (_err error) {
 	return nil
 }
 
+// SpanStatsJoinsel wraps MEOS C function span_stats_joinsel.
+func SpanStatsJoinsel(stats1 unsafe.Pointer, oper MeosOper, stats2 unsafe.Pointer) (_r0 float64, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.span_stats_joinsel((*C.struct_SpanStats)(unsafe.Pointer(stats1)), C.MeosOper(oper), (*C.struct_SpanStats)(unsafe.Pointer(stats2)))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return float64(_cret), nil
+}
+
 // SpanStatsLengths wraps MEOS C function span_stats_lengths.
 func SpanStatsLengths(stats unsafe.Pointer, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	beginCall()

@@ -88,6 +88,21 @@ func (x *SpanStats) Free() error {
 	return nil
 }
 
+// Joinsel is MEOS span_stats_joinsel.
+func (x *SpanStats) Joinsel(oper string, stats2 *SpanStats) (float64, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(stats2)
+	_e_oper, _err := functions.MeosoperFromString(oper)
+	if _err != nil {
+		return 0, _err
+	}
+	_r0, _err := functions.SpanStatsJoinsel(x.Pointer(), _e_oper, stats2.Pointer())
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
 // Lengths is MEOS span_stats_lengths.
 func (x *SpanStats) Lengths() ([]float64, error) {
 	defer runtime.KeepAlive(x)
