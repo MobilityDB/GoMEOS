@@ -54,6 +54,14 @@ func FloatSpanSetFromPointer(p unsafe.Pointer) *FloatSpanSet {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *FloatSpanSet) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.SpanSet.Pointer()
+}
+
 // FloatSpanSetFromText is the portable fromText of MEOS floatspanset_in.
 func FloatSpanSetFromText(str string) (*FloatSpanSet, error) {
 	_r0, _err := functions.FloatspansetIn(str)

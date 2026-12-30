@@ -54,6 +54,14 @@ func TsTzSetFromPointer(p unsafe.Pointer) *TsTzSet {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TsTzSet) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.Set.Pointer()
+}
+
 // TsTzSetFromText is the portable fromText of MEOS tstzset_in.
 func TsTzSetFromText(str string) (*TsTzSet, error) {
 	_r0, _err := functions.TstzsetIn(str)

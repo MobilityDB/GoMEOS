@@ -52,6 +52,14 @@ func TemporalStatsFromPointer(p unsafe.Pointer) *TemporalStats {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TemporalStats) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.Value.Pointer()
+}
+
 // TemporalStatsDeserialize is MEOS temporal_stats_deserialize.
 func TemporalStatsDeserialize(bytes []byte) (*TemporalStats, error) {
 	var _p_bytes unsafe.Pointer

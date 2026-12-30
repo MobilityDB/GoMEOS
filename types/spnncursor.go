@@ -52,6 +52,14 @@ func SPNNCursorFromPointer(p unsafe.Pointer) *SPNNCursor {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *SPNNCursor) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.Value.Pointer()
+}
+
 // Next is MEOS sptree_nn_cursor_next.
 func (x *SPNNCursor) Next() (IndexNeighbor, bool, error) {
 	defer runtime.KeepAlive(x)

@@ -54,6 +54,14 @@ func PoseFromPointer(p unsafe.Pointer) *Pose {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *Pose) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.Value.Pointer()
+}
+
 // AsEWKB is MEOS pose_as_ewkb.
 func (x *Pose) AsEWKB(variant uint8) ([]byte, error) {
 	defer runtime.KeepAlive(x)

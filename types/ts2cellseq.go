@@ -52,6 +52,14 @@ func TS2CellSeqFromPointer(p unsafe.Pointer) *TS2CellSeq {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TS2CellSeq) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.TS2Cell.Pointer()
+}
+
 // TS2CellSeqFromBaseTstzset is MEOS ts2cellseq_from_base_tstzset.
 func TS2CellSeqFromBaseTstzset(value S2Cell, s *Set) (*Temporal, error) {
 	defer runtime.KeepAlive(s)

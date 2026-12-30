@@ -54,6 +54,14 @@ func TH3IndexFromPointer(p unsafe.Pointer) *TH3Index {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TH3Index) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.TCellIndex.Pointer()
+}
+
 // TH3IndexFromText is the portable fromText of MEOS th3index_in.
 func TH3IndexFromText(str string) (*TH3Index, error) {
 	_r0, _err := functions.Th3indexIn(str)

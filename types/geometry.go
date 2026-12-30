@@ -54,6 +54,14 @@ func GeometryFromPointer(p unsafe.Pointer) *Geometry {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *Geometry) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.Geo.Pointer()
+}
+
 // GeometryFromEWKT is MEOS geom_from_ewkt.
 func GeometryFromEWKT(ewkt string) (*Geo, error) {
 	_r0, _err := functions.GeomFromEWKT(ewkt)

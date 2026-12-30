@@ -54,6 +54,14 @@ func TTextFromPointer(p unsafe.Pointer) *TText {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TText) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.TAlpha.Pointer()
+}
+
 // TTextFromMFJSON is MEOS ttext_from_mfjson.
 func TTextFromMFJSON(str string) (*Temporal, error) {
 	_r0, _err := functions.TtextFromMFJSON(str)

@@ -54,6 +54,14 @@ func TPCPatchFromPointer(p unsafe.Pointer) *TPCPatch {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TPCPatch) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.TSpatial.Pointer()
+}
+
 // TPCPatchFromText is the portable fromText of MEOS tpcpatch_in.
 func TPCPatchFromText(str string) (*TPCPatch, error) {
 	_r0, _err := functions.TpcpatchIn(str)

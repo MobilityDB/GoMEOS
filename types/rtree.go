@@ -52,6 +52,14 @@ func RTreeFromPointer(p unsafe.Pointer) *RTree {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *RTree) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.Value.Pointer()
+}
+
 // RTreeCreateIntspan is MEOS rtree_create_intspan.
 func RTreeCreateIntspan() (*RTree, error) {
 	_r0, _err := functions.RtreeCreateIntspan()

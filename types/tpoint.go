@@ -54,6 +54,14 @@ func TPointFromPointer(p unsafe.Pointer) *TPoint {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TPoint) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.TGeo.Pointer()
+}
+
 // TPointFromBaseTemp is MEOS tpoint_from_base_temp.
 func TPointFromBaseTemp(gs *Geo, temp *Temporal) (*Temporal, error) {
 	defer runtime.KeepAlive(gs)

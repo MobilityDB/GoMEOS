@@ -52,6 +52,14 @@ func TTextInstFromPointer(p unsafe.Pointer) *TTextInst {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TTextInst) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.TText.Pointer()
+}
+
 // TTextInstMake is MEOS ttextinst_make.
 func TTextInstMake(txt string, t int64) (*Temporal, error) {
 	_r0, _err := functions.TtextinstMake(txt, t)

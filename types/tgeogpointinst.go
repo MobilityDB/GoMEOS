@@ -52,6 +52,14 @@ func TGeogPointInstFromPointer(p unsafe.Pointer) *TGeogPointInst {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TGeogPointInst) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.TGeogPoint.Pointer()
+}
+
 // Timestamptz is MEOS tinstant_timestamptz.
 func (x *TGeogPointInst) Timestamptz() (int64, error) {
 	defer runtime.KeepAlive(x)

@@ -54,6 +54,14 @@ func TNPointFromPointer(p unsafe.Pointer) *TNPoint {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TNPoint) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.TSpatial.Pointer()
+}
+
 // TNPointFromText is the portable fromText of MEOS tnpoint_in.
 func TNPointFromText(str string) (*TNPoint, error) {
 	_r0, _err := functions.TnpointIn(str)

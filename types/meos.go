@@ -88,6 +88,9 @@ func (o *owner) free() {
 // (#Cast) answers a nil Pointer afterwards.
 func giveUp(taken ...value) {
 	for _, v := range taken {
+		if v.Pointer() == nil {
+			continue
+		}
 		if o := v.base().o; o != nil {
 			runtime.SetFinalizer(o, nil)
 			o.ptr = nil

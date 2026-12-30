@@ -54,6 +54,14 @@ func PCPointSetFromPointer(p unsafe.Pointer) *PCPointSet {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *PCPointSet) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.SpatialSet.Pointer()
+}
+
 // PCPointSetFromText is the portable fromText of MEOS pcpointset_in.
 func PCPointSetFromText(str string) (*PCPointSet, error) {
 	_r0, _err := functions.PcpointsetIn(str)

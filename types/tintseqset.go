@@ -52,6 +52,14 @@ func TIntSeqSetFromPointer(p unsafe.Pointer) *TIntSeqSet {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TIntSeqSet) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.TInt.Pointer()
+}
+
 // TIntSeqSetFromBaseTstzspanset is MEOS tintseqset_from_base_tstzspanset.
 func TIntSeqSetFromBaseTstzspanset(i int, ss *SpanSet) (*Temporal, error) {
 	defer runtime.KeepAlive(ss)

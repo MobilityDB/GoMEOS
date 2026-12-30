@@ -52,6 +52,14 @@ func MeosArrayFromPointer(p unsafe.Pointer) *MeosArray {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *MeosArray) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.Value.Pointer()
+}
+
 // MeosArrayCreate is MEOS meos_array_create.
 func MeosArrayCreate(elem_size int) (*MeosArray, error) {
 	_r0, _err := functions.MeosArrayCreate(elem_size)

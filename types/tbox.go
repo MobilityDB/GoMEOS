@@ -54,6 +54,14 @@ func TBoxFromPointer(p unsafe.Pointer) *TBox {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TBox) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.Box.Pointer()
+}
+
 // AsHexWKB is MEOS tbox_as_hexwkb.
 func (x *TBox) AsHexWKB(variant uint8) (string, error) {
 	defer runtime.KeepAlive(x)
@@ -130,15 +138,7 @@ func (x *TBox) Copy() (*TBox, error) {
 func TBoxMake(s *Span, p *Span) (*TBox, error) {
 	defer runtime.KeepAlive(s)
 	defer runtime.KeepAlive(p)
-	var _p_s unsafe.Pointer
-	if s != nil {
-		_p_s = s.Pointer()
-	}
-	var _p_p unsafe.Pointer
-	if p != nil {
-		_p_p = p.Pointer()
-	}
-	_r0, _err := functions.TBOXMake(functions.SpanFromPointer(_p_s), functions.SpanFromPointer(_p_p))
+	_r0, _err := functions.TBOXMake(functions.SpanFromPointer(s.Pointer()), functions.SpanFromPointer(p.Pointer()))
 	if _err != nil {
 		return nil, _err
 	}

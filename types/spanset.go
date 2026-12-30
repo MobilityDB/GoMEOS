@@ -54,6 +54,14 @@ func SpanSetFromPointer(p unsafe.Pointer) *SpanSet {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *SpanSet) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.Collection.Pointer()
+}
+
 // AsHexWKB is MEOS spanset_as_hexwkb.
 func (x *SpanSet) AsHexWKB(variant uint8) (string, error) {
 	defer runtime.KeepAlive(x)

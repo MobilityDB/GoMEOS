@@ -54,6 +54,14 @@ func BigIntSpanFromPointer(p unsafe.Pointer) *BigIntSpan {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *BigIntSpan) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.Span.Pointer()
+}
+
 // Expand is MEOS bigintspan_expand.
 func (x *BigIntSpan) Expand(value int64) (*Span, error) {
 	defer runtime.KeepAlive(x)

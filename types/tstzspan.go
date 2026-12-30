@@ -54,6 +54,14 @@ func TsTzSpanFromPointer(p unsafe.Pointer) *TsTzSpan {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TsTzSpan) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.Span.Pointer()
+}
+
 // TsTzSpanFromText is the portable fromText of MEOS tstzspan_in.
 func TsTzSpanFromText(str string) (*TsTzSpan, error) {
 	_r0, _err := functions.TstzspanIn(str)

@@ -52,6 +52,14 @@ func PCSchemaFromPointer(p unsafe.Pointer) *PCSchema {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *PCSchema) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.Value.Pointer()
+}
+
 // PCSchemaRegister is MEOS meos_pc_schema_register.
 func PCSchemaRegister(pcid uint32, schema *PCSchema) error {
 	defer runtime.KeepAlive(schema)

@@ -52,6 +52,14 @@ func TRGeometrySeqFromPointer(p unsafe.Pointer) *TRGeometrySeq {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TRGeometrySeq) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.TRGeometry.Pointer()
+}
+
 // TRGeometrySeqMake is MEOS trgeometryseq_make.
 func TRGeometrySeqMake(geom *Geo, instants []*Temporal, lower_inc bool, upper_inc bool, interp string, normalize bool) (*Temporal, error) {
 	defer runtime.KeepAlive(geom)

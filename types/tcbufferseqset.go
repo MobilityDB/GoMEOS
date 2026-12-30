@@ -52,6 +52,14 @@ func TCBufferSeqSetFromPointer(p unsafe.Pointer) *TCBufferSeqSet {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TCBufferSeqSet) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.TCBuffer.Pointer()
+}
+
 // TCBufferSeqSetFromBaseTstzspanset is MEOS tcbufferseqset_from_base_tstzspanset.
 func TCBufferSeqSetFromBaseTstzspanset(cb *CBuffer, ss *SpanSet, interp string) (*Temporal, error) {
 	defer runtime.KeepAlive(cb)

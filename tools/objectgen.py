@@ -754,16 +754,8 @@ class Generator:
                 self.deferred[cls].append(f"{oo}: parameter {pname} is {ptype}")
                 return None
             gotype, expr = mapped
-            # A class MEOS accepts as NULL (`shape.nullable`, from its @nullable) takes
-            # nil, as #nullableParam of MEOS.js's codegen/ObjectGenerator.ts reads it: a
-            # nil handle has no field to reach its pointer through, so the pointer is
-            # read only for a value and NULL passes otherwise.
-            reach = f"{ident(pname)}.Pointer()"
-            if pname in nullable and reach in expr:
-                local = f"_p_{pname}"
-                prelude.append(f"\tvar {local} unsafe.Pointer\n"
-                               f"\tif {ident(pname)} != nil {{\n\t\t{local} = {reach}\n\t}}")
-                expr = expr.replace(reach, local)
+            # A nil class passes NULL through its own Pointer(), and MEOS answers its error
+            # for an argument it needs or reads one it accepts as NULL.
             decl.append(f"{ident(pname)} {gotype}")
             args.append(expr)
 
@@ -2235,6 +2227,14 @@ class Generator:
                 f"func {cls}FromPointer(p unsafe.Pointer) *{cls} {{\n"
                 f"\tif p == nil {{\n\t\treturn nil\n\t}}\n"
                 f"\tv := &{cls}{{}}\n\tv.own(p, {self.release_of(cls)})\n\treturn v\n}}\n")
+            # A nil class has no field to reach the handle through, so the accessor of
+            # the class tests it, as Inner() of the flat layer does: nil passes NULL.
+            embedded = parent if parent else "handle"
+            out.append(
+                f"// Pointer answers the MEOS value x stands for, or nil for a nil x.\n"
+                f"func (x *{cls}) Pointer() unsafe.Pointer {{\n"
+                f"\tif x == nil {{\n\t\treturn nil\n\t}}\n"
+                f"\treturn x.{embedded}.Pointer()\n}}\n")
         out.extend(methods)
         return "\n".join(out)
 
@@ -2277,6 +2277,7 @@ class Generator:
             "// (#Cast) answers a nil Pointer afterwards.\n"
             "func giveUp(taken ...value) {\n"
             "\tfor _, v := range taken {\n"
+            "\t\tif v.Pointer() == nil {\n\t\t\tcontinue\n\t\t}\n"
             "\t\tif o := v.base().o; o != nil {\n"
             "\t\t\truntime.SetFinalizer(o, nil)\n\t\t\to.ptr = nil\n\t\t\to.kept = nil\n\t\t}\n\t}\n}\n\n"
             "// keepAlive makes the owner of answer hold the owners of the values it reads\n"

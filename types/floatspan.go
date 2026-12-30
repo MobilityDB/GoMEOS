@@ -54,6 +54,14 @@ func FloatSpanFromPointer(p unsafe.Pointer) *FloatSpan {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *FloatSpan) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.Span.Pointer()
+}
+
 // Expand is MEOS floatspan_expand.
 func (x *FloatSpan) Expand(value float64) (*Span, error) {
 	defer runtime.KeepAlive(x)

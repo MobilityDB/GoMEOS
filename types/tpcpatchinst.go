@@ -52,6 +52,14 @@ func TPCPatchInstFromPointer(p unsafe.Pointer) *TPCPatchInst {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TPCPatchInst) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.TPCPatch.Pointer()
+}
+
 // TPCPatchInstMake is MEOS tpcpatchinst_make.
 func TPCPatchInstMake(pa *PCPatch, t int64) (*Temporal, error) {
 	defer runtime.KeepAlive(pa)

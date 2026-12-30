@@ -52,6 +52,14 @@ func TPoseChainInstFromPointer(p unsafe.Pointer) *TPoseChainInst {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TPoseChainInst) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.TPoseChain.Pointer()
+}
+
 // TPoseChainInstMake is MEOS tposechaininst_make.
 func TPoseChainInstMake(pc *PoseChain, t int64) (*Temporal, error) {
 	defer runtime.KeepAlive(pc)

@@ -52,6 +52,14 @@ func TGeogPointFromPointer(p unsafe.Pointer) *TGeogPoint {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TGeogPoint) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.TPoint.Pointer()
+}
+
 // TGeogPointFromMFJSON is MEOS tgeogpoint_from_mfjson.
 func TGeogPointFromMFJSON(str string) (*Temporal, error) {
 	_r0, _err := functions.TgeogpointFromMFJSON(str)

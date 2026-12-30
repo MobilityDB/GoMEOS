@@ -54,6 +54,14 @@ func TextSetFromPointer(p unsafe.Pointer) *TextSet {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TextSet) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.Set.Pointer()
+}
+
 // TextSetFromText is the portable fromText of MEOS textset_in.
 func TextSetFromText(str string) (*TextSet, error) {
 	_r0, _err := functions.TextsetIn(str)

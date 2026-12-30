@@ -52,6 +52,14 @@ func JsonPathFromPointer(p unsafe.Pointer) *JsonPath {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *JsonPath) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.Value.Pointer()
+}
+
 // JsonPathFromText is the portable fromText of MEOS jsonpath_in.
 func JsonPathFromText(str string) (*JsonPath, error) {
 	_r0, _err := functions.JsonpathIn(str)

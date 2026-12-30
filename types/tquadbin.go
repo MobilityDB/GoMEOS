@@ -54,6 +54,14 @@ func TQuadbinFromPointer(p unsafe.Pointer) *TQuadbin {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TQuadbin) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.TCellIndex.Pointer()
+}
+
 // TQuadbinFromText is the portable fromText of MEOS tquadbin_in.
 func TQuadbinFromText(str string) (*TQuadbin, error) {
 	_r0, _err := functions.TquadbinIn(str)

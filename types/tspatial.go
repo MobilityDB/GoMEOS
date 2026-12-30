@@ -56,6 +56,14 @@ func TSpatialFromPointer(p unsafe.Pointer) *TSpatial {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TSpatial) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.Temporal.Pointer()
+}
+
 // AsEWKB is MEOS tspatial_as_ewkb.
 func (x *TSpatial) AsEWKB(variant uint8) ([]byte, error) {
 	defer runtime.KeepAlive(x)

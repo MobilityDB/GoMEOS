@@ -54,6 +54,14 @@ func CBufferSetFromPointer(p unsafe.Pointer) *CBufferSet {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *CBufferSet) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.SpatialSet.Pointer()
+}
+
 // CBufferSetFromText is the portable fromText of MEOS cbufferset_in.
 func CBufferSetFromText(str string) (*CBufferSet, error) {
 	_r0, _err := functions.CbuffersetIn(str)

@@ -52,6 +52,14 @@ func SkipListFromPointer(p unsafe.Pointer) *SkipList {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *SkipList) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.Value.Pointer()
+}
+
 // Free is MEOS skiplist_free: it releases the value now,
 // as Free does.
 func (x *SkipList) Free() error {

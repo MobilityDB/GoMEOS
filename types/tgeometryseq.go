@@ -49,3 +49,11 @@ func TGeometrySeqFromPointer(p unsafe.Pointer) *TGeometrySeq {
 	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
+
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TGeometrySeq) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.TGeometry.Pointer()
+}

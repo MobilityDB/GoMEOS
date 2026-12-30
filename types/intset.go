@@ -54,6 +54,14 @@ func IntSetFromPointer(p unsafe.Pointer) *IntSet {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *IntSet) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.Set.Pointer()
+}
+
 // IntSetFromText is the portable fromText of MEOS intset_in.
 func IntSetFromText(str string) (*IntSet, error) {
 	_r0, _err := functions.IntsetIn(str)

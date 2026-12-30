@@ -54,6 +54,14 @@ func TIntFromPointer(p unsafe.Pointer) *TInt {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TInt) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.TNumber.Pointer()
+}
+
 // TIntFromMFJSON is MEOS tint_from_mfjson.
 func TIntFromMFJSON(str string) (*Temporal, error) {
 	_r0, _err := functions.TintFromMFJSON(str)

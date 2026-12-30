@@ -49,3 +49,11 @@ func ValueFromPointer(p unsafe.Pointer) *Value {
 	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
+
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *Value) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.handle.Pointer()
+}

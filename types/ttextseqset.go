@@ -52,6 +52,14 @@ func TTextSeqSetFromPointer(p unsafe.Pointer) *TTextSeqSet {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TTextSeqSet) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.TText.Pointer()
+}
+
 // TTextSeqSetFromBaseTstzspanset is MEOS ttextseqset_from_base_tstzspanset.
 func TTextSeqSetFromBaseTstzspanset(txt string, ss *SpanSet) (*Temporal, error) {
 	defer runtime.KeepAlive(ss)

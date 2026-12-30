@@ -54,6 +54,14 @@ func RasterFromPointer(p unsafe.Pointer) *Raster {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *Raster) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.Value.Pointer()
+}
+
 // RasterFromBinary is MEOS raster_from_wkb.
 func RasterFromBinary(wkb []byte) (*Raster, error) {
 	var _p_wkb unsafe.Pointer
@@ -604,11 +612,7 @@ func (x *Raster) Reclass(band int, expr string, pixeltype string, has_nodata boo
 func (x *Raster) Slope(band int, customextent *Raster, pixeltype string, units string, scale float64, interpolate_nodata bool) (*Raster, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(customextent)
-	var _p_customextent unsafe.Pointer
-	if customextent != nil {
-		_p_customextent = customextent.Pointer()
-	}
-	_r0, _err := functions.RasterSlope(x.Pointer(), band, _p_customextent, pixeltype, units, scale, interpolate_nodata)
+	_r0, _err := functions.RasterSlope(x.Pointer(), band, customextent.Pointer(), pixeltype, units, scale, interpolate_nodata)
 	if _err != nil {
 		return nil, _err
 	}
@@ -619,11 +623,7 @@ func (x *Raster) Slope(band int, customextent *Raster, pixeltype string, units s
 func (x *Raster) Tpi(band int, customextent *Raster, pixeltype string, interpolate_nodata bool) (*Raster, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(customextent)
-	var _p_customextent unsafe.Pointer
-	if customextent != nil {
-		_p_customextent = customextent.Pointer()
-	}
-	_r0, _err := functions.RasterTpi(x.Pointer(), band, _p_customextent, pixeltype, interpolate_nodata)
+	_r0, _err := functions.RasterTpi(x.Pointer(), band, customextent.Pointer(), pixeltype, interpolate_nodata)
 	if _err != nil {
 		return nil, _err
 	}
@@ -634,11 +634,7 @@ func (x *Raster) Tpi(band int, customextent *Raster, pixeltype string, interpola
 func (x *Raster) Tri(band int, customextent *Raster, pixeltype string, interpolate_nodata bool) (*Raster, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(customextent)
-	var _p_customextent unsafe.Pointer
-	if customextent != nil {
-		_p_customextent = customextent.Pointer()
-	}
-	_r0, _err := functions.RasterTri(x.Pointer(), band, _p_customextent, pixeltype, interpolate_nodata)
+	_r0, _err := functions.RasterTri(x.Pointer(), band, customextent.Pointer(), pixeltype, interpolate_nodata)
 	if _err != nil {
 		return nil, _err
 	}
@@ -651,11 +647,7 @@ func (x *Raster) MapAlgebra(band int, stat string, pixeltype *string, extenttype
 	defer runtime.KeepAlive(pixeltype)
 	defer runtime.KeepAlive(extenttype)
 	defer runtime.KeepAlive(customextent)
-	var _p_customextent unsafe.Pointer
-	if customextent != nil {
-		_p_customextent = customextent.Pointer()
-	}
-	_r0, _err := functions.RasterMapAlgebra(x.Pointer(), band, stat, pixeltype, extenttype, _p_customextent, distancex, distancey)
+	_r0, _err := functions.RasterMapAlgebra(x.Pointer(), band, stat, pixeltype, extenttype, customextent.Pointer(), distancex, distancey)
 	if _err != nil {
 		return nil, _err
 	}

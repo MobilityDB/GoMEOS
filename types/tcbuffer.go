@@ -54,6 +54,14 @@ func TCBufferFromPointer(p unsafe.Pointer) *TCBuffer {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TCBuffer) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.TSpatial.Pointer()
+}
+
 // TCBufferFromText is the portable fromText of MEOS tcbuffer_in.
 func TCBufferFromText(str string) (*TCBuffer, error) {
 	_r0, _err := functions.TcbufferIn(str)

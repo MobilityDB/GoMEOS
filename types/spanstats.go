@@ -52,6 +52,14 @@ func SpanStatsFromPointer(p unsafe.Pointer) *SpanStats {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *SpanStats) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.Value.Pointer()
+}
+
 // Bounds is MEOS span_stats_bounds.
 func (x *SpanStats) Bounds() ([]*Span, error) {
 	defer runtime.KeepAlive(x)

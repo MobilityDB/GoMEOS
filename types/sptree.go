@@ -52,6 +52,14 @@ func SPTreeFromPointer(p unsafe.Pointer) *SPTree {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *SPTree) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.Value.Pointer()
+}
+
 // SPTreeCreateIntspan is MEOS sptree_create_intspan.
 func SPTreeCreateIntspan(kind string) (*SPTree, error) {
 	_e_kind, _err := functions.SptreekindFromString(kind)

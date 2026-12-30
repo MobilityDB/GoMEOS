@@ -52,6 +52,14 @@ func TGeographyFromPointer(p unsafe.Pointer) *TGeography {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TGeography) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.TGeo.Pointer()
+}
+
 // TGeographyFromMFJSON is MEOS tgeography_from_mfjson.
 func TGeographyFromMFJSON(mfjson string) (*Temporal, error) {
 	_r0, _err := functions.TgeographyFromMFJSON(mfjson)

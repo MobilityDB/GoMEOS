@@ -52,6 +52,14 @@ func GeoFromPointer(p unsafe.Pointer) *Geo {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *Geo) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.Value.Pointer()
+}
+
 // AsEWKB is MEOS geo_as_ewkb.
 func (x *Geo) AsEWKB(variant uint8) ([]byte, error) {
 	defer runtime.KeepAlive(x)

@@ -52,6 +52,14 @@ func PCPatchFromPointer(p unsafe.Pointer) *PCPatch {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *PCPatch) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.Value.Pointer()
+}
+
 // PCPatchFromText is the portable fromText of MEOS pcpatch_hex_in.
 func PCPatchFromText(str string) (*PCPatch, error) {
 	_r0, _err := functions.PcpatchHexIn(str)

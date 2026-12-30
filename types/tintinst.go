@@ -52,6 +52,14 @@ func TIntInstFromPointer(p unsafe.Pointer) *TIntInst {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TIntInst) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.TInt.Pointer()
+}
+
 // TIntInstMake is MEOS tintinst_make.
 func TIntInstMake(i int, t int64) (*Temporal, error) {
 	_r0, _err := functions.TintinstMake(i, t)

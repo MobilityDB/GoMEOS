@@ -52,6 +52,14 @@ func PCPointFromPointer(p unsafe.Pointer) *PCPoint {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *PCPoint) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.Value.Pointer()
+}
+
 // PCPointFromText is the portable fromText of MEOS pcpoint_hex_in.
 func PCPointFromText(str string) (*PCPoint, error) {
 	_r0, _err := functions.PcpointHexIn(str)

@@ -52,6 +52,14 @@ func TPCPatchSeqFromPointer(p unsafe.Pointer) *TPCPatchSeq {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TPCPatchSeq) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.TPCPatch.Pointer()
+}
+
 // TPCPatchSeqFromBaseTstzset is MEOS tpcpatchseq_from_base_tstzset.
 func TPCPatchSeqFromBaseTstzset(pa *PCPatch, s *Set) (*Temporal, error) {
 	defer runtime.KeepAlive(pa)

@@ -52,6 +52,14 @@ func TSequenceSetFromPointer(p unsafe.Pointer) *TSequenceSet {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TSequenceSet) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.Temporal.Pointer()
+}
+
 // TSequenceSetMake is MEOS tsequenceset_make.
 func TSequenceSetMake(sequences []*Temporal, normalize bool) (*Temporal, error) {
 	defer runtime.KeepAlive(sequences)

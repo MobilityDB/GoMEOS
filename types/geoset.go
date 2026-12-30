@@ -54,6 +54,14 @@ func GeoSetFromPointer(p unsafe.Pointer) *GeoSet {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *GeoSet) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.SpatialSet.Pointer()
+}
+
 // GeoSetMake is MEOS geoset_make.
 func GeoSetMake(values []*Geo) (*Set, error) {
 	defer runtime.KeepAlive(values)

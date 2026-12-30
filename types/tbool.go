@@ -54,6 +54,14 @@ func TBoolFromPointer(p unsafe.Pointer) *TBool {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TBool) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.TAlpha.Pointer()
+}
+
 // TBoolFromMFJSON is MEOS tbool_from_mfjson.
 func TBoolFromMFJSON(str string) (*Temporal, error) {
 	_r0, _err := functions.TboolFromMFJSON(str)

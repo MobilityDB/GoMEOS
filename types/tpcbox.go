@@ -54,6 +54,14 @@ func TPCBoxFromPointer(p unsafe.Pointer) *TPCBox {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TPCBox) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.Box.Pointer()
+}
+
 // AsEWKB is MEOS tpcbox_as_ewkb.
 func (x *TPCBox) AsEWKB(variant uint8) ([]byte, error) {
 	defer runtime.KeepAlive(x)
@@ -150,11 +158,7 @@ func (x *TPCBox) AsEWKT(maxdd int) (string, error) {
 // TPCBoxMake is MEOS tpcbox_make.
 func TPCBoxMake(hasx bool, hasz bool, geodetic bool, pcid uint32, xmin float64, xmax float64, ymin float64, ymax float64, zmin float64, zmax float64, period *Span) (*TPCBox, error) {
 	defer runtime.KeepAlive(period)
-	var _p_period unsafe.Pointer
-	if period != nil {
-		_p_period = period.Pointer()
-	}
-	_r0, _err := functions.TpcboxMake(hasx, hasz, geodetic, pcid, xmin, xmax, ymin, ymax, zmin, zmax, functions.SpanFromPointer(_p_period))
+	_r0, _err := functions.TpcboxMake(hasx, hasz, geodetic, pcid, xmin, xmax, ymin, ymax, zmin, zmax, functions.SpanFromPointer(period.Pointer()))
 	if _err != nil {
 		return nil, _err
 	}

@@ -52,6 +52,14 @@ func TH3IndexInstFromPointer(p unsafe.Pointer) *TH3IndexInst {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TH3IndexInst) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.TH3Index.Pointer()
+}
+
 // TH3IndexInstMake is MEOS th3indexinst_make.
 func TH3IndexInstMake(value H3Index, t int64) (*Temporal, error) {
 	_r0, _err := functions.Th3indexinstMake(functions.H3Index(value), t)

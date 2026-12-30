@@ -118,6 +118,32 @@ func TestNilElementIsRefused(t *testing.T) {
 	}
 }
 
+// A nil argument or receiver is a NULL, as #TestNilElementIsRefused has a nil element:
+// MEOS answers its error for a value it needs, and reads the argument of Merge.
+func TestNilArgumentIsPassedAsNull(t *testing.T) {
+	temp, err := TIntFromText("1@2001-01-01")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for name, call := range map[string]func() error{
+		"argument": func() error { _, err := temp.Eq(nil); return err },
+		"receiver": func() error { _, err := (*Temporal)(nil).NumInstants(); return err },
+	} {
+		t.Run(name, func(t *testing.T) {
+			if err := call(); err == nil || !strings.Contains(err.Error(), "error 10") {
+				t.Errorf("a nil value answers %v", err)
+			}
+		})
+	}
+	merged, err := temp.Merge(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if same, err := merged.Eq(&temp.Temporal); err != nil || !same {
+		t.Errorf("merged with nil, the value answers %v, %v", same, err)
+	}
+}
+
 // A point sequence is made of its coordinates, with or without the third.
 func TestCoordinatesWithAndWithoutZ(t *testing.T) {
 	x, y, times := []float64{1, 2}, []float64{3, 5}, []int64{0, 1000000}
