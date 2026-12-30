@@ -104,6 +104,16 @@ func (x *Geo) AsHexWKB(variant uint8) (string, error) {
 	return _r0, nil
 }
 
+// AsSvg is MEOS geo_as_svg.
+func (x *Geo) AsSvg(relative bool, maxdd int) (string, error) {
+	defer runtime.KeepAlive(x)
+	_r0, _err := functions.GeoAsSvg(functions.GeomFromPointer(x.Pointer()), relative, maxdd)
+	if _err != nil {
+		return "", _err
+	}
+	return _r0, nil
+}
+
 // AsText is MEOS geo_as_text.
 func (x *Geo) AsText(maxdd int) (string, error) {
 	defer runtime.KeepAlive(x)
