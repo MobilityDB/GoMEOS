@@ -86,7 +86,8 @@ func TestArraysReadInStep(t *testing.T) {
 		t.Fatal(err)
 	}
 	_, loaded := tree.LoadSpan(intSpans(t, "[0, 1)"), []int64{1, 2})
-	_, built := JsonbMakeTwoArg([]string{"a", "b"}, []string{"1"})
+	one := "1"
+	_, built := JsonbMakeTwoArg([]string{"a", "b"}, []*string{&one})
 	_, placed := TPointMakeCoords([]float64{1, 2}, []float64{1, 2}, []float64{1},
 		[]int64{0, 1000000}, 0, false, true, true, "linear", true)
 	for _, err := range []error{loaded, built, placed} {

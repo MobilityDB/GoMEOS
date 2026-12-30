@@ -78,9 +78,10 @@ func (x *Raster) AsCoverageJSON() (string, error) {
 }
 
 // AsGdal is MEOS raster_as_gdal.
-func (x *Raster) AsGdal(format string, options []string, srid int32) ([]byte, error) {
+func (x *Raster) AsGdal(format string, options []*string, srid int32) ([]byte, error) {
 	defer runtime.KeepAlive(x)
-	_ptrs_options, _free_options := functions.MakeTexts(options)
+	defer runtime.KeepAlive(options)
+	_ptrs_options, _free_options := functions.MakeNullableTexts(options)
 	defer _free_options()
 	var _p_options unsafe.Pointer
 	if len(_ptrs_options) > 0 {
@@ -99,9 +100,10 @@ func (x *Raster) AsGdal(format string, options []string, srid int32) ([]byte, er
 }
 
 // AsTIFF is MEOS raster_as_tiff.
-func (x *Raster) AsTIFF(options []string, srid int32) ([]byte, error) {
+func (x *Raster) AsTIFF(options []*string, srid int32) ([]byte, error) {
 	defer runtime.KeepAlive(x)
-	_ptrs_options, _free_options := functions.MakeTexts(options)
+	defer runtime.KeepAlive(options)
+	_ptrs_options, _free_options := functions.MakeNullableTexts(options)
 	defer _free_options()
 	var _p_options unsafe.Pointer
 	if len(_ptrs_options) > 0 {
@@ -120,9 +122,10 @@ func (x *Raster) AsTIFF(options []string, srid int32) ([]byte, error) {
 }
 
 // AsPNG is MEOS raster_as_png.
-func (x *Raster) AsPNG(options []string) ([]byte, error) {
+func (x *Raster) AsPNG(options []*string) ([]byte, error) {
 	defer runtime.KeepAlive(x)
-	_ptrs_options, _free_options := functions.MakeTexts(options)
+	defer runtime.KeepAlive(options)
+	_ptrs_options, _free_options := functions.MakeNullableTexts(options)
 	defer _free_options()
 	var _p_options unsafe.Pointer
 	if len(_ptrs_options) > 0 {
@@ -141,9 +144,10 @@ func (x *Raster) AsPNG(options []string) ([]byte, error) {
 }
 
 // AsJPEG is MEOS raster_as_jpeg.
-func (x *Raster) AsJPEG(options []string) ([]byte, error) {
+func (x *Raster) AsJPEG(options []*string) ([]byte, error) {
 	defer runtime.KeepAlive(x)
-	_ptrs_options, _free_options := functions.MakeTexts(options)
+	defer runtime.KeepAlive(options)
+	_ptrs_options, _free_options := functions.MakeNullableTexts(options)
 	defer _free_options()
 	var _p_options unsafe.Pointer
 	if len(_ptrs_options) > 0 {

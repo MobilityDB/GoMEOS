@@ -28,7 +28,9 @@ package types_test
 // An array of texts crosses as a []string, as a text the flat layer takes or
 // answers alone is a string: #held_element of tools/objectgen.py reads each text
 // MEOS answers with functions.TakeText, and each text a member hands MEOS is made
-// by functions.MakeTexts and freed after the call. The values are those
+// by functions.MakeTexts and freed after the call. An array MEOS reads a NULL
+// element of is a []*string, whose nil element is the NULL, as the pixels of
+// SetValues are pointers. The values are those
 // MobilityDB's SQL functions answer for the same arguments.
 
 import (
@@ -36,6 +38,10 @@ import (
 
 	"github.com/MobilityDB/GoMEOS/types"
 )
+
+// some points to a text, the element of an array whose nil elements are NULL, as
+// #pixel of blocks_test.go points to a pixel.
+func some(v string) *string { return &v }
 
 func ExampleTText_Values() {
 	t, _ := types.TTextFromText(`["a"@2000-01-01, "b"@2000-01-02, "a"@2000-01-03]`)
@@ -58,9 +64,16 @@ func ExampleJsonb_ObjectKeys() {
 	// [a b] <nil>
 }
 
+func ExampleJsonbMakeTwoArg() {
+	jb, err := types.JsonbMakeTwoArg([]string{"a", "b"}, []*string{some("1"), nil})
+	fmt.Println(text(jb.AsText()), err)
+	// Output:
+	// {"a": "1", "b": null} <nil>
+}
+
 func ExampleJsonb_DeleteArray() {
 	jb, _ := types.JsonbFromText(`{"a": 1, "b": "x", "c": 2}`, false)
-	kept, err := jb.DeleteArray([]string{"a", "c"})
+	kept, err := jb.DeleteArray([]*string{some("a"), some("c")})
 	fmt.Println(text(kept.AsText()), err)
 	// Output:
 	// {"b": "x"} <nil>
@@ -68,7 +81,7 @@ func ExampleJsonb_DeleteArray() {
 
 func ExampleJsonb_ExtractPathText() {
 	jb, _ := types.JsonbFromText(`{"a": {"b": ["x", "y"]}}`, false)
-	fmt.Println(jb.ExtractPathText([]string{"a", "b", "1"}))
+	fmt.Println(jb.ExtractPathText([]*string{some("a"), some("b"), some("1")}))
 	// Output:
 	// y <nil>
 }

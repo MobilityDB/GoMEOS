@@ -84,8 +84,9 @@ func (x *Jsonb) Copy() (*Jsonb, error) {
 }
 
 // JsonbMake is MEOS jsonb_make.
-func JsonbMake(keys_vals []string) (*Jsonb, error) {
-	_ptrs_keys_vals, _free_keys_vals := functions.MakeTexts(keys_vals)
+func JsonbMake(keys_vals []*string) (*Jsonb, error) {
+	defer runtime.KeepAlive(keys_vals)
+	_ptrs_keys_vals, _free_keys_vals := functions.MakeNullableTexts(keys_vals)
 	defer _free_keys_vals()
 	var _p_keys_vals unsafe.Pointer
 	if len(_ptrs_keys_vals) > 0 {
@@ -103,7 +104,8 @@ func JsonbMake(keys_vals []string) (*Jsonb, error) {
 }
 
 // JsonbMakeTwoArg is MEOS jsonb_make_two_arg.
-func JsonbMakeTwoArg(keys []string, values []string) (*Jsonb, error) {
+func JsonbMakeTwoArg(keys []string, values []*string) (*Jsonb, error) {
+	defer runtime.KeepAlive(values)
 	if _err := functions.InStep("keys", len(keys), "values", len(values)); _err != nil {
 		return nil, _err
 	}
@@ -113,7 +115,7 @@ func JsonbMakeTwoArg(keys []string, values []string) (*Jsonb, error) {
 	if len(_ptrs_keys) > 0 {
 		_p_keys = unsafe.Pointer(&_ptrs_keys[0])
 	}
-	_ptrs_values, _free_values := functions.MakeTexts(values)
+	_ptrs_values, _free_values := functions.MakeNullableTexts(values)
 	defer _free_values()
 	var _p_values unsafe.Pointer
 	if len(_ptrs_values) > 0 {
@@ -319,9 +321,10 @@ func (x *Jsonb) Exists(key string) (bool, error) {
 }
 
 // ExistsArray is MEOS jsonb_exists_array.
-func (x *Jsonb) ExistsArray(keys_elems []string, any bool) (bool, error) {
+func (x *Jsonb) ExistsArray(keys_elems []*string, any bool) (bool, error) {
 	defer runtime.KeepAlive(x)
-	_ptrs_keys_elems, _free_keys_elems := functions.MakeTexts(keys_elems)
+	defer runtime.KeepAlive(keys_elems)
+	_ptrs_keys_elems, _free_keys_elems := functions.MakeNullableTexts(keys_elems)
 	defer _free_keys_elems()
 	var _p_keys_elems unsafe.Pointer
 	if len(_ptrs_keys_elems) > 0 {
@@ -339,9 +342,10 @@ func (x *Jsonb) ExistsArray(keys_elems []string, any bool) (bool, error) {
 }
 
 // ExtractPath is MEOS jsonb_extract_path.
-func (x *Jsonb) ExtractPath(path_elems []string) (*Jsonb, error) {
+func (x *Jsonb) ExtractPath(path_elems []*string) (*Jsonb, error) {
 	defer runtime.KeepAlive(x)
-	_ptrs_path_elems, _free_path_elems := functions.MakeTexts(path_elems)
+	defer runtime.KeepAlive(path_elems)
+	_ptrs_path_elems, _free_path_elems := functions.MakeNullableTexts(path_elems)
 	defer _free_path_elems()
 	var _p_path_elems unsafe.Pointer
 	if len(_ptrs_path_elems) > 0 {
@@ -359,9 +363,10 @@ func (x *Jsonb) ExtractPath(path_elems []string) (*Jsonb, error) {
 }
 
 // ExtractPathText is MEOS jsonb_extract_path_text.
-func (x *Jsonb) ExtractPathText(path_elems []string) (string, error) {
+func (x *Jsonb) ExtractPathText(path_elems []*string) (string, error) {
 	defer runtime.KeepAlive(x)
-	_ptrs_path_elems, _free_path_elems := functions.MakeTexts(path_elems)
+	defer runtime.KeepAlive(path_elems)
+	_ptrs_path_elems, _free_path_elems := functions.MakeNullableTexts(path_elems)
 	defer _free_path_elems()
 	var _p_path_elems unsafe.Pointer
 	if len(_ptrs_path_elems) > 0 {
@@ -466,9 +471,10 @@ func (x *Jsonb) Delete(key string) (*Jsonb, error) {
 }
 
 // DeleteArray is MEOS jsonb_delete_array.
-func (x *Jsonb) DeleteArray(keys_elems []string) (*Jsonb, error) {
+func (x *Jsonb) DeleteArray(keys_elems []*string) (*Jsonb, error) {
 	defer runtime.KeepAlive(x)
-	_ptrs_keys_elems, _free_keys_elems := functions.MakeTexts(keys_elems)
+	defer runtime.KeepAlive(keys_elems)
+	_ptrs_keys_elems, _free_keys_elems := functions.MakeNullableTexts(keys_elems)
 	defer _free_keys_elems()
 	var _p_keys_elems unsafe.Pointer
 	if len(_ptrs_keys_elems) > 0 {
@@ -496,9 +502,10 @@ func (x *Jsonb) DeleteIndex(idx int) (*Jsonb, error) {
 }
 
 // DeletePath is MEOS jsonb_delete_path.
-func (x *Jsonb) DeletePath(path_elems []string) (*Jsonb, error) {
+func (x *Jsonb) DeletePath(path_elems []*string) (*Jsonb, error) {
 	defer runtime.KeepAlive(x)
-	_ptrs_path_elems, _free_path_elems := functions.MakeTexts(path_elems)
+	defer runtime.KeepAlive(path_elems)
+	_ptrs_path_elems, _free_path_elems := functions.MakeNullableTexts(path_elems)
 	defer _free_path_elems()
 	var _p_path_elems unsafe.Pointer
 	if len(_ptrs_path_elems) > 0 {
@@ -516,10 +523,11 @@ func (x *Jsonb) DeletePath(path_elems []string) (*Jsonb, error) {
 }
 
 // Insert is MEOS jsonb_insert.
-func (x *Jsonb) Insert(path_elems []string, newjb *Jsonb, after bool) (*Jsonb, error) {
+func (x *Jsonb) Insert(path_elems []*string, newjb *Jsonb, after bool) (*Jsonb, error) {
 	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(path_elems)
 	defer runtime.KeepAlive(newjb)
-	_ptrs_path_elems, _free_path_elems := functions.MakeTexts(path_elems)
+	_ptrs_path_elems, _free_path_elems := functions.MakeNullableTexts(path_elems)
 	defer _free_path_elems()
 	var _p_path_elems unsafe.Pointer
 	if len(_ptrs_path_elems) > 0 {
@@ -547,10 +555,11 @@ func (x *Jsonb) Pretty() (string, error) {
 }
 
 // Set is MEOS jsonb_set.
-func (x *Jsonb) Set(path_elems []string, newjb *Jsonb, create bool) (*Jsonb, error) {
+func (x *Jsonb) Set(path_elems []*string, newjb *Jsonb, create bool) (*Jsonb, error) {
 	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(path_elems)
 	defer runtime.KeepAlive(newjb)
-	_ptrs_path_elems, _free_path_elems := functions.MakeTexts(path_elems)
+	_ptrs_path_elems, _free_path_elems := functions.MakeNullableTexts(path_elems)
 	defer _free_path_elems()
 	var _p_path_elems unsafe.Pointer
 	if len(_ptrs_path_elems) > 0 {
@@ -568,10 +577,11 @@ func (x *Jsonb) Set(path_elems []string, newjb *Jsonb, create bool) (*Jsonb, err
 }
 
 // SetLax is MEOS jsonb_set_lax.
-func (x *Jsonb) SetLax(path_elems []string, newjb *Jsonb, create bool, handle_null string) (*Jsonb, error) {
+func (x *Jsonb) SetLax(path_elems []*string, newjb *Jsonb, create bool, handle_null string) (*Jsonb, error) {
 	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(path_elems)
 	defer runtime.KeepAlive(newjb)
-	_ptrs_path_elems, _free_path_elems := functions.MakeTexts(path_elems)
+	_ptrs_path_elems, _free_path_elems := functions.MakeNullableTexts(path_elems)
 	defer _free_path_elems()
 	var _p_path_elems unsafe.Pointer
 	if len(_ptrs_path_elems) > 0 {

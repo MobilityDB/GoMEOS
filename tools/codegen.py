@@ -1755,6 +1755,25 @@ func MakeTexts(strs []string) ([]unsafe.Pointer, func()) {
 	}
 }
 
+// MakeNullableTexts answers the texts of the strings as #MakeTexts does, for an array
+// MEOS reads a NULL element of: a nil string is a NULL text, the JSON null of an
+// object being made.
+func MakeNullableTexts(strs []*string) ([]unsafe.Pointer, func()) {
+	out := make([]unsafe.Pointer, len(strs))
+	for i, str := range strs {
+		if str != nil {
+			out[i] = unsafe.Pointer(cText(*str))
+		}
+	}
+	return out, func() {
+		for _, t := range out {
+			if t != nil {
+				C.meos_free(t)
+			}
+		}
+	}
+}
+
 // Pointers gathers the pointer of each element, an array of values a MEOS function
 // takes, as #MakeTexts makes the texts of an array of strings. A nil element is a
 // NULL, which MobilityDB refuses in an array, with the error it raises.

@@ -18918,6 +18918,102 @@ func TtextTminTransfn(state *SkipList, temp *Temporal) (_r0 *SkipList, _err erro
 	return &SkipList{_inner: _cret}, nil
 }
 
+// TemporalStatsDeserialize wraps MEOS C function temporal_stats_deserialize.
+func TemporalStatsDeserialize(bytes unsafe.Pointer, size uint) (_r0 unsafe.Pointer, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.temporal_stats_deserialize((*C.uint8_t)(unsafe.Pointer(bytes)), C.size_t(size))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return unsafe.Pointer(_cret), nil
+}
+
+// TemporalStatsFree wraps MEOS C function temporal_stats_free.
+func TemporalStatsFree(stats unsafe.Pointer) (_err error) {
+	beginCall()
+	defer endCall()
+	C.temporal_stats_free((*C.struct_TemporalStats)(unsafe.Pointer(stats)))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return nil
+}
+
+// TemporalStatsJoinsel wraps MEOS C function temporal_stats_joinsel.
+func TemporalStatsJoinsel(stats1 unsafe.Pointer, oper MeosOper, stats2 unsafe.Pointer) (_r0 float64, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.temporal_stats_joinsel((*C.struct_TemporalStats)(unsafe.Pointer(stats1)), C.MeosOper(oper), (*C.struct_TemporalStats)(unsafe.Pointer(stats2)))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return float64(_cret), nil
+}
+
+// TemporalStatsMake wraps MEOS C function temporal_stats_make.
+func TemporalStatsMake(temparr unsafe.Pointer, count int, nbins int) (_r0 unsafe.Pointer, _err error) {
+	var _n_count int32
+	if _n_count, _err = Int32Of(count, "TemporalStatsMake(count)"); _err != nil {
+		return
+	}
+	var _n_nbins int32
+	if _n_nbins, _err = Int32Of(nbins, "TemporalStatsMake(nbins)"); _err != nil {
+		return
+	}
+	beginCall()
+	defer endCall()
+	_cret := C.temporal_stats_make((**C.Temporal)(unsafe.Pointer(temparr)), C.int(_n_count), C.int(_n_nbins))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return unsafe.Pointer(_cret), nil
+}
+
+// TemporalStatsSel wraps MEOS C function temporal_stats_sel.
+func TemporalStatsSel(stats unsafe.Pointer, oper MeosOper, bbox *TBox) (_r0 float64, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.temporal_stats_sel((*C.struct_TemporalStats)(unsafe.Pointer(stats)), C.MeosOper(oper), bbox._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return float64(_cret), nil
+}
+
+// TemporalStatsSerialize wraps MEOS C function temporal_stats_serialize.
+func TemporalStatsSerialize(stats unsafe.Pointer, size_out unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.temporal_stats_serialize((*C.struct_TemporalStats)(unsafe.Pointer(stats)), (*C.size_t)(unsafe.Pointer(size_out)))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return unsafe.Pointer(_cret), nil
+}
+
+// TemporalStatsTime wraps MEOS C function temporal_stats_time.
+func TemporalStatsTime(stats unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.temporal_stats_time((*C.struct_TemporalStats)(unsafe.Pointer(stats)))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return unsafe.Pointer(_cret), nil
+}
+
+// TemporalStatsValue wraps MEOS C function temporal_stats_value.
+func TemporalStatsValue(stats unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.temporal_stats_value((*C.struct_TemporalStats)(unsafe.Pointer(stats)))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return unsafe.Pointer(_cret), nil
+}
+
 // TemporalDouglasPeuckerSimplify wraps MEOS C function temporal_douglas_peucker_simplify.
 func TemporalDouglasPeuckerSimplify(temp *Temporal, dist float64, syncdist bool) (_r0 *Temporal, _err error) {
 	beginCall()

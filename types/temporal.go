@@ -1140,6 +1140,101 @@ func (x *Temporal) ToTaggstate() (*SkipList, error) {
 	return SkipListFromPointer(_r0.Pointer()), nil
 }
 
+// TemporalStatsDeserialize is MEOS temporal_stats_deserialize.
+func TemporalStatsDeserialize(bytes []byte) (unsafe.Pointer, error) {
+	var _p_bytes unsafe.Pointer
+	if len(bytes) > 0 {
+		_p_bytes = unsafe.Pointer(&bytes[0])
+	}
+	_r0, _err := functions.TemporalStatsDeserialize(_p_bytes, uint(len(bytes)))
+	if _err != nil {
+		return nil, _err
+	}
+	return _r0, nil
+}
+
+// TemporalStatsFree is MEOS temporal_stats_free.
+func TemporalStatsFree(stats unsafe.Pointer) error {
+	return functions.TemporalStatsFree(stats)
+}
+
+// TemporalStatsJoinsel is MEOS temporal_stats_joinsel.
+func TemporalStatsJoinsel(stats1 unsafe.Pointer, oper string, stats2 unsafe.Pointer) (float64, error) {
+	_e_oper, _err := functions.MeosoperFromString(oper)
+	if _err != nil {
+		return 0, _err
+	}
+	_r0, _err := functions.TemporalStatsJoinsel(stats1, _e_oper, stats2)
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// TemporalStatsMake is MEOS temporal_stats_make.
+func TemporalStatsMake(temparr []*Temporal, nbins int) (unsafe.Pointer, error) {
+	defer runtime.KeepAlive(temparr)
+	_ptrs_temparr, _err := functions.Pointers(temparr)
+	if _err != nil {
+		return nil, _err
+	}
+	var _p_temparr unsafe.Pointer
+	if len(_ptrs_temparr) > 0 {
+		_p_temparr = unsafe.Pointer(&_ptrs_temparr[0])
+	}
+	_n_count, _err := functions.Int32Of(len(temparr), "len(temparr) of TemporalStatsMake")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TemporalStatsMake(_p_temparr, int(_n_count), nbins)
+	if _err != nil {
+		return nil, _err
+	}
+	return _r0, nil
+}
+
+// TemporalStatsSel is MEOS temporal_stats_sel.
+func TemporalStatsSel(stats unsafe.Pointer, oper string, bbox *TBox) (float64, error) {
+	defer runtime.KeepAlive(bbox)
+	_e_oper, _err := functions.MeosoperFromString(oper)
+	if _err != nil {
+		return 0, _err
+	}
+	_r0, _err := functions.TemporalStatsSel(stats, _e_oper, functions.TBoxFromPointer(bbox.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// TemporalStatsSerialize is MEOS temporal_stats_serialize.
+func TemporalStatsSerialize(stats unsafe.Pointer) ([]byte, error) {
+	var _size uint64
+	_r0, _err := functions.TemporalStatsSerialize(stats, unsafe.Pointer(&_size))
+	if _err != nil {
+		return nil, _err
+	}
+	return functions.TakeBytes(_r0, _size), nil
+}
+
+// TemporalStatsTime is MEOS temporal_stats_time.
+func TemporalStatsTime(stats unsafe.Pointer) (*SpanStats, error) {
+	_r0, _err := functions.TemporalStatsTime(stats)
+	if _err != nil {
+		return nil, _err
+	}
+	return SpanStatsFromPointer(_r0), nil
+}
+
+// TemporalStatsValue is MEOS temporal_stats_value.
+func TemporalStatsValue(stats unsafe.Pointer) (*SpanStats, error) {
+	_r0, _err := functions.TemporalStatsValue(stats)
+	if _err != nil {
+		return nil, _err
+	}
+	return SpanStatsFromPointer(_r0), nil
+}
+
 // DouglasPeuckerSimplify is MEOS temporal_douglas_peucker_simplify.
 func (x *Temporal) DouglasPeuckerSimplify(dist float64, syncdist bool) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
