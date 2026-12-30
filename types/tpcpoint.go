@@ -54,6 +54,14 @@ func TPCPointFromPointer(p unsafe.Pointer) *TPCPoint {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TPCPoint) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.TSpatial.Pointer()
+}
+
 // TPCPointFromText is the portable fromText of MEOS tpcpoint_in.
 func TPCPointFromText(str string) (*TPCPoint, error) {
 	_r0, _err := functions.TpcpointIn(str)

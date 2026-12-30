@@ -52,6 +52,14 @@ func TNPointInstFromPointer(p unsafe.Pointer) *TNPointInst {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TNPointInst) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.TNPoint.Pointer()
+}
+
 // TNPointInstMake is MEOS tnpointinst_make.
 func TNPointInstMake(np *NPoint, t int64) (*Temporal, error) {
 	defer runtime.KeepAlive(np)

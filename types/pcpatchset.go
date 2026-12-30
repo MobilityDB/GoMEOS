@@ -54,6 +54,14 @@ func PCPatchSetFromPointer(p unsafe.Pointer) *PCPatchSet {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *PCPatchSet) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.SpatialSet.Pointer()
+}
+
 // PCPatchSetFromText is the portable fromText of MEOS pcpatchset_in.
 func PCPatchSetFromText(str string) (*PCPatchSet, error) {
 	_r0, _err := functions.PcpatchsetIn(str)

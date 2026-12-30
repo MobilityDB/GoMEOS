@@ -52,6 +52,14 @@ func NSegmentFromPointer(p unsafe.Pointer) *NSegment {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *NSegment) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.Value.Pointer()
+}
+
 // AsHexEWKB is MEOS nsegment_as_hexewkb.
 func (x *NSegment) AsHexEWKB(variant uint8) (string, error) {
 	defer runtime.KeepAlive(x)

@@ -54,6 +54,14 @@ func JsonbSetFromPointer(p unsafe.Pointer) *JsonbSet {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *JsonbSet) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.Set.Pointer()
+}
+
 // JsonbSetFromText is the portable fromText of MEOS jsonbset_in.
 func JsonbSetFromText(str string) (*JsonbSet, error) {
 	_r0, _err := functions.JsonbsetIn(str)
@@ -319,15 +327,11 @@ func (x *JsonbSet) SetLax(keys []*string, newjb *Jsonb, create bool, null_handle
 	if len(_ptrs_keys) > 0 {
 		_p_keys = unsafe.Pointer(&_ptrs_keys[0])
 	}
-	var _p_newjb unsafe.Pointer
-	if newjb != nil {
-		_p_newjb = newjb.Pointer()
-	}
 	_n_count, _err := functions.Int32Of(len(keys), "len(keys) of SetLax")
 	if _err != nil {
 		return nil, _err
 	}
-	_r0, _err := functions.JsonbsetSetLax(functions.SetFromPointer(x.Pointer()), _p_keys, int(_n_count), functions.JsonbFromPointer(_p_newjb), create, null_handle)
+	_r0, _err := functions.JsonbsetSetLax(functions.SetFromPointer(x.Pointer()), _p_keys, int(_n_count), functions.JsonbFromPointer(newjb.Pointer()), create, null_handle)
 	if _err != nil {
 		return nil, _err
 	}

@@ -56,6 +56,14 @@ func TAlphaFromPointer(p unsafe.Pointer) *TAlpha {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TAlpha) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.Temporal.Pointer()
+}
+
 // op_always_overlaps_temporal_tstzspan is MEOS always_overlaps_temporal_tstzspan.
 func (x *TAlpha) op_always_overlaps_temporal_tstzspan(s *Span) (int, bool, error) {
 	defer runtime.KeepAlive(x)

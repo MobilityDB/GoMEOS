@@ -54,6 +54,14 @@ func S2CellSetFromPointer(p unsafe.Pointer) *S2CellSet {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *S2CellSet) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.SpatialSet.Pointer()
+}
+
 // CompactCells is MEOS s2cellset_compact_cells.
 func (x *S2CellSet) CompactCells() (*Set, error) {
 	defer runtime.KeepAlive(x)

@@ -52,6 +52,14 @@ func TQuadbinSeqSetFromPointer(p unsafe.Pointer) *TQuadbinSeqSet {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TQuadbinSeqSet) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.TQuadbin.Pointer()
+}
+
 // TQuadbinSeqSetFromBaseTstzspanset is MEOS tquadbinseqset_from_base_tstzspanset.
 func TQuadbinSeqSetFromBaseTstzspanset(value Quadbin, ss *SpanSet) (*Temporal, error) {
 	defer runtime.KeepAlive(ss)

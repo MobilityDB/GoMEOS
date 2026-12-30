@@ -54,6 +54,14 @@ func STBoxFromPointer(p unsafe.Pointer) *STBox {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *STBox) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.Box.Pointer()
+}
+
 // AsEWKB is MEOS stbox_as_ewkb.
 func (x *STBox) AsEWKB(variant uint8) ([]byte, error) {
 	defer runtime.KeepAlive(x)
@@ -160,11 +168,7 @@ func (x *STBox) Copy() (*STBox, error) {
 // STBoxMake is MEOS stbox_make.
 func STBoxMake(hasx bool, hasz bool, geodetic bool, srid int32, xmin float64, xmax float64, ymin float64, ymax float64, zmin float64, zmax float64, s *Span) (*STBox, error) {
 	defer runtime.KeepAlive(s)
-	var _p_s unsafe.Pointer
-	if s != nil {
-		_p_s = s.Pointer()
-	}
-	_r0, _err := functions.STBOXMake(hasx, hasz, geodetic, srid, xmin, xmax, ymin, ymax, zmin, zmax, functions.SpanFromPointer(_p_s))
+	_r0, _err := functions.STBOXMake(hasx, hasz, geodetic, srid, xmin, xmax, ymin, ymax, zmin, zmax, functions.SpanFromPointer(s.Pointer()))
 	if _err != nil {
 		return nil, _err
 	}

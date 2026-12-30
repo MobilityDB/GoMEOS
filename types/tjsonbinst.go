@@ -52,6 +52,14 @@ func TJsonbInstFromPointer(p unsafe.Pointer) *TJsonbInst {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TJsonbInst) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.TJsonb.Pointer()
+}
+
 // TJsonbInstMake is MEOS tjsonbinst_make.
 func TJsonbInstMake(jsonb *Jsonb, t int64) (*Temporal, error) {
 	defer runtime.KeepAlive(jsonb)

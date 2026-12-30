@@ -52,6 +52,14 @@ func TH3IndexSeqFromPointer(p unsafe.Pointer) *TH3IndexSeq {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TH3IndexSeq) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.TH3Index.Pointer()
+}
+
 // TH3IndexSeqFromBaseTstzset is MEOS th3indexseq_from_base_tstzset.
 func TH3IndexSeqFromBaseTstzset(value H3Index, s *Set) (*Temporal, error) {
 	defer runtime.KeepAlive(s)

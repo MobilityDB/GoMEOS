@@ -54,6 +54,14 @@ func PoseSetFromPointer(p unsafe.Pointer) *PoseSet {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *PoseSet) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.SpatialSet.Pointer()
+}
+
 // PoseSetFromText is the portable fromText of MEOS poseset_in.
 func PoseSetFromText(str string) (*PoseSet, error) {
 	_r0, _err := functions.PosesetIn(str)

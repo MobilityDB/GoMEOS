@@ -54,6 +54,14 @@ func TCellIndexFromPointer(p unsafe.Pointer) *TCellIndex {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TCellIndex) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.TSpatial.Pointer()
+}
+
 // GetResolution is MEOS tcellindex_get_resolution.
 func (x *TCellIndex) GetResolution() (*Temporal, error) {
 	defer runtime.KeepAlive(x)

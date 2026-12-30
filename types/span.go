@@ -54,6 +54,14 @@ func SpanFromPointer(p unsafe.Pointer) *Span {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *Span) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.Collection.Pointer()
+}
+
 // AsHexWKB is MEOS span_as_hexwkb.
 func (x *Span) AsHexWKB(variant uint8) (string, error) {
 	defer runtime.KeepAlive(x)

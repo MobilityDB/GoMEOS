@@ -54,6 +54,14 @@ func CBufferFromPointer(p unsafe.Pointer) *CBuffer {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *CBuffer) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.Value.Pointer()
+}
+
 // AsEWKB is MEOS cbuffer_as_ewkb.
 func (x *CBuffer) AsEWKB(variant uint8) ([]byte, error) {
 	defer runtime.KeepAlive(x)

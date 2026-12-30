@@ -52,6 +52,14 @@ func GeographyFromPointer(p unsafe.Pointer) *Geography {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *Geography) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.Geo.Pointer()
+}
+
 // GeographyFromEWKB is MEOS geog_from_ewkb.
 func GeographyFromEWKB(wkb []byte) (*Geo, error) {
 	var _p_wkb unsafe.Pointer

@@ -52,6 +52,14 @@ func TFloatSeqFromPointer(p unsafe.Pointer) *TFloatSeq {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TFloatSeq) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.TFloat.Pointer()
+}
+
 // TFloatSeqFromBaseTstzset is MEOS tfloatseq_from_base_tstzset.
 func TFloatSeqFromBaseTstzset(d float64, s *Set) (*Temporal, error) {
 	defer runtime.KeepAlive(s)

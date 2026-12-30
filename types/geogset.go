@@ -52,6 +52,14 @@ func GeogSetFromPointer(p unsafe.Pointer) *GeogSet {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *GeogSet) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.GeoSet.Pointer()
+}
+
 // GeogSetFromText is the portable fromText of MEOS geogset_in.
 func GeogSetFromText(str string) (*GeogSet, error) {
 	_r0, _err := functions.GeogsetIn(str)

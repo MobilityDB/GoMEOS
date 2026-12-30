@@ -54,6 +54,14 @@ func BigIntSpanSetFromPointer(p unsafe.Pointer) *BigIntSpanSet {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *BigIntSpanSet) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.SpanSet.Pointer()
+}
+
 // BigIntSpanSetFromText is the portable fromText of MEOS bigintspanset_in.
 func BigIntSpanSetFromText(str string) (*BigIntSpanSet, error) {
 	_r0, _err := functions.BigintspansetIn(str)

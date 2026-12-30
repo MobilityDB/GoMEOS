@@ -52,6 +52,14 @@ func TBigIntSeqSetFromPointer(p unsafe.Pointer) *TBigIntSeqSet {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TBigIntSeqSet) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.TBigInt.Pointer()
+}
+
 // TBigIntSeqSetFromBaseTstzspanset is MEOS tbigintseqset_from_base_tstzspanset.
 func TBigIntSeqSetFromBaseTstzspanset(i int64, ss *SpanSet) (*Temporal, error) {
 	defer runtime.KeepAlive(ss)

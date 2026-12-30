@@ -52,6 +52,14 @@ func TGeographyInstFromPointer(p unsafe.Pointer) *TGeographyInst {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TGeographyInst) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.TGeography.Pointer()
+}
+
 // Timestamptz is MEOS tinstant_timestamptz.
 func (x *TGeographyInst) Timestamptz() (int64, error) {
 	defer runtime.KeepAlive(x)

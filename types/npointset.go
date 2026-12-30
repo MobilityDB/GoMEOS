@@ -54,6 +54,14 @@ func NPointSetFromPointer(p unsafe.Pointer) *NPointSet {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *NPointSet) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.SpatialSet.Pointer()
+}
+
 // NPointSetFromText is the portable fromText of MEOS npointset_in.
 func NPointSetFromText(str string) (*NPointSet, error) {
 	_r0, _err := functions.NpointsetIn(str)

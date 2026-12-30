@@ -52,6 +52,14 @@ func TTextSeqFromPointer(p unsafe.Pointer) *TTextSeq {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TTextSeq) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.TText.Pointer()
+}
+
 // TTextSeqFromBaseTstzset is MEOS ttextseq_from_base_tstzset.
 func TTextSeqFromBaseTstzset(txt string, s *Set) (*Temporal, error) {
 	defer runtime.KeepAlive(s)

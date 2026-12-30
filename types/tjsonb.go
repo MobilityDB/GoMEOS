@@ -54,6 +54,14 @@ func TJsonbFromPointer(p unsafe.Pointer) *TJsonb {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TJsonb) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.TAlpha.Pointer()
+}
+
 // TJsonbFromMFJSON is MEOS tjsonb_from_mfjson.
 func TJsonbFromMFJSON(str string) (*Temporal, error) {
 	_r0, _err := functions.TjsonbFromMFJSON(str)
@@ -547,15 +555,11 @@ func (x *TJsonb) SetLax(keys []*string, newjb *Jsonb, create bool, null_handle s
 	if len(_ptrs_keys) > 0 {
 		_p_keys = unsafe.Pointer(&_ptrs_keys[0])
 	}
-	var _p_newjb unsafe.Pointer
-	if newjb != nil {
-		_p_newjb = newjb.Pointer()
-	}
 	_n_count, _err := functions.Int32Of(len(keys), "len(keys) of SetLax")
 	if _err != nil {
 		return nil, _err
 	}
-	_r0, _err := functions.TjsonbSetLax(functions.TemporalFromPointer(x.Pointer()), _p_keys, int(_n_count), functions.JsonbFromPointer(_p_newjb), create, null_handle)
+	_r0, _err := functions.TjsonbSetLax(functions.TemporalFromPointer(x.Pointer()), _p_keys, int(_n_count), functions.JsonbFromPointer(newjb.Pointer()), create, null_handle)
 	if _err != nil {
 		return nil, _err
 	}

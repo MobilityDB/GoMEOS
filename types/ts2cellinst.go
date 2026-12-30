@@ -52,6 +52,14 @@ func TS2CellInstFromPointer(p unsafe.Pointer) *TS2CellInst {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TS2CellInst) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.TS2Cell.Pointer()
+}
+
 // TS2CellInstMake is MEOS ts2cellinst_make.
 func TS2CellInstMake(value S2Cell, t int64) (*Temporal, error) {
 	_r0, _err := functions.Ts2cellinstMake(functions.S2CellId(value), t)

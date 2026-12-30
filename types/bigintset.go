@@ -54,6 +54,14 @@ func BigIntSetFromPointer(p unsafe.Pointer) *BigIntSet {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *BigIntSet) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.Set.Pointer()
+}
+
 // BigIntSetFromText is the portable fromText of MEOS bigintset_in.
 func BigIntSetFromText(str string) (*BigIntSet, error) {
 	_r0, _err := functions.BigintsetIn(str)

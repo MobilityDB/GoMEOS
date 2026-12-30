@@ -54,6 +54,14 @@ func TPoseChainFromPointer(p unsafe.Pointer) *TPoseChain {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TPoseChain) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.TSpatial.Pointer()
+}
+
 // TPoseChainFromGeoPose is MEOS tposechain_from_geopose.
 func TPoseChainFromGeoPose(json string) (*Temporal, error) {
 	_r0, _err := functions.TposechainFromGeopose(json)

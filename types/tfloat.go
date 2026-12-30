@@ -54,6 +54,14 @@ func TFloatFromPointer(p unsafe.Pointer) *TFloat {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TFloat) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.TNumber.Pointer()
+}
+
 // TFloatFromMFJSON is MEOS tfloat_from_mfjson.
 func TFloatFromMFJSON(str string) (*Temporal, error) {
 	_r0, _err := functions.TfloatFromMFJSON(str)

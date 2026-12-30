@@ -52,6 +52,14 @@ func NDStatsFromPointer(p unsafe.Pointer) *NDStats {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *NDStats) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.Value.Pointer()
+}
+
 // NDStatsDeserializeGeo is MEOS geo_stats_deserialize.
 func NDStatsDeserializeGeo(bytes []byte) (*NDStats, error) {
 	var _p_bytes unsafe.Pointer

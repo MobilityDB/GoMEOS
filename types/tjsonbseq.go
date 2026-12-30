@@ -52,6 +52,14 @@ func TJsonbSeqFromPointer(p unsafe.Pointer) *TJsonbSeq {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TJsonbSeq) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.TJsonb.Pointer()
+}
+
 // TJsonbSeqFromBaseTstzset is MEOS tjsonbseq_from_base_tstzset.
 func TJsonbSeqFromBaseTstzset(jsonb *Jsonb, s *Set) (*Temporal, error) {
 	defer runtime.KeepAlive(jsonb)

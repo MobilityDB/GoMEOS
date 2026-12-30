@@ -52,6 +52,14 @@ func SpatialSetFromPointer(p unsafe.Pointer) *SpatialSet {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *SpatialSet) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.Set.Pointer()
+}
+
 // AsText is MEOS spatialset_as_text.
 func (x *SpatialSet) AsText(maxdd int) (string, error) {
 	defer runtime.KeepAlive(x)

@@ -52,6 +52,14 @@ func TBoolInstFromPointer(p unsafe.Pointer) *TBoolInst {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TBoolInst) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.TBool.Pointer()
+}
+
 // TBoolInstMake is MEOS tboolinst_make.
 func TBoolInstMake(b bool, t int64) (*Temporal, error) {
 	_r0, _err := functions.TboolinstMake(b, t)

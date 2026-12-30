@@ -52,6 +52,14 @@ func TCBufferInstFromPointer(p unsafe.Pointer) *TCBufferInst {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TCBufferInst) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.TCBuffer.Pointer()
+}
+
 // TCBufferInstMake is MEOS tcbufferinst_make.
 func TCBufferInstMake(cb *CBuffer, t int64) (*Temporal, error) {
 	defer runtime.KeepAlive(cb)

@@ -54,6 +54,14 @@ func SetFromPointer(p unsafe.Pointer) *Set {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *Set) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.Collection.Pointer()
+}
+
 // AsHexWKB is MEOS set_as_hexwkb.
 func (x *Set) AsHexWKB(variant uint8) (string, error) {
 	defer runtime.KeepAlive(x)

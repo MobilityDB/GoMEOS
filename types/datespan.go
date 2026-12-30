@@ -54,6 +54,14 @@ func DateSpanFromPointer(p unsafe.Pointer) *DateSpan {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *DateSpan) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.Span.Pointer()
+}
+
 // DateSpanFromText is the portable fromText of MEOS datespan_in.
 func DateSpanFromText(str string) (*DateSpan, error) {
 	_r0, _err := functions.DatespanIn(str)

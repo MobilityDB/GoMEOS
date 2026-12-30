@@ -52,6 +52,14 @@ func TFloatInstFromPointer(p unsafe.Pointer) *TFloatInst {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TFloatInst) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.TFloat.Pointer()
+}
+
 // TFloatInstMake is MEOS tfloatinst_make.
 func TFloatInstMake(d float64, t int64) (*Temporal, error) {
 	_r0, _err := functions.TfloatinstMake(d, t)

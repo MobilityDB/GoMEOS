@@ -54,6 +54,14 @@ func TBigIntFromPointer(p unsafe.Pointer) *TBigInt {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TBigInt) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.TNumber.Pointer()
+}
+
 // TBigIntFromMFJSON is MEOS tbigint_from_mfjson.
 func TBigIntFromMFJSON(str string) (*Temporal, error) {
 	_r0, _err := functions.TbigintFromMFJSON(str)

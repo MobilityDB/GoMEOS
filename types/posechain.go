@@ -54,6 +54,14 @@ func PoseChainFromPointer(p unsafe.Pointer) *PoseChain {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *PoseChain) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.Value.Pointer()
+}
+
 // PoseChainFromText is the portable fromText of MEOS posechain_in.
 func PoseChainFromText(str string) (*PoseChain, error) {
 	_r0, _err := functions.PosechainIn(str)

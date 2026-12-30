@@ -52,6 +52,14 @@ func RTreeNNCursorFromPointer(p unsafe.Pointer) *RTreeNNCursor {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *RTreeNNCursor) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.Value.Pointer()
+}
+
 // Next is MEOS rtree_nn_cursor_next.
 func (x *RTreeNNCursor) Next() (IndexNeighbor, bool, error) {
 	defer runtime.KeepAlive(x)

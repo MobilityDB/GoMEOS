@@ -54,6 +54,14 @@ func QuadbinSetFromPointer(p unsafe.Pointer) *QuadbinSet {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *QuadbinSet) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.SpatialSet.Pointer()
+}
+
 // GridDisk is MEOS quadbinset_grid_disk.
 func (x *QuadbinSet) GridDisk(k int) (*Set, error) {
 	defer runtime.KeepAlive(x)

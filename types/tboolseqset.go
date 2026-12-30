@@ -52,6 +52,14 @@ func TBoolSeqSetFromPointer(p unsafe.Pointer) *TBoolSeqSet {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TBoolSeqSet) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.TBool.Pointer()
+}
+
 // TBoolSeqSetFromBaseTstzspanset is MEOS tboolseqset_from_base_tstzspanset.
 func TBoolSeqSetFromBaseTstzspanset(b bool, ss *SpanSet) (*Temporal, error) {
 	defer runtime.KeepAlive(ss)

@@ -52,6 +52,14 @@ func TS2CellSeqSetFromPointer(p unsafe.Pointer) *TS2CellSeqSet {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TS2CellSeqSet) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.TS2Cell.Pointer()
+}
+
 // TS2CellSeqSetFromBaseTstzspanset is MEOS ts2cellseqset_from_base_tstzspanset.
 func TS2CellSeqSetFromBaseTstzspanset(value S2Cell, ss *SpanSet) (*Temporal, error) {
 	defer runtime.KeepAlive(ss)

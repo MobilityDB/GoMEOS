@@ -52,6 +52,14 @@ func GeomSetFromPointer(p unsafe.Pointer) *GeomSet {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *GeomSet) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.GeoSet.Pointer()
+}
+
 // GeomSetFromText is the portable fromText of MEOS geomset_in.
 func GeomSetFromText(str string) (*GeomSet, error) {
 	_r0, _err := functions.GeomsetIn(str)

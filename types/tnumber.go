@@ -56,6 +56,14 @@ func TNumberFromPointer(p unsafe.Pointer) *TNumber {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TNumber) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.Temporal.Pointer()
+}
+
 // ToSpan is MEOS tnumber_to_span.
 func (x *TNumber) ToSpan() (*Span, error) {
 	defer runtime.KeepAlive(x)

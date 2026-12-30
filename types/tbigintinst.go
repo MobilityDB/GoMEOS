@@ -52,6 +52,14 @@ func TBigIntInstFromPointer(p unsafe.Pointer) *TBigIntInst {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TBigIntInst) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.TBigInt.Pointer()
+}
+
 // TBigIntInstMake is MEOS tbigintinst_make.
 func TBigIntInstMake(i int64, t int64) (*Temporal, error) {
 	_r0, _err := functions.TbigintinstMake(i, t)

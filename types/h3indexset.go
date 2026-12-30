@@ -54,6 +54,14 @@ func H3IndexSetFromPointer(p unsafe.Pointer) *H3IndexSet {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *H3IndexSet) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.SpatialSet.Pointer()
+}
+
 // H3IndexSetFromText is the portable fromText of MEOS h3indexset_in.
 func H3IndexSetFromText(str string) (*H3IndexSet, error) {
 	_r0, _err := functions.H3indexsetIn(str)

@@ -54,6 +54,14 @@ func TRGeometryFromPointer(p unsafe.Pointer) *TRGeometry {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TRGeometry) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.TSpatial.Pointer()
+}
+
 // TRGeometryFromText is the portable fromText of MEOS trgeometry_in.
 func TRGeometryFromText(str string) (*TRGeometry, error) {
 	_r0, _err := functions.TrgeometryIn(str)

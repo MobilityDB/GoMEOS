@@ -52,6 +52,14 @@ func TPCPointInstFromPointer(p unsafe.Pointer) *TPCPointInst {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TPCPointInst) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.TPCPoint.Pointer()
+}
+
 // TPCPointInstMake is MEOS tpcpointinst_make.
 func TPCPointInstMake(pt *PCPoint, t int64) (*Temporal, error) {
 	defer runtime.KeepAlive(pt)

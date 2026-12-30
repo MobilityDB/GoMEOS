@@ -52,6 +52,14 @@ func RaQuetFromPointer(p unsafe.Pointer) *RaQuet {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *RaQuet) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.Value.Pointer()
+}
+
 // RaQuetPixtypeSize is MEOS raquet_pixtype_size.
 func RaQuetPixtypeSize(pixtype string) (uint, error) {
 	_e_pixtype, _err := functions.MeospixtypeFromString(pixtype)

@@ -52,6 +52,14 @@ func BandStatsFromPointer(p unsafe.Pointer) *BandStats {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *BandStats) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.Value.Pointer()
+}
+
 // Count is MEOS bandstats_count.
 func (x *BandStats) Count() (int64, error) {
 	defer runtime.KeepAlive(x)

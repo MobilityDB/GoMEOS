@@ -52,6 +52,14 @@ func TQuadbinInstFromPointer(p unsafe.Pointer) *TQuadbinInst {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TQuadbinInst) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.TQuadbin.Pointer()
+}
+
 // TQuadbinInstMake is MEOS tquadbininst_make.
 func TQuadbinInstMake(value Quadbin, t int64) (*Temporal, error) {
 	_r0, _err := functions.TquadbininstMake(functions.Quadbin(value), t)

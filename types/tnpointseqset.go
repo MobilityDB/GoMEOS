@@ -52,6 +52,14 @@ func TNPointSeqSetFromPointer(p unsafe.Pointer) *TNPointSeqSet {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TNPointSeqSet) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.TNPoint.Pointer()
+}
+
 // TNPointSeqSetFromBaseTstzspanset is MEOS tnpointseqset_from_base_tstzspanset.
 func TNPointSeqSetFromBaseTstzspanset(np *NPoint, ss *SpanSet, interp string) (*Temporal, error) {
 	defer runtime.KeepAlive(np)

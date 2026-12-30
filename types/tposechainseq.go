@@ -52,6 +52,14 @@ func TPoseChainSeqFromPointer(p unsafe.Pointer) *TPoseChainSeq {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TPoseChainSeq) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.TPoseChain.Pointer()
+}
+
 // TPoseChainSeqFromBaseTstzset is MEOS tposechainseq_from_base_tstzset.
 func TPoseChainSeqFromBaseTstzset(pc *PoseChain, s *Set) (*Temporal, error) {
 	defer runtime.KeepAlive(pc)

@@ -56,6 +56,14 @@ func TemporalFromPointer(p unsafe.Pointer) *Temporal {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *Temporal) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.handle.Pointer()
+}
+
 // AsHexWKB is MEOS temporal_as_hexwkb.
 func (x *Temporal) AsHexWKB(variant uint8) (string, error) {
 	defer runtime.KeepAlive(x)
@@ -727,11 +735,7 @@ func (x *Temporal) Insert(temp2 *Temporal, connect bool) (*Temporal, error) {
 func (x *Temporal) Merge(temp2 *Temporal) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp2)
-	var _p_temp2 unsafe.Pointer
-	if temp2 != nil {
-		_p_temp2 = temp2.Pointer()
-	}
-	_r0, _err := functions.TemporalMerge(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(_p_temp2))
+	_r0, _err := functions.TemporalMerge(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
 	if _err != nil {
 		return nil, _err
 	}

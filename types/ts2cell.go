@@ -54,6 +54,14 @@ func TS2CellFromPointer(p unsafe.Pointer) *TS2Cell {
 	return v
 }
 
+// Pointer answers the MEOS value x stands for, or nil for a nil x.
+func (x *TS2Cell) Pointer() unsafe.Pointer {
+	if x == nil {
+		return nil
+	}
+	return x.TCellIndex.Pointer()
+}
+
 // TS2CellFromText is the portable fromText of MEOS ts2cell_in.
 func TS2CellFromText(str string) (*TS2Cell, error) {
 	_r0, _err := functions.Ts2cellIn(str)
