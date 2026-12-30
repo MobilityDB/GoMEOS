@@ -648,7 +648,9 @@ func (x *Temporal) AppendTinstant(inst *Temporal, interp string, maxdist float64
 		return nil, _err
 	}
 	_res := TemporalFromPointer(_r0.Pointer())
-	giveUp(x)
+	if expand {
+		giveUp(x)
+	}
 	return _res, nil
 }
 
@@ -661,7 +663,9 @@ func (x *Temporal) AppendTsequence(seq *Temporal, expand bool) (*Temporal, error
 		return nil, _err
 	}
 	_res := TemporalFromPointer(_r0.Pointer())
-	giveUp(x)
+	if expand {
+		giveUp(x)
+	}
 	return _res, nil
 }
 

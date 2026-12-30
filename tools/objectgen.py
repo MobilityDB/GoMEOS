@@ -814,7 +814,7 @@ class Generator:
                 and self.class_of_pointer(t, c_of.get(n)) is None}
         taken = [v for v in map(go_value, self.taken_params(f)) if v not in bare]
         kept = [go_value(n) for n in self.borrowed_params(f)]
-        give_up = f"\tgiveUp({', '.join(taken)})" if taken else None
+        give_up = self.give_up(f, go_value, taken) if taken else None
 
         if rows:
             if taken or kept:
@@ -1474,6 +1474,19 @@ class Generator:
         freed or replaced): their handles give them up after it (#giveUp)."""
         return [p["name"] for p in f.get("params") or []
                 if p.get("ownership") in ("freed", "replaced")]
+
+    def give_up(self, f: dict, go_value, taken: list[str]) -> str:
+        """The lines giving the taken values up after the call. An argument the
+        call takes only where a bool argument is true (`params[].ownershipWhen`
+        names it) is given up where it is: elsewhere the caller still holds it."""
+        when = {go_value(p["name"]): go_value(p["ownershipWhen"])
+                for p in f.get("params") or [] if p.get("ownershipWhen")}
+        always = [v for v in taken if v not in when]
+        lines = [f"\tgiveUp({', '.join(always)})"] if always else []
+        for cond in dict.fromkeys(when[v] for v in taken if v in when):
+            values = ", ".join(v for v in taken if when.get(v) == cond)
+            lines.append(f"\tif {cond} {{\n\t\tgiveUp({values})\n\t}}")
+        return "\n".join(lines)
 
     def borrowed_params(self, f: dict) -> list[str]:
         """The C names of the arguments the answer reads until it is released
