@@ -104,6 +104,16 @@ func (x *Geo) AsHexWKB(variant uint8) (string, error) {
 	return _r0, nil
 }
 
+// AsSvg is MEOS geo_as_svg.
+func (x *Geo) AsSvg(relative bool, maxdd int) (string, error) {
+	defer runtime.KeepAlive(x)
+	_r0, _err := functions.GeoAsSvg(functions.GeomFromPointer(x.Pointer()), relative, maxdd)
+	if _err != nil {
+		return "", _err
+	}
+	return _r0, nil
+}
+
 // AsText is MEOS geo_as_text.
 func (x *Geo) AsText(maxdd int) (string, error) {
 	defer runtime.KeepAlive(x)
@@ -441,9 +451,9 @@ func (x *Geo) TransformPipeline(pipelinestr string, srid int32, is_forward bool)
 // GeoCollectGarray is MEOS geo_collect_garray.
 func GeoCollectGarray(gsarr []*Geo) (*Geo, error) {
 	defer runtime.KeepAlive(gsarr)
-	_ptrs_gsarr := make([]unsafe.Pointer, len(gsarr))
-	for _i, _v := range gsarr {
-		_ptrs_gsarr[_i] = _v.Pointer()
+	_ptrs_gsarr, _err := functions.Pointers(gsarr)
+	if _err != nil {
+		return nil, _err
 	}
 	var _p_gsarr unsafe.Pointer
 	if len(_ptrs_gsarr) > 0 {
@@ -463,9 +473,9 @@ func GeoCollectGarray(gsarr []*Geo) (*Geo, error) {
 // GeoMakelineGarray is MEOS geo_makeline_garray.
 func GeoMakelineGarray(gsarr []*Geo) (*Geo, error) {
 	defer runtime.KeepAlive(gsarr)
-	_ptrs_gsarr := make([]unsafe.Pointer, len(gsarr))
-	for _i, _v := range gsarr {
-		_ptrs_gsarr[_i] = _v.Pointer()
+	_ptrs_gsarr, _err := functions.Pointers(gsarr)
+	if _err != nil {
+		return nil, _err
 	}
 	var _p_gsarr unsafe.Pointer
 	if len(_ptrs_gsarr) > 0 {
@@ -807,9 +817,9 @@ func (x *Geo) ToStbox() (*STBox, error) {
 // GeoClusterKMeans is MEOS geo_cluster_kmeans.
 func GeoClusterKMeans(geoms []*Geo, k uint32) ([]int, error) {
 	defer runtime.KeepAlive(geoms)
-	_ptrs_geoms := make([]unsafe.Pointer, len(geoms))
-	for _i, _v := range geoms {
-		_ptrs_geoms[_i] = _v.Pointer()
+	_ptrs_geoms, _err := functions.Pointers(geoms)
+	if _err != nil {
+		return nil, _err
 	}
 	var _p_geoms unsafe.Pointer
 	if len(_ptrs_geoms) > 0 {
@@ -831,9 +841,9 @@ func GeoClusterKMeans(geoms []*Geo, k uint32) ([]int, error) {
 // GeoClusterDBSCAN is MEOS geo_cluster_dbscan.
 func GeoClusterDBSCAN(geoms []*Geo, tolerance float64, minpoints int) ([]uint32, error) {
 	defer runtime.KeepAlive(geoms)
-	_ptrs_geoms := make([]unsafe.Pointer, len(geoms))
-	for _i, _v := range geoms {
-		_ptrs_geoms[_i] = _v.Pointer()
+	_ptrs_geoms, _err := functions.Pointers(geoms)
+	if _err != nil {
+		return nil, _err
 	}
 	var _p_geoms unsafe.Pointer
 	if len(_ptrs_geoms) > 0 {
@@ -855,9 +865,9 @@ func GeoClusterDBSCAN(geoms []*Geo, tolerance float64, minpoints int) ([]uint32,
 // GeoClusterIntersecting is MEOS geo_cluster_intersecting.
 func GeoClusterIntersecting(geoms []*Geo) ([]*Geo, error) {
 	defer runtime.KeepAlive(geoms)
-	_ptrs_geoms := make([]unsafe.Pointer, len(geoms))
-	for _i, _v := range geoms {
-		_ptrs_geoms[_i] = _v.Pointer()
+	_ptrs_geoms, _err := functions.Pointers(geoms)
+	if _err != nil {
+		return nil, _err
 	}
 	var _p_geoms unsafe.Pointer
 	if len(_ptrs_geoms) > 0 {
@@ -883,9 +893,9 @@ func GeoClusterIntersecting(geoms []*Geo) ([]*Geo, error) {
 // GeoClusterWithin is MEOS geo_cluster_within.
 func GeoClusterWithin(geoms []*Geo, tolerance float64) ([]*Geo, error) {
 	defer runtime.KeepAlive(geoms)
-	_ptrs_geoms := make([]unsafe.Pointer, len(geoms))
-	for _i, _v := range geoms {
-		_ptrs_geoms[_i] = _v.Pointer()
+	_ptrs_geoms, _err := functions.Pointers(geoms)
+	if _err != nil {
+		return nil, _err
 	}
 	var _p_geoms unsafe.Pointer
 	if len(_ptrs_geoms) > 0 {
@@ -1601,6 +1611,9 @@ func GeoSetUnionAgg(values []*Geo) (*Set, error) {
 	defer runtime.KeepAlive(values)
 	_state := &functions.Set{}
 	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
 		_s, _err := functions.GeoUnionTransfn(_state, functions.GeomFromPointer(_v.Pointer()))
 		if _err != nil {
 			return nil, _err

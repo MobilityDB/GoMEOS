@@ -737,9 +737,9 @@ func (x *Temporal) Merge(temp2 *Temporal) (*Temporal, error) {
 // TemporalMergeArray is MEOS temporal_merge_array.
 func TemporalMergeArray(temparr []*Temporal) (*Temporal, error) {
 	defer runtime.KeepAlive(temparr)
-	_ptrs_temparr := make([]unsafe.Pointer, len(temparr))
-	for _i, _v := range temparr {
-		_ptrs_temparr[_i] = _v.Pointer()
+	_ptrs_temparr, _err := functions.Pointers(temparr)
+	if _err != nil {
+		return nil, _err
 	}
 	var _p_temparr unsafe.Pointer
 	if len(_ptrs_temparr) > 0 {

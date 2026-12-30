@@ -709,6 +709,9 @@ func SpanSpanUnionAgg(values []*Span) (*SpanSet, error) {
 	defer runtime.KeepAlive(values)
 	_state := &functions.SpanSet{}
 	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
 		_s, _err := functions.SpanUnionTransfn(_state, functions.SpanFromPointer(_v.Pointer()))
 		if _err != nil {
 			return nil, _err
@@ -727,6 +730,9 @@ func SpanTCount(values []*Span) (*Temporal, error) {
 	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
 		_s, _err := functions.TstzspanTcountTransfn(_state, functions.SpanFromPointer(_v.Pointer()))
 		if _err != nil {
 			return nil, _err

@@ -65,9 +65,9 @@ func TQuadbinSeqSetFromBaseTstzspanset(value Quadbin, ss *SpanSet) (*Temporal, e
 // TQuadbinSeqSetMake is MEOS tquadbinseqset_make.
 func TQuadbinSeqSetMake(sequences []*Temporal) (*Temporal, error) {
 	defer runtime.KeepAlive(sequences)
-	_ptrs_sequences := make([]unsafe.Pointer, len(sequences))
-	for _i, _v := range sequences {
-		_ptrs_sequences[_i] = _v.Pointer()
+	_ptrs_sequences, _err := functions.Pointers(sequences)
+	if _err != nil {
+		return nil, _err
 	}
 	var _p_sequences unsafe.Pointer
 	if len(_ptrs_sequences) > 0 {

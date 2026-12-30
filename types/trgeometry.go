@@ -1862,6 +1862,9 @@ func TRGeometryTCount(values []*TRGeometry) (*Temporal, error) {
 	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
 		_s, _err := functions.TemporalTcountTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
 		if _err != nil {
 			return nil, _err
@@ -1881,6 +1884,9 @@ func TRGeometryWCount(values []*TRGeometry, interv *functions.Interval) (*Tempor
 	defer runtime.KeepAlive(interv)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
 		_s, _err := functions.TemporalWcountTransfn(_state, functions.TemporalFromPointer(_v.Pointer()), interv)
 		if _err != nil {
 			return nil, _err
@@ -1899,6 +1905,9 @@ func TRGeometryMergeAgg(values []*TRGeometry) (*Temporal, error) {
 	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
 		_s, _err := functions.TemporalMergeTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
 		if _err != nil {
 			return nil, _err
@@ -1922,6 +1931,9 @@ func TRGeometryAppendInstantAgg(values []*TRGeometry, interp string, maxdist flo
 		return nil, _err
 	}
 	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
 		_s, _err := functions.TemporalAppTinstTransfn(_state, functions.TInstantFromPointer(_v.Pointer()), _e_interp, maxdist, maxt)
 		if _err != nil {
 			return nil, _err
@@ -1940,6 +1952,9 @@ func TRGeometryAppendSequenceAgg(values []*TRGeometry) (*Temporal, error) {
 	defer runtime.KeepAlive(values)
 	_state := &functions.Temporal{}
 	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
 		_s, _err := functions.TemporalAppTseqTransfn(_state, functions.TSequenceFromPointer(_v.Pointer()))
 		if _err != nil {
 			return nil, _err

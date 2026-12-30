@@ -99,9 +99,9 @@ func (x *Geometry) Azimuth(gs2 *Geo) (float64, bool, error) {
 // GeometryArrayUnion is MEOS geom_array_union.
 func GeometryArrayUnion(gsarr []*Geo) (*Geo, error) {
 	defer runtime.KeepAlive(gsarr)
-	_ptrs_gsarr := make([]unsafe.Pointer, len(gsarr))
-	for _i, _v := range gsarr {
-		_ptrs_gsarr[_i] = _v.Pointer()
+	_ptrs_gsarr, _err := functions.Pointers(gsarr)
+	if _err != nil {
+		return nil, _err
 	}
 	var _p_gsarr unsafe.Pointer
 	if len(_ptrs_gsarr) > 0 {
@@ -266,9 +266,9 @@ func (x *Geometry) ToNsegment() (*NSegment, error) {
 // GeometryFromCbufferarr is MEOS cbufferarr_to_geom.
 func GeometryFromCbufferarr(cbarr []*CBuffer) (*Geo, error) {
 	defer runtime.KeepAlive(cbarr)
-	_ptrs_cbarr := make([]unsafe.Pointer, len(cbarr))
-	for _i, _v := range cbarr {
-		_ptrs_cbarr[_i] = _v.Pointer()
+	_ptrs_cbarr, _err := functions.Pointers(cbarr)
+	if _err != nil {
+		return nil, _err
 	}
 	var _p_cbarr unsafe.Pointer
 	if len(_ptrs_cbarr) > 0 {

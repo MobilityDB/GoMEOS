@@ -866,9 +866,9 @@ func RasterTileValue(traj *Temporal, rq *RaQuet) (*Temporal, error) {
 func RasterTileValueArray(traj *Temporal, rqarr []*RaQuet) (*Temporal, error) {
 	defer runtime.KeepAlive(traj)
 	defer runtime.KeepAlive(rqarr)
-	_ptrs_rqarr := make([]unsafe.Pointer, len(rqarr))
-	for _i, _v := range rqarr {
-		_ptrs_rqarr[_i] = _v.Pointer()
+	_ptrs_rqarr, _err := functions.Pointers(rqarr)
+	if _err != nil {
+		return nil, _err
 	}
 	var _p_rqarr unsafe.Pointer
 	if len(_ptrs_rqarr) > 0 {
@@ -944,9 +944,9 @@ func RasterTileAtValueArray(traj *Temporal, rqarr []*RaQuet, vspan *Span) (*Temp
 	defer runtime.KeepAlive(traj)
 	defer runtime.KeepAlive(rqarr)
 	defer runtime.KeepAlive(vspan)
-	_ptrs_rqarr := make([]unsafe.Pointer, len(rqarr))
-	for _i, _v := range rqarr {
-		_ptrs_rqarr[_i] = _v.Pointer()
+	_ptrs_rqarr, _err := functions.Pointers(rqarr)
+	if _err != nil {
+		return nil, _err
 	}
 	var _p_rqarr unsafe.Pointer
 	if len(_ptrs_rqarr) > 0 {
@@ -968,9 +968,9 @@ func RasterTileMinusValueArray(traj *Temporal, rqarr []*RaQuet, vspan *Span) (*T
 	defer runtime.KeepAlive(traj)
 	defer runtime.KeepAlive(rqarr)
 	defer runtime.KeepAlive(vspan)
-	_ptrs_rqarr := make([]unsafe.Pointer, len(rqarr))
-	for _i, _v := range rqarr {
-		_ptrs_rqarr[_i] = _v.Pointer()
+	_ptrs_rqarr, _err := functions.Pointers(rqarr)
+	if _err != nil {
+		return nil, _err
 	}
 	var _p_rqarr unsafe.Pointer
 	if len(_ptrs_rqarr) > 0 {
@@ -992,9 +992,9 @@ func RasterETileValueArray(traj *Temporal, rqarr []*RaQuet, vspan *Span) (int, b
 	defer runtime.KeepAlive(traj)
 	defer runtime.KeepAlive(rqarr)
 	defer runtime.KeepAlive(vspan)
-	_ptrs_rqarr := make([]unsafe.Pointer, len(rqarr))
-	for _i, _v := range rqarr {
-		_ptrs_rqarr[_i] = _v.Pointer()
+	_ptrs_rqarr, _err := functions.Pointers(rqarr)
+	if _err != nil {
+		return 0, false, _err
 	}
 	var _p_rqarr unsafe.Pointer
 	if len(_ptrs_rqarr) > 0 {
@@ -1019,9 +1019,9 @@ func RasterATileValueArray(traj *Temporal, rqarr []*RaQuet, vspan *Span) (int, b
 	defer runtime.KeepAlive(traj)
 	defer runtime.KeepAlive(rqarr)
 	defer runtime.KeepAlive(vspan)
-	_ptrs_rqarr := make([]unsafe.Pointer, len(rqarr))
-	for _i, _v := range rqarr {
-		_ptrs_rqarr[_i] = _v.Pointer()
+	_ptrs_rqarr, _err := functions.Pointers(rqarr)
+	if _err != nil {
+		return 0, false, _err
 	}
 	var _p_rqarr unsafe.Pointer
 	if len(_ptrs_rqarr) > 0 {
@@ -1049,17 +1049,17 @@ func RasterValueSeries(traj *Temporal, rasts []*Raster, spans []*Span, band int)
 	if _err := functions.InStep("rasts", len(rasts), "spans", len(spans)); _err != nil {
 		return nil, _err
 	}
-	_ptrs_rasts := make([]unsafe.Pointer, len(rasts))
-	for _i, _v := range rasts {
-		_ptrs_rasts[_i] = _v.Pointer()
+	_ptrs_rasts, _err := functions.Pointers(rasts)
+	if _err != nil {
+		return nil, _err
 	}
 	var _p_rasts unsafe.Pointer
 	if len(_ptrs_rasts) > 0 {
 		_p_rasts = unsafe.Pointer(&_ptrs_rasts[0])
 	}
-	_ptrs_spans := make([]unsafe.Pointer, len(spans))
-	for _i, _v := range spans {
-		_ptrs_spans[_i] = _v.Pointer()
+	_ptrs_spans, _err := functions.Pointers(spans)
+	if _err != nil {
+		return nil, _err
 	}
 	_p_spans, _free_spans := functions.MakeSpanArray(_ptrs_spans)
 	defer _free_spans()
@@ -1083,17 +1083,17 @@ func RasterAtValueSeries(traj *Temporal, rasts []*Raster, spans []*Span, band in
 	if _err := functions.InStep("rasts", len(rasts), "spans", len(spans)); _err != nil {
 		return nil, _err
 	}
-	_ptrs_rasts := make([]unsafe.Pointer, len(rasts))
-	for _i, _v := range rasts {
-		_ptrs_rasts[_i] = _v.Pointer()
+	_ptrs_rasts, _err := functions.Pointers(rasts)
+	if _err != nil {
+		return nil, _err
 	}
 	var _p_rasts unsafe.Pointer
 	if len(_ptrs_rasts) > 0 {
 		_p_rasts = unsafe.Pointer(&_ptrs_rasts[0])
 	}
-	_ptrs_spans := make([]unsafe.Pointer, len(spans))
-	for _i, _v := range spans {
-		_ptrs_spans[_i] = _v.Pointer()
+	_ptrs_spans, _err := functions.Pointers(spans)
+	if _err != nil {
+		return nil, _err
 	}
 	_p_spans, _free_spans := functions.MakeSpanArray(_ptrs_spans)
 	defer _free_spans()
@@ -1117,17 +1117,17 @@ func RasterMinusValueSeries(traj *Temporal, rasts []*Raster, spans []*Span, band
 	if _err := functions.InStep("rasts", len(rasts), "spans", len(spans)); _err != nil {
 		return nil, _err
 	}
-	_ptrs_rasts := make([]unsafe.Pointer, len(rasts))
-	for _i, _v := range rasts {
-		_ptrs_rasts[_i] = _v.Pointer()
+	_ptrs_rasts, _err := functions.Pointers(rasts)
+	if _err != nil {
+		return nil, _err
 	}
 	var _p_rasts unsafe.Pointer
 	if len(_ptrs_rasts) > 0 {
 		_p_rasts = unsafe.Pointer(&_ptrs_rasts[0])
 	}
-	_ptrs_spans := make([]unsafe.Pointer, len(spans))
-	for _i, _v := range spans {
-		_ptrs_spans[_i] = _v.Pointer()
+	_ptrs_spans, _err := functions.Pointers(spans)
+	if _err != nil {
+		return nil, _err
 	}
 	_p_spans, _free_spans := functions.MakeSpanArray(_ptrs_spans)
 	defer _free_spans()
@@ -1151,17 +1151,17 @@ func RasterEValueSeries(traj *Temporal, rasts []*Raster, spans []*Span, band int
 	if _err := functions.InStep("rasts", len(rasts), "spans", len(spans)); _err != nil {
 		return 0, false, _err
 	}
-	_ptrs_rasts := make([]unsafe.Pointer, len(rasts))
-	for _i, _v := range rasts {
-		_ptrs_rasts[_i] = _v.Pointer()
+	_ptrs_rasts, _err := functions.Pointers(rasts)
+	if _err != nil {
+		return 0, false, _err
 	}
 	var _p_rasts unsafe.Pointer
 	if len(_ptrs_rasts) > 0 {
 		_p_rasts = unsafe.Pointer(&_ptrs_rasts[0])
 	}
-	_ptrs_spans := make([]unsafe.Pointer, len(spans))
-	for _i, _v := range spans {
-		_ptrs_spans[_i] = _v.Pointer()
+	_ptrs_spans, _err := functions.Pointers(spans)
+	if _err != nil {
+		return 0, false, _err
 	}
 	_p_spans, _free_spans := functions.MakeSpanArray(_ptrs_spans)
 	defer _free_spans()
@@ -1188,17 +1188,17 @@ func RasterAValueSeries(traj *Temporal, rasts []*Raster, spans []*Span, band int
 	if _err := functions.InStep("rasts", len(rasts), "spans", len(spans)); _err != nil {
 		return 0, false, _err
 	}
-	_ptrs_rasts := make([]unsafe.Pointer, len(rasts))
-	for _i, _v := range rasts {
-		_ptrs_rasts[_i] = _v.Pointer()
+	_ptrs_rasts, _err := functions.Pointers(rasts)
+	if _err != nil {
+		return 0, false, _err
 	}
 	var _p_rasts unsafe.Pointer
 	if len(_ptrs_rasts) > 0 {
 		_p_rasts = unsafe.Pointer(&_ptrs_rasts[0])
 	}
-	_ptrs_spans := make([]unsafe.Pointer, len(spans))
-	for _i, _v := range spans {
-		_ptrs_spans[_i] = _v.Pointer()
+	_ptrs_spans, _err := functions.Pointers(spans)
+	if _err != nil {
+		return 0, false, _err
 	}
 	_p_spans, _free_spans := functions.MakeSpanArray(_ptrs_spans)
 	defer _free_spans()
@@ -1224,17 +1224,17 @@ func RasterTileValueSeries(traj *Temporal, rqarr []*RaQuet, spans []*Span) (*Tem
 	if _err := functions.InStep("rqarr", len(rqarr), "spans", len(spans)); _err != nil {
 		return nil, _err
 	}
-	_ptrs_rqarr := make([]unsafe.Pointer, len(rqarr))
-	for _i, _v := range rqarr {
-		_ptrs_rqarr[_i] = _v.Pointer()
+	_ptrs_rqarr, _err := functions.Pointers(rqarr)
+	if _err != nil {
+		return nil, _err
 	}
 	var _p_rqarr unsafe.Pointer
 	if len(_ptrs_rqarr) > 0 {
 		_p_rqarr = unsafe.Pointer(&_ptrs_rqarr[0])
 	}
-	_ptrs_spans := make([]unsafe.Pointer, len(spans))
-	for _i, _v := range spans {
-		_ptrs_spans[_i] = _v.Pointer()
+	_ptrs_spans, _err := functions.Pointers(spans)
+	if _err != nil {
+		return nil, _err
 	}
 	_p_spans, _free_spans := functions.MakeSpanArray(_ptrs_spans)
 	defer _free_spans()
@@ -1258,17 +1258,17 @@ func RasterTileAtValueSeries(traj *Temporal, rqarr []*RaQuet, spans []*Span, vsp
 	if _err := functions.InStep("rqarr", len(rqarr), "spans", len(spans)); _err != nil {
 		return nil, _err
 	}
-	_ptrs_rqarr := make([]unsafe.Pointer, len(rqarr))
-	for _i, _v := range rqarr {
-		_ptrs_rqarr[_i] = _v.Pointer()
+	_ptrs_rqarr, _err := functions.Pointers(rqarr)
+	if _err != nil {
+		return nil, _err
 	}
 	var _p_rqarr unsafe.Pointer
 	if len(_ptrs_rqarr) > 0 {
 		_p_rqarr = unsafe.Pointer(&_ptrs_rqarr[0])
 	}
-	_ptrs_spans := make([]unsafe.Pointer, len(spans))
-	for _i, _v := range spans {
-		_ptrs_spans[_i] = _v.Pointer()
+	_ptrs_spans, _err := functions.Pointers(spans)
+	if _err != nil {
+		return nil, _err
 	}
 	_p_spans, _free_spans := functions.MakeSpanArray(_ptrs_spans)
 	defer _free_spans()
@@ -1292,17 +1292,17 @@ func RasterTileMinusValueSeries(traj *Temporal, rqarr []*RaQuet, spans []*Span, 
 	if _err := functions.InStep("rqarr", len(rqarr), "spans", len(spans)); _err != nil {
 		return nil, _err
 	}
-	_ptrs_rqarr := make([]unsafe.Pointer, len(rqarr))
-	for _i, _v := range rqarr {
-		_ptrs_rqarr[_i] = _v.Pointer()
+	_ptrs_rqarr, _err := functions.Pointers(rqarr)
+	if _err != nil {
+		return nil, _err
 	}
 	var _p_rqarr unsafe.Pointer
 	if len(_ptrs_rqarr) > 0 {
 		_p_rqarr = unsafe.Pointer(&_ptrs_rqarr[0])
 	}
-	_ptrs_spans := make([]unsafe.Pointer, len(spans))
-	for _i, _v := range spans {
-		_ptrs_spans[_i] = _v.Pointer()
+	_ptrs_spans, _err := functions.Pointers(spans)
+	if _err != nil {
+		return nil, _err
 	}
 	_p_spans, _free_spans := functions.MakeSpanArray(_ptrs_spans)
 	defer _free_spans()
@@ -1326,17 +1326,17 @@ func RasterETileValueSeries(traj *Temporal, rqarr []*RaQuet, spans []*Span, vspa
 	if _err := functions.InStep("rqarr", len(rqarr), "spans", len(spans)); _err != nil {
 		return 0, false, _err
 	}
-	_ptrs_rqarr := make([]unsafe.Pointer, len(rqarr))
-	for _i, _v := range rqarr {
-		_ptrs_rqarr[_i] = _v.Pointer()
+	_ptrs_rqarr, _err := functions.Pointers(rqarr)
+	if _err != nil {
+		return 0, false, _err
 	}
 	var _p_rqarr unsafe.Pointer
 	if len(_ptrs_rqarr) > 0 {
 		_p_rqarr = unsafe.Pointer(&_ptrs_rqarr[0])
 	}
-	_ptrs_spans := make([]unsafe.Pointer, len(spans))
-	for _i, _v := range spans {
-		_ptrs_spans[_i] = _v.Pointer()
+	_ptrs_spans, _err := functions.Pointers(spans)
+	if _err != nil {
+		return 0, false, _err
 	}
 	_p_spans, _free_spans := functions.MakeSpanArray(_ptrs_spans)
 	defer _free_spans()
@@ -1363,17 +1363,17 @@ func RasterATileValueSeries(traj *Temporal, rqarr []*RaQuet, spans []*Span, vspa
 	if _err := functions.InStep("rqarr", len(rqarr), "spans", len(spans)); _err != nil {
 		return 0, false, _err
 	}
-	_ptrs_rqarr := make([]unsafe.Pointer, len(rqarr))
-	for _i, _v := range rqarr {
-		_ptrs_rqarr[_i] = _v.Pointer()
+	_ptrs_rqarr, _err := functions.Pointers(rqarr)
+	if _err != nil {
+		return 0, false, _err
 	}
 	var _p_rqarr unsafe.Pointer
 	if len(_ptrs_rqarr) > 0 {
 		_p_rqarr = unsafe.Pointer(&_ptrs_rqarr[0])
 	}
-	_ptrs_spans := make([]unsafe.Pointer, len(spans))
-	for _i, _v := range spans {
-		_ptrs_spans[_i] = _v.Pointer()
+	_ptrs_spans, _err := functions.Pointers(spans)
+	if _err != nil {
+		return 0, false, _err
 	}
 	_p_spans, _free_spans := functions.MakeSpanArray(_ptrs_spans)
 	defer _free_spans()
@@ -1484,9 +1484,9 @@ func RasterEverTileValueArray(traj *Temporal, rqarr []*RaQuet, vspan *Span) (int
 	defer runtime.KeepAlive(traj)
 	defer runtime.KeepAlive(rqarr)
 	defer runtime.KeepAlive(vspan)
-	_ptrs_rqarr := make([]unsafe.Pointer, len(rqarr))
-	for _i, _v := range rqarr {
-		_ptrs_rqarr[_i] = _v.Pointer()
+	_ptrs_rqarr, _err := functions.Pointers(rqarr)
+	if _err != nil {
+		return 0, false, _err
 	}
 	var _p_rqarr unsafe.Pointer
 	if len(_ptrs_rqarr) > 0 {
@@ -1511,9 +1511,9 @@ func RasterAlwaysTileValueArray(traj *Temporal, rqarr []*RaQuet, vspan *Span) (i
 	defer runtime.KeepAlive(traj)
 	defer runtime.KeepAlive(rqarr)
 	defer runtime.KeepAlive(vspan)
-	_ptrs_rqarr := make([]unsafe.Pointer, len(rqarr))
-	for _i, _v := range rqarr {
-		_ptrs_rqarr[_i] = _v.Pointer()
+	_ptrs_rqarr, _err := functions.Pointers(rqarr)
+	if _err != nil {
+		return 0, false, _err
 	}
 	var _p_rqarr unsafe.Pointer
 	if len(_ptrs_rqarr) > 0 {
@@ -1542,17 +1542,17 @@ func RasterEverValueSeries(traj *Temporal, rasts []*Raster, spans []*Span, band 
 	if _err := functions.InStep("rasts", len(rasts), "spans", len(spans)); _err != nil {
 		return 0, false, _err
 	}
-	_ptrs_rasts := make([]unsafe.Pointer, len(rasts))
-	for _i, _v := range rasts {
-		_ptrs_rasts[_i] = _v.Pointer()
+	_ptrs_rasts, _err := functions.Pointers(rasts)
+	if _err != nil {
+		return 0, false, _err
 	}
 	var _p_rasts unsafe.Pointer
 	if len(_ptrs_rasts) > 0 {
 		_p_rasts = unsafe.Pointer(&_ptrs_rasts[0])
 	}
-	_ptrs_spans := make([]unsafe.Pointer, len(spans))
-	for _i, _v := range spans {
-		_ptrs_spans[_i] = _v.Pointer()
+	_ptrs_spans, _err := functions.Pointers(spans)
+	if _err != nil {
+		return 0, false, _err
 	}
 	_p_spans, _free_spans := functions.MakeSpanArray(_ptrs_spans)
 	defer _free_spans()
@@ -1579,17 +1579,17 @@ func RasterAlwaysValueSeries(traj *Temporal, rasts []*Raster, spans []*Span, ban
 	if _err := functions.InStep("rasts", len(rasts), "spans", len(spans)); _err != nil {
 		return 0, false, _err
 	}
-	_ptrs_rasts := make([]unsafe.Pointer, len(rasts))
-	for _i, _v := range rasts {
-		_ptrs_rasts[_i] = _v.Pointer()
+	_ptrs_rasts, _err := functions.Pointers(rasts)
+	if _err != nil {
+		return 0, false, _err
 	}
 	var _p_rasts unsafe.Pointer
 	if len(_ptrs_rasts) > 0 {
 		_p_rasts = unsafe.Pointer(&_ptrs_rasts[0])
 	}
-	_ptrs_spans := make([]unsafe.Pointer, len(spans))
-	for _i, _v := range spans {
-		_ptrs_spans[_i] = _v.Pointer()
+	_ptrs_spans, _err := functions.Pointers(spans)
+	if _err != nil {
+		return 0, false, _err
 	}
 	_p_spans, _free_spans := functions.MakeSpanArray(_ptrs_spans)
 	defer _free_spans()
@@ -1616,17 +1616,17 @@ func RasterEverTileValueSeries(traj *Temporal, rqarr []*RaQuet, spans []*Span, v
 	if _err := functions.InStep("rqarr", len(rqarr), "spans", len(spans)); _err != nil {
 		return 0, false, _err
 	}
-	_ptrs_rqarr := make([]unsafe.Pointer, len(rqarr))
-	for _i, _v := range rqarr {
-		_ptrs_rqarr[_i] = _v.Pointer()
+	_ptrs_rqarr, _err := functions.Pointers(rqarr)
+	if _err != nil {
+		return 0, false, _err
 	}
 	var _p_rqarr unsafe.Pointer
 	if len(_ptrs_rqarr) > 0 {
 		_p_rqarr = unsafe.Pointer(&_ptrs_rqarr[0])
 	}
-	_ptrs_spans := make([]unsafe.Pointer, len(spans))
-	for _i, _v := range spans {
-		_ptrs_spans[_i] = _v.Pointer()
+	_ptrs_spans, _err := functions.Pointers(spans)
+	if _err != nil {
+		return 0, false, _err
 	}
 	_p_spans, _free_spans := functions.MakeSpanArray(_ptrs_spans)
 	defer _free_spans()
@@ -1653,17 +1653,17 @@ func RasterAlwaysTileValueSeries(traj *Temporal, rqarr []*RaQuet, spans []*Span,
 	if _err := functions.InStep("rqarr", len(rqarr), "spans", len(spans)); _err != nil {
 		return 0, false, _err
 	}
-	_ptrs_rqarr := make([]unsafe.Pointer, len(rqarr))
-	for _i, _v := range rqarr {
-		_ptrs_rqarr[_i] = _v.Pointer()
+	_ptrs_rqarr, _err := functions.Pointers(rqarr)
+	if _err != nil {
+		return 0, false, _err
 	}
 	var _p_rqarr unsafe.Pointer
 	if len(_ptrs_rqarr) > 0 {
 		_p_rqarr = unsafe.Pointer(&_ptrs_rqarr[0])
 	}
-	_ptrs_spans := make([]unsafe.Pointer, len(spans))
-	for _i, _v := range spans {
-		_ptrs_spans[_i] = _v.Pointer()
+	_ptrs_spans, _err := functions.Pointers(spans)
+	if _err != nil {
+		return 0, false, _err
 	}
 	_p_spans, _free_spans := functions.MakeSpanArray(_ptrs_spans)
 	defer _free_spans()
@@ -1834,6 +1834,9 @@ func RasterSameAlignmentAgg(values []*Raster) (bool, error) {
 	defer runtime.KeepAlive(values)
 	var _state unsafe.Pointer
 	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
 		_s, _err := functions.RasterSameAlignmentTransfn(_state, _v.Pointer())
 		if _err != nil {
 			return false, _err
@@ -1853,6 +1856,9 @@ func RasterRasterUnion(values []*Raster, band int, uniontype *string) (*Raster, 
 	defer runtime.KeepAlive(uniontype)
 	var _state unsafe.Pointer
 	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
 		_s, _err := functions.RasterUnionTransfn(_state, _v.Pointer(), band, uniontype)
 		if _err != nil {
 			return nil, _err
@@ -1871,6 +1877,9 @@ func RasterSummaryStatsAgg(values []*Raster, band int, exclude_nodata bool) (*Ba
 	defer runtime.KeepAlive(values)
 	var _state unsafe.Pointer
 	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
 		_s, _err := functions.RasterSummaryStatsTransfn(_state, _v.Pointer(), band, exclude_nodata)
 		if _err != nil {
 			return nil, _err

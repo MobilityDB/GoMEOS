@@ -66,9 +66,9 @@ func PCPointSetFromText(str string) (*PCPointSet, error) {
 // PCPointSetMake is MEOS pcpointset_make.
 func PCPointSetMake(values []*PCPoint) (*Set, error) {
 	defer runtime.KeepAlive(values)
-	_ptrs_values := make([]unsafe.Pointer, len(values))
-	for _i, _v := range values {
-		_ptrs_values[_i] = _v.Pointer()
+	_ptrs_values, _err := functions.Pointers(values)
+	if _err != nil {
+		return nil, _err
 	}
 	var _p_values unsafe.Pointer
 	if len(_ptrs_values) > 0 {

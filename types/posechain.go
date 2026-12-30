@@ -150,9 +150,9 @@ func PoseChainFromHexWKB(hexwkb string) (*PoseChain, error) {
 // PoseChainMake is MEOS posechain_make.
 func PoseChainMake(poses []*Pose) (*PoseChain, error) {
 	defer runtime.KeepAlive(poses)
-	_ptrs_poses := make([]unsafe.Pointer, len(poses))
-	for _i, _v := range poses {
-		_ptrs_poses[_i] = _v.Pointer()
+	_ptrs_poses, _err := functions.Pointers(poses)
+	if _err != nil {
+		return nil, _err
 	}
 	var _p_poses unsafe.Pointer
 	if len(_ptrs_poses) > 0 {
@@ -749,6 +749,9 @@ func PoseChainSetUnionAgg(values []*PoseChain) (*Set, error) {
 	defer runtime.KeepAlive(values)
 	_state := &functions.Set{}
 	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
 		_s, _err := functions.PosechainUnionTransfn(_state, _v.Pointer())
 		if _err != nil {
 			return nil, _err

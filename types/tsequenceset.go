@@ -55,9 +55,9 @@ func TSequenceSetFromPointer(p unsafe.Pointer) *TSequenceSet {
 // TSequenceSetMake is MEOS tsequenceset_make.
 func TSequenceSetMake(sequences []*Temporal, normalize bool) (*Temporal, error) {
 	defer runtime.KeepAlive(sequences)
-	_ptrs_sequences := make([]unsafe.Pointer, len(sequences))
-	for _i, _v := range sequences {
-		_ptrs_sequences[_i] = _v.Pointer()
+	_ptrs_sequences, _err := functions.Pointers(sequences)
+	if _err != nil {
+		return nil, _err
 	}
 	var _p_sequences unsafe.Pointer
 	if len(_ptrs_sequences) > 0 {
@@ -78,9 +78,9 @@ func TSequenceSetMake(sequences []*Temporal, normalize bool) (*Temporal, error) 
 func TSequenceSetMakeGaps(instants []*Temporal, interp string, maxt *functions.Interval, maxdist float64) (*Temporal, error) {
 	defer runtime.KeepAlive(instants)
 	defer runtime.KeepAlive(maxt)
-	_ptrs_instants := make([]unsafe.Pointer, len(instants))
-	for _i, _v := range instants {
-		_ptrs_instants[_i] = _v.Pointer()
+	_ptrs_instants, _err := functions.Pointers(instants)
+	if _err != nil {
+		return nil, _err
 	}
 	var _p_instants unsafe.Pointer
 	if len(_ptrs_instants) > 0 {

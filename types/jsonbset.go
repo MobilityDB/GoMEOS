@@ -66,9 +66,9 @@ func JsonbSetFromText(str string) (*JsonbSet, error) {
 // JsonbSetMake is MEOS jsonbset_make.
 func JsonbSetMake(values []*Jsonb) (*Set, error) {
 	defer runtime.KeepAlive(values)
-	_ptrs_values := make([]unsafe.Pointer, len(values))
-	for _i, _v := range values {
-		_ptrs_values[_i] = _v.Pointer()
+	_ptrs_values, _err := functions.Pointers(values)
+	if _err != nil {
+		return nil, _err
 	}
 	var _p_values unsafe.Pointer
 	if len(_ptrs_values) > 0 {

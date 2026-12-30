@@ -120,9 +120,9 @@ func (x *SpanSet) Copy() (*SpanSet, error) {
 // SpanSetMake is MEOS spanset_make.
 func SpanSetMake(spans []*Span) (*SpanSet, error) {
 	defer runtime.KeepAlive(spans)
-	_ptrs_spans := make([]unsafe.Pointer, len(spans))
-	for _i, _v := range spans {
-		_ptrs_spans[_i] = _v.Pointer()
+	_ptrs_spans, _err := functions.Pointers(spans)
+	if _err != nil {
+		return nil, _err
 	}
 	_p_spans, _free_spans := functions.MakeSpanArray(_ptrs_spans)
 	defer _free_spans()
@@ -864,6 +864,9 @@ func SpanSetSpansetUnionAgg(values []*SpanSet) (*SpanSet, error) {
 	defer runtime.KeepAlive(values)
 	_state := &functions.SpanSet{}
 	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
 		_s, _err := functions.SpansetUnionTransfn(_state, functions.SpanSetFromPointer(_v.Pointer()))
 		if _err != nil {
 			return nil, _err
@@ -882,6 +885,9 @@ func SpanSetTCount(values []*SpanSet) (*Temporal, error) {
 	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
 		_s, _err := functions.TstzspansetTcountTransfn(_state, functions.SpanSetFromPointer(_v.Pointer()))
 		if _err != nil {
 			return nil, _err

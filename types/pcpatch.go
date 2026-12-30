@@ -117,9 +117,9 @@ func PCPatchFromBinary(wkb []byte) (*PCPatch, error) {
 // PCPatchMake is MEOS pcpatch_make.
 func PCPatchMake(points []*PCPoint) (*PCPatch, error) {
 	defer runtime.KeepAlive(points)
-	_ptrs_points := make([]unsafe.Pointer, len(points))
-	for _i, _v := range points {
-		_ptrs_points[_i] = _v.Pointer()
+	_ptrs_points, _err := functions.Pointers(points)
+	if _err != nil {
+		return nil, _err
 	}
 	var _p_points unsafe.Pointer
 	if len(_ptrs_points) > 0 {
@@ -580,6 +580,9 @@ func PCPatchSetUnionAgg(values []*PCPatch) (*Set, error) {
 	defer runtime.KeepAlive(values)
 	_state := &functions.Set{}
 	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
 		_s, _err := functions.PcpatchUnionTransfn(_state, functions.PcpatchFromPointer(_v.Pointer()))
 		if _err != nil {
 			return nil, _err

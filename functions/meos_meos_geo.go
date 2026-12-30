@@ -337,6 +337,23 @@ func GeoAsHexwkb(gs *Geom, variant uint8) (_r0 string, _err error) {
 	return takeString(_cret, _size), nil
 }
 
+// GeoAsSvg wraps MEOS C function geo_as_svg.
+func GeoAsSvg(gs *Geom, relative bool, maxdd int) (_r0 string, _err error) {
+	var _n_maxdd int32
+	if _n_maxdd, _err = Int32Of(maxdd, "GeoAsSvg(maxdd)"); _err != nil {
+		return
+	}
+	var _size C.size_t
+	beginCall()
+	defer endCall()
+	_cret := C.geo_as_svg(gs._inner, C.bool(relative), C.int(_n_maxdd), &_size)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	defer C.meos_free(unsafe.Pointer(_cret))
+	return takeString(_cret, _size), nil
+}
+
 // GeoAsText wraps MEOS C function geo_as_text.
 func GeoAsText(gs *Geom, maxdd int) (_r0 string, _err error) {
 	var _n_maxdd int32

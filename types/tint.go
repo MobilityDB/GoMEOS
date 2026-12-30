@@ -1480,6 +1480,9 @@ func TIntTCount(values []*TInt) (*Temporal, error) {
 	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
 		_s, _err := functions.TemporalTcountTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
 		if _err != nil {
 			return nil, _err
@@ -1498,6 +1501,9 @@ func TIntTMinAgg(values []*TInt) (*Temporal, error) {
 	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
 		_s, _err := functions.TintTminTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
 		if _err != nil {
 			return nil, _err
@@ -1516,6 +1522,9 @@ func TIntTMaxAgg(values []*TInt) (*Temporal, error) {
 	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
 		_s, _err := functions.TintTmaxTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
 		if _err != nil {
 			return nil, _err
@@ -1534,6 +1543,9 @@ func TIntTSum(values []*TInt) (*Temporal, error) {
 	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
 		_s, _err := functions.TintTsumTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
 		if _err != nil {
 			return nil, _err
@@ -1552,6 +1564,9 @@ func TIntTAvg(values []*TInt) (*Temporal, error) {
 	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
 		_s, _err := functions.TnumberTavgTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
 		if _err != nil {
 			return nil, _err
@@ -1570,6 +1585,9 @@ func TIntMergeAgg(values []*TInt) (*Temporal, error) {
 	defer runtime.KeepAlive(values)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
 		_s, _err := functions.TemporalMergeTransfn(_state, functions.TemporalFromPointer(_v.Pointer()))
 		if _err != nil {
 			return nil, _err
@@ -1593,6 +1611,9 @@ func TIntAppendInstantAgg(values []*TInt, interp string, maxdist float64, maxt *
 		return nil, _err
 	}
 	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
 		_s, _err := functions.TemporalAppTinstTransfn(_state, functions.TInstantFromPointer(_v.Pointer()), _e_interp, maxdist, maxt)
 		if _err != nil {
 			return nil, _err
@@ -1611,6 +1632,9 @@ func TIntAppendSequenceAgg(values []*TInt) (*Temporal, error) {
 	defer runtime.KeepAlive(values)
 	_state := &functions.Temporal{}
 	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
 		_s, _err := functions.TemporalAppTseqTransfn(_state, functions.TSequenceFromPointer(_v.Pointer()))
 		if _err != nil {
 			return nil, _err
@@ -1630,6 +1654,9 @@ func TIntWMin(values []*TInt, interv *functions.Interval) (*Temporal, error) {
 	defer runtime.KeepAlive(interv)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
 		_s, _err := functions.TintWminTransfn(_state, functions.TemporalFromPointer(_v.Pointer()), interv)
 		if _err != nil {
 			return nil, _err
@@ -1649,6 +1676,9 @@ func TIntWMax(values []*TInt, interv *functions.Interval) (*Temporal, error) {
 	defer runtime.KeepAlive(interv)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
 		_s, _err := functions.TintWmaxTransfn(_state, functions.TemporalFromPointer(_v.Pointer()), interv)
 		if _err != nil {
 			return nil, _err
@@ -1668,6 +1698,9 @@ func TIntWSum(values []*TInt, interv *functions.Interval) (*Temporal, error) {
 	defer runtime.KeepAlive(interv)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
 		_s, _err := functions.TintWsumTransfn(_state, functions.TemporalFromPointer(_v.Pointer()), interv)
 		if _err != nil {
 			return nil, _err
@@ -1687,6 +1720,9 @@ func TIntWCount(values []*TInt, interv *functions.Interval) (*Temporal, error) {
 	defer runtime.KeepAlive(interv)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
 		_s, _err := functions.TemporalWcountTransfn(_state, functions.TemporalFromPointer(_v.Pointer()), interv)
 		if _err != nil {
 			return nil, _err
@@ -1706,6 +1742,9 @@ func TIntWAvgAgg(values []*TInt, interv *functions.Interval) (*Temporal, error) 
 	defer runtime.KeepAlive(interv)
 	_state := &functions.SkipList{}
 	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
 		_s, _err := functions.TnumberWavgTransfn(_state, functions.TemporalFromPointer(_v.Pointer()), interv)
 		if _err != nil {
 			return nil, _err

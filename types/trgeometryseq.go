@@ -56,9 +56,9 @@ func TRGeometrySeqFromPointer(p unsafe.Pointer) *TRGeometrySeq {
 func TRGeometrySeqMake(geom *Geo, instants []*Temporal, lower_inc bool, upper_inc bool, interp string, normalize bool) (*Temporal, error) {
 	defer runtime.KeepAlive(geom)
 	defer runtime.KeepAlive(instants)
-	_ptrs_instants := make([]unsafe.Pointer, len(instants))
-	for _i, _v := range instants {
-		_ptrs_instants[_i] = _v.Pointer()
+	_ptrs_instants, _err := functions.Pointers(instants)
+	if _err != nil {
+		return nil, _err
 	}
 	var _p_instants unsafe.Pointer
 	if len(_ptrs_instants) > 0 {

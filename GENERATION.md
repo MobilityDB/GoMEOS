@@ -56,6 +56,10 @@ This document states the rule every MobilityDB binding follows, as MobilityDB's
    of `functions/cgo.go` that do the same (#held_element): `functions.MakeTexts` for an array it
    takes, freed after the call, and `functions.TakeText` for an array MEOS answers, which frees
    each text, so `TText.Values()` answers `[]string` and `Jsonb.DeleteArray(keys)` takes one.
+   An array of values of a class is a slice of the class, whose pointers `functions.Pointers`
+   gathers: a nil element is a NULL, refused with the error MobilityDB raises for one, `null array
+   element not allowed in this context`. The function of an aggregate skips a nil value, as an
+   aggregate skips a NULL row.
    A parameter the shape lists in `outParams` is an extra result of the flat wrapper, whatever
    its name (`geom_minimum_bounding_radius` writes `radius`, `index_result_id` reads `result`),
    save the length of an array or byte buffer the call answers, which sizes it, and the arrays the

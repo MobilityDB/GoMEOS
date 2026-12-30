@@ -96,6 +96,27 @@ func TestArraysReadInStep(t *testing.T) {
 	}
 }
 
+// A nil element of a slice is refused, as #TestArraysReadInStep refuses slices
+// of different lengths: MobilityDB refuses a NULL element of an array.
+func TestNilElementIsRefused(t *testing.T) {
+	point, err := GeoFromText("POINT(1 1)", 0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for name, call := range map[string]func() error{
+		"collect": func() error { _, err := GeoCollectGarray([]*Geo{point, nil}); return err },
+		"cluster": func() error { _, err := GeoClusterDBSCAN([]*Geo{point, nil}, 1, 1); return err },
+		"spans":   func() error { _, err := SpanSetMake([]*Span{intSpans(t, "[0, 1)")[0], nil}); return err },
+	} {
+		t.Run(name, func(t *testing.T) {
+			err := call()
+			if err == nil || !strings.Contains(err.Error(), "null array element not allowed in this context") {
+				t.Errorf("a nil element answers %v", err)
+			}
+		})
+	}
+}
+
 // A point sequence is made of its coordinates, with or without the third.
 func TestCoordinatesWithAndWithoutZ(t *testing.T) {
 	x, y, times := []float64{1, 2}, []float64{3, 5}, []int64{0, 1000000}
