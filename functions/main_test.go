@@ -38,7 +38,8 @@ func TestMain(m *testing.M) {
 	if err := functions.MeosInitialize(); err != nil {
 		panic(err)
 	}
-	if err := functions.MeosInitializeTimezone("UTC"); err != nil {
+	utc := "UTC"
+	if err := functions.MeosInitializeTimezone(&utc); err != nil {
 		panic(err)
 	}
 	// MEOS's default error handler ends the process, so a test that reads a MEOS

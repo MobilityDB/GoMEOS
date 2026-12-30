@@ -499,15 +499,17 @@ func (x *Raster) DumpAsPolygons(band int, exclude_nodata bool) ([]GeomVal, error
 }
 
 // DumpValues is MEOS raster_dump_values.
-func (x *Raster) DumpValues(band int, exclude_nodata bool, nodata unsafe.Pointer) ([]float64, error) {
+func (x *Raster) DumpValues(band int, exclude_nodata bool) ([]float64, []bool, error) {
 	defer runtime.KeepAlive(x)
+	var _o_nodata unsafe.Pointer
 	var _count int32
-	_r0, _err := functions.RasterDumpValues(x.Pointer(), band, exclude_nodata, nodata, unsafe.Pointer(&_count))
+	_r0, _err := functions.RasterDumpValues(x.Pointer(), band, exclude_nodata, unsafe.Pointer(&_o_nodata), unsafe.Pointer(&_count))
 	if _err != nil {
-		return nil, _err
+		return nil, nil, _err
 	}
 	_elems := functions.TakeDoubleArray(_r0, _count)
-	return _elems, nil
+	_a_nodata := functions.TakeBoolArray(_o_nodata, _count)
+	return _elems, _a_nodata, nil
 }
 
 // PixelAsPoints is MEOS raster_pixel_as_points.

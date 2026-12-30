@@ -49,7 +49,8 @@ import (
 
 func main() {
 	functions.MeosInitialize()
-	functions.MeosInitializeTimezone("UTC")
+	utc := "UTC"
+	functions.MeosInitializeTimezone(&utc)
 
 	/* Input temporal points in WKT format */
 	inst_wkt := "POINT(1 1)@2000-01-01"
