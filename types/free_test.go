@@ -220,3 +220,35 @@ func TestAppendGivesUpTheSequence(t *testing.T) {
 		t.Fatalf("%d appends released %d values, want %d", n, got, 2*n)
 	}
 }
+
+// TestAppendLeavesTheSequence reads #freed: temporal_append_tinstant takes the
+// sequence it is handed only with expand true (`params[].ownershipWhen`), so with
+// expand false the sequence keeps its value, and the sequence, the instant and
+// the answer are released, once each.
+func TestAppendLeavesTheSequence(t *testing.T) {
+	const n = 100
+	before := freed.Load()
+	for i := 0; i < n; i++ {
+		seq, err := TFloatFromText("[1@2022-10-01, 2@2022-10-02]")
+		if err != nil {
+			t.Fatal(err)
+		}
+		inst, err := TFloatFromText("5@2022-10-03")
+		if err != nil {
+			t.Fatal(err)
+		}
+		appended, err := seq.AppendTinstant(&inst.Temporal, "linear", 0, nil, false)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if k, _ := appended.NumInstants(); k != 3 {
+			t.Fatalf("appended %d instants, want 3", k)
+		}
+		if k, err := seq.NumInstants(); err != nil || k != 2 {
+			t.Fatalf("the sequence appended to holds %d instants (%v), want 2", k, err)
+		}
+	}
+	if got := releasedAtLeast(before, 3*n); got != 3*n {
+		t.Fatalf("%d appends released %d values, want %d", n, got, 3*n)
+	}
+}
