@@ -152,7 +152,7 @@ func AddDateInt(date int32, days int32) (_r0 int32, _err error) {
 func AddDateInterval(date int32, interv *Interval) (_r0 int64, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.add_date_interval(C.DateADT(date), interv._inner)
+	_cret := C.add_date_interval(C.DateADT(date), interv.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -639,7 +639,7 @@ func MinusDateInt(date int32, days int32) (_r0 int32, _err error) {
 func MinusDateInterval(date int32, span *Interval) (_r0 int64, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.minus_date_interval(C.DateADT(date), span._inner)
+	_cret := C.minus_date_interval(C.DateADT(date), span.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}

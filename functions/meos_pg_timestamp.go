@@ -141,7 +141,7 @@ var _ = unsafe.Pointer(nil)
 func AddTimestampInterval(ts int64, interv *Interval) (_r0 int64, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.add_timestamp_interval(C.Timestamp(ts), interv._inner)
+	_cret := C.add_timestamp_interval(C.Timestamp(ts), interv.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -152,7 +152,7 @@ func AddTimestampInterval(ts int64, interv *Interval) (_r0 int64, _err error) {
 func AddTimestamptzInterval(tstz int64, interv *Interval) (_r0 int64, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.add_timestamptz_interval(C.TimestampTz(tstz), interv._inner)
+	_cret := C.add_timestamptz_interval(C.TimestampTz(tstz), interv.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -165,7 +165,7 @@ func AddTimestamptzIntervalAtZone(tstz int64, interv *Interval, zone string) (_r
 	defer C.free(unsafe.Pointer(_c_zone))
 	beginCall()
 	defer endCall()
-	_cret := C.add_timestamptz_interval_at_zone(C.TimestampTz(tstz), interv._inner, _c_zone)
+	_cret := C.add_timestamptz_interval_at_zone(C.TimestampTz(tstz), interv.Inner(), _c_zone)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -396,7 +396,7 @@ func LtTimestamptzTimestamp(tstz int64, ts int64) (_r0 bool, _err error) {
 func MinusTimestampInterval(ts int64, interv *Interval) (_r0 int64, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.minus_timestamp_interval(C.Timestamp(ts), interv._inner)
+	_cret := C.minus_timestamp_interval(C.Timestamp(ts), interv.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -418,7 +418,7 @@ func MinusTimestampTimestamp(ts1 int64, ts2 int64) (_r0 *Interval, _err error) {
 func MinusTimestamptzInterval(tstz int64, interv *Interval) (_r0 int64, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.minus_timestamptz_interval(C.TimestampTz(tstz), interv._inner)
+	_cret := C.minus_timestamptz_interval(C.TimestampTz(tstz), interv.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -431,7 +431,7 @@ func MinusTimestamptzIntervalAtZone(tstz int64, interv *Interval, zone string) (
 	defer C.free(unsafe.Pointer(_c_zone))
 	beginCall()
 	defer endCall()
-	_cret := C.minus_timestamptz_interval_at_zone(C.TimestampTz(tstz), interv._inner, _c_zone)
+	_cret := C.minus_timestamptz_interval_at_zone(C.TimestampTz(tstz), interv.Inner(), _c_zone)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -508,7 +508,7 @@ func TimestampAtLocal(ts int64) (_r0 int64, _err error) {
 func TimestampBin(ts int64, stride *Interval, origin int64) (_r0 int64, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.timestamp_bin(C.Timestamp(ts), stride._inner, C.Timestamp(origin))
+	_cret := C.timestamp_bin(C.Timestamp(ts), stride.Inner(), C.Timestamp(origin))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -565,7 +565,7 @@ func TimestampIsFinite(ts int64) (_r0 bool, _err error) {
 func TimestampIzone(ts int64, zone *Interval) (_r0 int64, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.timestamp_izone(C.Timestamp(ts), zone._inner)
+	_cret := C.timestamp_izone(C.Timestamp(ts), zone.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -714,7 +714,7 @@ func TimestamptzAtLocal(tstz int64) (_r0 int64, _err error) {
 func TimestamptzBin(tstz int64, stride *Interval, origin int64) (_r0 int64, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.timestamptz_bin(C.TimestampTz(tstz), stride._inner, C.TimestampTz(origin))
+	_cret := C.timestamptz_bin(C.TimestampTz(tstz), stride.Inner(), C.TimestampTz(origin))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -760,7 +760,7 @@ func TimestamptzHashExtended(tstz int64, seed uint64) (_r0 uint64, _err error) {
 func TimestamptzIzone(tstz int64, zone *Interval) (_r0 int64, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.timestamptz_izone(C.TimestampTz(tstz), zone._inner)
+	_cret := C.timestamptz_izone(C.TimestampTz(tstz), zone.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -830,7 +830,7 @@ func TimestamptzScale(tstz int64, typmod int32) (_r0 int64, _err error) {
 func TimestamptzShift(tstz int64, interv *Interval) (_r0 int64, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.timestamptz_shift(C.TimestampTz(tstz), interv._inner)
+	_cret := C.timestamptz_shift(C.TimestampTz(tstz), interv.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}

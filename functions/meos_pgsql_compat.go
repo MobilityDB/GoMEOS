@@ -163,7 +163,7 @@ func MeosPcPointSerialize(pcpt unsafe.Pointer) (_r0 unsafe.Pointer, _err error) 
 func MeosPcPointDeserialize(serpt unsafe.Pointer, schema *PCSchema) (_r0 unsafe.Pointer, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.meos_pc_point_deserialize((*C.SERIALIZED_POINT)(unsafe.Pointer(serpt)), schema._inner)
+	_cret := C.meos_pc_point_deserialize((*C.SERIALIZED_POINT)(unsafe.Pointer(serpt)), schema.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -207,7 +207,7 @@ func MeosPcPatchSerializeToUncompressed(patch_in unsafe.Pointer) (_r0 unsafe.Poi
 func MeosPcPatchDeserialize(serpatch unsafe.Pointer, schema *PCSchema) (_r0 unsafe.Pointer, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.meos_pc_patch_deserialize((*C.SERIALIZED_PATCH)(unsafe.Pointer(serpatch)), schema._inner)
+	_cret := C.meos_pc_patch_deserialize((*C.SERIALIZED_PATCH)(unsafe.Pointer(serpatch)), schema.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}

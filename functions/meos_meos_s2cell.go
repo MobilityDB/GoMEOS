@@ -505,7 +505,7 @@ func S2cellEdgeLength(cell S2CellId, edge uint32) (_r0 float64, _err error) {
 func GeoToS2cellCell(point *Geom, resolution int32) (_r0 S2CellId, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.geo_to_s2cell_cell(point._inner, C.int32_t(resolution))
+	_cret := C.geo_to_s2cell_cell(point.Inner(), C.int32_t(resolution))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -516,7 +516,7 @@ func GeoToS2cellCell(point *Geom, resolution int32) (_r0 S2CellId, _err error) {
 func GeoToS2cellSet(gs *Geom, resolution int32) (_r0 *Set, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.geo_to_s2cell_set(gs._inner, C.int32_t(resolution))
+	_cret := C.geo_to_s2cell_set(gs.Inner(), C.int32_t(resolution))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -549,7 +549,7 @@ func S2cellCellToGeog(cell S2CellId) (_r0 *Geom, _err error) {
 func EverEqS2cellsetTs2cell(cells *Set, temp *Temporal) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.ever_eq_s2cellset_ts2cell(cells._inner, temp._inner)
+	_cret := C.ever_eq_s2cellset_ts2cell(cells.Inner(), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -560,7 +560,7 @@ func EverEqS2cellsetTs2cell(cells *Set, temp *Temporal) (_r0 int, _err error) {
 func AlwaysEqS2cellsetTs2cell(cells *Set, temp *Temporal) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.always_eq_s2cellset_ts2cell(cells._inner, temp._inner)
+	_cret := C.always_eq_s2cellset_ts2cell(cells.Inner(), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -571,7 +571,7 @@ func AlwaysEqS2cellsetTs2cell(cells *Set, temp *Temporal) (_r0 int, _err error) 
 func EverEqTs2cellS2cellset(temp *Temporal, cells *Set) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.ever_eq_ts2cell_s2cellset(temp._inner, cells._inner)
+	_cret := C.ever_eq_ts2cell_s2cellset(temp.Inner(), cells.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -582,7 +582,7 @@ func EverEqTs2cellS2cellset(temp *Temporal, cells *Set) (_r0 int, _err error) {
 func AlwaysEqTs2cellS2cellset(temp *Temporal, cells *Set) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.always_eq_ts2cell_s2cellset(temp._inner, cells._inner)
+	_cret := C.always_eq_ts2cell_s2cellset(temp.Inner(), cells.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -615,7 +615,7 @@ func S2cellTimestamptzToSTBOX(cell S2CellId, t int64) (_r0 *STBox, _err error) {
 func S2cellTstzspanToSTBOX(cell S2CellId, s *Span) (_r0 *STBox, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.s2cell_tstzspan_to_stbox(C.S2CellId(cell), s._inner)
+	_cret := C.s2cell_tstzspan_to_stbox(C.S2CellId(cell), s.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -652,7 +652,7 @@ func S2cellCellToChildrenSet(cell S2CellId, resolution int) (_r0 *Set, _err erro
 func S2cellsetCompactCells(cells *Set) (_r0 *Set, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.s2cellset_compact_cells(cells._inner)
+	_cret := C.s2cellset_compact_cells(cells.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -667,7 +667,7 @@ func S2cellsetUncompactCells(cells *Set, resolution int) (_r0 *Set, _err error) 
 	}
 	beginCall()
 	defer endCall()
-	_cret := C.s2cellset_uncompact_cells(cells._inner, C.int(_n_resolution))
+	_cret := C.s2cellset_uncompact_cells(cells.Inner(), C.int(_n_resolution))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -697,7 +697,7 @@ func S2cellsetCoverCells(cells *Set, resolution int) (_r0 *Set, _err error) {
 	}
 	beginCall()
 	defer endCall()
-	_cret := C.s2cellset_cover_cells(cells._inner, C.int(_n_resolution))
+	_cret := C.s2cellset_cover_cells(cells.Inner(), C.int(_n_resolution))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -736,7 +736,7 @@ func S2cellsetMake(values unsafe.Pointer, count int) (_r0 *Set, _err error) {
 func S2cellsetEndValue(s *Set) (_r0 S2CellId, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.s2cellset_end_value(s._inner)
+	_cret := C.s2cellset_end_value(s.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -747,7 +747,7 @@ func S2cellsetEndValue(s *Set) (_r0 S2CellId, _err error) {
 func S2cellsetStartValue(s *Set) (_r0 S2CellId, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.s2cellset_start_value(s._inner)
+	_cret := C.s2cellset_start_value(s.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -763,7 +763,7 @@ func S2cellsetValueN(s *Set, n int) (_r0 bool, _r1 S2CellId, _err error) {
 	var _out_result C.S2CellId
 	beginCall()
 	defer endCall()
-	_cret := C.s2cellset_value_n(s._inner, C.int(_n_n), &_out_result)
+	_cret := C.s2cellset_value_n(s.Inner(), C.int(_n_n), &_out_result)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -774,7 +774,7 @@ func S2cellsetValueN(s *Set, n int) (_r0 bool, _r1 S2CellId, _err error) {
 func S2cellsetValues(s *Set, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.s2cellset_values(s._inner, (*C.int)(unsafe.Pointer(count)))
+	_cret := C.s2cellset_values(s.Inner(), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -785,7 +785,7 @@ func S2cellsetValues(s *Set, count unsafe.Pointer) (_r0 unsafe.Pointer, _err err
 func ContainedS2cellSet(cell S2CellId, s *Set) (_r0 bool, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.contained_s2cell_set(C.S2CellId(cell), s._inner)
+	_cret := C.contained_s2cell_set(C.S2CellId(cell), s.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -796,7 +796,7 @@ func ContainedS2cellSet(cell S2CellId, s *Set) (_r0 bool, _err error) {
 func ContainsSetS2cell(s *Set, cell S2CellId) (_r0 bool, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.contains_set_s2cell(s._inner, C.S2CellId(cell))
+	_cret := C.contains_set_s2cell(s.Inner(), C.S2CellId(cell))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -807,7 +807,7 @@ func ContainsSetS2cell(s *Set, cell S2CellId) (_r0 bool, _err error) {
 func IntersectionS2cellSet(cell S2CellId, s *Set) (_r0 *Set, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.intersection_s2cell_set(C.S2CellId(cell), s._inner)
+	_cret := C.intersection_s2cell_set(C.S2CellId(cell), s.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -818,7 +818,7 @@ func IntersectionS2cellSet(cell S2CellId, s *Set) (_r0 *Set, _err error) {
 func IntersectionSetS2cell(s *Set, cell S2CellId) (_r0 *Set, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.intersection_set_s2cell(s._inner, C.S2CellId(cell))
+	_cret := C.intersection_set_s2cell(s.Inner(), C.S2CellId(cell))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -829,7 +829,7 @@ func IntersectionSetS2cell(s *Set, cell S2CellId) (_r0 *Set, _err error) {
 func MinusS2cellSet(cell S2CellId, s *Set) (_r0 *Set, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.minus_s2cell_set(C.S2CellId(cell), s._inner)
+	_cret := C.minus_s2cell_set(C.S2CellId(cell), s.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -840,7 +840,7 @@ func MinusS2cellSet(cell S2CellId, s *Set) (_r0 *Set, _err error) {
 func MinusSetS2cell(s *Set, cell S2CellId) (_r0 *Set, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.minus_set_s2cell(s._inner, C.S2CellId(cell))
+	_cret := C.minus_set_s2cell(s.Inner(), C.S2CellId(cell))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -851,7 +851,7 @@ func MinusSetS2cell(s *Set, cell S2CellId) (_r0 *Set, _err error) {
 func UnionS2cellSet(cell S2CellId, s *Set) (_r0 *Set, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.gunion_s2cell_set(C.S2CellId(cell), s._inner)
+	_cret := C.gunion_s2cell_set(C.S2CellId(cell), s.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -862,7 +862,7 @@ func UnionS2cellSet(cell S2CellId, s *Set) (_r0 *Set, _err error) {
 func UnionSetS2cell(s *Set, cell S2CellId) (_r0 *Set, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.gunion_set_s2cell(s._inner, C.S2CellId(cell))
+	_cret := C.gunion_set_s2cell(s.Inner(), C.S2CellId(cell))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -960,7 +960,7 @@ func Ts2cellinstMake(value S2CellId, t int64) (_r0 *TInstant, _err error) {
 func Ts2cellFromBaseTemp(value S2CellId, temp *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.ts2cell_from_base_temp(C.S2CellId(value), temp._inner)
+	_cret := C.ts2cell_from_base_temp(C.S2CellId(value), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -971,7 +971,7 @@ func Ts2cellFromBaseTemp(value S2CellId, temp *Temporal) (_r0 *Temporal, _err er
 func Ts2cellseqFromBaseTstzset(value S2CellId, s *Set) (_r0 *TSequence, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.ts2cellseq_from_base_tstzset(C.S2CellId(value), s._inner)
+	_cret := C.ts2cellseq_from_base_tstzset(C.S2CellId(value), s.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -982,7 +982,7 @@ func Ts2cellseqFromBaseTstzset(value S2CellId, s *Set) (_r0 *TSequence, _err err
 func Ts2cellseqFromBaseTstzspan(value S2CellId, s *Span) (_r0 *TSequence, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.ts2cellseq_from_base_tstzspan(C.S2CellId(value), s._inner)
+	_cret := C.ts2cellseq_from_base_tstzspan(C.S2CellId(value), s.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -993,7 +993,7 @@ func Ts2cellseqFromBaseTstzspan(value S2CellId, s *Span) (_r0 *TSequence, _err e
 func Ts2cellseqsetFromBaseTstzspanset(value S2CellId, ss *SpanSet) (_r0 *TSequenceSet, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.ts2cellseqset_from_base_tstzspanset(C.S2CellId(value), ss._inner)
+	_cret := C.ts2cellseqset_from_base_tstzspanset(C.S2CellId(value), ss.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1034,7 +1034,7 @@ func Ts2cellseqsetMake(sequences unsafe.Pointer, count int) (_r0 *TSequenceSet, 
 func Ts2cellStartValue(temp *Temporal) (_r0 S2CellId, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.ts2cell_start_value(temp._inner)
+	_cret := C.ts2cell_start_value(temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1045,7 +1045,7 @@ func Ts2cellStartValue(temp *Temporal) (_r0 S2CellId, _err error) {
 func Ts2cellEndValue(temp *Temporal) (_r0 S2CellId, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.ts2cell_end_value(temp._inner)
+	_cret := C.ts2cell_end_value(temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1056,7 +1056,7 @@ func Ts2cellEndValue(temp *Temporal) (_r0 S2CellId, _err error) {
 func Ts2cellValue(temp *Temporal) (_r0 S2CellId, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.ts2cell_value(temp._inner)
+	_cret := C.ts2cell_value(temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1072,7 +1072,7 @@ func Ts2cellValueN(temp *Temporal, n int) (_r0 bool, _r1 S2CellId, _err error) {
 	var _out_result C.S2CellId
 	beginCall()
 	defer endCall()
-	_cret := C.ts2cell_value_n(temp._inner, C.int(_n_n), &_out_result)
+	_cret := C.ts2cell_value_n(temp.Inner(), C.int(_n_n), &_out_result)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1083,7 +1083,7 @@ func Ts2cellValueN(temp *Temporal, n int) (_r0 bool, _r1 S2CellId, _err error) {
 func Ts2cellValues(temp *Temporal, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.ts2cell_values(temp._inner, (*C.int)(unsafe.Pointer(count)))
+	_cret := C.ts2cell_values(temp.Inner(), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1094,7 +1094,7 @@ func Ts2cellValues(temp *Temporal, count unsafe.Pointer) (_r0 unsafe.Pointer, _e
 func Ts2cellUnnest(temp *Temporal, values unsafe.Pointer, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.ts2cell_unnest(temp._inner, (**C.S2CellId)(unsafe.Pointer(values)), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.ts2cell_unnest(temp.Inner(), (**C.S2CellId)(unsafe.Pointer(values)), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1106,7 +1106,7 @@ func Ts2cellValueAtTimestamptz(temp *Temporal, t int64, strict bool) (_r0 bool, 
 	var _out_result C.S2CellId
 	beginCall()
 	defer endCall()
-	_cret := C.ts2cell_value_at_timestamptz(temp._inner, C.TimestampTz(t), C.bool(strict), &_out_result)
+	_cret := C.ts2cell_value_at_timestamptz(temp.Inner(), C.TimestampTz(t), C.bool(strict), &_out_result)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1128,7 +1128,7 @@ func S2cellToSet(cell S2CellId) (_r0 *Set, _err error) {
 func TbigintToTs2cell(temp *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.tbigint_to_ts2cell(temp._inner)
+	_cret := C.tbigint_to_ts2cell(temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1139,7 +1139,7 @@ func TbigintToTs2cell(temp *Temporal) (_r0 *Temporal, _err error) {
 func Ts2cellToTbigint(temp *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.ts2cell_to_tbigint(temp._inner)
+	_cret := C.ts2cell_to_tbigint(temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1150,7 +1150,7 @@ func Ts2cellToTbigint(temp *Temporal) (_r0 *Temporal, _err error) {
 func Ts2cellToTgeompoint(temp *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.ts2cell_to_tgeompoint(temp._inner)
+	_cret := C.ts2cell_to_tgeompoint(temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1161,7 +1161,7 @@ func Ts2cellToTgeompoint(temp *Temporal) (_r0 *Temporal, _err error) {
 func TgeogpointToTs2cell(temp *Temporal, resolution int32, border_inc bool) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.tgeogpoint_to_ts2cell(temp._inner, C.int32_t(resolution), C.bool(border_inc))
+	_cret := C.tgeogpoint_to_ts2cell(temp.Inner(), C.int32_t(resolution), C.bool(border_inc))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1172,7 +1172,7 @@ func TgeogpointToTs2cell(temp *Temporal, resolution int32, border_inc bool) (_r0
 func TgeompointToTs2cell(temp *Temporal, resolution int32, border_inc bool) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.tgeompoint_to_ts2cell(temp._inner, C.int32_t(resolution), C.bool(border_inc))
+	_cret := C.tgeompoint_to_ts2cell(temp.Inner(), C.int32_t(resolution), C.bool(border_inc))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1183,7 +1183,7 @@ func TgeompointToTs2cell(temp *Temporal, resolution int32, border_inc bool) (_r0
 func TgeogpointS2cellSplit(temp *Temporal, resolution int32, border_inc bool, cells unsafe.Pointer, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.tgeogpoint_s2cell_split(temp._inner, C.int32_t(resolution), C.bool(border_inc), (**C.S2CellId)(unsafe.Pointer(cells)), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.tgeogpoint_s2cell_split(temp.Inner(), C.int32_t(resolution), C.bool(border_inc), (**C.S2CellId)(unsafe.Pointer(cells)), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1194,7 +1194,7 @@ func TgeogpointS2cellSplit(temp *Temporal, resolution int32, border_inc bool, ce
 func TgeompointS2cellSplit(temp *Temporal, resolution int32, border_inc bool, cells unsafe.Pointer, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.tgeompoint_s2cell_split(temp._inner, C.int32_t(resolution), C.bool(border_inc), (**C.S2CellId)(unsafe.Pointer(cells)), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.tgeompoint_s2cell_split(temp.Inner(), C.int32_t(resolution), C.bool(border_inc), (**C.S2CellId)(unsafe.Pointer(cells)), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1205,7 +1205,7 @@ func TgeompointS2cellSplit(temp *Temporal, resolution int32, border_inc bool, ce
 func Ts2cellAtValue(temp *Temporal, cell S2CellId) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.ts2cell_at_value(temp._inner, C.S2CellId(cell))
+	_cret := C.ts2cell_at_value(temp.Inner(), C.S2CellId(cell))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1216,7 +1216,7 @@ func Ts2cellAtValue(temp *Temporal, cell S2CellId) (_r0 *Temporal, _err error) {
 func Ts2cellMinusValue(temp *Temporal, cell S2CellId) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.ts2cell_minus_value(temp._inner, C.S2CellId(cell))
+	_cret := C.ts2cell_minus_value(temp.Inner(), C.S2CellId(cell))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1227,7 +1227,7 @@ func Ts2cellMinusValue(temp *Temporal, cell S2CellId) (_r0 *Temporal, _err error
 func EverEqS2cellTs2cell(cell S2CellId, temp *Temporal) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.ever_eq_s2cell_ts2cell(C.S2CellId(cell), temp._inner)
+	_cret := C.ever_eq_s2cell_ts2cell(C.S2CellId(cell), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1238,7 +1238,7 @@ func EverEqS2cellTs2cell(cell S2CellId, temp *Temporal) (_r0 int, _err error) {
 func EverEqTs2cellS2cell(temp *Temporal, cell S2CellId) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.ever_eq_ts2cell_s2cell(temp._inner, C.S2CellId(cell))
+	_cret := C.ever_eq_ts2cell_s2cell(temp.Inner(), C.S2CellId(cell))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1249,7 +1249,7 @@ func EverEqTs2cellS2cell(temp *Temporal, cell S2CellId) (_r0 int, _err error) {
 func EverNeS2cellTs2cell(cell S2CellId, temp *Temporal) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.ever_ne_s2cell_ts2cell(C.S2CellId(cell), temp._inner)
+	_cret := C.ever_ne_s2cell_ts2cell(C.S2CellId(cell), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1260,7 +1260,7 @@ func EverNeS2cellTs2cell(cell S2CellId, temp *Temporal) (_r0 int, _err error) {
 func EverNeTs2cellS2cell(temp *Temporal, cell S2CellId) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.ever_ne_ts2cell_s2cell(temp._inner, C.S2CellId(cell))
+	_cret := C.ever_ne_ts2cell_s2cell(temp.Inner(), C.S2CellId(cell))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1271,7 +1271,7 @@ func EverNeTs2cellS2cell(temp *Temporal, cell S2CellId) (_r0 int, _err error) {
 func AlwaysEqS2cellTs2cell(cell S2CellId, temp *Temporal) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.always_eq_s2cell_ts2cell(C.S2CellId(cell), temp._inner)
+	_cret := C.always_eq_s2cell_ts2cell(C.S2CellId(cell), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1282,7 +1282,7 @@ func AlwaysEqS2cellTs2cell(cell S2CellId, temp *Temporal) (_r0 int, _err error) 
 func AlwaysEqTs2cellS2cell(temp *Temporal, cell S2CellId) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.always_eq_ts2cell_s2cell(temp._inner, C.S2CellId(cell))
+	_cret := C.always_eq_ts2cell_s2cell(temp.Inner(), C.S2CellId(cell))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1293,7 +1293,7 @@ func AlwaysEqTs2cellS2cell(temp *Temporal, cell S2CellId) (_r0 int, _err error) 
 func AlwaysNeS2cellTs2cell(cell S2CellId, temp *Temporal) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.always_ne_s2cell_ts2cell(C.S2CellId(cell), temp._inner)
+	_cret := C.always_ne_s2cell_ts2cell(C.S2CellId(cell), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1304,7 +1304,7 @@ func AlwaysNeS2cellTs2cell(cell S2CellId, temp *Temporal) (_r0 int, _err error) 
 func AlwaysNeTs2cellS2cell(temp *Temporal, cell S2CellId) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.always_ne_ts2cell_s2cell(temp._inner, C.S2CellId(cell))
+	_cret := C.always_ne_ts2cell_s2cell(temp.Inner(), C.S2CellId(cell))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1315,7 +1315,7 @@ func AlwaysNeTs2cellS2cell(temp *Temporal, cell S2CellId) (_r0 int, _err error) 
 func EverEqTs2cellTs2cell(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.ever_eq_ts2cell_ts2cell(temp1._inner, temp2._inner)
+	_cret := C.ever_eq_ts2cell_ts2cell(temp1.Inner(), temp2.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1326,7 +1326,7 @@ func EverEqTs2cellTs2cell(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error
 func EverNeTs2cellTs2cell(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.ever_ne_ts2cell_ts2cell(temp1._inner, temp2._inner)
+	_cret := C.ever_ne_ts2cell_ts2cell(temp1.Inner(), temp2.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1337,7 +1337,7 @@ func EverNeTs2cellTs2cell(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error
 func AlwaysEqTs2cellTs2cell(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.always_eq_ts2cell_ts2cell(temp1._inner, temp2._inner)
+	_cret := C.always_eq_ts2cell_ts2cell(temp1.Inner(), temp2.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1348,7 +1348,7 @@ func AlwaysEqTs2cellTs2cell(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err err
 func AlwaysNeTs2cellTs2cell(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.always_ne_ts2cell_ts2cell(temp1._inner, temp2._inner)
+	_cret := C.always_ne_ts2cell_ts2cell(temp1.Inner(), temp2.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1359,7 +1359,7 @@ func AlwaysNeTs2cellTs2cell(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err err
 func TeqS2cellTs2cell(cell S2CellId, temp *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.teq_s2cell_ts2cell(C.S2CellId(cell), temp._inner)
+	_cret := C.teq_s2cell_ts2cell(C.S2CellId(cell), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1370,7 +1370,7 @@ func TeqS2cellTs2cell(cell S2CellId, temp *Temporal) (_r0 *Temporal, _err error)
 func TeqTs2cellS2cell(temp *Temporal, cell S2CellId) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.teq_ts2cell_s2cell(temp._inner, C.S2CellId(cell))
+	_cret := C.teq_ts2cell_s2cell(temp.Inner(), C.S2CellId(cell))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1381,7 +1381,7 @@ func TeqTs2cellS2cell(temp *Temporal, cell S2CellId) (_r0 *Temporal, _err error)
 func TneS2cellTs2cell(cell S2CellId, temp *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.tne_s2cell_ts2cell(C.S2CellId(cell), temp._inner)
+	_cret := C.tne_s2cell_ts2cell(C.S2CellId(cell), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1392,7 +1392,7 @@ func TneS2cellTs2cell(cell S2CellId, temp *Temporal) (_r0 *Temporal, _err error)
 func TneTs2cellS2cell(temp *Temporal, cell S2CellId) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.tne_ts2cell_s2cell(temp._inner, C.S2CellId(cell))
+	_cret := C.tne_ts2cell_s2cell(temp.Inner(), C.S2CellId(cell))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1403,7 +1403,7 @@ func TneTs2cellS2cell(temp *Temporal, cell S2CellId) (_r0 *Temporal, _err error)
 func Ts2cellCellToToken(temp *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.ts2cell_cell_to_token(temp._inner)
+	_cret := C.ts2cell_cell_to_token(temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1414,7 +1414,7 @@ func Ts2cellCellToToken(temp *Temporal) (_r0 *Temporal, _err error) {
 func Ts2cellGridDistance(origin *Temporal, dest *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.ts2cell_grid_distance(origin._inner, dest._inner)
+	_cret := C.ts2cell_grid_distance(origin.Inner(), dest.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}

@@ -579,7 +579,9 @@ def _go_type_for(c_type: str) -> tuple[str | None, str | None, str | None]:
     if stars == 1 and base in WRAPPER_TYPES:
         go_type, ctor = WRAPPER_TYPES[base]
         # Pass through the wrapper as an input; convert back as a return.
-        c_cast = "$x.Inner()" if not go_type.startswith("*") else "$x._inner"
+        # The nil-safe Inner() hands a nil handle over as NULL, which MEOS refuses with its
+        # own error, or reads where the argument has a meaning without a value.
+        c_cast = "$x.Inner()"
         return go_type, c_cast, ctor.replace("$res", "$x")
     # JMEOS-flat fallback: any remaining pointer (an array ``T **``, a scalar
     # out-pointer, a ``void *``) is an opaque handle -- JMEOS maps every such
@@ -1435,10 +1437,6 @@ def emit_function(entry: dict) -> EmittedFunc:
             deferred.append(f"\tdefer C.free(unsafe.Pointer({local}))")
             deferred.append("}")
             inner_args.append(local)
-        elif c_cast == "$x._inner" and p["name"] in nullable:
-            # A wrapper MEOS accepts as NULL (``shape.nullable``) is read through its
-            # nil-safe Inner(), so a nil handle passes NULL where `._inner` would panic.
-            inner_args.append(f"{pname}.Inner()")
         else:
             cast_expr = c_cast.replace("$x", pname)
             if go_t == "int" and base in _NARROW_C:

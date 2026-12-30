@@ -60,6 +60,8 @@ This document states the rule every MobilityDB binding follows, as MobilityDB's
    gathers: a nil element is a NULL, refused with the error MobilityDB raises for one, `null array
    element not allowed in this context`. The function of an aggregate skips a nil value, as an
    aggregate skips a NULL row.
+   A nil handle given as an argument is a NULL as well: MEOS answers its error for an argument it
+   needs, and reads one whose NULL has a meaning (`shape.nullable`).
    A parameter the shape lists in `outParams` is an extra result of the flat wrapper, whatever
    its name (`geom_minimum_bounding_radius` writes `radius`, `index_result_id` reads `result`),
    save the length of an array or byte buffer the call answers, which sizes it, and the arrays the

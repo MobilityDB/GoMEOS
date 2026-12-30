@@ -141,7 +141,7 @@ var _ = unsafe.Pointer(nil)
 func AddIntervalInterval(interv1 *Interval, interv2 *Interval) (_r0 *Interval, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.add_interval_interval(interv1._inner, interv2._inner)
+	_cret := C.add_interval_interval(interv1.Inner(), interv2.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -152,7 +152,7 @@ func AddIntervalInterval(interv1 *Interval, interv2 *Interval) (_r0 *Interval, _
 func DivIntervalFloat8(interv *Interval, factor float64) (_r0 *Interval, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.div_interval_float8(interv._inner, C.double(factor))
+	_cret := C.div_interval_float8(interv.Inner(), C.double(factor))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -163,7 +163,7 @@ func DivIntervalFloat8(interv *Interval, factor float64) (_r0 *Interval, _err er
 func IntervalCopy(interv *Interval) (_r0 *Interval, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.interval_copy(interv._inner)
+	_cret := C.interval_copy(interv.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -174,7 +174,7 @@ func IntervalCopy(interv *Interval) (_r0 *Interval, _err error) {
 func IntervalEq(interv1 *Interval, interv2 *Interval) (_r0 bool, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.interval_eq(interv1._inner, interv2._inner)
+	_cret := C.interval_eq(interv1.Inner(), interv2.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -187,7 +187,7 @@ func IntervalExtract(interv *Interval, units string) (_r0 unsafe.Pointer, _err e
 	defer C.free(unsafe.Pointer(_c_units))
 	beginCall()
 	defer endCall()
-	_cret := C.interval_extract(interv._inner, _c_units)
+	_cret := C.interval_extract(interv.Inner(), _c_units)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -198,7 +198,7 @@ func IntervalExtract(interv *Interval, units string) (_r0 unsafe.Pointer, _err e
 func IntervalGe(interv1 *Interval, interv2 *Interval) (_r0 bool, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.interval_ge(interv1._inner, interv2._inner)
+	_cret := C.interval_ge(interv1.Inner(), interv2.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -209,7 +209,7 @@ func IntervalGe(interv1 *Interval, interv2 *Interval) (_r0 bool, _err error) {
 func IntervalGt(interv1 *Interval, interv2 *Interval) (_r0 bool, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.interval_gt(interv1._inner, interv2._inner)
+	_cret := C.interval_gt(interv1.Inner(), interv2.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -220,7 +220,7 @@ func IntervalGt(interv1 *Interval, interv2 *Interval) (_r0 bool, _err error) {
 func IntervalHash(interv *Interval) (_r0 uint32, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.interval_hash(interv._inner)
+	_cret := C.interval_hash(interv.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -231,7 +231,7 @@ func IntervalHash(interv *Interval) (_r0 uint32, _err error) {
 func IntervalHashExtended(interv *Interval, seed uint64) (_r0 uint64, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.interval_hash_extended(interv._inner, C.uint64_t(seed))
+	_cret := C.interval_hash_extended(interv.Inner(), C.uint64_t(seed))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -242,7 +242,7 @@ func IntervalHashExtended(interv *Interval, seed uint64) (_r0 uint64, _err error
 func IntervalIsFinite(interv *Interval) (_r0 bool, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.interval_is_finite(interv._inner)
+	_cret := C.interval_is_finite(interv.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -253,7 +253,7 @@ func IntervalIsFinite(interv *Interval) (_r0 bool, _err error) {
 func IntervalJustifyDays(interv *Interval) (_r0 *Interval, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.interval_justify_days(interv._inner)
+	_cret := C.interval_justify_days(interv.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -264,7 +264,7 @@ func IntervalJustifyDays(interv *Interval) (_r0 *Interval, _err error) {
 func IntervalJustifyHours(interv *Interval) (_r0 *Interval, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.interval_justify_hours(interv._inner)
+	_cret := C.interval_justify_hours(interv.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -275,7 +275,7 @@ func IntervalJustifyHours(interv *Interval) (_r0 *Interval, _err error) {
 func IntervalJustifyInterval(interv *Interval) (_r0 *Interval, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.interval_justify_interval(interv._inner)
+	_cret := C.interval_justify_interval(interv.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -286,7 +286,7 @@ func IntervalJustifyInterval(interv *Interval) (_r0 *Interval, _err error) {
 func IntervalLarger(interv1 *Interval, interv2 *Interval) (_r0 *Interval, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.interval_larger(interv1._inner, interv2._inner)
+	_cret := C.interval_larger(interv1.Inner(), interv2.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -297,7 +297,7 @@ func IntervalLarger(interv1 *Interval, interv2 *Interval) (_r0 *Interval, _err e
 func IntervalLe(interv1 *Interval, interv2 *Interval) (_r0 bool, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.interval_le(interv1._inner, interv2._inner)
+	_cret := C.interval_le(interv1.Inner(), interv2.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -308,7 +308,7 @@ func IntervalLe(interv1 *Interval, interv2 *Interval) (_r0 bool, _err error) {
 func IntervalLt(interv1 *Interval, interv2 *Interval) (_r0 bool, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.interval_lt(interv1._inner, interv2._inner)
+	_cret := C.interval_lt(interv1.Inner(), interv2.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -330,7 +330,7 @@ func IntervalMake(years int32, months int32, weeks int32, days int32, hours int3
 func IntervalNe(interv1 *Interval, interv2 *Interval) (_r0 bool, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.interval_ne(interv1._inner, interv2._inner)
+	_cret := C.interval_ne(interv1.Inner(), interv2.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -341,7 +341,7 @@ func IntervalNe(interv1 *Interval, interv2 *Interval) (_r0 bool, _err error) {
 func IntervalNegate(interv *Interval) (_r0 *Interval, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.interval_negate(interv._inner)
+	_cret := C.interval_negate(interv.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -354,7 +354,7 @@ func IntervalPart(interv *Interval, units string) (_r0 float64, _err error) {
 	defer C.free(unsafe.Pointer(_c_units))
 	beginCall()
 	defer endCall()
-	_cret := C.interval_part(interv._inner, _c_units)
+	_cret := C.interval_part(interv.Inner(), _c_units)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -365,7 +365,7 @@ func IntervalPart(interv *Interval, units string) (_r0 float64, _err error) {
 func IntervalScale(interv *Interval, typmod int32) (_r0 *Interval, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.interval_scale(interv._inner, C.int32_t(typmod))
+	_cret := C.interval_scale(interv.Inner(), C.int32_t(typmod))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -376,7 +376,7 @@ func IntervalScale(interv *Interval, typmod int32) (_r0 *Interval, _err error) {
 func IntervalSmaller(interv1 *Interval, interv2 *Interval) (_r0 *Interval, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.interval_smaller(interv1._inner, interv2._inner)
+	_cret := C.interval_smaller(interv1.Inner(), interv2.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -389,7 +389,7 @@ func IntervalTrunc(interv *Interval, units string) (_r0 *Interval, _err error) {
 	defer C.free(unsafe.Pointer(_c_units))
 	beginCall()
 	defer endCall()
-	_cret := C.interval_trunc(interv._inner, _c_units)
+	_cret := C.interval_trunc(interv.Inner(), _c_units)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -400,7 +400,7 @@ func IntervalTrunc(interv *Interval, units string) (_r0 *Interval, _err error) {
 func MinusIntervalInterval(interv1 *Interval, interv2 *Interval) (_r0 *Interval, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.minus_interval_interval(interv1._inner, interv2._inner)
+	_cret := C.minus_interval_interval(interv1.Inner(), interv2.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -411,7 +411,7 @@ func MinusIntervalInterval(interv1 *Interval, interv2 *Interval) (_r0 *Interval,
 func MulFloat8Interval(factor float64, interv *Interval) (_r0 *Interval, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.mul_float8_interval(C.double(factor), interv._inner)
+	_cret := C.mul_float8_interval(C.double(factor), interv.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -422,7 +422,7 @@ func MulFloat8Interval(factor float64, interv *Interval) (_r0 *Interval, _err er
 func MulIntervalFloat8(interv *Interval, factor float64) (_r0 *Interval, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.mul_interval_float8(interv._inner, C.double(factor))
+	_cret := C.mul_interval_float8(interv.Inner(), C.double(factor))
 	if _err = meosError(); _err != nil {
 		return
 	}

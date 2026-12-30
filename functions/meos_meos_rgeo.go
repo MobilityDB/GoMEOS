@@ -172,7 +172,7 @@ func TrgeometryOut(temp *Temporal, maxdd int) (_r0 string, _err error) {
 	var _size C.size_t
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometry_out(temp._inner, C.int(_n_maxdd), &_size)
+	_cret := C.trgeometry_out(temp.Inner(), C.int(_n_maxdd), &_size)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -189,7 +189,7 @@ func TrgeometryAsText(temp *Temporal, maxdd int) (_r0 string, _err error) {
 	var _size C.size_t
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometry_as_text(temp._inner, C.int(_n_maxdd), &_size)
+	_cret := C.trgeometry_as_text(temp.Inner(), C.int(_n_maxdd), &_size)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -206,7 +206,7 @@ func TrgeometryAsEWKT(temp *Temporal, maxdd int) (_r0 string, _err error) {
 	var _size C.size_t
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometry_as_ewkt(temp._inner, C.int(_n_maxdd), &_size)
+	_cret := C.trgeometry_as_ewkt(temp.Inner(), C.int(_n_maxdd), &_size)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -218,7 +218,7 @@ func TrgeometryAsEWKT(temp *Temporal, maxdd int) (_r0 string, _err error) {
 func TrgeometryinstMake(geom *Geom, pose *Pose, t int64) (_r0 *TInstant, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometryinst_make(geom._inner, pose._inner, C.TimestampTz(t))
+	_cret := C.trgeometryinst_make(geom.Inner(), pose.Inner(), C.TimestampTz(t))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -233,7 +233,7 @@ func TrgeometryseqMake(geom *Geom, instants unsafe.Pointer, count int, lower_inc
 	}
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometryseq_make(geom._inner, (**C.TInstant)(unsafe.Pointer(instants)), C.int(_n_count), C.bool(lower_inc), C.bool(upper_inc), C.interpType(interp), C.bool(normalize))
+	_cret := C.trgeometryseq_make(geom.Inner(), (**C.TInstant)(unsafe.Pointer(instants)), C.int(_n_count), C.bool(lower_inc), C.bool(upper_inc), C.interpType(interp), C.bool(normalize))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -248,7 +248,7 @@ func TrgeometryseqsetMake(geom *Geom, sequences unsafe.Pointer, count int, norma
 	}
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometryseqset_make(geom._inner, (**C.TSequence)(unsafe.Pointer(sequences)), C.int(_n_count), C.bool(normalize))
+	_cret := C.trgeometryseqset_make(geom.Inner(), (**C.TSequence)(unsafe.Pointer(sequences)), C.int(_n_count), C.bool(normalize))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -263,7 +263,7 @@ func TrgeometryseqsetMakeGaps(geom *Geom, instants unsafe.Pointer, count int, in
 	}
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometryseqset_make_gaps(geom._inner, (**C.TInstant)(unsafe.Pointer(instants)), C.int(_n_count), C.interpType(interp), maxt.Inner(), C.double(maxdist))
+	_cret := C.trgeometryseqset_make_gaps(geom.Inner(), (**C.TInstant)(unsafe.Pointer(instants)), C.int(_n_count), C.interpType(interp), maxt.Inner(), C.double(maxdist))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -274,7 +274,7 @@ func TrgeometryseqsetMakeGaps(geom *Geom, instants unsafe.Pointer, count int, in
 func GeometryTposeToTrgeometry(gs *Geom, temp *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.geometry_tpose_to_trgeometry(gs._inner, temp._inner)
+	_cret := C.geometry_tpose_to_trgeometry(gs.Inner(), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -285,7 +285,7 @@ func GeometryTposeToTrgeometry(gs *Geom, temp *Temporal) (_r0 *Temporal, _err er
 func TrgeometryToTpose(temp *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometry_to_tpose(temp._inner)
+	_cret := C.trgeometry_to_tpose(temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -296,7 +296,7 @@ func TrgeometryToTpose(temp *Temporal) (_r0 *Temporal, _err error) {
 func TrgeometryToTgeompoint(temp *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometry_to_tgeompoint(temp._inner)
+	_cret := C.trgeometry_to_tgeompoint(temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -307,7 +307,7 @@ func TrgeometryToTgeompoint(temp *Temporal) (_r0 *Temporal, _err error) {
 func TrgeometryToTgeogpoint(temp *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometry_to_tgeogpoint(temp._inner)
+	_cret := C.trgeometry_to_tgeogpoint(temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -318,7 +318,7 @@ func TrgeometryToTgeogpoint(temp *Temporal) (_r0 *Temporal, _err error) {
 func TrgeometryToTgeometry(temp *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometry_to_tgeometry(temp._inner)
+	_cret := C.trgeometry_to_tgeometry(temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -329,7 +329,7 @@ func TrgeometryToTgeometry(temp *Temporal) (_r0 *Temporal, _err error) {
 func TrgeometryToTgeography(temp *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometry_to_tgeography(temp._inner)
+	_cret := C.trgeometry_to_tgeography(temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -340,7 +340,7 @@ func TrgeometryToTgeography(temp *Temporal) (_r0 *Temporal, _err error) {
 func TrgeometryEndValue(temp *Temporal) (_r0 *Geom, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometry_end_value(temp._inner)
+	_cret := C.trgeometry_end_value(temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -351,7 +351,7 @@ func TrgeometryEndValue(temp *Temporal) (_r0 *Geom, _err error) {
 func TrgeometryGeom(temp *Temporal) (_r0 *Geom, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometry_geom(temp._inner)
+	_cret := C.trgeometry_geom(temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -362,7 +362,7 @@ func TrgeometryGeom(temp *Temporal) (_r0 *Geom, _err error) {
 func TrgeometryPoints(temp *Temporal) (_r0 *Set, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometry_points(temp._inner)
+	_cret := C.trgeometry_points(temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -373,7 +373,7 @@ func TrgeometryPoints(temp *Temporal) (_r0 *Set, _err error) {
 func TrgeometryYaw(temp *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometry_yaw(temp._inner)
+	_cret := C.trgeometry_yaw(temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -384,7 +384,7 @@ func TrgeometryYaw(temp *Temporal) (_r0 *Temporal, _err error) {
 func TrgeometryPitch(temp *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometry_pitch(temp._inner)
+	_cret := C.trgeometry_pitch(temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -395,7 +395,7 @@ func TrgeometryPitch(temp *Temporal) (_r0 *Temporal, _err error) {
 func TrgeometryRoll(temp *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometry_roll(temp._inner)
+	_cret := C.trgeometry_roll(temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -406,7 +406,7 @@ func TrgeometryRoll(temp *Temporal) (_r0 *Temporal, _err error) {
 func TrgeometrySpaceTimeVolume(temp *Temporal) (_r0 float64, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometry_space_time_volume(temp._inner)
+	_cret := C.trgeometry_space_time_volume(temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -417,7 +417,7 @@ func TrgeometrySpaceTimeVolume(temp *Temporal) (_r0 float64, _err error) {
 func TrgeometryStartValue(temp *Temporal) (_r0 *Geom, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometry_start_value(temp._inner)
+	_cret := C.trgeometry_start_value(temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -428,7 +428,7 @@ func TrgeometryStartValue(temp *Temporal) (_r0 *Geom, _err error) {
 func TrgeometryValue(temp *Temporal) (_r0 *Pose, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometry_value(temp._inner)
+	_cret := C.trgeometry_value(temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -439,7 +439,7 @@ func TrgeometryValue(temp *Temporal) (_r0 *Pose, _err error) {
 func TrgeometryValues(temp *Temporal, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometry_values(temp._inner, (*C.int)(unsafe.Pointer(count)))
+	_cret := C.trgeometry_values(temp.Inner(), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -450,7 +450,7 @@ func TrgeometryValues(temp *Temporal, count unsafe.Pointer) (_r0 unsafe.Pointer,
 func TrgeometryUnnest(temp *Temporal, values unsafe.Pointer, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometry_unnest(temp._inner, (***C.GSERIALIZED)(unsafe.Pointer(values)), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.trgeometry_unnest(temp.Inner(), (***C.GSERIALIZED)(unsafe.Pointer(values)), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -466,7 +466,7 @@ func TrgeometryValueN(temp *Temporal, n int) (_r0 bool, _r1 *Geom, _err error) {
 	var _out_result *C.GSERIALIZED
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometry_value_n(temp._inner, C.int(_n_n), &_out_result)
+	_cret := C.trgeometry_value_n(temp.Inner(), C.int(_n_n), &_out_result)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -478,7 +478,7 @@ func TrgeometryValueAtTimestamptz(temp *Temporal, t int64, strict bool) (_r0 boo
 	var _out_result *C.GSERIALIZED
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometry_value_at_timestamptz(temp._inner, C.TimestampTz(t), C.bool(strict), &_out_result)
+	_cret := C.trgeometry_value_at_timestamptz(temp.Inner(), C.TimestampTz(t), C.bool(strict), &_out_result)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -489,7 +489,7 @@ func TrgeometryValueAtTimestamptz(temp *Temporal, t int64, strict bool) (_r0 boo
 func TrgeometryTraversedArea(temp *Temporal, unary_union bool) (_r0 *Geom, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometry_traversed_area(temp._inner, C.bool(unary_union))
+	_cret := C.trgeometry_traversed_area(temp.Inner(), C.bool(unary_union))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -500,7 +500,7 @@ func TrgeometryTraversedArea(temp *Temporal, unary_union bool) (_r0 *Geom, _err 
 func TrgeometryCentroid(temp *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometry_centroid(temp._inner)
+	_cret := C.trgeometry_centroid(temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -511,7 +511,7 @@ func TrgeometryCentroid(temp *Temporal) (_r0 *Temporal, _err error) {
 func TrgeometryConvexHull(temp *Temporal) (_r0 *Geom, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometry_convex_hull(temp._inner)
+	_cret := C.trgeometry_convex_hull(temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -522,7 +522,7 @@ func TrgeometryConvexHull(temp *Temporal) (_r0 *Geom, _err error) {
 func TrgeometryBodyPointTrajectory(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometry_body_point_trajectory(temp._inner, gs._inner)
+	_cret := C.trgeometry_body_point_trajectory(temp.Inner(), gs.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -533,7 +533,7 @@ func TrgeometryBodyPointTrajectory(temp *Temporal, gs *Geom) (_r0 *Temporal, _er
 func TrgeometrySpaceBoxes(temp *Temporal, xsize float64, ysize float64, zsize float64, sorigin *Geom, bitmatrix bool, border_inc bool, count unsafe.Pointer) (_r0 *STBox, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometry_space_boxes(temp._inner, C.double(xsize), C.double(ysize), C.double(zsize), sorigin._inner, C.bool(bitmatrix), C.bool(border_inc), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.trgeometry_space_boxes(temp.Inner(), C.double(xsize), C.double(ysize), C.double(zsize), sorigin.Inner(), C.bool(bitmatrix), C.bool(border_inc), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -546,7 +546,7 @@ func TrgeometryTimeBoxes(temp *Temporal, duration *Interval, torigin int64, bitm
 	defer C.free(unsafe.Pointer(_c_zone))
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometry_time_boxes(temp._inner, duration._inner, C.TimestampTz(torigin), C.bool(bitmatrix), C.bool(border_inc), _c_zone, (*C.int)(unsafe.Pointer(count)))
+	_cret := C.trgeometry_time_boxes(temp.Inner(), duration.Inner(), C.TimestampTz(torigin), C.bool(bitmatrix), C.bool(border_inc), _c_zone, (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -559,7 +559,7 @@ func TrgeometrySpaceTimeBoxes(temp *Temporal, xsize float64, ysize float64, zsiz
 	defer C.free(unsafe.Pointer(_c_zone))
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometry_space_time_boxes(temp._inner, C.double(xsize), C.double(ysize), C.double(zsize), duration._inner, sorigin._inner, C.TimestampTz(torigin), C.bool(bitmatrix), C.bool(border_inc), _c_zone, (*C.int)(unsafe.Pointer(count)))
+	_cret := C.trgeometry_space_time_boxes(temp.Inner(), C.double(xsize), C.double(ysize), C.double(zsize), duration.Inner(), sorigin.Inner(), C.TimestampTz(torigin), C.bool(bitmatrix), C.bool(border_inc), _c_zone, (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -570,7 +570,7 @@ func TrgeometrySpaceTimeBoxes(temp *Temporal, xsize float64, ysize float64, zsiz
 func TrgeometryStboxes(temp *Temporal, count unsafe.Pointer) (_r0 *STBox, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometry_stboxes(temp._inner, (*C.int)(unsafe.Pointer(count)))
+	_cret := C.trgeometry_stboxes(temp.Inner(), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -585,7 +585,7 @@ func TrgeometrySplitNStboxes(temp *Temporal, box_count int, count unsafe.Pointer
 	}
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometry_split_n_stboxes(temp._inner, C.int(_n_box_count), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.trgeometry_split_n_stboxes(temp.Inner(), C.int(_n_box_count), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -600,7 +600,7 @@ func TrgeometryMergeEachNStboxes(temp *Temporal, elem_count int, count unsafe.Po
 	}
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometry_merge_each_n_stboxes(temp._inner, C.int(_n_elem_count), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.trgeometry_merge_each_n_stboxes(temp.Inner(), C.int(_n_elem_count), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -615,7 +615,7 @@ func TrgeometryMergeNStboxes(temp *Temporal, box_count int, count unsafe.Pointer
 	}
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometry_merge_n_stboxes(temp._inner, C.int(_n_box_count), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.trgeometry_merge_n_stboxes(temp.Inner(), C.int(_n_box_count), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -626,7 +626,7 @@ func TrgeometryMergeNStboxes(temp *Temporal, box_count int, count unsafe.Pointer
 func TrgeometryMergeQueryStboxes(temp *Temporal, query *STBox, count unsafe.Pointer) (_r0 *STBox, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometry_merge_query_stboxes(temp._inner, query._inner, (*C.int)(unsafe.Pointer(count)))
+	_cret := C.trgeometry_merge_query_stboxes(temp.Inner(), query.Inner(), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -641,7 +641,7 @@ func TrgeometrySplitEachNStboxes(temp *Temporal, elem_count int, count unsafe.Po
 	}
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometry_split_each_n_stboxes(temp._inner, C.int(_n_elem_count), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.trgeometry_split_each_n_stboxes(temp.Inner(), C.int(_n_elem_count), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -652,7 +652,7 @@ func TrgeometrySplitEachNStboxes(temp *Temporal, elem_count int, count unsafe.Po
 func TrgeometryLength(temp *Temporal) (_r0 float64, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometry_length(temp._inner)
+	_cret := C.trgeometry_length(temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -663,7 +663,7 @@ func TrgeometryLength(temp *Temporal) (_r0 float64, _err error) {
 func TrgeometryCumulativeLength(temp *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometry_cumulative_length(temp._inner)
+	_cret := C.trgeometry_cumulative_length(temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -674,7 +674,7 @@ func TrgeometryCumulativeLength(temp *Temporal) (_r0 *Temporal, _err error) {
 func TrgeometryAngularSpeed(temp *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometry_angular_speed(temp._inner)
+	_cret := C.trgeometry_angular_speed(temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -685,7 +685,7 @@ func TrgeometryAngularSpeed(temp *Temporal) (_r0 *Temporal, _err error) {
 func TrgeometrySpeed(temp *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometry_speed(temp._inner)
+	_cret := C.trgeometry_speed(temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -696,7 +696,7 @@ func TrgeometrySpeed(temp *Temporal) (_r0 *Temporal, _err error) {
 func TrgeometryTwcentroid(temp *Temporal) (_r0 *Geom, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometry_twcentroid(temp._inner)
+	_cret := C.trgeometry_twcentroid(temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -707,7 +707,7 @@ func TrgeometryTwcentroid(temp *Temporal) (_r0 *Geom, _err error) {
 func TrgeometryForce2d(temp *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometry_force2d(temp._inner)
+	_cret := C.trgeometry_force2d(temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -718,7 +718,7 @@ func TrgeometryForce2d(temp *Temporal) (_r0 *Temporal, _err error) {
 func TrgeometryRotate(temp *Temporal, angle float64, x0 float64, y0 float64) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometry_rotate(temp._inner, C.double(angle), C.double(x0), C.double(y0))
+	_cret := C.trgeometry_rotate(temp.Inner(), C.double(angle), C.double(x0), C.double(y0))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -729,7 +729,7 @@ func TrgeometryRotate(temp *Temporal, angle float64, x0 float64, y0 float64) (_r
 func TrgeometryRotateX(temp *Temporal, angle float64) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometry_rotate_x(temp._inner, C.double(angle))
+	_cret := C.trgeometry_rotate_x(temp.Inner(), C.double(angle))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -740,7 +740,7 @@ func TrgeometryRotateX(temp *Temporal, angle float64) (_r0 *Temporal, _err error
 func TrgeometryRotateY(temp *Temporal, angle float64) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometry_rotate_y(temp._inner, C.double(angle))
+	_cret := C.trgeometry_rotate_y(temp.Inner(), C.double(angle))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -751,7 +751,7 @@ func TrgeometryRotateY(temp *Temporal, angle float64) (_r0 *Temporal, _err error
 func TrgeometryRotateZ(temp *Temporal, angle float64) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometry_rotate_z(temp._inner, C.double(angle))
+	_cret := C.trgeometry_rotate_z(temp.Inner(), C.double(angle))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -762,7 +762,7 @@ func TrgeometryRotateZ(temp *Temporal, angle float64) (_r0 *Temporal, _err error
 func TrgeometryTranslate(temp *Temporal, deltax float64, deltay float64, deltaz float64) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometry_translate(temp._inner, C.double(deltax), C.double(deltay), C.double(deltaz))
+	_cret := C.trgeometry_translate(temp.Inner(), C.double(deltax), C.double(deltay), C.double(deltaz))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -773,7 +773,7 @@ func TrgeometryTranslate(temp *Temporal, deltax float64, deltay float64, deltaz 
 func TrgeometryAsTinstant(temp *Temporal) (_r0 *TInstant, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometry_as_tinstant(temp._inner)
+	_cret := C.trgeometry_as_tinstant(temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -784,7 +784,7 @@ func TrgeometryAsTinstant(temp *Temporal) (_r0 *TInstant, _err error) {
 func TrgeometryAsTsequence(temp *Temporal, interp InterpType) (_r0 *TSequence, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometry_as_tsequence(temp._inner, C.interpType(interp))
+	_cret := C.trgeometry_as_tsequence(temp.Inner(), C.interpType(interp))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -795,7 +795,7 @@ func TrgeometryAsTsequence(temp *Temporal, interp InterpType) (_r0 *TSequence, _
 func TrgeometryAsTsequenceset(temp *Temporal, interp InterpType) (_r0 *TSequenceSet, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometry_as_tsequenceset(temp._inner, C.interpType(interp))
+	_cret := C.trgeometry_as_tsequenceset(temp.Inner(), C.interpType(interp))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -806,7 +806,7 @@ func TrgeometryAsTsequenceset(temp *Temporal, interp InterpType) (_r0 *TSequence
 func TrgeometryAtGeom(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometry_at_geom(temp._inner, gs._inner)
+	_cret := C.trgeometry_at_geom(temp.Inner(), gs.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -817,7 +817,7 @@ func TrgeometryAtGeom(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
 func TrgeometryMinusGeom(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometry_minus_geom(temp._inner, gs._inner)
+	_cret := C.trgeometry_minus_geom(temp.Inner(), gs.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -828,7 +828,7 @@ func TrgeometryMinusGeom(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
 func TrgeometryAtSTBOX(temp *Temporal, bbox *STBox, border_inc bool) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometry_at_stbox(temp._inner, bbox._inner, C.bool(border_inc))
+	_cret := C.trgeometry_at_stbox(temp.Inner(), bbox.Inner(), C.bool(border_inc))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -839,7 +839,7 @@ func TrgeometryAtSTBOX(temp *Temporal, bbox *STBox, border_inc bool) (_r0 *Tempo
 func TrgeometryMinusSTBOX(temp *Temporal, bbox *STBox, border_inc bool) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometry_minus_stbox(temp._inner, bbox._inner, C.bool(border_inc))
+	_cret := C.trgeometry_minus_stbox(temp.Inner(), bbox.Inner(), C.bool(border_inc))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -850,7 +850,7 @@ func TrgeometryMinusSTBOX(temp *Temporal, bbox *STBox, border_inc bool) (_r0 *Te
 func TrgeometryAtValue(temp *Temporal, pose *Pose) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometry_at_value(temp._inner, pose._inner)
+	_cret := C.trgeometry_at_value(temp.Inner(), pose.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -861,7 +861,7 @@ func TrgeometryAtValue(temp *Temporal, pose *Pose) (_r0 *Temporal, _err error) {
 func TrgeometryMinusValue(temp *Temporal, pose *Pose) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.trgeometry_minus_value(temp._inner, pose._inner)
+	_cret := C.trgeometry_minus_value(temp.Inner(), pose.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -872,7 +872,7 @@ func TrgeometryMinusValue(temp *Temporal, pose *Pose) (_r0 *Temporal, _err error
 func TdistanceTrgeometryGeo(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.tdistance_trgeometry_geo(temp._inner, gs._inner)
+	_cret := C.tdistance_trgeometry_geo(temp.Inner(), gs.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -883,7 +883,7 @@ func TdistanceTrgeometryGeo(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error
 func TdistanceTrgeometryTpoint(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.tdistance_trgeometry_tpoint(temp1._inner, temp2._inner)
+	_cret := C.tdistance_trgeometry_tpoint(temp1.Inner(), temp2.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -894,7 +894,7 @@ func TdistanceTrgeometryTpoint(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal,
 func TdistanceTrgeometryTrgeometry(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.tdistance_trgeometry_trgeometry(temp1._inner, temp2._inner)
+	_cret := C.tdistance_trgeometry_trgeometry(temp1.Inner(), temp2.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -905,7 +905,7 @@ func TdistanceTrgeometryTrgeometry(temp1 *Temporal, temp2 *Temporal) (_r0 *Tempo
 func NadSTBOXTrgeometry(bbox *STBox, temp *Temporal) (_r0 float64, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.nad_stbox_trgeometry(bbox._inner, temp._inner)
+	_cret := C.nad_stbox_trgeometry(bbox.Inner(), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -916,7 +916,7 @@ func NadSTBOXTrgeometry(bbox *STBox, temp *Temporal) (_r0 float64, _err error) {
 func NadTrgeometryGeo(temp *Temporal, gs *Geom) (_r0 float64, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.nad_trgeometry_geo(temp._inner, gs._inner)
+	_cret := C.nad_trgeometry_geo(temp.Inner(), gs.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -927,7 +927,7 @@ func NadTrgeometryGeo(temp *Temporal, gs *Geom) (_r0 float64, _err error) {
 func NadTrgeometrySTBOX(temp *Temporal, bbox *STBox) (_r0 float64, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.nad_trgeometry_stbox(temp._inner, bbox._inner)
+	_cret := C.nad_trgeometry_stbox(temp.Inner(), bbox.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -938,7 +938,7 @@ func NadTrgeometrySTBOX(temp *Temporal, bbox *STBox) (_r0 float64, _err error) {
 func NadTrgeometryTpoint(temp1 *Temporal, temp2 *Temporal) (_r0 float64, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.nad_trgeometry_tpoint(temp1._inner, temp2._inner)
+	_cret := C.nad_trgeometry_tpoint(temp1.Inner(), temp2.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -949,7 +949,7 @@ func NadTrgeometryTpoint(temp1 *Temporal, temp2 *Temporal) (_r0 float64, _err er
 func NadTrgeometryTrgeometry(temp1 *Temporal, temp2 *Temporal) (_r0 float64, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.nad_trgeometry_trgeometry(temp1._inner, temp2._inner)
+	_cret := C.nad_trgeometry_trgeometry(temp1.Inner(), temp2.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -960,7 +960,7 @@ func NadTrgeometryTrgeometry(temp1 *Temporal, temp2 *Temporal) (_r0 float64, _er
 func NaiTrgeometryGeo(temp *Temporal, gs *Geom) (_r0 *TInstant, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.nai_trgeometry_geo(temp._inner, gs._inner)
+	_cret := C.nai_trgeometry_geo(temp.Inner(), gs.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -971,7 +971,7 @@ func NaiTrgeometryGeo(temp *Temporal, gs *Geom) (_r0 *TInstant, _err error) {
 func NaiTrgeometryTpoint(temp1 *Temporal, temp2 *Temporal) (_r0 *TInstant, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.nai_trgeometry_tpoint(temp1._inner, temp2._inner)
+	_cret := C.nai_trgeometry_tpoint(temp1.Inner(), temp2.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -982,7 +982,7 @@ func NaiTrgeometryTpoint(temp1 *Temporal, temp2 *Temporal) (_r0 *TInstant, _err 
 func NaiTrgeometryTrgeometry(temp1 *Temporal, temp2 *Temporal) (_r0 *TInstant, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.nai_trgeometry_trgeometry(temp1._inner, temp2._inner)
+	_cret := C.nai_trgeometry_trgeometry(temp1.Inner(), temp2.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -993,7 +993,7 @@ func NaiTrgeometryTrgeometry(temp1 *Temporal, temp2 *Temporal) (_r0 *TInstant, _
 func ShortestlineTrgeometryGeo(temp *Temporal, gs *Geom) (_r0 *Geom, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.shortestline_trgeometry_geo(temp._inner, gs._inner)
+	_cret := C.shortestline_trgeometry_geo(temp.Inner(), gs.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1004,7 +1004,7 @@ func ShortestlineTrgeometryGeo(temp *Temporal, gs *Geom) (_r0 *Geom, _err error)
 func ShortestlineTrgeometryTpoint(temp1 *Temporal, temp2 *Temporal) (_r0 *Geom, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.shortestline_trgeometry_tpoint(temp1._inner, temp2._inner)
+	_cret := C.shortestline_trgeometry_tpoint(temp1.Inner(), temp2.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1015,7 +1015,7 @@ func ShortestlineTrgeometryTpoint(temp1 *Temporal, temp2 *Temporal) (_r0 *Geom, 
 func ShortestlineTrgeometryTrgeometry(temp1 *Temporal, temp2 *Temporal) (_r0 *Geom, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.shortestline_trgeometry_trgeometry(temp1._inner, temp2._inner)
+	_cret := C.shortestline_trgeometry_trgeometry(temp1.Inner(), temp2.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1026,7 +1026,7 @@ func ShortestlineTrgeometryTrgeometry(temp1 *Temporal, temp2 *Temporal) (_r0 *Ge
 func TdisjointGeoTrgeometry(gs *Geom, temp *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.tdisjoint_geo_trgeometry(gs._inner, temp._inner)
+	_cret := C.tdisjoint_geo_trgeometry(gs.Inner(), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1037,7 +1037,7 @@ func TdisjointGeoTrgeometry(gs *Geom, temp *Temporal) (_r0 *Temporal, _err error
 func TdisjointTrgeometryGeo(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.tdisjoint_trgeometry_geo(temp._inner, gs._inner)
+	_cret := C.tdisjoint_trgeometry_geo(temp.Inner(), gs.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1048,7 +1048,7 @@ func TdisjointTrgeometryGeo(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error
 func TdisjointTrgeometryTrgeometry(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.tdisjoint_trgeometry_trgeometry(temp1._inner, temp2._inner)
+	_cret := C.tdisjoint_trgeometry_trgeometry(temp1.Inner(), temp2.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1059,7 +1059,7 @@ func TdisjointTrgeometryTrgeometry(temp1 *Temporal, temp2 *Temporal) (_r0 *Tempo
 func TintersectsGeoTrgeometry(gs *Geom, temp *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.tintersects_geo_trgeometry(gs._inner, temp._inner)
+	_cret := C.tintersects_geo_trgeometry(gs.Inner(), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1070,7 +1070,7 @@ func TintersectsGeoTrgeometry(gs *Geom, temp *Temporal) (_r0 *Temporal, _err err
 func TintersectsTrgeometryGeo(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.tintersects_trgeometry_geo(temp._inner, gs._inner)
+	_cret := C.tintersects_trgeometry_geo(temp.Inner(), gs.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1081,7 +1081,7 @@ func TintersectsTrgeometryGeo(temp *Temporal, gs *Geom) (_r0 *Temporal, _err err
 func TintersectsTrgeometryTrgeometry(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.tintersects_trgeometry_trgeometry(temp1._inner, temp2._inner)
+	_cret := C.tintersects_trgeometry_trgeometry(temp1.Inner(), temp2.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1092,7 +1092,7 @@ func TintersectsTrgeometryTrgeometry(temp1 *Temporal, temp2 *Temporal) (_r0 *Tem
 func TdwithinGeoTrgeometry(gs *Geom, temp *Temporal, dist float64) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.tdwithin_geo_trgeometry(gs._inner, temp._inner, C.double(dist))
+	_cret := C.tdwithin_geo_trgeometry(gs.Inner(), temp.Inner(), C.double(dist))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1103,7 +1103,7 @@ func TdwithinGeoTrgeometry(gs *Geom, temp *Temporal, dist float64) (_r0 *Tempora
 func TdwithinTrgeometryGeo(temp *Temporal, gs *Geom, dist float64) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.tdwithin_trgeometry_geo(temp._inner, gs._inner, C.double(dist))
+	_cret := C.tdwithin_trgeometry_geo(temp.Inner(), gs.Inner(), C.double(dist))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1114,7 +1114,7 @@ func TdwithinTrgeometryGeo(temp *Temporal, gs *Geom, dist float64) (_r0 *Tempora
 func TdwithinTrgeometryTrgeometry(temp1 *Temporal, temp2 *Temporal, dist float64) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.tdwithin_trgeometry_trgeometry(temp1._inner, temp2._inner, C.double(dist))
+	_cret := C.tdwithin_trgeometry_trgeometry(temp1.Inner(), temp2.Inner(), C.double(dist))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1125,7 +1125,7 @@ func TdwithinTrgeometryTrgeometry(temp1 *Temporal, temp2 *Temporal, dist float64
 func AlwaysEqGeoTrgeometry(gs *Geom, temp *Temporal) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.always_eq_geo_trgeometry(gs._inner, temp._inner)
+	_cret := C.always_eq_geo_trgeometry(gs.Inner(), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1136,7 +1136,7 @@ func AlwaysEqGeoTrgeometry(gs *Geom, temp *Temporal) (_r0 int, _err error) {
 func AlwaysEqTrgeometryGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.always_eq_trgeometry_geo(temp._inner, gs._inner)
+	_cret := C.always_eq_trgeometry_geo(temp.Inner(), gs.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1147,7 +1147,7 @@ func AlwaysEqTrgeometryGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 func AlwaysEqTrgeometryTrgeometry(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.always_eq_trgeometry_trgeometry(temp1._inner, temp2._inner)
+	_cret := C.always_eq_trgeometry_trgeometry(temp1.Inner(), temp2.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1158,7 +1158,7 @@ func AlwaysEqTrgeometryTrgeometry(temp1 *Temporal, temp2 *Temporal) (_r0 int, _e
 func AlwaysNeGeoTrgeometry(gs *Geom, temp *Temporal) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.always_ne_geo_trgeometry(gs._inner, temp._inner)
+	_cret := C.always_ne_geo_trgeometry(gs.Inner(), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1169,7 +1169,7 @@ func AlwaysNeGeoTrgeometry(gs *Geom, temp *Temporal) (_r0 int, _err error) {
 func AlwaysNeTrgeometryGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.always_ne_trgeometry_geo(temp._inner, gs._inner)
+	_cret := C.always_ne_trgeometry_geo(temp.Inner(), gs.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1180,7 +1180,7 @@ func AlwaysNeTrgeometryGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 func AlwaysNeTrgeometryTrgeometry(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.always_ne_trgeometry_trgeometry(temp1._inner, temp2._inner)
+	_cret := C.always_ne_trgeometry_trgeometry(temp1.Inner(), temp2.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1191,7 +1191,7 @@ func AlwaysNeTrgeometryTrgeometry(temp1 *Temporal, temp2 *Temporal) (_r0 int, _e
 func AlwaysOverlapsSTBOXTrgeometry(bbox *STBox, temp *Temporal) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.always_overlaps_stbox_trgeometry(bbox._inner, temp._inner)
+	_cret := C.always_overlaps_stbox_trgeometry(bbox.Inner(), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1202,7 +1202,7 @@ func AlwaysOverlapsSTBOXTrgeometry(bbox *STBox, temp *Temporal) (_r0 int, _err e
 func AlwaysOverlapsTrgeometrySTBOX(temp *Temporal, bbox *STBox) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.always_overlaps_trgeometry_stbox(temp._inner, bbox._inner)
+	_cret := C.always_overlaps_trgeometry_stbox(temp.Inner(), bbox.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1213,7 +1213,7 @@ func AlwaysOverlapsTrgeometrySTBOX(temp *Temporal, bbox *STBox) (_r0 int, _err e
 func EverEqGeoTrgeometry(gs *Geom, temp *Temporal) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.ever_eq_geo_trgeometry(gs._inner, temp._inner)
+	_cret := C.ever_eq_geo_trgeometry(gs.Inner(), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1224,7 +1224,7 @@ func EverEqGeoTrgeometry(gs *Geom, temp *Temporal) (_r0 int, _err error) {
 func EverEqTrgeometryGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.ever_eq_trgeometry_geo(temp._inner, gs._inner)
+	_cret := C.ever_eq_trgeometry_geo(temp.Inner(), gs.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1235,7 +1235,7 @@ func EverEqTrgeometryGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 func EverEqTrgeometryTrgeometry(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.ever_eq_trgeometry_trgeometry(temp1._inner, temp2._inner)
+	_cret := C.ever_eq_trgeometry_trgeometry(temp1.Inner(), temp2.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1246,7 +1246,7 @@ func EverEqTrgeometryTrgeometry(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err
 func EverNeGeoTrgeometry(gs *Geom, temp *Temporal) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.ever_ne_geo_trgeometry(gs._inner, temp._inner)
+	_cret := C.ever_ne_geo_trgeometry(gs.Inner(), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1257,7 +1257,7 @@ func EverNeGeoTrgeometry(gs *Geom, temp *Temporal) (_r0 int, _err error) {
 func EverNeTrgeometryGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.ever_ne_trgeometry_geo(temp._inner, gs._inner)
+	_cret := C.ever_ne_trgeometry_geo(temp.Inner(), gs.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1268,7 +1268,7 @@ func EverNeTrgeometryGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 func EverNeTrgeometryTrgeometry(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.ever_ne_trgeometry_trgeometry(temp1._inner, temp2._inner)
+	_cret := C.ever_ne_trgeometry_trgeometry(temp1.Inner(), temp2.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1279,7 +1279,7 @@ func EverNeTrgeometryTrgeometry(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err
 func EverOverlapsSTBOXTrgeometry(bbox *STBox, temp *Temporal) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.ever_overlaps_stbox_trgeometry(bbox._inner, temp._inner)
+	_cret := C.ever_overlaps_stbox_trgeometry(bbox.Inner(), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1290,7 +1290,7 @@ func EverOverlapsSTBOXTrgeometry(bbox *STBox, temp *Temporal) (_r0 int, _err err
 func EverOverlapsTrgeometrySTBOX(temp *Temporal, bbox *STBox) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.ever_overlaps_trgeometry_stbox(temp._inner, bbox._inner)
+	_cret := C.ever_overlaps_trgeometry_stbox(temp.Inner(), bbox.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1301,7 +1301,7 @@ func EverOverlapsTrgeometrySTBOX(temp *Temporal, bbox *STBox) (_r0 int, _err err
 func TeqGeoTrgeometry(gs *Geom, temp *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.teq_geo_trgeometry(gs._inner, temp._inner)
+	_cret := C.teq_geo_trgeometry(gs.Inner(), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1312,7 +1312,7 @@ func TeqGeoTrgeometry(gs *Geom, temp *Temporal) (_r0 *Temporal, _err error) {
 func TeqTrgeometryGeo(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.teq_trgeometry_geo(temp._inner, gs._inner)
+	_cret := C.teq_trgeometry_geo(temp.Inner(), gs.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1323,7 +1323,7 @@ func TeqTrgeometryGeo(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
 func TneGeoTrgeometry(gs *Geom, temp *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.tne_geo_trgeometry(gs._inner, temp._inner)
+	_cret := C.tne_geo_trgeometry(gs.Inner(), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1334,7 +1334,7 @@ func TneGeoTrgeometry(gs *Geom, temp *Temporal) (_r0 *Temporal, _err error) {
 func TneTrgeometryGeo(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.tne_trgeometry_geo(temp._inner, gs._inner)
+	_cret := C.tne_trgeometry_geo(temp.Inner(), gs.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1345,7 +1345,7 @@ func TneTrgeometryGeo(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
 func EcontainsGeoTrgeometry(gs *Geom, temp *Temporal) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.econtains_geo_trgeometry(gs._inner, temp._inner)
+	_cret := C.econtains_geo_trgeometry(gs.Inner(), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1356,7 +1356,7 @@ func EcontainsGeoTrgeometry(gs *Geom, temp *Temporal) (_r0 int, _err error) {
 func AcontainsGeoTrgeometry(gs *Geom, temp *Temporal) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.acontains_geo_trgeometry(gs._inner, temp._inner)
+	_cret := C.acontains_geo_trgeometry(gs.Inner(), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1367,7 +1367,7 @@ func AcontainsGeoTrgeometry(gs *Geom, temp *Temporal) (_r0 int, _err error) {
 func EcoversGeoTrgeometry(gs *Geom, temp *Temporal) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.ecovers_geo_trgeometry(gs._inner, temp._inner)
+	_cret := C.ecovers_geo_trgeometry(gs.Inner(), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1378,7 +1378,7 @@ func EcoversGeoTrgeometry(gs *Geom, temp *Temporal) (_r0 int, _err error) {
 func AcoversGeoTrgeometry(gs *Geom, temp *Temporal) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.acovers_geo_trgeometry(gs._inner, temp._inner)
+	_cret := C.acovers_geo_trgeometry(gs.Inner(), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1389,7 +1389,7 @@ func AcoversGeoTrgeometry(gs *Geom, temp *Temporal) (_r0 int, _err error) {
 func EcoversTrgeometryGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.ecovers_trgeometry_geo(temp._inner, gs._inner)
+	_cret := C.ecovers_trgeometry_geo(temp.Inner(), gs.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1400,7 +1400,7 @@ func EcoversTrgeometryGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 func AcoversTrgeometryGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.acovers_trgeometry_geo(temp._inner, gs._inner)
+	_cret := C.acovers_trgeometry_geo(temp.Inner(), gs.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1411,7 +1411,7 @@ func AcoversTrgeometryGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 func EdisjointTrgeometryGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.edisjoint_trgeometry_geo(temp._inner, gs._inner)
+	_cret := C.edisjoint_trgeometry_geo(temp.Inner(), gs.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1422,7 +1422,7 @@ func EdisjointTrgeometryGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 func AdisjointTrgeometryGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.adisjoint_trgeometry_geo(temp._inner, gs._inner)
+	_cret := C.adisjoint_trgeometry_geo(temp.Inner(), gs.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1433,7 +1433,7 @@ func AdisjointTrgeometryGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 func EintersectsTrgeometryGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.eintersects_trgeometry_geo(temp._inner, gs._inner)
+	_cret := C.eintersects_trgeometry_geo(temp.Inner(), gs.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1444,7 +1444,7 @@ func EintersectsTrgeometryGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 func AintersectsTrgeometryGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.aintersects_trgeometry_geo(temp._inner, gs._inner)
+	_cret := C.aintersects_trgeometry_geo(temp.Inner(), gs.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1455,7 +1455,7 @@ func AintersectsTrgeometryGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 func EtouchesTrgeometryGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.etouches_trgeometry_geo(temp._inner, gs._inner)
+	_cret := C.etouches_trgeometry_geo(temp.Inner(), gs.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1466,7 +1466,7 @@ func EtouchesTrgeometryGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 func AtouchesTrgeometryGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.atouches_trgeometry_geo(temp._inner, gs._inner)
+	_cret := C.atouches_trgeometry_geo(temp.Inner(), gs.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1477,7 +1477,7 @@ func AtouchesTrgeometryGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 func EdwithinTrgeometryGeo(temp *Temporal, gs *Geom, dist float64) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.edwithin_trgeometry_geo(temp._inner, gs._inner, C.double(dist))
+	_cret := C.edwithin_trgeometry_geo(temp.Inner(), gs.Inner(), C.double(dist))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1488,7 +1488,7 @@ func EdwithinTrgeometryGeo(temp *Temporal, gs *Geom, dist float64) (_r0 int, _er
 func AdwithinTrgeometryGeo(temp *Temporal, gs *Geom, dist float64) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.adwithin_trgeometry_geo(temp._inner, gs._inner, C.double(dist))
+	_cret := C.adwithin_trgeometry_geo(temp.Inner(), gs.Inner(), C.double(dist))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1499,7 +1499,7 @@ func AdwithinTrgeometryGeo(temp *Temporal, gs *Geom, dist float64) (_r0 int, _er
 func EdisjointTrgeometryTrgeometry(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.edisjoint_trgeometry_trgeometry(temp1._inner, temp2._inner)
+	_cret := C.edisjoint_trgeometry_trgeometry(temp1.Inner(), temp2.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1510,7 +1510,7 @@ func EdisjointTrgeometryTrgeometry(temp1 *Temporal, temp2 *Temporal) (_r0 int, _
 func AdisjointTrgeometryTrgeometry(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.adisjoint_trgeometry_trgeometry(temp1._inner, temp2._inner)
+	_cret := C.adisjoint_trgeometry_trgeometry(temp1.Inner(), temp2.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1521,7 +1521,7 @@ func AdisjointTrgeometryTrgeometry(temp1 *Temporal, temp2 *Temporal) (_r0 int, _
 func EintersectsTrgeometryTrgeometry(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.eintersects_trgeometry_trgeometry(temp1._inner, temp2._inner)
+	_cret := C.eintersects_trgeometry_trgeometry(temp1.Inner(), temp2.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1532,7 +1532,7 @@ func EintersectsTrgeometryTrgeometry(temp1 *Temporal, temp2 *Temporal) (_r0 int,
 func AintersectsTrgeometryTrgeometry(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.aintersects_trgeometry_trgeometry(temp1._inner, temp2._inner)
+	_cret := C.aintersects_trgeometry_trgeometry(temp1.Inner(), temp2.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1543,7 +1543,7 @@ func AintersectsTrgeometryTrgeometry(temp1 *Temporal, temp2 *Temporal) (_r0 int,
 func EdwithinTrgeometryTrgeometry(temp1 *Temporal, temp2 *Temporal, dist float64) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.edwithin_trgeometry_trgeometry(temp1._inner, temp2._inner, C.double(dist))
+	_cret := C.edwithin_trgeometry_trgeometry(temp1.Inner(), temp2.Inner(), C.double(dist))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1554,7 +1554,7 @@ func EdwithinTrgeometryTrgeometry(temp1 *Temporal, temp2 *Temporal, dist float64
 func AdwithinTrgeometryTrgeometry(temp1 *Temporal, temp2 *Temporal, dist float64) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.adwithin_trgeometry_trgeometry(temp1._inner, temp2._inner, C.double(dist))
+	_cret := C.adwithin_trgeometry_trgeometry(temp1.Inner(), temp2.Inner(), C.double(dist))
 	if _err = meosError(); _err != nil {
 		return
 	}

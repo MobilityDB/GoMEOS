@@ -340,7 +340,7 @@ func H3CellToChildren(origin H3Index, resolution int) (_r0 *Set, _err error) {
 func H3CompactCells(cells *Set) (_r0 *Set, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.h3_compact_cells(cells._inner)
+	_cret := C.h3_compact_cells(cells.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -355,7 +355,7 @@ func H3UncompactCells(cells *Set, resolution int) (_r0 *Set, _err error) {
 	}
 	beginCall()
 	defer endCall()
-	_cret := C.h3_uncompact_cells(cells._inner, C.int(_n_resolution))
+	_cret := C.h3_uncompact_cells(cells.Inner(), C.int(_n_resolution))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -604,7 +604,7 @@ func Th3indexinstMake(value H3Index, t int64) (_r0 *TInstant, _err error) {
 func Th3indexFromBaseTemp(value H3Index, temp *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.th3index_from_base_temp(C.H3Index(value), temp._inner)
+	_cret := C.th3index_from_base_temp(C.H3Index(value), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -615,7 +615,7 @@ func Th3indexFromBaseTemp(value H3Index, temp *Temporal) (_r0 *Temporal, _err er
 func Th3indexseqFromBaseTstzset(value H3Index, s *Set) (_r0 *TSequence, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.th3indexseq_from_base_tstzset(C.H3Index(value), s._inner)
+	_cret := C.th3indexseq_from_base_tstzset(C.H3Index(value), s.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -626,7 +626,7 @@ func Th3indexseqFromBaseTstzset(value H3Index, s *Set) (_r0 *TSequence, _err err
 func Th3indexseqFromBaseTstzspan(value H3Index, s *Span) (_r0 *TSequence, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.th3indexseq_from_base_tstzspan(C.H3Index(value), s._inner)
+	_cret := C.th3indexseq_from_base_tstzspan(C.H3Index(value), s.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -637,7 +637,7 @@ func Th3indexseqFromBaseTstzspan(value H3Index, s *Span) (_r0 *TSequence, _err e
 func Th3indexseqsetFromBaseTstzspanset(value H3Index, ss *SpanSet) (_r0 *TSequenceSet, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.th3indexseqset_from_base_tstzspanset(C.H3Index(value), ss._inner)
+	_cret := C.th3indexseqset_from_base_tstzspanset(C.H3Index(value), ss.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -678,7 +678,7 @@ func Th3indexseqsetMake(sequences unsafe.Pointer, count int) (_r0 *TSequenceSet,
 func Th3indexStartValue(temp *Temporal) (_r0 H3Index, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.th3index_start_value(temp._inner)
+	_cret := C.th3index_start_value(temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -689,7 +689,7 @@ func Th3indexStartValue(temp *Temporal) (_r0 H3Index, _err error) {
 func Th3indexEndValue(temp *Temporal) (_r0 H3Index, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.th3index_end_value(temp._inner)
+	_cret := C.th3index_end_value(temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -700,7 +700,7 @@ func Th3indexEndValue(temp *Temporal) (_r0 H3Index, _err error) {
 func Th3indexValue(temp *Temporal) (_r0 H3Index, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.th3index_value(temp._inner)
+	_cret := C.th3index_value(temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -716,7 +716,7 @@ func Th3indexValueN(temp *Temporal, n int) (_r0 bool, _r1 H3Index, _err error) {
 	var _out_result C.H3Index
 	beginCall()
 	defer endCall()
-	_cret := C.th3index_value_n(temp._inner, C.int(_n_n), &_out_result)
+	_cret := C.th3index_value_n(temp.Inner(), C.int(_n_n), &_out_result)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -727,7 +727,7 @@ func Th3indexValueN(temp *Temporal, n int) (_r0 bool, _r1 H3Index, _err error) {
 func Th3indexValues(temp *Temporal, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.th3index_values(temp._inner, (*C.int)(unsafe.Pointer(count)))
+	_cret := C.th3index_values(temp.Inner(), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -738,7 +738,7 @@ func Th3indexValues(temp *Temporal, count unsafe.Pointer) (_r0 unsafe.Pointer, _
 func Th3indexUnnest(temp *Temporal, values unsafe.Pointer, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.th3index_unnest(temp._inner, (**C.H3Index)(unsafe.Pointer(values)), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.th3index_unnest(temp.Inner(), (**C.H3Index)(unsafe.Pointer(values)), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -750,7 +750,7 @@ func Th3indexValueAtTimestamptz(temp *Temporal, t int64, strict bool) (_r0 bool,
 	var _out_result C.H3Index
 	beginCall()
 	defer endCall()
-	_cret := C.th3index_value_at_timestamptz(temp._inner, C.TimestampTz(t), C.bool(strict), &_out_result)
+	_cret := C.th3index_value_at_timestamptz(temp.Inner(), C.TimestampTz(t), C.bool(strict), &_out_result)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -761,7 +761,7 @@ func Th3indexValueAtTimestamptz(temp *Temporal, t int64, strict bool) (_r0 bool,
 func TbigintToTh3index(temp *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.tbigint_to_th3index(temp._inner)
+	_cret := C.tbigint_to_th3index(temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -772,7 +772,7 @@ func TbigintToTh3index(temp *Temporal) (_r0 *Temporal, _err error) {
 func Th3indexToTbigint(temp *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.th3index_to_tbigint(temp._inner)
+	_cret := C.th3index_to_tbigint(temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -783,7 +783,7 @@ func Th3indexToTbigint(temp *Temporal) (_r0 *Temporal, _err error) {
 func Th3indexAtValue(temp *Temporal, cell H3Index) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.th3index_at_value(temp._inner, C.H3Index(cell))
+	_cret := C.th3index_at_value(temp.Inner(), C.H3Index(cell))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -794,7 +794,7 @@ func Th3indexAtValue(temp *Temporal, cell H3Index) (_r0 *Temporal, _err error) {
 func Th3indexMinusValue(temp *Temporal, cell H3Index) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.th3index_minus_value(temp._inner, C.H3Index(cell))
+	_cret := C.th3index_minus_value(temp.Inner(), C.H3Index(cell))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -805,7 +805,7 @@ func Th3indexMinusValue(temp *Temporal, cell H3Index) (_r0 *Temporal, _err error
 func EverEqH3indexTh3index(cell H3Index, temp *Temporal) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.ever_eq_h3index_th3index(C.H3Index(cell), temp._inner)
+	_cret := C.ever_eq_h3index_th3index(C.H3Index(cell), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -816,7 +816,7 @@ func EverEqH3indexTh3index(cell H3Index, temp *Temporal) (_r0 int, _err error) {
 func EverEqTh3indexH3index(temp *Temporal, cell H3Index) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.ever_eq_th3index_h3index(temp._inner, C.H3Index(cell))
+	_cret := C.ever_eq_th3index_h3index(temp.Inner(), C.H3Index(cell))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -827,7 +827,7 @@ func EverEqTh3indexH3index(temp *Temporal, cell H3Index) (_r0 int, _err error) {
 func EverNeH3indexTh3index(cell H3Index, temp *Temporal) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.ever_ne_h3index_th3index(C.H3Index(cell), temp._inner)
+	_cret := C.ever_ne_h3index_th3index(C.H3Index(cell), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -838,7 +838,7 @@ func EverNeH3indexTh3index(cell H3Index, temp *Temporal) (_r0 int, _err error) {
 func EverNeTh3indexH3index(temp *Temporal, cell H3Index) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.ever_ne_th3index_h3index(temp._inner, C.H3Index(cell))
+	_cret := C.ever_ne_th3index_h3index(temp.Inner(), C.H3Index(cell))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -849,7 +849,7 @@ func EverNeTh3indexH3index(temp *Temporal, cell H3Index) (_r0 int, _err error) {
 func AlwaysEqH3indexTh3index(cell H3Index, temp *Temporal) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.always_eq_h3index_th3index(C.H3Index(cell), temp._inner)
+	_cret := C.always_eq_h3index_th3index(C.H3Index(cell), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -860,7 +860,7 @@ func AlwaysEqH3indexTh3index(cell H3Index, temp *Temporal) (_r0 int, _err error)
 func AlwaysEqTh3indexH3index(temp *Temporal, cell H3Index) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.always_eq_th3index_h3index(temp._inner, C.H3Index(cell))
+	_cret := C.always_eq_th3index_h3index(temp.Inner(), C.H3Index(cell))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -871,7 +871,7 @@ func AlwaysEqTh3indexH3index(temp *Temporal, cell H3Index) (_r0 int, _err error)
 func AlwaysNeH3indexTh3index(cell H3Index, temp *Temporal) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.always_ne_h3index_th3index(C.H3Index(cell), temp._inner)
+	_cret := C.always_ne_h3index_th3index(C.H3Index(cell), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -882,7 +882,7 @@ func AlwaysNeH3indexTh3index(cell H3Index, temp *Temporal) (_r0 int, _err error)
 func AlwaysNeTh3indexH3index(temp *Temporal, cell H3Index) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.always_ne_th3index_h3index(temp._inner, C.H3Index(cell))
+	_cret := C.always_ne_th3index_h3index(temp.Inner(), C.H3Index(cell))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -893,7 +893,7 @@ func AlwaysNeTh3indexH3index(temp *Temporal, cell H3Index) (_r0 int, _err error)
 func EverEqTh3indexTh3index(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.ever_eq_th3index_th3index(temp1._inner, temp2._inner)
+	_cret := C.ever_eq_th3index_th3index(temp1.Inner(), temp2.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -904,7 +904,7 @@ func EverEqTh3indexTh3index(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err err
 func EverNeTh3indexTh3index(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.ever_ne_th3index_th3index(temp1._inner, temp2._inner)
+	_cret := C.ever_ne_th3index_th3index(temp1.Inner(), temp2.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -915,7 +915,7 @@ func EverNeTh3indexTh3index(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err err
 func AlwaysEqTh3indexTh3index(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.always_eq_th3index_th3index(temp1._inner, temp2._inner)
+	_cret := C.always_eq_th3index_th3index(temp1.Inner(), temp2.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -926,7 +926,7 @@ func AlwaysEqTh3indexTh3index(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err e
 func AlwaysNeTh3indexTh3index(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.always_ne_th3index_th3index(temp1._inner, temp2._inner)
+	_cret := C.always_ne_th3index_th3index(temp1.Inner(), temp2.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -937,7 +937,7 @@ func AlwaysNeTh3indexTh3index(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err e
 func TeqH3indexTh3index(cell H3Index, temp *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.teq_h3index_th3index(C.H3Index(cell), temp._inner)
+	_cret := C.teq_h3index_th3index(C.H3Index(cell), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -948,7 +948,7 @@ func TeqH3indexTh3index(cell H3Index, temp *Temporal) (_r0 *Temporal, _err error
 func TeqTh3indexH3index(temp *Temporal, cell H3Index) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.teq_th3index_h3index(temp._inner, C.H3Index(cell))
+	_cret := C.teq_th3index_h3index(temp.Inner(), C.H3Index(cell))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -959,7 +959,7 @@ func TeqTh3indexH3index(temp *Temporal, cell H3Index) (_r0 *Temporal, _err error
 func TneH3indexTh3index(cell H3Index, temp *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.tne_h3index_th3index(C.H3Index(cell), temp._inner)
+	_cret := C.tne_h3index_th3index(C.H3Index(cell), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -970,7 +970,7 @@ func TneH3indexTh3index(cell H3Index, temp *Temporal) (_r0 *Temporal, _err error
 func TneTh3indexH3index(temp *Temporal, cell H3Index) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.tne_th3index_h3index(temp._inner, C.H3Index(cell))
+	_cret := C.tne_th3index_h3index(temp.Inner(), C.H3Index(cell))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -981,7 +981,7 @@ func TneTh3indexH3index(temp *Temporal, cell H3Index) (_r0 *Temporal, _err error
 func Th3indexGetBaseCellNumber(temp *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.th3index_get_base_cell_number(temp._inner)
+	_cret := C.th3index_get_base_cell_number(temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -992,7 +992,7 @@ func Th3indexGetBaseCellNumber(temp *Temporal) (_r0 *Temporal, _err error) {
 func Th3indexIsResClassIii(temp *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.th3index_is_res_class_iii(temp._inner)
+	_cret := C.th3index_is_res_class_iii(temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1003,7 +1003,7 @@ func Th3indexIsResClassIii(temp *Temporal) (_r0 *Temporal, _err error) {
 func Th3indexIsPentagon(temp *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.th3index_is_pentagon(temp._inner)
+	_cret := C.th3index_is_pentagon(temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1014,7 +1014,7 @@ func Th3indexIsPentagon(temp *Temporal) (_r0 *Temporal, _err error) {
 func Th3indexCellToParentNext(temp *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.th3index_cell_to_parent_next(temp._inner)
+	_cret := C.th3index_cell_to_parent_next(temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1025,7 +1025,7 @@ func Th3indexCellToParentNext(temp *Temporal) (_r0 *Temporal, _err error) {
 func Th3indexCellToCenterChild(temp *Temporal, resolution int32) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.th3index_cell_to_center_child(temp._inner, C.int32_t(resolution))
+	_cret := C.th3index_cell_to_center_child(temp.Inner(), C.int32_t(resolution))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1036,7 +1036,7 @@ func Th3indexCellToCenterChild(temp *Temporal, resolution int32) (_r0 *Temporal,
 func Th3indexCellToCenterChildNext(temp *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.th3index_cell_to_center_child_next(temp._inner)
+	_cret := C.th3index_cell_to_center_child_next(temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1047,7 +1047,7 @@ func Th3indexCellToCenterChildNext(temp *Temporal) (_r0 *Temporal, _err error) {
 func Th3indexCellToChildPos(temp *Temporal, resolution int32) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.th3index_cell_to_child_pos(temp._inner, C.int32_t(resolution))
+	_cret := C.th3index_cell_to_child_pos(temp.Inner(), C.int32_t(resolution))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1058,7 +1058,7 @@ func Th3indexCellToChildPos(temp *Temporal, resolution int32) (_r0 *Temporal, _e
 func Th3indexChildPosToCell(child_pos *Temporal, parent *Temporal, resolution int32) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.th3index_child_pos_to_cell(child_pos._inner, parent._inner, C.int32_t(resolution))
+	_cret := C.th3index_child_pos_to_cell(child_pos.Inner(), parent.Inner(), C.int32_t(resolution))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1069,7 +1069,7 @@ func Th3indexChildPosToCell(child_pos *Temporal, parent *Temporal, resolution in
 func TgeogpointToTh3index(temp *Temporal, resolution int32, border_inc bool) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.tgeogpoint_to_th3index(temp._inner, C.int32_t(resolution), C.bool(border_inc))
+	_cret := C.tgeogpoint_to_th3index(temp.Inner(), C.int32_t(resolution), C.bool(border_inc))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1080,7 +1080,7 @@ func TgeogpointToTh3index(temp *Temporal, resolution int32, border_inc bool) (_r
 func TgeompointToTh3index(temp *Temporal, resolution int32, border_inc bool) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.tgeompoint_to_th3index(temp._inner, C.int32_t(resolution), C.bool(border_inc))
+	_cret := C.tgeompoint_to_th3index(temp.Inner(), C.int32_t(resolution), C.bool(border_inc))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1091,7 +1091,7 @@ func TgeompointToTh3index(temp *Temporal, resolution int32, border_inc bool) (_r
 func TgeogpointH3indexSplit(temp *Temporal, resolution int32, border_inc bool, cells unsafe.Pointer, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.tgeogpoint_h3index_split(temp._inner, C.int32_t(resolution), C.bool(border_inc), (**C.H3Index)(unsafe.Pointer(cells)), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.tgeogpoint_h3index_split(temp.Inner(), C.int32_t(resolution), C.bool(border_inc), (**C.H3Index)(unsafe.Pointer(cells)), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1102,7 +1102,7 @@ func TgeogpointH3indexSplit(temp *Temporal, resolution int32, border_inc bool, c
 func TgeompointH3indexSplit(temp *Temporal, resolution int32, border_inc bool, cells unsafe.Pointer, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.tgeompoint_h3index_split(temp._inner, C.int32_t(resolution), C.bool(border_inc), (**C.H3Index)(unsafe.Pointer(cells)), (*C.int)(unsafe.Pointer(count)))
+	_cret := C.tgeompoint_h3index_split(temp.Inner(), C.int32_t(resolution), C.bool(border_inc), (**C.H3Index)(unsafe.Pointer(cells)), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1113,7 +1113,7 @@ func TgeompointH3indexSplit(temp *Temporal, resolution int32, border_inc bool, c
 func Th3indexToTgeogpoint(temp *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.th3index_to_tgeogpoint(temp._inner)
+	_cret := C.th3index_to_tgeogpoint(temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1124,7 +1124,7 @@ func Th3indexToTgeogpoint(temp *Temporal) (_r0 *Temporal, _err error) {
 func Th3indexToTgeompoint(temp *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.th3index_to_tgeompoint(temp._inner)
+	_cret := C.th3index_to_tgeompoint(temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1174,7 +1174,7 @@ func H3indexsetMake(values unsafe.Pointer, count int) (_r0 *Set, _err error) {
 func H3indexsetEndValue(s *Set) (_r0 H3Index, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.h3indexset_end_value(s._inner)
+	_cret := C.h3indexset_end_value(s.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1185,7 +1185,7 @@ func H3indexsetEndValue(s *Set) (_r0 H3Index, _err error) {
 func H3indexsetStartValue(s *Set) (_r0 H3Index, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.h3indexset_start_value(s._inner)
+	_cret := C.h3indexset_start_value(s.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1201,7 +1201,7 @@ func H3indexsetValueN(s *Set, n int) (_r0 bool, _r1 H3Index, _err error) {
 	var _out_result C.H3Index
 	beginCall()
 	defer endCall()
-	_cret := C.h3indexset_value_n(s._inner, C.int(_n_n), &_out_result)
+	_cret := C.h3indexset_value_n(s.Inner(), C.int(_n_n), &_out_result)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1212,7 +1212,7 @@ func H3indexsetValueN(s *Set, n int) (_r0 bool, _r1 H3Index, _err error) {
 func H3indexsetValues(s *Set, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.h3indexset_values(s._inner, (*C.int)(unsafe.Pointer(count)))
+	_cret := C.h3indexset_values(s.Inner(), (*C.int)(unsafe.Pointer(count)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1223,7 +1223,7 @@ func H3indexsetValues(s *Set, count unsafe.Pointer) (_r0 unsafe.Pointer, _err er
 func ContainedH3indexSet(cell H3Index, s *Set) (_r0 bool, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.contained_h3index_set(C.H3Index(cell), s._inner)
+	_cret := C.contained_h3index_set(C.H3Index(cell), s.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1234,7 +1234,7 @@ func ContainedH3indexSet(cell H3Index, s *Set) (_r0 bool, _err error) {
 func ContainsSetH3index(s *Set, cell H3Index) (_r0 bool, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.contains_set_h3index(s._inner, C.H3Index(cell))
+	_cret := C.contains_set_h3index(s.Inner(), C.H3Index(cell))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1245,7 +1245,7 @@ func ContainsSetH3index(s *Set, cell H3Index) (_r0 bool, _err error) {
 func IntersectionH3indexSet(cell H3Index, s *Set) (_r0 *Set, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.intersection_h3index_set(C.H3Index(cell), s._inner)
+	_cret := C.intersection_h3index_set(C.H3Index(cell), s.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1256,7 +1256,7 @@ func IntersectionH3indexSet(cell H3Index, s *Set) (_r0 *Set, _err error) {
 func IntersectionSetH3index(s *Set, cell H3Index) (_r0 *Set, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.intersection_set_h3index(s._inner, C.H3Index(cell))
+	_cret := C.intersection_set_h3index(s.Inner(), C.H3Index(cell))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1267,7 +1267,7 @@ func IntersectionSetH3index(s *Set, cell H3Index) (_r0 *Set, _err error) {
 func MinusH3indexSet(cell H3Index, s *Set) (_r0 *Set, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.minus_h3index_set(C.H3Index(cell), s._inner)
+	_cret := C.minus_h3index_set(C.H3Index(cell), s.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1278,7 +1278,7 @@ func MinusH3indexSet(cell H3Index, s *Set) (_r0 *Set, _err error) {
 func MinusSetH3index(s *Set, cell H3Index) (_r0 *Set, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.minus_set_h3index(s._inner, C.H3Index(cell))
+	_cret := C.minus_set_h3index(s.Inner(), C.H3Index(cell))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1289,7 +1289,7 @@ func MinusSetH3index(s *Set, cell H3Index) (_r0 *Set, _err error) {
 func UnionH3indexSet(cell H3Index, s *Set) (_r0 *Set, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.gunion_h3index_set(C.H3Index(cell), s._inner)
+	_cret := C.gunion_h3index_set(C.H3Index(cell), s.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1300,7 +1300,7 @@ func UnionH3indexSet(cell H3Index, s *Set) (_r0 *Set, _err error) {
 func UnionSetH3index(s *Set, cell H3Index) (_r0 *Set, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.gunion_set_h3index(s._inner, C.H3Index(cell))
+	_cret := C.gunion_set_h3index(s.Inner(), C.H3Index(cell))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1326,7 +1326,7 @@ func H3indexsetGridDisk(cells *Set, k int) (_r0 *Set, _err error) {
 	}
 	beginCall()
 	defer endCall()
-	_cret := C.h3indexset_grid_disk(cells._inner, C.int(_n_k))
+	_cret := C.h3indexset_grid_disk(cells.Inner(), C.int(_n_k))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1337,7 +1337,7 @@ func H3indexsetGridDisk(cells *Set, k int) (_r0 *Set, _err error) {
 func H3indexsetCoverCells(cells *Set, resolution int32) (_r0 *Set, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.h3indexset_cover_cells(cells._inner, C.int32_t(resolution))
+	_cret := C.h3indexset_cover_cells(cells.Inner(), C.int32_t(resolution))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1348,7 +1348,7 @@ func H3indexsetCoverCells(cells *Set, resolution int32) (_r0 *Set, _err error) {
 func GeoToH3indexCell(point *Geom, resolution int32) (_r0 H3Index, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.geo_to_h3index_cell(point._inner, C.int32_t(resolution))
+	_cret := C.geo_to_h3index_cell(point.Inner(), C.int32_t(resolution))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1359,7 +1359,7 @@ func GeoToH3indexCell(point *Geom, resolution int32) (_r0 H3Index, _err error) {
 func GeoToH3indexSet(gs *Geom, resolution int32) (_r0 *Set, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.geo_to_h3index_set(gs._inner, C.int32_t(resolution))
+	_cret := C.geo_to_h3index_set(gs.Inner(), C.int32_t(resolution))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1403,7 +1403,7 @@ func H3indexTimestamptzToSTBOX(cell H3Index, t int64) (_r0 *STBox, _err error) {
 func H3indexTstzspanToSTBOX(cell H3Index, s *Span) (_r0 *STBox, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.h3index_tstzspan_to_stbox(C.H3Index(cell), s._inner)
+	_cret := C.h3index_tstzspan_to_stbox(C.H3Index(cell), s.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1414,7 +1414,7 @@ func H3indexTstzspanToSTBOX(cell H3Index, s *Span) (_r0 *STBox, _err error) {
 func EverEqH3indexsetTh3index(cells *Set, th3idx *Temporal) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.ever_eq_h3indexset_th3index(cells._inner, th3idx._inner)
+	_cret := C.ever_eq_h3indexset_th3index(cells.Inner(), th3idx.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1425,7 +1425,7 @@ func EverEqH3indexsetTh3index(cells *Set, th3idx *Temporal) (_r0 int, _err error
 func AlwaysEqH3indexsetTh3index(cells *Set, th3idx *Temporal) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.always_eq_h3indexset_th3index(cells._inner, th3idx._inner)
+	_cret := C.always_eq_h3indexset_th3index(cells.Inner(), th3idx.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1436,7 +1436,7 @@ func AlwaysEqH3indexsetTh3index(cells *Set, th3idx *Temporal) (_r0 int, _err err
 func EverEqTh3indexH3indexset(th3idx *Temporal, cells *Set) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.ever_eq_th3index_h3indexset(th3idx._inner, cells._inner)
+	_cret := C.ever_eq_th3index_h3indexset(th3idx.Inner(), cells.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1447,7 +1447,7 @@ func EverEqTh3indexH3indexset(th3idx *Temporal, cells *Set) (_r0 int, _err error
 func AlwaysEqTh3indexH3indexset(th3idx *Temporal, cells *Set) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.always_eq_th3index_h3indexset(th3idx._inner, cells._inner)
+	_cret := C.always_eq_th3index_h3indexset(th3idx.Inner(), cells.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1458,7 +1458,7 @@ func AlwaysEqTh3indexH3indexset(th3idx *Temporal, cells *Set) (_r0 int, _err err
 func Th3indexAreNeighborCells(origin *Temporal, dest *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.th3index_are_neighbor_cells(origin._inner, dest._inner)
+	_cret := C.th3index_are_neighbor_cells(origin.Inner(), dest.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1469,7 +1469,7 @@ func Th3indexAreNeighborCells(origin *Temporal, dest *Temporal) (_r0 *Temporal, 
 func Th3indexCellsToDirectedEdge(origin *Temporal, dest *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.th3index_cells_to_directed_edge(origin._inner, dest._inner)
+	_cret := C.th3index_cells_to_directed_edge(origin.Inner(), dest.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1480,7 +1480,7 @@ func Th3indexCellsToDirectedEdge(origin *Temporal, dest *Temporal) (_r0 *Tempora
 func Th3indexIsValidDirectedEdge(edge *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.th3index_is_valid_directed_edge(edge._inner)
+	_cret := C.th3index_is_valid_directed_edge(edge.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1491,7 +1491,7 @@ func Th3indexIsValidDirectedEdge(edge *Temporal) (_r0 *Temporal, _err error) {
 func Th3indexGetDirectedEdgeOrigin(edge *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.th3index_get_directed_edge_origin(edge._inner)
+	_cret := C.th3index_get_directed_edge_origin(edge.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1502,7 +1502,7 @@ func Th3indexGetDirectedEdgeOrigin(edge *Temporal) (_r0 *Temporal, _err error) {
 func Th3indexGetDirectedEdgeDestination(edge *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.th3index_get_directed_edge_destination(edge._inner)
+	_cret := C.th3index_get_directed_edge_destination(edge.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1513,7 +1513,7 @@ func Th3indexGetDirectedEdgeDestination(edge *Temporal) (_r0 *Temporal, _err err
 func Th3indexDirectedEdgeToBoundary(edge *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.th3index_directed_edge_to_boundary(edge._inner)
+	_cret := C.th3index_directed_edge_to_boundary(edge.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1524,7 +1524,7 @@ func Th3indexDirectedEdgeToBoundary(edge *Temporal) (_r0 *Temporal, _err error) 
 func Th3indexCellToVertex(temp *Temporal, vertex_num int32) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.th3index_cell_to_vertex(temp._inner, C.int32_t(vertex_num))
+	_cret := C.th3index_cell_to_vertex(temp.Inner(), C.int32_t(vertex_num))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1535,7 +1535,7 @@ func Th3indexCellToVertex(temp *Temporal, vertex_num int32) (_r0 *Temporal, _err
 func Th3indexVertexToLatlng(temp *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.th3index_vertex_to_latlng(temp._inner)
+	_cret := C.th3index_vertex_to_latlng(temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1546,7 +1546,7 @@ func Th3indexVertexToLatlng(temp *Temporal) (_r0 *Temporal, _err error) {
 func Th3indexIsValidVertex(temp *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.th3index_is_valid_vertex(temp._inner)
+	_cret := C.th3index_is_valid_vertex(temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1557,7 +1557,7 @@ func Th3indexIsValidVertex(temp *Temporal) (_r0 *Temporal, _err error) {
 func Th3indexGridDistance(origin *Temporal, dest *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.th3index_grid_distance(origin._inner, dest._inner)
+	_cret := C.th3index_grid_distance(origin.Inner(), dest.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1568,7 +1568,7 @@ func Th3indexGridDistance(origin *Temporal, dest *Temporal) (_r0 *Temporal, _err
 func Th3indexCellToLocalIj(origin *Temporal, cell *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.th3index_cell_to_local_ij(origin._inner, cell._inner)
+	_cret := C.th3index_cell_to_local_ij(origin.Inner(), cell.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1579,7 +1579,7 @@ func Th3indexCellToLocalIj(origin *Temporal, cell *Temporal) (_r0 *Temporal, _er
 func Th3indexLocalIjToCell(origin *Temporal, coord *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.th3index_local_ij_to_cell(origin._inner, coord._inner)
+	_cret := C.th3index_local_ij_to_cell(origin.Inner(), coord.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1590,7 +1590,7 @@ func Th3indexLocalIjToCell(origin *Temporal, coord *Temporal) (_r0 *Temporal, _e
 func Th3indexEdgeLength(temp *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.th3index_edge_length(temp._inner)
+	_cret := C.th3index_edge_length(temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1601,7 +1601,7 @@ func Th3indexEdgeLength(temp *Temporal) (_r0 *Temporal, _err error) {
 func TgeogpointGreatCircleDistance(a *Temporal, b *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.tgeogpoint_great_circle_distance(a._inner, b._inner)
+	_cret := C.tgeogpoint_great_circle_distance(a.Inner(), b.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
