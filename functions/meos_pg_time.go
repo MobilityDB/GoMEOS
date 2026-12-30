@@ -152,7 +152,7 @@ func DateTimetzToTimestamptz(date int32, timetz unsafe.Pointer) (_r0 int64, _err
 func IntervalToTime(interv *Interval) (_r0 int64, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.interval_to_time(interv._inner)
+	_cret := C.interval_to_time(interv.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -163,7 +163,7 @@ func IntervalToTime(interv *Interval) (_r0 int64, _err error) {
 func MinusTimeInterval(time int64, interv *Interval) (_r0 int64, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.minus_time_interval(C.TimeADT(time), interv._inner)
+	_cret := C.minus_time_interval(C.TimeADT(time), interv.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -185,7 +185,7 @@ func MinusTimeTime(time1 int64, time2 int64) (_r0 *Interval, _err error) {
 func MinusTimetzInterval(timetz unsafe.Pointer, interv *Interval) (_r0 unsafe.Pointer, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.minus_timetz_interval((*C.TimeTzADT)(unsafe.Pointer(timetz)), interv._inner)
+	_cret := C.minus_timetz_interval((*C.TimeTzADT)(unsafe.Pointer(timetz)), interv.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -196,7 +196,7 @@ func MinusTimetzInterval(timetz unsafe.Pointer, interv *Interval) (_r0 unsafe.Po
 func PlusTimeInterval(time int64, interv *Interval) (_r0 int64, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.plus_time_interval(C.TimeADT(time), interv._inner)
+	_cret := C.plus_time_interval(C.TimeADT(time), interv.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -207,7 +207,7 @@ func PlusTimeInterval(time int64, interv *Interval) (_r0 int64, _err error) {
 func PlusTimetzInterval(timetz unsafe.Pointer, interv *Interval) (_r0 unsafe.Pointer, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.plus_timetz_interval((*C.TimeTzADT)(unsafe.Pointer(timetz)), interv._inner)
+	_cret := C.plus_timetz_interval((*C.TimeTzADT)(unsafe.Pointer(timetz)), interv.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -587,7 +587,7 @@ func TimetzIn(str string, typmod int32) (_r0 unsafe.Pointer, _err error) {
 func TimetzIzone(timetz unsafe.Pointer, zone *Interval) (_r0 unsafe.Pointer, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.timetz_izone((*C.TimeTzADT)(unsafe.Pointer(timetz)), zone._inner)
+	_cret := C.timetz_izone((*C.TimeTzADT)(unsafe.Pointer(timetz)), zone.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}

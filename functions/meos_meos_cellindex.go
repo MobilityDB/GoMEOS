@@ -141,7 +141,7 @@ var _ = unsafe.Pointer(nil)
 func TcellindexGetResolution(temp *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.tcellindex_get_resolution(temp._inner)
+	_cret := C.tcellindex_get_resolution(temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -152,7 +152,7 @@ func TcellindexGetResolution(temp *Temporal) (_r0 *Temporal, _err error) {
 func TcellindexIsValidCell(temp *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.tcellindex_is_valid_cell(temp._inner)
+	_cret := C.tcellindex_is_valid_cell(temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -163,7 +163,7 @@ func TcellindexIsValidCell(temp *Temporal) (_r0 *Temporal, _err error) {
 func TcellindexCellToParent(temp *Temporal, resolution int32) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.tcellindex_cell_to_parent(temp._inner, C.int32_t(resolution))
+	_cret := C.tcellindex_cell_to_parent(temp.Inner(), C.int32_t(resolution))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -174,7 +174,7 @@ func TcellindexCellToParent(temp *Temporal, resolution int32) (_r0 *Temporal, _e
 func TcellindexCellToPoint(temp *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.tcellindex_cell_to_point(temp._inner)
+	_cret := C.tcellindex_cell_to_point(temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -185,7 +185,7 @@ func TcellindexCellToPoint(temp *Temporal) (_r0 *Temporal, _err error) {
 func TcellindexCellToBoundary(temp *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.tcellindex_cell_to_boundary(temp._inner)
+	_cret := C.tcellindex_cell_to_boundary(temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -196,7 +196,7 @@ func TcellindexCellToBoundary(temp *Temporal) (_r0 *Temporal, _err error) {
 func TcellindexCellArea(temp *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.tcellindex_cell_area(temp._inner)
+	_cret := C.tcellindex_cell_area(temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -207,7 +207,7 @@ func TcellindexCellArea(temp *Temporal) (_r0 *Temporal, _err error) {
 func TcellindexAtSTBOX(temp *Temporal, bbox *STBox, border_inc bool) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.tcellindex_at_stbox(temp._inner, bbox._inner, C.bool(border_inc))
+	_cret := C.tcellindex_at_stbox(temp.Inner(), bbox.Inner(), C.bool(border_inc))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -218,7 +218,7 @@ func TcellindexAtSTBOX(temp *Temporal, bbox *STBox, border_inc bool) (_r0 *Tempo
 func TcellindexMinusSTBOX(temp *Temporal, bbox *STBox, border_inc bool) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.tcellindex_minus_stbox(temp._inner, bbox._inner, C.bool(border_inc))
+	_cret := C.tcellindex_minus_stbox(temp.Inner(), bbox.Inner(), C.bool(border_inc))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -229,7 +229,7 @@ func TcellindexMinusSTBOX(temp *Temporal, bbox *STBox, border_inc bool) (_r0 *Te
 func EverOverlapsTcellindexSTBOX(temp *Temporal, bbox *STBox) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.ever_overlaps_tcellindex_stbox(temp._inner, bbox._inner)
+	_cret := C.ever_overlaps_tcellindex_stbox(temp.Inner(), bbox.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -240,7 +240,7 @@ func EverOverlapsTcellindexSTBOX(temp *Temporal, bbox *STBox) (_r0 int, _err err
 func AlwaysOverlapsTcellindexSTBOX(temp *Temporal, bbox *STBox) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.always_overlaps_tcellindex_stbox(temp._inner, bbox._inner)
+	_cret := C.always_overlaps_tcellindex_stbox(temp.Inner(), bbox.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -251,7 +251,7 @@ func AlwaysOverlapsTcellindexSTBOX(temp *Temporal, bbox *STBox) (_r0 int, _err e
 func EverOverlapsSTBOXTcellindex(bbox *STBox, temp *Temporal) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.ever_overlaps_stbox_tcellindex(bbox._inner, temp._inner)
+	_cret := C.ever_overlaps_stbox_tcellindex(bbox.Inner(), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -262,7 +262,7 @@ func EverOverlapsSTBOXTcellindex(bbox *STBox, temp *Temporal) (_r0 int, _err err
 func AlwaysOverlapsSTBOXTcellindex(bbox *STBox, temp *Temporal) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.always_overlaps_stbox_tcellindex(bbox._inner, temp._inner)
+	_cret := C.always_overlaps_stbox_tcellindex(bbox.Inner(), temp.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}

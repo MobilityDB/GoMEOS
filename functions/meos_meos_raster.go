@@ -960,7 +960,7 @@ func RasterClip(rast unsafe.Pointer, bands unsafe.Pointer, nbands int, gs *Geom,
 	}
 	beginCall()
 	defer endCall()
-	_cret := C.raster_clip((*C.struct_Raster)(unsafe.Pointer(rast)), (*C.int)(unsafe.Pointer(bands)), C.int(_n_nbands), gs._inner, (*C.double)(unsafe.Pointer(nodata)), C.int(_n_nnodata), C.bool(crop), C.bool(touched))
+	_cret := C.raster_clip((*C.struct_Raster)(unsafe.Pointer(rast)), (*C.int)(unsafe.Pointer(bands)), C.int(_n_nbands), gs.Inner(), (*C.double)(unsafe.Pointer(nodata)), C.int(_n_nnodata), C.bool(crop), C.bool(touched))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1770,7 +1770,7 @@ func RasterValue(traj *Temporal, rast unsafe.Pointer, band int, exclude_nodata b
 	defer C.free(unsafe.Pointer(_c_resample))
 	beginCall()
 	defer endCall()
-	_cret := C.raster_value(traj._inner, (*C.struct_Raster)(unsafe.Pointer(rast)), C.int(_n_band), C.bool(exclude_nodata), _c_resample)
+	_cret := C.raster_value(traj.Inner(), (*C.struct_Raster)(unsafe.Pointer(rast)), C.int(_n_band), C.bool(exclude_nodata), _c_resample)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1785,7 +1785,7 @@ func RasterAtValue(traj *Temporal, rast unsafe.Pointer, band int, vspan *Span) (
 	}
 	beginCall()
 	defer endCall()
-	_cret := C.raster_at_value(traj._inner, (*C.struct_Raster)(unsafe.Pointer(rast)), C.int(_n_band), vspan._inner)
+	_cret := C.raster_at_value(traj.Inner(), (*C.struct_Raster)(unsafe.Pointer(rast)), C.int(_n_band), vspan.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1800,7 +1800,7 @@ func RasterMinusValue(traj *Temporal, rast unsafe.Pointer, band int, vspan *Span
 	}
 	beginCall()
 	defer endCall()
-	_cret := C.raster_minus_value(traj._inner, (*C.struct_Raster)(unsafe.Pointer(rast)), C.int(_n_band), vspan._inner)
+	_cret := C.raster_minus_value(traj.Inner(), (*C.struct_Raster)(unsafe.Pointer(rast)), C.int(_n_band), vspan.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1815,7 +1815,7 @@ func ErasterValue(traj *Temporal, rast unsafe.Pointer, band int, vspan *Span) (_
 	}
 	beginCall()
 	defer endCall()
-	_cret := C.eraster_value(traj._inner, (*C.struct_Raster)(unsafe.Pointer(rast)), C.int(_n_band), vspan._inner)
+	_cret := C.eraster_value(traj.Inner(), (*C.struct_Raster)(unsafe.Pointer(rast)), C.int(_n_band), vspan.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1830,7 +1830,7 @@ func ArasterValue(traj *Temporal, rast unsafe.Pointer, band int, vspan *Span) (_
 	}
 	beginCall()
 	defer endCall()
-	_cret := C.araster_value(traj._inner, (*C.struct_Raster)(unsafe.Pointer(rast)), C.int(_n_band), vspan._inner)
+	_cret := C.araster_value(traj.Inner(), (*C.struct_Raster)(unsafe.Pointer(rast)), C.int(_n_band), vspan.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1847,7 +1847,7 @@ func RasterValueGdal(traj *Temporal, path string, band int) (_r0 *Temporal, _err
 	}
 	beginCall()
 	defer endCall()
-	_cret := C.raster_value_gdal(traj._inner, _c_path, C.int(_n_band))
+	_cret := C.raster_value_gdal(traj.Inner(), _c_path, C.int(_n_band))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1864,7 +1864,7 @@ func RasterAtValueGdal(traj *Temporal, path string, band int, vspan *Span) (_r0 
 	}
 	beginCall()
 	defer endCall()
-	_cret := C.raster_at_value_gdal(traj._inner, _c_path, C.int(_n_band), vspan._inner)
+	_cret := C.raster_at_value_gdal(traj.Inner(), _c_path, C.int(_n_band), vspan.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1881,7 +1881,7 @@ func RasterMinusValueGdal(traj *Temporal, path string, band int, vspan *Span) (_
 	}
 	beginCall()
 	defer endCall()
-	_cret := C.raster_minus_value_gdal(traj._inner, _c_path, C.int(_n_band), vspan._inner)
+	_cret := C.raster_minus_value_gdal(traj.Inner(), _c_path, C.int(_n_band), vspan.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1898,7 +1898,7 @@ func ErasterValueGdal(traj *Temporal, path string, band int, vspan *Span) (_r0 i
 	}
 	beginCall()
 	defer endCall()
-	_cret := C.eraster_value_gdal(traj._inner, _c_path, C.int(_n_band), vspan._inner)
+	_cret := C.eraster_value_gdal(traj.Inner(), _c_path, C.int(_n_band), vspan.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1915,7 +1915,7 @@ func ArasterValueGdal(traj *Temporal, path string, band int, vspan *Span) (_r0 i
 	}
 	beginCall()
 	defer endCall()
-	_cret := C.araster_value_gdal(traj._inner, _c_path, C.int(_n_band), vspan._inner)
+	_cret := C.araster_value_gdal(traj.Inner(), _c_path, C.int(_n_band), vspan.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1926,7 +1926,7 @@ func ArasterValueGdal(traj *Temporal, path string, band int, vspan *Span) (_r0 i
 func RasterTileValueQuadbin(traj *Temporal, pixels unsafe.Pointer, pixels_size uint, width int32, height int32, quadbin Quadbin, pixtype MeosPixType, nodata float64, has_nodata bool) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.raster_tile_value_quadbin(traj._inner, (*C.uint8_t)(unsafe.Pointer(pixels)), C.size_t(pixels_size), C.int32_t(width), C.int32_t(height), C.Quadbin(quadbin), C.MeosPixType(pixtype), C.double(nodata), C.bool(has_nodata))
+	_cret := C.raster_tile_value_quadbin(traj.Inner(), (*C.uint8_t)(unsafe.Pointer(pixels)), C.size_t(pixels_size), C.int32_t(width), C.int32_t(height), C.Quadbin(quadbin), C.MeosPixType(pixtype), C.double(nodata), C.bool(has_nodata))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1938,7 +1938,7 @@ func TfloatAsCoveragejson(temp *Temporal, traj *Temporal) (_r0 string, _err erro
 	var _size C.size_t
 	beginCall()
 	defer endCall()
-	_cret := C.tfloat_as_coveragejson(temp._inner, traj._inner, &_size)
+	_cret := C.tfloat_as_coveragejson(temp.Inner(), traj.Inner(), &_size)
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1950,7 +1950,7 @@ func TfloatAsCoveragejson(temp *Temporal, traj *Temporal) (_r0 string, _err erro
 func RasterTileValue(traj *Temporal, rq unsafe.Pointer) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.raster_tile_value(traj._inner, (*C.struct_Raquet)(unsafe.Pointer(rq)))
+	_cret := C.raster_tile_value(traj.Inner(), (*C.struct_Raquet)(unsafe.Pointer(rq)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1965,7 +1965,7 @@ func RasterTileValueArray(traj *Temporal, rqarr unsafe.Pointer, count int) (_r0 
 	}
 	beginCall()
 	defer endCall()
-	_cret := C.raster_tile_value_array(traj._inner, (**C.struct_Raquet)(unsafe.Pointer(rqarr)), C.int(_n_count))
+	_cret := C.raster_tile_value_array(traj.Inner(), (**C.struct_Raquet)(unsafe.Pointer(rqarr)), C.int(_n_count))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1976,7 +1976,7 @@ func RasterTileValueArray(traj *Temporal, rqarr unsafe.Pointer, count int) (_r0 
 func RasterTileAtValue(traj *Temporal, rq unsafe.Pointer, vspan *Span) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.raster_tile_at_value(traj._inner, (*C.struct_Raquet)(unsafe.Pointer(rq)), vspan._inner)
+	_cret := C.raster_tile_at_value(traj.Inner(), (*C.struct_Raquet)(unsafe.Pointer(rq)), vspan.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1987,7 +1987,7 @@ func RasterTileAtValue(traj *Temporal, rq unsafe.Pointer, vspan *Span) (_r0 *Tem
 func RasterTileMinusValue(traj *Temporal, rq unsafe.Pointer, vspan *Span) (_r0 *Temporal, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.raster_tile_minus_value(traj._inner, (*C.struct_Raquet)(unsafe.Pointer(rq)), vspan._inner)
+	_cret := C.raster_tile_minus_value(traj.Inner(), (*C.struct_Raquet)(unsafe.Pointer(rq)), vspan.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1998,7 +1998,7 @@ func RasterTileMinusValue(traj *Temporal, rq unsafe.Pointer, vspan *Span) (_r0 *
 func ErasterTileValue(traj *Temporal, rq unsafe.Pointer, vspan *Span) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.eraster_tile_value(traj._inner, (*C.struct_Raquet)(unsafe.Pointer(rq)), vspan._inner)
+	_cret := C.eraster_tile_value(traj.Inner(), (*C.struct_Raquet)(unsafe.Pointer(rq)), vspan.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2009,7 +2009,7 @@ func ErasterTileValue(traj *Temporal, rq unsafe.Pointer, vspan *Span) (_r0 int, 
 func ArasterTileValue(traj *Temporal, rq unsafe.Pointer, vspan *Span) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.araster_tile_value(traj._inner, (*C.struct_Raquet)(unsafe.Pointer(rq)), vspan._inner)
+	_cret := C.araster_tile_value(traj.Inner(), (*C.struct_Raquet)(unsafe.Pointer(rq)), vspan.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2024,7 +2024,7 @@ func RasterTileAtValueArray(traj *Temporal, rqarr unsafe.Pointer, count int, vsp
 	}
 	beginCall()
 	defer endCall()
-	_cret := C.raster_tile_at_value_array(traj._inner, (**C.struct_Raquet)(unsafe.Pointer(rqarr)), C.int(_n_count), vspan._inner)
+	_cret := C.raster_tile_at_value_array(traj.Inner(), (**C.struct_Raquet)(unsafe.Pointer(rqarr)), C.int(_n_count), vspan.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2039,7 +2039,7 @@ func RasterTileMinusValueArray(traj *Temporal, rqarr unsafe.Pointer, count int, 
 	}
 	beginCall()
 	defer endCall()
-	_cret := C.raster_tile_minus_value_array(traj._inner, (**C.struct_Raquet)(unsafe.Pointer(rqarr)), C.int(_n_count), vspan._inner)
+	_cret := C.raster_tile_minus_value_array(traj.Inner(), (**C.struct_Raquet)(unsafe.Pointer(rqarr)), C.int(_n_count), vspan.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2054,7 +2054,7 @@ func ErasterTileValueArray(traj *Temporal, rqarr unsafe.Pointer, count int, vspa
 	}
 	beginCall()
 	defer endCall()
-	_cret := C.eraster_tile_value_array(traj._inner, (**C.struct_Raquet)(unsafe.Pointer(rqarr)), C.int(_n_count), vspan._inner)
+	_cret := C.eraster_tile_value_array(traj.Inner(), (**C.struct_Raquet)(unsafe.Pointer(rqarr)), C.int(_n_count), vspan.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2069,7 +2069,7 @@ func ArasterTileValueArray(traj *Temporal, rqarr unsafe.Pointer, count int, vspa
 	}
 	beginCall()
 	defer endCall()
-	_cret := C.araster_tile_value_array(traj._inner, (**C.struct_Raquet)(unsafe.Pointer(rqarr)), C.int(_n_count), vspan._inner)
+	_cret := C.araster_tile_value_array(traj.Inner(), (**C.struct_Raquet)(unsafe.Pointer(rqarr)), C.int(_n_count), vspan.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2088,7 +2088,7 @@ func RasterValueSeries(traj *Temporal, rasts unsafe.Pointer, spans *Span, count 
 	}
 	beginCall()
 	defer endCall()
-	_cret := C.raster_value_series(traj._inner, (**C.struct_Raster)(unsafe.Pointer(rasts)), spans._inner, C.int(_n_count), C.int(_n_band))
+	_cret := C.raster_value_series(traj.Inner(), (**C.struct_Raster)(unsafe.Pointer(rasts)), spans.Inner(), C.int(_n_count), C.int(_n_band))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2107,7 +2107,7 @@ func RasterAtValueSeries(traj *Temporal, rasts unsafe.Pointer, spans *Span, coun
 	}
 	beginCall()
 	defer endCall()
-	_cret := C.raster_at_value_series(traj._inner, (**C.struct_Raster)(unsafe.Pointer(rasts)), spans._inner, C.int(_n_count), C.int(_n_band), vspan._inner)
+	_cret := C.raster_at_value_series(traj.Inner(), (**C.struct_Raster)(unsafe.Pointer(rasts)), spans.Inner(), C.int(_n_count), C.int(_n_band), vspan.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2126,7 +2126,7 @@ func RasterMinusValueSeries(traj *Temporal, rasts unsafe.Pointer, spans *Span, c
 	}
 	beginCall()
 	defer endCall()
-	_cret := C.raster_minus_value_series(traj._inner, (**C.struct_Raster)(unsafe.Pointer(rasts)), spans._inner, C.int(_n_count), C.int(_n_band), vspan._inner)
+	_cret := C.raster_minus_value_series(traj.Inner(), (**C.struct_Raster)(unsafe.Pointer(rasts)), spans.Inner(), C.int(_n_count), C.int(_n_band), vspan.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2145,7 +2145,7 @@ func ErasterValueSeries(traj *Temporal, rasts unsafe.Pointer, spans *Span, count
 	}
 	beginCall()
 	defer endCall()
-	_cret := C.eraster_value_series(traj._inner, (**C.struct_Raster)(unsafe.Pointer(rasts)), spans._inner, C.int(_n_count), C.int(_n_band), vspan._inner)
+	_cret := C.eraster_value_series(traj.Inner(), (**C.struct_Raster)(unsafe.Pointer(rasts)), spans.Inner(), C.int(_n_count), C.int(_n_band), vspan.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2164,7 +2164,7 @@ func ArasterValueSeries(traj *Temporal, rasts unsafe.Pointer, spans *Span, count
 	}
 	beginCall()
 	defer endCall()
-	_cret := C.araster_value_series(traj._inner, (**C.struct_Raster)(unsafe.Pointer(rasts)), spans._inner, C.int(_n_count), C.int(_n_band), vspan._inner)
+	_cret := C.araster_value_series(traj.Inner(), (**C.struct_Raster)(unsafe.Pointer(rasts)), spans.Inner(), C.int(_n_count), C.int(_n_band), vspan.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2179,7 +2179,7 @@ func RasterTileValueSeries(traj *Temporal, rqarr unsafe.Pointer, spans *Span, co
 	}
 	beginCall()
 	defer endCall()
-	_cret := C.raster_tile_value_series(traj._inner, (**C.struct_Raquet)(unsafe.Pointer(rqarr)), spans._inner, C.int(_n_count))
+	_cret := C.raster_tile_value_series(traj.Inner(), (**C.struct_Raquet)(unsafe.Pointer(rqarr)), spans.Inner(), C.int(_n_count))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2194,7 +2194,7 @@ func RasterTileAtValueSeries(traj *Temporal, rqarr unsafe.Pointer, spans *Span, 
 	}
 	beginCall()
 	defer endCall()
-	_cret := C.raster_tile_at_value_series(traj._inner, (**C.struct_Raquet)(unsafe.Pointer(rqarr)), spans._inner, C.int(_n_count), vspan._inner)
+	_cret := C.raster_tile_at_value_series(traj.Inner(), (**C.struct_Raquet)(unsafe.Pointer(rqarr)), spans.Inner(), C.int(_n_count), vspan.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2209,7 +2209,7 @@ func RasterTileMinusValueSeries(traj *Temporal, rqarr unsafe.Pointer, spans *Spa
 	}
 	beginCall()
 	defer endCall()
-	_cret := C.raster_tile_minus_value_series(traj._inner, (**C.struct_Raquet)(unsafe.Pointer(rqarr)), spans._inner, C.int(_n_count), vspan._inner)
+	_cret := C.raster_tile_minus_value_series(traj.Inner(), (**C.struct_Raquet)(unsafe.Pointer(rqarr)), spans.Inner(), C.int(_n_count), vspan.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2224,7 +2224,7 @@ func ErasterTileValueSeries(traj *Temporal, rqarr unsafe.Pointer, spans *Span, c
 	}
 	beginCall()
 	defer endCall()
-	_cret := C.eraster_tile_value_series(traj._inner, (**C.struct_Raquet)(unsafe.Pointer(rqarr)), spans._inner, C.int(_n_count), vspan._inner)
+	_cret := C.eraster_tile_value_series(traj.Inner(), (**C.struct_Raquet)(unsafe.Pointer(rqarr)), spans.Inner(), C.int(_n_count), vspan.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -2239,7 +2239,7 @@ func ArasterTileValueSeries(traj *Temporal, rqarr unsafe.Pointer, spans *Span, c
 	}
 	beginCall()
 	defer endCall()
-	_cret := C.araster_tile_value_series(traj._inner, (**C.struct_Raquet)(unsafe.Pointer(rqarr)), spans._inner, C.int(_n_count), vspan._inner)
+	_cret := C.araster_tile_value_series(traj.Inner(), (**C.struct_Raquet)(unsafe.Pointer(rqarr)), spans.Inner(), C.int(_n_count), vspan.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
