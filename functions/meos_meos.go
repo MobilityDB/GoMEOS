@@ -9623,6 +9623,17 @@ func SpanStatsMake(spans *Span, count int, nbins int) (_r0 unsafe.Pointer, _err 
 	return unsafe.Pointer(_cret), nil
 }
 
+// SpanStatsSel wraps MEOS C function span_stats_sel.
+func SpanStatsSel(stats unsafe.Pointer, oper MeosOper, s *Span) (_r0 float64, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.span_stats_sel((*C.struct_SpanStats)(unsafe.Pointer(stats)), C.MeosOper(oper), s._inner)
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return float64(_cret), nil
+}
+
 // SpanStatsSerialize wraps MEOS C function span_stats_serialize.
 func SpanStatsSerialize(stats unsafe.Pointer, size_out unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	beginCall()

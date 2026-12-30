@@ -671,6 +671,58 @@ const (
 	LINEAR      InterpType = 3
 )
 
+type MeosOper C.MeosOper
+
+const (
+	UNKNOWN_OP        MeosOper = 0
+	EQ_OP             MeosOper = 1
+	NE_OP             MeosOper = 2
+	LT_OP             MeosOper = 3
+	LE_OP             MeosOper = 4
+	GT_OP             MeosOper = 5
+	GE_OP             MeosOper = 6
+	ADJACENT_OP       MeosOper = 7
+	UNION_OP          MeosOper = 8
+	MINUS_OP          MeosOper = 9
+	INTERSECT_OP      MeosOper = 10
+	OVERLAPS_OP       MeosOper = 11
+	CONTAINS_OP       MeosOper = 12
+	CONTAINED_OP      MeosOper = 13
+	SAME_OP           MeosOper = 14
+	LEFT_OP           MeosOper = 15
+	OVERLEFT_OP       MeosOper = 16
+	RIGHT_OP          MeosOper = 17
+	OVERRIGHT_OP      MeosOper = 18
+	BELOW_OP          MeosOper = 19
+	OVERBELOW_OP      MeosOper = 20
+	ABOVE_OP          MeosOper = 21
+	OVERABOVE_OP      MeosOper = 22
+	FRONT_OP          MeosOper = 23
+	OVERFRONT_OP      MeosOper = 24
+	BACK_OP           MeosOper = 25
+	OVERBACK_OP       MeosOper = 26
+	BEFORE_OP         MeosOper = 27
+	OVERBEFORE_OP     MeosOper = 28
+	AFTER_OP          MeosOper = 29
+	OVERAFTER_OP      MeosOper = 30
+	EVEREQ_OP         MeosOper = 31
+	EVERNE_OP         MeosOper = 32
+	EVERLT_OP         MeosOper = 33
+	EVERLE_OP         MeosOper = 34
+	EVERGT_OP         MeosOper = 35
+	EVERGE_OP         MeosOper = 36
+	ALWAYSEQ_OP       MeosOper = 37
+	ALWAYSNE_OP       MeosOper = 38
+	ALWAYSLT_OP       MeosOper = 39
+	ALWAYSLE_OP       MeosOper = 40
+	ALWAYSGT_OP       MeosOper = 41
+	ALWAYSGE_OP       MeosOper = 42
+	TEMPCONTAINS_OP   MeosOper = 43
+	TEMPCONTAINED_OP  MeosOper = 44
+	EVEROVERLAPS_OP   MeosOper = 45
+	ALWAYSOVERLAPS_OP MeosOper = 46
+)
+
 type IndexSearchOp C.IndexSearchOp
 
 const (
@@ -797,58 +849,6 @@ const (
 	T_TS2CELL        MeosType = 87
 	T_RASTER         MeosType = 88
 	NUM_MEOS_TYPES   MeosType = 89
-)
-
-type MeosOper C.MeosOper
-
-const (
-	UNKNOWN_OP        MeosOper = 0
-	EQ_OP             MeosOper = 1
-	NE_OP             MeosOper = 2
-	LT_OP             MeosOper = 3
-	LE_OP             MeosOper = 4
-	GT_OP             MeosOper = 5
-	GE_OP             MeosOper = 6
-	ADJACENT_OP       MeosOper = 7
-	UNION_OP          MeosOper = 8
-	MINUS_OP          MeosOper = 9
-	INTERSECT_OP      MeosOper = 10
-	OVERLAPS_OP       MeosOper = 11
-	CONTAINS_OP       MeosOper = 12
-	CONTAINED_OP      MeosOper = 13
-	SAME_OP           MeosOper = 14
-	LEFT_OP           MeosOper = 15
-	OVERLEFT_OP       MeosOper = 16
-	RIGHT_OP          MeosOper = 17
-	OVERRIGHT_OP      MeosOper = 18
-	BELOW_OP          MeosOper = 19
-	OVERBELOW_OP      MeosOper = 20
-	ABOVE_OP          MeosOper = 21
-	OVERABOVE_OP      MeosOper = 22
-	FRONT_OP          MeosOper = 23
-	OVERFRONT_OP      MeosOper = 24
-	BACK_OP           MeosOper = 25
-	OVERBACK_OP       MeosOper = 26
-	BEFORE_OP         MeosOper = 27
-	OVERBEFORE_OP     MeosOper = 28
-	AFTER_OP          MeosOper = 29
-	OVERAFTER_OP      MeosOper = 30
-	EVEREQ_OP         MeosOper = 31
-	EVERNE_OP         MeosOper = 32
-	EVERLT_OP         MeosOper = 33
-	EVERLE_OP         MeosOper = 34
-	EVERGT_OP         MeosOper = 35
-	EVERGE_OP         MeosOper = 36
-	ALWAYSEQ_OP       MeosOper = 37
-	ALWAYSNE_OP       MeosOper = 38
-	ALWAYSLT_OP       MeosOper = 39
-	ALWAYSLE_OP       MeosOper = 40
-	ALWAYSGT_OP       MeosOper = 41
-	ALWAYSGE_OP       MeosOper = 42
-	TEMPCONTAINS_OP   MeosOper = 43
-	TEMPCONTAINED_OP  MeosOper = 44
-	EVEROVERLAPS_OP   MeosOper = 45
-	ALWAYSOVERLAPS_OP MeosOper = 46
 )
 
 type SkipListType C.SkipListType

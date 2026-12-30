@@ -120,6 +120,21 @@ func SpanStatsMake(spans []*Span, nbins int) (*SpanStats, error) {
 	return SpanStatsFromPointer(_r0), nil
 }
 
+// Sel is MEOS span_stats_sel.
+func (x *SpanStats) Sel(oper string, s *Span) (float64, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(s)
+	_e_oper, _err := functions.MeosoperFromString(oper)
+	if _err != nil {
+		return 0, _err
+	}
+	_r0, _err := functions.SpanStatsSel(x.Pointer(), _e_oper, functions.SpanFromPointer(s.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
 // Serialize is MEOS span_stats_serialize.
 func (x *SpanStats) Serialize() ([]byte, error) {
 	defer runtime.KeepAlive(x)
