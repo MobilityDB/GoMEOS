@@ -50,17 +50,27 @@ func ExampleTPoint_Coords() {
 	// [1 4] [2 5] [3 6] [0 86400000000] <nil>
 }
 
-// The values of the pixels, row by row, and which of them the band states as nodata.
+// The values of the pixels, row by row, a pixel of no data nil unless the nodata
+// value is asked for.
 func ExampleRaster_DumpValues() {
 	empty, _ := types.RasterMakeEmpty(2, 1, 0, 1, 1, -1, 0, 0, 3857)
 	band, _ := empty.AddBand(1, "64BF", 5, -1, true)
 	value := 7.0
 	rast, _ := band.SetValues(1, 1, 1, [][]*float64{{&value, nil}}, nil, false)
-	fmt.Println(rast.DumpValues(1, true))
-	fmt.Println(rast.DumpValues(1, false))
+	for _, excludeNodata := range []bool{true, false} {
+		values, err := rast.DumpValues(1, excludeNodata)
+		for _, v := range values {
+			if v == nil {
+				fmt.Print("nil ")
+			} else {
+				fmt.Print(*v, " ")
+			}
+		}
+		fmt.Println(err)
+	}
 	// Output:
-	// [7 -1] [false true] <nil>
-	// [7 -1] [false false] <nil>
+	// 7 nil <nil>
+	// 7 -1 <nil>
 }
 
 // The cells of the histogram of 100 points at (k, k), and the values of the cells,

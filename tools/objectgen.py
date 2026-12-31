@@ -853,8 +853,26 @@ class Generator:
                     at = f"_l_{go_name}"
                 rets.append(f"[]{got[1]}")
                 outs.append(at)
+            flags = {(s.get("arrayShape") or {}).get("nulls")
+                     for s in f.get("sqlSignatures") or []} - {None}
+            if flags and [*row_slots.values()] == [*flags]:
+                # The filled array flags the absent elements of the answered one (the
+                # nodata pixels of dumpValues), so the element is a pointer, nil where it
+                # is flagged, as an absent value of a block a method takes is.
+                value, flag = outs
+                lines.append(f"\t_vals := make([]*{gotype}, len({value}))\n"
+                             f"\tfor _i := range {value} {{\n"
+                             f"\t\tif _i >= len({flag}) || !{flag}[_i] {{\n"
+                             f"\t\t\t_vals[_i] = &{value}[_i]\n\t\t}}\n\t}}")
+                rets, outs = [f"[]*{gotype}"], ["_vals"]
+            record = None
+            if entry.get("record"):
+                names = ["", *row_slots.values()]
+                record = self.record_of(entry, f, dict(zip(names, zip(rets, outs))))
+                rets, outs = [record[0]], [record[1]]
             body.append(f"\t_r0, _err := {call}")
-            body.append(f"\tif _err != nil {{\n\t\treturn {'nil, ' * len(rets)}_err\n\t}}")
+            failed = f"{record[0]}{{}}, " if record else "nil, " * len(rets)
+            body.append(f"\tif _err != nil {{\n\t\treturn {failed}_err\n\t}}")
             body += lines
             body.append(f"\treturn {', '.join(outs)}, nil")
         elif answers_bytes:
@@ -992,10 +1010,16 @@ class Generator:
         if len(outs) != len(written):
             raise ValueError(f"{f['name']}: {len(outs)} parameters are written and "
                              f"{len(written)} values are read")
-        values = dict(zip(outs, written))
+        return self.record_of(entry, f, {**dict(zip(outs, written)), "": result})
+
+    def record_of(self, entry: dict, f: dict, values: dict) -> tuple[str, str]:
+        """`(type, expression)` of the record the catalog states for a member, as
+        #answered_record answers it, `values` giving the Go type and expression of
+        each field by the parameter MEOS writes it through, the result under ""."""
+        stated = entry["record"]
         rec, fields, exprs = stated["name"], [], []
         for field in stated["fields"]:
-            value = result if field.get("result") else values.get(field["param"])
+            value = values.get("" if field.get("result") else field["param"])
             if value is None:
                 raise ValueError(f"{f['name']}: no value answers the field {field['name']} of {rec}")
             fields.append((pascal(field["name"]), value[0]))

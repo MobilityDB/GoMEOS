@@ -1224,10 +1224,10 @@ func GeomUnion2d(gs1 *Geom, gs2 *Geom) (_r0 *Geom, _err error) {
 }
 
 // LineInterpolatePoint wraps MEOS C function line_interpolate_point.
-func LineInterpolatePoint(gs *Geom, distance_fraction float64, repeat bool) (_r0 *Geom, _err error) {
+func LineInterpolatePoint(gs *Geom, distance_fraction float64, repeat bool, spheroid bool) (_r0 *Geom, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.line_interpolate_point(gs.Inner(), C.double(distance_fraction), C.bool(repeat))
+	_cret := C.line_interpolate_point(gs.Inner(), C.double(distance_fraction), C.bool(repeat), C.bool(spheroid))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1235,10 +1235,10 @@ func LineInterpolatePoint(gs *Geom, distance_fraction float64, repeat bool) (_r0
 }
 
 // LineLocatePoint wraps MEOS C function line_locate_point.
-func LineLocatePoint(gs1 *Geom, gs2 *Geom) (_r0 float64, _err error) {
+func LineLocatePoint(gs1 *Geom, gs2 *Geom, spheroid bool) (_r0 float64, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.line_locate_point(gs1.Inner(), gs2.Inner())
+	_cret := C.line_locate_point(gs1.Inner(), gs2.Inner(), C.bool(spheroid))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1246,10 +1246,10 @@ func LineLocatePoint(gs1 *Geom, gs2 *Geom) (_r0 float64, _err error) {
 }
 
 // LineSubstring wraps MEOS C function line_substring.
-func LineSubstring(gs *Geom, origin float64, to float64) (_r0 *Geom, _err error) {
+func LineSubstring(gs *Geom, origin float64, to float64, spheroid bool) (_r0 *Geom, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.line_substring(gs.Inner(), C.double(origin), C.double(to))
+	_cret := C.line_substring(gs.Inner(), C.double(origin), C.double(to), C.bool(spheroid))
 	if _err = meosError(); _err != nil {
 		return
 	}
