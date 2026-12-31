@@ -25,8 +25,8 @@
 
 package types_test
 
-// The arrays MEOS fills beside the array it answers, each a result after it
-// (#filled_array of tools/objectgen.py), as #ExampleTInt_Unnest of
+// The arrays MEOS fills beside the array it answers, the fields of one record
+// (#record_of of tools/objectgen.py), as #ExampleTInt_Unnest of
 // example_rows_test.go reads the ones that are columns of rows.
 
 import (
@@ -43,7 +43,8 @@ func ExampleTPoint_Coords() {
 		"[Point Z(1 2 3)@2000-01-01, Point Z(4 5 6)@2000-01-02]",
 	} {
 		t, _ := types.TGeomPointFromText(s)
-		fmt.Println(t.Coords())
+		coords, err := t.Coords()
+		fmt.Println(coords.Xcoords, coords.Ycoords, coords.Zcoords, coords.Times, err)
 	}
 	// Output:
 	// [1 3] [2 4] [] [0 86400000000] <nil>
@@ -82,12 +83,12 @@ func ExampleNDStats_Histogram() {
 		temps = append(temps, &t.Temporal)
 	}
 	stats, _ := types.NDStatsMake(temps, 100)
-	cells, values, err := stats.Histogram()
+	cells, err := stats.Histogram()
 	total := 0.0
-	for _, v := range values {
+	for _, v := range cells.Values {
 		total += v
 	}
-	fmt.Printf("%v %.6f %v\n", len(cells) == len(values), total, err)
+	fmt.Printf("%v %.6f %v\n", len(cells.Boxes) == len(cells.Values), total, err)
 	// Output:
 	// true 100.000000 <nil>
 }

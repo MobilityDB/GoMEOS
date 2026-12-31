@@ -276,7 +276,7 @@ func (x *TPoint) GetZ() (*Temporal, error) {
 }
 
 // Coords is MEOS tpoint_coords.
-func (x *TPoint) Coords() ([]float64, []float64, []float64, []int64, error) {
+func (x *TPoint) Coords() (PointCoords, error) {
 	defer runtime.KeepAlive(x)
 	var _o_ycoords unsafe.Pointer
 	var _o_zcoords unsafe.Pointer
@@ -284,13 +284,13 @@ func (x *TPoint) Coords() ([]float64, []float64, []float64, []int64, error) {
 	var _count int32
 	_r0, _err := functions.TpointCoords(functions.TemporalFromPointer(x.Pointer()), unsafe.Pointer(&_o_ycoords), unsafe.Pointer(&_o_zcoords), unsafe.Pointer(&_o_times), unsafe.Pointer(&_count))
 	if _err != nil {
-		return nil, nil, nil, nil, _err
+		return PointCoords{}, _err
 	}
 	_elems := functions.TakeDoubleArray(_r0, _count)
 	_a_ycoords := functions.TakeDoubleArray(_o_ycoords, _count)
 	_a_zcoords := functions.TakeDoubleArray(_o_zcoords, _count)
 	_a_times := functions.TakeTimestampTzArray(_o_times, _count)
-	return _elems, _a_ycoords, _a_zcoords, _a_times, nil
+	return PointCoords{Xcoords: _elems, Ycoords: _a_ycoords, Zcoords: _a_zcoords, Times: _a_times}, nil
 }
 
 // IsSimple is MEOS tpoint_is_simple.

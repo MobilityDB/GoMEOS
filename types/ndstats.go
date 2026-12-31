@@ -170,13 +170,13 @@ func (x *NDStats) Free() error {
 }
 
 // Histogram is MEOS tspatial_stats_histogram.
-func (x *NDStats) Histogram() ([]*STBox, []float64, error) {
+func (x *NDStats) Histogram() (HistogramCells, error) {
 	defer runtime.KeepAlive(x)
 	var _o_values unsafe.Pointer
 	var _count int32
 	_r0, _err := functions.TspatialStatsHistogram(x.Pointer(), unsafe.Pointer(&_o_values), unsafe.Pointer(&_count))
 	if _err != nil {
-		return nil, nil, _err
+		return HistogramCells{}, _err
 	}
 	_elems := functions.TakeSTBoxArray(_r0.Pointer(), _count)
 	_out := make([]*STBox, len(_elems))
@@ -184,7 +184,7 @@ func (x *NDStats) Histogram() ([]*STBox, []float64, error) {
 		_out[_i] = STBoxFromPointer(_e)
 	}
 	_a_values := functions.TakeDoubleArray(_o_values, _count)
-	return _out, _a_values, nil
+	return HistogramCells{Boxes: _out, Values: _a_values}, nil
 }
 
 // Joinsel is MEOS tspatial_stats_joinsel.

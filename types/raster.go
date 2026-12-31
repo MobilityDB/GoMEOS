@@ -50,7 +50,7 @@ func RasterFromPointer(p unsafe.Pointer) *Raster {
 		return nil
 	}
 	v := &Raster{}
-	v.own(p, nil)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.MeosFree(p) })
 	return v
 }
 
