@@ -1243,6 +1243,17 @@ func TgeometryseqsetIn(str string) (_r0 *TSequenceSet, _err error) {
 	return &TSequenceSet{_inner: _cret}, nil
 }
 
+// TspatialToGeomeasIntl wraps MEOS C function tspatial_to_geomeas_intl.
+func TspatialToGeomeasIntl(temp *Temporal) (_r0 *Geom, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.tspatial_to_geomeas_intl(temp.Inner())
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Geom{_inner: _cret}, nil
+}
+
 // TpointTfloatToGeomeasIntl wraps MEOS C function tpoint_tfloat_to_geomeas_intl.
 func TpointTfloatToGeomeasIntl(tpoint *Temporal, meas *Temporal, segmentize bool) (_r0 bool, _r1 *Geom, _err error) {
 	var _out_result *C.GSERIALIZED

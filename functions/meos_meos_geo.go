@@ -3743,6 +3743,17 @@ func TpointTfloatToGeomeas(tpoint *Temporal, measure *Temporal, segmentize bool)
 	return bool(_cret), &Geom{_inner: _out_result}, nil
 }
 
+// TgeoToGeomeas wraps MEOS C function tgeo_to_geomeas.
+func TgeoToGeomeas(temp *Temporal) (_r0 *Geom, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.tgeo_to_geomeas(temp.Inner())
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Geom{_inner: _cret}, nil
+}
+
 // TpointToGeomeas wraps MEOS C function tpoint_to_geomeas.
 func TpointToGeomeas(tpoint *Temporal, segmentize bool) (_r0 *Geom, _err error) {
 	beginCall()

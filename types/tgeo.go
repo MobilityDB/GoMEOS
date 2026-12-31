@@ -126,6 +126,16 @@ func TGeoFromBaseTstzspanset(gs *Geo, ss *SpanSet, interp string) (*Temporal, er
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
+// ToGeomeas is MEOS tgeo_to_geomeas.
+func (x *TGeo) ToGeomeas() (*Geo, error) {
+	defer runtime.KeepAlive(x)
+	_r0, _err := functions.TgeoToGeomeas(functions.TemporalFromPointer(x.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return GeoFromPointer(_r0.Pointer()), nil
+}
+
 // Centroid is MEOS tgeo_centroid.
 func (x *TGeo) Centroid(spheroid bool) (*Temporal, error) {
 	defer runtime.KeepAlive(x)

@@ -255,6 +255,16 @@ func (x *TCBuffer) ToTfloat() (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
+// ToGeomeas is MEOS tcbuffer_to_geomeas.
+func (x *TCBuffer) ToGeomeas() (*Geo, error) {
+	defer runtime.KeepAlive(x)
+	_r0, _err := functions.TcbufferToGeomeas(functions.TemporalFromPointer(x.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return GeoFromPointer(_r0.Pointer()), nil
+}
+
 // ToTgeompoint is MEOS tcbuffer_to_tgeompoint.
 func (x *TCBuffer) ToTgeompoint() (*Temporal, error) {
 	defer runtime.KeepAlive(x)
