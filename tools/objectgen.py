@@ -1428,9 +1428,11 @@ class Generator:
         """The release the catalog states for a value of the class, read on the C
         type of the class or of its nearest ancestor naming one: the one
         `release` every function answering one value of that type the caller
-        owns states (meos_free or a releaser's name), else None, where it states
-        none or no single one. A `shape.arrayReturn` answers views into one
-        block and states none. #release_of of MEOS.NET's tools/objectgen.py."""
+        owns states (meos_free or a releaser's name), or, of the several that
+        families of values state (`tspatial_stats_free` and `geo_stats_free` of
+        an NDStats), the `free` member of the class; None where it states none.
+        A `shape.arrayReturn` answers views into one block and states none.
+        #release_of of MEOS.NET's tools/objectgen.py."""
         if not hasattr(self, "_release_by_ctype"):
             self._release_by_ctype: dict[str, set] = {}
             for f in self.m.functions.values():
@@ -1454,6 +1456,9 @@ class Generator:
             if ct in TEMPORAL_STRUCTS:
                 ct = "Temporal"
             stated = self._release_by_ctype.get(ct) or set()
+            if len(stated) > 1:
+                own = self.m.om["classes"][c].get("methods") or []
+                stated = stated & {e["function"] for e in own if e["ooName"] == "free"}
             return next(iter(stated)) if len(stated) == 1 else None
         # A class whose chain names no C type (Value, Box, Collection) holds the
         # values of its subclasses, released as MEOS.NET's base constructor

@@ -252,3 +252,33 @@ func TestAppendLeavesTheSequence(t *testing.T) {
 		t.Fatalf("%d appends released %d values, want %d", n, got, 3*n)
 	}
 }
+
+// TestStatisticsAreReleasedOnce reads #freed, as #TestFreeReleasesOnce does, over
+// the statistics of an array of points, which the function made for them
+// releases, by Free or by the collector.
+func TestStatisticsAreReleasedOnce(t *testing.T) {
+	const n = 100
+	var temps []*Temporal
+	for k := 0; k < 100; k++ {
+		p, err := TGeomPointFromText(fmt.Sprintf("Point(%d %d)@2000-01-01", k, k))
+		if err != nil {
+			t.Fatal(err)
+		}
+		temps = append(temps, &p.Temporal)
+	}
+	before := freed.Load()
+	for i := 0; i < n; i++ {
+		stats, err := NDStatsMake(temps, 100)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if i%2 == 0 {
+			stats.Free()
+		}
+	}
+	got := releasedAtLeast(before, n)
+	runtime.KeepAlive(temps)
+	if got != n {
+		t.Fatalf("%d statistics released %d values, want %d", n, got, n)
+	}
+}
