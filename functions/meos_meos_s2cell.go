@@ -1157,6 +1157,17 @@ func Ts2cellToTgeompoint(temp *Temporal) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
+// Ts2cellToTgeometry wraps MEOS C function ts2cell_to_tgeometry.
+func Ts2cellToTgeometry(temp *Temporal) (_r0 *Temporal, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.ts2cell_to_tgeometry(temp.Inner())
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Temporal{_inner: _cret}, nil
+}
+
 // TgeogpointToTs2cell wraps MEOS C function tgeogpoint_to_ts2cell.
 func TgeogpointToTs2cell(temp *Temporal, resolution int32, border_inc bool) (_r0 *Temporal, _err error) {
 	beginCall()

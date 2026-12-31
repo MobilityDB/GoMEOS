@@ -196,6 +196,16 @@ func (x *TS2Cell) ToTgeompoint() (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
+// ToTgeometry is MEOS ts2cell_to_tgeometry.
+func (x *TS2Cell) ToTgeometry() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	_r0, _err := functions.Ts2cellToTgeometry(functions.TemporalFromPointer(x.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
 // AtValue is MEOS ts2cell_at_value.
 func (x *TS2Cell) AtValue(cell S2Cell) (*Temporal, error) {
 	defer runtime.KeepAlive(x)

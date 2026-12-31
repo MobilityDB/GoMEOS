@@ -101,6 +101,26 @@ func (x *SpatialSet) AsHexEWKB(variant uint8) (string, error) {
 	return _r0, nil
 }
 
+// ToGeom is MEOS spatialset_to_geom.
+func (x *SpatialSet) ToGeom() (*Geo, error) {
+	defer runtime.KeepAlive(x)
+	_r0, _err := functions.SpatialsetToGeom(functions.SetFromPointer(x.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return GeoFromPointer(_r0.Pointer()), nil
+}
+
+// ToGeog is MEOS spatialset_to_geog.
+func (x *SpatialSet) ToGeog() (*Geo, error) {
+	defer runtime.KeepAlive(x)
+	_r0, _err := functions.SpatialsetToGeog(functions.SetFromPointer(x.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return GeoFromPointer(_r0.Pointer()), nil
+}
+
 // SetSRID is MEOS spatialset_set_srid.
 func (x *SpatialSet) SetSRID(srid int32) (*Set, error) {
 	defer runtime.KeepAlive(x)

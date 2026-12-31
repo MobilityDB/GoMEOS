@@ -196,6 +196,16 @@ func (x *TQuadbin) ToTgeogpoint() (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
+// ToTgeography is MEOS tquadbin_to_tgeography.
+func (x *TQuadbin) ToTgeography() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	_r0, _err := functions.TquadbinToTgeography(functions.TemporalFromPointer(x.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
 // AtValue is MEOS tquadbin_at_value.
 func (x *TQuadbin) AtValue(cell Quadbin) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
