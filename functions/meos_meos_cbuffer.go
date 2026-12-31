@@ -1164,6 +1164,17 @@ func TcbufferToTfloat(temp *Temporal) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
+// TcbufferToGeomeas wraps MEOS C function tcbuffer_to_geomeas.
+func TcbufferToGeomeas(temp *Temporal) (_r0 *Geom, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.tcbuffer_to_geomeas(temp.Inner())
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Geom{_inner: _cret}, nil
+}
+
 // TcbufferToTgeompoint wraps MEOS C function tcbuffer_to_tgeompoint.
 func TcbufferToTgeompoint(temp *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
