@@ -307,6 +307,16 @@ func (x *TH3Index) ToTgeompoint() (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
+// ToTgeometry is MEOS th3index_to_tgeometry.
+func (x *TH3Index) ToTgeometry() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	_r0, _err := functions.Th3indexToTgeometry(functions.TemporalFromPointer(x.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
 // AreNeighborCells is MEOS th3index_are_neighbor_cells.
 func (x *TH3Index) AreNeighborCells(dest *Temporal) (*Temporal, error) {
 	defer runtime.KeepAlive(x)

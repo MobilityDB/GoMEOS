@@ -1131,6 +1131,17 @@ func Th3indexToTgeompoint(temp *Temporal) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
+// Th3indexToTgeometry wraps MEOS C function th3index_to_tgeometry.
+func Th3indexToTgeometry(temp *Temporal) (_r0 *Temporal, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.th3index_to_tgeometry(temp.Inner())
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Temporal{_inner: _cret}, nil
+}
+
 // H3indexToSet wraps MEOS C function h3index_to_set.
 func H3indexToSet(cell H3Index) (_r0 *Set, _err error) {
 	beginCall()

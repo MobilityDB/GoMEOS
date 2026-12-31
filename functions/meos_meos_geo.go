@@ -1606,6 +1606,28 @@ func GeosetToGeo(s *Set) (_r0 *Geom, _err error) {
 	return &Geom{_inner: _cret}, nil
 }
 
+// SpatialsetToGeom wraps MEOS C function spatialset_to_geom.
+func SpatialsetToGeom(s *Set) (_r0 *Geom, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.spatialset_to_geom(s.Inner())
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Geom{_inner: _cret}, nil
+}
+
+// SpatialsetToGeog wraps MEOS C function spatialset_to_geog.
+func SpatialsetToGeog(s *Set) (_r0 *Geom, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.spatialset_to_geog(s.Inner())
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Geom{_inner: _cret}, nil
+}
+
 // GeomsetToGeogset wraps MEOS C function geomset_to_geogset.
 func GeomsetToGeogset(s *Set) (_r0 *Set, _err error) {
 	beginCall()

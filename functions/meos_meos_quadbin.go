@@ -1162,6 +1162,17 @@ func TquadbinToTgeogpoint(temp *Temporal) (_r0 *Temporal, _err error) {
 	return &Temporal{_inner: _cret}, nil
 }
 
+// TquadbinToTgeography wraps MEOS C function tquadbin_to_tgeography.
+func TquadbinToTgeography(temp *Temporal) (_r0 *Temporal, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.tquadbin_to_tgeography(temp.Inner())
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Temporal{_inner: _cret}, nil
+}
+
 // TquadbinAtValue wraps MEOS C function tquadbin_at_value.
 func TquadbinAtValue(temp *Temporal, cell Quadbin) (_r0 *Temporal, _err error) {
 	beginCall()
