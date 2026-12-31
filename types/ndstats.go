@@ -48,7 +48,7 @@ func NDStatsFromPointer(p unsafe.Pointer) *NDStats {
 		return nil
 	}
 	v := &NDStats{}
-	v.own(p, nil)
+	v.own(p, func(p unsafe.Pointer) { _ = functions.TspatialStatsFree(p) })
 	return v
 }
 
@@ -159,13 +159,10 @@ func NDStatsDeserialize(bytes []byte) (*NDStats, error) {
 	return NDStatsFromPointer(_r0), nil
 }
 
-// Free is MEOS tspatial_stats_free.
+// Free is MEOS tspatial_stats_free: it releases the value now,
+// as Free does.
 func (x *NDStats) Free() error {
-	defer runtime.KeepAlive(x)
-	if _err := functions.TspatialStatsFree(x.Pointer()); _err != nil {
-		return _err
-	}
-	giveUp(x)
+	x.handle.Free()
 	return nil
 }
 
