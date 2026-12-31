@@ -99,6 +99,12 @@ type H3IndexTsTzSpanSet struct {
 	Time  *TsTzSpanSet
 }
 
+// HistogramCells is the cells of the histogram of spatial statistics as parallel arrays: the box of each cell and its value.
+type HistogramCells struct {
+	Boxes  []*STBox
+	Values []float64
+}
+
 // IndexNeighbor is an entry a nearest-neighbour walk of an index answers: its id and its distance to the query.
 type IndexNeighbor struct {
 	ID       int64
@@ -210,6 +216,14 @@ type PixelAsPoints struct {
 	Val  float64
 	X    int
 	Y    int
+}
+
+// PointCoords is the instants of a temporal point as parallel arrays: the x, y and z coordinates and the timestamps, no z coordinates for a point without Z.
+type PointCoords struct {
+	Xcoords []float64
+	Ycoords []float64
+	Zcoords []float64
+	Times   []int64
 }
 
 // PointTGeo is a row of point_tgeo.

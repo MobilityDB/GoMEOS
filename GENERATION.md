@@ -67,9 +67,9 @@ This document states the rule every MobilityDB binding follows, as MobilityDB's
    save the length of an array or byte buffer the call answers, which sizes it, and the arrays the
    shape lists in `outputArrays`. A method answers those results after its own, so
    `Geometry.MinimumBoundingRadius()` answers the circle's centre and radius, and each array MEOS
-   fills beside the one it answers is a slice after it (#filled_array), so `TPoint.Coords()` answers
-   the x, the y and the z coordinates and the timestamps, or the struct of them where the catalog
-   states their record (`objectModel.records`). An array flagging the absent elements of the
+   fills beside the one it answers is a slice after it (#filled_array), or they are the fields of
+   the struct of the record the catalog states (`objectModel.records`): `TPoint.Coords()` answers
+   the x, the y and the z coordinates and the timestamps in a `PointCoords`. An array flagging the absent elements of the
    answered one (`arrayShape.nulls`) makes them nil: `Raster.DumpValues()` answers a `[]*float64`,
    nil at a nodata pixel. A `bool` function
    answers its values and whether there are any, so `RTreeNNCursor.Next()` answers an id, a
