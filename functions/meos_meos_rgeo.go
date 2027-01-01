@@ -1022,6 +1022,72 @@ func ShortestlineTrgeometryTrgeometry(temp1 *Temporal, temp2 *Temporal) (_r0 *Ge
 	return &Geom{_inner: _cret}, nil
 }
 
+// TcontainsGeoTrgeometry wraps MEOS C function tcontains_geo_trgeometry.
+func TcontainsGeoTrgeometry(gs *Geom, temp *Temporal) (_r0 *Temporal, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.tcontains_geo_trgeometry(gs.Inner(), temp.Inner())
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Temporal{_inner: _cret}, nil
+}
+
+// TcontainsTrgeometryGeo wraps MEOS C function tcontains_trgeometry_geo.
+func TcontainsTrgeometryGeo(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.tcontains_trgeometry_geo(temp.Inner(), gs.Inner())
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Temporal{_inner: _cret}, nil
+}
+
+// TcontainsTrgeometryTrgeometry wraps MEOS C function tcontains_trgeometry_trgeometry.
+func TcontainsTrgeometryTrgeometry(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.tcontains_trgeometry_trgeometry(temp1.Inner(), temp2.Inner())
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Temporal{_inner: _cret}, nil
+}
+
+// TcoversGeoTrgeometry wraps MEOS C function tcovers_geo_trgeometry.
+func TcoversGeoTrgeometry(gs *Geom, temp *Temporal) (_r0 *Temporal, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.tcovers_geo_trgeometry(gs.Inner(), temp.Inner())
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Temporal{_inner: _cret}, nil
+}
+
+// TcoversTrgeometryGeo wraps MEOS C function tcovers_trgeometry_geo.
+func TcoversTrgeometryGeo(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.tcovers_trgeometry_geo(temp.Inner(), gs.Inner())
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Temporal{_inner: _cret}, nil
+}
+
+// TcoversTrgeometryTrgeometry wraps MEOS C function tcovers_trgeometry_trgeometry.
+func TcoversTrgeometryTrgeometry(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.tcovers_trgeometry_trgeometry(temp1.Inner(), temp2.Inner())
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Temporal{_inner: _cret}, nil
+}
+
 // TdisjointGeoTrgeometry wraps MEOS C function tdisjoint_geo_trgeometry.
 func TdisjointGeoTrgeometry(gs *Geom, temp *Temporal) (_r0 *Temporal, _err error) {
 	beginCall()
@@ -1082,6 +1148,39 @@ func TintersectsTrgeometryTrgeometry(temp1 *Temporal, temp2 *Temporal) (_r0 *Tem
 	beginCall()
 	defer endCall()
 	_cret := C.tintersects_trgeometry_trgeometry(temp1.Inner(), temp2.Inner())
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Temporal{_inner: _cret}, nil
+}
+
+// TtouchesGeoTrgeometry wraps MEOS C function ttouches_geo_trgeometry.
+func TtouchesGeoTrgeometry(gs *Geom, temp *Temporal) (_r0 *Temporal, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.ttouches_geo_trgeometry(gs.Inner(), temp.Inner())
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Temporal{_inner: _cret}, nil
+}
+
+// TtouchesTrgeometryGeo wraps MEOS C function ttouches_trgeometry_geo.
+func TtouchesTrgeometryGeo(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.ttouches_trgeometry_geo(temp.Inner(), gs.Inner())
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Temporal{_inner: _cret}, nil
+}
+
+// TtouchesTrgeometryTrgeometry wraps MEOS C function ttouches_trgeometry_trgeometry.
+func TtouchesTrgeometryTrgeometry(temp1 *Temporal, temp2 *Temporal) (_r0 *Temporal, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.ttouches_trgeometry_trgeometry(temp1.Inner(), temp2.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1363,6 +1462,50 @@ func AcontainsGeoTrgeometry(gs *Geom, temp *Temporal) (_r0 int, _err error) {
 	return int(_cret), nil
 }
 
+// EcontainsTrgeometryGeo wraps MEOS C function econtains_trgeometry_geo.
+func EcontainsTrgeometryGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.econtains_trgeometry_geo(temp.Inner(), gs.Inner())
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return int(_cret), nil
+}
+
+// AcontainsTrgeometryGeo wraps MEOS C function acontains_trgeometry_geo.
+func AcontainsTrgeometryGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.acontains_trgeometry_geo(temp.Inner(), gs.Inner())
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return int(_cret), nil
+}
+
+// EcontainsTrgeometryTrgeometry wraps MEOS C function econtains_trgeometry_trgeometry.
+func EcontainsTrgeometryTrgeometry(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.econtains_trgeometry_trgeometry(temp1.Inner(), temp2.Inner())
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return int(_cret), nil
+}
+
+// AcontainsTrgeometryTrgeometry wraps MEOS C function acontains_trgeometry_trgeometry.
+func AcontainsTrgeometryTrgeometry(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.acontains_trgeometry_trgeometry(temp1.Inner(), temp2.Inner())
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return int(_cret), nil
+}
+
 // EcoversGeoTrgeometry wraps MEOS C function ecovers_geo_trgeometry.
 func EcoversGeoTrgeometry(gs *Geom, temp *Temporal) (_r0 int, _err error) {
 	beginCall()
@@ -1401,6 +1544,28 @@ func AcoversTrgeometryGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
 	_cret := C.acovers_trgeometry_geo(temp.Inner(), gs.Inner())
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return int(_cret), nil
+}
+
+// EcoversTrgeometryTrgeometry wraps MEOS C function ecovers_trgeometry_trgeometry.
+func EcoversTrgeometryTrgeometry(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.ecovers_trgeometry_trgeometry(temp1.Inner(), temp2.Inner())
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return int(_cret), nil
+}
+
+// AcoversTrgeometryTrgeometry wraps MEOS C function acovers_trgeometry_trgeometry.
+func AcoversTrgeometryTrgeometry(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.acovers_trgeometry_trgeometry(temp1.Inner(), temp2.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -1467,6 +1632,28 @@ func AtouchesTrgeometryGeo(temp *Temporal, gs *Geom) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
 	_cret := C.atouches_trgeometry_geo(temp.Inner(), gs.Inner())
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return int(_cret), nil
+}
+
+// EtouchesTrgeometryTrgeometry wraps MEOS C function etouches_trgeometry_trgeometry.
+func EtouchesTrgeometryTrgeometry(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.etouches_trgeometry_trgeometry(temp1.Inner(), temp2.Inner())
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return int(_cret), nil
+}
+
+// AtouchesTrgeometryTrgeometry wraps MEOS C function atouches_trgeometry_trgeometry.
+func AtouchesTrgeometryTrgeometry(temp1 *Temporal, temp2 *Temporal) (_r0 int, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.atouches_trgeometry_trgeometry(temp1.Inner(), temp2.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}

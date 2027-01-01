@@ -202,6 +202,17 @@ func (x *CBufferSet) Contains(other any) (bool, error) {
 	return false, fmt.Errorf("Contains of CBufferSet takes no %T", other)
 }
 
+// op_distance_set_cbuffer is MEOS distance_set_cbuffer.
+func (x *CBufferSet) op_distance_set_cbuffer(cb *CBuffer) (float64, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(cb)
+	_r0, _err := functions.DistanceSetCbuffer(functions.SetFromPointer(x.Pointer()), functions.CbufferFromPointer(cb.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
 // op_distance_cbufferset_cbufferset is MEOS distance_cbufferset_cbufferset.
 func (x *CBufferSet) op_distance_cbufferset_cbufferset(s2 *Set) (float64, error) {
 	defer runtime.KeepAlive(x)
@@ -213,9 +224,15 @@ func (x *CBufferSet) op_distance_cbufferset_cbufferset(s2 *Set) (float64, error)
 	return _r0, nil
 }
 
-// Distance is the operator distance of CBufferSet, MEOS distance_cbufferset_cbufferset.
-func (x *CBufferSet) Distance(s2 *Set) (float64, error) {
-	return x.op_distance_cbufferset_cbufferset(s2)
+// Distance is the operator distance of CBufferSet: it calls the MEOS function whose second operand has the type of other.
+func (x *CBufferSet) Distance(other any) (float64, error) {
+	switch v := other.(type) {
+	case *CBuffer:
+		return x.op_distance_set_cbuffer(v)
+	case *Set:
+		return x.op_distance_cbufferset_cbufferset(v)
+	}
+	return 0, fmt.Errorf("Distance of CBufferSet takes no %T", other)
 }
 
 // op_intersection_set_cbuffer is MEOS intersection_set_cbuffer.

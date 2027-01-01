@@ -852,3 +852,45 @@ func TPCPointAppendSequenceAgg(values []*TPCPoint) (*Temporal, error) {
 	}
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
+
+// TPCPointTemporalStats is the aggregate temporalStats: MEOS temporal_stats_transfn over the values, then temporal_stats_finalfn.
+func TPCPointTemporalStats(values []*TPCPoint, nbins int) (*TemporalStats, error) {
+	defer runtime.KeepAlive(values)
+	var _state unsafe.Pointer
+	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
+		_s, _err := functions.TemporalStatsTransfn(_state, functions.TemporalFromPointer(_v.Pointer()), nbins)
+		if _err != nil {
+			return nil, _err
+		}
+		_state = _s
+	}
+	_r0, _err := functions.TemporalStatsFinalfn(_state)
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalStatsFromPointer(_r0), nil
+}
+
+// TPCPointTspatialStats is the aggregate tspatialStats: MEOS tspatial_stats_transfn over the values, then tspatial_stats_finalfn.
+func TPCPointTspatialStats(values []*TPCPoint, nbins int) (*NDStats, error) {
+	defer runtime.KeepAlive(values)
+	var _state unsafe.Pointer
+	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
+		_s, _err := functions.TspatialStatsTransfn(_state, functions.TemporalFromPointer(_v.Pointer()), nbins)
+		if _err != nil {
+			return nil, _err
+		}
+		_state = _s
+	}
+	_r0, _err := functions.TspatialStatsFinalfn(_state)
+	if _err != nil {
+		return nil, _err
+	}
+	return NDStatsFromPointer(_r0), nil
+}

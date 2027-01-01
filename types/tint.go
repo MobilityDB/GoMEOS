@@ -1656,6 +1656,27 @@ func TIntAppendSequenceAgg(values []*TInt) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
+// TIntTemporalStats is the aggregate temporalStats: MEOS temporal_stats_transfn over the values, then temporal_stats_finalfn.
+func TIntTemporalStats(values []*TInt, nbins int) (*TemporalStats, error) {
+	defer runtime.KeepAlive(values)
+	var _state unsafe.Pointer
+	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
+		_s, _err := functions.TemporalStatsTransfn(_state, functions.TemporalFromPointer(_v.Pointer()), nbins)
+		if _err != nil {
+			return nil, _err
+		}
+		_state = _s
+	}
+	_r0, _err := functions.TemporalStatsFinalfn(_state)
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalStatsFromPointer(_r0), nil
+}
+
 // TIntWMin is the aggregate wMin: MEOS tint_wmin_transfn over the values, then temporal_tagg_finalfn.
 func TIntWMin(values []*TInt, interv *functions.Interval) (*Temporal, error) {
 	defer runtime.KeepAlive(values)

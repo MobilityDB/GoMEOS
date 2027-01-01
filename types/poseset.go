@@ -214,6 +214,17 @@ func (x *PoseSet) Contains(other any) (bool, error) {
 	return false, fmt.Errorf("Contains of PoseSet takes no %T", other)
 }
 
+// op_distance_set_pose is MEOS distance_set_pose.
+func (x *PoseSet) op_distance_set_pose(pose *Pose) (float64, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(pose)
+	_r0, _err := functions.DistanceSetPose(functions.SetFromPointer(x.Pointer()), functions.PoseFromPointer(pose.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
 // op_distance_poseset_poseset is MEOS distance_poseset_poseset.
 func (x *PoseSet) op_distance_poseset_poseset(s2 *Set) (float64, error) {
 	defer runtime.KeepAlive(x)
@@ -225,9 +236,15 @@ func (x *PoseSet) op_distance_poseset_poseset(s2 *Set) (float64, error) {
 	return _r0, nil
 }
 
-// Distance is the operator distance of PoseSet, MEOS distance_poseset_poseset.
-func (x *PoseSet) Distance(s2 *Set) (float64, error) {
-	return x.op_distance_poseset_poseset(s2)
+// Distance is the operator distance of PoseSet: it calls the MEOS function whose second operand has the type of other.
+func (x *PoseSet) Distance(other any) (float64, error) {
+	switch v := other.(type) {
+	case *Pose:
+		return x.op_distance_set_pose(v)
+	case *Set:
+		return x.op_distance_poseset_poseset(v)
+	}
+	return 0, fmt.Errorf("Distance of PoseSet takes no %T", other)
 }
 
 // op_intersection_set_pose is MEOS intersection_set_pose.

@@ -1287,3 +1287,45 @@ func TPoseAppendSequenceAgg(values []*TPose) (*Temporal, error) {
 	}
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
+
+// TPoseTemporalStats is the aggregate temporalStats: MEOS temporal_stats_transfn over the values, then temporal_stats_finalfn.
+func TPoseTemporalStats(values []*TPose, nbins int) (*TemporalStats, error) {
+	defer runtime.KeepAlive(values)
+	var _state unsafe.Pointer
+	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
+		_s, _err := functions.TemporalStatsTransfn(_state, functions.TemporalFromPointer(_v.Pointer()), nbins)
+		if _err != nil {
+			return nil, _err
+		}
+		_state = _s
+	}
+	_r0, _err := functions.TemporalStatsFinalfn(_state)
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalStatsFromPointer(_r0), nil
+}
+
+// TPoseTspatialStats is the aggregate tspatialStats: MEOS tspatial_stats_transfn over the values, then tspatial_stats_finalfn.
+func TPoseTspatialStats(values []*TPose, nbins int) (*NDStats, error) {
+	defer runtime.KeepAlive(values)
+	var _state unsafe.Pointer
+	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
+		_s, _err := functions.TspatialStatsTransfn(_state, functions.TemporalFromPointer(_v.Pointer()), nbins)
+		if _err != nil {
+			return nil, _err
+		}
+		_state = _s
+	}
+	_r0, _err := functions.TspatialStatsFinalfn(_state)
+	if _err != nil {
+		return nil, _err
+	}
+	return NDStatsFromPointer(_r0), nil
+}

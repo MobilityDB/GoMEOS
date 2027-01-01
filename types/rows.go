@@ -57,6 +57,12 @@ type FloatTsTzSpanSet struct {
 	Time  *TsTzSpanSet
 }
 
+// GeoStatsHistogram is a row of geoStatsHistogram.
+type GeoStatsHistogram struct {
+	Cell  *STBox
+	Value float64
+}
+
 // GeogTsTzSpanSet is a row of geog_tstzspanset.
 type GeogTsTzSpanSet struct {
 	Value *Geography
@@ -97,12 +103,6 @@ type H3IndexTPoint struct {
 type H3IndexTsTzSpanSet struct {
 	Value uint64
 	Time  *TsTzSpanSet
-}
-
-// HistogramCells is the cells of the histogram of spatial statistics as parallel arrays: the box of each cell and its value.
-type HistogramCells struct {
-	Boxes  []*STBox
-	Values []float64
 }
 
 // IndexNeighbor is an entry a nearest-neighbour walk of an index answers: its id and its distance to the query.
@@ -263,6 +263,12 @@ type PointTimeTPoint struct {
 	Point  *Geometry
 	Time   int64
 	Tpoint *TGeomPoint
+}
+
+// Points is a row of points.
+type Points struct {
+	T     int64
+	Point *PCPoint
 }
 
 // PoseChainTsTzSpanSet is a row of posechain_tstzspanset.
@@ -445,6 +451,12 @@ type TimeTgeog struct {
 type TimeTgeom struct {
 	Time  int64
 	Tgeom *TGeometry
+}
+
+// TspatialStatsHistogram is a row of tspatialStatsHistogram.
+type TspatialStatsHistogram struct {
+	Cell  *STBox
+	Value float64
 }
 
 // ValueCount is a row of valueCount.

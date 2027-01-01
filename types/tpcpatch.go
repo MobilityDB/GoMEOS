@@ -267,6 +267,28 @@ func (x *TPCPatch) MinusTpcboxFine(bbox *TPCBox, border_inc bool) (*Temporal, er
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
+// AtGeometry is MEOS tpcpatch_at_geometry.
+func (x *TPCPatch) AtGeometry(gs *Geo) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
+	_r0, _err := functions.TpcpatchAtGeometry(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// MinusGeometry is MEOS tpcpatch_minus_geometry.
+func (x *TPCPatch) MinusGeometry(gs *Geo) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
+	_r0, _err := functions.TpcpatchMinusGeometry(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
 // Pcid is MEOS tpcpatch_pcid.
 func (x *TPCPatch) Pcid() (uint32, error) {
 	defer runtime.KeepAlive(x)
@@ -305,6 +327,24 @@ func (x *TPCPatch) NumPoints() (int64, error) {
 		return 0, _err
 	}
 	return _r0, nil
+}
+
+// Points is MEOS tpcpatch_points.
+func (x *TPCPatch) Points() ([]Points, error) {
+	defer runtime.KeepAlive(x)
+	var _o_times unsafe.Pointer
+	var _count int32
+	_r0, _err := functions.TpcpatchPoints(functions.TemporalFromPointer(x.Pointer()), unsafe.Pointer(&_o_times), unsafe.Pointer(&_count))
+	if _err != nil {
+		return nil, _err
+	}
+	_a_return := functions.TakePointerArray(_r0, _count)
+	_a_times := functions.TakeTimestampTzArray(_o_times, _count)
+	_rows := make([]Points, len(_a_return))
+	for _i := range _rows {
+		_rows[_i] = Points{T: _a_times[_i], Point: PCPointFromPointer(_a_return[_i])}
+	}
+	return _rows, nil
 }
 
 // Swath is MEOS tpcpatch_swath.
@@ -562,6 +602,22 @@ func (x *TPCPatch) EEqual(other any) (int, bool, error) {
 	return 0, false, fmt.Errorf("EEqual of TPCPatch takes no %T", other)
 }
 
+// op_eintersects_tpcpatch_geo is MEOS eintersects_tpcpatch_geo.
+func (x *TPCPatch) op_eintersects_tpcpatch_geo(gs *Geo) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs)
+	_r0, _err := functions.EintersectsTpcpatchGeo(functions.TemporalFromPointer(x.Pointer()), functions.GeomFromPointer(gs.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// EIntersects is the operator eIntersects of TPCPatch, MEOS eintersects_tpcpatch_geo.
+func (x *TPCPatch) EIntersects(gs *Geo) (bool, error) {
+	return x.op_eintersects_tpcpatch_geo(gs)
+}
+
 // op_ever_ne_tpcpatch_pcpatch is MEOS ever_ne_tpcpatch_pcpatch.
 func (x *TPCPatch) op_ever_ne_tpcpatch_pcpatch(pa *PCPatch) (int, bool, error) {
 	defer runtime.KeepAlive(x)
@@ -635,6 +691,11 @@ func (x *TPCPatch) EverEqual(other any) (int, bool, error) {
 		return x.op_ever_eq_tpcpatch_tpcpatch(v)
 	}
 	return 0, false, fmt.Errorf("EverEqual of TPCPatch takes no %T", other)
+}
+
+// EverIntersects is the operator everIntersects of TPCPatch, MEOS eintersects_tpcpatch_geo.
+func (x *TPCPatch) EverIntersects(gs *Geo) (bool, error) {
+	return x.op_eintersects_tpcpatch_geo(gs)
 }
 
 // EverNotEqual is the operator everNotEqual of TPCPatch: it calls the MEOS function whose second operand has the type of other.
@@ -876,4 +937,46 @@ func TPCPatchAppendSequenceAgg(values []*TPCPatch) (*Temporal, error) {
 		return nil, _err
 	}
 	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// TPCPatchTemporalStats is the aggregate temporalStats: MEOS temporal_stats_transfn over the values, then temporal_stats_finalfn.
+func TPCPatchTemporalStats(values []*TPCPatch, nbins int) (*TemporalStats, error) {
+	defer runtime.KeepAlive(values)
+	var _state unsafe.Pointer
+	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
+		_s, _err := functions.TemporalStatsTransfn(_state, functions.TemporalFromPointer(_v.Pointer()), nbins)
+		if _err != nil {
+			return nil, _err
+		}
+		_state = _s
+	}
+	_r0, _err := functions.TemporalStatsFinalfn(_state)
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalStatsFromPointer(_r0), nil
+}
+
+// TPCPatchTspatialStats is the aggregate tspatialStats: MEOS tspatial_stats_transfn over the values, then tspatial_stats_finalfn.
+func TPCPatchTspatialStats(values []*TPCPatch, nbins int) (*NDStats, error) {
+	defer runtime.KeepAlive(values)
+	var _state unsafe.Pointer
+	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
+		_s, _err := functions.TspatialStatsTransfn(_state, functions.TemporalFromPointer(_v.Pointer()), nbins)
+		if _err != nil {
+			return nil, _err
+		}
+		_state = _s
+	}
+	_r0, _err := functions.TspatialStatsFinalfn(_state)
+	if _err != nil {
+		return nil, _err
+	}
+	return NDStatsFromPointer(_r0), nil
 }

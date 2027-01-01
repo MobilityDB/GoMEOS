@@ -924,7 +924,7 @@ func (x *Geometry) EverTouches(other any) (int, bool, error) {
 }
 
 // op_tcontains_geo_tcbuffer is MEOS tcontains_geo_tcbuffer.
-func (x *Geometry) op_tcontains_geo_tcbuffer(temp *Temporal) (*Temporal, error) {
+func (x *Geometry) op_tcontains_geo_tcbuffer(temp *TCBuffer) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.TcontainsGeoTcbuffer(functions.GeomFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
@@ -934,17 +934,32 @@ func (x *Geometry) op_tcontains_geo_tcbuffer(temp *Temporal) (*Temporal, error) 
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
+// op_tcontains_geo_trgeometry is MEOS tcontains_geo_trgeometry.
+func (x *Geometry) op_tcontains_geo_trgeometry(temp *TRGeometry) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.TcontainsGeoTrgeometry(functions.GeomFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
 // TContains is the operator tContains of Geometry: it calls the MEOS function whose second operand has the type of other.
 func (x *Geometry) TContains(other any) (*Temporal, error) {
 	switch v := other.(type) {
-	case *Temporal:
+	case *TCBuffer:
 		return x.op_tcontains_geo_tcbuffer(v)
+	case *TRGeometry:
+		return x.op_tcontains_geo_trgeometry(v)
+	case *Temporal:
+		return x.op_tcontains_geo_tgeo(v)
 	}
 	return nil, fmt.Errorf("TContains of Geometry takes no %T", other)
 }
 
 // op_tcovers_geo_tcbuffer is MEOS tcovers_geo_tcbuffer.
-func (x *Geometry) op_tcovers_geo_tcbuffer(temp *Temporal) (*Temporal, error) {
+func (x *Geometry) op_tcovers_geo_tcbuffer(temp *TCBuffer) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.TcoversGeoTcbuffer(functions.GeomFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
@@ -954,11 +969,26 @@ func (x *Geometry) op_tcovers_geo_tcbuffer(temp *Temporal) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
+// op_tcovers_geo_trgeometry is MEOS tcovers_geo_trgeometry.
+func (x *Geometry) op_tcovers_geo_trgeometry(temp *TRGeometry) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.TcoversGeoTrgeometry(functions.GeomFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
 // TCovers is the operator tCovers of Geometry: it calls the MEOS function whose second operand has the type of other.
 func (x *Geometry) TCovers(other any) (*Temporal, error) {
 	switch v := other.(type) {
-	case *Temporal:
+	case *TCBuffer:
 		return x.op_tcovers_geo_tcbuffer(v)
+	case *TRGeometry:
+		return x.op_tcovers_geo_trgeometry(v)
+	case *Temporal:
+		return x.op_tcovers_geo_tgeo(v)
 	}
 	return nil, fmt.Errorf("TCovers of Geometry takes no %T", other)
 }
@@ -1074,7 +1104,7 @@ func (x *Geometry) TNotEqual(other any) (*Temporal, error) {
 }
 
 // op_ttouches_geo_tcbuffer is MEOS ttouches_geo_tcbuffer.
-func (x *Geometry) op_ttouches_geo_tcbuffer(temp *Temporal) (*Temporal, error) {
+func (x *Geometry) op_ttouches_geo_tcbuffer(temp *TCBuffer) (*Temporal, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.TtouchesGeoTcbuffer(functions.GeomFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
@@ -1084,11 +1114,26 @@ func (x *Geometry) op_ttouches_geo_tcbuffer(temp *Temporal) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
+// op_ttouches_geo_trgeometry is MEOS ttouches_geo_trgeometry.
+func (x *Geometry) op_ttouches_geo_trgeometry(temp *TRGeometry) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.TtouchesGeoTrgeometry(functions.GeomFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
 // TTouches is the operator tTouches of Geometry: it calls the MEOS function whose second operand has the type of other.
 func (x *Geometry) TTouches(other any) (*Temporal, error) {
 	switch v := other.(type) {
-	case *Temporal:
+	case *TCBuffer:
 		return x.op_ttouches_geo_tcbuffer(v)
+	case *TRGeometry:
+		return x.op_ttouches_geo_trgeometry(v)
+	case *Temporal:
+		return x.op_ttouches_geo_tgeo(v)
 	}
 	return nil, fmt.Errorf("TTouches of Geometry takes no %T", other)
 }
@@ -1096,8 +1141,12 @@ func (x *Geometry) TTouches(other any) (*Temporal, error) {
 // TemporalContains is the operator temporalContains of Geometry: it calls the MEOS function whose second operand has the type of other.
 func (x *Geometry) TemporalContains(other any) (*Temporal, error) {
 	switch v := other.(type) {
-	case *Temporal:
+	case *TCBuffer:
 		return x.op_tcontains_geo_tcbuffer(v)
+	case *TRGeometry:
+		return x.op_tcontains_geo_trgeometry(v)
+	case *Temporal:
+		return x.op_tcontains_geo_tgeo(v)
 	}
 	return nil, fmt.Errorf("TemporalContains of Geometry takes no %T", other)
 }
@@ -1105,8 +1154,12 @@ func (x *Geometry) TemporalContains(other any) (*Temporal, error) {
 // TemporalCovers is the operator temporalCovers of Geometry: it calls the MEOS function whose second operand has the type of other.
 func (x *Geometry) TemporalCovers(other any) (*Temporal, error) {
 	switch v := other.(type) {
-	case *Temporal:
+	case *TCBuffer:
 		return x.op_tcovers_geo_tcbuffer(v)
+	case *TRGeometry:
+		return x.op_tcovers_geo_trgeometry(v)
+	case *Temporal:
+		return x.op_tcovers_geo_tgeo(v)
 	}
 	return nil, fmt.Errorf("TemporalCovers of Geometry takes no %T", other)
 }
@@ -1158,8 +1211,12 @@ func (x *Geometry) TemporalNotEqual(other any) (*Temporal, error) {
 // TemporalTouches is the operator temporalTouches of Geometry: it calls the MEOS function whose second operand has the type of other.
 func (x *Geometry) TemporalTouches(other any) (*Temporal, error) {
 	switch v := other.(type) {
-	case *Temporal:
+	case *TCBuffer:
 		return x.op_ttouches_geo_tcbuffer(v)
+	case *TRGeometry:
+		return x.op_ttouches_geo_trgeometry(v)
+	case *Temporal:
+		return x.op_ttouches_geo_tgeo(v)
 	}
 	return nil, fmt.Errorf("TemporalTouches of Geometry takes no %T", other)
 }

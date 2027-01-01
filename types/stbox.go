@@ -1023,7 +1023,7 @@ func (x *STBox) op_always_overlaps_stbox_tcbuffer(temp *TCBuffer) (int, bool, er
 }
 
 // op_always_overlaps_stbox_tcellindex is MEOS always_overlaps_stbox_tcellindex.
-func (x *STBox) op_always_overlaps_stbox_tcellindex(temp *TQuadbin) (int, bool, error) {
+func (x *STBox) op_always_overlaps_stbox_tcellindex(temp *TCellIndex) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.AlwaysOverlapsSTBOXTcellindex(functions.STBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
@@ -1097,6 +1097,8 @@ func (x *STBox) AOverlaps(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *TCBuffer:
 		return x.op_always_overlaps_stbox_tcbuffer(v)
+	case *TCellIndex:
+		return x.op_always_overlaps_stbox_tcellindex(v)
 	case *TGeo:
 		return x.op_always_overlaps_stbox_tgeo(v)
 	case *TNPoint:
@@ -1105,8 +1107,6 @@ func (x *STBox) AOverlaps(other any) (int, bool, error) {
 		return x.op_always_overlaps_stbox_tpose(v)
 	case *TPoseChain:
 		return x.op_always_overlaps_stbox_tposechain(v)
-	case *TQuadbin:
-		return x.op_always_overlaps_stbox_tcellindex(v)
 	case *TRGeometry:
 		return x.op_always_overlaps_stbox_trgeometry(v)
 	}
@@ -1269,6 +1269,8 @@ func (x *STBox) AlwaysOverlaps(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *TCBuffer:
 		return x.op_always_overlaps_stbox_tcbuffer(v)
+	case *TCellIndex:
+		return x.op_always_overlaps_stbox_tcellindex(v)
 	case *TGeo:
 		return x.op_always_overlaps_stbox_tgeo(v)
 	case *TNPoint:
@@ -1277,8 +1279,6 @@ func (x *STBox) AlwaysOverlaps(other any) (int, bool, error) {
 		return x.op_always_overlaps_stbox_tpose(v)
 	case *TPoseChain:
 		return x.op_always_overlaps_stbox_tposechain(v)
-	case *TQuadbin:
-		return x.op_always_overlaps_stbox_tcellindex(v)
 	case *TRGeometry:
 		return x.op_always_overlaps_stbox_trgeometry(v)
 	}
@@ -1557,7 +1557,7 @@ func (x *STBox) op_ever_overlaps_stbox_tcbuffer(temp *TCBuffer) (int, bool, erro
 }
 
 // op_ever_overlaps_stbox_tcellindex is MEOS ever_overlaps_stbox_tcellindex.
-func (x *STBox) op_ever_overlaps_stbox_tcellindex(temp *TQuadbin) (int, bool, error) {
+func (x *STBox) op_ever_overlaps_stbox_tcellindex(temp *TCellIndex) (int, bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(temp)
 	_r0, _err := functions.EverOverlapsSTBOXTcellindex(functions.STBoxFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
@@ -1631,6 +1631,8 @@ func (x *STBox) EOverlaps(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *TCBuffer:
 		return x.op_ever_overlaps_stbox_tcbuffer(v)
+	case *TCellIndex:
+		return x.op_ever_overlaps_stbox_tcellindex(v)
 	case *TGeo:
 		return x.op_ever_overlaps_stbox_tgeo(v)
 	case *TNPoint:
@@ -1639,8 +1641,6 @@ func (x *STBox) EOverlaps(other any) (int, bool, error) {
 		return x.op_ever_overlaps_stbox_tpose(v)
 	case *TPoseChain:
 		return x.op_ever_overlaps_stbox_tposechain(v)
-	case *TQuadbin:
-		return x.op_ever_overlaps_stbox_tcellindex(v)
 	case *TRGeometry:
 		return x.op_ever_overlaps_stbox_trgeometry(v)
 	}
@@ -1652,6 +1652,8 @@ func (x *STBox) EverOverlaps(other any) (int, bool, error) {
 	switch v := other.(type) {
 	case *TCBuffer:
 		return x.op_ever_overlaps_stbox_tcbuffer(v)
+	case *TCellIndex:
+		return x.op_ever_overlaps_stbox_tcellindex(v)
 	case *TGeo:
 		return x.op_ever_overlaps_stbox_tgeo(v)
 	case *TNPoint:
@@ -1660,8 +1662,6 @@ func (x *STBox) EverOverlaps(other any) (int, bool, error) {
 		return x.op_ever_overlaps_stbox_tpose(v)
 	case *TPoseChain:
 		return x.op_ever_overlaps_stbox_tposechain(v)
-	case *TQuadbin:
-		return x.op_ever_overlaps_stbox_tcellindex(v)
 	case *TRGeometry:
 		return x.op_ever_overlaps_stbox_trgeometry(v)
 	}

@@ -252,6 +252,17 @@ func PcpointGetPcid(pt *Pcpoint) (_r0 uint32, _err error) {
 	return uint32(_cret), nil
 }
 
+// PcpointSRID wraps MEOS C function pcpoint_srid.
+func PcpointSRID(pt *Pcpoint) (_r0 int32, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.pcpoint_srid(pt.Inner())
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return int32(_cret), nil
+}
+
 // PcpointHash wraps MEOS C function pcpoint_hash.
 func PcpointHash(pt *Pcpoint) (_r0 uint32, _err error) {
 	beginCall()
@@ -834,6 +845,17 @@ func PcpatchGetPcid(pa *Pcpatch) (_r0 uint32, _err error) {
 		return
 	}
 	return uint32(_cret), nil
+}
+
+// PcpatchSRID wraps MEOS C function pcpatch_srid.
+func PcpatchSRID(pa *Pcpatch) (_r0 int32, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.pcpatch_srid(pa.Inner())
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return int32(_cret), nil
 }
 
 // PcpatchNumPoints wraps MEOS C function pcpatch_num_points.
@@ -2850,6 +2872,28 @@ func TpcpatchMinusTpcboxFine(temp *Temporal, bbox *TPCBox, border_inc bool) (_r0
 	return &Temporal{_inner: _cret}, nil
 }
 
+// TpcpatchAtGeometry wraps MEOS C function tpcpatch_at_geometry.
+func TpcpatchAtGeometry(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.tpcpatch_at_geometry(temp.Inner(), gs.Inner())
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Temporal{_inner: _cret}, nil
+}
+
+// TpcpatchMinusGeometry wraps MEOS C function tpcpatch_minus_geometry.
+func TpcpatchMinusGeometry(temp *Temporal, gs *Geom) (_r0 *Temporal, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.tpcpatch_minus_geometry(temp.Inner(), gs.Inner())
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Temporal{_inner: _cret}, nil
+}
+
 // TpcpatchPcid wraps MEOS C function tpcpatch_pcid.
 func TpcpatchPcid(temp *Temporal) (_r0 uint32, _err error) {
 	beginCall()
@@ -2892,6 +2936,17 @@ func TpcpatchNumPoints(temp *Temporal) (_r0 int64, _err error) {
 		return
 	}
 	return int64(_cret), nil
+}
+
+// TpcpatchPoints wraps MEOS C function tpcpatch_points.
+func TpcpatchPoints(temp *Temporal, times unsafe.Pointer, count unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.tpcpatch_points(temp.Inner(), (**C.TimestampTz)(unsafe.Pointer(times)), (*C.int)(unsafe.Pointer(count)))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return unsafe.Pointer(_cret), nil
 }
 
 // TpcpatchSwath wraps MEOS C function tpcpatch_swath.
@@ -4120,6 +4175,17 @@ func EintersectsTpcpointGeo(temp *Temporal, gs *Geom) (_r0 bool, _err error) {
 	beginCall()
 	defer endCall()
 	_cret := C.eintersects_tpcpoint_geo(temp.Inner(), gs.Inner())
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// EintersectsTpcpatchGeo wraps MEOS C function eintersects_tpcpatch_geo.
+func EintersectsTpcpatchGeo(temp *Temporal, gs *Geom) (_r0 bool, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.eintersects_tpcpatch_geo(temp.Inner(), gs.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}

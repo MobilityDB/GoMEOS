@@ -6653,6 +6653,17 @@ func GeoStatsDeserialize(bytes unsafe.Pointer, size uint) (_r0 unsafe.Pointer, _
 	return unsafe.Pointer(_cret), nil
 }
 
+// GeoStatsFinalfn wraps MEOS C function geo_stats_finalfn.
+func GeoStatsFinalfn(state unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.geo_stats_finalfn((*C.struct_StatsState)(unsafe.Pointer(state)))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return unsafe.Pointer(_cret), nil
+}
+
 // GeoStatsFree wraps MEOS C function geo_stats_free.
 func GeoStatsFree(stats unsafe.Pointer) (_err error) {
 	beginCall()
@@ -6662,6 +6673,17 @@ func GeoStatsFree(stats unsafe.Pointer) (_err error) {
 		return
 	}
 	return nil
+}
+
+// GeoStatsHistogram wraps MEOS C function geo_stats_histogram.
+func GeoStatsHistogram(stats unsafe.Pointer, values unsafe.Pointer, count unsafe.Pointer) (_r0 *STBox, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.geo_stats_histogram((*C.struct_NDStats)(unsafe.Pointer(stats)), (**C.double)(unsafe.Pointer(values)), (*C.int)(unsafe.Pointer(count)))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &STBox{_inner: _cret}, nil
 }
 
 // GeoStatsJoinsel wraps MEOS C function geo_stats_joinsel.
@@ -6716,11 +6738,37 @@ func GeoStatsSerialize(stats unsafe.Pointer, size_out unsafe.Pointer) (_r0 unsaf
 	return unsafe.Pointer(_cret), nil
 }
 
+// GeoStatsTransfn wraps MEOS C function geo_stats_transfn.
+func GeoStatsTransfn(state unsafe.Pointer, gs *Geom, nbins int) (_r0 unsafe.Pointer, _err error) {
+	var _n_nbins int32
+	if _n_nbins, _err = Int32Of(nbins, "GeoStatsTransfn(nbins)"); _err != nil {
+		return
+	}
+	beginCall()
+	defer endCall()
+	_cret := C.geo_stats_transfn((*C.struct_StatsState)(unsafe.Pointer(state)), gs.Inner(), C.int(_n_nbins))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return unsafe.Pointer(_cret), nil
+}
+
 // TspatialStatsDeserialize wraps MEOS C function tspatial_stats_deserialize.
 func TspatialStatsDeserialize(bytes unsafe.Pointer, size uint) (_r0 unsafe.Pointer, _err error) {
 	beginCall()
 	defer endCall()
 	_cret := C.tspatial_stats_deserialize((*C.uint8_t)(unsafe.Pointer(bytes)), C.size_t(size))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return unsafe.Pointer(_cret), nil
+}
+
+// TspatialStatsFinalfn wraps MEOS C function tspatial_stats_finalfn.
+func TspatialStatsFinalfn(state unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.tspatial_stats_finalfn((*C.struct_StatsState)(unsafe.Pointer(state)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -6795,6 +6843,21 @@ func TspatialStatsSerialize(stats unsafe.Pointer, size_out unsafe.Pointer) (_r0 
 	beginCall()
 	defer endCall()
 	_cret := C.tspatial_stats_serialize((*C.struct_NDStats)(unsafe.Pointer(stats)), (*C.size_t)(unsafe.Pointer(size_out)))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return unsafe.Pointer(_cret), nil
+}
+
+// TspatialStatsTransfn wraps MEOS C function tspatial_stats_transfn.
+func TspatialStatsTransfn(state unsafe.Pointer, temp *Temporal, nbins int) (_r0 unsafe.Pointer, _err error) {
+	var _n_nbins int32
+	if _n_nbins, _err = Int32Of(nbins, "TspatialStatsTransfn(nbins)"); _err != nil {
+		return
+	}
+	beginCall()
+	defer endCall()
+	_cret := C.tspatial_stats_transfn((*C.struct_StatsState)(unsafe.Pointer(state)), temp.Inner(), C.int(_n_nbins))
 	if _err = meosError(); _err != nil {
 		return
 	}

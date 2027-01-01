@@ -83,6 +83,24 @@ func (x *NDStats) FreeGeo() error {
 	return nil
 }
 
+// HistogramGeo is MEOS geo_stats_histogram.
+func (x *NDStats) HistogramGeo() ([]GeoStatsHistogram, error) {
+	defer runtime.KeepAlive(x)
+	var _o_values unsafe.Pointer
+	var _count int32
+	_r0, _err := functions.GeoStatsHistogram(x.Pointer(), unsafe.Pointer(&_o_values), unsafe.Pointer(&_count))
+	if _err != nil {
+		return nil, _err
+	}
+	_a_return := functions.TakeSTBoxArray(_r0.Pointer(), _count)
+	_a_values := functions.TakeDoubleArray(_o_values, _count)
+	_rows := make([]GeoStatsHistogram, len(_a_return))
+	for _i := range _rows {
+		_rows[_i] = GeoStatsHistogram{Cell: STBoxFromPointer(_a_return[_i]), Value: _a_values[_i]}
+	}
+	return _rows, nil
+}
+
 // JoinselGeo is MEOS geo_stats_joinsel.
 func (x *NDStats) JoinselGeo(oper string, stats2 *NDStats) (float64, error) {
 	defer runtime.KeepAlive(x)
@@ -167,21 +185,21 @@ func (x *NDStats) Free() error {
 }
 
 // Histogram is MEOS tspatial_stats_histogram.
-func (x *NDStats) Histogram() (HistogramCells, error) {
+func (x *NDStats) Histogram() ([]TspatialStatsHistogram, error) {
 	defer runtime.KeepAlive(x)
 	var _o_values unsafe.Pointer
 	var _count int32
 	_r0, _err := functions.TspatialStatsHistogram(x.Pointer(), unsafe.Pointer(&_o_values), unsafe.Pointer(&_count))
 	if _err != nil {
-		return HistogramCells{}, _err
+		return nil, _err
 	}
-	_elems := functions.TakeSTBoxArray(_r0.Pointer(), _count)
-	_out := make([]*STBox, len(_elems))
-	for _i, _e := range _elems {
-		_out[_i] = STBoxFromPointer(_e)
-	}
+	_a_return := functions.TakeSTBoxArray(_r0.Pointer(), _count)
 	_a_values := functions.TakeDoubleArray(_o_values, _count)
-	return HistogramCells{Boxes: _out, Values: _a_values}, nil
+	_rows := make([]TspatialStatsHistogram, len(_a_return))
+	for _i := range _rows {
+		_rows[_i] = TspatialStatsHistogram{Cell: STBoxFromPointer(_a_return[_i]), Value: _a_values[_i]}
+	}
+	return _rows, nil
 }
 
 // Joinsel is MEOS tspatial_stats_joinsel.

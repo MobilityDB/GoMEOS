@@ -222,6 +222,17 @@ func (x *NPointSet) Contains(other any) (bool, error) {
 	return false, fmt.Errorf("Contains of NPointSet takes no %T", other)
 }
 
+// op_distance_set_npoint is MEOS distance_set_npoint.
+func (x *NPointSet) op_distance_set_npoint(np *NPoint) (float64, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(np)
+	_r0, _err := functions.DistanceSetNpoint(functions.SetFromPointer(x.Pointer()), functions.NpointFromPointer(np.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
 // op_distance_npointset_npointset is MEOS distance_npointset_npointset.
 func (x *NPointSet) op_distance_npointset_npointset(s2 *Set) (float64, error) {
 	defer runtime.KeepAlive(x)
@@ -233,9 +244,15 @@ func (x *NPointSet) op_distance_npointset_npointset(s2 *Set) (float64, error) {
 	return _r0, nil
 }
 
-// Distance is the operator distance of NPointSet, MEOS distance_npointset_npointset.
-func (x *NPointSet) Distance(s2 *Set) (float64, error) {
-	return x.op_distance_npointset_npointset(s2)
+// Distance is the operator distance of NPointSet: it calls the MEOS function whose second operand has the type of other.
+func (x *NPointSet) Distance(other any) (float64, error) {
+	switch v := other.(type) {
+	case *NPoint:
+		return x.op_distance_set_npoint(v)
+	case *Set:
+		return x.op_distance_npointset_npointset(v)
+	}
+	return 0, fmt.Errorf("Distance of NPointSet takes no %T", other)
 }
 
 // op_intersection_set_npoint is MEOS intersection_set_npoint.
