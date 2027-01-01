@@ -400,31 +400,6 @@ func (x *TQuadbin) ANotEqual(other any) (int, bool, error) {
 	return 0, false, fmt.Errorf("ANotEqual of TQuadbin takes no %T", other)
 }
 
-// op_always_overlaps_tcellindex_stbox is MEOS always_overlaps_tcellindex_stbox.
-func (x *TQuadbin) op_always_overlaps_tcellindex_stbox(bbox *STBox) (int, bool, error) {
-	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(bbox)
-	_r0, _err := functions.AlwaysOverlapsTcellindexSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
-	if _err != nil {
-		return 0, false, _err
-	}
-	if _r0 < 0 {
-		return 0, false, nil
-	}
-	return _r0, true, nil
-}
-
-// AOverlaps is the operator aOverlaps of TQuadbin: it calls the MEOS function whose second operand has the type of other.
-func (x *TQuadbin) AOverlaps(other any) (int, bool, error) {
-	switch v := other.(type) {
-	case *STBox:
-		return x.op_always_overlaps_tcellindex_stbox(v)
-	case *Temporal:
-		return x.op_always_overlaps_temporal_temporal(v)
-	}
-	return 0, false, fmt.Errorf("AOverlaps of TQuadbin takes no %T", other)
-}
-
 // AlwaysEqual is the operator alwaysEqual of TQuadbin: it calls the MEOS function whose second operand has the type of other.
 func (x *TQuadbin) AlwaysEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
@@ -451,17 +426,6 @@ func (x *TQuadbin) AlwaysNotEqual(other any) (int, bool, error) {
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("AlwaysNotEqual of TQuadbin takes no %T", other)
-}
-
-// AlwaysOverlaps is the operator alwaysOverlaps of TQuadbin: it calls the MEOS function whose second operand has the type of other.
-func (x *TQuadbin) AlwaysOverlaps(other any) (int, bool, error) {
-	switch v := other.(type) {
-	case *STBox:
-		return x.op_always_overlaps_tcellindex_stbox(v)
-	case *Temporal:
-		return x.op_always_overlaps_temporal_temporal(v)
-	}
-	return 0, false, fmt.Errorf("AlwaysOverlaps of TQuadbin takes no %T", other)
 }
 
 // op_ever_eq_tquadbin_quadbinset is MEOS ever_eq_tquadbin_quadbinset.
@@ -548,31 +512,6 @@ func (x *TQuadbin) ENotEqual(other any) (int, bool, error) {
 	return 0, false, fmt.Errorf("ENotEqual of TQuadbin takes no %T", other)
 }
 
-// op_ever_overlaps_tcellindex_stbox is MEOS ever_overlaps_tcellindex_stbox.
-func (x *TQuadbin) op_ever_overlaps_tcellindex_stbox(bbox *STBox) (int, bool, error) {
-	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(bbox)
-	_r0, _err := functions.EverOverlapsTcellindexSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
-	if _err != nil {
-		return 0, false, _err
-	}
-	if _r0 < 0 {
-		return 0, false, nil
-	}
-	return _r0, true, nil
-}
-
-// EOverlaps is the operator eOverlaps of TQuadbin: it calls the MEOS function whose second operand has the type of other.
-func (x *TQuadbin) EOverlaps(other any) (int, bool, error) {
-	switch v := other.(type) {
-	case *STBox:
-		return x.op_ever_overlaps_tcellindex_stbox(v)
-	case *Temporal:
-		return x.op_ever_overlaps_temporal_temporal(v)
-	}
-	return 0, false, fmt.Errorf("EOverlaps of TQuadbin takes no %T", other)
-}
-
 // EverEqual is the operator everEqual of TQuadbin: it calls the MEOS function whose second operand has the type of other.
 func (x *TQuadbin) EverEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
@@ -599,17 +538,6 @@ func (x *TQuadbin) EverNotEqual(other any) (int, bool, error) {
 		return r, err == nil, err
 	}
 	return 0, false, fmt.Errorf("EverNotEqual of TQuadbin takes no %T", other)
-}
-
-// EverOverlaps is the operator everOverlaps of TQuadbin: it calls the MEOS function whose second operand has the type of other.
-func (x *TQuadbin) EverOverlaps(other any) (int, bool, error) {
-	switch v := other.(type) {
-	case *STBox:
-		return x.op_ever_overlaps_tcellindex_stbox(v)
-	case *Temporal:
-		return x.op_ever_overlaps_temporal_temporal(v)
-	}
-	return 0, false, fmt.Errorf("EverOverlaps of TQuadbin takes no %T", other)
 }
 
 // op_teq_tquadbin_quadbin is MEOS teq_tquadbin_quadbin.
@@ -785,4 +713,46 @@ func TQuadbinAppendSequenceAgg(values []*TQuadbin) (*Temporal, error) {
 		return nil, _err
 	}
 	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// TQuadbinTemporalStats is the aggregate temporalStats: MEOS temporal_stats_transfn over the values, then temporal_stats_finalfn.
+func TQuadbinTemporalStats(values []*TQuadbin, nbins int) (*TemporalStats, error) {
+	defer runtime.KeepAlive(values)
+	var _state unsafe.Pointer
+	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
+		_s, _err := functions.TemporalStatsTransfn(_state, functions.TemporalFromPointer(_v.Pointer()), nbins)
+		if _err != nil {
+			return nil, _err
+		}
+		_state = _s
+	}
+	_r0, _err := functions.TemporalStatsFinalfn(_state)
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalStatsFromPointer(_r0), nil
+}
+
+// TQuadbinTspatialStats is the aggregate tspatialStats: MEOS tspatial_stats_transfn over the values, then tspatial_stats_finalfn.
+func TQuadbinTspatialStats(values []*TQuadbin, nbins int) (*NDStats, error) {
+	defer runtime.KeepAlive(values)
+	var _state unsafe.Pointer
+	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
+		_s, _err := functions.TspatialStatsTransfn(_state, functions.TemporalFromPointer(_v.Pointer()), nbins)
+		if _err != nil {
+			return nil, _err
+		}
+		_state = _s
+	}
+	_r0, _err := functions.TspatialStatsFinalfn(_state)
+	if _err != nil {
+		return nil, _err
+	}
+	return NDStatsFromPointer(_r0), nil
 }

@@ -580,6 +580,26 @@ func (x *Raster) ValueCount(band int, exclude_nodata bool, searchvalues []float6
 	return _rows, nil
 }
 
+// ValueCountValue is MEOS raster_value_count_value.
+func (x *Raster) ValueCountValue(band int, exclude_nodata bool, searchvalue float64, roundto float64) (uint32, error) {
+	defer runtime.KeepAlive(x)
+	_r0, _err := functions.RasterValueCountValue(x.Pointer(), band, exclude_nodata, searchvalue, roundto)
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
+// ValuePercentValue is MEOS raster_value_percent_value.
+func (x *Raster) ValuePercentValue(band int, exclude_nodata bool, searchvalue float64, roundto float64) (float64, error) {
+	defer runtime.KeepAlive(x)
+	_r0, _err := functions.RasterValuePercentValue(x.Pointer(), band, exclude_nodata, searchvalue, roundto)
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
 // SetValues is MEOS raster_set_values.
 func (x *Raster) SetValues(band int, x_ int, y int, values [][]*float64, noset [][]*bool, keepnodata bool) (*Raster, error) {
 	defer runtime.KeepAlive(x)

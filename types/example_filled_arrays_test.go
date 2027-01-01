@@ -74,8 +74,8 @@ func ExampleRaster_DumpValues() {
 	// 7 -1 <nil>
 }
 
-// The cells of the histogram of 100 points at (k, k), and the values of the cells,
-// which are as many.
+// The values of the cells of the histogram of 100 points at (k, k) sum to their number,
+// and each row holds the box of a cell of its own.
 func ExampleNDStats_Histogram() {
 	var temps []*types.Temporal
 	for k := 0; k < 100; k++ {
@@ -84,11 +84,12 @@ func ExampleNDStats_Histogram() {
 	}
 	stats, _ := types.NDStatsMake(temps, 100)
 	cells, err := stats.Histogram()
-	total := 0.0
-	for _, v := range cells.Values {
-		total += v
+	total, boxes := 0.0, map[string]bool{}
+	for _, c := range cells {
+		total += c.Value
+		boxes[c.Cell.String()] = true
 	}
-	fmt.Printf("%v %.6f %v\n", len(cells.Boxes) == len(cells.Values), total, err)
+	fmt.Printf("%v %.6f %v\n", len(boxes) == len(cells), total, err)
 	// Output:
 	// true 100.000000 <nil>
 }

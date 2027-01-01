@@ -1634,3 +1634,24 @@ func GeoSetUnionAgg(values []*Geo) (*Set, error) {
 	}
 	return SetFromPointer(_r0.Pointer()), nil
 }
+
+// GeoGeoStats is the aggregate geoStats: MEOS geo_stats_transfn over the values, then geo_stats_finalfn.
+func GeoGeoStats(values []*Geo, nbins int) (*NDStats, error) {
+	defer runtime.KeepAlive(values)
+	var _state unsafe.Pointer
+	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
+		_s, _err := functions.GeoStatsTransfn(_state, functions.GeomFromPointer(_v.Pointer()), nbins)
+		if _err != nil {
+			return nil, _err
+		}
+		_state = _s
+	}
+	_r0, _err := functions.GeoStatsFinalfn(_state)
+	if _err != nil {
+		return nil, _err
+	}
+	return NDStatsFromPointer(_r0), nil
+}

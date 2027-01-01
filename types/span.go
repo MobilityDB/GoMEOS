@@ -733,6 +733,27 @@ func SpanSpanUnionAgg(values []*Span) (*SpanSet, error) {
 	return SpanSetFromPointer(_r0.Pointer()), nil
 }
 
+// SpanSpanStats is the aggregate spanStats: MEOS span_stats_transfn over the values, then span_stats_finalfn.
+func SpanSpanStats(values []*Span, nbins int) (*SpanStats, error) {
+	defer runtime.KeepAlive(values)
+	var _state unsafe.Pointer
+	for _, _v := range values {
+		if _v == nil {
+			continue
+		}
+		_s, _err := functions.SpanStatsTransfn(_state, functions.SpanFromPointer(_v.Pointer()), nbins)
+		if _err != nil {
+			return nil, _err
+		}
+		_state = _s
+	}
+	_r0, _err := functions.SpanStatsFinalfn(_state)
+	if _err != nil {
+		return nil, _err
+	}
+	return SpanStatsFromPointer(_r0), nil
+}
+
 // SpanTCount is the aggregate tCount: MEOS tstzspan_tcount_transfn over the values, then temporal_tagg_finalfn.
 func SpanTCount(values []*Span) (*Temporal, error) {
 	defer runtime.KeepAlive(values)

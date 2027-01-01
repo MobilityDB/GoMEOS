@@ -1100,6 +1100,36 @@ func RasterValueCount(rast unsafe.Pointer, band int, exclude_nodata bool, search
 	return unsafe.Pointer(_cret), nil
 }
 
+// RasterValueCountValue wraps MEOS C function raster_value_count_value.
+func RasterValueCountValue(rast unsafe.Pointer, band int, exclude_nodata bool, searchvalue float64, roundto float64) (_r0 uint32, _err error) {
+	var _n_band int32
+	if _n_band, _err = Int32Of(band, "RasterValueCountValue(band)"); _err != nil {
+		return
+	}
+	beginCall()
+	defer endCall()
+	_cret := C.raster_value_count_value((*C.struct_Raster)(unsafe.Pointer(rast)), C.int(_n_band), C.bool(exclude_nodata), C.double(searchvalue), C.double(roundto))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return uint32(_cret), nil
+}
+
+// RasterValuePercentValue wraps MEOS C function raster_value_percent_value.
+func RasterValuePercentValue(rast unsafe.Pointer, band int, exclude_nodata bool, searchvalue float64, roundto float64) (_r0 float64, _err error) {
+	var _n_band int32
+	if _n_band, _err = Int32Of(band, "RasterValuePercentValue(band)"); _err != nil {
+		return
+	}
+	beginCall()
+	defer endCall()
+	_cret := C.raster_value_percent_value((*C.struct_Raster)(unsafe.Pointer(rast)), C.int(_n_band), C.bool(exclude_nodata), C.double(searchvalue), C.double(roundto))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return float64(_cret), nil
+}
+
 // RasterSetValues wraps MEOS C function raster_set_values.
 func RasterSetValues(rast unsafe.Pointer, band int, x int, y int, width int, height int, values unsafe.Pointer, nodata unsafe.Pointer, noset unsafe.Pointer, nosetwidth int, nosetheight int, count int, keepnodata bool) (_r0 unsafe.Pointer, _err error) {
 	var _n_band int32

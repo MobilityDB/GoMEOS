@@ -9585,6 +9585,17 @@ func SpanStatsDeserialize(bytes unsafe.Pointer, size uint) (_r0 unsafe.Pointer, 
 	return unsafe.Pointer(_cret), nil
 }
 
+// SpanStatsFinalfn wraps MEOS C function span_stats_finalfn.
+func SpanStatsFinalfn(state unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.span_stats_finalfn((*C.struct_StatsState)(unsafe.Pointer(state)))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return unsafe.Pointer(_cret), nil
+}
+
 // SpanStatsFree wraps MEOS C function span_stats_free.
 func SpanStatsFree(stats unsafe.Pointer) (_err error) {
 	beginCall()
@@ -9653,6 +9664,54 @@ func SpanStatsSerialize(stats unsafe.Pointer, size_out unsafe.Pointer) (_r0 unsa
 	beginCall()
 	defer endCall()
 	_cret := C.span_stats_serialize((*C.struct_SpanStats)(unsafe.Pointer(stats)), (*C.size_t)(unsafe.Pointer(size_out)))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return unsafe.Pointer(_cret), nil
+}
+
+// SpanStatsTransfn wraps MEOS C function span_stats_transfn.
+func SpanStatsTransfn(state unsafe.Pointer, s *Span, nbins int) (_r0 unsafe.Pointer, _err error) {
+	var _n_nbins int32
+	if _n_nbins, _err = Int32Of(nbins, "SpanStatsTransfn(nbins)"); _err != nil {
+		return
+	}
+	beginCall()
+	defer endCall()
+	_cret := C.span_stats_transfn((*C.struct_StatsState)(unsafe.Pointer(state)), s.Inner(), C.int(_n_nbins))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return unsafe.Pointer(_cret), nil
+}
+
+// StatsCombinefn wraps MEOS C function stats_combinefn.
+func StatsCombinefn(state1 unsafe.Pointer, state2 unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.stats_combinefn((*C.struct_StatsState)(unsafe.Pointer(state1)), (*C.struct_StatsState)(unsafe.Pointer(state2)))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return unsafe.Pointer(_cret), nil
+}
+
+// StatsstateDeserialize wraps MEOS C function statsstate_deserialize.
+func StatsstateDeserialize(bytes unsafe.Pointer, size uint) (_r0 unsafe.Pointer, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.statsstate_deserialize((*C.uint8_t)(unsafe.Pointer(bytes)), C.size_t(size))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return unsafe.Pointer(_cret), nil
+}
+
+// StatsstateSerialize wraps MEOS C function statsstate_serialize.
+func StatsstateSerialize(state unsafe.Pointer, size_out unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.statsstate_serialize((*C.struct_StatsState)(unsafe.Pointer(state)), (*C.size_t)(unsafe.Pointer(size_out)))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -18932,6 +18991,17 @@ func TemporalStatsDeserialize(bytes unsafe.Pointer, size uint) (_r0 unsafe.Point
 	return unsafe.Pointer(_cret), nil
 }
 
+// TemporalStatsFinalfn wraps MEOS C function temporal_stats_finalfn.
+func TemporalStatsFinalfn(state unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.temporal_stats_finalfn((*C.struct_StatsState)(unsafe.Pointer(state)))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return unsafe.Pointer(_cret), nil
+}
+
 // TemporalStatsFree wraps MEOS C function temporal_stats_free.
 func TemporalStatsFree(stats unsafe.Pointer) (_err error) {
 	beginCall()
@@ -19000,6 +19070,21 @@ func TemporalStatsTime(stats unsafe.Pointer) (_r0 unsafe.Pointer, _err error) {
 	beginCall()
 	defer endCall()
 	_cret := C.temporal_stats_time((*C.struct_TemporalStats)(unsafe.Pointer(stats)))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return unsafe.Pointer(_cret), nil
+}
+
+// TemporalStatsTransfn wraps MEOS C function temporal_stats_transfn.
+func TemporalStatsTransfn(state unsafe.Pointer, temp *Temporal, nbins int) (_r0 unsafe.Pointer, _err error) {
+	var _n_nbins int32
+	if _n_nbins, _err = Int32Of(nbins, "TemporalStatsTransfn(nbins)"); _err != nil {
+		return
+	}
+	beginCall()
+	defer endCall()
+	_cret := C.temporal_stats_transfn((*C.struct_StatsState)(unsafe.Pointer(state)), temp.Inner(), C.int(_n_nbins))
 	if _err = meosError(); _err != nil {
 		return
 	}

@@ -157,6 +157,16 @@ func (x *PCPoint) GetPcid() (uint32, error) {
 	return _r0, nil
 }
 
+// SRID is MEOS pcpoint_srid.
+func (x *PCPoint) SRID() (int32, error) {
+	defer runtime.KeepAlive(x)
+	_r0, _err := functions.PcpointSRID(functions.PcpointFromPointer(x.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
 // Hash is MEOS pcpoint_hash.
 func (x *PCPoint) Hash() (uint32, error) {
 	defer runtime.KeepAlive(x)

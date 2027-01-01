@@ -912,6 +912,17 @@ func UnionSetCbuffer(s *Set, cb *Cbuffer) (_r0 *Set, _err error) {
 	return &Set{_inner: _cret}, nil
 }
 
+// DistanceSetCbuffer wraps MEOS C function distance_set_cbuffer.
+func DistanceSetCbuffer(s *Set, cb *Cbuffer) (_r0 float64, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.distance_set_cbuffer(s.Inner(), cb.Inner())
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return float64(_cret), nil
+}
+
 // DistanceCbuffersetCbufferset wraps MEOS C function distance_cbufferset_cbufferset.
 func DistanceCbuffersetCbufferset(s1 *Set, s2 *Set) (_r0 float64, _err error) {
 	beginCall()

@@ -179,6 +179,16 @@ func (x *PCPatch) GetPcid() (uint32, error) {
 	return _r0, nil
 }
 
+// SRID is MEOS pcpatch_srid.
+func (x *PCPatch) SRID() (int32, error) {
+	defer runtime.KeepAlive(x)
+	_r0, _err := functions.PcpatchSRID(functions.PcpatchFromPointer(x.Pointer()))
+	if _err != nil {
+		return 0, _err
+	}
+	return _r0, nil
+}
+
 // NumPoints is MEOS pcpatch_num_points.
 func (x *PCPatch) NumPoints() (uint32, error) {
 	defer runtime.KeepAlive(x)

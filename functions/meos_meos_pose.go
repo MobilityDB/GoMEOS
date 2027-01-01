@@ -1277,6 +1277,17 @@ func UnionSetPose(s *Set, pose *Pose) (_r0 *Set, _err error) {
 	return &Set{_inner: _cret}, nil
 }
 
+// DistanceSetPose wraps MEOS C function distance_set_pose.
+func DistanceSetPose(s *Set, pose *Pose) (_r0 float64, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.distance_set_pose(s.Inner(), pose.Inner())
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return float64(_cret), nil
+}
+
 // DistancePosesetPoseset wraps MEOS C function distance_poseset_poseset.
 func DistancePosesetPoseset(s1 *Set, s2 *Set) (_r0 float64, _err error) {
 	beginCall()
@@ -2848,6 +2859,17 @@ func UnionSetPosechain(s *Set, pc unsafe.Pointer) (_r0 *Set, _err error) {
 		return
 	}
 	return &Set{_inner: _cret}, nil
+}
+
+// DistanceSetPosechain wraps MEOS C function distance_set_posechain.
+func DistanceSetPosechain(s *Set, pc unsafe.Pointer) (_r0 float64, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.distance_set_posechain(s.Inner(), (*C.struct_PoseChain)(unsafe.Pointer(pc)))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return float64(_cret), nil
 }
 
 // DistancePosechainsetPosechainset wraps MEOS C function distance_posechainset_posechainset.

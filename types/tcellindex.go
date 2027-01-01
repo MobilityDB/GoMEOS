@@ -28,6 +28,8 @@
 package types
 
 import (
+	"fmt"
+
 	"runtime"
 
 	"unsafe"
@@ -142,4 +144,76 @@ func (x *TCellIndex) MinusStbox(bbox *STBox, border_inc bool) (*Temporal, error)
 		return nil, _err
 	}
 	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// op_always_overlaps_tcellindex_stbox is MEOS always_overlaps_tcellindex_stbox.
+func (x *TCellIndex) op_always_overlaps_tcellindex_stbox(bbox *STBox) (int, bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.AlwaysOverlapsTcellindexSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
+	if _err != nil {
+		return 0, false, _err
+	}
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
+}
+
+// AOverlaps is the operator aOverlaps of TCellIndex: it calls the MEOS function whose second operand has the type of other.
+func (x *TCellIndex) AOverlaps(other any) (int, bool, error) {
+	switch v := other.(type) {
+	case *STBox:
+		return x.op_always_overlaps_tcellindex_stbox(v)
+	case *Temporal:
+		return x.op_always_overlaps_temporal_temporal(v)
+	}
+	return 0, false, fmt.Errorf("AOverlaps of TCellIndex takes no %T", other)
+}
+
+// AlwaysOverlaps is the operator alwaysOverlaps of TCellIndex: it calls the MEOS function whose second operand has the type of other.
+func (x *TCellIndex) AlwaysOverlaps(other any) (int, bool, error) {
+	switch v := other.(type) {
+	case *STBox:
+		return x.op_always_overlaps_tcellindex_stbox(v)
+	case *Temporal:
+		return x.op_always_overlaps_temporal_temporal(v)
+	}
+	return 0, false, fmt.Errorf("AlwaysOverlaps of TCellIndex takes no %T", other)
+}
+
+// op_ever_overlaps_tcellindex_stbox is MEOS ever_overlaps_tcellindex_stbox.
+func (x *TCellIndex) op_ever_overlaps_tcellindex_stbox(bbox *STBox) (int, bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.EverOverlapsTcellindexSTBOX(functions.TemporalFromPointer(x.Pointer()), functions.STBoxFromPointer(bbox.Pointer()))
+	if _err != nil {
+		return 0, false, _err
+	}
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
+}
+
+// EOverlaps is the operator eOverlaps of TCellIndex: it calls the MEOS function whose second operand has the type of other.
+func (x *TCellIndex) EOverlaps(other any) (int, bool, error) {
+	switch v := other.(type) {
+	case *STBox:
+		return x.op_ever_overlaps_tcellindex_stbox(v)
+	case *Temporal:
+		return x.op_ever_overlaps_temporal_temporal(v)
+	}
+	return 0, false, fmt.Errorf("EOverlaps of TCellIndex takes no %T", other)
+}
+
+// EverOverlaps is the operator everOverlaps of TCellIndex: it calls the MEOS function whose second operand has the type of other.
+func (x *TCellIndex) EverOverlaps(other any) (int, bool, error) {
+	switch v := other.(type) {
+	case *STBox:
+		return x.op_ever_overlaps_tcellindex_stbox(v)
+	case *Temporal:
+		return x.op_ever_overlaps_temporal_temporal(v)
+	}
+	return 0, false, fmt.Errorf("EverOverlaps of TCellIndex takes no %T", other)
 }
