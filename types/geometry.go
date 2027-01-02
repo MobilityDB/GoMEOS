@@ -293,6 +293,16 @@ func GeometryFromCbufferarr(cbarr []*CBuffer) (*Geo, error) {
 	return GeoFromPointer(_r0.Pointer()), nil
 }
 
+// PointN is MEOS line_point_n.
+func (x *Geometry) PointN(n int) (*Geo, error) {
+	defer runtime.KeepAlive(x)
+	_r0, _err := functions.LinePointN(functions.GeomFromPointer(x.Pointer()), n)
+	if _err != nil {
+		return nil, _err
+	}
+	return GeoFromPointer(_r0.Pointer()), nil
+}
+
 // GeometryFromEWKB is the portable fromEWKB of MEOS geo_from_ewkb.
 func GeometryFromEWKB(wkb []byte, srid int32) (*Geometry, error) {
 	r, err := GeoFromEWKB(wkb, srid)

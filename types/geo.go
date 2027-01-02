@@ -1043,6 +1043,40 @@ func GeoAsTextArray(geoarr []*Geo, maxdd int) ([]string, error) {
 	return _out, nil
 }
 
+// LineInterpolatePoint is MEOS line_interpolate_point.
+func (x *Geo) LineInterpolatePoint(distance_fraction float64, repeat bool, spheroid bool) (*Geo, error) {
+	defer runtime.KeepAlive(x)
+	_r0, _err := functions.LineInterpolatePoint(functions.GeomFromPointer(x.Pointer()), distance_fraction, repeat, spheroid)
+	if _err != nil {
+		return nil, _err
+	}
+	return GeoFromPointer(_r0.Pointer()), nil
+}
+
+// LineLocatePoint is MEOS line_locate_point.
+func (x *Geo) LineLocatePoint(gs2 *Geo, spheroid bool) (float64, bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs2)
+	_r0, _err := functions.LineLocatePoint(functions.GeomFromPointer(x.Pointer()), functions.GeomFromPointer(gs2.Pointer()), spheroid)
+	if _err != nil {
+		return 0, false, _err
+	}
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
+}
+
+// LineSubstring is MEOS line_substring.
+func (x *Geo) LineSubstring(origin float64, to float64, spheroid bool) (*Geo, error) {
+	defer runtime.KeepAlive(x)
+	_r0, _err := functions.LineSubstring(functions.GeomFromPointer(x.Pointer()), origin, to, spheroid)
+	if _err != nil {
+		return nil, _err
+	}
+	return GeoFromPointer(_r0.Pointer()), nil
+}
+
 // String is the text MEOS writes this value as, MEOS geo_as_text.
 func (x *Geo) String() string {
 	s, err := x.AsText(15)

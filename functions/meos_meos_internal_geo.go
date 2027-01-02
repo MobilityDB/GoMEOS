@@ -1522,6 +1522,17 @@ func TpointLinearRestrictGeom(temp *Temporal, gs *Geom, atfunc bool) (_r0 *Tempo
 	return &Temporal{_inner: _cret}, nil
 }
 
+// TpointLinearRestrictGeom3d wraps MEOS C function tpoint_linear_restrict_geom3d.
+func TpointLinearRestrictGeom3d(temp *Temporal, gs *Geom, atfunc bool) (_r0 *Temporal, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.tpoint_linear_restrict_geom3d(temp.Inner(), gs.Inner(), C.bool(atfunc))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return &Temporal{_inner: _cret}, nil
+}
+
 // GeomMeosCoverage wraps MEOS C function geom_meos_coverage.
 func GeomMeosCoverage(geom unsafe.Pointer) (_r0 int, _err error) {
 	beginCall()

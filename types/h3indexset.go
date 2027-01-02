@@ -151,6 +151,26 @@ func (x *H3IndexSet) CoverCells(resolution int32) (*Set, error) {
 	return SetFromPointer(_r0.Pointer()), nil
 }
 
+// CompactCells is MEOS h3_compact_cells.
+func (x *H3IndexSet) CompactCells() (*Set, error) {
+	defer runtime.KeepAlive(x)
+	_r0, _err := functions.H3CompactCells(functions.SetFromPointer(x.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return SetFromPointer(_r0.Pointer()), nil
+}
+
+// UncompactCells is MEOS h3_uncompact_cells.
+func (x *H3IndexSet) UncompactCells(resolution int) (*Set, error) {
+	defer runtime.KeepAlive(x)
+	_r0, _err := functions.H3UncompactCells(functions.SetFromPointer(x.Pointer()), resolution)
+	if _err != nil {
+		return nil, _err
+	}
+	return SetFromPointer(_r0.Pointer()), nil
+}
+
 // H3IndexSetFromEWKB is the portable fromEWKB of MEOS set_from_wkb.
 func H3IndexSetFromEWKB(wkb []byte) (*H3IndexSet, error) {
 	r, err := SetFromBinary(wkb)
