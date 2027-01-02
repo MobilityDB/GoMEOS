@@ -81,10 +81,10 @@ def _meos_first(header: str) -> tuple[bool, str]:
 
 def header_plan(idl: dict) -> tuple[list[str], list[str]]:
     """``(groups, includes)``: the headers declaring a non-vendored catalog function of
-    a bound family, one Go file each, by the catalog's ``file``; and the paths the
-    preamble includes, the catalog's ``include`` (#_include_of) of the headers of the
-    non-vendored functions, structures and enumerations. The catalog states both, so no
-    prefix is listed. No sibling routine builds the lists; #generate reads them."""
+    a bound family, one Go file each, by the catalog's ``file``; and the paths
+    #declarations_header includes, the catalog's ``include`` (#_include_of) of the headers
+    of the non-vendored functions, structures and enumerations. The catalog states both, so
+    no prefix is listed. No sibling routine builds the lists; #generate reads them."""
     functions = [f for f in idl["functions"]
                  if not f.get("vendored") and _family_enabled(f)]
     entries = functions + [e for kind in ("structs", "enums")
@@ -93,6 +93,37 @@ def header_plan(idl: dict) -> tuple[list[str], list[str]]:
     groups = {f["file"] for f in functions}
     return (sorted(groups, key=_meos_first),
             [paths[h] for h in sorted(paths, key=_meos_first)])
+
+
+def _declared_type(slot: dict, spelled: str) -> str:
+    """The C type a declaration gives a slot, as the header spells it: a slot of a type of
+    its own over a width (``typedef``: ``Quadbin`` over ``uint64_t``) is declared by that
+    name. gcc 14 drops the name of an anonymous enumeration (``MeosPixType``) from the type it
+    composes of two spellings, and cgo then declares no parameter of it."""
+    own = slot.get("typedef")
+    return re.sub(r"\b(?!const\b)\w+", own, spelled, count=1) if own else spelled
+
+
+def declarations_header(idl: dict, includes: list[str]) -> str:
+    """``functions/meos_declarations.h``, which every cgo preamble includes, as MobilityDuck's
+    #gen_meos_declarations writes its own: the headers of MEOS (#header_plan), for the types
+    they define, every non-vendored function of a bound family declared from its catalog
+    signature, and the names cgo reads the union operators by (#_union_alias_block). The name
+    is parenthesized, ``(name)(...)``, which keeps a function-like macro of the same name from
+    expanding over the declaration; a variadic function ends in ``...``."""
+    out = ["/* The headers of MEOS, for the types they define, and every function GoMEOS binds,",
+           " * declared from its signature in the catalog. */", "",
+           "#ifndef GOMEOS_MEOS_DECLARATIONS_H", "#define GOMEOS_MEOS_DECLARATIONS_H", "",
+           "#include <stddef.h>"]
+    out += [f'#include "{h}"' for h in includes] + [""]
+    for f in sorted(idl["functions"], key=lambda f: f["name"]):
+        if f.get("vendored") or not _family_enabled(f):
+            continue
+        params = [_declared_type(p, p["cType"]) for p in f["params"]]
+        params += ["..."] if f.get("variadic") else []
+        ret = _declared_type(f["returnType"], f["returnType"]["c"])
+        out.append(f'extern {ret} ({f["name"]})({", ".join(params) or "void"});')
+    return "\n".join(out) + "\n" + _union_alias_block(idl) + "\n\n#endif\n"
 
 
 # Forward-declared opaque types we never wrap (mirrors the cdef skip list
@@ -458,9 +489,9 @@ def _resolved(entry: dict) -> dict | None:
     return dict(entry, returnType=dict(entry["returnType"], c=ret), params=params)
 
 
-def emit_types(idl: dict, corpus: str, include_block: str) -> str:
-    """Emit the type layer the flat wrappers depend on, under the preamble whose
-    ``include_block`` #generate builds from #header_plan: one opaque handle
+def emit_types(idl: dict, corpus: str) -> str:
+    """Emit the type layer the flat wrappers depend on, under the preamble every
+    generated file opens with: one opaque handle
     struct per MEOS wrapper type and one Go type + const block per catalog
     enum.  This is the meos-rs / JMEOS opaque-handle pattern (no OO interface,
     no runtime subtype dispatch) expressed in Go: every MEOS struct is a
@@ -538,9 +569,7 @@ def emit_types(idl: dict, corpus: str, include_block: str) -> str:
         out.append("\n// -------------------- named widths --------------------")
         out.extend(aliases)
 
-    header = (_PER_HEADER_PREAMBLE.replace("@INCLUDES@", include_block)
-              + "\n".join(out) + "\n")
-    return header
+    return _PER_HEADER_PREAMBLE + "\n".join(out) + "\n"
 
 
 def _references_opaque(entry: dict) -> bool:
@@ -637,7 +666,7 @@ def _c_callee(c_name: str) -> str:
 
     cgo parses ``C.union_x`` as the C ``union x`` TYPE, not the function
     ``union_x`` -- so every MEOS ``union_*`` set/span operator is reached
-    through a ``#define g<name> <name>`` alias emitted in the cgo preamble
+    through a ``#define g<name> <name>`` alias #declarations_header writes
     (see ``_union_alias_block``), mirroring the hand-written cast.h ``gunion_``
     macros."""
     if c_name.startswith("union_"):
@@ -651,10 +680,8 @@ def _union_alias_block(idl: dict) -> str:
     if not names:
         return ""
     defines = "\n".join(f"#define g{n} {n}" for n in names)
-    # A ``//`` line comment (not ``/* */``) -- this block is spliced INSIDE the
-    # cgo preamble's C comment, and C comments do not nest.
-    return ("\n// cgo reads C.union_* as a union TYPE; alias the union "
-            "operators so C.g<name> resolves them as functions.\n" + defines)
+    return ("\n/* cgo reads C.union_* as a union TYPE; alias the union "
+            "operators so C.g<name> resolves them as functions. */\n" + defines)
 
 
 # Parameter classification ---------------------------------------------
@@ -1637,7 +1664,7 @@ def _todo_stub(c_name: str, reason: str) -> str:
 
 # The package-global #cgo directives (CFLAGS/LDFLAGS) live once here in cgo.go.
 # cgo resolves each Go file's C references against THAT file's own preamble, so
-# every generated per-header file repeats the MEOS #includes (see _PER_HEADER_PREAMBLE).
+# every generated file includes meos_declarations.h (see _PER_HEADER_PREAMBLE).
 _CGO_FILE = """package functions
 
 /*
@@ -1664,7 +1691,7 @@ _CGO_FILE = """package functions
 #include <stddef.h>
 #include <stdlib.h>
 #include <string.h>
-@INCLUDES@
+#include "meos_declarations.h"
 */
 import "C"
 
@@ -1911,8 +1938,7 @@ func endCall() {
 _PER_HEADER_PREAMBLE = """package functions
 
 /*
-#include <stddef.h>
-@INCLUDES@
+#include "meos_declarations.h"
 */
 import "C"
 import (
@@ -1930,7 +1956,6 @@ def generate(idl_path: Path, out_dir: Path) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
 
     groups, includes = header_plan(idl)
-    include_block = "\n".join(f'#include "{h}"' for h in includes)
     bound = [e for e in idl["functions"]
              if not e.get("vendored") and _family_enabled(e)]
     entries_by_file: dict[str, list[dict]] = {h: [] for h in groups}
@@ -1941,10 +1966,6 @@ def generate(idl_path: Path, out_dir: Path) -> dict:
     stats = {"emitted": 0, "skipped": 0, "explicit_skip": 0, "by_header": {}}
     corpus_parts: list[str] = []
     pending: dict[Path, str] = {}
-    # The shared per-file cgo preamble, with the union-operator aliases spliced
-    # into the C block so every file that calls a ``C.gunion_*`` resolves it.
-    preamble = _PER_HEADER_PREAMBLE.replace("@INCLUDES@", include_block)
-    preamble = preamble.replace("*/", _union_alias_block(idl) + "\n*/", 1)
     for header in groups:
         emitted_funcs = []
         local_emit = local_skip = local_explicit = 0
@@ -1975,7 +1996,7 @@ def generate(idl_path: Path, out_dir: Path) -> dict:
         # file: each wrapper ends its own line.
         funcs_code = "\n".join(e.code.rstrip("\n") + "\n" for e in emitted_funcs)
         corpus_parts.append(funcs_code)
-        pending[out_file] = preamble + funcs_code
+        pending[out_file] = _PER_HEADER_PREAMBLE + funcs_code
 
     if UNMAPPED:
         raise SystemExit(
@@ -1990,11 +2011,14 @@ def generate(idl_path: Path, out_dir: Path) -> dict:
     for out_file, body in pending.items():
         out_file.write_text(_OPENING + body)
 
-    # The single cgo preamble file with all #includes lives next to the
-    # generated wrappers; Go's cgo machinery merges directives across files.
-    # with the copy helpers of the array returns (#array_takers)
+    # The C declarations every generated file's preamble includes
+    (out_dir / "meos_declarations.h").write_text(
+        _OPENING + declarations_header(idl, includes))
+
+    # The cgo directives live next to the generated wrappers, Go's cgo machinery merging
+    # them across files, with the copy helpers of the array returns (#array_takers)
     (out_dir / "cgo.go").write_text(
-        _OPENING + _CGO_FILE.replace("@INCLUDES@", include_block).replace("@ERRORS@", meos_errors(idl)) + array_takers(idl)
+        _OPENING + _CGO_FILE.replace("@ERRORS@", meos_errors(idl)) + array_takers(idl)
         + array_makers(idl))
 
     # The casts of the time types of Go through the wrappers of the MEOS
@@ -2009,7 +2033,7 @@ def generate(idl_path: Path, out_dir: Path) -> dict:
     # The type layer (opaque handle structs + enums) the wrappers depend on,
     # restricted to the types the emitted wrappers actually reference.
     (out_dir / "types.go").write_text(
-        _OPENING + emit_types(idl, "\n".join(corpus_parts), include_block))
+        _OPENING + emit_types(idl, "\n".join(corpus_parts)))
     return stats
 
 
