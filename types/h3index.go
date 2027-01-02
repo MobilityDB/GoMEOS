@@ -248,6 +248,96 @@ func (x H3Index) ToStbox() (*STBox, error) {
 	return STBoxFromPointer(_r0.Pointer()), nil
 }
 
+// IsValidCell is MEOS h3_is_valid_cell.
+func (x H3Index) IsValidCell() (bool, error) {
+	_r0, _err := functions.H3IsValidCell(functions.H3Index(x))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// IsValidDirectedEdge is MEOS h3_is_valid_directed_edge.
+func (x H3Index) IsValidDirectedEdge() (bool, error) {
+	_r0, _err := functions.H3IsValidDirectedEdge(functions.H3Index(x))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// IsValidVertex is MEOS h3_is_valid_vertex.
+func (x H3Index) IsValidVertex() (bool, error) {
+	_r0, _err := functions.H3IsValidVertex(functions.H3Index(x))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// GridDisk is MEOS h3_grid_disk.
+func (x H3Index) GridDisk(k int) (*Set, error) {
+	_r0, _err := functions.H3GridDisk(functions.H3Index(x), k)
+	if _err != nil {
+		return nil, _err
+	}
+	return SetFromPointer(_r0.Pointer()), nil
+}
+
+// CellToChildren is MEOS h3_cell_to_children.
+func (x H3Index) CellToChildren(resolution int) (*Set, error) {
+	_r0, _err := functions.H3CellToChildren(functions.H3Index(x), resolution)
+	if _err != nil {
+		return nil, _err
+	}
+	return SetFromPointer(_r0.Pointer()), nil
+}
+
+// H3GridRing is MEOS h3_grid_ring.
+func (x H3Index) H3GridRing(k int) (*Set, error) {
+	_r0, _err := functions.H3GridRing(functions.H3Index(x), k)
+	if _err != nil {
+		return nil, _err
+	}
+	return SetFromPointer(_r0.Pointer()), nil
+}
+
+// H3GridPathCells is MEOS h3_grid_path_cells.
+func (x H3Index) H3GridPathCells(end H3Index) (*Set, error) {
+	_r0, _err := functions.H3GridPathCells(functions.H3Index(x), functions.H3Index(end))
+	if _err != nil {
+		return nil, _err
+	}
+	return SetFromPointer(_r0.Pointer()), nil
+}
+
+// H3OriginToDirectedEdges is MEOS h3_origin_to_directed_edges.
+func (x H3Index) H3OriginToDirectedEdges() (*Set, error) {
+	_r0, _err := functions.H3OriginToDirectedEdges(functions.H3Index(x))
+	if _err != nil {
+		return nil, _err
+	}
+	return SetFromPointer(_r0.Pointer()), nil
+}
+
+// H3CellToVertexes is MEOS h3_cell_to_vertexes.
+func (x H3Index) H3CellToVertexes() (*Set, error) {
+	_r0, _err := functions.H3CellToVertexes(functions.H3Index(x))
+	if _err != nil {
+		return nil, _err
+	}
+	return SetFromPointer(_r0.Pointer()), nil
+}
+
+// H3GetIcosahedronFaces is MEOS h3_get_icosahedron_faces.
+func (x H3Index) H3GetIcosahedronFaces() (*Set, error) {
+	_r0, _err := functions.H3GetIcosahedronFaces(functions.H3Index(x))
+	if _err != nil {
+		return nil, _err
+	}
+	return SetFromPointer(_r0.Pointer()), nil
+}
+
 // String is the text MEOS writes this value as, MEOS h3index_out.
 func (x H3Index) String() string {
 	s, err := x.AsText()

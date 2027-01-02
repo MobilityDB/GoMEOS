@@ -262,6 +262,28 @@ func (x *IntSpan) op_adjacent_span_int(i int32) (bool, error) {
 	return _r0, nil
 }
 
+// op_adjacent_numspan_tbox is MEOS adjacent_numspan_tbox.
+func (x *IntSpan) op_adjacent_numspan_tbox(bbox *TBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.AdjacentNumspanTBOX(functions.SpanFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_adjacent_numspan_tnumber is MEOS adjacent_numspan_tnumber.
+func (x *IntSpan) op_adjacent_numspan_tnumber(temp *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.AdjacentNumspanTnumber(functions.SpanFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
 // Adjacent is the operator adjacent of IntSpan: it calls the MEOS function whose second operand has the type of other.
 func (x *IntSpan) Adjacent(other any) (bool, error) {
 	switch v := other.(type) {
@@ -269,6 +291,10 @@ func (x *IntSpan) Adjacent(other any) (bool, error) {
 		return x.op_adjacent_span_span(v)
 	case *SpanSet:
 		return x.op_adjacent_span_spanset(v)
+	case *TBox:
+		return x.op_adjacent_numspan_tbox(v)
+	case *Temporal:
+		return x.op_adjacent_numspan_tnumber(v)
 	case int:
 		w, err := functions.Int32Of(v, "Adjacent of IntSpan")
 		if err != nil {
@@ -281,10 +307,69 @@ func (x *IntSpan) Adjacent(other any) (bool, error) {
 	return false, fmt.Errorf("Adjacent of IntSpan takes no %T", other)
 }
 
+// op_contained_numspan_tbox is MEOS contained_numspan_tbox.
+func (x *IntSpan) op_contained_numspan_tbox(bbox *TBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.ContainedNumspanTBOX(functions.SpanFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_contained_numspan_tnumber is MEOS contained_numspan_tnumber.
+func (x *IntSpan) op_contained_numspan_tnumber(temp *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.ContainedNumspanTnumber(functions.SpanFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// Contained is the operator contained of IntSpan: it calls the MEOS function whose second operand has the type of other.
+func (x *IntSpan) Contained(other any) (bool, error) {
+	switch v := other.(type) {
+	case *Span:
+		return x.op_contained_span_span(v)
+	case *SpanSet:
+		return x.op_contained_span_spanset(v)
+	case *TBox:
+		return x.op_contained_numspan_tbox(v)
+	case *Temporal:
+		return x.op_contained_numspan_tnumber(v)
+	}
+	return false, fmt.Errorf("Contained of IntSpan takes no %T", other)
+}
+
 // op_contains_span_int is MEOS contains_span_int.
 func (x *IntSpan) op_contains_span_int(i int32) (bool, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.ContainsSpanInt(functions.SpanFromPointer(x.Pointer()), i)
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_contains_numspan_tbox is MEOS contains_numspan_tbox.
+func (x *IntSpan) op_contains_numspan_tbox(bbox *TBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.ContainsNumspanTBOX(functions.SpanFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_contains_numspan_tnumber is MEOS contains_numspan_tnumber.
+func (x *IntSpan) op_contains_numspan_tnumber(temp *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.ContainsNumspanTnumber(functions.SpanFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return false, _err
 	}
@@ -298,6 +383,10 @@ func (x *IntSpan) Contains(other any) (bool, error) {
 		return x.op_contains_span_span(v)
 	case *SpanSet:
 		return x.op_contains_span_spanset(v)
+	case *TBox:
+		return x.op_contains_numspan_tbox(v)
+	case *Temporal:
+		return x.op_contains_numspan_tnumber(v)
 	case int:
 		w, err := functions.Int32Of(v, "Contains of IntSpan")
 		if err != nil {
@@ -409,6 +498,28 @@ func (x *IntSpan) op_left_span_int(i int32) (bool, error) {
 	return _r0, nil
 }
 
+// op_left_numspan_tbox is MEOS left_numspan_tbox.
+func (x *IntSpan) op_left_numspan_tbox(bbox *TBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.LeftNumspanTBOX(functions.SpanFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_left_numspan_tnumber is MEOS left_numspan_tnumber.
+func (x *IntSpan) op_left_numspan_tnumber(temp *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.LeftNumspanTnumber(functions.SpanFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
 // Left is the operator left of IntSpan: it calls the MEOS function whose second operand has the type of other.
 func (x *IntSpan) Left(other any) (bool, error) {
 	switch v := other.(type) {
@@ -416,6 +527,10 @@ func (x *IntSpan) Left(other any) (bool, error) {
 		return x.op_left_span_span(v)
 	case *SpanSet:
 		return x.op_left_span_spanset(v)
+	case *TBox:
+		return x.op_left_numspan_tbox(v)
+	case *Temporal:
+		return x.op_left_numspan_tnumber(v)
 	case int:
 		w, err := functions.Int32Of(v, "Left of IntSpan")
 		if err != nil {
@@ -475,10 +590,69 @@ func (x *IntSpan) Nad(bbox *TBox) (int32, error) {
 	return x.op_nad_intspan_tbox(bbox)
 }
 
+// op_overlaps_numspan_tbox is MEOS overlaps_numspan_tbox.
+func (x *IntSpan) op_overlaps_numspan_tbox(bbox *TBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.OverlapsNumspanTBOX(functions.SpanFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_overlaps_numspan_tnumber is MEOS overlaps_numspan_tnumber.
+func (x *IntSpan) op_overlaps_numspan_tnumber(temp *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.OverlapsNumspanTnumber(functions.SpanFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// Overlaps is the operator overlaps of IntSpan: it calls the MEOS function whose second operand has the type of other.
+func (x *IntSpan) Overlaps(other any) (bool, error) {
+	switch v := other.(type) {
+	case *Span:
+		return x.op_overlaps_span_span(v)
+	case *SpanSet:
+		return x.op_overlaps_span_spanset(v)
+	case *TBox:
+		return x.op_overlaps_numspan_tbox(v)
+	case *Temporal:
+		return x.op_overlaps_numspan_tnumber(v)
+	}
+	return false, fmt.Errorf("Overlaps of IntSpan takes no %T", other)
+}
+
 // op_overleft_span_int is MEOS overleft_span_int.
 func (x *IntSpan) op_overleft_span_int(i int32) (bool, error) {
 	defer runtime.KeepAlive(x)
 	_r0, _err := functions.OverleftSpanInt(functions.SpanFromPointer(x.Pointer()), i)
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_overleft_numspan_tbox is MEOS overleft_numspan_tbox.
+func (x *IntSpan) op_overleft_numspan_tbox(bbox *TBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.OverleftNumspanTBOX(functions.SpanFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_overleft_numspan_tnumber is MEOS overleft_numspan_tnumber.
+func (x *IntSpan) op_overleft_numspan_tnumber(temp *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.OverleftNumspanTnumber(functions.SpanFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
 	if _err != nil {
 		return false, _err
 	}
@@ -492,6 +666,10 @@ func (x *IntSpan) Overleft(other any) (bool, error) {
 		return x.op_overleft_span_span(v)
 	case *SpanSet:
 		return x.op_overleft_span_spanset(v)
+	case *TBox:
+		return x.op_overleft_numspan_tbox(v)
+	case *Temporal:
+		return x.op_overleft_numspan_tnumber(v)
 	case int:
 		w, err := functions.Int32Of(v, "Overleft of IntSpan")
 		if err != nil {
@@ -514,6 +692,28 @@ func (x *IntSpan) op_overright_span_int(i int32) (bool, error) {
 	return _r0, nil
 }
 
+// op_overright_numspan_tbox is MEOS overright_numspan_tbox.
+func (x *IntSpan) op_overright_numspan_tbox(bbox *TBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.OverrightNumspanTBOX(functions.SpanFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_overright_numspan_tnumber is MEOS overright_numspan_tnumber.
+func (x *IntSpan) op_overright_numspan_tnumber(temp *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.OverrightNumspanTnumber(functions.SpanFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
 // Overright is the operator overright of IntSpan: it calls the MEOS function whose second operand has the type of other.
 func (x *IntSpan) Overright(other any) (bool, error) {
 	switch v := other.(type) {
@@ -521,6 +721,10 @@ func (x *IntSpan) Overright(other any) (bool, error) {
 		return x.op_overright_span_span(v)
 	case *SpanSet:
 		return x.op_overright_span_spanset(v)
+	case *TBox:
+		return x.op_overright_numspan_tbox(v)
+	case *Temporal:
+		return x.op_overright_numspan_tnumber(v)
 	case int:
 		w, err := functions.Int32Of(v, "Overright of IntSpan")
 		if err != nil {
@@ -543,6 +747,28 @@ func (x *IntSpan) op_right_span_int(i int32) (bool, error) {
 	return _r0, nil
 }
 
+// op_right_numspan_tbox is MEOS right_numspan_tbox.
+func (x *IntSpan) op_right_numspan_tbox(bbox *TBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.RightNumspanTBOX(functions.SpanFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_right_numspan_tnumber is MEOS right_numspan_tnumber.
+func (x *IntSpan) op_right_numspan_tnumber(temp *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.RightNumspanTnumber(functions.SpanFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
 // Right is the operator right of IntSpan: it calls the MEOS function whose second operand has the type of other.
 func (x *IntSpan) Right(other any) (bool, error) {
 	switch v := other.(type) {
@@ -550,6 +776,10 @@ func (x *IntSpan) Right(other any) (bool, error) {
 		return x.op_right_span_span(v)
 	case *SpanSet:
 		return x.op_right_span_spanset(v)
+	case *TBox:
+		return x.op_right_numspan_tbox(v)
+	case *Temporal:
+		return x.op_right_numspan_tnumber(v)
 	case int:
 		w, err := functions.Int32Of(v, "Right of IntSpan")
 		if err != nil {
@@ -560,6 +790,41 @@ func (x *IntSpan) Right(other any) (bool, error) {
 		return x.op_right_span_int(v)
 	}
 	return false, fmt.Errorf("Right of IntSpan takes no %T", other)
+}
+
+// op_same_numspan_tbox is MEOS same_numspan_tbox.
+func (x *IntSpan) op_same_numspan_tbox(bbox *TBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.SameNumspanTBOX(functions.SpanFromPointer(x.Pointer()), functions.TBoxFromPointer(bbox.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_same_numspan_tnumber is MEOS same_numspan_tnumber.
+func (x *IntSpan) op_same_numspan_tnumber(temp *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp)
+	_r0, _err := functions.SameNumspanTnumber(functions.SpanFromPointer(x.Pointer()), functions.TemporalFromPointer(temp.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// Same is the operator same of IntSpan: it calls the MEOS function whose second operand has the type of other.
+func (x *IntSpan) Same(other any) (bool, error) {
+	switch v := other.(type) {
+	case *Span:
+		return x.op_same_span_span(v)
+	case *TBox:
+		return x.op_same_numspan_tbox(v)
+	case *Temporal:
+		return x.op_same_numspan_tnumber(v)
+	}
+	return false, fmt.Errorf("Same of IntSpan takes no %T", other)
 }
 
 // op_union_span_int is MEOS union_span_int.

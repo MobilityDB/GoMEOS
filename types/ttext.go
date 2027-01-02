@@ -260,6 +260,79 @@ func (x *TText) ToTjsonb() (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
+// TjsonArrayElement is MEOS tjson_array_element.
+func (x *TText) TjsonArrayElement(idx int, null_handle string) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	_e_null_handle, _err := functions.NullhandletypeFromString(null_handle)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TjsonArrayElement(functions.TemporalFromPointer(x.Pointer()), idx, _e_null_handle)
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// TjsonArrayLength is MEOS tjson_array_length.
+func (x *TText) TjsonArrayLength() (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	_r0, _err := functions.TjsonArrayLength(functions.TemporalFromPointer(x.Pointer()))
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// TjsonExtractPath is MEOS tjson_extract_path.
+func (x *TText) TjsonExtractPath(path_elems []*string, null_handle string) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(path_elems)
+	_ptrs_path_elems, _free_path_elems := functions.MakeNullableTexts(path_elems)
+	defer _free_path_elems()
+	var _p_path_elems unsafe.Pointer
+	if len(_ptrs_path_elems) > 0 {
+		_p_path_elems = unsafe.Pointer(&_ptrs_path_elems[0])
+	}
+	_n_path_len, _err := functions.Int32Of(len(path_elems), "len(path_elems) of TjsonExtractPath")
+	if _err != nil {
+		return nil, _err
+	}
+	_e_null_handle, _err := functions.NullhandletypeFromString(null_handle)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TjsonExtractPath(functions.TemporalFromPointer(x.Pointer()), _p_path_elems, int(_n_path_len), _e_null_handle)
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// TjsonObjectField is MEOS tjson_object_field.
+func (x *TText) TjsonObjectField(key string, null_handle string) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	_e_null_handle, _err := functions.NullhandletypeFromString(null_handle)
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TjsonObjectField(functions.TemporalFromPointer(x.Pointer()), key, _e_null_handle)
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// TjsonStripNulls is MEOS tjson_strip_nulls.
+func (x *TText) TjsonStripNulls(strip_in_arrays bool) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	_r0, _err := functions.TjsonStripNulls(functions.TemporalFromPointer(x.Pointer()), strip_in_arrays)
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
 // TimeSplit is MEOS temporal_time_split.
 func (x *TText) TimeSplit(duration *functions.Interval, torigin int64, border_inc bool, zone string) ([]TimeTText, error) {
 	defer runtime.KeepAlive(x)

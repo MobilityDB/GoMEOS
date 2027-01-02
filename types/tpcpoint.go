@@ -295,6 +295,113 @@ func (x *TPCPoint) Pcid() (uint32, error) {
 	return _r0, nil
 }
 
+// Transform is MEOS tpointcloud_transform.
+func (x *TPCPoint) Transform(pcid uint32) (*Temporal, error) {
+	defer runtime.KeepAlive(x)
+	_r0, _err := functions.TpointcloudTransform(functions.TemporalFromPointer(x.Pointer()), pcid)
+	if _err != nil {
+		return nil, _err
+	}
+	return TemporalFromPointer(_r0.Pointer()), nil
+}
+
+// Tpcboxes is MEOS tpointcloud_tpcboxes.
+func (x *TPCPoint) Tpcboxes() ([]*TPCBox, error) {
+	defer runtime.KeepAlive(x)
+	var _count int32
+	_r0, _err := functions.TpointcloudTpcboxes(functions.TemporalFromPointer(x.Pointer()), unsafe.Pointer(&_count))
+	if _err != nil {
+		return nil, _err
+	}
+	_elems := functions.TakeTPCBoxArray(_r0.Pointer(), _count)
+	_out := make([]*TPCBox, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = TPCBoxFromPointer(_e)
+	}
+	return _out, nil
+}
+
+// SplitNTpcboxes is MEOS tpointcloud_split_n_tpcboxes.
+func (x *TPCPoint) SplitNTpcboxes(box_count int) ([]*TPCBox, error) {
+	defer runtime.KeepAlive(x)
+	var _count int32
+	_r0, _err := functions.TpointcloudSplitNTpcboxes(functions.TemporalFromPointer(x.Pointer()), box_count, unsafe.Pointer(&_count))
+	if _err != nil {
+		return nil, _err
+	}
+	_elems := functions.TakeTPCBoxArray(_r0.Pointer(), _count)
+	_out := make([]*TPCBox, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = TPCBoxFromPointer(_e)
+	}
+	return _out, nil
+}
+
+// SplitEachNTpcboxes is MEOS tpointcloud_split_each_n_tpcboxes.
+func (x *TPCPoint) SplitEachNTpcboxes(elem_count int) ([]*TPCBox, error) {
+	defer runtime.KeepAlive(x)
+	var _count int32
+	_r0, _err := functions.TpointcloudSplitEachNTpcboxes(functions.TemporalFromPointer(x.Pointer()), elem_count, unsafe.Pointer(&_count))
+	if _err != nil {
+		return nil, _err
+	}
+	_elems := functions.TakeTPCBoxArray(_r0.Pointer(), _count)
+	_out := make([]*TPCBox, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = TPCBoxFromPointer(_e)
+	}
+	return _out, nil
+}
+
+// MergeNTpcboxes is MEOS tpointcloud_merge_n_tpcboxes.
+func (x *TPCPoint) MergeNTpcboxes(box_count int) ([]*TPCBox, error) {
+	defer runtime.KeepAlive(x)
+	var _count int32
+	_r0, _err := functions.TpointcloudMergeNTpcboxes(functions.TemporalFromPointer(x.Pointer()), box_count, unsafe.Pointer(&_count))
+	if _err != nil {
+		return nil, _err
+	}
+	_elems := functions.TakeTPCBoxArray(_r0.Pointer(), _count)
+	_out := make([]*TPCBox, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = TPCBoxFromPointer(_e)
+	}
+	return _out, nil
+}
+
+// MergeQueryTpcboxes is MEOS tpointcloud_merge_query_tpcboxes.
+func (x *TPCPoint) MergeQueryTpcboxes(query *TPCBox) ([]*TPCBox, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(query)
+	var _count int32
+	_r0, _err := functions.TpointcloudMergeQueryTpcboxes(functions.TemporalFromPointer(x.Pointer()), functions.TPCBoxFromPointer(query.Pointer()), unsafe.Pointer(&_count))
+	if _err != nil {
+		return nil, _err
+	}
+	_elems := functions.TakeTPCBoxArray(_r0.Pointer(), _count)
+	_out := make([]*TPCBox, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = TPCBoxFromPointer(_e)
+	}
+	return _out, nil
+}
+
+// MergeEachNTpcboxes is MEOS tpointcloud_merge_each_n_tpcboxes.
+func (x *TPCPoint) MergeEachNTpcboxes(elem_count int) ([]*TPCBox, error) {
+	defer runtime.KeepAlive(x)
+	var _count int32
+	_r0, _err := functions.TpointcloudMergeEachNTpcboxes(functions.TemporalFromPointer(x.Pointer()), elem_count, unsafe.Pointer(&_count))
+	if _err != nil {
+		return nil, _err
+	}
+	_elems := functions.TakeTPCBoxArray(_r0.Pointer(), _count)
+	_out := make([]*TPCBox, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = TPCBoxFromPointer(_e)
+	}
+	return _out, nil
+}
+
 // TimeSplit is MEOS temporal_time_split.
 func (x *TPCPoint) TimeSplit(duration *functions.Interval, torigin int64, border_inc bool, zone string) ([]TimeTPCPoint, error) {
 	defer runtime.KeepAlive(x)
@@ -467,6 +574,119 @@ func (x *TPCPoint) AOverlaps(other any) (int, bool, error) {
 	return 0, false, fmt.Errorf("AOverlaps of TPCPoint takes no %T", other)
 }
 
+// op_above_tpointcloud_tpcbox is MEOS above_tpointcloud_tpcbox.
+func (x *TPCPoint) op_above_tpointcloud_tpcbox(bbox *TPCBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.AboveTpointcloudTpcbox(functions.TemporalFromPointer(x.Pointer()), functions.TPCBoxFromPointer(bbox.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_above_tpointcloud_tpointcloud is MEOS above_tpointcloud_tpointcloud.
+func (x *TPCPoint) op_above_tpointcloud_tpointcloud(temp2 *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
+	_r0, _err := functions.AboveTpointcloudTpointcloud(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// Above is the operator above of TPCPoint: it calls the MEOS function whose second operand has the type of other.
+func (x *TPCPoint) Above(other any) (bool, error) {
+	switch v := other.(type) {
+	case *STBox:
+		return x.op_above_tspatial_stbox(v)
+	case *TPCBox:
+		return x.op_above_tpointcloud_tpcbox(v)
+	case *Temporal:
+		return x.op_above_tpointcloud_tpointcloud(v)
+	}
+	return false, fmt.Errorf("Above of TPCPoint takes no %T", other)
+}
+
+// op_adjacent_tpointcloud_tpcbox is MEOS adjacent_tpointcloud_tpcbox.
+func (x *TPCPoint) op_adjacent_tpointcloud_tpcbox(bbox *TPCBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.AdjacentTpointcloudTpcbox(functions.TemporalFromPointer(x.Pointer()), functions.TPCBoxFromPointer(bbox.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_adjacent_tpointcloud_tpointcloud is MEOS adjacent_tpointcloud_tpointcloud.
+func (x *TPCPoint) op_adjacent_tpointcloud_tpointcloud(temp2 *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
+	_r0, _err := functions.AdjacentTpointcloudTpointcloud(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// Adjacent is the operator adjacent of TPCPoint: it calls the MEOS function whose second operand has the type of other.
+func (x *TPCPoint) Adjacent(other any) (bool, error) {
+	switch v := other.(type) {
+	case *STBox:
+		return x.op_adjacent_tspatial_stbox(v)
+	case *Span:
+		return x.op_adjacent_temporal_tstzspan(v)
+	case *SpanSet:
+		return x.op_adjacent_temporal_tstzspanset(v)
+	case *TPCBox:
+		return x.op_adjacent_tpointcloud_tpcbox(v)
+	case *Temporal:
+		return x.op_adjacent_tpointcloud_tpointcloud(v)
+	}
+	return false, fmt.Errorf("Adjacent of TPCPoint takes no %T", other)
+}
+
+// op_after_tpointcloud_tpcbox is MEOS after_tpointcloud_tpcbox.
+func (x *TPCPoint) op_after_tpointcloud_tpcbox(bbox *TPCBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.AfterTpointcloudTpcbox(functions.TemporalFromPointer(x.Pointer()), functions.TPCBoxFromPointer(bbox.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_after_tpointcloud_tpointcloud is MEOS after_tpointcloud_tpointcloud.
+func (x *TPCPoint) op_after_tpointcloud_tpointcloud(temp2 *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
+	_r0, _err := functions.AfterTpointcloudTpointcloud(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// After is the operator after of TPCPoint: it calls the MEOS function whose second operand has the type of other.
+func (x *TPCPoint) After(other any) (bool, error) {
+	switch v := other.(type) {
+	case *STBox:
+		return x.op_after_tspatial_stbox(v)
+	case *Span:
+		return x.op_after_temporal_tstzspan(v)
+	case *SpanSet:
+		return x.op_after_temporal_tstzspanset(v)
+	case *TPCBox:
+		return x.op_after_tpointcloud_tpcbox(v)
+	case *Temporal:
+		return x.op_after_tpointcloud_tpointcloud(v)
+	}
+	return false, fmt.Errorf("After of TPCPoint takes no %T", other)
+}
+
 // AlwaysEqual is the operator alwaysEqual of TPCPoint: it calls the MEOS function whose second operand has the type of other.
 func (x *TPCPoint) AlwaysEqual(other any) (int, bool, error) {
 	switch v := other.(type) {
@@ -498,6 +718,193 @@ func (x *TPCPoint) AlwaysOverlaps(other any) (int, bool, error) {
 		return x.op_always_overlaps_temporal_temporal(v)
 	}
 	return 0, false, fmt.Errorf("AlwaysOverlaps of TPCPoint takes no %T", other)
+}
+
+// op_back_tpointcloud_tpcbox is MEOS back_tpointcloud_tpcbox.
+func (x *TPCPoint) op_back_tpointcloud_tpcbox(bbox *TPCBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.BackTpointcloudTpcbox(functions.TemporalFromPointer(x.Pointer()), functions.TPCBoxFromPointer(bbox.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_back_tpointcloud_tpointcloud is MEOS back_tpointcloud_tpointcloud.
+func (x *TPCPoint) op_back_tpointcloud_tpointcloud(temp2 *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
+	_r0, _err := functions.BackTpointcloudTpointcloud(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// Back is the operator back of TPCPoint: it calls the MEOS function whose second operand has the type of other.
+func (x *TPCPoint) Back(other any) (bool, error) {
+	switch v := other.(type) {
+	case *STBox:
+		return x.op_back_tspatial_stbox(v)
+	case *TPCBox:
+		return x.op_back_tpointcloud_tpcbox(v)
+	case *Temporal:
+		return x.op_back_tpointcloud_tpointcloud(v)
+	}
+	return false, fmt.Errorf("Back of TPCPoint takes no %T", other)
+}
+
+// op_before_tpointcloud_tpcbox is MEOS before_tpointcloud_tpcbox.
+func (x *TPCPoint) op_before_tpointcloud_tpcbox(bbox *TPCBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.BeforeTpointcloudTpcbox(functions.TemporalFromPointer(x.Pointer()), functions.TPCBoxFromPointer(bbox.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_before_tpointcloud_tpointcloud is MEOS before_tpointcloud_tpointcloud.
+func (x *TPCPoint) op_before_tpointcloud_tpointcloud(temp2 *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
+	_r0, _err := functions.BeforeTpointcloudTpointcloud(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// Before is the operator before of TPCPoint: it calls the MEOS function whose second operand has the type of other.
+func (x *TPCPoint) Before(other any) (bool, error) {
+	switch v := other.(type) {
+	case *STBox:
+		return x.op_before_tspatial_stbox(v)
+	case *Span:
+		return x.op_before_temporal_tstzspan(v)
+	case *SpanSet:
+		return x.op_before_temporal_tstzspanset(v)
+	case *TPCBox:
+		return x.op_before_tpointcloud_tpcbox(v)
+	case *Temporal:
+		return x.op_before_tpointcloud_tpointcloud(v)
+	}
+	return false, fmt.Errorf("Before of TPCPoint takes no %T", other)
+}
+
+// op_below_tpointcloud_tpcbox is MEOS below_tpointcloud_tpcbox.
+func (x *TPCPoint) op_below_tpointcloud_tpcbox(bbox *TPCBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.BelowTpointcloudTpcbox(functions.TemporalFromPointer(x.Pointer()), functions.TPCBoxFromPointer(bbox.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_below_tpointcloud_tpointcloud is MEOS below_tpointcloud_tpointcloud.
+func (x *TPCPoint) op_below_tpointcloud_tpointcloud(temp2 *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
+	_r0, _err := functions.BelowTpointcloudTpointcloud(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// Below is the operator below of TPCPoint: it calls the MEOS function whose second operand has the type of other.
+func (x *TPCPoint) Below(other any) (bool, error) {
+	switch v := other.(type) {
+	case *STBox:
+		return x.op_below_tspatial_stbox(v)
+	case *TPCBox:
+		return x.op_below_tpointcloud_tpcbox(v)
+	case *Temporal:
+		return x.op_below_tpointcloud_tpointcloud(v)
+	}
+	return false, fmt.Errorf("Below of TPCPoint takes no %T", other)
+}
+
+// op_contained_tpointcloud_tpcbox is MEOS contained_tpointcloud_tpcbox.
+func (x *TPCPoint) op_contained_tpointcloud_tpcbox(bbox *TPCBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.ContainedTpointcloudTpcbox(functions.TemporalFromPointer(x.Pointer()), functions.TPCBoxFromPointer(bbox.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_contained_tpointcloud_tpointcloud is MEOS contained_tpointcloud_tpointcloud.
+func (x *TPCPoint) op_contained_tpointcloud_tpointcloud(temp2 *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
+	_r0, _err := functions.ContainedTpointcloudTpointcloud(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// Contained is the operator contained of TPCPoint: it calls the MEOS function whose second operand has the type of other.
+func (x *TPCPoint) Contained(other any) (bool, error) {
+	switch v := other.(type) {
+	case *STBox:
+		return x.op_contained_tspatial_stbox(v)
+	case *Span:
+		return x.op_contained_temporal_tstzspan(v)
+	case *SpanSet:
+		return x.op_contained_temporal_tstzspanset(v)
+	case *TPCBox:
+		return x.op_contained_tpointcloud_tpcbox(v)
+	case *Temporal:
+		return x.op_contained_tpointcloud_tpointcloud(v)
+	}
+	return false, fmt.Errorf("Contained of TPCPoint takes no %T", other)
+}
+
+// op_contains_tpointcloud_tpcbox is MEOS contains_tpointcloud_tpcbox.
+func (x *TPCPoint) op_contains_tpointcloud_tpcbox(bbox *TPCBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.ContainsTpointcloudTpcbox(functions.TemporalFromPointer(x.Pointer()), functions.TPCBoxFromPointer(bbox.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_contains_tpointcloud_tpointcloud is MEOS contains_tpointcloud_tpointcloud.
+func (x *TPCPoint) op_contains_tpointcloud_tpointcloud(temp2 *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
+	_r0, _err := functions.ContainsTpointcloudTpointcloud(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// Contains is the operator contains of TPCPoint: it calls the MEOS function whose second operand has the type of other.
+func (x *TPCPoint) Contains(other any) (bool, error) {
+	switch v := other.(type) {
+	case *STBox:
+		return x.op_contains_tspatial_stbox(v)
+	case *Span:
+		return x.op_contains_temporal_tstzspan(v)
+	case *SpanSet:
+		return x.op_contains_temporal_tstzspanset(v)
+	case *TPCBox:
+		return x.op_contains_tpointcloud_tpcbox(v)
+	case *Temporal:
+		return x.op_contains_tpointcloud_tpointcloud(v)
+	}
+	return false, fmt.Errorf("Contains of TPCPoint takes no %T", other)
 }
 
 // op_ever_eq_tpcpoint_pcpoint is MEOS ever_eq_tpcpoint_pcpoint.
@@ -657,6 +1064,76 @@ func (x *TPCPoint) EverOverlaps(other any) (int, bool, error) {
 	return 0, false, fmt.Errorf("EverOverlaps of TPCPoint takes no %T", other)
 }
 
+// op_front_tpointcloud_tpcbox is MEOS front_tpointcloud_tpcbox.
+func (x *TPCPoint) op_front_tpointcloud_tpcbox(bbox *TPCBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.FrontTpointcloudTpcbox(functions.TemporalFromPointer(x.Pointer()), functions.TPCBoxFromPointer(bbox.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_front_tpointcloud_tpointcloud is MEOS front_tpointcloud_tpointcloud.
+func (x *TPCPoint) op_front_tpointcloud_tpointcloud(temp2 *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
+	_r0, _err := functions.FrontTpointcloudTpointcloud(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// Front is the operator front of TPCPoint: it calls the MEOS function whose second operand has the type of other.
+func (x *TPCPoint) Front(other any) (bool, error) {
+	switch v := other.(type) {
+	case *STBox:
+		return x.op_front_tspatial_stbox(v)
+	case *TPCBox:
+		return x.op_front_tpointcloud_tpcbox(v)
+	case *Temporal:
+		return x.op_front_tpointcloud_tpointcloud(v)
+	}
+	return false, fmt.Errorf("Front of TPCPoint takes no %T", other)
+}
+
+// op_left_tpointcloud_tpcbox is MEOS left_tpointcloud_tpcbox.
+func (x *TPCPoint) op_left_tpointcloud_tpcbox(bbox *TPCBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.LeftTpointcloudTpcbox(functions.TemporalFromPointer(x.Pointer()), functions.TPCBoxFromPointer(bbox.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_left_tpointcloud_tpointcloud is MEOS left_tpointcloud_tpointcloud.
+func (x *TPCPoint) op_left_tpointcloud_tpointcloud(temp2 *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
+	_r0, _err := functions.LeftTpointcloudTpointcloud(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// Left is the operator left of TPCPoint: it calls the MEOS function whose second operand has the type of other.
+func (x *TPCPoint) Left(other any) (bool, error) {
+	switch v := other.(type) {
+	case *STBox:
+		return x.op_left_tspatial_stbox(v)
+	case *TPCBox:
+		return x.op_left_tpointcloud_tpcbox(v)
+	case *Temporal:
+		return x.op_left_tpointcloud_tpointcloud(v)
+	}
+	return false, fmt.Errorf("Left of TPCPoint takes no %T", other)
+}
+
 // op_nad_tpcpoint_geo is MEOS nad_tpcpoint_geo.
 func (x *TPCPoint) op_nad_tpcpoint_geo(gs *Geo) (float64, bool, error) {
 	defer runtime.KeepAlive(x)
@@ -671,9 +1148,446 @@ func (x *TPCPoint) op_nad_tpcpoint_geo(gs *Geo) (float64, bool, error) {
 	return _r0, true, nil
 }
 
-// Nad is the operator nad of TPCPoint, MEOS nad_tpcpoint_geo.
-func (x *TPCPoint) Nad(gs *Geo) (float64, bool, error) {
-	return x.op_nad_tpcpoint_geo(gs)
+// op_nad_tpointcloud_tpcbox is MEOS nad_tpointcloud_tpcbox.
+func (x *TPCPoint) op_nad_tpointcloud_tpcbox(bbox *TPCBox) (float64, bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.NadTpointcloudTpcbox(functions.TemporalFromPointer(x.Pointer()), functions.TPCBoxFromPointer(bbox.Pointer()))
+	if _err != nil {
+		return 0, false, _err
+	}
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
+}
+
+// op_nad_tpointcloud_tpointcloud is MEOS nad_tpointcloud_tpointcloud.
+func (x *TPCPoint) op_nad_tpointcloud_tpointcloud(temp2 *Temporal) (float64, bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
+	_r0, _err := functions.NadTpointcloudTpointcloud(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
+	if _err != nil {
+		return 0, false, _err
+	}
+	if _r0 < 0 {
+		return 0, false, nil
+	}
+	return _r0, true, nil
+}
+
+// Nad is the operator nad of TPCPoint: it calls the MEOS function whose second operand has the type of other.
+func (x *TPCPoint) Nad(other any) (float64, bool, error) {
+	switch v := other.(type) {
+	case *Geo:
+		return x.op_nad_tpcpoint_geo(v)
+	case *TPCBox:
+		return x.op_nad_tpointcloud_tpcbox(v)
+	case *Temporal:
+		return x.op_nad_tpointcloud_tpointcloud(v)
+	}
+	return 0, false, fmt.Errorf("Nad of TPCPoint takes no %T", other)
+}
+
+// op_overabove_tpointcloud_tpcbox is MEOS overabove_tpointcloud_tpcbox.
+func (x *TPCPoint) op_overabove_tpointcloud_tpcbox(bbox *TPCBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.OveraboveTpointcloudTpcbox(functions.TemporalFromPointer(x.Pointer()), functions.TPCBoxFromPointer(bbox.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_overabove_tpointcloud_tpointcloud is MEOS overabove_tpointcloud_tpointcloud.
+func (x *TPCPoint) op_overabove_tpointcloud_tpointcloud(temp2 *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
+	_r0, _err := functions.OveraboveTpointcloudTpointcloud(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// Overabove is the operator overabove of TPCPoint: it calls the MEOS function whose second operand has the type of other.
+func (x *TPCPoint) Overabove(other any) (bool, error) {
+	switch v := other.(type) {
+	case *STBox:
+		return x.op_overabove_tspatial_stbox(v)
+	case *TPCBox:
+		return x.op_overabove_tpointcloud_tpcbox(v)
+	case *Temporal:
+		return x.op_overabove_tpointcloud_tpointcloud(v)
+	}
+	return false, fmt.Errorf("Overabove of TPCPoint takes no %T", other)
+}
+
+// op_overafter_tpointcloud_tpcbox is MEOS overafter_tpointcloud_tpcbox.
+func (x *TPCPoint) op_overafter_tpointcloud_tpcbox(bbox *TPCBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.OverafterTpointcloudTpcbox(functions.TemporalFromPointer(x.Pointer()), functions.TPCBoxFromPointer(bbox.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_overafter_tpointcloud_tpointcloud is MEOS overafter_tpointcloud_tpointcloud.
+func (x *TPCPoint) op_overafter_tpointcloud_tpointcloud(temp2 *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
+	_r0, _err := functions.OverafterTpointcloudTpointcloud(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// Overafter is the operator overafter of TPCPoint: it calls the MEOS function whose second operand has the type of other.
+func (x *TPCPoint) Overafter(other any) (bool, error) {
+	switch v := other.(type) {
+	case *STBox:
+		return x.op_overafter_tspatial_stbox(v)
+	case *Span:
+		return x.op_overafter_temporal_tstzspan(v)
+	case *SpanSet:
+		return x.op_overafter_temporal_tstzspanset(v)
+	case *TPCBox:
+		return x.op_overafter_tpointcloud_tpcbox(v)
+	case *Temporal:
+		return x.op_overafter_tpointcloud_tpointcloud(v)
+	}
+	return false, fmt.Errorf("Overafter of TPCPoint takes no %T", other)
+}
+
+// op_overback_tpointcloud_tpcbox is MEOS overback_tpointcloud_tpcbox.
+func (x *TPCPoint) op_overback_tpointcloud_tpcbox(bbox *TPCBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.OverbackTpointcloudTpcbox(functions.TemporalFromPointer(x.Pointer()), functions.TPCBoxFromPointer(bbox.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_overback_tpointcloud_tpointcloud is MEOS overback_tpointcloud_tpointcloud.
+func (x *TPCPoint) op_overback_tpointcloud_tpointcloud(temp2 *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
+	_r0, _err := functions.OverbackTpointcloudTpointcloud(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// Overback is the operator overback of TPCPoint: it calls the MEOS function whose second operand has the type of other.
+func (x *TPCPoint) Overback(other any) (bool, error) {
+	switch v := other.(type) {
+	case *STBox:
+		return x.op_overback_tspatial_stbox(v)
+	case *TPCBox:
+		return x.op_overback_tpointcloud_tpcbox(v)
+	case *Temporal:
+		return x.op_overback_tpointcloud_tpointcloud(v)
+	}
+	return false, fmt.Errorf("Overback of TPCPoint takes no %T", other)
+}
+
+// op_overbefore_tpointcloud_tpcbox is MEOS overbefore_tpointcloud_tpcbox.
+func (x *TPCPoint) op_overbefore_tpointcloud_tpcbox(bbox *TPCBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.OverbeforeTpointcloudTpcbox(functions.TemporalFromPointer(x.Pointer()), functions.TPCBoxFromPointer(bbox.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_overbefore_tpointcloud_tpointcloud is MEOS overbefore_tpointcloud_tpointcloud.
+func (x *TPCPoint) op_overbefore_tpointcloud_tpointcloud(temp2 *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
+	_r0, _err := functions.OverbeforeTpointcloudTpointcloud(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// Overbefore is the operator overbefore of TPCPoint: it calls the MEOS function whose second operand has the type of other.
+func (x *TPCPoint) Overbefore(other any) (bool, error) {
+	switch v := other.(type) {
+	case *STBox:
+		return x.op_overbefore_tspatial_stbox(v)
+	case *Span:
+		return x.op_overbefore_temporal_tstzspan(v)
+	case *SpanSet:
+		return x.op_overbefore_temporal_tstzspanset(v)
+	case *TPCBox:
+		return x.op_overbefore_tpointcloud_tpcbox(v)
+	case *Temporal:
+		return x.op_overbefore_tpointcloud_tpointcloud(v)
+	}
+	return false, fmt.Errorf("Overbefore of TPCPoint takes no %T", other)
+}
+
+// op_overbelow_tpointcloud_tpcbox is MEOS overbelow_tpointcloud_tpcbox.
+func (x *TPCPoint) op_overbelow_tpointcloud_tpcbox(bbox *TPCBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.OverbelowTpointcloudTpcbox(functions.TemporalFromPointer(x.Pointer()), functions.TPCBoxFromPointer(bbox.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_overbelow_tpointcloud_tpointcloud is MEOS overbelow_tpointcloud_tpointcloud.
+func (x *TPCPoint) op_overbelow_tpointcloud_tpointcloud(temp2 *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
+	_r0, _err := functions.OverbelowTpointcloudTpointcloud(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// Overbelow is the operator overbelow of TPCPoint: it calls the MEOS function whose second operand has the type of other.
+func (x *TPCPoint) Overbelow(other any) (bool, error) {
+	switch v := other.(type) {
+	case *STBox:
+		return x.op_overbelow_tspatial_stbox(v)
+	case *TPCBox:
+		return x.op_overbelow_tpointcloud_tpcbox(v)
+	case *Temporal:
+		return x.op_overbelow_tpointcloud_tpointcloud(v)
+	}
+	return false, fmt.Errorf("Overbelow of TPCPoint takes no %T", other)
+}
+
+// op_overfront_tpointcloud_tpcbox is MEOS overfront_tpointcloud_tpcbox.
+func (x *TPCPoint) op_overfront_tpointcloud_tpcbox(bbox *TPCBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.OverfrontTpointcloudTpcbox(functions.TemporalFromPointer(x.Pointer()), functions.TPCBoxFromPointer(bbox.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_overfront_tpointcloud_tpointcloud is MEOS overfront_tpointcloud_tpointcloud.
+func (x *TPCPoint) op_overfront_tpointcloud_tpointcloud(temp2 *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
+	_r0, _err := functions.OverfrontTpointcloudTpointcloud(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// Overfront is the operator overfront of TPCPoint: it calls the MEOS function whose second operand has the type of other.
+func (x *TPCPoint) Overfront(other any) (bool, error) {
+	switch v := other.(type) {
+	case *STBox:
+		return x.op_overfront_tspatial_stbox(v)
+	case *TPCBox:
+		return x.op_overfront_tpointcloud_tpcbox(v)
+	case *Temporal:
+		return x.op_overfront_tpointcloud_tpointcloud(v)
+	}
+	return false, fmt.Errorf("Overfront of TPCPoint takes no %T", other)
+}
+
+// op_overlaps_tpointcloud_tpcbox is MEOS overlaps_tpointcloud_tpcbox.
+func (x *TPCPoint) op_overlaps_tpointcloud_tpcbox(bbox *TPCBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.OverlapsTpointcloudTpcbox(functions.TemporalFromPointer(x.Pointer()), functions.TPCBoxFromPointer(bbox.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_overlaps_tpointcloud_tpointcloud is MEOS overlaps_tpointcloud_tpointcloud.
+func (x *TPCPoint) op_overlaps_tpointcloud_tpointcloud(temp2 *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
+	_r0, _err := functions.OverlapsTpointcloudTpointcloud(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// Overlaps is the operator overlaps of TPCPoint: it calls the MEOS function whose second operand has the type of other.
+func (x *TPCPoint) Overlaps(other any) (bool, error) {
+	switch v := other.(type) {
+	case *STBox:
+		return x.op_overlaps_tspatial_stbox(v)
+	case *Span:
+		return x.op_overlaps_temporal_tstzspan(v)
+	case *SpanSet:
+		return x.op_overlaps_temporal_tstzspanset(v)
+	case *TPCBox:
+		return x.op_overlaps_tpointcloud_tpcbox(v)
+	case *Temporal:
+		return x.op_overlaps_tpointcloud_tpointcloud(v)
+	}
+	return false, fmt.Errorf("Overlaps of TPCPoint takes no %T", other)
+}
+
+// op_overleft_tpointcloud_tpcbox is MEOS overleft_tpointcloud_tpcbox.
+func (x *TPCPoint) op_overleft_tpointcloud_tpcbox(bbox *TPCBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.OverleftTpointcloudTpcbox(functions.TemporalFromPointer(x.Pointer()), functions.TPCBoxFromPointer(bbox.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_overleft_tpointcloud_tpointcloud is MEOS overleft_tpointcloud_tpointcloud.
+func (x *TPCPoint) op_overleft_tpointcloud_tpointcloud(temp2 *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
+	_r0, _err := functions.OverleftTpointcloudTpointcloud(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// Overleft is the operator overleft of TPCPoint: it calls the MEOS function whose second operand has the type of other.
+func (x *TPCPoint) Overleft(other any) (bool, error) {
+	switch v := other.(type) {
+	case *STBox:
+		return x.op_overleft_tspatial_stbox(v)
+	case *TPCBox:
+		return x.op_overleft_tpointcloud_tpcbox(v)
+	case *Temporal:
+		return x.op_overleft_tpointcloud_tpointcloud(v)
+	}
+	return false, fmt.Errorf("Overleft of TPCPoint takes no %T", other)
+}
+
+// op_overright_tpointcloud_tpcbox is MEOS overright_tpointcloud_tpcbox.
+func (x *TPCPoint) op_overright_tpointcloud_tpcbox(bbox *TPCBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.OverrightTpointcloudTpcbox(functions.TemporalFromPointer(x.Pointer()), functions.TPCBoxFromPointer(bbox.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_overright_tpointcloud_tpointcloud is MEOS overright_tpointcloud_tpointcloud.
+func (x *TPCPoint) op_overright_tpointcloud_tpointcloud(temp2 *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
+	_r0, _err := functions.OverrightTpointcloudTpointcloud(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// Overright is the operator overright of TPCPoint: it calls the MEOS function whose second operand has the type of other.
+func (x *TPCPoint) Overright(other any) (bool, error) {
+	switch v := other.(type) {
+	case *STBox:
+		return x.op_overright_tspatial_stbox(v)
+	case *TPCBox:
+		return x.op_overright_tpointcloud_tpcbox(v)
+	case *Temporal:
+		return x.op_overright_tpointcloud_tpointcloud(v)
+	}
+	return false, fmt.Errorf("Overright of TPCPoint takes no %T", other)
+}
+
+// op_right_tpointcloud_tpcbox is MEOS right_tpointcloud_tpcbox.
+func (x *TPCPoint) op_right_tpointcloud_tpcbox(bbox *TPCBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.RightTpointcloudTpcbox(functions.TemporalFromPointer(x.Pointer()), functions.TPCBoxFromPointer(bbox.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_right_tpointcloud_tpointcloud is MEOS right_tpointcloud_tpointcloud.
+func (x *TPCPoint) op_right_tpointcloud_tpointcloud(temp2 *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
+	_r0, _err := functions.RightTpointcloudTpointcloud(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// Right is the operator right of TPCPoint: it calls the MEOS function whose second operand has the type of other.
+func (x *TPCPoint) Right(other any) (bool, error) {
+	switch v := other.(type) {
+	case *STBox:
+		return x.op_right_tspatial_stbox(v)
+	case *TPCBox:
+		return x.op_right_tpointcloud_tpcbox(v)
+	case *Temporal:
+		return x.op_right_tpointcloud_tpointcloud(v)
+	}
+	return false, fmt.Errorf("Right of TPCPoint takes no %T", other)
+}
+
+// op_same_tpointcloud_tpcbox is MEOS same_tpointcloud_tpcbox.
+func (x *TPCPoint) op_same_tpointcloud_tpcbox(bbox *TPCBox) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(bbox)
+	_r0, _err := functions.SameTpointcloudTpcbox(functions.TemporalFromPointer(x.Pointer()), functions.TPCBoxFromPointer(bbox.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// op_same_tpointcloud_tpointcloud is MEOS same_tpointcloud_tpointcloud.
+func (x *TPCPoint) op_same_tpointcloud_tpointcloud(temp2 *Temporal) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(temp2)
+	_r0, _err := functions.SameTpointcloudTpointcloud(functions.TemporalFromPointer(x.Pointer()), functions.TemporalFromPointer(temp2.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// Same is the operator same of TPCPoint: it calls the MEOS function whose second operand has the type of other.
+func (x *TPCPoint) Same(other any) (bool, error) {
+	switch v := other.(type) {
+	case *STBox:
+		return x.op_same_tspatial_stbox(v)
+	case *Span:
+		return x.op_same_temporal_tstzspan(v)
+	case *SpanSet:
+		return x.op_same_temporal_tstzspanset(v)
+	case *TPCBox:
+		return x.op_same_tpointcloud_tpcbox(v)
+	case *Temporal:
+		return x.op_same_tpointcloud_tpointcloud(v)
+	}
+	return false, fmt.Errorf("Same of TPCPoint takes no %T", other)
 }
 
 // op_teq_tpcpoint_pcpoint is MEOS teq_tpcpoint_pcpoint.

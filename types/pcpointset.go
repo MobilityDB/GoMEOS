@@ -142,6 +142,16 @@ func (x *PCPointSet) Values() ([]*PCPoint, error) {
 	return _out, nil
 }
 
+// Transform is MEOS pointcloudset_transform.
+func (x *PCPointSet) Transform(pcid uint32) (*Set, error) {
+	defer runtime.KeepAlive(x)
+	_r0, _err := functions.PointcloudsetTransform(functions.SetFromPointer(x.Pointer()), pcid)
+	if _err != nil {
+		return nil, _err
+	}
+	return SetFromPointer(_r0.Pointer()), nil
+}
+
 // PCPointSetFromEWKB is the portable fromEWKB of MEOS set_from_wkb.
 func PCPointSetFromEWKB(wkb []byte) (*PCPointSet, error) {
 	r, err := SetFromBinary(wkb)
