@@ -600,6 +600,17 @@ func (x *Geo) Dwithin(gs2 *Geo, dist float64, spheroid bool) (bool, error) {
 	return _r0, nil
 }
 
+// Equals is MEOS geo_equals.
+func (x *Geo) Equals(gs2 *Geo) (bool, error) {
+	defer runtime.KeepAlive(x)
+	defer runtime.KeepAlive(gs2)
+	_r0, _err := functions.GeoEquals(functions.GeomFromPointer(x.Pointer()), functions.GeomFromPointer(gs2.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
 // Intersects is MEOS geo_intersects.
 func (x *Geo) Intersects(gs2 *Geo, spheroid bool) (bool, error) {
 	defer runtime.KeepAlive(x)
@@ -780,24 +791,33 @@ func (x *Geo) ShortestLine(gs2 *Geo, spheroid bool) (*Geo, error) {
 	return GeoFromPointer(_r0.Pointer()), nil
 }
 
-// Equals is MEOS geo_equals.
-func (x *Geo) Equals(gs2 *Geo) (int, error) {
+// Eq is MEOS geo_eq.
+func (x *Geo) Eq(gs2 *Geo) (bool, error) {
 	defer runtime.KeepAlive(x)
 	defer runtime.KeepAlive(gs2)
-	_r0, _err := functions.GeoEquals(functions.GeomFromPointer(x.Pointer()), functions.GeomFromPointer(gs2.Pointer()))
+	_r0, _err := functions.GeoEq(functions.GeomFromPointer(x.Pointer()), functions.GeomFromPointer(gs2.Pointer()))
+	if _err != nil {
+		return false, _err
+	}
+	return _r0, nil
+}
+
+// Hash is MEOS geo_hash.
+func (x *Geo) Hash() (uint32, error) {
+	defer runtime.KeepAlive(x)
+	_r0, _err := functions.GeoHash(functions.GeomFromPointer(x.Pointer()))
 	if _err != nil {
 		return 0, _err
 	}
 	return _r0, nil
 }
 
-// Same is MEOS geo_same.
-func (x *Geo) Same(gs2 *Geo) (bool, error) {
+// HashExtended is MEOS geo_hash_extended.
+func (x *Geo) HashExtended(seed uint64) (uint64, error) {
 	defer runtime.KeepAlive(x)
-	defer runtime.KeepAlive(gs2)
-	_r0, _err := functions.GeoSame(functions.GeomFromPointer(x.Pointer()), functions.GeomFromPointer(gs2.Pointer()))
+	_r0, _err := functions.GeoHashExtended(functions.GeomFromPointer(x.Pointer()), seed)
 	if _err != nil {
-		return false, _err
+		return 0, _err
 	}
 	return _r0, nil
 }

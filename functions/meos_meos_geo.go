@@ -1200,6 +1200,17 @@ func GeoDwithin(gs1 *Geom, gs2 *Geom, dist float64, spheroid bool) (_r0 bool, _e
 	return bool(_cret), nil
 }
 
+// GeoEquals wraps MEOS C function geo_equals.
+func GeoEquals(gs1 *Geom, gs2 *Geom) (_r0 bool, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.geo_equals(gs1.Inner(), gs2.Inner())
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
 // GeoIntersects wraps MEOS C function geo_intersects.
 func GeoIntersects(gs1 *Geom, gs2 *Geom, spheroid bool) (_r0 bool, _err error) {
 	beginCall()
@@ -1363,22 +1374,99 @@ func GeoShortestline(gs1 *Geom, gs2 *Geom, spheroid bool) (_r0 *Geom, _err error
 	return &Geom{_inner: _cret}, nil
 }
 
-// GeoEquals wraps MEOS C function geo_equals.
-func GeoEquals(gs1 *Geom, gs2 *Geom) (_r0 int, _err error) {
+// GeoCmp wraps MEOS C function geo_cmp.
+func GeoCmp(gs1 *Geom, gs2 *Geom) (_r0 int, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.geo_equals(gs1.Inner(), gs2.Inner())
+	_cret := C.geo_cmp(gs1.Inner(), gs2.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
 	return int(_cret), nil
 }
 
-// GeoSame wraps MEOS C function geo_same.
-func GeoSame(gs1 *Geom, gs2 *Geom) (_r0 bool, _err error) {
+// GeoEq wraps MEOS C function geo_eq.
+func GeoEq(gs1 *Geom, gs2 *Geom) (_r0 bool, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.geo_same(gs1.Inner(), gs2.Inner())
+	_cret := C.geo_eq(gs1.Inner(), gs2.Inner())
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// GeoGe wraps MEOS C function geo_ge.
+func GeoGe(gs1 *Geom, gs2 *Geom) (_r0 bool, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.geo_ge(gs1.Inner(), gs2.Inner())
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// GeoGt wraps MEOS C function geo_gt.
+func GeoGt(gs1 *Geom, gs2 *Geom) (_r0 bool, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.geo_gt(gs1.Inner(), gs2.Inner())
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// GeoHash wraps MEOS C function geo_hash.
+func GeoHash(gs *Geom) (_r0 uint32, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.geo_hash(gs.Inner())
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return uint32(_cret), nil
+}
+
+// GeoHashExtended wraps MEOS C function geo_hash_extended.
+func GeoHashExtended(gs *Geom, seed uint64) (_r0 uint64, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.geo_hash_extended(gs.Inner(), C.uint64_t(seed))
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return uint64(_cret), nil
+}
+
+// GeoLe wraps MEOS C function geo_le.
+func GeoLe(gs1 *Geom, gs2 *Geom) (_r0 bool, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.geo_le(gs1.Inner(), gs2.Inner())
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// GeoLt wraps MEOS C function geo_lt.
+func GeoLt(gs1 *Geom, gs2 *Geom) (_r0 bool, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.geo_lt(gs1.Inner(), gs2.Inner())
+	if _err = meosError(); _err != nil {
+		return
+	}
+	return bool(_cret), nil
+}
+
+// GeoNe wraps MEOS C function geo_ne.
+func GeoNe(gs1 *Geom, gs2 *Geom) (_r0 bool, _err error) {
+	beginCall()
+	defer endCall()
+	_cret := C.geo_ne(gs1.Inner(), gs2.Inner())
 	if _err = meosError(); _err != nil {
 		return
 	}
