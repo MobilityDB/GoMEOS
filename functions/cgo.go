@@ -140,6 +140,17 @@ func TakeText(p unsafe.Pointer) string {
 	return goText((*C.text)(p))
 }
 
+// TakeString copies the C string MEOS answered at p, an element of an array of
+// strings, and frees it, as #TakeText copies an element of an array of texts. A nil
+// string answers "".
+func TakeString(p unsafe.Pointer) string {
+	if p == nil {
+		return ""
+	}
+	defer C.meos_free(p)
+	return C.GoString((*C.char)(p))
+}
+
 // goText copies the string of a text MEOS answered, which the caller owns (the
 // catalog's `ownership: caller` of every function answering a `text *`), and
 // frees the text with the string text_to_cstring makes of it, as a wrapper frees

@@ -595,8 +595,11 @@ class Generator:
         # result is (#map_return); a pointer element, or a structure element the
         # helper copies out, is wrapped in the class of its C type
         # (#class_of_pointer). An array of pointers or structures no class wraps
-        # stays the flat layer's pointer.
+        # stays the flat layer's pointer, save a C string, which is a string
+        # (functions.TakeString). An array as long as one the call takes
+        # (#counted_input) has the length of that slice.
         array_count = array_take = None
+        array_length = "_count"
         element = codegen.array_element(f)
         # The flat layer answers the array as an opaque pointer, or, for an array of a
         # structure it declares a handle for, as that handle (`*functions.STBox`)
@@ -605,7 +608,9 @@ class Generator:
             base, stars = codegen._strip_qualifiers(element)
             taker = codegen.ARRAY_TAKERS.get("*" if stars == 1 else base)
             mapped = None
-            if taker is not None and taker[2] in ("pointer", "struct"):
+            if base == "char" and stars == 1:
+                mapped = "string", "functions.TakeString(_e)"
+            elif taker is not None and taker[2] in ("pointer", "struct"):
                 held = self.class_of_pointer(
                     "unsafe.Pointer", element if taker[2] == "pointer" else f"{base} *")
                 mapped = self.held_element(held, "_e") if held else None
@@ -613,6 +618,8 @@ class Generator:
                 mapped = self.map_return(taker[1], "_e")
             if mapped is not None:
                 array_count = codegen._go_param_name(shape["arrayReturn"]["lengthFrom"]["name"])
+                if codegen.counted_input(f):
+                    array_count, array_length = None, f"_n_{array_count}"
                 array_take = (taker[0], taker[1], mapped,
                               "_r0" if sig.returns[0] == "unsafe.Pointer" else "_r0.Pointer()")
         prelude = []
@@ -833,7 +840,7 @@ class Generator:
         elif array_take is not None:
             taker, taken, (gotype, expr), array = array_take
             rets = [f"[]{gotype}"]
-            lines = [f"\t_elems := functions.{taker}({array}, _count)"]
+            lines = [f"\t_elems := functions.{taker}({array}, {array_length})"]
             outs = ["_elems"]
             if expr != "_e" or gotype != taken:
                 lines.append(f"\t_out := make([]{gotype}, len(_elems))\n"

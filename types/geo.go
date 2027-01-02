@@ -989,6 +989,60 @@ func (x *Geo) ToS2cellSet(resolution int32) (*Set, error) {
 	return SetFromPointer(_r0.Pointer()), nil
 }
 
+// GeoAsEWKTArray is MEOS geoarr_as_ewkt.
+func GeoAsEWKTArray(geoarr []*Geo, maxdd int) ([]string, error) {
+	defer runtime.KeepAlive(geoarr)
+	_ptrs_geoarr, _err := functions.Pointers(geoarr)
+	if _err != nil {
+		return nil, _err
+	}
+	var _p_geoarr unsafe.Pointer
+	if len(_ptrs_geoarr) > 0 {
+		_p_geoarr = unsafe.Pointer(&_ptrs_geoarr[0])
+	}
+	_n_count, _err := functions.Int32Of(len(geoarr), "len(geoarr) of GeoAsEWKTArray")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.GeoarrAsEWKT(_p_geoarr, int(_n_count), maxdd)
+	if _err != nil {
+		return nil, _err
+	}
+	_elems := functions.TakePointerArray(_r0, _n_count)
+	_out := make([]string, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = functions.TakeString(_e)
+	}
+	return _out, nil
+}
+
+// GeoAsTextArray is MEOS geoarr_as_text.
+func GeoAsTextArray(geoarr []*Geo, maxdd int) ([]string, error) {
+	defer runtime.KeepAlive(geoarr)
+	_ptrs_geoarr, _err := functions.Pointers(geoarr)
+	if _err != nil {
+		return nil, _err
+	}
+	var _p_geoarr unsafe.Pointer
+	if len(_ptrs_geoarr) > 0 {
+		_p_geoarr = unsafe.Pointer(&_ptrs_geoarr[0])
+	}
+	_n_count, _err := functions.Int32Of(len(geoarr), "len(geoarr) of GeoAsTextArray")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.GeoarrAsText(_p_geoarr, int(_n_count), maxdd)
+	if _err != nil {
+		return nil, _err
+	}
+	_elems := functions.TakePointerArray(_r0, _n_count)
+	_out := make([]string, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = functions.TakeString(_e)
+	}
+	return _out, nil
+}
+
 // String is the text MEOS writes this value as, MEOS geo_as_text.
 func (x *Geo) String() string {
 	s, err := x.AsText(15)

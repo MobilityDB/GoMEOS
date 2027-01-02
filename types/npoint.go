@@ -379,6 +379,60 @@ func NPointFromGeompointTolerance(gs *Geo, tolerance float64) (*NPoint, error) {
 	return NPointFromPointer(_r0.Pointer()), nil
 }
 
+// NPointAsEWKTArray is MEOS npointarr_as_ewkt.
+func NPointAsEWKTArray(nparr []*NPoint, maxdd int) ([]string, error) {
+	defer runtime.KeepAlive(nparr)
+	_ptrs_nparr, _err := functions.Pointers(nparr)
+	if _err != nil {
+		return nil, _err
+	}
+	var _p_nparr unsafe.Pointer
+	if len(_ptrs_nparr) > 0 {
+		_p_nparr = unsafe.Pointer(&_ptrs_nparr[0])
+	}
+	_n_count, _err := functions.Int32Of(len(nparr), "len(nparr) of NPointAsEWKTArray")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.NpointarrAsEWKT(_p_nparr, int(_n_count), maxdd)
+	if _err != nil {
+		return nil, _err
+	}
+	_elems := functions.TakePointerArray(_r0, _n_count)
+	_out := make([]string, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = functions.TakeString(_e)
+	}
+	return _out, nil
+}
+
+// NPointAsTextArray is MEOS npointarr_as_text.
+func NPointAsTextArray(nparr []*NPoint, maxdd int) ([]string, error) {
+	defer runtime.KeepAlive(nparr)
+	_ptrs_nparr, _err := functions.Pointers(nparr)
+	if _err != nil {
+		return nil, _err
+	}
+	var _p_nparr unsafe.Pointer
+	if len(_ptrs_nparr) > 0 {
+		_p_nparr = unsafe.Pointer(&_ptrs_nparr[0])
+	}
+	_n_count, _err := functions.Int32Of(len(nparr), "len(nparr) of NPointAsTextArray")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.NpointarrAsText(_p_nparr, int(_n_count), maxdd)
+	if _err != nil {
+		return nil, _err
+	}
+	_elems := functions.TakePointerArray(_r0, _n_count)
+	_out := make([]string, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = functions.TakeString(_e)
+	}
+	return _out, nil
+}
+
 // NPointFromEWKB is the portable fromEWKB of MEOS npoint_from_wkb.
 func NPointFromEWKB(wkb []byte) (*NPoint, error) {
 	return NPointFromBinary(wkb)

@@ -334,6 +334,28 @@ func (x *TPoseChain) MinusValue(pc *PoseChain) (*Temporal, error) {
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
+// TPoseChainAsGeoPoseArray is MEOS tposechainarr_as_geopose.
+func TPoseChainAsGeoPoseArray(temparr []*Temporal, maxdd int) (string, error) {
+	defer runtime.KeepAlive(temparr)
+	_ptrs_temparr, _err := functions.Pointers(temparr)
+	if _err != nil {
+		return "", _err
+	}
+	var _p_temparr unsafe.Pointer
+	if len(_ptrs_temparr) > 0 {
+		_p_temparr = unsafe.Pointer(&_ptrs_temparr[0])
+	}
+	_n_count, _err := functions.Int32Of(len(temparr), "len(temparr) of TPoseChainAsGeoPoseArray")
+	if _err != nil {
+		return "", _err
+	}
+	_r0, _err := functions.TposechainarrAsGeopose(_p_temparr, int(_n_count), maxdd)
+	if _err != nil {
+		return "", _err
+	}
+	return _r0, nil
+}
+
 // TimeSplit is MEOS temporal_time_split.
 func (x *TPoseChain) TimeSplit(duration *functions.Interval, torigin int64, border_inc bool, zone string) ([]TimeTPoseChain, error) {
 	defer runtime.KeepAlive(x)

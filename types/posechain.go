@@ -471,6 +471,60 @@ func (x *PoseChain) ToSet() (*Set, error) {
 	return SetFromPointer(_r0.Pointer()), nil
 }
 
+// PoseChainAsEWKTArray is MEOS posechainarr_as_ewkt.
+func PoseChainAsEWKTArray(posechainarr []*PoseChain, maxdd int) ([]string, error) {
+	defer runtime.KeepAlive(posechainarr)
+	_ptrs_posechainarr, _err := functions.Pointers(posechainarr)
+	if _err != nil {
+		return nil, _err
+	}
+	var _p_posechainarr unsafe.Pointer
+	if len(_ptrs_posechainarr) > 0 {
+		_p_posechainarr = unsafe.Pointer(&_ptrs_posechainarr[0])
+	}
+	_n_count, _err := functions.Int32Of(len(posechainarr), "len(posechainarr) of PoseChainAsEWKTArray")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.PosechainarrAsEWKT(_p_posechainarr, int(_n_count), maxdd)
+	if _err != nil {
+		return nil, _err
+	}
+	_elems := functions.TakePointerArray(_r0, _n_count)
+	_out := make([]string, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = functions.TakeString(_e)
+	}
+	return _out, nil
+}
+
+// PoseChainAsTextArray is MEOS posechainarr_as_text.
+func PoseChainAsTextArray(posechainarr []*PoseChain, maxdd int) ([]string, error) {
+	defer runtime.KeepAlive(posechainarr)
+	_ptrs_posechainarr, _err := functions.Pointers(posechainarr)
+	if _err != nil {
+		return nil, _err
+	}
+	var _p_posechainarr unsafe.Pointer
+	if len(_ptrs_posechainarr) > 0 {
+		_p_posechainarr = unsafe.Pointer(&_ptrs_posechainarr[0])
+	}
+	_n_count, _err := functions.Int32Of(len(posechainarr), "len(posechainarr) of PoseChainAsTextArray")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.PosechainarrAsText(_p_posechainarr, int(_n_count), maxdd)
+	if _err != nil {
+		return nil, _err
+	}
+	_elems := functions.TakePointerArray(_r0, _n_count)
+	_out := make([]string, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = functions.TakeString(_e)
+	}
+	return _out, nil
+}
+
 // PoseChainFromEWKB is the portable fromEWKB of MEOS posechain_from_wkb.
 func PoseChainFromEWKB(wkb []byte) (*PoseChain, error) {
 	return PoseChainFromBinary(wkb)
