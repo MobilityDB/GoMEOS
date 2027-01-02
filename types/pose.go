@@ -563,6 +563,60 @@ func (x *Pose) ToPosechain() (*PoseChain, error) {
 	return PoseChainFromPointer(_r0), nil
 }
 
+// PoseAsEWKTArray is MEOS posearr_as_ewkt.
+func PoseAsEWKTArray(posearr []*Pose, maxdd int) ([]string, error) {
+	defer runtime.KeepAlive(posearr)
+	_ptrs_posearr, _err := functions.Pointers(posearr)
+	if _err != nil {
+		return nil, _err
+	}
+	var _p_posearr unsafe.Pointer
+	if len(_ptrs_posearr) > 0 {
+		_p_posearr = unsafe.Pointer(&_ptrs_posearr[0])
+	}
+	_n_count, _err := functions.Int32Of(len(posearr), "len(posearr) of PoseAsEWKTArray")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.PosearrAsEWKT(_p_posearr, int(_n_count), maxdd)
+	if _err != nil {
+		return nil, _err
+	}
+	_elems := functions.TakePointerArray(_r0, _n_count)
+	_out := make([]string, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = functions.TakeString(_e)
+	}
+	return _out, nil
+}
+
+// PoseAsTextArray is MEOS posearr_as_text.
+func PoseAsTextArray(posearr []*Pose, maxdd int) ([]string, error) {
+	defer runtime.KeepAlive(posearr)
+	_ptrs_posearr, _err := functions.Pointers(posearr)
+	if _err != nil {
+		return nil, _err
+	}
+	var _p_posearr unsafe.Pointer
+	if len(_ptrs_posearr) > 0 {
+		_p_posearr = unsafe.Pointer(&_ptrs_posearr[0])
+	}
+	_n_count, _err := functions.Int32Of(len(posearr), "len(posearr) of PoseAsTextArray")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.PosearrAsText(_p_posearr, int(_n_count), maxdd)
+	if _err != nil {
+		return nil, _err
+	}
+	_elems := functions.TakePointerArray(_r0, _n_count)
+	_out := make([]string, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = functions.TakeString(_e)
+	}
+	return _out, nil
+}
+
 // PoseFromEWKB is the portable fromEWKB of MEOS pose_from_wkb.
 func PoseFromEWKB(wkb []byte) (*Pose, error) {
 	return PoseFromBinary(wkb)

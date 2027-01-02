@@ -728,17 +728,31 @@ def _go_slice_elem(base: str, stars: int) -> tuple[str, str] | None:
     return None
 
 
+def counted_input(entry: dict) -> str | None:
+    """The array ``entry`` takes whose length is that of the array it answers, one
+    element for each of its values, as the shape states by the one ``lengthFrom`` of
+    both (``geoarr_as_text(geoarr, count, maxdd)``); None otherwise."""
+    shape = entry.get("shape") or {}
+    length = (shape.get("arrayReturn") or {}).get("lengthFrom") or {}
+    if length.get("kind") != "param":
+        return None
+    return next((a["param"] for a in shape.get("inputArrays") or []
+                 if (a.get("lengthFrom") or {}).get("name") == length.get("name")), None)
+
+
 def array_element(entry: dict) -> str | None:
     """The C type of the elements of the array ``entry`` answers, as its
     ``shape.arrayReturn`` states it, when MEOS writes the array's length through
-    an ``int *`` out-parameter (``floatset_values(s, &count)``); None otherwise."""
+    an ``int *`` out-parameter (``floatset_values(s, &count)``) or the length is that
+    of an array the call takes (#counted_input); None otherwise."""
     shape = entry.get("shape") or {}
     array = shape.get("arrayReturn") or {}
     length = array.get("lengthFrom") or {}
     if length.get("kind") != "param":
         return None
     count = next((p for p in entry["params"] if p["name"] == length.get("name")), None)
-    if count is None or count["canonical"].replace(" ", "") != "int*":
+    if count is None or (count["canonical"].replace(" ", "") != "int*"
+                         and counted_input(entry) is None):
         return None
     return (array.get("element") or {}).get("canonical")
 
@@ -1712,6 +1726,17 @@ func Free(p unsafe.Pointer) {
 // element of an array. A nil text answers "".
 func TakeText(p unsafe.Pointer) string {
 	return goText((*C.text)(p))
+}
+
+// TakeString copies the C string MEOS answered at p, an element of an array of
+// strings, and frees it, as #TakeText copies an element of an array of texts. A nil
+// string answers "".
+func TakeString(p unsafe.Pointer) string {
+	if p == nil {
+		return ""
+	}
+	defer C.meos_free(p)
+	return C.GoString((*C.char)(p))
 }
 
 // goText copies the string of a text MEOS answered, which the caller owns (the

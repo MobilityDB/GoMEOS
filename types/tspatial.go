@@ -155,6 +155,60 @@ func (x *TSpatial) TransformPipeline(pipelinestr string, srid int32, is_forward 
 	return TemporalFromPointer(_r0.Pointer()), nil
 }
 
+// TSpatialAsEWKTArray is MEOS tspatialarr_as_ewkt.
+func TSpatialAsEWKTArray(temparr []*Temporal, maxdd int) ([]string, error) {
+	defer runtime.KeepAlive(temparr)
+	_ptrs_temparr, _err := functions.Pointers(temparr)
+	if _err != nil {
+		return nil, _err
+	}
+	var _p_temparr unsafe.Pointer
+	if len(_ptrs_temparr) > 0 {
+		_p_temparr = unsafe.Pointer(&_ptrs_temparr[0])
+	}
+	_n_count, _err := functions.Int32Of(len(temparr), "len(temparr) of TSpatialAsEWKTArray")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TspatialarrAsEWKT(_p_temparr, int(_n_count), maxdd)
+	if _err != nil {
+		return nil, _err
+	}
+	_elems := functions.TakePointerArray(_r0, _n_count)
+	_out := make([]string, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = functions.TakeString(_e)
+	}
+	return _out, nil
+}
+
+// TSpatialAsTextArray is MEOS tspatialarr_as_text.
+func TSpatialAsTextArray(temparr []*Temporal, maxdd int) ([]string, error) {
+	defer runtime.KeepAlive(temparr)
+	_ptrs_temparr, _err := functions.Pointers(temparr)
+	if _err != nil {
+		return nil, _err
+	}
+	var _p_temparr unsafe.Pointer
+	if len(_ptrs_temparr) > 0 {
+		_p_temparr = unsafe.Pointer(&_ptrs_temparr[0])
+	}
+	_n_count, _err := functions.Int32Of(len(temparr), "len(temparr) of TSpatialAsTextArray")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TspatialarrAsText(_p_temparr, int(_n_count), maxdd)
+	if _err != nil {
+		return nil, _err
+	}
+	_elems := functions.TakePointerArray(_r0, _n_count)
+	_out := make([]string, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = functions.TakeString(_e)
+	}
+	return _out, nil
+}
+
 // op_above_tspatial_stbox is MEOS above_tspatial_stbox.
 func (x *TSpatial) op_above_tspatial_stbox(bbox *STBox) (bool, error) {
 	defer runtime.KeepAlive(x)

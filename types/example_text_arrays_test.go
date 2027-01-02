@@ -85,3 +85,26 @@ func ExampleJsonb_ExtractPathText() {
 	// Output:
 	// y <nil>
 }
+
+// An array of C strings MEOS answers, one for each value of the slice it is given, is
+// a []string, whose strings are those the writer of a single value answers.
+func ExampleCBufferAsTextArray() {
+	a, _ := types.CBufferFromText("Cbuffer(Point(1 1),0.5)")
+	b, _ := types.CBufferFromText("Cbuffer(Point(2 2),1)")
+	texts, err := types.CBufferAsTextArray([]*types.CBuffer{a, b}, 6)
+	fmt.Println(len(texts), err)
+	fmt.Println(texts[0] == text(a.AsText(6)), texts[1] == text(b.AsText(6)))
+	fmt.Println(texts[0])
+	// Output:
+	// 2 <nil>
+	// true true
+	// Cbuffer(POINT(1 1),0.5)
+}
+
+func ExampleGeoAsEWKTArray() {
+	a, _ := types.GeoFromText("SRID=5676;Point(1.123456 2)", -1)
+	b, _ := types.GeoFromText("SRID=5676;Linestring(0 0,1 1)", -1)
+	fmt.Println(types.GeoAsEWKTArray([]*types.Geo{a, b}, 3))
+	// Output:
+	// [SRID=5676;POINT(1.123 2) SRID=5676;LINESTRING(0 0,1 1)] <nil>
+}

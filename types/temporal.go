@@ -1362,6 +1362,33 @@ func (x *Temporal) TimeBins(duration *functions.Interval, torigin int64, border_
 	return _out, nil
 }
 
+// TemporalAsTextArray is MEOS temparr_out.
+func TemporalAsTextArray(temparr []*Temporal, maxdd int) ([]string, error) {
+	defer runtime.KeepAlive(temparr)
+	_ptrs_temparr, _err := functions.Pointers(temparr)
+	if _err != nil {
+		return nil, _err
+	}
+	var _p_temparr unsafe.Pointer
+	if len(_ptrs_temparr) > 0 {
+		_p_temparr = unsafe.Pointer(&_ptrs_temparr[0])
+	}
+	_n_count, _err := functions.Int32Of(len(temparr), "len(temparr) of TemporalAsTextArray")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.TemparrOut(_p_temparr, int(_n_count), maxdd)
+	if _err != nil {
+		return nil, _err
+	}
+	_elems := functions.TakePointerArray(_r0, _n_count)
+	_out := make([]string, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = functions.TakeString(_e)
+	}
+	return _out, nil
+}
+
 // op_always_eq_temporal_temporal is MEOS always_eq_temporal_temporal.
 func (x *Temporal) op_always_eq_temporal_temporal(temp2 *Temporal) (int, bool, error) {
 	defer runtime.KeepAlive(x)

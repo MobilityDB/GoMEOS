@@ -395,6 +395,60 @@ func (x *CBuffer) ToSet() (*Set, error) {
 	return SetFromPointer(_r0.Pointer()), nil
 }
 
+// CBufferAsEWKTArray is MEOS cbufferarr_as_ewkt.
+func CBufferAsEWKTArray(cbarr []*CBuffer, maxdd int) ([]string, error) {
+	defer runtime.KeepAlive(cbarr)
+	_ptrs_cbarr, _err := functions.Pointers(cbarr)
+	if _err != nil {
+		return nil, _err
+	}
+	var _p_cbarr unsafe.Pointer
+	if len(_ptrs_cbarr) > 0 {
+		_p_cbarr = unsafe.Pointer(&_ptrs_cbarr[0])
+	}
+	_n_count, _err := functions.Int32Of(len(cbarr), "len(cbarr) of CBufferAsEWKTArray")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.CbufferarrAsEWKT(_p_cbarr, int(_n_count), maxdd)
+	if _err != nil {
+		return nil, _err
+	}
+	_elems := functions.TakePointerArray(_r0, _n_count)
+	_out := make([]string, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = functions.TakeString(_e)
+	}
+	return _out, nil
+}
+
+// CBufferAsTextArray is MEOS cbufferarr_as_text.
+func CBufferAsTextArray(cbarr []*CBuffer, maxdd int) ([]string, error) {
+	defer runtime.KeepAlive(cbarr)
+	_ptrs_cbarr, _err := functions.Pointers(cbarr)
+	if _err != nil {
+		return nil, _err
+	}
+	var _p_cbarr unsafe.Pointer
+	if len(_ptrs_cbarr) > 0 {
+		_p_cbarr = unsafe.Pointer(&_ptrs_cbarr[0])
+	}
+	_n_count, _err := functions.Int32Of(len(cbarr), "len(cbarr) of CBufferAsTextArray")
+	if _err != nil {
+		return nil, _err
+	}
+	_r0, _err := functions.CbufferarrAsText(_p_cbarr, int(_n_count), maxdd)
+	if _err != nil {
+		return nil, _err
+	}
+	_elems := functions.TakePointerArray(_r0, _n_count)
+	_out := make([]string, len(_elems))
+	for _i, _e := range _elems {
+		_out[_i] = functions.TakeString(_e)
+	}
+	return _out, nil
+}
+
 // CBufferFromEWKB is the portable fromEWKB of MEOS cbuffer_from_wkb.
 func CBufferFromEWKB(wkb []byte) (*CBuffer, error) {
 	return CBufferFromBinary(wkb)
