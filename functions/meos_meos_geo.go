@@ -456,11 +456,11 @@ func GeogpointMake2d(srid int32, x float64, y float64) (_r0 *Geom, _err error) {
 	return &Geom{_inner: _cret}, nil
 }
 
-// GeogpointMake3dz wraps MEOS C function geogpoint_make3dz.
-func GeogpointMake3dz(srid int32, x float64, y float64, z float64) (_r0 *Geom, _err error) {
+// GeogpointMake3d wraps MEOS C function geogpoint_make3d.
+func GeogpointMake3d(srid int32, x float64, y float64, z float64) (_r0 *Geom, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.geogpoint_make3dz(C.int32_t(srid), C.double(x), C.double(y), C.double(z))
+	_cret := C.geogpoint_make3d(C.int32_t(srid), C.double(x), C.double(y), C.double(z))
 	if _err = meosError(); _err != nil {
 		return
 	}
@@ -478,11 +478,11 @@ func GeompointMake2d(srid int32, x float64, y float64) (_r0 *Geom, _err error) {
 	return &Geom{_inner: _cret}, nil
 }
 
-// GeompointMake3dz wraps MEOS C function geompoint_make3dz.
-func GeompointMake3dz(srid int32, x float64, y float64, z float64) (_r0 *Geom, _err error) {
+// GeompointMake3d wraps MEOS C function geompoint_make3d.
+func GeompointMake3d(srid int32, x float64, y float64, z float64) (_r0 *Geom, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.geompoint_make3dz(C.int32_t(srid), C.double(x), C.double(y), C.double(z))
+	_cret := C.geompoint_make3d(C.int32_t(srid), C.double(x), C.double(y), C.double(z))
 	if _err = meosError(); _err != nil {
 		return
 	}

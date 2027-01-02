@@ -543,22 +543,22 @@ func PoseCopy(pose *Pose) (_r0 *Pose, _err error) {
 	return &Pose{_inner: _cret}, nil
 }
 
-// PoseMake2d wraps MEOS C function pose_make_2d.
+// PoseMake2d wraps MEOS C function pose_make2d.
 func PoseMake2d(x float64, y float64, theta float64, geodetic bool, srid int32) (_r0 *Pose, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.pose_make_2d(C.double(x), C.double(y), C.double(theta), C.bool(geodetic), C.int32_t(srid))
+	_cret := C.pose_make2d(C.double(x), C.double(y), C.double(theta), C.bool(geodetic), C.int32_t(srid))
 	if _err = meosError(); _err != nil {
 		return
 	}
 	return &Pose{_inner: _cret}, nil
 }
 
-// PoseMake3d wraps MEOS C function pose_make_3d.
+// PoseMake3d wraps MEOS C function pose_make3d.
 func PoseMake3d(x float64, y float64, z float64, W float64, X float64, Y float64, Z float64, geodetic bool, srid int32) (_r0 *Pose, _err error) {
 	beginCall()
 	defer endCall()
-	_cret := C.pose_make_3d(C.double(x), C.double(y), C.double(z), C.double(W), C.double(X), C.double(Y), C.double(Z), C.bool(geodetic), C.int32_t(srid))
+	_cret := C.pose_make3d(C.double(x), C.double(y), C.double(z), C.double(W), C.double(X), C.double(Y), C.double(Z), C.bool(geodetic), C.int32_t(srid))
 	if _err = meosError(); _err != nil {
 		return
 	}
