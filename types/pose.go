@@ -206,7 +206,7 @@ func (x *Pose) Copy() (*Pose, error) {
 	return PoseFromPointer(_r0.Pointer()), nil
 }
 
-// PoseMake2d is MEOS pose_make_2d.
+// PoseMake2d is MEOS pose_make2d.
 func PoseMake2d(x_ float64, y float64, theta float64, geodetic bool, srid int32) (*Pose, error) {
 	_r0, _err := functions.PoseMake2d(x_, y, theta, geodetic, srid)
 	if _err != nil {
@@ -215,7 +215,7 @@ func PoseMake2d(x_ float64, y float64, theta float64, geodetic bool, srid int32)
 	return PoseFromPointer(_r0.Pointer()), nil
 }
 
-// PoseMake3d is MEOS pose_make_3d.
+// PoseMake3d is MEOS pose_make3d.
 func PoseMake3d(x_ float64, y float64, z float64, W float64, X float64, Y float64, Z float64, geodetic bool, srid int32) (*Pose, error) {
 	_r0, _err := functions.PoseMake3d(x_, y, z, W, X, Y, Z, geodetic, srid)
 	if _err != nil {
