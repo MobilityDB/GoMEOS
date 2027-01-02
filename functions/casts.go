@@ -36,7 +36,7 @@ package functions
 // verbatim into functions/casts.go.
 
 /*
-#include "meos.h"
+#include "meos_declarations.h"
 */
 import "C"
 import (

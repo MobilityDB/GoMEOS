@@ -22,10 +22,11 @@ This document states the rule every MobilityDB binding follows, as MobilityDB's
 2. **A binding has two layers.** `functions/` binds every function rule 1 selects, the internal ones
    included. `types/` leaves out the functions of the `meos_internal` group: over `main` it calls
    3523 distinct flat functions and none of the 663 that `functions/meos_meos_internal*.go` wraps.
-3. **A function is declared from its catalog signature.** GoMEOS departs from this part. Each Go
-   wrapper is written from the catalog signature, but cgo takes the C prototype it calls through
-   from the MEOS headers, which every cgo preamble includes (`functions/cgo.go`). A header is
-   included by the path the catalog's `include` field states, and no install prefix is listed.
+3. **A function is declared from its catalog signature.** `tools/codegen.py`
+   (`#declarations_header`) writes `functions/meos_declarations.h`, which every cgo preamble
+   includes: each function of rule 1 declared from the signature the catalog states, after the
+   headers of MEOS, which are included for the types they define, by the path the catalog's
+   `include` field states.
 4. **A binding generates from the catalog of the MEOS it builds against.** CI derives the catalog
    and libmeos from one MobilityDB commit, master, through MEOS-API's `provision-meos` action with
    `build-libmeos: "true"` (`.github/workflows/build.yml`), and builds the generated packages against
@@ -111,8 +112,6 @@ freed once `C.GoString` has copied it, and a `const char *` it answers is its ow
 
 ## What is open
 
-- Rule 3: the flat layer declares each C prototype from its catalog signature, so a cgo preamble
-  includes a header only for the types it defines.
 - Rule 5: `python3 tools/objectgen.py --report` lists 77 parts of the object model the object layer
   leaves to the flat layer. 45 are operators Go's one method per name cannot dispatch: 24 whose
   overloads take the same Go type (`econtains`, `acontains`), 17 whose overloads take more than
